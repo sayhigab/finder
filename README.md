@@ -1,2 +1,73 @@
-# finder
-Find visual shortcuts: reproducible, local audits of image classifiers and camera-trap generalization.
+<div align="center">
+  <img src="docs/assets/finder.svg" alt="Finder: a magnifying lens over a camera trap frame" width="240" />
+  <h1>Finder</h1>
+  <p><strong>Find what a vision model actually relies on.</strong></p>
+  <p>Local, reproducible shortcut-learning and data leakage audits for image classifiers.</p>
+  <a href="LICENSE">MIT license</a> · <a href="docs/METHODOLOGY.md">Methodology</a> · <a href="experiments/REAL_PILOT.md">Real-world pilot</a> · <a href="CONTRIBUTING.md">Contribute</a>
+</div>
+
+> **Research prototype.** Finder measures sensitivity to controlled image changes and checks declared dataset splits. It does not certify a classifier, prove causality, or establish that a pretrained model has never seen a test image.
+
+## Why Finder?
+
+A classifier can recognize a camera location instead of the animal in the frame. High scores on familiar locations may disappear when the model sees a new site. Finder brings split checks, paired image interventions, per-group metrics, and an offline report into one workflow.
+
+![Observed accuracy in the controlled synthetic benchmark and real-image pilot](docs/assets/benchmark.svg)
+
+The synthetic experiment intentionally reverses background correlation on held-out cameras. The whole-image model drops from 100% to 0%; a controlled foreground-only baseline stays at 100%. The small Caltech pilot confirms that the audit runs on wildlife photographs, but its first classifier reaches only 50% on new cameras. Neither result is a claim of real-world model efficacy. Two exploratory feature baselines also showed gaps on the same small reused split: see the pilot notes for all results.
+
+## Quick start
+
+Requires Python 3.10+, no GPU or API key.
+
+```bash
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+# Activate: source .venv/bin/activate (Linux/macOS)
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[demo]"
+finder-audit demo --output runs/demo
+```
+
+Open `runs/demo/report.html` in a browser. The accompanying JSON includes paired predictions. The demo trains classifiers, rather than replaying prewritten scores.
+
+## Audit your own model
+
+Create a UTF-8 CSV with paths relative to the manifest.
+
+```csv
+image,label,split,group,sequence,x0,y0,x1,y1
+images/frame.png,deer,test,camera-42,event-1,20,15,100,80
+```
+
+Each row represents a single labeled image and one bounding box (pixel coordinates, exclusive upper bound). Groups represent camera locations; sequences represent independent capture events. Use a **trusted** local, importable Python adapter whose function returns label and confidence.
+
+```python
+def predict(image):
+    # Run your own model on a PIL RGB image; return its predicted label and score.
+    ...
+```
+
+```bash
+finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+Finder reports group and sequence overlap, exact decoded-pixel duplicates, per-group/class metrics, equal-camera accuracy and guarded camera bootstrap summaries, paired label changes, accuracy with foreground/background masked, and same-area background controls when feasible. It does not copy original images or local file paths into reports. Group names and class labels can still be sensitive.
+
+## Evidence and status
+
+- [Controlled synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): 200 training, 160 test images.
+- [Real-image pilot](experiments/REAL_PILOT.md): 120 photographs, six cameras, two species, one selected image per event.
+- [Methodology and limitations](docs/METHODOLOGY.md): design, interpretation and evidence thresholds.
+- [Roadmap](ROADMAP.md): stronger real baseline, group-aware uncertainty and integrations.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Code is [MIT licensed](LICENSE); this does not change the licenses of external data or model weights. No wildlife images or externally sourced model weights are included in this repository.
+
+Scientific foundations: [Recognition in Terra Incognita](https://arxiv.org/abs/1807.04975) · [WILDS](https://wilds.stanford.edu/datasets/) · [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps) · [Camtrap DP](https://camtrap-dp.tdwg.org/).
