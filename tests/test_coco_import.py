@@ -1,4 +1,3 @@
-import csv
 import hashlib
 import json
 import os
@@ -141,6 +140,20 @@ class CCTImportTests(unittest.TestCase):
                 self.convert()
             self.assertEqual(list(self.out.iterdir()),[])
 
+    def test_limits_and_source_digest(self):
+        for target,limit in (("MAX_IMAGES",1),("MAX_IMAGE_BYTES",10),("MAX_TOTAL_BYTES",100)):
+            with patch("finder_audit.coco_import."+target,limit):
+                with self.assertRaises(ValueError):
+                    self.convert()
+                self.assertFalse((self.out/"dataset").exists())
+        with patch("finder_audit.camtrap_import.MAX_PIXELS",20):
+            with self.assertRaises(ValueError):
+                self.convert()
+        with self.assertRaisesRegex(ValueError,"metadata changed"):
+            import_coco_camtrap(self.metadata,self.splits,self.review,self.local,self.out,
+                                reviewed=True,expected_metadata="incorrect")
+        self.assertFalse((self.out/"dataset").exists())
+
     def test_repeated_content_and_split_overlap_flag(self):
         self.data["images"][1].update(location=1,seq_id="s1")
         self.write()
@@ -165,6 +178,9 @@ class CCTImportTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         r=json.loads((self.out/"run.json").read_text())
         self.assertEqual(r["status"],"FINISHED")
+        self.assertIs(r["config"]["reviewed_local_images"],True)
+        self.assertEqual(r["ordered_image_sha256_digest"],
+                         json.loads((self.out/"coco_import.json").read_text())["ordered_image_sha256_digest"])
         self.assertIn("coco_import.json",r["artifacts"])
         self.assertIn("dataset/manifest.csv",r["artifacts"])
         scan=cli("scan","--manifest",self.out/"dataset/manifest.csv","--output",self.root/"scan")
