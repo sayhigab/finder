@@ -43,6 +43,16 @@ def main(argv=None):
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
+    visual=subs.add_parser("visual-review",help="Create a private offline candidate review page with image thumbnails")
+    visual.add_argument("--run",required=True,type=Path)
+    visual.add_argument("--manifest",required=True,type=Path)
+    visual.add_argument("--output",required=True,type=Path)
+    visual.add_argument("--include-images",action="store_true",required=True,
+                        help="Acknowledge that the HTML will contain private image content")
+    visual.add_argument("--locale",choices=("en","pt-BR"),default="en")
+    visual.add_argument("--offset",type=int,default=0)
+    visual.add_argument("--limit",type=int,default=50)
+    visual.add_argument("--previous-review",type=Path)
     export=subs.add_parser("export-mlflow",help="Export verified aggregate audit metrics to a local MLflow database")
     export.add_argument("--run",required=True,type=Path,help="Existing finished Finder audit/demo directory")
     export.add_argument("--store",required=True,type=Path,help="Separate local folder for the SQLite database")
@@ -72,6 +82,18 @@ def main(argv=None):
         print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
         return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
+    if args.command=="visual-review":
+        from .visual_review import write_visual_review
+        if args.run.resolve() in args.output.resolve().parents:
+            p.error("Choose an output outside the original scan")
+        config={"command":"visual-review","locale":args.locale,"offset":args.offset,
+                "limit":args.limit,"includes_private_images":True,
+                "previous_review_sha256":file_sha256(args.previous_review) if args.previous_review else None}
+        with record_run(args.output,config,manifest=args.manifest) as record:
+            record["visual_review"]=write_visual_review(args.run,args.manifest,args.output,
+                locale=args.locale,offset=args.offset,limit=args.limit,previous=args.previous_review)
+        print(f"Private visual review: {args.output/'visual_review.html'}")
+        return
     if args.command=="render-report":
         source=args.run.resolve()
         if source in args.output.resolve().parents:
