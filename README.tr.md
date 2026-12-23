@@ -21,6 +21,8 @@ Sentetik deneyde, test için ayrılan kameralarda arka plan korelasyonu bilinçl
 
 **400 görüntüyle yeni çalışma:** [önceden belirlenmiş protokollü değerlendirme](experiments/LOCKED_RESULTS.md), dondurulmuş MobileNetV3 ile bilinen kameralarda %78, yeni kameralarda %56 doğruluk ölçtü; önceden belirlenen %65 hedefe ulaşılamadı. Ham piksel modeli %72 ve %56,5 elde etti. Olumsuz sonuç eksiksiz raporlandı; nedensel kestirme öğrenmeyi veya gerçek dünyada etkinliği kanıtlamaz.
 
+**Bağımsız SWG çalışması (288 görüntü, 18 konum grubu):** [önceden belirlenmiş protokol sonuçlarında](experiments/SWG_RESULTS.md) dondurulmuş ResNet50 ayrılmış konumlarda %82,6, MobileNetV3 %84,7 doğruluk elde etti. Nesne maskelemesine tepki modele göre değişti; bunlar betimleyici sonuçlardır, nedensel değildir.
+
 ## Finder'ı kendiniz deneyin
 
 İlk test için yaban hayatı fotoğraflarına, eğitilmiş bir modele veya API anahtarına ihtiyacınız yok. Demo, 360 sentetik görüntü üretir; bunların 200'üyle iki küçük sınıflandırıcıyı eğitir ve 160'ıyla değerlendirir. Python 3.10+, Git ve bağımlılıkların kurulumu için internet bağlantısı gerekir. GPU gerekmez.

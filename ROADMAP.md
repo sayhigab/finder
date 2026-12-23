@@ -22,10 +22,11 @@ for supported behavior and limits.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
 - [Locked evaluation](experiments/LOCKED_RESULTS.md): independent 400-image study; frozen MobileNetV3 reached 56% on new cameras, missing the predeclared 65% competence target. The held-out cohort must not be reused for tuning.
 - [Hash challenge](experiments/HASH_CHALLENGE.md): known transformations and a small, selected manual-review subset; this does not establish population precision or recall.
+- [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
-- [Independent SWG protocol](experiments/SWG_PROTOCOL.md): locked metadata-only cohort of 288 images across 18 groups (nine held out). [Preflight completed](experiments/SWG_PREFLIGHT_RESULTS.md): all 288 images verified, zero exact pixel duplicates; bounded review leaves unresolved candidates. Next: fixed MobileNetV3/ResNet50 comparisons without tuning on prior held-out cameras. No SWG model results yet.
+- Extend camera-cluster uncertainty to event-level support and paired-control subgroup diagnostics without tuning the locked Caltech or SWG cohorts.
 - Improve camera-cluster uncertainty with event-level resampling and support diagnostics.
 - Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
 - Real WILDS metadata validation and richer visual evidence.

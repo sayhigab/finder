@@ -21,6 +21,8 @@ El experimento sintético invierte intencionadamente la correlación del fondo e
 
 **Nuevo estudio con 400 imágenes:** la [evaluación con protocolo predefinido](experiments/LOCKED_RESULTS.md) midió un 78 % de exactitud en cámaras conocidas y un 56 % en cámaras nuevas con MobileNetV3 congelada, por debajo del objetivo predefinido del 65 % en cámaras reservadas. El modelo de píxeles sin procesar obtuvo un 72 % y un 56,5 %. Se documenta íntegramente este resultado negativo; no demuestra aprendizaje por atajos causal ni eficacia real.
 
+**Estudio independiente SWG (288 imágenes, 18 grupos de ubicaciones):** los [resultados del protocolo predefinido](experiments/SWG_RESULTS.md) alcanzaron un 82,6 % de exactitud en ubicaciones reservadas con ResNet50 congelada y un 84,7 % con MobileNetV3. La respuesta a la máscara del objeto varió según el modelo; son resultados descriptivos, no causales.
+
 ## Prueba Finder por tu cuenta
 
 No necesitas fotografías de fauna silvestre, un modelo entrenado ni una clave de API para la primera prueba. La demostración genera 360 imágenes sintéticas, entrena dos clasificadores pequeños con 200 y los evalúa con las 160 restantes. Requiere Python 3.10+, Git e internet para instalar las dependencias. No hace falta una GPU.

@@ -21,6 +21,8 @@ O experimento sintético inverte intencionalmente a correlação do fundo nas c�
 
 **Novo estudo com 400 imagens:** a [avaliação com protocolo pré-definido](experiments/LOCKED_RESULTS.md) mediu 78% de acurácia em câmeras conhecidas e 56% em câmeras novas com MobileNetV3 congelada, abaixo da meta pré-definida de 65% no teste inédito. O modelo de pixels brutos obteve 72% e 56,5%. O resultado negativo está documentado integralmente; não comprova aprendizado por atalhos causal nem eficácia em condições reais.
 
+**Estudo independente SWG (288 imagens, 18 grupos de locais):** os [resultados do protocolo pré-definido](experiments/SWG_RESULTS.md) atingiram 82,6% de acurácia em locais reservados com ResNet50 congelada e 84,7% com MobileNetV3. A resposta à máscara do objeto variou entre modelos; são resultados descritivos, não causais.
+
 ## Teste o Finder você mesmo
 
 Você não precisa de fotos de animais silvestres, de um modelo treinado ou de uma chave de API para o primeiro teste. A demonstração gera 360 imagens sintéticas, treina dois classificadores pequenos em 200 delas e os avalia nas 160 restantes. Requer Python 3.10+, Git e internet para instalar as dependências. Não é necessário ter uma GPU.

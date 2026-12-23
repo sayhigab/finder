@@ -21,6 +21,8 @@ L'expérience synthétique inverse volontairement la corrélation de l'arrière-
 
 **Nouvelle étude sur 400 images :** l’[évaluation selon un protocole prédéfini](experiments/LOCKED_RESULTS.md) a mesuré 78 % sur les caméras connues et 56 % sur les nouvelles caméras avec MobileNetV3 gelé, en dessous de l’objectif prédéfini de 65 % sur les caméras réservées. Le modèle à pixels bruts a atteint 72 % et 56,5 %. Ce résultat négatif est intégralement documenté ; il ne démontre ni un raccourci causal ni une efficacité réelle.
 
+**Étude indépendante SWG (288 images, 18 groupes de sites) :** les [résultats du protocole prédéfini](experiments/SWG_RESULTS.md) atteignent 82,6 % d’exactitude sur les sites réservés avec ResNet50 gelé et 84,7 % avec MobileNetV3. La réponse au masquage de l’objet diffère selon le modèle ; ces résultats sont descriptifs, non causaux.
+
 ## Testez Finder par vous-même
 
 Pour le premier test, vous n'avez besoin ni de photographies d'animaux sauvages, ni d'un modèle entraîné, ni d'une clé d'API. La démonstration génère 360 images synthétiques, entraîne deux petits classificateurs sur 200 d'entre elles et les évalue sur les 160 restantes. Elle nécessite Python 3.10+, Git et une connexion Internet pour installer les dépendances. Aucun GPU n'est requis.

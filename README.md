@@ -19,6 +19,8 @@ The synthetic experiment intentionally reverses background correlation on held-o
 
 **New 400-image study:** the [locked downstream evaluation](experiments/LOCKED_RESULTS.md) measured 78% accuracy on familiar cameras and 56% on new cameras for frozen MobileNetV3, below the predeclared 65% held-out target. The raw-pixel baseline reached 72% and 56.5%. This negative result is fully reported; it does not establish causal shortcut learning or real-world efficacy.
 
+**Independent SWG study (288 images, 18 location groups):** [locked results](experiments/SWG_RESULTS.md) reached 82.6% held-out accuracy with frozen ResNet50 and 84.7% with MobileNetV3. The foreground response differed by model; these are descriptive, not causal, results.
+
 ## Test Finder for yourself
 
 You do not need wildlife photos, a trained model or an API key for the first test. The demo generates 360 synthetic images, trains two small classifiers on 200 and evaluates them on 160. You need Python 3.10+, Git and internet for dependency installation. No GPU needed.
