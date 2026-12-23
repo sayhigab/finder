@@ -169,7 +169,7 @@ figcaption{margin-top:6px;font-size:.9rem;color:var(--muted)}.measure{display:fl
 .measure span{background:#edf5f4;border-radius:5px;padding:5px 8px}label{font-weight:600}select{font:inherit;padding:8px;border:1px solid #8a9ca3;border-radius:6px;margin-left:8px;max-width:100%}
 @media(max-width:600px){main{padding:12px}header{position:static}.card{padding:12px}.pair{gap:6px}img{height:174px}select{margin:6px 0 0;width:100%}}
 """
-SCRIPT = """
+SCRIPT = r"""
 const state=JSON.parse(document.getElementById('queue').textContent);
 const selects=[...document.querySelectorAll('select[data-row]')];
 function refresh(){
