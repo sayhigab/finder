@@ -77,3 +77,19 @@ subsequent comparisons exploratory.
 
 Sources: [dataset](https://lila.science/datasets/caltech-camera-traps),
 [MobileNetV3 Small](https://docs.pytorch.org/vision/main/models/generated/torchvision.models.mobilenet_v3_small.html).
+
+### Pre-outcome review clarification (2026-12-23 UTC)
+
+The previous pilot showed that even distance-zero dHash can correspond to
+different events at fixed cameras. Before accessing any evaluation predictions,
+define the perceptual review workload for the new cohort: scan all selected
+images at Hamming distance ≤6 with budgets sufficient for 400 images; inspect
+all distance-zero candidates that cross camera groups (if there are more than
+20, use the first 20 ordered by manifest row), plus up to ten other same-camera
+and ten other cross-camera candidates ordered by distance and row IDs. Record
+the actual review count and what was observed. The remaining candidates are
+unreviewed; absence of near-duplicate leakage cannot be asserted. This is a
+bounded diagnostic, not duplicate-label ground truth or a data exclusion rule.
+The study remains locked for the downstream comparison, and no mask or model
+result may influence sample selection. Explicitly disclose limited manual
+review in the results.
