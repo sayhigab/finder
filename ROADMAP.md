@@ -25,7 +25,7 @@ for supported behavior and limits.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
-- [Independent SWG protocol](experiments/SWG_PROTOCOL.md): locked metadata-only cohort of 288 images across 18 groups (nine held out). Next: bounded materialization, pre-prediction duplicate review, and fixed MobileNetV3/ResNet50 comparisons without tuning on prior held-out cameras. No SWG model results yet.
+- [Independent SWG protocol](experiments/SWG_PROTOCOL.md): locked metadata-only cohort of 288 images across 18 groups (nine held out). [Preflight completed](experiments/SWG_PREFLIGHT_RESULTS.md): all 288 images verified, zero exact pixel duplicates; bounded review leaves unresolved candidates. Next: fixed MobileNetV3/ResNet50 comparisons without tuning on prior held-out cameras. No SWG model results yet.
 - Improve camera-cluster uncertainty with event-level resampling and support diagnostics.
 - Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
 - Real WILDS metadata validation and richer visual evidence.
