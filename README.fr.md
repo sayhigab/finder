@@ -81,6 +81,8 @@ Une fois la démonstration terminée, l'adaptateur d'exemple inclus peut auditer
 
 [Comparer les expériences dans MLflow local](docs/MLFLOW.md) (guide en anglais).
 
+[Lire, traduire ou résumer le rapport HTML local](docs/REPORT.md) (guide en anglais).
+
 Créez un fichier CSV en UTF-8 contenant des chemins relatifs au manifeste.
 
 ```csv

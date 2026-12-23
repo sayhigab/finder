@@ -81,6 +81,8 @@ Start-Process .\runs\demo\report.html
 
 [ローカル MLflow で実験を比較](docs/MLFLOW.md)（英語ガイド）。
 
+[ローカル HTML レポートの閲覧・翻訳・要約](docs/REPORT.md)（英語ガイド）。
+
 マニフェストファイルからの相対パスを用いた UTF-8 の CSV を作成します。
 
 ```csv

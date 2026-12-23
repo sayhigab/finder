@@ -81,6 +81,8 @@ Após a demonstração, o adaptador de exemplo incluído pode auditar o manifest
 
 [Compare experimentos no MLflow local](docs/MLFLOW.pt-BR.md).
 
+[Leia, traduza ou resuma o relatório HTML local](docs/REPORT.pt-BR.md).
+
 Crie um CSV em UTF-8 com caminhos relativos ao manifesto.
 
 ```csv

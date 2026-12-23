@@ -7,7 +7,7 @@ features, measured evidence and future work.
 - Manifest validation, camera/event split checks and exact decoded-pixel duplication.
 - Paired foreground/background masks, nonoverlapping area control and per-site/per-class reports.
 - Equal-camera accuracy and guarded camera-cluster bootstrap intervals.
-- Local CLI and offline HTML/JSON outputs; reproducible synthetic demo.
+- Local CLI and offline HTML/JSON outputs; reproducible synthetic demo. Responsive English/Portuguese report, summary mode and integrity-checked re-rendering without inference.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
 - Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
 - Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.

@@ -81,6 +81,8 @@ Después de la demostración, el adaptador de ejemplo incluido puede auditar el 
 
 [Compara experimentos en MLflow local](docs/MLFLOW.md) (guía en inglés).
 
+[Lee, traduce o resume el informe HTML local](docs/REPORT.md) (guía en inglés).
+
 Crea un CSV en UTF-8 con rutas relativas al manifiesto.
 
 ```csv

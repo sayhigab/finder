@@ -81,6 +81,8 @@ Start-Process .\runs\demo\report.html
 
 [로컬 MLflow에서 실험 비교](docs/MLFLOW.md) (영어 안내서).
 
+[로컬 HTML 보고서 읽기, 번역 및 요약](docs/REPORT.md) (영어 안내서).
+
 매니페스트 파일을 기준으로 한 상대 경로가 포함된 UTF-8 CSV를 만드세요.
 
 ```csv

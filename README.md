@@ -79,6 +79,8 @@ After the demo, the included example adapter can audit its generated manifest us
 
 [Compare experiments in local MLflow](docs/MLFLOW.md).
 
+[Read, translate or summarize the offline HTML report](docs/REPORT.md).
+
 Create a UTF-8 CSV with paths relative to the manifest.
 
 ```csv

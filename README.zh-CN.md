@@ -81,6 +81,8 @@ Start-Process .\runs\demo\report.html
 
 [使用本地 MLflow 比较实验](docs/MLFLOW.md)（英文指南）。
 
+[阅读、翻译或生成本地 HTML 报告摘要](docs/REPORT.md)（英文指南）。
+
 创建 UTF-8 编码的 CSV 文件，图像路径相对于清单文件。
 
 ```csv

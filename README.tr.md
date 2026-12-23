@@ -81,6 +81,8 @@ Demodan sonra, beraberinde gelen örnek adaptör basit bir şekil kuralı kullan
 
 [Yerel MLflow ile deneyleri karşılaştırın](docs/MLFLOW.md) (İngilizce kılavuz).
 
+[Yerel HTML raporunu okuyun, çevirin veya özetleyin](docs/REPORT.md) (İngilizce kılavuz).
+
 Dosya yolları manifest dosyasına göre bağıl olacak şekilde UTF-8 kodlamalı bir CSV oluşturun.
 
 ```csv
