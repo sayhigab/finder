@@ -20,6 +20,8 @@ features, measured evidence and future work.
 See [methodology](docs/METHODOLOGY.md) and [upstream design notes](docs/UPSTREAM_DESIGN.md)
 for supported behavior and limits.
 
+- Aggregate transitive location/device grouping, component support and supplied-plan crossing diagnostics; no automatic split generation.
+
 ## Evidence collected
 - [Synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): controlled demonstration of a known background shortcut.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
@@ -33,6 +35,7 @@ for supported behavior and limits.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - [Independent Colombian GBIF publisher package](experiments/GBIF_CAMTRAP_RESULTS.md): 21,396 media records and zero public image candidates; illustrative location-only split still overlaps two device identifiers.
+- [Colombian joint-group follow-up](experiments/GBIF_COMPONENTS_RESULTS.md): 20 connected groups; one crosses the illustrative location-only plan, containing 3,452 image records. Independent graph algorithm agrees. No image access.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next

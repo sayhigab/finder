@@ -4,7 +4,7 @@ Use the version-8 [La Esperanza community camera-trap dataset](https://ipt.biodi
 published on 9 December 2026 by Junta de Acción Comunal Vereda Esperanza
 with technical support from Instituto Humboldt. Data and media are CC BY-NC
 4.0; this local research check does not redistribute the dataset. Download
-the four-table package from the [publisher archive](https://ipt.biodiversidad.co/sib/archive.do?r=fpva_fototrampeo&v=8).
+the package descriptor and three tables from the [publisher archive](https://ipt.biodiversidad.co/sib/archive.do?r=fpva_fototrampeo&v=8).
 No media URLs are accessed.
 
 The existing preflight rejected the original descriptor because its

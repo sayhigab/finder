@@ -1,0 +1,48 @@
+{
+  "archive_sha256": "699b9739b91a3639938d101d988303f3ab93de79b38c98018cdbe8b6f633c781",
+  "scope": "same_publisher_metadata_followup_not_independent_dataset",
+  "source_sha256": {
+    "datapackage": "c1dac52cd385e345edec9a8604fb4c1b0d9637c72caccc70343577bf97c00c12",
+    "deployments": "7a00accdfdaf66428610f29fb5f0862e93ac040767b8d8f432d13b0e84ba540b",
+    "media": "8a1872b6a1c850a39226b16c6d825514083505fc942f06d08a13afd6a947d45a",
+    "observations": "c7e3366f13b4b88ca293682b435b9688d790e779efb67a23f30fc55a6feb1a50"
+  },
+  "components": {
+    "link_fields": [
+      "locationID",
+      "cameraID"
+    ],
+    "component_count": 20,
+    "components_with_media": 20,
+    "components_with_images": 20,
+    "largest_component_deployments": 31,
+    "largest_component_media": 3452,
+    "largest_component_images": 3452,
+    "largest_component_media_fraction": 0.1613385679566274,
+    "largest_component_image_fraction": 0.1613385679566274,
+    "deployments_missing_location_or_device_id": 0,
+    "components_with_incomplete_identity": 0,
+    "media_in_components_with_incomplete_identity": 0,
+    "images_in_components_with_incomplete_identity": 0,
+    "split_plan": null
+  },
+  "independent_algorithm_agreement": true,
+  "deployment_assignment": {
+    "plan_sha256": "0d612dd3171b6240932711c057a175ac8bfeba006fcaa3f47e0bb09355f68c79",
+    "component_overlap": {
+      "cross_split_components": 12,
+      "deployments_in_cross_split_components": 71,
+      "media_in_cross_split_components": 18824,
+      "images_in_cross_split_components": 18824
+    }
+  },
+  "location_assignment": {
+    "plan_sha256": "a8cbd7c5dd0e52049c585e213dbf5b7dc76b82ce4f40cc4eeba81732a3cf6d89",
+    "component_overlap": {
+      "cross_split_components": 1,
+      "deployments_in_cross_split_components": 31,
+      "media_in_cross_split_components": 3452,
+      "images_in_cross_split_components": 3452
+    }
+  }
+}

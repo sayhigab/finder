@@ -21,8 +21,9 @@ media, 13 observation) and primary/foreign keys match in these
 snapshots, after removing descriptive text/example fields.
 There are differences outside this narrow check: GBIF declares only
 empty strings as missing; TDWG also declares NA/NaN/nan. The profile
-JSON schemas are not identical. Finder's limited reader treats blank
-values as missing and rejects unsupported required values; neither
+JSON schemas are not identical. At the time of this experiment, Finder's limited reader treated blank
+values as missing; later versions normalize the pinned profile's declared
+missing tokens. It rejects unsupported required values; neither
 of its local profiles is a complete standard validator.
 
 The new mapping recognizes the explicit GBIF 1.0 profile and exact
@@ -83,7 +84,9 @@ is missing. Neither condition proves split independence.
 ## Reproduce
 
 Download version 8 to a private directory without changing the
-archive. Then run locally:
+archive. For a byte-identical reproduction of the original JSON, use
+Finder commit `318fd94cd07035defd7c22b6cd93f87df925000c`; newer versions
+add diagnostics and updated missing-value handling. Then run locally:
 
 ```sh
 python experiments/gbif_camtrap_preflight.py --archive runs/colombia/v8.zip --work runs/colombia/reproduction --output runs/colombia/metrics.json
@@ -101,3 +104,6 @@ This is an independent test of metadata interoperability, not a
 benchmark of classifier accuracy, box annotation quality or physical
 camera identity. The GBIF image-import path was checked with synthetic
 local bindings only.
+
+A [joint location/device component follow-up](GBIF_COMPONENTS_RESULTS.md)
+uses the same archived data and fixed splits, not an independent dataset.

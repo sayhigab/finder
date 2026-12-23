@@ -18,8 +18,9 @@ be UTF-8 files within the same package directory. The adapter supports the
 pinned TDWG 1.0.2 references and explicit GBIF 1.0 profile/table-schema
 identifiers, not arbitrary or mixed schema families, remote table
 resources or inline primary tables. The checked fields and keys match
-for this limited subset; missing-value conventions differ and full
-profile equivalence is not claimed.
+for this limited subset; missing-value conventions differ (TDWG treats
+empty, NA, NaN and nan as missing; GBIF only empty). Full profile
+equivalence is not claimed.
 Additional resources are ignored. Each metadata input is limited to 64 MiB
 and each CSV to 500,000 rows. The command reads resource bytes locally, records
 their SHA-256 digests, and produces `camtrap_dp.json` and `run.json`. It does
@@ -55,6 +56,26 @@ deployment assignment is an explicit restriction of this first adapter;
 it does not test a media-level split. A reused identifier is a diagnostic
 flag, not proof of duplicate pixels or model exposure. Zero overlap is
 not independence. Without a plan the result is null, not zero overlap.
+
+## Assess joint location/device constraints
+
+In every preflight, `location_device_components` summarizes the connected
+groups of deployments sharing either nonmissing locationID or cameraID.
+Field namespaces are separate: a device string matching a location string
+does not imply a link. Reused keys connect transitively, so all deployments
+in a component must stay together to keep both recorded identities disjoint.
+
+Check the number of image-bearing groups, largest component support and
+the fraction of all images in the largest component. If fewer than three
+groups contain images, a three-way nonempty image split retaining every
+image is impossible under these links. Missing identities and support in
+affected groups are reported separately; blank identities never create a
+link. With a supplied plan, the component-level `split_plan` counts crossing
+groups and records belonging to them (not duplicate counts). Without a
+plan it is null. No assignments or graph membership are exported, and no
+split is generated. Additional event/media-reference constraints, physical
+identity errors, label balance and image content are not covered by this
+graph. See the [Colombian follow-up](../experiments/GBIF_COMPONENTS_RESULTS.md).
 
 ## Build a private image manifest (opt-in)
 

@@ -18,7 +18,8 @@ finder-audit camtrap-dp --package runs/package/datapackage.json --output runs/pa
 Os três CSVs UTF-8 (deployments, media e observations) devem estar dentro
 da pasta do pacote, com as referências fixas do TDWG 1.0.2 ou do
 GBIF 1.0. As definições dos campos utilizados e as chaves coincidem
-nesse subconjunto; as convenções de valores ausentes diferem. Não
+nesse subconjunto; o TDWG considera vazio, NA, NaN e nan como valores
+ausentes; o GBIF considera apenas vazio. Não
 aceitamos famílias misturadas nem acessamos tabelas remotas ou URLs de mídia.
 Recursos adicionais são ignorados. O limite é de 64 MiB por arquivo e
 500 mil linhas por CSV. A saída contém `camtrap_dp.json` e `run.json`,
@@ -52,6 +53,29 @@ vazias aparecem separadamente. O plano se aplica às instalações inteiras,
 não a uma divisão por foto. Sem plano, a comparação fica nula, não zero.
 Sobreposição de ID não confirma imagens duplicadas ou vazamento; ausência
 de sobreposição não comprova independência.
+
+## Avalie conjuntamente o local e o dispositivo
+
+Toda pré-verificação inclui `location_device_components`: grupos conexos de
+instalações que compartilham local ou dispositivo. Se uma câmera muda de
+local, une os dois locais. Se outra câmera foi usada em um desses locais,
+ela também se une ao grupo. Local e dispositivo de mesmo texto são chaves
+distintas. Valores ausentes não criam ligações.
+
+Para separar simultaneamente os dois tipos de identidade declarada, cada
+grupo deve ficar inteiro na mesma partição. Confira quantos grupos têm
+imagens, o tamanho dos maiores e a fração de imagens do maior grupo. Com
+menos de três grupos contendo imagens, não há como formar três partições
+com imagens sem quebrar essas ligações ou excluir dados. IDs incompletos
+e imagens em grupos afetados são contabilizados separadamente.
+
+Se você fornecer um plano, o campo `split_plan` dentro desse diagnóstico
+conta os grupos repartidos e as instalações/mídias/imagens pertencentes a
+eles; não conta duplicatas comprovadas. Sem plano o campo fica nulo.
+Nenhum ID, vínculo individual ou plano novo é exportado. O gráfico de
+ligações não resolve identidade física, eventos, referências repetidas,
+equilíbrio de classes ou conteúdo visual. Veja o
+[teste complementar na Colômbia](../experiments/GBIF_COMPONENTS_RESULTS.md).
 
 ## Converta imagens locais em um manifesto privado
 
