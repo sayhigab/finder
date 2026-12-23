@@ -10,6 +10,8 @@ from io import StringIO
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
+from .annotation_support import summarize_annotation_support
+
 MAX_BYTES = 64 * 1024**2
 MAX_ROWS = 500_000
 SPLITS = ("train", "validation", "test")
@@ -116,6 +118,7 @@ def audit_coco_camtrap(metadata, split_plan=None):
     annotation_scope = defaultdict(set)
     flag_counts = Counter()
     boxes = Counter()
+    scoped_labels = set()
     for row in annotations.values():
         img, cat = (_identity(row.get(f)) for f in ("image_id", "category_id"))
         if img not in images or type(cat) is not int or cat not in categories:
@@ -127,6 +130,7 @@ def audit_coco_camtrap(metadata, split_plan=None):
         flag_counts[level] += 1
         annotation_scope[img].add(level)
         labels[img].add(cat)
+        scoped_labels.add((img, level, cat))
         absolute, relative = "bbox" in row, "bbox_relative" in row
         boxes["both" if absolute and relative else "absolute" if absolute else "relative" if relative else "absent"] += 1
 
@@ -170,6 +174,7 @@ def audit_coco_camtrap(metadata, split_plan=None):
             "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies.",
         ],
     }
+    plan = None
     if split_plan is not None:
         plan_raw = _read(split_plan)
         plan = _plan(plan_raw, images)
@@ -195,4 +200,5 @@ def audit_coco_camtrap(metadata, split_plan=None):
             "image_records_in_cross_split_sequences": sum(len(sequences[s]) for s in crossing),
             "cross_split_exact_file_references": sum(len(v)>1 for v in ref_parts.values()),
         }
+    result["annotation_support"] = summarize_annotation_support(scoped_labels, seq_ids, locations, plan)
     return result

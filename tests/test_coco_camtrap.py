@@ -57,6 +57,8 @@ class CocoCamtrapTests(unittest.TestCase):
         self.assertEqual(r["split_plan"]["cross_split_sequence_ids"], 1)
         self.assertEqual(r["split_plan"]["image_records_in_cross_split_sequences"], 2)
         self.assertEqual(r["split_plan"]["cross_split_exact_file_references"], 1)
+        self.assertEqual(r["annotation_support"]["support_by_annotation_scope"]["sequence"]["declared_sequence_support"]["category_unit_pairs"],1)
+        self.assertEqual(r["annotation_support"]["support_by_annotation_scope"]["image"]["categories"],1)
         self.assertNotIn("PRIVATE", json.dumps(r))
         self.assertIsNone(audit_coco_camtrap(self.metadata)["split_plan"])
 
