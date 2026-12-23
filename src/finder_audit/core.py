@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 from .prediction import normalize_prediction,fixed_target_drop
+from .paired_control import matched_control
 from PIL import Image
 
 @dataclass(frozen=True)
@@ -149,7 +150,8 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
             m["camera_cluster_summary"]=camera_accuracy(paired,name,seed)
             m["fixed_true_class_score_drop"]=fixed_target_drop(paired,name)
             results[group][name]=m
-    result = {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows}
+    result = {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows,
+              "matched_control": {name: matched_control(selected,seed) for name, selected in groups.items() if selected}}
     if near_duplicates:
         from .near_duplicates import perceptual_candidates
         result["near_duplicates"] = perceptual_candidates(samples, threshold=near_threshold,

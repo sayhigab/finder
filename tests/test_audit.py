@@ -48,6 +48,9 @@ class AuditTests(unittest.TestCase):
             rows.append(Sample(s.path,"deer","test","cam2","seq2",(0,0,10,10)))
             r=audit(rows,lambda im:("deer",1))
             self.assertEqual(r["metrics"]["all_test"]["random_background_masked"]["n"],1)
+            self.assertEqual(r["matched_control"]["all_test"]["n"],1)
+            self.assertEqual(r["matched_control"]["all_test"]["missing_control_n"],1)
+            self.assertEqual(r["matched_control"]["group:cam2"]["n"],0)
 
     def test_manifest_rejects_out_of_bounds(self):
         with tempfile.TemporaryDirectory() as d:
