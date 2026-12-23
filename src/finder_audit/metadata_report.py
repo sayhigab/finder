@@ -1,0 +1,274 @@
+"""Offline, bilingual human-readable metadata preflight reports.
+
+Only explicitly allowlisted numeric aggregates and constant labels are rendered.
+The JSON remains authoritative; unknown fields and raw text are never echoed.
+"""
+import hashlib
+from html import escape
+import json
+import math
+from pathlib import Path
+import uuid
+
+from .provenance import stable_digest
+from .report import CSS
+
+FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
+           "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
+           "iwildcam": ("WILDS iWildCam", "iwildcam.json")}
+
+# Fixed English / Brazilian Portuguese labels; no user-supplied headings.
+T = {
+    "title": ("Dataset metadata preflight", "Pré-verificação de metadados"),
+    "intro": ("Inspect declared records, annotation support and split integrity before evaluating a model.",
+              "Confira os registros declarados, suporte das anotações e integridade das divisões antes de avaliar um modelo."),
+    "limit": ("Metadata only. No images inspected, no classifier loaded, no independence or accuracy certified. Counts do not establish image availability or permission.",
+              "Apenas metadados. Nenhuma foto inspecionada, nenhum classificador executado, nenhuma garantia de independência ou acurácia. Contagens não comprovam disponibilidade ou autorização de imagens."),
+    "overview": ("Dataset overview", "Visão geral da base"),
+    "split": ("Declared split plan", "Divisão declarada"),
+    "split_note": ("Overlap counts refer to declared keys, not verified duplicate images. Zero overlap does not establish independence.",
+                   "Sobreposições contam chaves declaradas, não duplicatas comprovadas. Zero sobreposição não comprova independência."),
+    "no_plan": ("No split plan supplied; overlap not evaluated.", "Nenhum plano informado; sobreposição não avaliada."),
+    "empty": ("One or more partitions contain zero records.", "Uma ou mais partições não contêm registros."),
+    "overlap": ("Cross-partition indicators", "Indicadores entre partições"),
+    "groups": ("Joint location/device components", "Grupos conjuntos de local e dispositivo"),
+    "groups_note": ("Transitive components must stay together if both recorded identity types are to remain disjoint. Missing identities and other dependencies are not resolved by this graph.",
+                    "Grupos conexos devem permanecer juntos para separar os dois tipos de identidade declarada. IDs ausentes e outras dependências não são resolvidos por esse agrupamento."),
+    "support": ("Declared category support", "Suporte declarado de categorias"),
+    "support_note": ("Repeated frames can describe one event. Sequence-level labels are not independently verified frame-level labels. Empty scope means no declared support, not measured zero accuracy.",
+                     "Quadros repetidos podem descrever um evento. Rótulos por sequência não são rótulos de quadros verificados individualmente. Escopo vazio significa ausência de suporte declarado, não acurácia zero."),
+    "coverage": ("Coverage in train and held-out data", "Cobertura no treino e nas partições reservadas"),
+    "coverage_note": ("Absent categories are counted against train in the same annotation scope. Coverage does not guarantee balance or model competence.",
+                      "As categorias ausentes são comparadas ao treino do mesmo escopo. Cobertura não garante equilíbrio nem competência do modelo."),
+    "details": ("Detailed metadata counts", "Contagens detalhadas"),
+    "ordinal_note": ("The CCT convention starts at zero. A complete one-based convention is reported separately; no ordinals are rewritten.",
+                     "O padrão CCT começa em zero. Uma convenção completa iniciada em um é informada separadamente; nenhum índice é alterado."),
+    "footer": ("Finder · Local report. Consult the accompanying aggregate JSON for complete diagnostics and input fingerprints. Review aggregates before sharing.",
+               "Finder · Relatório local. Consulte o JSON agregado correspondente para todos os diagnósticos e hashes de entrada. Revise os agregados antes de compartilhar."),
+    "indicator": ("Indicator", "Indicador"), "count": ("Count", "Contagem"),
+    "partition": ("Partition", "Partição"), "share": ("Share of records", "Fração dos registros"),
+    "scope": ("Annotation scope", "Escopo da anotação"),
+    "train": ("Train", "Treino"), "validation": ("Validation", "Validação"),
+    "test": ("Test", "Teste"), "val": ("OOD validation", "Validação fora do domínio"),
+    "id_val": ("ID validation", "Validação no domínio"), "id_test": ("ID test", "Teste no domínio"),
+    "all_declared": ("All declared", "Todos declarados"), "image": ("Explicit frame level", "Explícito por imagem"),
+    "sequence": ("Sequence level", "Por sequência"), "unspecified": ("Unspecified", "Não especificado"),
+    "images": ("Image records", "Registros de imagem"), "image_records": ("Image records", "Registros de imagem"),
+    "media": ("Media records", "Registros de mídia"), "observation_records": ("Observation records", "Registros de observação"),
+    "deployments": ("Deployments", "Instalações"), "observations": ("Observations", "Observações"),
+    "annotation_records": ("Annotations", "Anotações"), "category_records": ("Category records", "Registros de categoria"),
+    "locations": ("Declared locations", "Locais declarados"), "location_ids": ("Location IDs", "IDs de local"),
+    "camera_device_ids": ("Camera device IDs", "IDs de dispositivo"), "sequences": ("Declared sequences", "Sequências declaradas"),
+    "event_ids": ("Event IDs", "IDs de evento"), "cameras": ("Camera groups", "Grupos de câmeras"),
+    "classes": ("Classes", "Classes"), "categories": ("Categories", "Categorias"),
+    "images_without_location": ("Image records without location", "Imagens registradas sem local"),
+    "images_without_sequence": ("Image records without sequence", "Imagens registradas sem sequência"),
+    "deployments_without_location_id": ("Deployments without location", "Instalações sem local"),
+    "deployments_without_camera_id": ("Deployments without device", "Instalações sem dispositivo"),
+    "observations_without_event_id": ("Observations without event", "Observações sem evento"),
+    "repeated_file_references": ("Repeated file references", "Referências de arquivo repetidas"),
+    "repeated_media_references": ("Repeated media references", "Referências de mídia repetidas"),
+    "images_without_annotations": ("Image records without annotations", "Registros de imagem sem anotações"),
+    "images_with_multiple_category_ids": ("Records with multiple categories", "Registros com várias categorias"),
+    "images_with_sequence_level_annotations": ("Records with sequence annotations", "Registros com anotação por sequência"),
+    "images_with_unspecified_annotation_scope": ("Records with unspecified scope", "Registros de escopo não especificado"),
+    "declared_public": ("Declared public", "Declaradas públicas"), "declared_nonpublic": ("Declared nonpublic", "Declaradas não públicas"),
+    "public_single_animal_box_event_candidates": ("Conservative public box/event candidates", "Candidatas públicas com caixa e evento"),
+    "media_outside_deployment": ("Media outside deployment period", "Mídia fora do período da instalação"),
+    "media_observations_outside_event": ("Media observations outside event", "Observações de mídia fora do evento"),
+    "cross_split_location_ids": ("Location IDs", "IDs de local"), "cross_split_camera_device_ids": ("Device IDs", "IDs de dispositivo"),
+    "cross_split_sequence_ids": ("Sequence IDs", "IDs de sequência"), "cross_split_reused_event_ids": ("Reused event IDs", "IDs de evento reutilizados"),
+    "cross_split_exact_file_references": ("Exact file references", "Referências idênticas de arquivo"),
+    "cross_split_exact_media_references": ("Exact media references", "Referências idênticas de mídia"),
+    "image_records_in_cross_split_sequences": ("Records belonging to crossing sequences", "Registros pertencentes a sequências repartidas"),
+    "component_count": ("Connected groups", "Grupos conexos"), "components_with_images": ("Groups with images", "Grupos com imagens"),
+    "largest_component_deployments": ("Largest group, deployments", "Maior grupo, instalações"),
+    "largest_component_images": ("Largest group, image records", "Maior grupo, registros de imagem"),
+    "largest_component_image_fraction": ("Largest group, share of images", "Maior grupo, fração de imagens"),
+    "deployments_missing_location_or_device_id": ("Deployments missing either ID", "Instalações sem um dos IDs"),
+    "components_with_incomplete_identity": ("Groups with incomplete identity", "Grupos com identidade incompleta"),
+    "cross_split_components": ("Crossing groups", "Grupos repartidos"),
+    "images_in_cross_split_components": ("Image records in crossing groups", "Registros de imagem em grupos repartidos"),
+    "image_record_support": ("Category / image pairs", "Pares categoria / imagem"),
+    "declared_sequence_support": ("Category / sequence pairs", "Pares categoria / sequência"),
+    "declared_location_support": ("Category / location pairs", "Pares categoria / local"),
+    "single_location": ("Categories at one location", "Categorias em um local"),
+    "single_sequence": ("Categories in one sequence", "Categorias em uma sequência"),
+    "categories_absent_from_train_in_same_scope": ("Absent from train", "Ausentes do treino"),
+    "records_with_sequence_labels_but_no_sequence_id": ("Sequence-labeled records without sequence ID", "Registros rotulados por sequência sem ID"),
+    "sequences_with_explicit_sequence_labels": ("Sequences with explicit sequence labels", "Sequências com rótulos explícitos por sequência"),
+    "sequences_with_different_sequence_label_sets_across_labeled_records": ("Sequences with differing declared label sets", "Sequências com conjuntos declarados de rótulos distintos"),
+    "complete_zero_based": ("Complete zero-based", "Completas iniciadas em zero"), "complete_one_based": ("Complete one-based", "Completas iniciadas em um"),
+    "complete_neither": ("Complete other convention", "Completas em outra convenção"), "not_comparable": ("Not comparable", "Não comparáveis"),
+    "multiple_locations": ("Sequences spanning locations", "Sequências em vários locais"),
+    "duplicate_frame_ordinals": ("Sequences with duplicate frame indices", "Sequências com índices de quadro repetidos"),
+    "declared_count_differs_from_records": ("Declared frame count differs", "Total declarado de quadros diverge"),
+    "out_of_range_ordinals": ("Sequences with zero-based range flags", "Sequências fora do intervalo iniciado em zero"),
+    "camera_overlap_train_ood_val": ("Train / OOD validation cameras", "Câmeras treino / validação fora do domínio"),
+    "camera_overlap_train_ood_test": ("Train / OOD test cameras", "Câmeras treino / teste fora do domínio"),
+    "camera_overlap_train_id_val": ("Train / ID validation cameras", "Câmeras treino / validação no domínio"),
+    "camera_overlap_train_id_test": ("Train / ID test cameras", "Câmeras treino / teste no domínio"),
+    "camera_overlap_ood_val_test": ("OOD validation / test cameras", "Câmeras validação / teste fora do domínio"),
+    "cross_split_filename_count": ("Crossing file names", "Nomes de arquivo repartidos"),
+    "cross_split_sequence_count": ("Crossing sequences", "Sequências repartidas"),
+    "wilds_note": ("WILDS ID camera overlap can be intentional; OOD overlap requires review. The report is not an official evaluation.",
+                   "A sobreposição de câmeras no domínio do WILDS pode ser intencional; fora dele exige revisão. O relatório não é uma avaliação oficial."),
+    "readiness_note": ("Public flag and box/event eligibility do not verify use rights or label/box accuracy.",
+                       "Marca pública e elegibilidade de caixa/evento não comprovam direitos de uso nem precisão de rótulos e caixas."),
+}
+
+
+def _numeric(value, locale, fraction=False):
+    if value is None:
+        return "—"
+    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError("Invalid numeric metadata aggregate")
+    if fraction:
+        if value > 1:
+            raise ValueError("Invalid metadata fraction")
+        result = f"{value*100:.1f}%"
+        return result.replace(".",",") if locale=="pt-BR" else result
+    if type(value) is not int:
+        raise ValueError("Expected integer metadata count")
+    result = f"{value:,}"
+    return result.replace(",",".") if locale=="pt-BR" else result
+
+
+def render_metadata_report(report, command, locale="en"):
+    if command not in FORMATS or locale not in ("en","pt-BR") or report.get("schema_version")!=1:
+        raise ValueError("Unsupported metadata report format or locale")
+    if report.get("dataset_format",report.get("dataset")) != FORMATS[command][0]:
+        raise ValueError("Metadata report type mismatch")
+    t=lambda key: escape(T[key][locale=="pt-BR"])
+    n=lambda value, fraction=False: _numeric(value,locale,fraction)
+    def cards(mapping, fields):
+        return '<dl class="cards">'+''.join(
+            f'<div class="card"><dt>{t(k)}</dt><dd>{n(mapping[k],k.endswith("_fraction"))}</dd></div>'
+            for k in fields if k in mapping)+'</dl>'
+    def table(headers, rows):
+        if not rows:
+            return ""
+        return ('<div class="table-wrap" tabindex="0"><table><thead><tr>'+
+                ''.join('<th scope="col">'+t(x)+'</th>' for x in headers)+
+                '</tr></thead><tbody>'+''.join('<tr><th scope="row">'+row[0]+'</th>'+
+                ''.join('<td>'+value+'</td>' for value in row[1:])+'</tr>' for row in rows)+
+                '</tbody></table></div>')
+    def indicators(mapping,fields):
+        return table(("indicator","count"),[(t(k),n(mapping[k],k.endswith("_fraction"))) for k in fields if k in mapping])
+    def section(key, body):
+        return f'<section class="model" id="{key}"><h2>{t(key)}</h2>{body}</section>'
+    counts=report.get("counts",{})
+    sections=[]
+    if command=="coco-camtrap":
+        sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="camtrap-dp":
+        ready=report.get("image_readiness",{})
+        sections.append(section("overview",cards(counts,("media","deployments","location_ids","camera_device_ids","event_ids"))+
+            f'<p class="muted">{t("readiness_note")}</p>'+cards(ready,("declared_public","declared_nonpublic","public_single_animal_box_event_candidates"))))
+    else:
+        sections.append(section("overview",f'<p>{t("wilds_note")}</p>'))
+
+    plan=report.get("split_plan") if command!="iwildcam" else report
+    if plan is None:
+        sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
+    else:
+        summary=plan["split_summary"]
+        keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
+        record_key="image_records" if command=="coco-camtrap" else "images"
+        values=[summary.get(k,{}).get(record_key,0) for k in keys]
+        for v in values: n(v)
+        total=sum(values)
+        rows=[]
+        for key,value in zip(keys,values):
+            share=value/total if total else None
+            bar=f'<meter min="0" max="1" value="{share:.8f}" aria-label="{t(key)}: {n(share,True)}"></meter>' if share is not None else ""
+            rows.append((t(key),n(value),n(share,True)+bar))
+        content=table(("partition",record_key,"share"),rows)
+        if any(v==0 for v in values): content+=f'<p class="notice">{t("empty")}</p>'
+        fields=("cross_split_location_ids","cross_split_camera_device_ids","cross_split_sequence_ids",
+                "cross_split_reused_event_ids","cross_split_exact_file_references","cross_split_exact_media_references",
+                "image_records_in_cross_split_sequences") if command!="iwildcam" else (
+                "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
+                "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
+        content+=f'<h3>{t("overlap")}</h3><p class="muted">{t("split_note")}</p>'+indicators(plan,fields)
+        sections.append(section("split",content))
+    groups=report.get("location_device_components")
+    if groups is not None:
+        body=f'<p>{t("groups_note")}</p>'+cards(groups,("component_count","components_with_images","largest_component_images","largest_component_image_fraction"))
+        body+=indicators(groups,("largest_component_deployments","deployments_missing_location_or_device_id","components_with_incomplete_identity"))
+        if groups.get("split_plan") is not None:
+            body+=indicators(groups["split_plan"],("cross_split_components","images_in_cross_split_components"))
+        sections.append(section("groups",body))
+    support=report.get("annotation_support")
+    if support is not None:
+        scopes=("all_declared","image","sequence","unspecified")
+        rows=[]
+        for scope in scopes:
+            s=support["support_by_annotation_scope"][scope]
+            rows.append((t(scope),n(s["categories"]),n(s["image_record_support"]["category_unit_pairs"]),
+                         n(s["declared_sequence_support"]["category_unit_pairs"]),n(s["declared_location_support"]["category_unit_pairs"]),
+                         n(s["declared_sequence_support"]["categories_with_one_unit"]),n(s["declared_location_support"]["categories_with_one_unit"])))
+        body=f'<p>{t("support_note")}</p>'+table(("scope","categories","image_record_support","declared_sequence_support","declared_location_support","single_sequence","single_location"),rows)
+        body+=indicators(support,("records_with_sequence_labels_but_no_sequence_id","sequences_with_explicit_sequence_labels","sequences_with_different_sequence_label_sets_across_labeled_records"))
+        sections.append(section("support",body))
+        if support.get("split_coverage") is not None:
+            rows=[]
+            for scope in scopes:
+                for split in ("train","validation","test"):
+                    s=support["split_coverage"][scope][split]
+                    rows.append((t(scope)+" · "+t(split),n(s["categories"]),n(s["categories_absent_from_train_in_same_scope"])))
+            sections.append(section("coverage",f'<p>{t("coverage_note")}</p>'+table(("scope","categories","categories_absent_from_train_in_same_scope"),rows)))
+    detail=indicators(counts,("images_without_location","images_without_sequence","deployments_without_location_id",
+        "deployments_without_camera_id","observations_without_event_id","repeated_file_references","repeated_media_references",
+        "images_without_annotations","images_with_multiple_category_ids","images_with_sequence_level_annotations",
+        "images_with_unspecified_annotation_scope","media_outside_deployment","media_observations_outside_event"))
+    if report.get("sequence_diagnostics") is not None:
+        detail+=indicators(report["sequence_diagnostics"],("multiple_locations","duplicate_frame_ordinals","declared_count_differs_from_records","out_of_range_ordinals"))
+    if report.get("complete_sequence_ordinal_conventions") is not None:
+        detail+=f'<p>{t("ordinal_note")}</p>'+indicators(report["complete_sequence_ordinal_conventions"],("complete_zero_based","complete_one_based","complete_neither","not_comparable"))
+    if detail: sections.append(section("details",detail))
+    # Static HTML, no external resources, untrusted arbitrary strings never rendered.
+    extra="table{min-width:0}th,td{white-space:normal}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:75px;max-width:220px;height:13px;accent-color:#145e50}#support table{min-width:760px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
+    return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
+            '<title>Finder · '+t("title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
+            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("title")+'</h1><p>'+t("intro")+'</p></header>'
+            '<aside class="notice" role="note">'+t("limit")+'</aside>'+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
+
+
+def write_metadata_report(report, command, output, locale="en"):
+    path=Path(output)/"report.html"
+    path.write_text(render_metadata_report(report,command,locale),encoding="utf-8")
+    return path
+
+
+def load_completed_metadata(directory):
+    """Verify a completed run before re-rendering; only fixed artifact names."""
+    directory=Path(directory)
+    def bounded(name):
+        path=directory/name
+        if path.is_symlink():
+            raise ValueError("Symlinked run artifact is not supported")
+        with path.open("rb") as handle:
+            raw=handle.read(16*1024**2+1)
+        if len(raw)>16*1024**2:
+            raise ValueError("Metadata report artifact too large")
+        return raw
+    record=json.loads(bounded("run.json"))
+    config=record.get("config")
+    if record.get("schema_version")!=1 or record.get("status")!="FINISHED" or not isinstance(config,dict) or config.get("command") not in FORMATS:
+        raise ValueError("A FINISHED supported metadata run is required")
+    if stable_digest(config)!=record.get("config_sha256"):
+        raise ValueError("Metadata config integrity check failed")
+    uuid.UUID(record["run_id"])
+    command=config["command"]
+    name=FORMATS[command][1]
+    raw=bounded(name)
+    expected=record.get("artifacts",{}).get(name,{})
+    if len(raw)!=expected.get("size_bytes") or hashlib.sha256(raw).hexdigest()!=expected.get("sha256"):
+        raise ValueError("Metadata report integrity check failed")
+    report=json.loads(raw)
+    if command!="iwildcam" and report.get("source_sha256")!=record.get("metadata_source_sha256"):
+        raise ValueError("Metadata source digest record mismatch")
+    return record,report

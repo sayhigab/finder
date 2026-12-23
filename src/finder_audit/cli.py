@@ -64,6 +64,11 @@ def main(argv=None):
     render=subs.add_parser("render-report",help="Re-render a finished audit without loading a model")
     render.add_argument("--run",required=True,type=Path,help="Existing finished audit/demo directory")
     render.add_argument("--output",required=True,type=Path)
+    mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
+    mrender.add_argument("--run",required=True,type=Path)
+    mrender.add_argument("--output",required=True,type=Path)
+    for sub in (wilds,cct,camtrap,mrender):
+        sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
                          help="Offline HTML language; JSON keys are unchanged")
@@ -98,6 +103,21 @@ def main(argv=None):
             record["visual_review"]=write_visual_review(args.run,args.manifest,args.output,
                 locale=args.locale,offset=args.offset,limit=args.limit,previous=args.previous_review)
         print(f"Private visual review: {args.output/'visual_review.html'}")
+        return
+    if args.command=="render-metadata-report":
+        from .metadata_report import load_completed_metadata,write_metadata_report,FORMATS
+        source=args.run.resolve()
+        if source in args.output.resolve().parents:
+            p.error("Choose an output outside the original metadata audit")
+        original,result=load_completed_metadata(source)
+        command=original["config"]["command"]
+        config={"command":"render-metadata-report","source_run_id":original["run_id"],
+                "source_config_sha256":original["config_sha256"],
+                "source_metadata_report_sha256":original["artifacts"][FORMATS[command][1]]["sha256"],
+                "report_locale":args.report_locale}
+        with record_run(args.output,config):
+            write_metadata_report(result,command,args.output,args.report_locale)
+        print(f"Metadata report: {args.output/'report.html'}")
         return
     if args.command=="render-report":
         source=args.run.resolve()
@@ -146,6 +166,8 @@ def main(argv=None):
         if args.exclude_region:
             config["exclude_regions"]=args.exclude_region
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap"):
+        config["report_locale"]=args.report_locale
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
@@ -161,8 +183,14 @@ def main(argv=None):
         elif args.command=="iwildcam":
             from .iwildcam import audit_iwildcam_metadata
             result=audit_iwildcam_metadata(args.metadata)
+            if file_sha256(args.metadata)!=record["manifest_sha256"]:
+                raise ValueError("iWildCam metadata changed during audit")
+            record["manifest_scope"]="Local iWildCam metadata; no image bytes"
             (args.output/"iwildcam.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata audit: {args.output/'iwildcam.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="coco-camtrap":
             from .coco_camtrap import audit_coco_camtrap
@@ -172,7 +200,10 @@ def main(argv=None):
             record["metadata_source_sha256"]=result["source_sha256"]
             record["manifest_scope"]="Local CCT metadata; no image bytes"
             (args.output/"coco_camtrap.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="camtrap-dp":
             from .camtrap_dp import audit_camtrap_dp
@@ -182,7 +213,10 @@ def main(argv=None):
             record["metadata_source_sha256"]=result["source_sha256"]
             record["manifest_scope"]="Local package descriptor; separate metadata resource digests; no image bytes."
             (args.output/"camtrap_dp.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'camtrap_dp.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="import-camtrap-dp":
             from .camtrap_import import import_camtrap_dp
