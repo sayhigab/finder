@@ -1,12 +1,13 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "finder-vision-audit"
 version = "0.1.0a2"
 description = "Local shortcut-learning and split leakage audits for image classifiers"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "Pillow>=10"]
 [project.urls]
@@ -15,7 +16,8 @@ Issues = "https://github.com/sayhigab/finder/issues"
 [project.optional-dependencies]
 demo = ["scikit-learn>=1.3"]
 onnx = ["onnxruntime>=1.17,<2"]
-torch = ["torch>=2.1,<3"]
+torch = ["torch>=2.1,<2.16"]
+torch-export = ["torch>=2.6,<3"]
 [project.scripts]
 finder-audit = "finder_audit.cli:main"
 [tool.setuptools.packages.find]

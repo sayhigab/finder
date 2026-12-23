@@ -17,6 +17,20 @@ def has_dep(name):
     return importlib.util.find_spec(name) is not None
 
 
+def has_torchscript():
+    if not has_dep("torch"):
+        return False
+    import torch
+    return callable(getattr(torch.jit, "load", None)) and callable(getattr(torch.jit, "trace", None))
+
+
+def has_torch_export():
+    if not has_dep("torch"):
+        return False
+    import torch
+    return hasattr(torch, "export") and callable(getattr(torch.export, "load", None))
+
+
 def fixture(folder):
     from examples.local_model_demo import write_fixture
     return write_fixture(folder)
@@ -33,7 +47,8 @@ class RuntimeTests(unittest.TestCase):
     def run_backend(self, folder, flag, path, backend):
         manifest, config = folder / "manifest.csv", folder / "model.json"
         output = folder / "run"
-        cli("audit", "--manifest", manifest, flag, path, "--model-config", config, "--output", output)
+        result_cli = cli("audit", "--manifest", manifest, flag, path, "--model-config", config, "--output", output, check=False)
+        self.assertEqual(result_cli.returncode, 0, result_cli.stderr)
         result = json.loads((output / "audit.json").read_text())["custom_model"]
         self.assertEqual(result["n_test"], 2)
         self.assertEqual(result["metrics"]["all_test"]["original"]["accuracy"], 1.0)
@@ -48,14 +63,34 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn(str(folder), (output / "run.json").read_text())
         self.assertTrue((output / "report.html").is_file())
 
-    @unittest.skipUnless(has_dep("torch"), "torch extra not installed")
+    @unittest.skipUnless(has_torchscript(), "legacy TorchScript APIs unavailable")
     def test_torchscript_cli_real_model(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d) / "fixture"
-            subprocess.run([sys.executable, "examples/local_model_demo.py",
-                            "--backend", "torchscript", "--output", str(folder)],
-                           cwd=ROOT, check=True, capture_output=True)
+            result = subprocess.run([sys.executable, "examples/local_model_demo.py",
+                                     "--backend", "torchscript", "--output", str(folder)],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
             self.run_backend(folder, "--torchscript-model", folder/"classifier.pt", "torchscript")
+
+    @unittest.skipUnless(has_torch_export(), "torch.export unavailable")
+    def test_torch_export_cli_real_model(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "fixture"
+            result = subprocess.run([sys.executable, "examples/local_model_demo.py",
+                                     "--backend", "torch_export", "--output", str(folder)],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.run_backend(folder, "--torch-export-model", folder/"classifier.pt2", "torch_export")
+
+    @unittest.skipUnless(has_dep("torch") and not has_torchscript(), "legacy JIT exists or torch not installed")
+    def test_removed_torchscript_has_actionable_error(self):
+        from finder_audit.model_adapters import ModelConfig, torchscript_predictor
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            _, config = fixture(folder)
+            with self.assertRaisesRegex(RuntimeError, "PyTorch <2.16"):
+                torchscript_predictor(folder/"missing.pt", ModelConfig.load(config))
 
     @unittest.skipUnless(has_dep("onnx") and has_dep("onnxruntime"), "ONNX runtime/test builder not installed")
     def test_onnx_cli_real_model(self):

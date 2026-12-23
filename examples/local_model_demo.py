@@ -29,15 +29,23 @@ def write_fixture(folder):
 
 
 def export_model(folder, backend):
-    if backend == "torchscript":
+    if backend in ("torchscript", "torch_export"):
         import torch
 
         class RedBlue(torch.nn.Module):
             def forward(self, x):
                 return x.mean(dim=(2, 3))[:, [0, 2]]
 
-        path = folder / "classifier.pt"
-        torch.jit.trace(RedBlue().eval(), torch.zeros(1, 3, 4, 6)).save(str(path))
+        model = RedBlue().eval()
+        example = torch.zeros(1, 3, 4, 6)
+        if backend == "torchscript":
+            if not callable(getattr(torch.jit, "trace", None)):
+                raise RuntimeError("TorchScript requires PyTorch <2.16; choose --backend torch_export")
+            path = folder / "classifier.pt"
+            torch.jit.trace(model, example).save(str(path))
+        else:
+            path = folder / "classifier.pt2"
+            torch.export.save(torch.export.export(model, (example,)), str(path))
     elif backend == "onnx":
         import onnx
         from onnx import TensorProto, helper
@@ -59,7 +67,7 @@ def export_model(folder, backend):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=("onnx", "torchscript"), required=True)
+    parser.add_argument("--backend", choices=("onnx", "torchscript", "torch_export"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=False)

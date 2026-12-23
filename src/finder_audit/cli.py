@@ -16,7 +16,8 @@ def main(argv=None):
     source=run.add_mutually_exclusive_group(required=True)
     source.add_argument("--predictor",help="Trusted importable module:function")
     source.add_argument("--onnx-model",type=Path,help="Trusted local ONNX file, CPU inference")
-    source.add_argument("--torchscript-model",type=Path,help="Trusted local TorchScript file, CPU inference")
+    source.add_argument("--torchscript-model",type=Path,help="Trusted legacy TorchScript file, CPU inference (PyTorch <2.16)")
+    source.add_argument("--torch-export-model",type=Path,help="Trusted local torch.export .pt2 file, CPU inference")
     run.add_argument("--model-config",type=Path,help="Required JSON config for built-in model adapters")
     run.add_argument("--model-artifact",type=Path,help="Optional local model file to hash for run provenance")
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
@@ -58,8 +59,8 @@ def main(argv=None):
         else:
             if not args.model_config: p.error("Built-in model adapters require --model-config")
             if args.model_artifact: p.error("Built-in model adapters hash their model directly; omit --model-artifact")
-            args.model_artifact=args.onnx_model or args.torchscript_model
-            config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript",
+            args.model_artifact=args.onnx_model or args.torchscript_model or args.torch_export_model
+            config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript" if args.torchscript_model else "torch_export",
                            "model_config_sha256":file_sha256(args.model_config)})
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"scan",None))),
@@ -94,11 +95,12 @@ def main(argv=None):
                 try: source_file=inspect.getsourcefile(predict)
                 except TypeError: source_file=None
             else:
-                from .model_adapters import ModelConfig,onnx_predictor,torchscript_predictor
+                from .model_adapters import ModelConfig,onnx_predictor,torchscript_predictor,torch_export_predictor
                 model_config=ModelConfig.load(args.model_config)
                 if any(sample.label not in model_config.labels for sample in samples):
                     raise ValueError("Manifest contains labels absent from model config")
-                factory=onnx_predictor if args.onnx_model else torchscript_predictor
+                factory={"onnx":onnx_predictor,"torchscript":torchscript_predictor,
+                         "torch_export":torch_export_predictor}[config["predictor_backend"]]
                 predict=factory(args.model_artifact,model_config)
                 source_file=inspect.getsourcefile(factory)
                 record["model_provenance"]="Local model file and model config checksums; external weights, training history and preprocessing correctness are not established."

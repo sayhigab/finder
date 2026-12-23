@@ -121,6 +121,8 @@ def torchscript_predictor(model_path, config):
         import torch
     except ImportError as error:
         raise RuntimeError('Install the TorchScript extra: pip install "finder-vision-audit[torch]"') from error
+    if not callable(getattr(torch.jit, "load", None)):
+        raise RuntimeError("TorchScript requires PyTorch <2.16; use ONNX or --torch-export-model for current PyTorch")
     model = torch.jit.load(str(model_path), map_location="cpu").eval()
 
     def predict(image):
@@ -129,4 +131,29 @@ def torchscript_predictor(model_path, config):
         if not isinstance(output, torch.Tensor) or not output.is_floating_point():
             raise ValueError("TorchScript adapter expects one floating-point tensor output")
         return config.decode(output.detach().cpu().double().numpy())
+    return predict
+
+
+def torch_export_predictor(model_path, config):
+    """Load a trusted local torch.export ExportedProgram (.pt2) on CPU."""
+    try:
+        import torch
+    except ImportError as error:
+        raise RuntimeError('Install the torch-export extra: pip install "finder-vision-audit[torch-export]"') from error
+    program = torch.export.load(str(model_path))
+    # ExportedProgram.module() is already exported in the author's chosen
+    # inference/training mode. Do not override mode or silently move GPU weights.
+    model = program.module()
+    if any(t.device.type != "cpu" for t in list(model.parameters()) + list(model.buffers())):
+        raise ValueError("Export the model on CPU before auditing it")
+    if any(t.device.type != "cpu" for t in program.constants.values() if isinstance(t, torch.Tensor)):
+        raise ValueError("Exported model contains non-CPU tensor constants")
+
+    def predict(image):
+        with torch.inference_mode():
+            output = model(torch.from_numpy(config.preprocess(image)))
+        if (not isinstance(output, torch.Tensor) or not output.is_floating_point()
+                or output.device.type != "cpu"):
+            raise ValueError("torch.export adapter expects one floating-point CPU tensor output")
+        return config.decode(output.detach().double().numpy())
     return predict
