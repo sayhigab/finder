@@ -4,8 +4,8 @@
 
 O Finder verifica um JSON local no [formato COCO Camera Traps](https://lila.science/coco-camera-traps)
 sem abrir fotos ou executar modelos. É uma verificação limitada de
-metadados, não uma validação completa do padrão COCO nem uma importação
-de imagens.
+metadados, não uma validação completa do padrão COCO. A importação
+local revisada é uma etapa separada, explicada abaixo.
 
 ```sh
 finder-audit coco-camtrap --metadata runs/local/annotations.json --output runs/cct-preflight
@@ -99,3 +99,52 @@ com caixas dentro dos limites, inclusive os que têm escopo explícito por
 imagem. Escopos ausentes e por sequência não viram rótulos por imagem.
 A geometria não confirma o conteúdo das fotos, a qualidade dos rótulos
 nem a autorização de uso.
+
+## Importe um subconjunto local revisado
+
+Use esta etapa apenas depois de confirmar que as fotos selecionadas
+podem ser processadas, contêm animais (não pessoas) e correspondem à
+categoria e à caixa de origem. Mantenha a base, o plano de divisão,
+o CSV de revisão e as imagens em local privado. Além do plano completo
+de divisão apresentado acima, prepare um CSV **revisado** com exatamente
+estas colunas (IDs e caminhos ilustrativos):
+
+```csv
+image_id,image,category_id
+sua-imagem-1,local/uma.jpg,3
+sua-imagem-3,local/tres.png,3
+```
+
+O caminho é relativo à pasta de imagens que você informou, não ao
+campo `file_name` dos metadados. O ID da categoria precisa coincidir
+com a única anotação. A confirmação não autoriza acessar fotos sem
+revisão ou sem permissão de uso.
+
+```sh
+finder-audit import-coco-camtrap --metadata runs/local/annotations.json --split-plan runs/private-splits.csv --image-map runs/reviewed.csv --image-root runs/local/photos --reviewed-local-images --output runs/cct-import
+finder-audit scan --manifest runs/cct-import/dataset/manifest.csv --output runs/cct-scan
+```
+
+Esta versão inicial exige referência de arquivo única, local e sequência
+conhecidos, exatamente uma anotação explicitamente por imagem
+(`sequence_level_annotation: false`), categoria animal não vazia
+confirmada, geometria dentro dos limites e dimensões declaradas iguais
+às da foto decodificada. Sequências com local ambíguo são rejeitadas.
+O Finder não promove escopo não especificado nem inventa IDs, mesmo
+quando a descrição da base informa que ela é por imagem. Nomes comuns
+de categorias não animais são barrados, mas o sistema não reconhece
+pessoas nem confirma categorias por conta própria. Aceita JPEG e PNG
+de quadro único sem transformação de orientação EXIF; não MPO ou vídeo.
+Caminhos externos, links simbólicos, referências duplicadas, CSVs
+malformados e seleções sem imagem de teste são rejeitados. Limites:
+10 mil imagens, 64 MiB por arquivo, 40 milhões de pixels por foto e
+2 GiB no total.
+
+O manifesto privado usa nomes substitutos estáveis para local e sequência.
+As caixas são arredondadas para fora até as bordas de pixels inteiros,
+sem recorte. Os arquivos são copiados byte por byte, inclusive metadados
+embutidos. Não publique fotos ou manifesto. O conjunto só é disponibilizado
+se toda a seleção passar. `coco_import.json` e `run.json` registram hashes
+e contagens agregadas de duplicatas por bytes e grupos compartilhados
+entre partições. A divisão fornecida é preservada, sem correção
+silenciosa. Execute `scan` antes de auditar o modelo.

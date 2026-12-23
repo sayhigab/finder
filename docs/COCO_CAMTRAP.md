@@ -4,7 +4,7 @@
 
 Finder can inspect a local [COCO Camera Traps JSON](https://lila.science/coco-camera-traps)
 without a model or photographs. This is a limited metadata check, not full
-COCO schema validation or image manifest import.
+COCO schema validation. A separate reviewed local import is described below.
 
 ```sh
 finder-audit coco-camtrap --metadata runs/local/annotations.json --output runs/cct-preflight
@@ -96,3 +96,51 @@ fully bounded boxes are counted separately from those also carrying an
 explicit image-level flag. Unspecified and sequence labels are never
 promoted to image-level labels. These are geometry diagnostics, not a
 verified image manifest, permission audit or guarantee of valid labels.
+
+## Import a reviewed local subset
+
+Use this only after confirming that the selected photos may be processed,
+contain animals rather than people, and match the source category and
+box. Keep the private source metadata, plan, map and image root local.
+Supply a full image-level split plan as above and a **reviewed** CSV
+with exactly these columns (example IDs and paths are illustrative):
+
+```csv
+image_id,image,category_id
+your-image-1,local/one.jpg,3
+your-image-3,local/three.png,3
+```
+
+The mapped path is relative to the explicitly supplied image root, not
+the metadata's `file_name`. The category ID must match the single
+annotation. The acknowledgement does not authorize access to images
+that you have not reviewed or have no permission to process.
+
+```sh
+finder-audit import-coco-camtrap --metadata runs/local/annotations.json --split-plan runs/private-splits.csv --image-map runs/reviewed.csv --image-root runs/local/photos --reviewed-local-images --output runs/cct-import
+finder-audit scan --manifest runs/cct-import/dataset/manifest.csv --output runs/cct-scan
+```
+
+This initial importer requires a unique file reference, known location
+and sequence, exactly one explicitly image-level annotation
+(`sequence_level_annotation: false`), a confirmed nonempty animal
+category, finite bounded geometry, and declared dimensions matching the
+actual decoded image. Sequences with ambiguous location are rejected.
+It never upgrades unspecified scope or infers missing identity, even
+when a publisher describes the dataset as image-level. It rejects
+known non-animal category names but cannot independently recognize
+humans or confirm the category. It supports single-frame JPEG and PNG
+with no EXIF orientation transform, not MPO or video. Paths outside the
+root, symlinks, duplicate bindings, malformed maps and selections
+without a test image are rejected. Maximum: 10,000 selected images,
+64 MiB each, 40 million pixels each, 2 GiB total.
+
+The private manifest uses stable aliases for location and sequence.
+Boxes are expanded to enclosing whole pixel edges; no clipping.
+Original bytes, including embedded metadata, are copied unchanged.
+Don't share or commit the copied photos or manifest. Output is staged
+until every selected row validates; failures leave no usable partial
+dataset. `coco_import.json` and `run.json` include fingerprints and
+aggregate counts, including byte duplicates and cross-split group
+overlap. The import preserves the supplied split rather than silently
+repairing it. Run `scan` before an audit.
