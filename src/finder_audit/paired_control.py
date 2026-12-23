@@ -53,7 +53,13 @@ def matched_control(rows, seed=42):
                "bootstrap_95": None}
     if len(group_means) >= 5:
         rng = np.random.default_rng(seed)
-        replicates = group_means[rng.integers(0, len(group_means), (2000, len(group_means)))].mean(axis=1)
+        # Bound resample blocks so many groups do not require a massive matrix.
+        replicates = np.empty(2000, dtype=float)
+        block = max(1, min(2000, 1_000_000 // len(group_means)))
+        for offset in range(0, 2000, block):
+            stop = min(offset+block, 2000)
+            draw = rng.integers(0, len(group_means), (stop-offset, len(group_means)))
+            replicates[offset:stop] = group_means[draw].mean(axis=1)
         cluster["bootstrap_95"] = [float(x) for x in np.quantile(replicates, [.025, .975])]
     result["camera_cluster"] = cluster
     return result
