@@ -1,6 +1,7 @@
 <div align="center">
   <img src="docs/assets/finder.svg" alt="Finder: a magnifying lens over a camera trap frame" width="240" />
   <h1>Finder</h1>
+  <p><strong>English</strong> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
   <p><strong>Find what a vision model actually relies on.</strong></p>
   <p>Local, reproducible shortcut-learning and data leakage audits for image classifiers.</p>
   <a href="LICENSE">MIT license</a> · <a href="docs/METHODOLOGY.md">Methodology</a> · <a href="experiments/REAL_PILOT.md">Real-world pilot</a> · <a href="CONTRIBUTING.md">Contribute</a>

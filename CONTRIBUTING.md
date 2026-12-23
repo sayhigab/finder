@@ -12,3 +12,7 @@ Please include a test for behavioral changes. Do not commit private datasets, cr
 ## Community conduct
 
 Be respectful, constructive and transparent about evidence. Harassment, discrimination and personal attacks are not acceptable. Report problems to maintainers through GitHub's appropriate reporting channels.
+
+## README translations
+
+English (`README.md`) is the canonical source. Update the nine translated READMEs when substantive features, metrics, caveats or instructions change. Keep the language navigation, relative links and executable examples synchronized; the documentation tests check links and code blocks, but not linguistic accuracy. Detailed linked documentation and the benchmark graphic are currently in English.
