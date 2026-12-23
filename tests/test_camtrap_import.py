@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from PIL import Image
 from finder_audit.camtrap_import import import_camtrap_dp
-from finder_audit.camtrap_dp import PROFILE_ROOT
+from finder_audit.camtrap_dp import PROFILE_ROOT, GBIF_PROFILE, GBIF_SCHEMA_ROOT
 from finder_audit.core import load_manifest
 from test_camtrap_dp import csv_write, deployment, media, obs
 
@@ -63,6 +63,29 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(result["manifest_sha256"],hashlib.sha256(manifest.read_bytes()).hexdigest())
         with self.assertRaisesRegex(ValueError,"fresh"):
             self.convert()
+
+    def test_gbif_explicit_local_import_keeps_same_candidate_gates(self):
+        descriptor=json.loads(self.package.read_text())
+        descriptor["profile"]=GBIF_PROFILE
+        for resource in descriptor["resources"]:
+            resource["schema"]="http://"+GBIF_SCHEMA_ROOT+resource["name"]+".json"
+        self.package.write_text(json.dumps(descriptor))
+        self.media[1]["filePublic"]="false"
+        self.write()
+        with self.assertRaisesRegex(ValueError,"candidate"):
+            self.convert()
+        self.assertFalse((self.out/"dataset").exists())
+        self.media[1]["filePublic"]="true"
+        self.observations[1]["eventID"]=""
+        self.write()
+        with self.assertRaisesRegex(ValueError,"candidate"):
+            self.convert()
+        self.observations[1]["eventID"]="e2"
+        self.write()
+        result=self.convert()
+        self.assertEqual((result["profile_family"],result["profile_version"]),("gbif","1.0"))
+        self.assertEqual(result["selected_images"],2)
+        self.assertEqual(result["source_sha256"]["datapackage"],hashlib.sha256(self.package.read_bytes()).hexdigest())
 
     def test_rejects_unsafe_unknown_duplicate_and_no_test_maps(self):
         original=self.bindings.copy()

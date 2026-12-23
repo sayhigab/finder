@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from finder_audit.camtrap_dp import audit_camtrap_dp, PROFILE_ROOT
+from finder_audit.camtrap_dp import audit_camtrap_dp, PROFILE_ROOT, GBIF_PROFILE, GBIF_SCHEMA_ROOT
 
 
 START = "2020-01-01T00:00:00Z"
@@ -75,6 +75,59 @@ class CamtrapDPTests(unittest.TestCase):
             self.assertNotIn(private,payload)
         self.assertEqual(result["source_sha256"]["media"],
                          hashlib.sha256((self.root/"media.csv").read_bytes()).hexdigest())
+
+    def use_gbif_profile(self):
+        self.data["profile"]=GBIF_PROFILE
+        for resource in self.data["resources"][:3]:
+            resource["schema"]="http://"+GBIF_SCHEMA_ROOT+resource["name"]+".json"
+        self.package.write_text(json.dumps(self.data))
+
+    def test_gbif_alias_is_offline_and_preserves_preflight_semantics(self):
+        tdwg=audit_camtrap_dp(self.package)
+        self.assertEqual(tdwg["profile_family"],"tdwg")
+        self.use_gbif_profile()
+        # Both exact HTTP and HTTPS identifiers are recognized, not fetched.
+        self.data["resources"][0]["schema"]="https://"+GBIF_SCHEMA_ROOT+"deployments.json"
+        self.package.write_text(json.dumps(self.data))
+        with patch("urllib.request.urlopen",side_effect=AssertionError("No network")):
+            result=audit_camtrap_dp(self.package)
+        self.assertEqual((result["profile_family"],result["profile_version"]),("gbif","1.0"))
+        for key in ("counts","box_rows","image_readiness","observation_types"):
+            self.assertEqual(result[key],tdwg[key])
+        self.assertEqual(result["source_sha256"]["datapackage"],hashlib.sha256(self.package.read_bytes()).hexdigest())
+        self.assertNotEqual(tdwg["source_sha256"]["datapackage"],result["source_sha256"]["datapackage"])
+
+    def test_gbif_refuses_mixed_unknown_or_remote_resources(self):
+        self.use_gbif_profile()
+        resource=self.data["resources"][1]
+        known=resource["schema"]
+        for wrong in (PROFILE_ROOT+"media-table-schema.json",
+                      known+"?redirect=true",known.replace("/1.0/","/1.1/"),
+                      known.replace("rs.gbif.org","example.invalid")):
+            resource["schema"]=wrong
+            self.package.write_text(json.dumps(self.data))
+            with self.assertRaisesRegex(ValueError,"unsupported schema"):
+                audit_camtrap_dp(self.package)
+        resource["schema"]=known
+        resource["path"]="https://example.invalid/media.csv"
+        self.package.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(ValueError,"local relative CSV"):
+            audit_camtrap_dp(self.package)
+
+    def test_gbif_missing_events_nonpublic_and_invalid_boxes_are_not_eligible(self):
+        self.use_gbif_profile()
+        for row in self.media:
+            row["filePublic"]="false"
+        for row in self.observations:
+            row["eventID"]=""
+        self.observations[0]["bboxX"]=""
+        self.observations[1]["bboxWidth"]="1.1"
+        self.write()
+        report=audit_camtrap_dp(self.package)
+        self.assertEqual(report["counts"]["observations_without_event_id"],2)
+        self.assertEqual(report["image_readiness"]["declared_nonpublic"],2)
+        self.assertEqual(report["image_readiness"]["public_single_animal_box_event_candidates"],0)
+        self.assertEqual(report["box_rows"],{"partial":1,"invalid":1})
 
     def test_event_level_is_not_propagated_and_human_event_blocks(self):
         self.observations.append(obs("human","d1",event="e1",level="event",kind="human"))
