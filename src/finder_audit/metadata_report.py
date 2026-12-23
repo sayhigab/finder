@@ -20,9 +20,6 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
     "title": ("Dataset metadata preflight", "Pré-verificação de metadados"),
-    "nav_overview": ("Overview", "Visão geral"), "nav_split": ("Splits", "Divisão"),
-    "nav_groups": ("Groups", "Grupos"), "nav_support": ("Categories", "Classes"),
-    "nav_coverage": ("Coverage", "Cobertura"), "nav_details": ("Details", "Detalhes"),
     "intro": ("Inspect declared records, annotation support and split integrity before evaluating a model.",
               "Confira os registros declarados, suporte das anotações e integridade das divisões antes de avaliar um modelo."),
     "limit": ("Metadata only. No images inspected, no classifier loaded, no independence or accuracy certified. Counts do not establish image availability or permission.",
@@ -237,13 +234,13 @@ def render_metadata_report(report, command, locale="en"):
         detail+=f'<p>{t("ordinal_note")}</p>'+indicators(report["complete_sequence_ordinal_conventions"],("complete_zero_based","complete_one_based","complete_neither","not_comparable"))
     if detail: sections.append(section("details",detail))
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
-    extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:var(--accent-deep)}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
-    nav="<nav>"+"".join(f'<a href="#{key}">{t("nav_"+key)}</a>' for key in anchors)+"</nav>"
+    extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
+    nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
             '<title>Finder · '+t("title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
-            '<header><h1>'+t("title")+'</h1><p>'+t("intro")+'</p><p class="report-kind">Finder · '+FORMATS[command][0]+'</p></header>'
+            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("title")+'</h1><p>'+t("intro")+'</p></header>'
             '<aside class="notice" role="note">'+t("limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 

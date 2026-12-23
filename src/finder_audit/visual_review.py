@@ -14,7 +14,6 @@ from .core import load_manifest
 from .dataset_scan import candidate_fields
 from .provenance import file_sha256, ordered_image_digest, stable_digest
 from .review import DECISIONS
-from .design import TOKENS
 
 MAX_ROWS = 5000
 MAX_PAGE = 100
@@ -159,49 +158,24 @@ def _thumbnail(path):
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
-CSS = TOKENS + """
-main{max-width:1060px;margin:auto;padding:var(--space-6) var(--space-5) var(--space-7)}
-header{border-top:4px solid var(--accent-deep);padding:var(--space-3) 0 var(--space-4)}
-h1{font-size:clamp(2rem,4.7vw,3rem);margin:var(--space-3) 0 var(--space-2)}
-.private{font-weight:700;color:var(--gold);font-size:.87rem}
-.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding:var(--space-3) 0;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
-button{background:var(--accent);border:1px solid var(--accent);border-radius:6px;min-height:44px;padding:var(--space-3) var(--space-4);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:var(--accent-deep)}
-.progress{display:flex;align-items:center;flex:1;gap:var(--space-2);font-size:.9rem;min-width:180px}
-.progress strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.progress meter{accent-color:var(--accent);width:100%;max-width:152px;min-width:54px;height:12px}
-.toolbar .muted{flex-basis:100%;margin:0;font-size:.85rem}
-.card{border-top:1px solid var(--line);margin:var(--space-5) 0;padding:var(--space-5) 0}
-.card h2{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0 0 var(--space-3)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3)}
-figure{margin:0;min-width:0}
-img{display:block;width:100%;height:clamp(160px,35vw,360px);object-fit:contain;background:var(--image-stage);border:1px solid var(--image-stage);border-radius:6px}
-figcaption{margin-top:var(--space-2);font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
-.measure{display:flex;gap:var(--space-2) var(--space-4);flex-wrap:wrap;font-size:.9rem;margin:var(--space-3) 0}
-.measure span{color:var(--muted);font-variant-numeric:tabular-nums}
-.decision{display:flex;align-items:center;gap:var(--space-3);background:var(--wash);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
-label{font-weight:700;flex:0 0 auto}
-select{font:inherit;min-height:44px;padding:var(--space-2);border:1px solid var(--muted);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%;min-width:180px}
-[role=alert]{background:var(--warn-bg);color:var(--gold);border:1px solid var(--warn-line);border-radius:var(--radius);padding:var(--space-3)}
-@media(max-width:600px){
- main{padding:var(--space-4)}
- .toolbar{gap:var(--space-2);position:static}.progress{flex-basis:100%}
- .card{padding:var(--space-4) 0;margin:var(--space-4) 0}
- .pair{gap:var(--space-2)}
- .decision{display:grid;gap:var(--space-2);padding:var(--space-3)}
- select{width:100%;min-width:0}
- img{height:clamp(150px,44vw,210px)}
-}
+CSS = """
+:root{color-scheme:light;--ink:#14252d;--muted:#52656d;--line:#d8e1e4;--teal:#116b66}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:24px}header{position:sticky;top:0;background:#f3f7f7ed;padding:12px 0;z-index:1;border-bottom:1px solid var(--line)}
+h1{margin:4px 0}p{line-height:1.5;margin:8px 0}.private{font-weight:700;color:#8b4e11;font-size:.85rem}.muted{color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{background:var(--teal);border:0;border-radius:8px;padding:12px 16px;color:white;font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #cc8900;outline-offset:3px}.card{background:white;border:1px solid var(--line);border-radius:12px;margin:18px 0;padding:18px}
+.card h2{font-size:1.1rem;margin:0 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;min-width:0}img{display:block;width:100%;height:300px;object-fit:contain;background:#18282f;border-radius:8px}
+figcaption{margin-top:6px;font-size:.9rem;color:var(--muted)}.measure{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;margin:12px 0}
+.measure span{background:#edf5f4;border-radius:5px;padding:5px 8px}label{font-weight:600}select{font:inherit;padding:8px;border:1px solid #8a9ca3;border-radius:6px;margin-left:8px;max-width:100%}
+@media(max-width:600px){main{padding:12px}header{position:static}.card{padding:12px}.pair{gap:6px}img{height:174px}select{margin:6px 0 0;width:100%}}
 """
 SCRIPT = r"""
 const state=JSON.parse(document.getElementById('queue').textContent);
 const selects=[...document.querySelectorAll('select[data-row]')];
 function refresh(){
-  const reviewed=state.rows.filter(r=>r[r.length-2]!=='unreviewed').length;
-  document.getElementById('progress').textContent=reviewed+' / '+state.rows.length;
-  const meter=document.getElementById('review-meter');
-  meter.max=Math.max(1,state.rows.length);
-  meter.value=reviewed;
+  document.getElementById('progress').textContent=state.rows.filter(r=>r[r.length-2]!=='unreviewed').length+' / '+state.rows.length;
 }
 for(const el of selects) el.addEventListener('change',()=>{
   state.rows[Number(el.dataset.row)][state.columns.length-2]=el.value;
@@ -240,7 +214,7 @@ def _render(columns, rows, samples, start, limit, text, locale, complete):
                           for d in ("unreviewed","duplicate","distinct","uncertain"))
         cards.append(f'<section class="card"><h2>{text["candidate"]} {i+1}</h2><div class="pair">{"".join(figs)}</div>'
                      f'<div class="measure" aria-label="{text["measurement"]}">{"".join(measure)}</div>'
-                     f'<div class="decision"><label for="row-{i}">{text["candidate"]} {i+1}: </label><select id="row-{i}" data-row="{i}">{options}</select></div></section>')
+                     f'<label for="row-{i}">{text["candidate"]} {i+1}: </label><select id="row-{i}" data-row="{i}">{options}</select></section>')
     payload = json.dumps({"columns":columns,"rows":rows},ensure_ascii=False).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     script_hash = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
     policy = f"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{script_hash}'; base-uri 'none'; form-action 'none'"
@@ -248,9 +222,9 @@ def _render(columns, rows, samples, start, limit, text, locale, complete):
     warning = f'<p role="alert">{text["limited"]}</p>' if not complete else ""
     return (f'<!doctype html><html lang="{locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta http-equiv="Content-Security-Policy" content="{policy}"><title>{text["title"]} · Finder</title><style>{CSS}</style>'
-            f'<main><header><h1>{text["title"]}</h1><p>{text["intro"]}</p><p class="private">{text["private"]}</p></header>'
-            f'<noscript><p>{text["noscript"]}</p></noscript>{warning}<div class="toolbar"><button id="download">{text["download"]}</button><div class="progress"><span>{text["progress"]}: <strong id="progress" role="status" aria-live="polite"></strong></span><meter id="review-meter" min="0" max="1" value="0" aria-label="{text["progress"]}"></meter></div>'
-            f'<p class="muted">{text["save"]}</p></div><p>{message}</p><p class="muted">{text["caption"]}</p>'
+            f'<main><header><div class="private">{text["private"]}</div><h1>{text["title"]}</h1><p>{text["intro"]}</p>'
+            f'<noscript><p>{text["noscript"]}</p></noscript>{warning}<div class="toolbar"><button id="download">{text["download"]}</button><span>{text["progress"]}: <strong id="progress"></strong></span></div>'
+            f'<p class="muted">{text["save"]}</p></header><p>{message}</p><p class="muted">{text["caption"]}</p>'
             f'{"".join(cards)}<p>{text["continue"]}</p></main><script type="application/json" id="queue">{payload}</script><script>{SCRIPT}</script></html>')
 
 
