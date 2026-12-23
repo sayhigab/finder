@@ -77,6 +77,8 @@ Después de la demostración, el adaptador de ejemplo incluido puede auditar el 
 
 ## Audita tu propio modelo (avanzado)
 
+[Audita un modelo ONNX o TorchScript local](docs/LOCAL_MODELS.md) (guía en inglés), sin escribir un adaptador Python.
+
 Crea un CSV en UTF-8 con rutas relativas al manifiesto.
 
 ```csv

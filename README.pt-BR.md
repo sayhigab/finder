@@ -77,6 +77,8 @@ Após a demonstração, o adaptador de exemplo incluído pode auditar o manifest
 
 ## Audite seu próprio modelo (avançado)
 
+[Audite um modelo local ONNX ou TorchScript](docs/LOCAL_MODELS.pt-BR.md) — sem precisar programar um adaptador Python.
+
 Crie um CSV em UTF-8 com caminhos relativos ao manifesto.
 
 ```csv
@@ -84,7 +86,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-Cada linha representa uma única imagem rotulada e uma caixa delimitadora (coordenadas em pixels, com limite superior exclusivo). Os grupos representam os locais das câmeras; as sequências representam eventos de captura independentes. Use um adaptador Python local, importável e **confiável**, cuja função retorne o rótulo e a confiança da predição.
+Cada linha representa uma única imagem rotulada e uma caixa delimitadora (coordenadas em pixels, com limite superior exclusivo). Os grupos representam os locais das câmeras; as sequências representam eventos de captura independentes. Para outros formatos de modelo ou pré-processamento, use um adaptador Python local, importável e **confiável**, cuja função retorne o rótulo e a confiança da predição.
 
 O exemplo abaixo define o contrato do adaptador; não é um modelo independente. Substitua o código de exemplo pela inferência do seu modelo treinado real; o adaptador precisa ser importável e confiável.
 

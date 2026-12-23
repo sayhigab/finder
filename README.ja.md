@@ -77,6 +77,8 @@ Start-Process .\runs\demo\report.html
 
 ## 自分のモデルを監査する（上級）
 
+[ローカルの ONNX または TorchScript モデルを監査する](docs/LOCAL_MODELS.md)（英語ガイド）。Python アダプター不要。
+
 マニフェストファイルからの相対パスを用いた UTF-8 の CSV を作成します。
 
 ```csv

@@ -10,6 +10,7 @@ features, measured evidence and future work.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
 - Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
+- Optional local ONNX and TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Ten localized READMEs and synthetic benchmark graphics.
 
 See [methodology](docs/METHODOLOGY.md) and [upstream design notes](docs/UPSTREAM_DESIGN.md)
@@ -26,7 +27,7 @@ for supported behavior and limits.
 - Independent larger camera-trap study without tuning on the existing held-out cameras.
 - Improve camera-cluster uncertainty with event-level resampling and support diagnostics.
 - Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
-- Optional local ONNX model adapter, local MLflow export, real WILDS metadata validation and richer visual evidence.
+- Local MLflow export, real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
 - Repeatable results on known disjoint camera groups.

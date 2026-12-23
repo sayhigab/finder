@@ -77,6 +77,8 @@ Une fois la démonstration terminée, l'adaptateur d'exemple inclus peut auditer
 
 ## Auditez votre propre modèle (avancé)
 
+[Auditer un modèle ONNX ou TorchScript local](docs/LOCAL_MODELS.md) (guide en anglais), sans écrire d’adaptateur Python.
+
 Créez un fichier CSV en UTF-8 contenant des chemins relatifs au manifeste.
 
 ```csv

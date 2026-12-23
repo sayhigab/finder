@@ -75,6 +75,8 @@ After the demo, the included example adapter can audit its generated manifest us
 
 ## Audit your own model (advanced)
 
+[Audit a local ONNX or TorchScript model](docs/LOCAL_MODELS.md) — no custom Python adapter required.
+
 Create a UTF-8 CSV with paths relative to the manifest.
 
 ```csv
@@ -82,7 +84,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-Each row represents a single labeled image and one bounding box (pixel coordinates, exclusive upper bound). Groups represent camera locations; sequences represent independent capture events. Use a **trusted** local, importable Python adapter whose function returns label and confidence.
+Each row represents a single labeled image and one bounding box (pixel coordinates, exclusive upper bound). Groups represent camera locations; sequences represent independent capture events. For other model formats or preprocessing, use a **trusted** local, importable Python adapter returning label and confidence.
 
 The example below is the adapter contract, not a standalone model. Replace the placeholder with inference for your actual trained model; the adapter must be importable and trusted.
 
