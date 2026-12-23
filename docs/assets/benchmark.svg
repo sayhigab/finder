@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="t"><title id="t">Observed classification accuracy, seen vs unseen cameras</title>
-<rect width="780" height="300" rx="14" fill="#102c2a"/><g fill="#f1f6ed" font-family="system-ui,sans-serif">
-<text x="28" y="34" font-size="19" font-weight="bold">Accuracy across camera groups</text><text x="28" y="58" font-size="13" fill="#b5d0c4">Measured scores • different experiments and sample sizes</text>
-<text x="28" y="91" font-size="13">Synthetic / raw pixels</text><text x="28" y="157" font-size="13">Synthetic / foreground</text><text x="28" y="223" font-size="13">Real / raw pixels</text>
-<rect x="250" y="78" width="420" height="18" rx="4" fill="#5bceac"/><text x="678" y="92" font-size="13">100%</text>
-<line x1="250" y1="111" x2="252" y2="111" stroke="#e6bc77" stroke-width="17"/><text x="262" y="116" font-size="13">0%</text>
-<rect x="250" y="144" width="420" height="18" rx="4" fill="#5bceac"/><text x="678" y="158" font-size="13">100%</text>
-<rect x="250" y="166" width="420" height="18" rx="4" fill="#e6bc77"/><text x="678" y="180" font-size="13">100%</text>
-<rect x="250" y="210" width="245" height="18" rx="4" fill="#5bceac"/><text x="505" y="224" font-size="13">58.3%</text>
-<rect x="250" y="232" width="210" height="18" rx="4" fill="#e6bc77"/><text x="470" y="246" font-size="13">50%</text>
-<rect x="28" y="269" width="12" height="12" rx="2" fill="#5bceac"/><text x="48" y="280" font-size="13">Seen cameras</text><rect x="178" y="269" width="12" height="12" rx="2" fill="#e6bc77"/><text x="198" y="280" font-size="13">Held-out cameras</text><text x="430" y="280" font-size="12" fill="#b5d0c4">Real pilot: weak classifier, not causal proof.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 350" role="img" aria-labelledby="title" xml:lang="en"><title id="title">Accuracy by camera group</title><rect width="980" height="350" rx="16" fill="#102c2a"/><g font-family="system-ui,Noto Sans,Noto Sans CJK SC,sans-serif">
+<text x="32" y="35" font-size="24" fill="#f1f6ed">Accuracy by camera group</text>
+<text x="32" y="61" font-size="15" fill="#b5d0c4">Measured results • separate experiments</text>
+<text x="32" y="104" font-size="16" fill="#f1f6ed">Synthetic: whole image</text>
+<rect x="365" y="83" width="460.0" height="19" rx="4" fill="#5bceac"/><text x="835.0" y="98" font-size="15" fill="#f1f6ed">100%</text>
+<rect x="365" y="107" width="2.0" height="19" rx="4" fill="#e6bc77"/><text x="377" y="122" font-size="15" fill="#f1f6ed">0%</text>
+<text x="32" y="174" font-size="16" fill="#f1f6ed">Synthetic: foreground</text>
+<rect x="365" y="153" width="460.0" height="19" rx="4" fill="#5bceac"/><text x="835.0" y="168" font-size="15" fill="#f1f6ed">100%</text>
+<rect x="365" y="177" width="460.0" height="19" rx="4" fill="#e6bc77"/><text x="835.0" y="192" font-size="15" fill="#f1f6ed">100%</text>
+<text x="32" y="244" font-size="16" fill="#f1f6ed">Real: whole image</text>
+<rect x="365" y="223" width="268.2" height="19" rx="4" fill="#5bceac"/><text x="643.1800000000001" y="238" font-size="15" fill="#f1f6ed">58.3%</text>
+<rect x="365" y="247" width="230.0" height="19" rx="4" fill="#e6bc77"/><text x="605.0" y="262" font-size="15" fill="#f1f6ed">50%</text>
+<rect x="32" y="296" width="14" height="14" rx="2" fill="#5bceac"/>
+<text x="54" y="308" font-size="16" fill="#f1f6ed">Familiar cameras</text>
+<rect x="360" y="296" width="14" height="14" rx="2" fill="#e6bc77"/>
+<text x="382" y="308" font-size="16" fill="#f1f6ed">New cameras</text>
+<text x="32" y="336" font-size="14" fill="#b5d0c4">Real pilot: weak classifier; not causal proof.</text>
+</g></svg>
