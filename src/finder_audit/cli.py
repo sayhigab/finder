@@ -25,6 +25,9 @@ def main(argv=None):
     scan.add_argument("--manifest",required=True,type=Path)
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
+    camtrap=subs.add_parser("camtrap-dp",help="Preflight local Camtrap DP 1.0.2 metadata; no images")
+    camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
+    camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
@@ -47,7 +50,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,wilds,review):
+    for sub in (demo,run,scan,wilds,camtrap,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -95,7 +98,8 @@ def main(argv=None):
             config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript" if args.torchscript_model else "torch_export",
                            "model_config_sha256":file_sha256(args.model_config)})
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
-    with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"scan",None))),
+    if args.command=="camtrap-dp": config["split_plan_supplied"]=args.split_plan is not None
+    with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
         if args.command=="demo":
             from .demo import benchmark
@@ -111,6 +115,14 @@ def main(argv=None):
             result=audit_iwildcam_metadata(args.metadata)
             (args.output/"iwildcam.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             print(f"Metadata audit: {args.output/'iwildcam.json'}")
+            return
+        elif args.command=="camtrap-dp":
+            from .camtrap_dp import audit_camtrap_dp
+            result=audit_camtrap_dp(args.package,args.split_plan)
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Local package descriptor; separate metadata resource digests; no image bytes."
+            (args.output/"camtrap_dp.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Metadata preflight: {args.output/'camtrap_dp.json'}")
             return
         elif args.command=="scan":
             from .dataset_scan import scan_dataset,write_scan

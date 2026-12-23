@@ -1,0 +1,157 @@
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from finder_audit.camtrap_dp import audit_camtrap_dp, PROFILE_ROOT
+
+
+START = "2020-01-01T00:00:00Z"
+END = "2020-01-02T00:00:00Z"
+TIME = "2020-01-01T12:00:00Z"
+
+
+def csv_write(path, rows):
+    fields = sorted({k for r in rows for k in r})
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f,fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def deployment(key,location="PRIVATE_LOCATION",camera="PRIVATE_CAMERA"):
+    return {"deploymentID":key,"locationID":location,"cameraID":camera,
+            "deploymentStart":START,"deploymentEnd":END,"latitude":-12.123456,
+            "longitude":3.0123456}
+
+
+def media(key,deploy,public="true",path="https://private.invalid/SECRET"):
+    return {"mediaID":key,"deploymentID":deploy,"timestamp":TIME,"filePath":path,
+            "filePublic":public,"fileMediatype":"image/jpeg"}
+
+
+def obs(key,deploy,mid="",event="PRIVATE_EVENT",level="media",kind="animal",**kwargs):
+    return {"observationID":key,"deploymentID":deploy,"mediaID":mid,"eventID":event,
+            "eventStart":START,"eventEnd":END,"observationLevel":level,
+            "observationType":kind,"scientificName":"PRIVATE_TAXON",
+            "bboxX":"0.1","bboxY":"0.1","bboxWidth":"0.2","bboxHeight":"0.2",**kwargs}
+
+
+class CamtrapDPTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)
+        self.package=self.root/"datapackage.json"
+        self.data={"profile":PROFILE_ROOT+"camtrap-dp-profile.json","title":"PRIVATE_TITLE",
+                   "resources":[{"name":t,"schema":PROFILE_ROOT+t+"-table-schema.json","path":t+".csv"}
+                                for t in ("deployments","media","observations")]+
+                               [{"name":"individuals","data":[{"id":"PRIVATE_PERSON"}]}]}
+        self.package.write_text(json.dumps(self.data))
+        self.deployments=[deployment("d1"),deployment("d2")]
+        self.media=[media("m1","d1"),media("m2","d2",public="false")]
+        self.observations=[obs("o1","d1","m1",event="e1"),obs("o2","d2","m2",event="e2")]
+        self.write()
+
+    def write(self):
+        for key in ("deployments","media","observations"):
+            csv_write(self.root/(key+".csv"),getattr(self,key))
+
+    def test_aggregate_only_and_no_network(self):
+        with patch("urllib.request.urlopen",side_effect=AssertionError("Must not fetch media")):
+            result=audit_camtrap_dp(self.package)
+        self.assertEqual(result["image_readiness"]["public_single_animal_box_event_candidates"],1)
+        self.assertEqual(result["image_readiness"]["declared_nonpublic"],1)
+        self.assertEqual(result["counts"]["repeated_media_references"],1)
+        self.assertIsNone(result["split_plan"])
+        payload=json.dumps(result)
+        for private in ("PRIVATE_","private.invalid","SECRET","12.123456"):
+            self.assertNotIn(private,payload)
+        self.assertEqual(result["source_sha256"]["media"],
+                         hashlib.sha256((self.root/"media.csv").read_bytes()).hexdigest())
+
+    def test_event_level_is_not_propagated_and_human_event_blocks(self):
+        self.observations.append(obs("human","d1",event="e1",level="event",kind="human"))
+        self.media.append(media("m3","d1",path="image3.jpg"))
+        self.write()
+        r=audit_camtrap_dp(self.package)
+        self.assertEqual(r["image_readiness"]["without_media_observations"],1)
+        self.assertEqual(r["image_readiness"]["public_single_animal_box_event_candidates"],0)
+        self.assertEqual(r["observation_levels"]["event"],1)
+
+    def test_boxes_partial_invalid_and_multiple_observations(self):
+        self.observations[0]["bboxWidth"]=""
+        self.observations[1]["bboxWidth"]="0.95"
+        self.observations.append(obs("o3","d1","m1",event="e3"))
+        self.write()
+        r=audit_camtrap_dp(self.package)
+        self.assertEqual(r["box_rows"],{"partial":1,"invalid":1,"valid":1})
+        self.assertEqual(r["image_readiness"]["multiple_media_observations"],1)
+        self.assertEqual(r["image_readiness"]["multiple_linked_event_ids"],1)
+
+    def test_split_plan_keeps_location_and_device_separate(self):
+        self.deployments[1]["cameraID"]="PRIVATE_DIFFERENT_DEVICE"
+        self.observations[1]["eventID"]="e1"
+        self.write()
+        splits=self.root/"splits.csv"
+        csv_write(splits,[{"deploymentID":"d1","split":"train"},{"deploymentID":"d2","split":"test"}])
+        r=audit_camtrap_dp(self.package,splits)["split_plan"]
+        self.assertEqual(r["cross_split_location_ids"],1)
+        self.assertEqual(r["cross_split_camera_device_ids"],0)
+        self.assertEqual(r["cross_split_exact_media_references"],1)
+        self.assertEqual(r["cross_split_reused_event_ids"],1)
+        self.assertEqual(r["missing_splits"],["validation"])
+        csv_write(splits,[{"deploymentID":"d1","split":"train"}])
+        with self.assertRaisesRegex(ValueError,"every deployment"):
+            audit_camtrap_dp(self.package,splits)
+
+    def test_rejects_duplicates_and_mismatched_media_links(self):
+        self.media.append(dict(self.media[0]))
+        self.write()
+        with self.assertRaisesRegex(ValueError,"duplicate primary key"):
+            audit_camtrap_dp(self.package)
+        self.media.pop()
+        self.observations[0]["deploymentID"]="d2"
+        self.write()
+        with self.assertRaisesRegex(ValueError,"mismatched media reference"):
+            audit_camtrap_dp(self.package)
+
+    def test_rejects_remote_traversal_and_unpinned_profiles(self):
+        for value in ("https://private.invalid/file.csv","../media.csv","C:/media.csv"):
+            self.data["resources"][1]["path"]=value
+            self.package.write_text(json.dumps(self.data))
+            with self.assertRaises(ValueError):
+                audit_camtrap_dp(self.package)
+        self.data["profile"]="https://example.invalid/spec"
+        self.package.write_text(json.dumps(self.data))
+        with self.assertRaisesRegex(ValueError,"pinned"):
+            audit_camtrap_dp(self.package)
+
+    def test_clock_anomaly_reported_not_silently_removed(self):
+        self.media[0]["timestamp"]="2020-01-04T12:00:00Z"
+        self.write()
+        r=audit_camtrap_dp(self.package)
+        self.assertEqual(r["counts"]["media_outside_deployment"],1)
+        self.assertEqual(r["counts"]["media_observations_outside_event"],1)
+
+    def test_cli_provenance_and_no_private_identifiers(self):
+        out=self.root/"out"
+        repo=Path(__file__).resolve().parents[1]
+        env={**os.environ,"PYTHONPATH":str(repo/"src")}
+        r=subprocess.run([sys.executable,"-m","finder_audit","camtrap-dp","--package",
+                          str(self.package),"--output",str(out)],cwd=repo,env=env,
+                         capture_output=True,text=True)
+        self.assertEqual(r.returncode,0,r.stderr)
+        payload=(out/"camtrap_dp.json").read_bytes()
+        record=json.loads((out/"run.json").read_text())
+        self.assertEqual(record["status"],"FINISHED")
+        self.assertEqual(record["artifacts"]["camtrap_dp.json"]["sha256"],hashlib.sha256(payload).hexdigest())
+        self.assertEqual(record["metadata_source_sha256"],json.loads(payload)["source_sha256"])
+        self.assertNotIn(b"PRIVATE_",payload)
+        self.assertNotIn("PRIVATE_",(out/"run.json").read_text())
