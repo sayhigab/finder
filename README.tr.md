@@ -19,6 +19,8 @@ Bir sınıflandırıcı, karedeki hayvan yerine kameranın konumunu tanıyabilir
 
 Sentetik deneyde, test için ayrılan kameralarda arka plan korelasyonu bilinçli olarak tersine çevrilir. Görüntünün tamamını kullanan modelin doğruluğu %100'den %0'a düşerken yalnızca ön planı kullanan kontrollü karşılaştırma modeli %100 doğrulukta kalır. Küçük ölçekli Caltech pilot çalışması, denetimin yaban hayatı fotoğraflarında çalıştığını doğrular; ancak ilk sınıflandırıcı yeni kameralarda yalnızca %50 doğruluğa ulaşır. Bu sonuçların hiçbiri modelin gerçek dünyadaki etkinliğini kanıtlamaz. Aynı küçük veri bölümü yeniden kullanıldığında, farklı özellik temsillerinden yararlanan iki keşif amaçlı karşılaştırma modeli de performans farkları göstermiştir. Tüm sonuçlar için pilot çalışma notlarına bakın.
 
+**400 görüntüyle yeni çalışma:** [önceden belirlenmiş protokollü değerlendirme](experiments/LOCKED_RESULTS.md), dondurulmuş MobileNetV3 ile bilinen kameralarda %78, yeni kameralarda %56 doğruluk ölçtü; önceden belirlenen %65 hedefe ulaşılamadı. Ham piksel modeli %72 ve %56,5 elde etti. Olumsuz sonuç eksiksiz raporlandı; nedensel kestirme öğrenmeyi veya gerçek dünyada etkinliği kanıtlamaz.
+
 ## Finder'ı kendiniz deneyin
 
 İlk test için yaban hayatı fotoğraflarına, eğitilmiş bir modele veya API anahtarına ihtiyacınız yok. Demo, 360 sentetik görüntü üretir; bunların 200'üyle iki küçük sınıflandırıcıyı eğitir ve 160'ıyla değerlendirir. Python 3.10+, Git ve bağımlılıkların kurulumu için internet bağlantısı gerekir. GPU gerekmez.

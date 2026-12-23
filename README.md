@@ -17,6 +17,8 @@ A classifier can recognize a camera location instead of the animal in the frame.
 
 The synthetic experiment intentionally reverses background correlation on held-out cameras. The whole-image model drops from 100% to 0%; a controlled foreground-only baseline stays at 100%. The small Caltech pilot confirms that the audit runs on wildlife photographs, but its first classifier reaches only 50% on new cameras. Neither result is a claim of real-world model efficacy. Two exploratory feature baselines also showed gaps on the same small reused split: see the pilot notes for all results.
 
+**New 400-image study:** the [locked downstream evaluation](experiments/LOCKED_RESULTS.md) measured 78% accuracy on familiar cameras and 56% on new cameras for frozen MobileNetV3, below the predeclared 65% held-out target. The raw-pixel baseline reached 72% and 56.5%. This negative result is fully reported; it does not establish causal shortcut learning or real-world efficacy.
+
 ## Test Finder for yourself
 
 You do not need wildlife photos, a trained model or an API key for the first test. The demo generates 360 synthetic images, trains two small classifiers on 200 and evaluates them on 160. You need Python 3.10+, Git and internet for dependency installation. No GPU needed.

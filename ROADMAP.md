@@ -7,7 +7,7 @@
 - Local CLI and offline HTML/JSON outputs.
 
 ## Next
-- Stronger baseline with locked experimental protocol; report null results.
+- Locked 400-image comparison completed. Frozen MobileNetV3 reached 56% on new cameras, missing the 65% competence target. Plan an independent larger follow-up without tuning on the existing held-out cameras.
 - Improve camera-cluster uncertainty with event-level resampling and support diagnostics. Equal-camera accuracy and a guarded bootstrap interval are implemented.
 - Improve perceptual candidate ranking and develop standardized Camtrap DP input.
 - Opt-in bounded dHash scan is implemented; validate against labeled duplicate and non-duplicate pairs before claiming precision or recall.

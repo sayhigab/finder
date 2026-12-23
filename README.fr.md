@@ -19,6 +19,8 @@ Un classificateur peut reconnaître l'emplacement d'une caméra plutôt que l'an
 
 L'expérience synthétique inverse volontairement la corrélation de l'arrière-plan pour les caméras réservées au test. Le modèle utilisant l'image entière passe de 100 % à 0 % ; un modèle de référence contrôlé n'utilisant que le premier plan reste à 100 %. La petite étude pilote de Caltech confirme que l'audit fonctionne sur des photographies d'animaux sauvages, mais son premier classificateur n'atteint que 50 % sur de nouvelles caméras. Aucun de ces résultats ne démontre l'efficacité d'un modèle en conditions réelles. Deux autres modèles de référence exploratoires, fondés sur des caractéristiques extraites des images, ont également présenté des écarts de performance sur la même petite partition réutilisée : consultez les notes de l'étude pilote pour obtenir tous les résultats.
 
+**Nouvelle étude sur 400 images :** l’[évaluation selon un protocole prédéfini](experiments/LOCKED_RESULTS.md) a mesuré 78 % sur les caméras connues et 56 % sur les nouvelles caméras avec MobileNetV3 gelé, en dessous de l’objectif prédéfini de 65 % sur les caméras réservées. Le modèle à pixels bruts a atteint 72 % et 56,5 %. Ce résultat négatif est intégralement documenté ; il ne démontre ni un raccourci causal ni une efficacité réelle.
+
 ## Testez Finder par vous-même
 
 Pour le premier test, vous n'avez besoin ni de photographies d'animaux sauvages, ni d'un modèle entraîné, ni d'une clé d'API. La démonstration génère 360 images synthétiques, entraîne deux petits classificateurs sur 200 d'entre elles et les évalue sur les 160 restantes. Elle nécessite Python 3.10+, Git et une connexion Internet pour installer les dépendances. Aucun GPU n'est requis.

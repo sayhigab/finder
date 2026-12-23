@@ -19,6 +19,8 @@ Un clasificador puede reconocer la ubicación de una cámara en lugar del animal
 
 El experimento sintético invierte intencionadamente la correlación del fondo en las cámaras reservadas para prueba. El modelo que utiliza la imagen completa cae del 100 % al 0 %; un modelo de referencia controlado que utiliza solamente el primer plano se mantiene en el 100 %. El pequeño estudio piloto de Caltech confirma que la auditoría funciona con fotografías de fauna silvestre, pero su primer clasificador solo alcanza el 50 % en cámaras nuevas. Ninguno de estos resultados demuestra la eficacia de un modelo en condiciones reales. Otros dos modelos de referencia exploratorios, basados en características extraídas de las imágenes, también mostraron diferencias de rendimiento en la misma partición reducida reutilizada: consulta las notas del estudio piloto para ver todos los resultados.
 
+**Nuevo estudio con 400 imágenes:** la [evaluación con protocolo predefinido](experiments/LOCKED_RESULTS.md) midió un 78 % de exactitud en cámaras conocidas y un 56 % en cámaras nuevas con MobileNetV3 congelada, por debajo del objetivo predefinido del 65 % en cámaras reservadas. El modelo de píxeles sin procesar obtuvo un 72 % y un 56,5 %. Se documenta íntegramente este resultado negativo; no demuestra aprendizaje por atajos causal ni eficacia real.
+
 ## Prueba Finder por tu cuenta
 
 No necesitas fotografías de fauna silvestre, un modelo entrenado ni una clave de API para la primera prueba. La demostración genera 360 imágenes sintéticas, entrena dos clasificadores pequeños con 200 y los evalúa con las 160 restantes. Requiere Python 3.10+, Git e internet para instalar las dependencias. No hace falta una GPU.
