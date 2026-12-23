@@ -44,3 +44,13 @@ metadata dimensions/orientation. The primary is the only evaluated
 raster; auxiliary images are not evaluated, and file integrity beyond
 that raster is not certified. This retains the fixed cohort without
 replacement; no matching outcomes have been computed.
+
+Pre-score layout review: all 48 selected primary rasters display a
+camera-generated strip at the bottom (brand/temperature/date/time),
+sometimes with a logo extending slightly above the strip. Images
+include color and infrared scenes. No layout-based exclusion, selection
+change or region adjustment was made. This was a visual contact-sheet
+review by the assistant, not a human-annotated overlay segmentation.
+Cohort SHA-256: `9011c84e1c0235e6a5008a6b81f725a867043be4b3ebcb1e48688e2debd455d1`.
+Ordered source-byte digest:
+`47ee12ebfff3db4d18d658f5cc4a4f513cf2cd3fc12ce305aeb77cb54465d63c`.
