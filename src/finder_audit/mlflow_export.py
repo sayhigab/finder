@@ -28,6 +28,50 @@ def _number(value, low, high, name):
     return float(value)
 
 
+def _matched_metrics(section, total, prefix):
+    n = section["n"]
+    if (type(n) is not int or type(section["total_n"]) is not int
+            or section["total_n"] != total or not 0 <= n <= total
+            or section["missing_control_n"] != total-n):
+        raise ValueError("Invalid matched-control support")
+    out = {prefix+"n": n, prefix+"total_n": total,
+           prefix+"missing_control_n": total-n}
+    for key, low, high in (("original_accuracy", 0, 1), ("foreground_accuracy", 0, 1),
+                           ("control_accuracy", 0, 1), ("foreground_drop", -1, 1),
+                           ("control_drop", -1, 1), ("accuracy_contrast", -1, 1)):
+        if n:
+            out[prefix+key] = _number(section[key], low, high, key)
+        elif section[key] is not None:
+            raise ValueError("Zero-support matched-control value must be null")
+    score, cluster = section["fixed_true_class"], section["camera_cluster"]
+    support, groups = score["n"], cluster["n_groups"]
+    if type(support) is not int or not 0 <= support <= n:
+        raise ValueError("Invalid matched-control score support")
+    if type(groups) is not int or not (int(n>0) <= groups <= n):
+        raise ValueError("Invalid matched-control group support")
+    out[prefix+"fixed_score_n"] = support
+    out[prefix+"n_groups"] = groups
+    for key in ("foreground_drop", "control_drop", "contrast"):
+        if support:
+            out[prefix+"fixed_score_"+key] = _number(score[key], -1, 1, key)
+        elif score[key] is not None:
+            raise ValueError("Zero-support matched score must be null")
+    if groups:
+        out[prefix+"equal_camera_contrast"] = _number(cluster["equal_camera_contrast"], -1, 1, "camera contrast")
+    elif cluster["equal_camera_contrast"] is not None:
+        raise ValueError("Zero-group camera contrast must be null")
+    interval = cluster["bootstrap_95"]
+    if interval is not None:
+        if groups < 5 or not isinstance(interval, list) or len(interval) != 2:
+            raise ValueError("Invalid matched-control bootstrap interval")
+        lo, hi = (_number(v, -1, 1, "matched interval") for v in interval)
+        if lo > hi:
+            raise ValueError("Invalid matched-control interval order")
+        out[prefix+"bootstrap_low"] = lo
+        out[prefix+"bootstrap_high"] = hi
+    return out
+
+
 def _metrics(result):
     metrics = {}
     sections = result["metrics"]
@@ -63,6 +107,9 @@ def _metrics(result):
                     metrics[prefix + "fixed_score_mean_drop"] = _number(fixed["mean_drop"], -1, 1, "fixed score")
                 elif fixed["mean_drop"] is not None:
                     raise ValueError("Zero-support fixed-score drop must be null")
+        matched = result.get("matched_control", {}).get(group)
+        if matched is not None:
+            metrics.update(_matched_metrics(matched, section["original"]["n"], group+".matched_control."))
     return metrics
 
 
