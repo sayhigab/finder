@@ -12,9 +12,9 @@ def scan_dataset(samples, *, method="dhash",threshold=6,rank_secondary=False,
             method=method,rank_secondary=rank_secondary,
             max_comparisons=max_comparisons,max_matches=max_matches)}
 
-def scan_geometry(samples, *, max_pairs=10_000, max_matches=1000):
+def scan_geometry(samples, *, max_pairs=10_000, max_matches=1000, exclude_regions=()):
     from .geometric_duplicates import geometric_candidates
-    candidates=geometric_candidates(samples,max_pairs=max_pairs,max_matches=max_matches)
+    candidates=geometric_candidates(samples,max_pairs=max_pairs,max_matches=max_matches,exclude_regions=exclude_regions)
     return {"schema_version":1,"sample_count":len(samples),"split_leakage":leakage(samples),
             "near_duplicates":candidates}
 

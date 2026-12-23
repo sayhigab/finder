@@ -27,6 +27,9 @@ def main(argv=None):
     geometry.add_argument("--manifest",required=True,type=Path)
     geometry.add_argument("--max-pairs",type=int,default=10_000)
     geometry.add_argument("--max-matches",type=int,default=1000)
+    geometry.add_argument("--exclude-region",nargs=4,action="append",type=float,default=[],
+                          metavar=("X0","Y0","X1","Y1"),
+                          help="Explicit normalized rectangle applied to all geometry images; repeat up to four times")
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local Camtrap DP 1.0.2 metadata; no images")
@@ -108,6 +111,8 @@ def main(argv=None):
                            "model_config_sha256":file_sha256(args.model_config)})
     if args.command=="scan-geometry":
         config.update({"max_pairs":args.max_pairs,"max_matches":args.max_matches})
+        if args.exclude_region:
+            config["exclude_regions"]=args.exclude_region
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
     if args.command=="camtrap-dp": config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
@@ -149,7 +154,7 @@ def main(argv=None):
         elif args.command=="scan-geometry":
             from .dataset_scan import scan_geometry,write_scan
             result=scan_geometry(load_manifest(args.manifest),max_pairs=args.max_pairs,
-                                 max_matches=args.max_matches)
+                                 max_matches=args.max_matches,exclude_regions=args.exclude_region)
             print(f"Geometry scan: {write_scan(result,args.output)}")
             print(f"Manual review: {args.output/'review.csv'}")
             return
