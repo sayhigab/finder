@@ -73,3 +73,45 @@ events within a camera or establish a causal effect. The full JSON retains
 subgroup diagnostics; the offline HTML and MLflow export show aggregate
 partitions only. Older saved audits remain unchanged and their reports mark
 this newer summary as not recorded.
+
+## Capture-event weighting and hierarchical uncertainty
+
+A declared event is the (camera group, sequence ID) pair, not an independently
+verified animal encounter. In recent audits, `event_support` reports original
+accuracy and matched foreground-versus-control contrast for each aggregate,
+camera and class subset. For either outcome:
+
+1. Compute the mean frame-level correctness (accuracy), or the mean paired
+   control correctness minus foreground correctness (contrast), within each
+   supported event.
+2. Average these event means equally to describe a typical declared event.
+3. Also average event means within each camera, then average these camera
+   means equally to describe a typical supported camera with event weighting.
+
+Neither statistic is an event-level vote or classifier. A long burst does
+not receive a larger weight merely because it contains more frames. The
+counts include images, events, cameras, multi-image events, mixed-label
+events, maximum frame count, and cameras with only one supported event.
+For contrast, a frame must have all three original/foreground/control
+predictions; some events may disappear or have fewer supported frames.
+Mixed labels and repeated frames deserve inspection rather than automatic
+deletion. The original frame-weighted and camera-weighted metrics are unchanged.
+
+The hierarchical percentile interval makes 2,000 draws: sample the number
+of supported cameras with replacement, then independently sample the observed
+number of supported events within each selected camera instance. Repeated
+instances of a camera receive separate event resamples. It is withheld if
+fewer than five cameras are supported or if the conservative worst-case
+draw count (2,000 × camera count × maximum events in one camera) exceeds
+20 million. The JSON states the reason; no partial interval is reported.
+Resampling is performed in bounded blocks. The interval is descriptive,
+conditional on declared camera/sequence groupings; it does not establish
+that events or locations are independent, that frames are independent, or
+that a model will generalize. A single event in a camera supplies no
+within-camera resampling variation. Do not interpret a narrow interval as
+a guarantee when support is limited.
+
+Raw capture sequence IDs are not added to prediction rows. Group/class
+summaries remain sensitive as before. The HTML and MLflow show aggregate
+partitions; older audits are not modified or retroactively assigned inferred
+event support.

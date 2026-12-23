@@ -64,3 +64,10 @@ grupos pequenos. Não é anonimização nem garantia de confidencialidade.
 - Use as seções expansíveis e role as tabelas horizontalmente em telas
   pequenas. A tradução é somente visual: os dados e chaves do JSON não
   mudam e as métricas não são recalculadas.
+
+**Suporte por evento de captura** compara as médias de resultados com peso
+igual por sequência declarada e, depois, por câmera. Mostra suporte de imagens
+e eventos, sequências longas ou de rótulos mistos e o intervalo hierárquico
+descritivo (ou o motivo de sua ausência). A média por evento não é uma
+classificação do evento. Nenhum identificador bruto de sequência é acrescentado
+às predições. Consulte a [metodologia de eventos](METHODOLOGY.md#capture-event-weighting-and-hierarchical-uncertainty).

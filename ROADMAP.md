@@ -6,7 +6,7 @@ features, measured evidence and future work.
 ## Implemented
 - Manifest validation, camera/event split checks and exact decoded-pixel duplication.
 - Paired foreground/background masks, nonoverlapping area control and per-site/per-class reports.
-- Equal-camera accuracy and guarded camera-cluster bootstrap intervals; matched same-area control contrasts with explicit shared image and score support.
+- Equal-camera accuracy and guarded camera-cluster bootstrap intervals; matched same-area control contrasts with explicit shared image and score support; event-balanced means and guarded camera/event hierarchical intervals.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo. Responsive English/Portuguese report, summary mode and integrity-checked re-rendering without inference.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
 - Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
@@ -26,7 +26,7 @@ for supported behavior and limits.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
-- Improve camera-cluster uncertainty with event-level resampling and support diagnostics without tuning the locked Caltech or SWG cohorts.
+- Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
 - Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
 - Real WILDS metadata validation and richer visual evidence.
 

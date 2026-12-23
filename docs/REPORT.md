@@ -65,3 +65,10 @@ drop minus the control drop. Positive values indicate a larger foreground
 decrease. Score support requires compatible mappings for all three inputs.
 Equal-camera contrasts and intervals describe supported groups, not causality.
 Older audits explicitly state that this summary was not recorded.
+
+**Capture-event support** also compares frame outcomes averaged equally by
+declared sequence, then equally across cameras. It shows event and image
+support, long/mixed-label sequences, and the descriptive hierarchical interval
+or the reason it is unavailable. Event means are not event-level classifier
+predictions. No raw sequence IDs are newly exposed. See the
+[capture-event methodology](METHODOLOGY.md#capture-event-weighting-and-hierarchical-uncertainty).
