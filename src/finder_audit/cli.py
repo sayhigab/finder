@@ -20,6 +20,9 @@ def main(argv=None):
     scan.add_argument("--manifest",required=True,type=Path)
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
+    review=subs.add_parser("review",help="Validate human decisions against the original scan")
+    review.add_argument("--scan",required=True,type=Path)
+    review.add_argument("--review",required=True,type=Path)
     for sub in (run,scan):
         sub.add_argument("--near-threshold",type=int,choices=range(9),default=6,
                          help="Maximum Hamming distance (0–8, default 6)")
@@ -28,7 +31,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,wilds):
+    for sub in (demo,run,scan,wilds,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -45,11 +48,18 @@ def main(argv=None):
         if not sep or not module or not function: p.error("Predictor must be module:function")
         config.update({"near_duplicates":args.near_duplicates,
                        "predictor_identifier_sha256":stable_digest(args.predictor)})
-    with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",None)),
+    if args.command=="review": config["review_sha256"]=file_sha256(args.review)
+    with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"scan",None))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
         if args.command=="demo":
             from .demo import benchmark
             results=benchmark(args.output/"synthetic",args.seed)
+        elif args.command=="review":
+            from .review import summarize_review
+            result=summarize_review(args.scan,args.review)
+            (args.output/"review_summary.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Review summary: {args.output/'review_summary.json'}")
+            return
         elif args.command=="iwildcam":
             from .iwildcam import audit_iwildcam_metadata
             result=audit_iwildcam_metadata(args.metadata)
