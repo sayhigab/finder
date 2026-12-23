@@ -26,6 +26,8 @@ for supported behavior and limits.
 
 - Scope-separated category support by image record, sequence and location; split coverage and explicit frame-index convention diagnostics.
 
+- Bilingual offline metadata HTML for CCT, Camtrap DP and iWildCam with integrity-checked re-rendering.
+
 ## Evidence collected
 - [Synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): controlled demonstration of a known background shortcut.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.

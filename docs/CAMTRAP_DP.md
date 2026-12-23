@@ -143,3 +143,5 @@ counts before sharing. Source licenses and public flags do not by themselves
 authorize use of images.
 
 For the alternative COCO Camera Traps format, see [metadata preflight](COCO_CAMTRAP.md).
+
+[HTML report walkthrough](METADATA_REPORT.md)

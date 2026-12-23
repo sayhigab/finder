@@ -76,3 +76,5 @@ sequências não comparáveis. A checagem original baseada em zero
 continua estrita, nenhum índice é alterado. O
 [experimento com Snapshot Karoo](../experiments/KAROO_SEQUENCE_RESULTS.md)
 mostra a importância dessa distinção e da cobertura por evento.
+
+[Guia do relatório HTML](METADATA_REPORT.pt-BR.md)

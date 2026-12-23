@@ -139,3 +139,5 @@ e revise os agregados antes de compartilhar.
 O [teste independente de um pacote do GBIF](../experiments/GBIF_CAMTRAP_RESULTS.md) analisou 21.396 registros de mídia de 82 instalações na Colômbia. Nenhuma imagem foi elegível: todas foram declaradas não públicas e não havia IDs de evento. Na divisão ilustrativa por localização, duas identidades de dispositivo ainda apareceram em partições diferentes. Não houve acesso a fotos nem inferência.
 
 Para o formato alternativo COCO Camera Traps, veja a [pré-verificação de metadados](COCO_CAMTRAP.pt-BR.md).
+
+[Guia do relatório HTML](METADATA_REPORT.pt-BR.md)

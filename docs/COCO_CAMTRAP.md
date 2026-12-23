@@ -74,3 +74,5 @@ The original zero-based out-of-range count stays strict; Finder never
 rewrites ordinals. The [Snapshot Karoo experiment](../experiments/KAROO_SEQUENCE_RESULTS.md)
 illustrates both a consistent one-based source convention and the
 difference between image-linked and sequence-level support.
+
+[HTML report walkthrough](METADATA_REPORT.md)
