@@ -27,6 +27,8 @@ L'expérience synthétique inverse volontairement la corrélation de l'arrière-
 
 Pour le premier test, vous n'avez besoin ni de photographies d'animaux sauvages, ni d'un modèle entraîné, ni d'une clé d'API. La démonstration génère 360 images synthétiques, entraîne deux petits classificateurs sur 200 d'entre elles et les évalue sur les 160 restantes. Elle nécessite Python 3.10+, Git et une connexion Internet pour installer les dépendances. Aucun GPU n'est requis.
 
+[Installation sans Git ni clonage du dépôt](docs/INSTALL.md) (guide en anglais).
+
 1. Ouvrez un terminal (PowerShell sous Windows ; Terminal sous Linux/macOS). Copiez le bloc correspondant à votre système d'exploitation, une ligne à la fois. Les commandes téléchargent Finder, créent un environnement Python isolé, installent les dépendances et exécutent le benchmark. Si git ou python ne sont pas reconnus, installez Git et Python depuis leurs sites officiels, puis rouvrez le terminal. Si le dossier finder existe déjà, ignorez la ligne git clone et placez-vous dans ce dossier.
 
 ### 2. Windows (PowerShell)

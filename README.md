@@ -25,6 +25,8 @@ The synthetic experiment intentionally reverses background correlation on held-o
 
 You do not need wildlife photos, a trained model or an API key for the first test. The demo generates 360 synthetic images, trains two small classifiers on 200 and evaluates them on 160. You need Python 3.10+, Git and internet for dependency installation. No GPU needed.
 
+[Install without Git or a repository checkout](docs/INSTALL.md) if you only want to run Finder.
+
 1. Open a terminal (PowerShell on Windows; Terminal on Linux/macOS). Copy the block for your operating system, one line at a time. The commands download Finder, create an isolated Python environment, install dependencies and run the benchmark. If git or python is not recognized, install Git and Python from their [official](https://git-scm.com/downloads) [websites](https://www.python.org/downloads/), then reopen the terminal. If the finder folder already exists, skip the git clone line and enter that folder.
 
 ### 2. Windows (PowerShell)

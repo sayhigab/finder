@@ -27,6 +27,8 @@
 
 首次测试不需要野生动物照片、训练好的模型或 API 密钥。演示会生成 360 张合成图像，使用其中 200 张训练两个小型分类器，并用剩余 160 张进行评估。需要 Python 3.10+、Git 和用于安装依赖的网络连接。不需要 GPU。
 
+[无需 Git 或克隆仓库即可安装](docs/INSTALL.md)（英文指南）。
+
 1. 打开终端（Windows 使用 PowerShell；Linux/macOS 使用终端）。根据你的操作系统逐行复制相应的命令。这些命令会下载 Finder、创建独立的 Python 环境、安装依赖并运行基准测试。如果系统无法识别 git 或 python，请从官方网站安装 Git 和 Python，然后重新打开终端。如果 finder 文件夹已存在，跳过 git clone 命令并进入该文件夹。
 
 ### 2. Windows（PowerShell）

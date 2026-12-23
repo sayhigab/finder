@@ -27,6 +27,8 @@ Sentetik deneyde, test için ayrılan kameralarda arka plan korelasyonu bilinçl
 
 İlk test için yaban hayatı fotoğraflarına, eğitilmiş bir modele veya API anahtarına ihtiyacınız yok. Demo, 360 sentetik görüntü üretir; bunların 200'üyle iki küçük sınıflandırıcıyı eğitir ve 160'ıyla değerlendirir. Python 3.10+, Git ve bağımlılıkların kurulumu için internet bağlantısı gerekir. GPU gerekmez.
 
+[Git veya depo klonlamadan kurulum](docs/INSTALL.md) (İngilizce kılavuz).
+
 1. Bir terminal açın (Windows'ta PowerShell; Linux/macOS'ta Terminal). İşletim sisteminize ait komut bloğunu satır satır kopyalayın. Komutlar Finder'ı indirir, yalıtılmış bir Python ortamı oluşturur, bağımlılıkları kurar ve karşılaştırma deneyini çalıştırır. git veya python komutu tanınmıyorsa Git ve Python'ı resmî web sitelerinden kurun, ardından terminali yeniden açın. finder klasörü zaten varsa git clone satırını atlayıp bu klasöre girin.
 
 ### 2. Windows (PowerShell)

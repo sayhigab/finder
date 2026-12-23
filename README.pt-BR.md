@@ -27,6 +27,8 @@ O experimento sintético inverte intencionalmente a correlação do fundo nas c�
 
 Você não precisa de fotos de animais silvestres, de um modelo treinado ou de uma chave de API para o primeiro teste. A demonstração gera 360 imagens sintéticas, treina dois classificadores pequenos em 200 delas e os avalia nas 160 restantes. Requer Python 3.10+, Git e internet para instalar as dependências. Não é necessário ter uma GPU.
 
+[Instale sem Git nem clonar o repositório](docs/INSTALL.pt-BR.md) se quiser apenas usar o Finder.
+
 1. Abra um terminal (PowerShell no Windows; Terminal no Linux/macOS). Copie o bloco correspondente ao seu sistema operacional, uma linha por vez. Os comandos baixam o Finder, criam um ambiente Python isolado, instalam as dependências e executam o benchmark. Se git ou python não forem reconhecidos, instale o [Git](https://git-scm.com/downloads) e o [Python](https://www.python.org/downloads/) a partir de seus sites oficiais e reabra o terminal. Se a pasta finder já existir, pule a linha git clone e entre nela.
 
 ### 2. Windows (PowerShell)

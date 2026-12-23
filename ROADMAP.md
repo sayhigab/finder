@@ -14,6 +14,8 @@ features, measured evidence and future work.
 - Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Optional local MLflow export of verified aggregate audit metrics (no source artifacts or per-camera/class details).
 - Ten localized READMEs and synthetic benchmark graphics.
+- Private offline visual review, ordered image-byte integrity, complete decision CSV export and batch continuation.
+- Installable pure-Python wheel/source archive; isolated package smoke workflow on Linux, Windows and macOS (check current CI outcomes).
 
 See [methodology](docs/METHODOLOGY.md) and [upstream design notes](docs/UPSTREAM_DESIGN.md)
 for supported behavior and limits.
@@ -27,13 +29,14 @@ for supported behavior and limits.
 - [Copydays geometry regression](experiments/COPYDAYS_GEOMETRY_RESULTS.md): 167/229 strong copies returned at fixed spatial heuristics; same prior cohort, not independent validation.
 - [Independent Wellington geometry challenge](experiments/WELLINGTON_GEOMETRY_RESULTS.md): 48 real camera-trap sources, 192 controlled copies; spatial recall 71.4% vs dHash 28.6%, but 599 other-source candidates and shared camera-footer correspondence in a small review.
 - [Wellington footer regression](experiments/WELLINGTON_FOOTER_RESULTS.md): explicit bottom-decile mask retained 47/48 known half-size JPEG copies and removed 495 cross-location other-source candidates, with one missed copy; same motivating cohort.
+- [Independent Nkhotakota footer challenge](experiments/MALAWI_FOOTER_RESULTS.md): unchanged bottom-decile mask reduced 1,504 candidates to 53 on 48 separately selected real sources; retained 47/48 controlled copies.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Validate explicitly reviewed camera-overlay exclusion regions on separately selected data, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
+- Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
