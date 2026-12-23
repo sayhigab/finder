@@ -45,6 +45,13 @@ def main(argv=None):
     importer.add_argument("--split-plan",required=True,type=Path)
     importer.add_argument("--image-map",required=True,type=Path,help="Reviewed CSV: mediaID,image")
     importer.add_argument("--image-root",required=True,type=Path,help="Root of trusted local images")
+    cct_import=subs.add_parser("import-coco-camtrap",help="Convert explicitly reviewed local CCT images")
+    cct_import.add_argument("--metadata",required=True,type=Path)
+    cct_import.add_argument("--split-plan",required=True,type=Path)
+    cct_import.add_argument("--image-map",required=True,type=Path,help="Reviewed CSV: image_id,image,category_id")
+    cct_import.add_argument("--image-root",required=True,type=Path)
+    cct_import.add_argument("--reviewed-local-images",action="store_true",required=True,
+                            help="Confirm local use permission and animal-only image/label review")
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
@@ -82,7 +89,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,importer,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -225,6 +232,15 @@ def main(argv=None):
             record["metadata_source_sha256"]=result["source_sha256"]
             record["manifest_scope"]="Package descriptor; output manifest and ordered image-byte digest recorded separately."
             (args.output/"camtrap_import.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Private dataset: {args.output/'dataset'/'manifest.csv'}")
+            return
+        elif args.command=="import-coco-camtrap":
+            from .coco_import import import_coco_camtrap
+            result=import_coco_camtrap(args.metadata,args.split_plan,args.image_map,args.image_root,args.output,
+                                       reviewed=args.reviewed_local_images,expected_metadata=record["manifest_sha256"])
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="CCT metadata; output manifest and ordered image-byte digest recorded separately."
+            (args.output/"coco_import.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             print(f"Private dataset: {args.output/'dataset'/'manifest.csv'}")
             return
         elif args.command=="scan-geometry":

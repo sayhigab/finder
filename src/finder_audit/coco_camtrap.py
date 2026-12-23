@@ -134,7 +134,7 @@ def _box_state(annotation, image, dimension_state):
     return "valid_relative" if relative else "valid_absolute"
 
 
-def audit_coco_camtrap(metadata, split_plan=None):
+def _inspect_coco_camtrap(metadata, split_plan=None):
     raw = _read(metadata)
     data = json.loads(raw)
     if not isinstance(data, dict):
@@ -280,4 +280,8 @@ def audit_coco_camtrap(metadata, split_plan=None):
             "cross_split_exact_file_references": sum(len(v)>1 for v in ref_parts.values()),
         }
     result["annotation_support"] = summarize_annotation_support(scoped_labels, seq_ids, locations, plan)
-    return result
+    return result, images, annotations, categories, plan
+
+
+def audit_coco_camtrap(metadata, split_plan=None):
+    return _inspect_coco_camtrap(metadata, split_plan)[0]
