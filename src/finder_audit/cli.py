@@ -3,7 +3,7 @@ import importlib
 from pathlib import Path
 from .core import audit,load_manifest
 from .report import write_report
-from .provenance import record_run,stable_digest,file_sha256
+from .provenance import record_run,stable_digest,file_sha256,load_completed_audit
 import inspect
 import json
 
@@ -31,6 +31,14 @@ def main(argv=None):
     export=subs.add_parser("export-mlflow",help="Export verified aggregate audit metrics to a local MLflow database")
     export.add_argument("--run",required=True,type=Path,help="Existing finished Finder audit/demo directory")
     export.add_argument("--store",required=True,type=Path,help="Separate local folder for the SQLite database")
+    render=subs.add_parser("render-report",help="Re-render a finished audit without loading a model")
+    render.add_argument("--run",required=True,type=Path,help="Existing finished audit/demo directory")
+    render.add_argument("--output",required=True,type=Path)
+    for sub in (demo,run,render):
+        sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
+                         help="Offline HTML language; JSON keys are unchanged")
+        sub.add_argument("--report-summary-only",action="store_true",
+                         help="Hide per-camera and per-class breakdowns in HTML only")
     for sub in (run,scan):
         sub.add_argument("--near-threshold",type=int,choices=range(9),default=6,
                          help="Maximum Hamming distance (0–8, default 6)")
@@ -49,9 +57,25 @@ def main(argv=None):
         print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
         return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
+    if args.command=="render-report":
+        source=args.run.resolve()
+        if source in args.output.resolve().parents:
+            p.error("Choose an output outside the original audit")
+        original,results=load_completed_audit(source)
+        config={"command":"render-report","source_run_id":original["run_id"],
+                "source_config_sha256":original["config_sha256"],
+                "source_audit_sha256":original["artifacts"]["audit.json"]["sha256"],
+                "report_locale":args.report_locale,"report_summary_only":args.report_summary_only}
+        with record_run(args.output,config):
+            write_report(results,args.output,locale=args.report_locale,summary_only=args.report_summary_only,
+                         synthetic=original["config"]["command"]=="demo",include_json=False)
+        print(f"Report: {args.output/'report.html'}")
+        return
     if args.command in ("audit","scan") and (args.near_max_comparisons<1 or args.near_max_matches<1):
         p.error("Near-duplicate budgets must be positive")
     config={"command":args.command,"seed":args.seed}
+    if args.command in ("demo","audit"):
+        config.update({"report_locale":args.report_locale,"report_summary_only":args.report_summary_only})
     if args.command in ("audit","scan"):
         config.update({"near_threshold":args.near_threshold,
             "near_method":args.near_method,"near_rank_secondary":args.near_rank_secondary,
@@ -118,7 +142,8 @@ def main(argv=None):
                 near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
                 near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,
                 near_method=args.near_method,near_rank_secondary=args.near_rank_secondary)}
-        write_report(results,args.output)
+        write_report(results,args.output,locale=args.report_locale,
+                     summary_only=args.report_summary_only,synthetic=args.command=="demo")
         print(f"Report: {args.output/'report.html'}")
 
 if __name__=="__main__": main()

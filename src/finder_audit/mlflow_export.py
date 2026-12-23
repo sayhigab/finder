@@ -3,15 +3,13 @@
 Only explicit aggregate metrics and integrity identifiers are exported. The
 original run, images, class labels, group identifiers and artifacts are untouched.
 """
-import hashlib
-import json
 import math
 import os
 from pathlib import Path
 import re
 import uuid
 
-from .provenance import stable_digest
+from .provenance import load_completed_audit
 
 _GROUPS = ("all_test", "declared_seen_groups", "declared_unseen_groups")
 _VARIANTS = ("original", "foreground_masked", "background_masked", "random_background_masked")
@@ -69,25 +67,12 @@ def _metrics(result):
 
 
 def prepare_export(directory):
-    directory = Path(directory)
-    record = json.loads((directory / "run.json").read_text(encoding="utf-8"))
-    if record.get("schema_version") != 1 or record.get("status") != "FINISHED":
-        raise ValueError("Only FINISHED Finder v1 runs can be exported")
+    record, results = load_completed_audit(directory)
     source_id = str(uuid.UUID(record["run_id"]))
-    config = record["config"]
     config_hash = _digest(record["config_sha256"], "config")
-    if stable_digest(config) != config_hash:
-        raise ValueError("Config integrity check failed")
-    command = config.get("command")
-    names = {"audit": ["custom_model"], "demo": ["raw_pixels", "foreground_control"]}.get(command)
-    if names is None:
-        raise ValueError("MLflow export supports classifier audit and demo runs only")
-    artifact = record["artifacts"]["audit.json"]
-    audit_hash = _digest(artifact["sha256"], "audit")
-    report_bytes = (directory / "audit.json").read_bytes()
-    if len(report_bytes) != artifact["size_bytes"] or hashlib.sha256(report_bytes).hexdigest() != audit_hash:
-        raise ValueError("Audit integrity check failed")
-    results = json.loads(report_bytes)
+    command = record["config"]["command"]
+    names = {"audit": ["custom_model"], "demo": ["raw_pixels", "foreground_control"]}[command]
+    audit_hash = _digest(record["artifacts"]["audit.json"]["sha256"], "audit")
     if set(results) != set(names):
         raise ValueError("Unexpected classifier names in audit")
     tags = {"finder.run_id": source_id, "finder.audit_sha256": audit_hash,

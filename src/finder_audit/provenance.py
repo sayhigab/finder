@@ -87,3 +87,32 @@ def record_run(output, config, manifest=None, model_artifact=None, predictor_sou
         record["status"]="FINISHED"
         record["finished_at"]=now()
         save()
+
+
+def load_completed_audit(directory):
+    """Read an existing completed audit after verifying its recorded integrity.
+
+    Hashes detect accidental modification; they are not signatures. The
+    source directory is never changed.
+    """
+    directory=Path(directory)
+    record=json.loads((directory/"run.json").read_text(encoding="utf-8"))
+    if record.get("schema_version")!=1 or record.get("status")!="FINISHED":
+        raise ValueError("Only FINISHED Finder v1 runs can be reused")
+    config=record.get("config")
+    if not isinstance(config,dict) or config.get("command") not in ("audit","demo"):
+        raise ValueError("A finished classifier audit or demo is required")
+    if stable_digest(config)!=record.get("config_sha256"):
+        raise ValueError("Config integrity check failed")
+    # Validate the identifier without copying unconstrained user metadata.
+    uuid.UUID(record["run_id"])
+    artifact=record.get("artifacts",{}).get("audit.json")
+    if not isinstance(artifact,dict):
+        raise ValueError("Missing audit.json integrity record")
+    data=(directory/"audit.json").read_bytes()
+    if len(data)!=artifact.get("size_bytes") or hashlib.sha256(data).hexdigest()!=artifact.get("sha256"):
+        raise ValueError("Audit integrity check failed")
+    results=json.loads(data)
+    if not isinstance(results,dict) or not results:
+        raise ValueError("Classifier audit must contain model results")
+    return record,results
