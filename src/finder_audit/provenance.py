@@ -14,7 +14,7 @@ import platform
 import subprocess
 import uuid
 
-ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","camtrap_dp.json","camtrap_import.json","dataset/manifest.csv","review_summary.json")
+ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","camtrap_dp.json","camtrap_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
 
 def stable_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),
@@ -116,3 +116,23 @@ def load_completed_audit(directory):
     if not isinstance(results,dict) or not results:
         raise ValueError("Classifier audit must contain model results")
     return record,results
+
+
+def ordered_image_digest(samples):
+    """Bind manifest row order to local file bytes, without exporting paths."""
+    return stable_digest([file_sha256(s.path) for s in samples])
+
+
+def scan_inputs(manifest, record, load_manifest):
+    """Capture ordered bytes before a CLI scan; verify them after it finishes."""
+    samples = load_manifest(manifest)
+    if file_sha256(manifest) != record["manifest_sha256"]:
+        raise ValueError("Manifest changed before scan")
+    record["ordered_image_sha256_digest"] = ordered_image_digest(samples)
+    return samples
+
+
+def verify_scan_inputs(manifest, samples, record):
+    if (file_sha256(manifest) != record["manifest_sha256"] or
+            ordered_image_digest(samples) != record["ordered_image_sha256_digest"]):
+        raise ValueError("Manifest or image bytes changed during scan")

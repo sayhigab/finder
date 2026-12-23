@@ -3,7 +3,7 @@ import importlib
 from pathlib import Path
 from .core import audit,load_manifest
 from .report import write_report
-from .provenance import record_run,stable_digest,file_sha256,load_completed_audit
+from .provenance import record_run,stable_digest,file_sha256,load_completed_audit,scan_inputs,verify_scan_inputs
 import inspect
 import json
 
@@ -158,16 +158,20 @@ def main(argv=None):
             return
         elif args.command=="scan-geometry":
             from .dataset_scan import scan_geometry,write_scan
-            result=scan_geometry(load_manifest(args.manifest),max_pairs=args.max_pairs,
+            samples=scan_inputs(args.manifest,record,load_manifest)
+            result=scan_geometry(samples,max_pairs=args.max_pairs,
                                  max_matches=args.max_matches,exclude_regions=args.exclude_region)
+            verify_scan_inputs(args.manifest,samples,record)
             print(f"Geometry scan: {write_scan(result,args.output)}")
             print(f"Manual review: {args.output/'review.csv'}")
             return
         elif args.command=="scan":
             from .dataset_scan import scan_dataset,write_scan
-            result=scan_dataset(load_manifest(args.manifest),method=args.near_method,
+            samples=scan_inputs(args.manifest,record,load_manifest)
+            result=scan_dataset(samples,method=args.near_method,
                 threshold=args.near_threshold,rank_secondary=args.near_rank_secondary,
                 max_comparisons=args.near_max_comparisons,max_matches=args.near_max_matches)
+            verify_scan_inputs(args.manifest,samples,record)
             print(f"Dataset scan: {write_scan(result,args.output)}")
             print(f"Manual review: {args.output/'review.csv'}")
             return
