@@ -164,6 +164,72 @@ class CamtrapDPTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"every deployment"):
             audit_camtrap_dp(self.package,splits)
 
+    def test_components_transitive_links_and_separate_namespaces(self):
+        self.deployments = [
+            deployment("d1", "PRIVATE_A", "PRIVATE_X"),
+            deployment("d2", "PRIVATE_A", "PRIVATE_Y"),
+            deployment("d3", "PRIVATE_B", "PRIVATE_Y"),
+            deployment("d4", "PRIVATE_X", "PRIVATE_Z"),
+            deployment("d5", "", ""),
+            deployment("d6", "", ""),
+        ]
+        self.media = [media(f"m{i}", f"d{i}") for i in range(1, 6)]
+        self.media.append({**media("m6", "d3"), "fileMediatype": "video/mp4"})
+        self.observations = [obs("o1", "d1", "m1", event="e1")]
+        self.write()
+        split = self.root/"components.csv"
+        csv_write(split, [{"deploymentID": f"d{i}", "split": "train" if i < 3 else "test"}
+                          for i in range(1, 7)])
+        r = audit_camtrap_dp(self.package, split)
+        c = r["location_device_components"]
+        self.assertEqual(c["component_count"], 4)
+        self.assertEqual(c["components_with_images"], 3)
+        self.assertEqual(c["largest_component_deployments"], 3)
+        self.assertEqual(c["largest_component_media"], 4)
+        self.assertEqual(c["largest_component_images"], 3)
+        self.assertEqual(c["largest_component_image_fraction"], 3/5)
+        self.assertEqual(c["components_with_incomplete_identity"], 2)
+        self.assertEqual(c["images_in_components_with_incomplete_identity"], 1)
+        self.assertEqual(c["split_plan"], {
+            "cross_split_components": 1,
+            "deployments_in_cross_split_components": 3,
+            "media_in_cross_split_components": 4,
+            "images_in_cross_split_components": 3,
+        })
+        self.assertNotIn("PRIVATE_", json.dumps(c))
+        self.deployments.reverse()
+        self.media.reverse()
+        self.write()
+        self.assertEqual(audit_camtrap_dp(self.package, split)["location_device_components"], c)
+
+    def test_components_coherent_plan_and_missing_id_semantics(self):
+        self.deployments = [deployment("d1", "NA", "nan"),
+                            deployment("d2", "NA", "NaN")]
+        self.write()
+        c = audit_camtrap_dp(self.package)["location_device_components"]
+        self.assertEqual(c["component_count"], 2)
+        self.assertEqual(c["deployments_missing_location_or_device_id"], 2)
+        self.assertIsNone(c["split_plan"])
+        self.use_gbif_profile()
+        c = audit_camtrap_dp(self.package)["location_device_components"]
+        self.assertEqual(c["component_count"], 1)
+        self.assertEqual(c["deployments_missing_location_or_device_id"], 0)
+        split = self.root/"components.csv"
+        csv_write(split, [{"deploymentID": d, "split": "test"} for d in ("d1", "d2")])
+        self.assertEqual(audit_camtrap_dp(self.package, split)["location_device_components"]
+                         ["split_plan"]["cross_split_components"], 0)
+
+    def test_missing_tdwg_event_and_required_keys(self):
+        self.observations[0]["eventID"] = "NA"
+        self.write()
+        r = audit_camtrap_dp(self.package)
+        self.assertEqual(r["counts"]["observations_without_event_id"], 1)
+        self.assertEqual(r["image_readiness"]["public_single_animal_box_event_candidates"], 0)
+        self.deployments[0]["deploymentID"] = "NaN"
+        self.write()
+        with self.assertRaisesRegex(ValueError, "missing or duplicate primary key"):
+            audit_camtrap_dp(self.package)
+
     def test_rejects_duplicates_and_mismatched_media_links(self):
         self.media.append(dict(self.media[0]))
         self.write()
@@ -207,5 +273,6 @@ class CamtrapDPTests(unittest.TestCase):
         self.assertEqual(record["status"],"FINISHED")
         self.assertEqual(record["artifacts"]["camtrap_dp.json"]["sha256"],hashlib.sha256(payload).hexdigest())
         self.assertEqual(record["metadata_source_sha256"],json.loads(payload)["source_sha256"])
+        self.assertEqual(json.loads(payload)["location_device_components"]["component_count"], 1)
         self.assertNotIn(b"PRIVATE_",payload)
         self.assertNotIn("PRIVATE_",(out/"run.json").read_text())

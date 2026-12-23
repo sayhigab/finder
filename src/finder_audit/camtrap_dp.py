@@ -13,6 +13,8 @@ import json
 import math
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
+from .split_components import summarize_components
+
 VERSION = "1.0.2"
 PROFILE_ROOT = f"https://raw.githubusercontent.com/tdwg/camtrap-dp/{VERSION}/"
 GBIF_PROFILE = "https://rs.gbif.org/data-packages/camtrap-dp/1.0/profile/camtrap-dp-profile.json"
@@ -59,7 +61,7 @@ def _resource_path(root, value):
     return path
 
 
-def _rows(raw, table):
+def _rows(raw, table, missing_values=("",)):
     reader = csv.DictReader(StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     fields = reader.fieldnames or []
     if len(fields) != len(set(fields)) or not REQUIRED[table].issubset(fields):
@@ -70,7 +72,10 @@ def _rows(raw, table):
             raise ValueError(f"{table}: more than {MAX_ROWS} rows")
         if None in row or any(v is None for v in row.values()):
             raise ValueError(f"{table}: malformed CSV row {index}")
-        yield {k: row.get(k, "").strip() for k in keys}
+        values = {k: row.get(k, "").strip() for k in keys}
+        # Respect the pinned profile's missing tokens; do not treat identifiers
+        # such as "NA" as a shared camera in TDWG (GBIF only declares blank).
+        yield {k: ("" if v in missing_values else v) for k, v in values.items()}
 
 
 def _unique(rows, key, name):
@@ -181,7 +186,8 @@ def _inspect_camtrap_dp(package, splits=None):
         used_paths.add(path)
         raw=_read(path)
         sources[table]=_digest(raw)
-        tables[table]=_unique(_rows(raw,table), {"deployments":"deploymentID",
+        missing_values = ("", "NA", "NaN", "nan") if family == "tdwg" else ("",)
+        tables[table]=_unique(_rows(raw,table,missing_values), {"deployments":"deploymentID",
                                                "media":"mediaID","observations":"observationID"}[table],table)
     deployments, media, observations = (tables[t] for t in TABLES)
     periods={}
@@ -283,11 +289,13 @@ def _inspect_camtrap_dp(package, splits=None):
                                "multiple_linked_event_ids":ambiguous_events,
                                "public_single_animal_box_event_candidates":len(candidates)},
             "split_plan":plan,
+            "location_device_components":summarize_components(deployments, media, assignments),
             "limitations":["Limited Camtrap DP preflight, not full schema or Frictionless validation.",
                 "No photos, media URLs or remote schemas accessed; no dimensions, exact pixels, inference or licenses verified.",
                 "Event-level observations are not propagated to frames or converted to boxes.",
                 "Public flags and box coordinates alone do not authorize use or establish image quality.",
                 "Location and camera device IDs are separate; repeated IDs are review signals, not proof of leakage.",
+                "Connected groups use declared location/device IDs only; missing IDs, extra event/media links and identity errors can hide dependencies.",
                 "No split plan is inferred when none is provided."]}
 
     return report, deployments, media, candidates, assignments
