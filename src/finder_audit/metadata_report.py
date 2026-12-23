@@ -243,7 +243,7 @@ def render_metadata_report(report, command, locale="en"):
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
             '<title>Finder · '+t("title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
-            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("title")+'</h1><p>'+t("intro")+'</p></header>'
+            '<header><h1>'+t("title")+'</h1><p>'+t("intro")+'</p><p class="report-kind">Finder · '+FORMATS[command][0]+'</p></header>'
             '<aside class="notice" role="note">'+t("limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 

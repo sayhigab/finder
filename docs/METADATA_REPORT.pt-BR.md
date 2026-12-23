@@ -69,3 +69,8 @@ têm rolagem própria. Foram verificadas as versões em inglês e português,
 a integridade da re-renderização e a ausência de arquivos externos.
 A validação do fluxo iWildCam ainda usa metadados sintéticos;
 não é uma avaliação do conjunto oficial completo.
+
+O [sistema visual do Finder](../DESIGN.md) também orienta os relatórios
+de classificação e a revisão de candidatas. A comparação de modelos se
+adapta a uma lista de métricas no celular, sem esconder as acurácias
+de câmeras inéditas.

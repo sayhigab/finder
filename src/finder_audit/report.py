@@ -13,7 +13,7 @@ CSS = TOKENS + """
 html{scroll-behavior:smooth}
 main{max-width:1160px;margin:auto;padding:var(--space-6) var(--space-5) var(--space-7)}
 header{padding:var(--space-3) 0 var(--space-5);border-top:4px solid var(--accent-deep)}
-header .brand{color:var(--accent-deep);font-size:.91rem;font-weight:800;letter-spacing:.09em;margin:0 0 var(--space-5)}
+header .brand{color:var(--accent-deep);font-size:.91rem;font-weight:800;letter-spacing:.025em;margin:var(--space-3) 0 0}
 header h1{font-size:clamp(2rem,4.7vw,3.15rem);max-width:30ch;margin:0 0 var(--space-3)}
 header p{color:var(--muted)}
 header .report-kind{color:var(--accent);font-size:.87rem;font-weight:700;margin:var(--space-3) 0 0}
@@ -44,9 +44,9 @@ h4{font-size:1rem;margin:var(--space-5) 0 var(--space-2)}
 .panel .cards{margin:var(--space-3) 0}
 .pill{display:inline-flex;font-weight:650;font-size:.85rem;padding:var(--space-1) var(--space-2);border-radius:6px;background:var(--wash);color:var(--ink)}
 .pill.warn{background:var(--warn-bg);color:var(--gold)}
-.table-wrap{overflow-x:auto;margin:var(--space-3) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
-table{border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.89rem}
-.matched-table table{min-width:1000px}.comparison table{min-width:690px}.comparison a{font-weight:720}
+.table-wrap{overflow-x:auto;margin:var(--space-3) 0 var(--space-5);}
+table{border:1px solid var(--line);background:var(--paper);border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.89rem}
+.matched-table table{min-width:1000px}.comparison table{min-width:690px}.comparison a,.mobile-compare a{font-weight:720}.mobile-compare{display:none}
 th,td{padding:var(--space-3);text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
 th{background:var(--wash);color:var(--ink);font-weight:700}
 tr:last-child td,tr:last-child th{border-bottom:0}
@@ -62,12 +62,18 @@ details[open]>summary{margin-bottom:var(--space-3)}
 footer{color:var(--muted);max-width:80ch;border-top:1px solid var(--line);padding-top:var(--space-5)}
 @media(max-width:560px){
  main{padding:var(--space-4) var(--space-4) var(--space-6)}
- header{padding-bottom:var(--space-4)}header .brand{margin-bottom:var(--space-4)}
+ header{padding-bottom:var(--space-4)}
  .model{padding:var(--space-4) 0 var(--space-5)}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-4)}
  .card{padding:var(--space-2) 0}.card dd{font-size:1.4rem}
  .notice{padding:var(--space-3) var(--space-4)}
  .mobile-hint{display:block;color:var(--muted);font-size:.87rem;margin:var(--space-2) 0}
+ .comparison{display:none}
+ .mobile-compare{display:block}
+ .mobile-compare article{border-top:1px solid var(--line);padding:var(--space-3) 0}
+ .mobile-compare dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2) var(--space-4);margin:var(--space-3) 0 0}
+ .mobile-compare dt{font-size:.82rem;color:var(--muted);font-weight:650}
+ .mobile-compare dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
 }
 @media print{
  :root{--bg:#fff;--paper:#fff}
@@ -251,8 +257,8 @@ def _compare_models(results, model_names, t, locale):
     if len(results) < 2:
         return ""
     headers = ("model", "samples", "original_accuracy", "seen_accuracy", "unseen_accuracy", "gap")
-    out = [f'<p class="mobile-hint">{escape(t["table_hint"])}</p>'
-           f'<div class="table-wrap comparison" tabindex="0" role="region" aria-label="{escape(t["overview"])}"><table><thead><tr>',
+    mobile=[]
+    out = [f'<div class="table-wrap comparison" tabindex="0" role="region" aria-label="{escape(t["overview"])}"><table><thead><tr>',
            "".join(f'<th scope="col">{escape(t[k])}</th>' for k in headers), "</tr></thead><tbody>"]
     for i,(name,result) in enumerate(results.items(),1):
         metrics=result["metrics"]
@@ -262,11 +268,15 @@ def _compare_models(results, model_names, t, locale):
         seen_text=_pct(seen["accuracy"],locale)+f' (n={seen["n"]})' if seen else t["no_support"]
         unseen_text=_pct(unseen["accuracy"],locale)+f' (n={unseen["n"]})' if unseen else t["no_support"]
         gap=_pp(seen["accuracy"]-unseen["accuracy"],locale)+" pp" if seen and unseen else t["no_support"]
-        out.append(f'<tr><th scope="row"><a href="#model-{i}">{escape(model_names[name])}</a></th>'
-                   + "".join(f'<td>{escape(str(value))}</td>' for value in
-                      (result["n_test"],_pct(original["accuracy"],locale),seen_text,unseen_text,gap))+"</tr>")
+        values=(result["n_test"],_pct(original["accuracy"],locale),seen_text,unseen_text,gap)
+        anchor=f'<a href="#model-{i}">{escape(model_names[name])}</a>'
+        out.append(f'<tr><th scope="row">{anchor}</th>'+
+                   "".join(f'<td>{escape(str(value))}</td>' for value in values)+"</tr>")
+        mobile.append(f'<article>{anchor}<dl>'+"".join(
+            f'<div><dt>{escape(t[k])}</dt><dd>{escape(str(value))}</dd></div>'
+            for k,value in zip(headers[1:],values))+"</dl></article>")
     out.append("</tbody></table></div>")
-    return "".join(out)
+    return "".join(out)+'<div class="mobile-compare">'+"".join(mobile)+"</div>"
 
 
 def write_report(results, output, *, locale="en", summary_only=False, synthetic=False, include_json=True):
@@ -291,8 +301,8 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:">'
         f'<title>Finder | {escape(t["title"])}</title><style>{CSS}</style></head><body><main id="overview">',
-        f'<header><p class="brand">FINDER</p>'
-        f'<h1>{escape(t["title"])}</h1><p>{escape(t["subtitle"])}</p><p class="report-kind">{escape(t["demo"] if synthetic else t["audit"])}</p></header>',
+        f'<header>'
+        f'<h1>{escape(t["title"])}</h1><p>{escape(t["subtitle"])}</p><p class="report-kind">Finder · {escape(t["demo"] if synthetic else t["audit"])}</p></header>',
         f'<aside class="notice"><strong>{escape(t["limits"])}</strong><p>{escape(t["limits_short"])}</p>'
         + (f'<p>{escape(t["demo_note"])}</p>' if synthetic else "")
         + f'<details><summary>{escape(t["limits_expand"])}</summary><p>{escape(t["limits_body"])}</p><p>{escape(privacy)}</p></details></aside>',

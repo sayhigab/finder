@@ -53,3 +53,7 @@ and verified table containment and separate scrolling for wide tables.
 Both report languages and integrity-checked re-rendering were tested.
 iWildCam workflow validation uses synthetic metadata, not an official
 full-dataset evaluation.
+
+The [Finder design system](../DESIGN.md) also guides classifier reports
+and candidate review. The model comparison shows labeled metrics on
+mobile without hiding unseen-camera accuracy.
