@@ -34,3 +34,13 @@ dataset; run the actual CLI import and scan on the compatible subset.
 Recheck manifest bounds, splits, label/category mapping and image bytes with
 an independent implementation. Share only aggregate measurements and source
 fingerprints; never share raw metadata, filenames, coordinates or photos.
+
+Metadata-only input accommodation, recorded before image download:
+the original JSON is 75,988,493 bytes, above Finder's 64 MiB cap.
+Reserialize the parsed complete object with compact JSON separators
+and ASCII escaping, verify round-trip equality, and retain both hashes.
+The compact object is 59,962,621 bytes; no records or fields are removed,
+no identifiers or values changed. Original SHA-256
+`19210bf1daccdfa3b3378d58b2df823e6a3acc291fe037490ec58fb6d66dc055`;
+compact SHA-256
+`e696d22489db6a17c7b8e22117872d8cf61631f393266dff90b093359c5b20d9`.
