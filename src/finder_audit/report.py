@@ -11,6 +11,12 @@ def write_report(results,output):
     for model,r in results.items():
         blocks.append(f"<h2>{escape(model)}</h2><p>{r['n_test']} test images · Seed {r['seed']}</p>")
         blocks.append('<p class="warning">Split overlaps: '+" · ".join(f"{escape(k)}: {len(v)}" for k,v in r["split_leakage"].items())+"</p>")
+        near=r.get("near_duplicates")
+        if near is not None:
+            state="complete within configured fingerprint threshold" if near["search_complete"] else "INCOMPLETE: "+str(near["stop_reason"])
+            blocks.append(f'<p class="warning">Perceptual candidates: {near["candidate_count"]} · '
+                          f'Hamming distance ≤ {near["threshold"]} · {escape(state)}. '
+                          'Manual review required; similarity is not proof of a duplicate. See audit.json.</p>')
         for group,vs in r["metrics"].items():
             blocks.append(f"<h3>{escape(group)}</h3><table><thead><tr><th>Input</th><th>n</th><th>Accuracy</th><th>Macro F1</th><th>Drop (pp)</th><th>Label changes</th></tr></thead><tbody>")
             for name,m in vs.items():

@@ -34,10 +34,11 @@ def perceptual_candidates(samples, threshold=6, max_comparisons=2_000_000,
     """
     if not isinstance(threshold, int) or not 0 <= threshold <= 8:
         raise ValueError("Near-duplicate threshold must be an integer from 0 to 8")
-    if max_comparisons < 1 or max_matches < 1:
+    if not all(isinstance(n, int) and n > 0 for n in (max_comparisons, max_matches)):
         raise ValueError("Near-duplicate budgets must be positive")
     buckets = defaultdict(set)
     seen = defaultdict(lambda: defaultdict(list))
+    splits_seen = set()
     matches = []
     comparisons = 0
     processed = 0
@@ -51,7 +52,8 @@ def perceptual_candidates(samples, threshold=6, max_comparisons=2_000_000,
         with Image.open(sample.path) as im:
             fingerprint = difference_hash(im)
         keys = list(_chunks(fingerprint, threshold + 1))
-        possible = set().union(*(buckets[k] for k in keys))
+        possible = set().union(*(buckets.get((split, *k), ()) for split in splits_seen
+                                 if split != sample.split for k in keys))
         for prev_hash in sorted(possible):
             prior = seen[prev_hash]
             if all(split == sample.split for split in prior):
@@ -73,6 +75,7 @@ def perceptual_candidates(samples, threshold=6, max_comparisons=2_000_000,
                                     "hamming_distance": distance})
         seen[fingerprint][sample.split].append(ordinal)
         for key in keys:
-            buckets[key].add(fingerprint)
+            buckets[(sample.split, *key)].add(fingerprint)
+        splits_seen.add(sample.split)
         processed += 1
     return output()

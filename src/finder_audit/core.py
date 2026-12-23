@@ -119,7 +119,8 @@ def camera_accuracy(rows, variant, seed, replicates=2000, minimum_groups=5):
         result["bootstrap_95"]=[float(x) for x in np.quantile(means,[.025,.975])]
     return result
 
-def audit(samples,predict,seed=42):
+def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
+          near_max_comparisons=2_000_000,near_max_matches=1000):
     overlaps=leakage(samples)
     training={s.group for s in samples if s.split=="train"}
     rows=[]
@@ -149,4 +150,9 @@ def audit(samples,predict,seed=42):
             m["prediction_change_rate"]=sum(r["predictions"][name]["label"]!=r["predictions"]["original"]["label"] for r in paired)/len(paired)
             m["camera_cluster_summary"]=camera_accuracy(paired,name,seed)
             results[group][name]=m
-    return {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows}
+    result = {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows}
+    if near_duplicates:
+        from .near_duplicates import perceptual_candidates
+        result["near_duplicates"] = perceptual_candidates(samples, threshold=near_threshold,
+            max_comparisons=near_max_comparisons, max_matches=near_max_matches)
+    return result
