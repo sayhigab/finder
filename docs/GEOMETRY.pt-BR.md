@@ -75,6 +75,8 @@ de vazamento.
 
 Na [regressão pareada Wellington](../experiments/WELLINGTON_FOOTER_RESULTS.md), excluir os 10% inferiores removeu 495 candidatas de outras fontes entre locais e reteve 47 de 48 cópias conhecidas. O estudo reutilizou o conjunto que motivou a exclusão e apenas JPEGs redimensionados sem rotação; não é validação independente.
 
+O [desafio independente de Nkhotakota](../experiments/MALAWI_FOOTER_RESULTS.md), no Malawi, aplicou a mesma máscara a 48 novas imagens de 12 locais: reduziu 1.504 candidatas a 53, preservando 47/48 cópias conhecidas. É evidência independente para rodapés de layout semelhante, não uma recomendação de exclusão geral.
+
 ## Revise as candidatas
 
 Edite a coluna `decision` para `duplicate` (duplicada), `distinct`

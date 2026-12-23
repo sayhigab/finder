@@ -77,6 +77,8 @@ the candidate differences. Never infer absence of leakage from fewer hits.
 
 In the [paired Wellington footer regression](../experiments/WELLINGTON_FOOTER_RESULTS.md), the user-declared bottom 10% removed 495 cross-location other-source candidates, while retaining 47 of 48 known copies. This reused the motivating cohort and only same-orientation half-size JPEGs; it is not independent validation.
 
+The separate [Nkhotakota challenge](../experiments/MALAWI_FOOTER_RESULTS.md) tested the unchanged mask on 48 new sources from 12 location keys: 1,504 candidates became 53, retaining 47/48 known copies. This is independent evidence for similar bottom-overlay layouts, not a general mask recommendation.
+
 ## Review
 
 Fill in the `decision` column with `duplicate`, `distinct`, `uncertain`

@@ -1,0 +1,142 @@
+{
+  "scope": "independent_nkhotakota_fixed_footer_challenge",
+  "metadata_sha256": "5915d290527c4c565390b9c1d850a209371d8b152064aa94007bec6d2bb55671",
+  "cohort_sha256": "9011c84e1c0235e6a5008a6b81f725a867043be4b3ebcb1e48688e2debd455d1",
+  "ordered_source_sha256_digest": "47ee12ebfff3db4d18d658f5cc4a4f513cf2cd3fc12ce305aeb77cb54465d63c",
+  "source_format_counts": {
+    "MPO": 48
+  },
+  "sources": 48,
+  "location_keys": 12,
+  "source_pixel_duplicates": 0,
+  "transform": "half_jpeg25",
+  "exact_pixel_overlap": {
+    "cross_partition_exact_pixel_pairs": 0,
+    "cross_partition_shared_pixel_hashes": 0
+  },
+  "versions": {
+    "opencv": "4.14.0",
+    "Pillow": "13.0.0"
+  },
+  "results": {
+    "full_image": {
+      "search": {
+        "algorithm": "sift_homography_v1",
+        "opencv_version": "4.14.0",
+        "parameters": {
+          "long_edge": 640,
+          "keypoint_limit": 256,
+          "ratio": 0.75,
+          "min_inliers": 8,
+          "min_inlier_fraction": 0.5,
+          "minimum_coverage": 0.01,
+          "reprojection_pixels": 3.0
+        },
+        "max_pairs": 100000,
+        "max_matches": 100000,
+        "total_cross_split_pairs": 2304,
+        "processed_pairs": 2304,
+        "featureless_pairs": 0,
+        "search_complete": true,
+        "stop_reason": null,
+        "images_without_descriptors": 0,
+        "ranking": "inliers_then_fraction",
+        "candidate_count": 1504,
+        "limitations": [
+          "Shared planar regions are review candidates, not duplicate proof.",
+          "Static backgrounds, repeated structures and featureless images limit this method.",
+          "No global hash prefilter; incomplete runs do not rule out additional pairs."
+        ]
+      },
+      "known_copy": {
+        "pairs": 48,
+        "returned": 48
+      },
+      "other_source_within_location": {
+        "pairs": 144,
+        "returned": 99
+      },
+      "other_source_across_location": {
+        "pairs": 2112,
+        "returned": 1357
+      }
+    },
+    "exclude_bottom_decile": {
+      "search": {
+        "algorithm": "sift_homography_v1",
+        "opencv_version": "4.14.0",
+        "parameters": {
+          "long_edge": 640,
+          "keypoint_limit": 256,
+          "ratio": 0.75,
+          "min_inliers": 8,
+          "min_inlier_fraction": 0.5,
+          "minimum_coverage": 0.01,
+          "reprojection_pixels": 3.0
+        },
+        "max_pairs": 100000,
+        "max_matches": 100000,
+        "total_cross_split_pairs": 2304,
+        "processed_pairs": 2304,
+        "featureless_pairs": 0,
+        "search_complete": true,
+        "stop_reason": null,
+        "images_without_descriptors": 0,
+        "ranking": "inliers_then_fraction",
+        "candidate_count": 53,
+        "limitations": [
+          "Shared planar regions are review candidates, not duplicate proof.",
+          "Static backgrounds, repeated structures and featureless images limit this method.",
+          "No global hash prefilter; incomplete runs do not rule out additional pairs.",
+          "Excluded regions remove potential evidence; compare against an unmasked scan."
+        ],
+        "exclusion": {
+          "scope": "same_rectangles_all_raw_rasters",
+          "rectangles": [
+            [
+              0.0,
+              0.9,
+              1.0,
+              1.0
+            ]
+          ],
+          "max_resized_excluded_fraction": 0.1,
+          "min_resized_excluded_fraction": 0.1,
+          "boundary_keypoints_rejected": 2784,
+          "support_radius_factor": 8.0,
+          "support_radius_padding_pixels": 2,
+          "original_images_modified": false
+        }
+      },
+      "known_copy": {
+        "pairs": 48,
+        "returned": 47
+      },
+      "other_source_within_location": {
+        "pairs": 144,
+        "returned": 6
+      },
+      "other_source_across_location": {
+        "pairs": 2112,
+        "returned": 0
+      }
+    }
+  },
+  "paired_changes": {
+    "known_copy": {
+      "retained": 47,
+      "added": 0,
+      "removed": 1
+    },
+    "other_source_within_location": {
+      "retained": 6,
+      "added": 0,
+      "removed": 93
+    },
+    "other_source_across_location": {
+      "retained": 0,
+      "added": 0,
+      "removed": 1357
+    }
+  }
+}
