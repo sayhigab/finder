@@ -1,9 +1,9 @@
-# Audit an ONNX or TorchScript classifier
+# Audit an ONNX, torch.export or TorchScript classifier
 
 [Português brasileiro](LOCAL_MODELS.pt-BR.md)
 
 Finder can now run a **trusted local model file** on CPU without writing a Python
-adapter. These two optional integrations support an RGB image classifier with a
+adapter. These optional integrations support an RGB image classifier with a
 single input and one multiclass floating-point output, shape `[1, number_of_classes]`.
 No model weights are downloaded by the adapter and no image data is sent to a service.
 
@@ -22,7 +22,18 @@ python examples/local_model_demo.py --backend onnx --output runs/onnx-fixture
 python -m finder_audit audit --manifest runs/onnx-fixture/manifest.csv --onnx-model runs/onnx-fixture/classifier.onnx --model-config runs/onnx-fixture/model.json --output runs/onnx-audit
 ```
 
-### TorchScript (for an existing exported PyTorch module)
+### torch.export (recommended for current PyTorch)
+
+```bash
+python -m pip install -e ".[torch-export]"
+python examples/local_model_demo.py --backend torch_export --output runs/pt2-fixture
+python -m finder_audit audit --manifest runs/pt2-fixture/manifest.csv --torch-export-model runs/pt2-fixture/classifier.pt2 --model-config runs/pt2-fixture/model.json --output runs/pt2-audit
+```
+
+### TorchScript (legacy, only PyTorch versions before 2.16)
+
+PyTorch [removed the public TorchScript APIs in 2.16](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial).
+Use a separate environment for the legacy `torch` extra, or prefer ONNX or `torch.export`.
 
 ```bash
 python -m pip install -e ".[torch]"
@@ -30,7 +41,7 @@ python examples/local_model_demo.py --backend torchscript --output runs/torch-fi
 python -m finder_audit audit --manifest runs/torch-fixture/manifest.csv --torchscript-model runs/torch-fixture/classifier.pt --model-config runs/torch-fixture/model.json --output runs/torch-audit
 ```
 
-Open `runs/onnx-audit/report.html` or `runs/torch-audit/report.html`. The examples
+Open `runs/onnx-audit/report.html` or `runs/torch-audit/report.html`, or `runs/pt2-audit/report.html`. The examples
 create a tiny red/blue classifier, two synthetic images and the config. Expect
 two test samples, 100% original accuracy and a positive mean fixed true-class
 score drop under foreground masking. This only checks the adapter path, not
@@ -66,8 +77,12 @@ layout, quantized inputs, detection or multi-label sigmoid models.
 python -m finder_audit audit --manifest data/manifest.csv --onnx-model data/classifier.onnx --model-config data/model.json --output runs/my-model
 ```
 
-You can replace `--onnx-model data/classifier.onnx` with
-`--torchscript-model data/classifier.pt` for a TorchScript export. A state dict,
+For a CPU `torch.export` model, replace the ONNX flag with
+`--torch-export-model data/classifier.pt2`. Export with `torch.export.export`
+and `torch.export.save` using the model in evaluation mode and a matching input
+shape. Exported programs may not be compatible across different PyTorch
+versions; use the version used to create the export. For legacy TorchScript,
+use `--torchscript-model data/classifier.pt`. A state dict,
 ordinary Python pickle, Hugging Face repository or raw checkpoint is not accepted
 as a TorchScript module. Never load a model artifact or Python adapter from an
 untrusted source; serialized models can contain executable or resource-intensive

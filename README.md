@@ -75,7 +75,7 @@ After the demo, the included example adapter can audit its generated manifest us
 
 ## Audit your own model (advanced)
 
-[Audit a local ONNX or TorchScript model](docs/LOCAL_MODELS.md) — no custom Python adapter required.
+[Audit a local ONNX / torch.export or TorchScript model](docs/LOCAL_MODELS.md) — no custom Python adapter required.
 
 Create a UTF-8 CSV with paths relative to the manifest.
 

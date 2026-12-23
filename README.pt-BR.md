@@ -77,7 +77,7 @@ Após a demonstração, o adaptador de exemplo incluído pode auditar o manifest
 
 ## Audite seu próprio modelo (avançado)
 
-[Audite um modelo local ONNX ou TorchScript](docs/LOCAL_MODELS.pt-BR.md) — sem precisar programar um adaptador Python.
+[Audite um modelo local ONNX / torch.export ou TorchScript](docs/LOCAL_MODELS.pt-BR.md) — sem precisar programar um adaptador Python.
 
 Crie um CSV em UTF-8 com caminhos relativos ao manifesto.
 

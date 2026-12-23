@@ -77,7 +77,7 @@ Start-Process .\runs\demo\report.html
 
 ## Аудит власної моделі (розширений сценарій)
 
-[Аудит локальної моделі ONNX або TorchScript](docs/LOCAL_MODELS.md) (посібник англійською), без написання адаптера Python.
+[Аудит локальної моделі ONNX / torch.export або TorchScript](docs/LOCAL_MODELS.md) (посібник англійською), без написання адаптера Python.
 
 Створіть CSV-файл у кодуванні UTF-8 зі шляхами, заданими відносно файлу маніфесту.
 

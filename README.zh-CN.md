@@ -77,7 +77,7 @@ Start-Process .\runs\demo\report.html
 
 ## 审计自己的模型（进阶）
 
-[审计本地 ONNX 或 TorchScript 模型](docs/LOCAL_MODELS.md)（英文指南），无需编写 Python 适配器。
+[审计本地 ONNX / torch.export 或 TorchScript 模型](docs/LOCAL_MODELS.md)（英文指南），无需编写 Python 适配器。
 
 创建 UTF-8 编码的 CSV 文件，图像路径相对于清单文件。
 

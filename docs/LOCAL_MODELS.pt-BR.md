@@ -1,4 +1,4 @@
-# Auditar um classificador ONNX ou TorchScript
+# Auditar um classificador ONNX, torch.export ou TorchScript
 
 [English](LOCAL_MODELS.md)
 
@@ -22,7 +22,18 @@ python examples/local_model_demo.py --backend onnx --output runs/onnx-fixture
 python -m finder_audit audit --manifest runs/onnx-fixture/manifest.csv --onnx-model runs/onnx-fixture/classifier.onnx --model-config runs/onnx-fixture/model.json --output runs/onnx-audit
 ```
 
-### TorchScript (para um módulo PyTorch já exportado)
+### torch.export (recomendado para PyTorch atual)
+
+```bash
+python -m pip install -e ".[torch-export]"
+python examples/local_model_demo.py --backend torch_export --output runs/pt2-fixture
+python -m finder_audit audit --manifest runs/pt2-fixture/manifest.csv --torch-export-model runs/pt2-fixture/classifier.pt2 --model-config runs/pt2-fixture/model.json --output runs/pt2-audit
+```
+
+### TorchScript (legado, somente PyTorch anterior a 2.16)
+
+O PyTorch [removeu as APIs públicas do TorchScript na versão 2.16](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial).
+Use um ambiente separado para a dependência legada `torch` ou prefira ONNX ou `torch.export`.
 
 ```bash
 python -m pip install -e ".[torch]"
@@ -30,7 +41,7 @@ python examples/local_model_demo.py --backend torchscript --output runs/torch-fi
 python -m finder_audit audit --manifest runs/torch-fixture/manifest.csv --torchscript-model runs/torch-fixture/classifier.pt --model-config runs/torch-fixture/model.json --output runs/torch-audit
 ```
 
-Abra `runs/onnx-audit/report.html` ou `runs/torch-audit/report.html`. Os exemplos
+Abra `runs/onnx-audit/report.html` ou `runs/torch-audit/report.html`, ou `runs/pt2-audit/report.html`. Os exemplos
 criam um classificador simples de vermelho/azul, duas imagens sintéticas e o
 arquivo de configuração. O resultado esperado é duas amostras de teste,
 100% de acurácia original e queda média positiva na probabilidade da classe
@@ -67,8 +78,11 @@ multirrótulo/detecção, use um adaptador Python confiável com
 python -m finder_audit audit --manifest data/manifest.csv --onnx-model data/classifier.onnx --model-config data/model.json --output runs/my-model
 ```
 
-Para TorchScript, substitua `--onnx-model data/classifier.onnx` por
-`--torchscript-model data/classifier.pt`. Um state dict, um pickle comum,
+Para um modelo CPU no formato `torch.export`, substitua o argumento ONNX por
+`--torch-export-model data/classifier.pt2`. Exporte com `torch.export.export` e
+`torch.export.save`, com o modelo em modo de avaliação e a entrada compatível.
+Use a mesma versão do PyTorch utilizada para exportar; arquivos podem não ser
+compatíveis entre versões. Para TorchScript legado, use `--torchscript-model data/classifier.pt`. Um state dict, um pickle comum,
 repositório Hugging Face ou checkpoint bruto não é um módulo TorchScript.
 Carregue apenas arquivos e adaptadores confiáveis; eles podem conter operações
 executáveis ou que consomem muitos recursos. CPU não é uma sandbox de segurança.

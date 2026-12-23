@@ -10,7 +10,7 @@ features, measured evidence and future work.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
 - Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
-- Optional local ONNX and TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
+- Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Ten localized READMEs and synthetic benchmark graphics.
 
 See [methodology](docs/METHODOLOGY.md) and [upstream design notes](docs/UPSTREAM_DESIGN.md)

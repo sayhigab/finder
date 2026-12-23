@@ -77,7 +77,7 @@ Demodan sonra, beraberinde gelen örnek adaptör basit bir şekil kuralı kullan
 
 ## Kendi modelinizi denetleyin (ileri düzey)
 
-[Yerel ONNX veya TorchScript modelini denetleyin](docs/LOCAL_MODELS.md) (İngilizce kılavuz); Python adaptörü yazmak gerekmez.
+[Yerel ONNX / torch.export veya TorchScript modelini denetleyin](docs/LOCAL_MODELS.md) (İngilizce kılavuz); Python adaptörü yazmak gerekmez.
 
 Dosya yolları manifest dosyasına göre bağıl olacak şekilde UTF-8 kodlamalı bir CSV oluşturun.
 
