@@ -60,6 +60,8 @@ class ReportTests(unittest.TestCase):
             self.assertIn("Indisponível",pt)
             self.assertIn("100,0%",pt)
             self.assertIn("audit.json contém registros detalhados",pt)
+            self.assertIn("Primeiro plano versus controle de mesma área",pt)
+            self.assertIn("1 / 2",pt)
             self.assertEqual(json.loads((root/"pt/audit.json").read_text()),{model:r})
             self.assertEqual((root/"pt/audit.json").read_bytes(),(root/"en/audit.json").read_bytes())
             parser=Elements()
@@ -82,7 +84,20 @@ class ReportTests(unittest.TestCase):
             self.assertIn("Not scanned",html)
             self.assertIn("Random background mask (same area)</th><td>1</td>",html)
             self.assertIn("Paired original",html)
+            self.assertIn("Foreground vs same-area control",html)
+            self.assertIn("1 / 2",html)
+            self.assertIn("True-class score difference",html)
             self.assertIn("at least five groups",html)
+
+    def test_older_audit_does_not_invent_matched_values(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);r=result(root)
+            del r["matched_control"]
+            write_report({"custom_model":r},root/"report")
+            html=(root/"report/report.html").read_text()
+            self.assertIn("This audit predates the matched-control summary",html)
+            self.assertNotIn("Matched / total",html)
+            self.assertEqual(json.loads((root/"report/audit.json").read_text()),{"custom_model":r})
 
     def test_cli_report_locale_and_provenance(self):
         with tempfile.TemporaryDirectory() as d:

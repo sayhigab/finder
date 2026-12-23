@@ -148,6 +148,42 @@ def _cluster(result, t, locale):
             + _card(t["interval"], value, True) + "</dl></div>")
 
 
+def _matched_table(result, t, locale):
+    title = t["matched_title"]
+    out = [f'<div class="panel"><h3>{escape(title)}</h3>']
+    matched = result.get("matched_control")
+    if matched is None:
+        return "".join(out) + f'<p class="muted">{escape(t["matched_legacy"])}</p></div>'
+    headers = [t[key] for key in ("matched_subset", "matched_support", "original",
+               "matched_fg", "matched_bg", "matched_contrast", "matched_score",
+               "matched_camera", "matched_interval")]
+    out.append(f'<p class="muted">{escape(t["matched_intro"])}</p>'
+               f'<p class="mobile-hint">{escape(t["table_hint"])}</p>'
+               f'<div class="table-wrap" tabindex="0" role="region" aria-label="{escape(title)}">'
+               '<table><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+               + '</tr></thead><tbody>')
+    for group in AGGREGATES:
+        if group not in matched:
+            continue
+        m = matched[group]
+        score = m["fixed_true_class"]
+        cluster = m["camera_cluster"]
+        interval = cluster["bootstrap_95"]
+        values = [f'{m["n"]} / {m["total_n"]}']
+        values.extend(_pct(m[k], locale) if m[k] is not None else t["no_support"]
+                      for k in ("original_accuracy", "foreground_accuracy", "control_accuracy"))
+        values.append(_pp(m["accuracy_contrast"], locale) if m["n"] else t["no_support"])
+        values.append(f'{_pp(score["contrast"],locale)} (n={score["n"]})'
+                      if score["n"] else f'{t["no_support"]} (n=0)')
+        values.append(f'{_pp(cluster["equal_camera_contrast"],locale)} ({cluster["n_groups"]})'
+                      if cluster["n_groups"] else t["no_support"])
+        values.append(f'{_pp(interval[0],locale)} – {_pp(interval[1],locale)}'
+                      if interval is not None else t["no_support"])
+        out.append(f'<tr><th scope="row">{escape(t[group])}</th>'
+                   + "".join(f'<td>{escape(value)}</td>' for value in values) + '</tr>')
+    return "".join(out) + '</tbody></table></div></div>'
+
+
 def write_report(results, output, *, locale="en", summary_only=False, synthetic=False, include_json=True):
     """Write JSON unchanged, and an HTML report in English or Brazilian Portuguese.
 
@@ -184,6 +220,7 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         parts.append(_overview(result,t,locale))
         parts.append(_leakage(result,t))
         parts.append(_cluster(result,t,locale))
+        parts.append(_matched_table(result,t,locale))
         parts.append(f'<h3>{escape(t["paired"])}</h3><p class="muted">{escape(t["paired_intro"])}</p>'
                      f'<p class="muted">{escape(t["fixed_intro"])}</p>')
         for group in AGGREGATES:
