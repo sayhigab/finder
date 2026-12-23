@@ -4,54 +4,78 @@ import json
 from pathlib import Path
 
 from .report_text import TEXT
+from .design import TOKENS
 
 AGGREGATES = ("all_test", "declared_seen_groups", "declared_unseen_groups")
 VARIANTS = ("original", "foreground_masked", "background_masked", "random_background_masked")
 
-CSS = """
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-:root{color-scheme:light;--ink:#172e2b;--muted:#536966;--line:#d9e4df;--paper:#fff;--bg:#f1f5f2;--accent:#145e50;--gold:#754913}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:1160px;margin:auto;padding:32px 24px 64px}
-header{background:#113b33;color:#fff;border-radius:20px;padding:26px 30px;position:relative;overflow:hidden}
-header p{color:#d9eee7;max-width:68ch;margin:12px 0 0}
-header .brand{font-size:.9rem;font-weight:750;letter-spacing:.12em}
-header h1{font-size:clamp(1.75rem,4.3vw,2.7rem);line-height:1.12;margin:10px 0 6px;max-width:26ch}
-.eyebrow{font-size:.78rem;letter-spacing:.09em;font-weight:750;text-transform:uppercase;color:var(--muted);margin:0}
-header .eyebrow{color:#c5e5da}
-.notice{background:#fff8e9;border:1px solid #ead7ac;border-left:5px solid #a87932;border-radius:12px;padding:16px 20px;margin-top:20px;color:var(--gold)}
-.notice strong{display:block;margin-bottom:3px}.notice p{margin:3px 0}.notice details{border:0;padding:5px 0 0;margin:5px 0 0}.notice details summary{font-size:.88rem}.notice details[open]>summary{margin-bottom:5px}.mobile-hint{display:none}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
-nav a,.back{color:var(--accent);font-weight:650;text-decoration:none}
-nav a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
-a:hover{text-decoration:underline}
-a:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #296e9f;outline-offset:3px}
-.model{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;margin:24px 0}
-h2,h3,h4{line-height:1.25;overflow-wrap:anywhere}h2{font-size:1.85rem;margin:0 0 6px}h3{font-size:1.25rem;margin:28px 0 8px}h4{font-size:1rem;margin:16px 0 8px}
-p{margin:8px 0}.muted{color:var(--muted);font-size:.93rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
-.card{border:1px solid var(--line);border-radius:12px;padding:15px 16px;min-width:0;background:#f8faf8}
-.card dt{font-size:.83rem;color:var(--muted);font-weight:650}.card dd{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:750;line-height:1.2;margin:6px 0 0;overflow-wrap:anywhere}
-.card dd.small{font-size:1rem;line-height:1.4}
-.panel{border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:12px}
-.panel h3{margin:0 0 7px}.panel .cards{margin:10px 0}
-.pill{display:inline-block;font-weight:700;font-size:.88rem;padding:4px 10px;border-radius:999px;background:#e5efeb;color:var(--ink)}
-.pill.warn{background:#f8ebd1;color:var(--gold)}
-.table-wrap{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.86rem}
+CSS = TOKENS + """
+html{scroll-behavior:smooth}
+main{max-width:1160px;margin:auto;padding:var(--space-6) var(--space-5) var(--space-7)}
+header{padding:var(--space-3) 0 var(--space-5);border-top:4px solid var(--accent-deep)}
+header .brand{color:var(--accent-deep);font-size:.91rem;font-weight:800;letter-spacing:.09em;margin:0 0 var(--space-5)}
+header h1{font-size:clamp(2rem,4.7vw,3.15rem);max-width:30ch;margin:0 0 var(--space-3)}
+header p{color:var(--muted)}
+header .report-kind{color:var(--accent);font-size:.87rem;font-weight:700;margin:var(--space-3) 0 0}
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:var(--space-4) var(--space-5);margin:0 0 var(--space-5);color:var(--gold)}
+.notice strong{display:block;margin-bottom:var(--space-1)}
+.notice p{margin:var(--space-1) 0}
+.notice details{border:0;padding:var(--space-2) 0 0;margin:var(--space-1) 0 0}
+.notice details summary{font-size:.9rem}
+.mobile-hint{display:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:var(--space-2) 0 var(--space-5)}
+nav a,.back{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-2) var(--space-3);border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+nav a:hover{background:var(--wash)}
+.model{padding:var(--space-5) 0 var(--space-6);margin:var(--space-5) 0;border-top:2px solid var(--accent)}
+.model h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.02em;margin:0 0 var(--space-2)}
+h2{font-size:1.55rem;margin:var(--space-5) 0 var(--space-2)}
+h3{font-size:1.22rem;margin:var(--space-6) 0 var(--space-2)}
+h4{font-size:1rem;margin:var(--space-5) 0 var(--space-2)}
+.model-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-4)}
+.model-heading .report-kind{color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:var(--space-4) var(--space-5);margin:var(--space-4) 0 var(--space-5)}
+.card{border-top:1px solid var(--line);padding:var(--space-3) 0;min-width:0}
+.card dt{font-size:.83rem;color:var(--muted);font-weight:650}
+.card dd{font-size:clamp(1.35rem,2.5vw,1.85rem);font-weight:720;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:var(--space-1) 0 0;overflow-wrap:anywhere}
+.card dd.small{font-size:1rem;line-height:1.4;letter-spacing:0}
+.panel{border-top:1px solid var(--line);padding:var(--space-5) 0 0;margin:var(--space-5) 0}
+.panel h3{margin:0 0 var(--space-2)}
+.panel .cards{margin:var(--space-3) 0}
+.pill{display:inline-flex;font-weight:650;font-size:.85rem;padding:var(--space-1) var(--space-2);border-radius:6px;background:var(--wash);color:var(--ink)}
+.pill.warn{background:var(--warn-bg);color:var(--gold)}
+.table-wrap{overflow-x:auto;margin:var(--space-3) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.89rem}
 .matched-table table{min-width:1000px}
-th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
-th{background:#edf3ef;color:#294b44;font-weight:750}tr:last-child td,tr:last-child th{border-bottom:0}
+th,td{padding:var(--space-3);text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{background:var(--wash);color:var(--ink);font-weight:700}
+tr:last-child td,tr:last-child th{border-bottom:0}
 tbody th{background:var(--paper);font-weight:650;min-width:145px;max-width:220px}
-td{white-space:nowrap}.accuracy{min-width:130px}.accuracy meter{display:block;margin-top:4px;width:105px;height:11px;accent-color:var(--accent)}
+td{white-space:nowrap}
+.accuracy{min-width:130px}
+.accuracy meter{display:block;margin-top:var(--space-1);width:105px;height:11px;accent-color:var(--accent)}
 meter::-webkit-meter-optimum-value{background:var(--accent)}
-details{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0}
-summary{cursor:pointer;font-weight:720;line-height:1.4;overflow-wrap:anywhere}
-details details{background:#f8faf8}details[open]>summary{margin-bottom:12px}
-footer{color:var(--muted);max-width:90ch}
-@media(max-width:560px){main{padding:14px 12px 32px}header{padding:19px 18px;border-radius:14px}.model{padding:18px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px 10px}.card dd{font-size:1.35rem}.panel{padding:12px}.mobile-hint{display:block;color:var(--muted);font-size:.85rem;margin:6px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{main{padding:0}header{background:#fff;color:#000;border:1px solid #aaa}header p,header .eyebrow{color:#333}nav,.back{display:none}.model{break-inside:avoid}.table-wrap{overflow:visible}table,.matched-table table{min-width:0;font-size:9pt}th,td{padding:5px}}
+details{border-top:1px solid var(--line);padding:var(--space-3) 0;margin:var(--space-3) 0}
+summary{cursor:pointer;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+details details{padding-inline:var(--space-3)}
+details[open]>summary{margin-bottom:var(--space-3)}
+footer{color:var(--muted);max-width:80ch;border-top:1px solid var(--line);padding-top:var(--space-5)}
+@media(max-width:560px){
+ main{padding:var(--space-4) var(--space-4) var(--space-6)}
+ header{padding-bottom:var(--space-4)}header .brand{margin-bottom:var(--space-4)}
+ .model{padding:var(--space-4) 0 var(--space-5)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-4)}
+ .card{padding:var(--space-2) 0}.card dd{font-size:1.4rem}
+ .notice{padding:var(--space-3) var(--space-4)}
+ .mobile-hint{display:block;color:var(--muted);font-size:.87rem;margin:var(--space-2) 0}
+}
+@media print{
+ :root{--bg:#fff;--paper:#fff}
+ main{padding:0}header{border-top:2px solid #000}
+ nav,.back{display:none}.table-wrap{overflow:visible}
+ table,.matched-table table{min-width:0;font-size:9pt}th,td{padding:5px}
+ h2,h3,h4{break-after:avoid}
+}
 """
 
 
@@ -244,8 +268,8 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:">'
         f'<title>Finder | {escape(t["title"])}</title><style>{CSS}</style></head><body><main id="overview">',
-        f'<header><p class="brand">FINDER</p><p class="eyebrow">{escape(t["demo"] if synthetic else t["audit"])}</p>'
-        f'<h1>{escape(t["title"])}</h1><p>{escape(t["subtitle"])}</p></header>',
+        f'<header><p class="brand">FINDER</p>'
+        f'<h1>{escape(t["title"])}</h1><p>{escape(t["subtitle"])}</p><p class="report-kind">{escape(t["demo"] if synthetic else t["audit"])}</p></header>',
         f'<aside class="notice"><strong>{escape(t["limits"])}</strong><p>{escape(t["limits_short"])}</p>'
         + (f'<p>{escape(t["demo_note"])}</p>' if synthetic else "")
         + f'<details><summary>{escape(t["limits_expand"])}</summary><p>{escape(t["limits_body"])}</p><p>{escape(privacy)}</p></details></aside>',
@@ -253,8 +277,7 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         + "".join(nav) + "</nav>",
     ]
     for i,(model,result) in enumerate(results.items(),1):
-        parts.append(f'<section class="model" id="model-{i}"><p class="eyebrow">{escape(t["model"])} {i:02d}</p>'
-                     f'<h2>{escape(model_names[model])}</h2><p class="muted">{escape(t["seed"])}: {int(result["seed"])}</p>')
+        parts.append(f'<section class="model" id="model-{i}"><div class="model-heading"><h2>{escape(model_names[model])}</h2><span class="report-kind">{escape(t["model"])} {i}</span></div><p class="muted">{escape(t["seed"])}: {int(result["seed"])}</p>')
         parts.append(_overview(result,t,locale))
         parts.append(_leakage(result,t))
         parts.append(_cluster(result,t,locale))
