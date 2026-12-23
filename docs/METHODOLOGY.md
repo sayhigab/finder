@@ -46,3 +46,7 @@ different scenes, especially low texture, monochrome night images or fixed
 camera backgrounds. Even distance zero does not prove exact duplicate pixels
 or leaked samples. Inspect candidate frames and event metadata before deciding
 whether to exclude anything. Finder does not remove any samples automatically.
+
+## Additional diagnostic score
+
+When an adapter explicitly returns a complete multiclass probability mapping as its third return value, compare the original and perturbed probabilities of the same ground-truth class, not the changing top-1 confidence. Report mean original-minus-perturbed score and matched support. Rows without matching class mappings are omitted; score sensitivity is not evidence of causality.

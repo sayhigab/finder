@@ -12,7 +12,7 @@ The references identify inspirations, not affiliation or endorsement.
 | FiftyOne Brain | [duplicates.py](https://github.com/voxel51/fiftyone-brain/blob/2a7a5365d20eb99ca1b8b6ef299f3bcc447472ec/fiftyone/brain/internal/core/duplicates.py), [similarity.py](https://github.com/voxel51/fiftyone-brain/blob/2a7a5365d20eb99ca1b8b6ef299f3bcc447472ec/fiftyone/brain/similarity.py), Apache-2.0 | Rank direct candidate pairs and provide a human review queue. Preserve all primary matches and require explicit decisions; do not adopt greedy removal/chaining as ground truth. Full optional visual integration is a later step. |
 | MLflow | [run lifecycle](https://github.com/mlflow/mlflow/blob/317e0b6dd6913a1a8e653b0128477b6b2730d49c/mlflow/tracking/fluent.py#L457-L476), [tracking client](https://github.com/mlflow/mlflow/blob/317e0b6dd6913a1a8e653b0128477b6b2730d49c/mlflow/tracking/client.py), Apache-2.0 | Run-scoped JSON records: explicit RUNNING/FINISHED/FAILED, config/content hashes, source state, versions and artifacts, without mandatory MLflow or remote server. A local-only optional exporter remains future work. |
 | WILDS | [iwildcam_dataset.py](https://github.com/p-lambda/wilds/blob/e5ee7bbc267aebe63f7215479b1635cdb9784b80/wilds/datasets/iwildcam_dataset.py#L48-L108), MIT; dataset CDLA-Permissive-1.0 | Preserve all five official ID/OOD splits and location/sequence IDs. Audit metadata locally without downloading images or manufacturing boxes, not an official benchmark score. Actual dataset verification remains pending. |
-| Captum | [occlusion.py](https://github.com/meta-pytorch/captum/blob/fce5a926f93ee003f650e4d9e3dca76ae5c363aa/captum/attr/_core/occlusion.py), BSD-3-Clause | Keep explicit baselines and comparable class scores. Do not interpret changing top-1 confidence as a fixed target score. Future optional window attribution should normalize overlapping occlusions and bound CPU use. Not implemented in this update. |
+| Captum | [occlusion.py](https://github.com/meta-pytorch/captum/blob/fce5a926f93ee003f650e4d9e3dca76ae5c363aa/captum/attr/_core/occlusion.py), BSD-3-Clause | Implemented optional multiclass probability mappings and paired fixed-ground-truth-class score drops. Do not interpret changing top-1 confidence as a fixed target score. Future optional window attribution should normalize overlapping occlusions and bound CPU use. |
 | VIAME | [CSV reader](https://github.com/VIAME/VIAME/blob/e7a9107012900f415c1f966ef1a2397631768919/plugins/core/read_detected_object_set_viame_csv.cxx), [writer](https://github.com/VIAME/VIAME/blob/e7a9107012900f415c1f966ef1a2397631768919/plugins/core/write_detected_object_set_viame_csv.cxx), BSD-3 core | Plan strict image-key joins, explicit box/label provenance and camera metadata if users need VIAME interchange. Do not infer ground truth or camera identity from detections. No SDK or GPU dependency added. |
 
 ## Commands introduced
@@ -60,6 +60,10 @@ This checks official split names `train`, `val`, `test`, `id_val`, `id_test`,
 camera and capture sequence overlap, filename repetition, class coverage and
 per-camera support. It has been tested with a synthetic schema fixture only,
 not the full approximately 12 GB dataset. Use official annotations for any masks.
+
+## Fixed-target scores (Captum-inspired)
+
+Adapters may optionally return `(label, confidence, class_probabilities)` with the full multiclass probability mapping. The mapping must have finite values in [0,1] summing to one, and the predicted label/confidence must agree with its maximum. Finder reports the change in the **same ground-truth class's** probability from the original to each perturbation, with matched sample support. If probabilities are absent, class sets differ, or the ground-truth class is missing, that pair is not scored. Two-value adapters remain supported. These are diagnostic associations, not causal evidence or calibrated performance guarantees.
 
 ## Measured comparison
 

@@ -15,4 +15,4 @@ Be respectful, constructive and transparent about evidence. Harassment, discrimi
 
 ## README translations
 
-English (`README.md`) is the canonical source. Update the nine translated READMEs when substantive features, metrics, caveats or instructions change. Keep the language navigation, relative links and executable examples synchronized; the documentation tests check links and code blocks, but not linguistic accuracy. Detailed linked documentation and the benchmark graphic are currently in English.
+English (`README.md`) is the canonical source. Update the nine translated READMEs when substantive features, metrics, caveats or instructions change. Keep the language navigation, relative links and executable examples synchronized; the documentation tests check links and code blocks, but not linguistic accuracy. The synthetic benchmark and its graphic have locale-specific versions; deeper methodology and study documents are currently in English.
