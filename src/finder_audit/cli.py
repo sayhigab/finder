@@ -11,9 +11,13 @@ def main(argv=None):
     p=argparse.ArgumentParser(prog="finder-audit")
     subs=p.add_subparsers(dest="command",required=True)
     demo=subs.add_parser("demo",help="Train two classifiers on synthetic images")
-    run=subs.add_parser("audit",help="Evaluate a manifest using a trusted Python predictor")
+    run=subs.add_parser("audit",help="Evaluate a manifest using a trusted local classifier")
     run.add_argument("--manifest",required=True,type=Path)
-    run.add_argument("--predictor",required=True,help="Trusted importable module:function")
+    source=run.add_mutually_exclusive_group(required=True)
+    source.add_argument("--predictor",help="Trusted importable module:function")
+    source.add_argument("--onnx-model",type=Path,help="Trusted local ONNX file, CPU inference")
+    source.add_argument("--torchscript-model",type=Path,help="Trusted local TorchScript file, CPU inference")
+    run.add_argument("--model-config",type=Path,help="Required JSON config for built-in model adapters")
     run.add_argument("--model-artifact",type=Path,help="Optional local model file to hash for run provenance")
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
     scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
@@ -44,10 +48,19 @@ def main(argv=None):
             "near_method":args.near_method,"near_rank_secondary":args.near_rank_secondary,
             "near_max_comparisons":args.near_max_comparisons,"near_max_matches":args.near_max_matches})
     if args.command=="audit":
-        module,sep,function=args.predictor.partition(":")
-        if not sep or not module or not function: p.error("Predictor must be module:function")
-        config.update({"near_duplicates":args.near_duplicates,
-                       "predictor_identifier_sha256":stable_digest(args.predictor)})
+        config["near_duplicates"]=args.near_duplicates
+        if args.predictor:
+            if args.model_config: p.error("--model-config is for built-in model adapters")
+            module,sep,function=args.predictor.partition(":")
+            if not sep or not module or not function: p.error("Predictor must be module:function")
+            config.update({"predictor_backend":"python",
+                           "predictor_identifier_sha256":stable_digest(args.predictor)})
+        else:
+            if not args.model_config: p.error("Built-in model adapters require --model-config")
+            if args.model_artifact: p.error("Built-in model adapters hash their model directly; omit --model-artifact")
+            args.model_artifact=args.onnx_model or args.torchscript_model
+            config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript",
+                           "model_config_sha256":file_sha256(args.model_config)})
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"scan",None))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
@@ -75,12 +88,23 @@ def main(argv=None):
             print(f"Manual review: {args.output/'review.csv'}")
             return
         else:
-            predict=getattr(importlib.import_module(module),function)
-            try: source_file=inspect.getsourcefile(predict)
-            except TypeError: source_file=None
+            samples=load_manifest(args.manifest)
+            if args.predictor:
+                predict=getattr(importlib.import_module(module),function)
+                try: source_file=inspect.getsourcefile(predict)
+                except TypeError: source_file=None
+            else:
+                from .model_adapters import ModelConfig,onnx_predictor,torchscript_predictor
+                model_config=ModelConfig.load(args.model_config)
+                if any(sample.label not in model_config.labels for sample in samples):
+                    raise ValueError("Manifest contains labels absent from model config")
+                factory=onnx_predictor if args.onnx_model else torchscript_predictor
+                predict=factory(args.model_artifact,model_config)
+                source_file=inspect.getsourcefile(factory)
+                record["model_provenance"]="Local model file and model config checksums; external weights, training history and preprocessing correctness are not established."
             if source_file and Path(source_file).is_file():
                 record["predictor_source_sha256"]=file_sha256(source_file)
-            results={"custom_model":audit(load_manifest(args.manifest),predict,args.seed,
+            results={"custom_model":audit(samples,predict,args.seed,
                 near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
                 near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,
                 near_method=args.near_method,near_rank_secondary=args.near_rank_secondary)}

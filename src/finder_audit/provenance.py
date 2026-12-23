@@ -41,7 +41,7 @@ def git_state():
 
 def versions():
     out={"python":platform.python_version()}
-    for name in ("finder-vision-audit","numpy","Pillow","scikit-learn"):
+    for name in ("finder-vision-audit","numpy","Pillow","scikit-learn","torch","onnxruntime"):
         try: out[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError: out[name]=None
     return out
