@@ -111,3 +111,27 @@ class SWGMaterializeTests(unittest.TestCase):
                 (output / a["image"]).write_bytes(jpeg("green"))
                 with self.assertRaisesRegex(ValueError, "Source image integrity"):
                     swg.verify_materialized(output)
+
+    def test_mpo_primary_frame_with_smaller_auxiliary_only(self):
+        def mpo(auxiliary_size):
+            out = BytesIO()
+            Image.new("RGB", (100, 80), "red").save(
+                out, format="MPO", save_all=True,
+                append_images=[Image.new("RGB", auxiliary_size, "blue")])
+            return out.getvalue()
+        raw = mpo((20, 10))
+        with tempfile.TemporaryDirectory() as d:
+            output = Path(d)
+            (output / "images").mkdir()
+            result = swg.materialize_one(1, row(), output, fetch=lambda _: raw)
+            self.assertEqual(result["source_format"], "MPO")
+            self.assertEqual((output / result["image"]).read_bytes(), raw)
+            with Image.open(output / result["image"]) as im:
+                self.assertEqual(im.tell(), 0)
+                decoded = im.convert("RGB")
+                self.assertEqual(hashlib.sha256(str(decoded.size).encode()
+                                               + decoded.tobytes()).hexdigest(),
+                                 result["decoded_sha256"])
+            ambiguous = swg.materialize_one(2, row(), output,
+                                            fetch=lambda _: mpo((100, 80)))
+            self.assertEqual(ambiguous["failure"], "ambiguous_mpo")

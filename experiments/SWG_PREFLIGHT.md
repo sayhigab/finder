@@ -11,9 +11,8 @@ python experiments/swg_materialize.py --metadata runs/swg/metadata.zip --selecti
 
 Downloads have a 20 MB per-file limit, six workers, bounded timeout and at
 most three attempts for the same source on transient failures. The selected
-file is never substituted. Original JPEG bytes are retained locally without
-resizing; original metadata is checked against decoded dimensions and boxes.
-Every image has a byte digest and a decoded RGB digest. The generated
+file is never substituted. Original JPEG-family bytes are retained locally without resizing; original metadata is checked against decoded dimensions and boxes.
+Every image has a byte digest, decoded RGB digest and detected source format. The generated
 manifest uses ordinal filenames, camera aliases and event aliases with boxes
 rounded outwards to integer XYXY coordinates. Every exact-pixel duplicate
 (including within a split) or unavailable/invalid source blocks the complete
@@ -42,3 +41,17 @@ contacts, individual pair records and manifests. Publish only aggregate
 findings and non-identifying support summaries. Do not upload originals,
 contacts or raw credits to the repository. The dataset attribution and
 license are in [SWG_PROTOCOL.md](SWG_PROTOCOL.md).
+
+## Pre-prediction source-format finding
+
+The first materialization attempt accepted 128 of 288 files and stopped on
+160 unexpected-format errors, producing no manifest. Three sampled rejected
+sources were multi-picture JPEG (MPO) files with primary frames matching
+metadata (3840 x 2880), and smaller auxiliary frames (640 x 480). The updated
+reader accepts exactly two-frame MPO only when the primary matches the
+metadata and the auxiliary is smaller on both axes. It uses the primary
+frame (the default opened image) and preserves the original source bytes.
+An ambiguous multi-frame file still blocks the cohort. This is a decoder
+compatibility correction, not a change to eligibility, the locked selection,
+or a result-dependent exclusion. No images are replaced and no model
+predictions were generated when making this correction.

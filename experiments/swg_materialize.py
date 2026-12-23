@@ -58,8 +58,20 @@ def fetch_bytes(filename):
 
 def inspect_image(raw, row):
     with Image.open(BytesIO(raw)) as source:
-        if source.format != "JPEG":
+        source_format = source.format
+        if source_format not in {"JPEG", "MPO"}:
             raise ValueError("unexpected_format")
+        if source_format == "MPO":
+            # Some SWG .jpg sources are multi-picture JPEGs with a small auxiliary
+            # image. Only the primary frame is compatible with the locked image
+            # dimensions. Never accept an ambiguous same-size alternate frame.
+            if source.n_frames != 2:
+                raise ValueError("ambiguous_mpo")
+            primary = source.size
+            source.seek(1)
+            if not all(a < b for a, b in zip(source.size, primary)):
+                raise ValueError("ambiguous_mpo")
+            source.seek(0)
         if source.size != (row["width"], row["height"]):
             raise ValueError("dimensions_differ")
         decoded = source.convert("RGB")
@@ -69,7 +81,7 @@ def inspect_image(raw, row):
            min(row["height"], math.ceil(y+h)))
     if not (0 <= box[0] < box[2] <= row["width"] and 0 <= box[1] < box[3] <= row["height"]):
         raise ValueError("invalid_box")
-    return digest, box
+    return digest, box, source_format
 
 
 def materialize_one(index, row, output, fetch=fetch_bytes):
@@ -77,12 +89,12 @@ def materialize_one(index, row, output, fetch=fetch_bytes):
         raw = fetch(row["file_name"])
         if len(raw) > MAX_BYTES:
             raise ValueError("download_limit")
-        pixels, box = inspect_image(raw, row)
+        pixels, box, source_format = inspect_image(raw, row)
         name = f"images/{index:04}.jpg"
         (output / name).write_bytes(raw)
         return {"ordinal": index, "record": row, "image": name, "bbox": box,
                 "raw_sha256": hashlib.sha256(raw).hexdigest(), "decoded_sha256": pixels,
-                "bytes": len(raw)}
+                "bytes": len(raw), "source_format": source_format}
     except HTTPError as exc:
         return {"ordinal": index, "failure": f"http_{exc.code}"}
     except ValueError as exc:
@@ -90,7 +102,7 @@ def materialize_one(index, row, output, fetch=fetch_bytes):
         code = str(exc)
         return {"ordinal": index, "failure": code if code in {
             "invalid_source_path", "unexpected_redirect", "download_limit",
-            "unexpected_format", "dimensions_differ", "invalid_box"} else "invalid_data"}
+            "unexpected_format", "ambiguous_mpo", "dimensions_differ", "invalid_box"} else "invalid_data"}
     except (OSError, HTTPException, Image.DecompressionBombError):
         return {"ordinal": index, "failure": "download_or_decode_failure"}
 
@@ -109,6 +121,7 @@ def summarize(items):
             "exact_duplicate_groups": len(duplicates),
             "exact_duplicate_images": sum(len(group) for group in duplicates),
             "downloaded_bytes": sum(item["bytes"] for item in successes),
+            "source_format_counts": dict(Counter(item["source_format"] for item in successes)),
             "complete_support": complete}
 
 
@@ -163,8 +176,9 @@ def verify_materialized(output):
         raw = path.read_bytes()
         if len(raw) != item["bytes"] or hashlib.sha256(raw).hexdigest() != item["raw_sha256"]:
             raise ValueError("Source image integrity mismatch")
-        pixels, box = inspect_image(raw, item["record"])
-        if pixels != item["decoded_sha256"] or list(box) != item["bbox"]:
+        pixels, box, source_format = inspect_image(raw, item["record"])
+        if (pixels != item["decoded_sha256"] or list(box) != item["bbox"]
+                or source_format != item["source_format"]):
             raise ValueError("Decoded image or bounding box mismatch")
     result = summarize(items)
     if not result["complete_support"]:
