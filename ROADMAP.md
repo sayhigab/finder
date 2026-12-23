@@ -1,17 +1,32 @@
 # Roadmap
 
+Finder is an early research prototype. The status below distinguishes working
+features, measured evidence and future work.
+
 ## Implemented
-- Manifest validation, split checks and exact decoded-pixel duplication.
-- Paired masks, nonoverlapping area control, per-site and per-class reports.
-- Reproducible synthetic experiment and real camera-trap smoke test.
-- Local CLI and offline HTML/JSON outputs.
+- Manifest validation, camera/event split checks and exact decoded-pixel duplication.
+- Paired foreground/background masks, nonoverlapping area control and per-site/per-class reports.
+- Equal-camera accuracy and guarded camera-cluster bootstrap intervals.
+- Local CLI and offline HTML/JSON outputs; reproducible synthetic demo.
+- Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
+- Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
+- Ten localized READMEs and synthetic benchmark graphics.
+
+See [methodology](docs/METHODOLOGY.md) and [upstream design notes](docs/UPSTREAM_DESIGN.md)
+for supported behavior and limits.
+
+## Evidence collected
+- [Synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): controlled demonstration of a known background shortcut.
+- [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
+- [Locked evaluation](experiments/LOCKED_RESULTS.md): independent 400-image study; frozen MobileNetV3 reached 56% on new cameras, missing the predeclared 65% competence target. The held-out cohort must not be reused for tuning.
+- [Hash challenge](experiments/HASH_CHALLENGE.md): known transformations and a small, selected manual-review subset; this does not establish population precision or recall.
+- iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
-- Locked 400-image comparison completed. Frozen MobileNetV3 reached 56% on new cameras, missing the 65% competence target. Plan an independent larger follow-up without tuning on the existing held-out cameras.
-- Improve camera-cluster uncertainty with event-level resampling and support diagnostics. Equal-camera accuracy and a guarded bootstrap interval are implemented.
-- Extend independently tested pHash/dHash review ranking and human annotation; optional FiftyOne visualization and Camtrap DP input.
-- Opt-in bounded dHash scan is implemented; validate against labeled duplicate and non-duplicate pairs before claiming precision or recall.
-- ONNX model adapter, optional local MLflow export, real WILDS metadata validation, and richer visual evidence.
+- Independent larger camera-trap study without tuning on the existing held-out cameras.
+- Improve camera-cluster uncertainty with event-level resampling and support diagnostics.
+- Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
+- Optional local ONNX model adapter, local MLflow export, real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
 - Repeatable results on known disjoint camera groups.
