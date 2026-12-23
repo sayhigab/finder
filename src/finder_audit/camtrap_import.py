@@ -149,6 +149,7 @@ def import_camtrap_dp(package, splits, image_map, image_root, output, *, expecte
         load_manifest(manifest)
         result = {"schema_version":1,"scope":"explicit_local_public_candidate_import",
                   "source_sha256":{**report["source_sha256"],"image_map":_digest(raw_map)},
+                  "profile_family":report["profile_family"],"profile_version":report["profile_version"],
                   "selected_images":len(selected),"selected_bytes":total,
                   "selected_splits":{s:counts[s] for s in ("train","validation","test")},
                   "selected_location_groups":len(locations),"selected_events":len(events),

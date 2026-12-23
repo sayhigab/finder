@@ -1,4 +1,4 @@
-"""Limited, local metadata preflight for Camtrap DP 1.0.2.
+"""Limited local metadata preflight for pinned TDWG and GBIF Camtrap DP profiles.
 
 No external filePath or schema URL is dereferenced. No coordinates, names,
 raw identifiers, timestamps or media paths are returned in the report.
@@ -15,6 +15,8 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 
 VERSION = "1.0.2"
 PROFILE_ROOT = f"https://raw.githubusercontent.com/tdwg/camtrap-dp/{VERSION}/"
+GBIF_PROFILE = "https://rs.gbif.org/data-packages/camtrap-dp/1.0/profile/camtrap-dp-profile.json"
+GBIF_SCHEMA_ROOT = "rs.gbif.org/data-packages/camtrap-dp/1.0/table-schemas/"
 MAX_BYTES = 64 * 1024 * 1024
 MAX_ROWS = 500_000
 SPLITS = ("train", "validation", "test")
@@ -146,8 +148,16 @@ def _inspect_camtrap_dp(package, splits=None):
     package = Path(package).resolve()
     package_raw = _read(package)
     data = json.loads(package_raw)
-    if not isinstance(data, dict) or data.get("profile") != PROFILE_ROOT+"camtrap-dp-profile.json":
-        raise ValueError("Only the pinned Camtrap DP 1.0.2 profile is supported")
+    profile = data.get("profile") if isinstance(data, dict) else None
+    if profile == PROFILE_ROOT+"camtrap-dp-profile.json":
+        family, version = "tdwg", VERSION
+    elif profile == GBIF_PROFILE:
+        # The GBIF 1.0 resource schemas use the same fields/types/constraints
+        # and primary/foreign keys consumed by this limited reader. This is
+        # an explicit identifier mapping; never dereference a supplied URL.
+        family, version = "gbif", "1.0"
+    else:
+        raise ValueError("Only the pinned TDWG 1.0.2 and GBIF 1.0 Camtrap DP profiles are supported")
     resources = data.get("resources")
     if not isinstance(resources, list) or any(not isinstance(r,dict) for r in resources):
         raise ValueError("Camtrap DP package requires a resources list")
@@ -159,8 +169,10 @@ def _inspect_camtrap_dp(package, splits=None):
         if len(resource) != 1:
             raise ValueError(f"Expected exactly one {table} resource")
         r = resource[0]
-        if r.get("schema") != PROFILE_ROOT+table+"-table-schema.json":
-            raise ValueError(f"{table}: unsupported schema reference")
+        supported = (PROFILE_ROOT+table+"-table-schema.json",) if family=="tdwg" else (
+            "http://"+GBIF_SCHEMA_ROOT+table+".json", "https://"+GBIF_SCHEMA_ROOT+table+".json")
+        if r.get("schema") not in supported:
+            raise ValueError(f"{table}: unsupported schema reference for declared profile")
         if str(r.get("encoding", "utf-8")).lower() not in {"utf-8", "utf8"} or str(r.get("format","csv")).lower() != "csv":
             raise ValueError(f"{table}: only UTF-8 CSV is supported")
         path = _resource_path(package.parent,r.get("path"))
@@ -250,7 +262,7 @@ def _inspect_camtrap_dp(package, splits=None):
         raw=_read(splits)
         sources["splits"]=_digest(raw)
         plan,assignments=_split_plan(raw,deployments,media,observations)
-    report={"schema_version":1,"dataset_format":"Camtrap DP","profile_version":VERSION,
+    report={"schema_version":1,"dataset_format":"Camtrap DP","profile_version":version,"profile_family":family,
             "scope":"local_metadata_preflight_only","source_sha256":sources,
             "counts":{"deployments":len(deployments),"media":len(media),"observations":len(observations),
                       "location_ids":len({d["locationID"] for d in deployments.values() if d["locationID"]}),

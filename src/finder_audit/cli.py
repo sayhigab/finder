@@ -34,7 +34,7 @@ def main(argv=None):
                           help="Explicit normalized rectangle applied to all geometry images; repeat up to four times")
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
-    camtrap=subs.add_parser("camtrap-dp",help="Preflight local Camtrap DP 1.0.2 metadata; no images")
+    camtrap=subs.add_parser("camtrap-dp",help="Preflight local TDWG/GBIF Camtrap DP metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
     importer=subs.add_parser("import-camtrap-dp",help="Convert explicitly mapped local Camtrap DP images")
