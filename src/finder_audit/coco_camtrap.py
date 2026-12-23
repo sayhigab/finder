@@ -5,9 +5,11 @@ frame-level ground truth or verified image availability.
 """
 import csv
 from collections import Counter, defaultdict
+from fractions import Fraction
 import hashlib
 from io import StringIO
 import json
+import math
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from .annotation_support import summarize_annotation_support
@@ -90,6 +92,48 @@ def _plan(raw, images):
     return assignments
 
 
+# Mutually exclusive outcomes, including boxes that cannot be checked fully.
+BOX_STATES = ("absent", "conflicting_fields", "invalid_coordinates",
+              "out_of_bounds", "invalid_dimensions", "missing_dimensions",
+              "relative_without_dimensions", "valid_absolute", "valid_relative")
+
+
+def _dimension_state(image):
+    values = [image.get(k) for k in ("width", "height")]
+    if any(v is not None and (type(v) is not int or v <= 0) for v in values):
+        return "invalid"
+    return "missing" if None in values else "declared"
+
+
+def _box_state(annotation, image, dimension_state):
+    absolute, relative = "bbox" in annotation, "bbox_relative" in annotation
+    if absolute and relative:
+        return "conflicting_fields"
+    if not (absolute or relative):
+        return "absent"
+    coords = annotation["bbox_relative" if relative else "bbox"]
+    if (not isinstance(coords, list) or len(coords) != 4
+            or any(type(v) not in (int, float) or
+                   (type(v) is float and not math.isfinite(v)) for v in coords)):
+        return "invalid_coordinates"
+    # Compare exact decimal representations of the decoded numeric values.
+    # Avoid binary-float addition at the right/bottom boundary.
+    x, y, w, h = (Fraction(str(v)) for v in coords)
+    if x < 0 or y < 0 or w <= 0 or h <= 0:
+        return "invalid_coordinates"
+    if relative and (x+w > 1 or y+h > 1):
+        return "out_of_bounds"
+    if dimension_state == "invalid":
+        return "invalid_dimensions"
+    # Check each known absolute axis even when the other dimension is absent.
+    if absolute and ((image.get("width") is not None and x+w > image["width"])
+                     or (image.get("height") is not None and y+h > image["height"])):
+        return "out_of_bounds"
+    if dimension_state == "missing":
+        return "relative_without_dimensions" if relative else "missing_dimensions"
+    return "valid_relative" if relative else "valid_absolute"
+
+
 def audit_coco_camtrap(metadata, split_plan=None):
     raw = _read(metadata)
     data = json.loads(raw)
@@ -119,6 +163,12 @@ def audit_coco_camtrap(metadata, split_plan=None):
     flag_counts = Counter()
     boxes = Counter()
     scoped_labels = set()
+    dimensions = {key: _dimension_state(row) for key, row in images.items()}
+    box_states = Counter({k: 0 for k in BOX_STATES})
+    box_scopes = {level: Counter({k: 0 for k in BOX_STATES})
+                  for level in ("image", "sequence", "unspecified")}
+    bounded_images = set()
+    explicit_bounded_images = set()
     for row in annotations.values():
         img, cat = (_identity(row.get(f)) for f in ("image_id", "category_id"))
         if img not in images or type(cat) is not int or cat not in categories:
@@ -133,6 +183,13 @@ def audit_coco_camtrap(metadata, split_plan=None):
         scoped_labels.add((img, level, cat))
         absolute, relative = "bbox" in row, "bbox_relative" in row
         boxes["both" if absolute and relative else "absolute" if absolute else "relative" if relative else "absent"] += 1
+        state = _box_state(row, images[img], dimensions[img])
+        box_states[state] += 1
+        box_scopes[level][state] += 1
+        if state in ("valid_absolute", "valid_relative"):
+            bounded_images.add(img)
+            if level == "image":
+                explicit_bounded_images.add(img)
 
     sequence_summary = Counter()
     ordinal_conventions = Counter({"complete_zero_based": 0, "complete_one_based": 0,
@@ -177,13 +234,21 @@ def audit_coco_camtrap(metadata, split_plan=None):
             "images_with_unspecified_annotation_scope": sum("unspecified" in v for v in annotation_scope.values()),
         },
         "annotation_scope_counts": dict(flag_counts), "box_field_presence": dict(boxes),
+        "box_geometry": {
+            "image_dimensions": {k: sum(v == k for v in dimensions.values())
+                                 for k in ("declared", "missing", "invalid")},
+            "annotation_states": dict(box_states),
+            "states_by_annotation_scope": {k: dict(v) for k, v in box_scopes.items()},
+            "images_with_bounded_boxes": len(bounded_images),
+            "images_with_explicit_image_level_bounded_boxes": len(explicit_bounded_images),
+        },
         "sequence_diagnostics": dict(sequence_summary),
         "complete_sequence_ordinal_conventions": dict(ordinal_conventions),
         "split_plan": None,
         "limitations": [
             "Image records are not proof that corresponding files exist or may be accessed.",
             "Sequence-level labels are not verified frame-level ground truth.",
-            "Box fields are counted, not geometrically validated; no boxes or labels inferred.",
+            "Box geometry is checked against declared dimensions or normalized bounds only; no boxes or labels inferred, no image suitability or annotation accuracy established.",
             "No image bytes or model accessed; file references and external resources never dereferenced.",
             "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies.",
         ],
