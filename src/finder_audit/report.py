@@ -39,6 +39,7 @@ p{margin:8px 0}.muted{color:var(--muted);font-size:.93rem}
 .pill.warn{background:#f8ebd1;color:var(--gold)}
 .table-wrap{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.86rem}
+.matched-table table{min-width:1000px}
 th,td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
 th{background:#edf3ef;color:#294b44;font-weight:750}tr:last-child td,tr:last-child th{border-bottom:0}
 tbody th{background:var(--paper);font-weight:650;min-width:145px;max-width:220px}
@@ -50,11 +51,13 @@ details details{background:#f8faf8}details[open]>summary{margin-bottom:12px}
 footer{color:var(--muted);max-width:90ch}
 @media(max-width:560px){main{padding:14px 12px 32px}header{padding:19px 18px;border-radius:14px}.model{padding:18px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px 10px}.card dd{font-size:1.35rem}.panel{padding:12px}.mobile-hint{display:block;color:var(--muted);font-size:.85rem;margin:6px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{main{padding:0}header{background:#fff;color:#000;border:1px solid #aaa}header p,header .eyebrow{color:#333}nav,.back{display:none}.model{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}th,td{padding:5px}}
+@media print{main{padding:0}header{background:#fff;color:#000;border:1px solid #aaa}header p,header .eyebrow{color:#333}nav,.back{display:none}.model{break-inside:avoid}.table-wrap{overflow:visible}table,.matched-table table{min-width:0;font-size:9pt}th,td{padding:5px}}
 """
 
 
 def _num(value, locale, *, signed=False):
+    # Do not display negative zero for tiny floating-point residuals.
+    value = 0.0 if round(value, 1) == 0 else value
     s = f"{value:+.1f}" if signed else f"{value:.1f}"
     return s.replace(".", ",") if locale == "pt-BR" else s
 
@@ -159,7 +162,7 @@ def _matched_table(result, t, locale):
                "matched_camera", "matched_interval")]
     out.append(f'<p class="muted">{escape(t["matched_intro"])}</p>'
                f'<p class="mobile-hint">{escape(t["table_hint"])}</p>'
-               f'<div class="table-wrap" tabindex="0" role="region" aria-label="{escape(title)}">'
+               f'<div class="table-wrap matched-table" tabindex="0" role="region" aria-label="{escape(title)}">'
                '<table><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
                + '</tr></thead><tbody>')
     for group in AGGREGATES:
