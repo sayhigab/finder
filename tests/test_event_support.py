@@ -1,4 +1,8 @@
+import csv
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -72,3 +76,43 @@ class EventSupportTests(unittest.TestCase):
             result=audit(s,lambda im:("a",1.))
         self.assertNotIn("PRIVATE_EVENT",json.dumps(result))
         self.assertEqual(result["event_support"]["all_test"]["original_accuracy"]["n_events"],2)
+
+    def test_cli_uneven_capture_bursts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/"fixture_predictor.py").write_text(
+                "def predict(im):\n    r, g, b = im.getpixel((8, 8))\n"
+                "    return ('a', 1.) if r > b else ('b', 1.)\n")
+            manifest=root/"manifest.csv"
+            with manifest.open("w",newline="") as f:
+                w=csv.writer(f)
+                w.writerow(["image","label","split","group","sequence","x0","y0","x1","y1"])
+                for group in range(5):
+                    for i in range(10):
+                        name=f"image-{group}-{i}.png"
+                        im=Image.new("RGB",(16,16),"red" if i<9 else "blue")
+                        im.putpixel((0,0),(group,i,0))
+                        im.save(root/name)
+                        w.writerow([name,"a","test",f"cam-{group}",
+                                    "PRIVATE_BURST" if i<9 else "PRIVATE_SINGLE",0,0,2,2])
+            repo=Path(__file__).resolve().parents[1]
+            env={**os.environ,"PYTHONPATH":os.pathsep.join([str(repo/"src"),str(root)])}
+            out=root/"result"
+            result=subprocess.run([sys.executable,"-m","finder_audit","audit",
+                                   "--manifest",str(manifest),"--predictor","fixture_predictor:predict",
+                                   "--report-locale","pt-BR","--report-summary-only",
+                                   "--output",str(out)],cwd=repo,env=env,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            payload=(out/"audit.json").read_text()
+            r=json.loads(payload)["custom_model"]
+            self.assertNotIn("PRIVATE_BURST",payload)
+            self.assertEqual(r["metrics"]["all_test"]["original"]["accuracy"],.9)
+            event=r["event_support"]["all_test"]["original_accuracy"]
+            self.assertEqual((event["n_images"],event["n_events"],event["n_groups"]),(50,10,5))
+            self.assertEqual(event["equal_event_mean"],.5)
+            self.assertEqual(event["equal_camera_event_mean"],.5)
+            self.assertIsNotNone(event["hierarchical_bootstrap_95"])
+            page=(out/"report.html").read_text()
+            self.assertIn("Suporte por evento de captura",page)
+            self.assertIn("50 / 10 / 5",page)
+            self.assertNotIn("PRIVATE_BURST",page)
