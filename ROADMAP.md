@@ -45,11 +45,12 @@ for supported behavior and limits.
 - [Independent Orinoquía metadata experiment](experiments/ORINOQUIA_RESULTS.md): 112,221 image records, 18,402 sequences, 15,703 crossing sequences in fixed image-ID assignment; no filenames shared and no media accessed.
 - [Independent Snapshot Karoo validation](experiments/KAROO_SEQUENCE_RESULTS.md): 38,320 sequence-level annotations collapse to 14,900 category/sequence pairs; 14,889 complete one-based sequences; no images accessed.
 - [ENA24 box geometry audit](experiments/ENA24_BOX_RESULTS.md): 65 of 11,596 box annotations exceed declared dimensions; independent decimal check agrees. The missing location/sequence and explicit scope prevent conservative import; no photos accessed.
+- [SWG reviewed import compatibility check](experiments/SWG_IMPORT_RESULTS.md): 12 fixed real source photos, eight unsupported MPO files, two ambiguous JPEGs excluded, two original JPEGs successfully imported and independently checked. No model benchmark.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP and CCT image bindings. The positive import paths are currently tested with synthetic fixtures.
+- Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings and optional explicit verified-primary-frame MPO compatibility for CCT. CCT single-frame import now has a small real-media check on the existing SWG cohort.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
