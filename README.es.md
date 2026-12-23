@@ -122,6 +122,8 @@ Opcional: añade `--near-duplicates` al comando de auditoría para señalar simi
 
 [Desafío independiente Copydays](experiments/COPYDAYS_RESULTS.md): los hashes fijos no detectaron la mayoría de las copias muy modificadas (solo 8/229 incluso en su unión). Un análisis completo no demuestra ausencia de filtración.
 
+La [búsqueda geométrica experimental](docs/GEOMETRY.md) busca regiones locales correspondientes sin prefiltrado por hash.
+
 ## Evidencias y estado del proyecto
 
 - [Evaluación sintética controlada](docs/SYNTHETIC_BENCHMARK.es.md): 200 imágenes de entrenamiento, 160 de prueba.

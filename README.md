@@ -120,6 +120,8 @@ Optional: add `--near-duplicates` to the audit command to flag cross-split perce
 
 [Independent Copydays challenge](experiments/COPYDAYS_RESULTS.md): the fixed hashes missed most strongly edited copies (only 8/229 found even in their union). A complete scan is not proof of no leakage.
 
+[Experimental geometry scan](docs/GEOMETRY.md) searches matching local regions without a hash prefilter.
+
 ## Evidence and status
 
 - [Controlled synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): 200 training, 160 test images.

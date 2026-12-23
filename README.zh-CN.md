@@ -122,6 +122,8 @@ Finder 报告组与序列的重叠、解码后像素完全相同的重复图像�
 
 [独立 Copydays 测试](experiments/COPYDAYS_RESULTS.md)：固定哈希漏掉了大多数重度编辑副本（即使取并集也仅找到 8/229）。完整扫描并不能证明不存在数据泄漏。
 
+[实验性几何扫描](docs/GEOMETRY.md)无需哈希预筛选即可搜索匹配的局部区域。
+
 ## 证据与进展
 
 - [受控合成基准测试](docs/SYNTHETIC_BENCHMARK.zh-CN.md)：200 张训练图像，160 张测试图像。
