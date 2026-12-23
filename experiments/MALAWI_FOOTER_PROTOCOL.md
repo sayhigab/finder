@@ -35,3 +35,12 @@ only an unambiguous primary frame matching metadata, with a smaller
 second frame and raw orientation 1, as in the SWG preflight. Preserve
 the bytes of the downloaded originals and report source formats. No
 cohort or geometric matching setting was changed.
+
+Second pre-score compatibility amendment: some files declare a
+representative baseline MP primary image and an auxiliary large
+thumbnail, but the thumbnail offset is unreadable. Accept this explicit
+two-entry MP declaration only when the primary decodes and matches the
+metadata dimensions/orientation. The primary is the only evaluated
+raster; auxiliary images are not evaluated, and file integrity beyond
+that raster is not certified. This retains the fixed cohort without
+replacement; no matching outcomes have been computed.

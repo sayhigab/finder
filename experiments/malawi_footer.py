@@ -75,6 +75,28 @@ def select(path):
     return rows
 
 
+def inspect_primary(im, row):
+    status = im.format
+    if im.format == "MPO":
+        entries = im.mpinfo.get(45058, [])
+        if im.n_frames != 2 or len(entries) != 2:
+            raise ValueError("Ambiguous MPO")
+        primary, auxiliary = (e["Attribute"] for e in entries)
+        if not (primary["RepresentativeImageFlag"] and
+                primary["MPType"] == "Baseline MP Primary Image" and
+                not auxiliary["RepresentativeImageFlag"] and
+                auxiliary["MPType"].startswith("Large Thumbnail")):
+            raise ValueError("Ambiguous MPO primary declaration")
+        # The declared thumbnail can be unreadable; the primary must decode
+        # normally. The geometry engine reads only that primary raster.
+        status = "MPO_primary"
+    elif im.format != "JPEG" or getattr(im, "n_frames", 1) != 1:
+        raise ValueError("Unexpected source format")
+    if im.size != (row["width"], row["height"]) or im.getexif().get(274,1) != 1:
+        raise ValueError("Raster mismatch")
+    return status, pixel_digest(im.convert("RGB"))
+
+
 def fetch(args):
     i, row, work = args
     path = work / f"source-{i:03d}.jpg"
@@ -87,19 +109,9 @@ def fetch(args):
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("Oversized local source")
     with Image.open(path) as im:
-        if im.format == "MPO":
-            primary = im.size
-            if im.n_frames != 2:
-                raise ValueError("Ambiguous MPO")
-            im.seek(1)
-            if not all(a < b for a, b in zip(im.size, primary)):
-                raise ValueError("Ambiguous MPO")
-            im.seek(0)
-        elif im.format != "JPEG" or getattr(im, "n_frames", 1) != 1:
-            raise ValueError("Unexpected source format")
-        if im.size != (row["width"], row["height"]) or im.getexif().get(274,1) != 1:
-            raise ValueError("Raster mismatch")
-        return path, file_sha256(path), pixel_digest(im.convert("RGB"))
+        status, digest = inspect_primary(im, row)
+        return path, file_sha256(path), digest
+
 
 
 def materialize(metadata, work):
