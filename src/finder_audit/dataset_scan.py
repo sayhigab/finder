@@ -34,7 +34,7 @@ def write_scan(result,output):
     if any((output/name).exists() for name in ('scan.json','review.csv')):
         raise FileExistsError('Scan output already exists')
     (output/"scan.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
-    columns=candidate_fields(result["near_duplicates"]["algorithm"])+["decision","notes"]
+    columns=candidate_fields(result["near_duplicates"].get("algorithm"))+["decision","notes"]
     with (output/"review.csv").open("w",encoding="utf-8",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=columns)
         writer.writeheader()
