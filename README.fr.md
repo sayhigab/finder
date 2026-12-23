@@ -58,6 +58,8 @@ finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict -
 
 Finder signale les chevauchements de groupes et de séquences, les doublons dont les pixels décodés sont identiques, les métriques par groupe et par classe, le taux de bonnes classifications avec une pondération égale pour chaque caméra et les résumés du bootstrap par caméra soumis à des seuils minimaux d'effectif, les changements appariés d'étiquettes, le taux de bonnes classifications avec le premier plan ou l'arrière-plan masqué et, lorsque cela est possible, les contrôles sur des zones de l'arrière-plan de superficie équivalente. Il ne copie pas les images d'origine ni les chemins locaux des fichiers dans les rapports. Les noms de groupes et les étiquettes de classes peuvent néanmoins être sensibles.
 
+Facultatif : ajoutez `--near-duplicates` à la commande d'audit pour signaler les similitudes perceptuelles entre partitions (hachage par différence sur 64 bits). Les paires candidates nécessitent une vérification, notamment pour les arrière-plans de caméras fixes ; une recherche tronquée est explicitement signalée comme incomplète. Consultez la [méthodologie](docs/METHODOLOGY.md).
+
 ## Résultats et état du projet
 
 - [Benchmark synthétique contrôlé](docs/SYNTHETIC_BENCHMARK.md) : 200 images d'entraînement, 160 images de test.

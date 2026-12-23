@@ -65,3 +65,16 @@ The result motivates an independently held-out study with more data and a strong
 it does not establish the cause of the gap. No further feature selection should use these
 same test cameras as if they were untouched. Finder now reports equal-camera accuracy,
 while suppressing camera bootstrap intervals for subsets with fewer than five cameras.
+
+## Perceptual candidate scan on the same 120 photographs
+
+The opt-in dHash scan at Hamming distance ≤6 processed all 120 images with
+1,453 fingerprint comparisons, finding **154 cross-split candidate pairs**.
+Of these, 129 shared a declared camera and 25 crossed declared cameras; 3 had
+distance zero. All three distance-zero pairs and the five lowest-distance
+cross-camera pairs selected in deterministic order were visually inspected.
+The images in these eight pairs were visually distinct, often with similar
+background structures or nighttime lighting. This demonstrates why these
+matches are review candidates, not confirmed duplicates. No confirmed image
+leakage is claimed from this exploratory sample, and we did not review all 154
+pairs or estimate the detector's precision. No images are redistributed.

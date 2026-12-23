@@ -58,6 +58,8 @@ finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict -
 
 Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde birebir aynı görüntüleri, grup ve sınıf bazında metrikleri, her kameraya eşit ağırlık veren doğruluğu ve yeterli kamera sayısı koşuluna bağlı bootstrap özetlerini raporlar. Ayrıca eşleştirilmiş etiket değişikliklerini, ön plan veya arka plan maskelendiğinde doğruluğu ve mümkün olduğunda eşit alana sahip arka plan kontrol bölgelerini değerlendirir. Orijinal görüntüleri veya yerel dosya yollarını raporlara kopyalamaz. Bununla birlikte, grup adları ve sınıf etiketleri hassas bilgiler içerebilir.
 
+İsteğe bağlı: veri bölümleri arasındaki algısal benzerliği (64 bit fark karması) işaretlemek için denetim komutuna `--near-duplicates` ekleyin. Aday çiftler, özellikle sabit kamera arka planlarında incelenmelidir; sınır nedeniyle kesilen arama açıkça tamamlanmamış olarak belirtilir. [Metodolojiye](docs/METHODOLOGY.md) bakın.
+
 ## Kanıtlar ve mevcut durum
 
 - [Kontrollü sentetik karşılaştırma deneyi](docs/SYNTHETIC_BENCHMARK.md): 200 eğitim görüntüsü, 160 test görüntüsü.

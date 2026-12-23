@@ -58,6 +58,8 @@ finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict -
 
 O Finder informa sobreposições de grupos e sequências, duplicatas com pixels decodificados idênticos, métricas por grupo e classe, acurácia com peso igual por câmera e resumos de bootstrap por câmera com critérios mínimos de suporte, mudanças pareadas de rótulo, acurácia com o primeiro plano ou o fundo mascarado e controles de fundo com área equivalente, quando viáveis. Ele não copia imagens originais nem caminhos locais de arquivos para os relatórios. Os nomes dos grupos e os rótulos das classes ainda podem ser informações sensíveis.
 
+Opcional: adicione `--near-duplicates` ao comando de auditoria para sinalizar similaridade perceptual entre partições (hash de diferenças de 64 bits). Os pares candidatos exigem revisão, especialmente com fundos de câmeras fixas; uma busca truncada é marcada explicitamente como incompleta. Consulte a [metodologia](docs/METHODOLOGY.md).
+
 ## Evidências e status
 
 - [Benchmark sintético controlado](docs/SYNTHETIC_BENCHMARK.md): 200 imagens de treinamento, 160 de teste.

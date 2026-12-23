@@ -9,7 +9,8 @@
 ## Next
 - Stronger baseline with locked experimental protocol; report null results.
 - Improve camera-cluster uncertainty with event-level resampling and support diagnostics. Equal-camera accuracy and a guarded bootstrap interval are implemented.
-- Perceptual duplicate detection and standardized Camtrap DP input.
+- Improve perceptual candidate ranking and develop standardized Camtrap DP input.
+- Opt-in bounded dHash scan is implemented; validate against labeled duplicate and non-duplicate pairs before claiming precision or recall.
 - ONNX model adapter and richer visual evidence.
 
 ## Release criteria

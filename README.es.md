@@ -58,6 +58,8 @@ finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict -
 
 Finder informa de solapamientos de grupos y secuencias, duplicados con píxeles decodificados idénticos, métricas por grupo y clase, exactitud con igual peso por cámara y resúmenes de bootstrap por cámara con requisitos mínimos de soporte, cambios pareados de etiquetas, exactitud con el primer plano o el fondo enmascarado y controles de fondo con área equivalente cuando son viables. No copia las imágenes originales ni las rutas locales de archivos en los informes. Los nombres de los grupos y las etiquetas de las clases pueden seguir siendo información sensible.
 
+Opcional: añade `--near-duplicates` al comando de auditoría para señalar similitudes perceptuales entre particiones (hash de diferencias de 64 bits). Los pares candidatos requieren revisión, especialmente con fondos de cámaras fijas; una búsqueda truncada se marca explícitamente como incompleta. Consulta la [metodología](docs/METHODOLOGY.md).
+
 ## Evidencias y estado del proyecto
 
 - [Evaluación sintética controlada](docs/SYNTHETIC_BENCHMARK.md): 200 imágenes de entrenamiento, 160 de prueba.

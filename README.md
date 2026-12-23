@@ -56,6 +56,8 @@ finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict -
 
 Finder reports group and sequence overlap, exact decoded-pixel duplicates, per-group/class metrics, equal-camera accuracy and guarded camera bootstrap summaries, paired label changes, accuracy with foreground/background masked, and same-area background controls when feasible. It does not copy original images or local file paths into reports. Group names and class labels can still be sensitive.
 
+Optional: add `--near-duplicates` to the audit command to flag cross-split perceptual similarity (64-bit difference hash). Candidates require review, especially for fixed camera backgrounds; a truncated search is explicitly reported as incomplete. See [methodology](docs/METHODOLOGY.md).
+
 ## Evidence and status
 
 - [Controlled synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): 200 training, 160 test images.
