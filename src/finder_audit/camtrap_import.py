@@ -77,15 +77,16 @@ def _pixel_box(observation, width, height):
 def _image_details(raw, declared_type):
     with Image.open(BytesIO(raw)) as im:
         info = FORMAT_INFO.get(im.format)
-        if info is None or info[0] != declared_type:
+        if info is None or (declared_type is not None and info[0] != declared_type):
             raise ValueError("Selected image must be JPEG/PNG matching its declared media type")
         if im.width * im.height > MAX_PIXELS:
             raise ValueError("Selected image exceeds 40 million pixels")
-        if getattr(im, "n_frames", 1) != 1 or im.getexif().get(274, 1) != 1:
-            raise ValueError("Selected image must have one frame and no EXIF orientation transform")
+        # PNG getexif() may load the image and invalidate verify(); verify first.
         im.verify()
     # verify alone does not necessarily decode all pixel data.
     with Image.open(BytesIO(raw)) as im:
+        if getattr(im, "n_frames", 1) != 1 or im.getexif().get(274, 1) != 1:
+            raise ValueError("Selected image must have one frame and no EXIF orientation transform")
         im.load()
         return im.width, im.height, info[1]
 

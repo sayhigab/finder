@@ -134,6 +134,16 @@ class ImportTests(unittest.TestCase):
             self.convert()
         self.assertFalse((self.out/"dataset").exists())
 
+    def test_valid_png_verified_and_decoded(self):
+        path=self.images/"two.jpg"
+        Image.new("RGB",(101,53),"blue").save(path,format="PNG")
+        self.media[1]["fileMediatype"]="image/png"
+        self.write()
+        self.convert()
+        samples=load_manifest(self.out/"dataset/manifest.csv")
+        self.assertEqual(samples[1].path.suffix,".png")
+        self.assertEqual(samples[1].path.read_bytes(),path.read_bytes())
+
     def test_decode_mime_and_orientation_failure_cleanup(self):
         path=self.images/"two.jpg"
         for kind in ("corrupt","wrong-mime","orientation"):
