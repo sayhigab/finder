@@ -53,3 +53,14 @@ and rights for specific media remain unverified. Raw metadata and identifiers
 are not committed.
 
 [PT-BR guide](../docs/COCO_CAMTRAP.pt-BR.md)
+
+
+## Reviewed-image import negative check
+
+The later `import-coco-camtrap` command was exercised using this same
+metadata snapshot, a complete illustrative all-test split CSV, and one
+mapped row pointing to an intentionally nonexistent local file. It
+rejected the selection at the missing location/sequence metadata gate
+before attempting image decode. The run was marked FAILED and did not
+materialize a dataset. This is a negative interoperability check, not
+a permission claim or a successful import of an ENA24 image.

@@ -22,7 +22,7 @@ for supported behavior and limits.
 
 - Aggregate transitive location/device grouping, component support and supplied-plan crossing diagnostics; no automatic split generation.
 
-- Local COCO Camera Traps metadata, annotation-scope and sequence/location split preflight.
+- [Local COCO Camera Traps metadata](docs/COCO_CAMTRAP.md), annotation-scope, box geometry and sequence/location split preflight; explicit reviewed local JPEG/PNG subset import with decoded-dimension checks.
 
 - Scope-separated category support by image record, sequence and location; split coverage and explicit frame-index convention diagnostics.
 
@@ -44,11 +44,12 @@ for supported behavior and limits.
 - [Colombian joint-group follow-up](experiments/GBIF_COMPONENTS_RESULTS.md): 20 connected groups; one crosses the illustrative location-only plan, containing 3,452 image records. Independent graph algorithm agrees. No image access.
 - [Independent Orinoquía metadata experiment](experiments/ORINOQUIA_RESULTS.md): 112,221 image records, 18,402 sequences, 15,703 crossing sequences in fixed image-ID assignment; no filenames shared and no media accessed.
 - [Independent Snapshot Karoo validation](experiments/KAROO_SEQUENCE_RESULTS.md): 38,320 sequence-level annotations collapse to 14,900 category/sequence pairs; 14,889 complete one-based sequences; no images accessed.
+- [ENA24 box geometry audit](experiments/ENA24_BOX_RESULTS.md): 65 of 11,596 box annotations exceed declared dimensions; independent decimal check agrees. The missing location/sequence and explicit scope prevent conservative import; no photos accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
+- Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP and CCT image bindings. The positive import paths are currently tested with synthetic fixtures.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
