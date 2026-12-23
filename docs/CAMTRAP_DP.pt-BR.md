@@ -3,7 +3,7 @@
 [English](CAMTRAP_DP.md)
 
 O Finder verifica um pacote local [Camtrap DP](https://camtrap-dp.tdwg.org/)
-1.0.2 antes de avaliar um classificador. É uma **verificação limitada de
+(TDWG 1.0.2 ou GBIF 1.0) antes de avaliar um classificador. É uma **verificação limitada de
 metadados**, não uma validação Frictionless completa nem uma conversão
 automática em manifesto de imagens.
 
@@ -16,8 +16,10 @@ finder-audit camtrap-dp --package runs/package/datapackage.json --output runs/pa
 ```
 
 Os três CSVs UTF-8 (deployments, media e observations) devem estar dentro
-da pasta do pacote, com as referências de perfil e esquema da versão 1.0.2
-do exemplo oficial. Não acessamos tabelas remotas ou URLs de mídia.
+da pasta do pacote, com as referências fixas do TDWG 1.0.2 ou do
+GBIF 1.0. As definições dos campos utilizados e as chaves coincidem
+nesse subconjunto; as convenções de valores ausentes diferem. Não
+aceitamos famílias misturadas nem acessamos tabelas remotas ou URLs de mídia.
 Recursos adicionais são ignorados. O limite é de 64 MiB por arquivo e
 500 mil linhas por CSV. A saída contém `camtrap_dp.json` e `run.json`,
 com os hashes SHA-256 dos metadados. Nenhuma foto ou modelo é aberto.
@@ -109,3 +111,5 @@ licenças e publicação. A saída da pré-verificação agrega contagens e hash
 coordenadas, identificadores brutos, nomes, datas, rótulos ou caminhos.
 Os arquivos de entrada podem conter dados sensíveis; mantenha-os locais
 e revise os agregados antes de compartilhar.
+
+O [teste independente de um pacote do GBIF](../experiments/GBIF_CAMTRAP_RESULTS.md) analisou 21.396 registros de mídia de 82 instalações na Colômbia. Nenhuma imagem foi elegível: todas foram declaradas não públicas e não havia IDs de evento. Na divisão ilustrativa por localização, duas identidades de dispositivo ainda apareceram em partições diferentes. Não houve acesso a fotos nem inferência.

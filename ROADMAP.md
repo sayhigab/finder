@@ -10,7 +10,7 @@ features, measured evidence and future work.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo. Responsive English/Portuguese report, summary mode and integrity-checked re-rendering without inference.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
 - Experimental bounded local SIFT/homography search without a hash prefilter, with explicitly declared exclusion rectangles, reviewed candidate workflow and optional OpenCV dependency.
-- Local run provenance, WILDS iWildCam metadata-only split audit, Camtrap DP 1.0.2 local metadata preflight and explicit reviewed local-image manifest import; optional paired fixed-ground-truth-class score drops.
+- Local run provenance, WILDS iWildCam metadata-only split audit, TDWG 1.0.2/GBIF 1.0 Camtrap DP local metadata preflight and explicit reviewed local-image manifest import; optional paired fixed-ground-truth-class score drops.
 - Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Optional local MLflow export of verified aggregate audit metrics (no source artifacts or per-camera/class details).
 - Ten localized READMEs and synthetic benchmark graphics.
@@ -32,6 +32,7 @@ for supported behavior and limits.
 - [Independent Nkhotakota footer challenge](experiments/MALAWI_FOOTER_RESULTS.md): unchanged bottom-decile mask reduced 1,504 candidates to 53 on 48 separately selected real sources; retained 47/48 controlled copies.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
+- [Independent Colombian GBIF publisher package](experiments/GBIF_CAMTRAP_RESULTS.md): 21,396 media records and zero public image candidates; illustrative location-only split still overlaps two device identifiers.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next

@@ -1,0 +1,203 @@
+{
+  "archive_sha256": "699b9739b91a3639938d101d988303f3ab93de79b38c98018cdbe8b6f633c781",
+  "scope": "independent_publisher_metadata_only",
+  "preflight": {
+    "schema_version": 1,
+    "dataset_format": "Camtrap DP",
+    "profile_version": "1.0",
+    "profile_family": "gbif",
+    "scope": "local_metadata_preflight_only",
+    "source_sha256": {
+      "datapackage": "c1dac52cd385e345edec9a8604fb4c1b0d9637c72caccc70343577bf97c00c12",
+      "deployments": "7a00accdfdaf66428610f29fb5f0862e93ac040767b8d8f432d13b0e84ba540b",
+      "media": "8a1872b6a1c850a39226b16c6d825514083505fc942f06d08a13afd6a947d45a",
+      "observations": "c7e3366f13b4b88ca293682b435b9688d790e779efb67a23f30fc55a6feb1a50"
+    },
+    "counts": {
+      "deployments": 82,
+      "media": 21396,
+      "observations": 21396,
+      "location_ids": 36,
+      "camera_device_ids": 42,
+      "deployments_without_location_id": 0,
+      "deployments_without_camera_id": 0,
+      "event_ids": 0,
+      "event_ids_reused_across_deployments": 0,
+      "observations_without_event_id": 21396,
+      "repeated_media_references": 13,
+      "media_outside_deployment": 882,
+      "media_observations_outside_event": 0
+    },
+    "media_types": {
+      "image": 21396
+    },
+    "observation_levels": {
+      "media": 21396
+    },
+    "observation_types": {
+      "animal": 21395,
+      "human": 1
+    },
+    "box_rows": {
+      "missing": 5977,
+      "valid": 13452,
+      "invalid": 574,
+      "partial": 1393
+    },
+    "image_readiness": {
+      "image_count": 21396,
+      "declared_public": 0,
+      "declared_nonpublic": 21396,
+      "without_media_observations": 0,
+      "multiple_media_observations": 0,
+      "multiple_linked_event_ids": 0,
+      "public_single_animal_box_event_candidates": 0
+    },
+    "split_plan": null,
+    "limitations": [
+      "Limited Camtrap DP preflight, not full schema or Frictionless validation.",
+      "No photos, media URLs or remote schemas accessed; no dimensions, exact pixels, inference or licenses verified.",
+      "Event-level observations are not propagated to frames or converted to boxes.",
+      "Public flags and box coordinates alone do not authorize use or establish image quality.",
+      "Location and camera device IDs are separate; repeated IDs are review signals, not proof of leakage.",
+      "No split plan is inferred when none is provided."
+    ]
+  },
+  "deployment_assignment": {
+    "key_support": {
+      "train": 49,
+      "validation": 16,
+      "test": 17
+    },
+    "plan_sha256": "0d612dd3171b6240932711c057a175ac8bfeba006fcaa3f47e0bb09355f68c79",
+    "split_plan": {
+      "assignment_scope": "whole_deployments",
+      "split_summary": {
+        "train": {
+          "deployments": 49,
+          "media": 11549,
+          "images": 11549,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        },
+        "validation": {
+          "deployments": 16,
+          "media": 4087,
+          "images": 4087,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        },
+        "test": {
+          "deployments": 17,
+          "media": 5760,
+          "images": 5760,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        }
+      },
+      "missing_splits": [],
+      "cross_split_location_ids": 19,
+      "cross_split_camera_device_ids": 14,
+      "cross_split_exact_media_references": 0,
+      "cross_split_reused_event_ids": 0
+    }
+  },
+  "location_assignment": {
+    "key_support": {
+      "train": 21,
+      "validation": 7,
+      "test": 8
+    },
+    "plan_sha256": "a8cbd7c5dd0e52049c585e213dbf5b7dc76b82ce4f40cc4eeba81732a3cf6d89",
+    "split_plan": {
+      "assignment_scope": "whole_deployments",
+      "split_summary": {
+        "train": {
+          "deployments": 50,
+          "media": 16851,
+          "images": 16851,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        },
+        "validation": {
+          "deployments": 13,
+          "media": 1212,
+          "images": 1212,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        },
+        "test": {
+          "deployments": 19,
+          "media": 3333,
+          "images": 3333,
+          "deployments_without_location_id": 0,
+          "deployments_without_camera_id": 0
+        }
+      },
+      "missing_splits": [],
+      "cross_split_location_ids": 0,
+      "cross_split_camera_device_ids": 2,
+      "cross_split_exact_media_references": 0,
+      "cross_split_reused_event_ids": 0
+    }
+  },
+  "schema_review": {
+    "schema_sha256": {
+      "gbif-deployments.json": "359d9525bbbcd6c2f088cfead6bbbd4f61228a6f4dfa3750550f1bc99a66f5cd",
+      "gbif-media.json": "ef0368244ece7363051ce3ed940112704d660a46371cf62186d7c17d8085caea",
+      "gbif-observations.json": "4321eaaf5e9a6629b51d293a35015527efd09eb06d11aa6d4147a40472b426f4",
+      "gbif-profile.json": "016fbc0a143434121340b9a2742cd82a2e4b489e316b73457b14a1ac9977a7c7",
+      "tdwg-deployments.json": "2893074dbc0a2331f038bca22626cfdc65614c7d2009df908adbb403281f4dfa",
+      "tdwg-media.json": "79b3acb6e4431dd748829364b6df17c120774127a0091b9eaa7a012d9fae3867",
+      "tdwg-observations.json": "b008021a15c575f38468f511d8a3fd6468d2a670c952f3914481fb3379e6232a",
+      "tdwg-profile.json": "daea4da7d64531e17986daad30bd3852701c7326a79b1b5e49a213c5489a8652"
+    },
+    "comparison": {
+      "deployments": {
+        "consumed_field_count": 5,
+        "matching_consumed_field_definitions": 5,
+        "primary_key_equal": true,
+        "foreign_keys_equal": true,
+        "missing_values_gbif": [
+          ""
+        ],
+        "missing_values_tdwg": [
+          "",
+          "NA",
+          "NaN",
+          "nan"
+        ]
+      },
+      "media": {
+        "consumed_field_count": 6,
+        "matching_consumed_field_definitions": 6,
+        "primary_key_equal": true,
+        "foreign_keys_equal": true,
+        "missing_values_gbif": [
+          ""
+        ],
+        "missing_values_tdwg": [
+          "",
+          "NA",
+          "NaN",
+          "nan"
+        ]
+      },
+      "observations": {
+        "consumed_field_count": 13,
+        "matching_consumed_field_definitions": 13,
+        "primary_key_equal": true,
+        "foreign_keys_equal": true,
+        "missing_values_gbif": [
+          ""
+        ],
+        "missing_values_tdwg": [
+          "",
+          "NA",
+          "NaN",
+          "nan"
+        ]
+      }
+    }
+  }
+}

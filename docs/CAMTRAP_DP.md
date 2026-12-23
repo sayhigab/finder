@@ -2,8 +2,7 @@
 
 [Português brasileiro](CAMTRAP_DP.pt-BR.md)
 
-Finder can inspect a local [Camtrap DP](https://camtrap-dp.tdwg.org/) 1.0.2
-package before a classifier audit. This is a **limited metadata preflight**,
+Finder can inspect a local [Camtrap DP](https://camtrap-dp.tdwg.org/) package (TDWG 1.0.2 or GBIF 1.0) before a classifier audit. This is a **limited metadata preflight**,
 not a full Frictionless validator or an automatic image-manifest converter.
 
 ## Run
@@ -16,8 +15,11 @@ finder-audit camtrap-dp --package runs/package/datapackage.json --output runs/pa
 
 The three standard CSV resources (deployments, media and observations) must
 be UTF-8 files within the same package directory. The adapter supports the
-pinned 1.0.2 profile/schema references used by the official example, not
-arbitrary schema URLs, remote table resources or inline primary tables.
+pinned TDWG 1.0.2 references and explicit GBIF 1.0 profile/table-schema
+identifiers, not arbitrary or mixed schema families, remote table
+resources or inline primary tables. The checked fields and keys match
+for this limited subset; missing-value conventions differ and full
+profile equivalence is not claimed.
 Additional resources are ignored. Each metadata input is limited to 64 MiB
 and each CSV to 500,000 rows. The command reads resource bytes locally, records
 their SHA-256 digests, and produces `camtrap_dp.json` and `run.json`. It does
@@ -105,6 +107,8 @@ test the import, rejection paths and resulting manifest through the CLI
 and scan; the official example has only been checked at metadata level.
 
 ## Evidence and limitations
+
+The [independent GBIF publisher export](../experiments/GBIF_CAMTRAP_RESULTS.md) checked 21,396 media records from 82 deployments. No images were eligible (all explicitly nonpublic, no event IDs). A location-key split illustration eliminated location overlap but left two camera-device keys shared across splits. This tested metadata only.
 
 The [official tagged example](../experiments/CAMTRAP_DP_EXAMPLE.md) was
 tested using only its four metadata files. Read the full [TDWG data
