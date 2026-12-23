@@ -118,7 +118,7 @@ Finder는 그룹 및 시퀀스의 중복, 디코딩된 픽셀이 완전히 일�
 
 선택 사항: 감사 명령에 `--near-duplicates`를 추가하여 데이터 분할 간 지각적 유사성(64비트 차이 해시)을 표시할 수 있습니다. 특히 고정 카메라의 배경에서는 후보 쌍을 검토해야 하며, 중단된 검색은 명시적으로 불완전하다고 표시됩니다. [방법론](docs/METHODOLOGY.md)을 참조하세요.
 
-**데이터셋 전용 감사:** `finder-audit scan`으로 모델 없이 데이터 분할 중복을 확인하고 수동 검토 대기열을 만들 수 있습니다. 선택적 보조 pHash는 후보를 삭제하지 않고 순위를 지정합니다. `finder-audit review`는 사람의 결정을 검증하고 `finder-audit iwildcam`은 WILDS 메타데이터를 점검하며 각 실행의 출처 정보는 `run.json`에 기록됩니다. [명령, 출처 및 한계](docs/UPSTREAM_DESIGN.md)와 [해시 비교 실측 결과](experiments/HASH_CHALLENGE.md)를 참조하세요. 로컬 Camtrap DP 1.0.2 패키지는 [메타데이터 사전 점검](docs/CAMTRAP_DP.md)을 참고하세요.
+**데이터셋 전용 감사:** `finder-audit scan`으로 모델 없이 데이터 분할 중복을 확인하고 수동 검토 대기열을 만들 수 있습니다. 선택적 보조 pHash는 후보를 삭제하지 않고 순위를 지정합니다. `finder-audit review`는 사람의 결정을 검증하고 `finder-audit iwildcam`은 WILDS 메타데이터를 점검하며 각 실행의 출처 정보는 `run.json`에 기록됩니다. [명령, 출처 및 한계](docs/UPSTREAM_DESIGN.md)와 [해시 비교 실측 결과](experiments/HASH_CHALLENGE.md)를 참조하세요. 로컬 Camtrap DP 1.0.2 패키지는 [메타데이터 사전 점검 및 검토된 로컬 이미지 가져오기](docs/CAMTRAP_DP.md)을 참고하세요.
 
 ## 근거 및 진행 상황
 

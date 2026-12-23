@@ -116,7 +116,7 @@ Finder reports group and sequence overlap, exact decoded-pixel duplicates, per-g
 
 Optional: add `--near-duplicates` to the audit command to flag cross-split perceptual similarity (64-bit difference hash). Candidates require review, especially for fixed camera backgrounds; a truncated search is explicitly reported as incomplete. See [methodology](docs/METHODOLOGY.md).
 
-**Dataset-only audit:** use `finder-audit scan` to inspect split overlap and produce a manual review queue without a model. The optional secondary pHash prioritizes candidates without removing any. `finder-audit review` validates human decisions, `finder-audit iwildcam` checks WILDS metadata, and each run records local provenance in `run.json`. See [commands, source attribution and limitations](docs/UPSTREAM_DESIGN.md) and the [measured hash challenge](experiments/HASH_CHALLENGE.md). For local Camtrap DP 1.0.2 packages, see the [metadata-only preflight](docs/CAMTRAP_DP.md).
+**Dataset-only audit:** use `finder-audit scan` to inspect split overlap and produce a manual review queue without a model. The optional secondary pHash prioritizes candidates without removing any. `finder-audit review` validates human decisions, `finder-audit iwildcam` checks WILDS metadata, and each run records local provenance in `run.json`. See [commands, source attribution and limitations](docs/UPSTREAM_DESIGN.md) and the [measured hash challenge](experiments/HASH_CHALLENGE.md). For local Camtrap DP 1.0.2 packages, see the [metadata preflight and reviewed local image import](docs/CAMTRAP_DP.md).
 
 ## Evidence and status
 

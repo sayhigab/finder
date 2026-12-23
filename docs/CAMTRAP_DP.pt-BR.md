@@ -1,4 +1,4 @@
-# Pré-verificação de metadados Camtrap DP
+# Pré-verificação Camtrap DP e importação local revisada
 
 [English](CAMTRAP_DP.md)
 
@@ -32,7 +32,7 @@ pública, uma única observação direta de animal com nome científico, caixa
 válida, evento associado a uma única instalação, horário compatível e
 nenhuma observação humana ou de veículo ligada ao evento nos metadados
 disponíveis. Observações por evento não são projetadas nas fotos.
-Nenhuma candidata é baixada ou convertida em manifesto. Rótulos,
+A pré-verificação não baixa nem converte candidatas. Rótulos,
 dimensões reais, qualidade e direitos ainda precisam de revisão.
 
 ## Verifique uma divisão existente
@@ -51,13 +51,61 @@ não a uma divisão por foto. Sem plano, a comparação fica nula, não zero.
 Sobreposição de ID não confirma imagens duplicadas ou vazamento; ausência
 de sobreposição não comprova independência.
 
+## Converta imagens locais em um manifesto privado
+
+Depois de conferir os metadados e os direitos de uso, prepare um CSV
+`mediaID,image` com a associação revisada entre cada ID de mídia e o arquivo
+local que você verificou. IDs e nomes abaixo são ilustrativos:
+
+```csv
+mediaID,image
+sua-midia-1,sessao-a/foto1.jpg
+sua-midia-2,sessao-b/foto2.jpg
+```
+
+Os caminhos são relativos a `--image-root`, não à pasta do pacote.
+Caminhos absolutos, travessia de diretórios e links que escapam da pasta
+são rejeitados. O plano de divisão deve cobrir todas as instalações e a
+seleção deve incluir pelo menos uma imagem de teste.
+
+```sh
+finder-audit import-camtrap-dp --package runs/package/datapackage.json --split-plan runs/package-splits.csv --image-map runs/reviewed-images.csv --image-root runs/local-photos --output runs/imported
+finder-audit scan --manifest runs/imported/dataset/manifest.csv --output runs/imported-scan
+```
+
+São aceitas apenas as candidatas públicas com uma caixa e observação de
+animal descritas acima, com locationID preenchido, JPEG ou PNG local de
+um quadro e tipo compatível com o declarado. Imagens com rotação EXIF
+são rejeitadas para não interpretar as caixas de modo ambíguo. A conversão
+arredonda o canto superior esquerdo para baixo e o inferior direito para
+cima em pixels reais; não recorta caixas inválidas nem inventa rótulos.
+A divisão por instalação é preservada. Os aliases de locais e eventos
+mantêm o agrupamento dentro da importação, sem expor os IDs brutos;
+não são estáveis entre seleções diferentes.
+
+A saída contém `dataset/manifest.csv`, cópias das imagens originais em
+`dataset/images/`, `camtrap_import.json` com contagens e hashes e `run.json`.
+Limites: 10 mil imagens, 64 MiB e 40 milhões de pixels por imagem, 2 GiB
+no total. Se uma seleção falhar na validação, não há conjunto final.
+Nenhuma URL de mídia é acessada e nenhuma divisão ou anotação é inferida.
+O CSV declara a associação feita por você; não comprova a identidade da
+foto. O número de arquivos com bytes repetidos não substitui a detecção
+de pixels duplicados. Execute o scan e revise os pares antes da auditoria.
+
+**Mantenha o conjunto privado:** as cópias preservam bytes e metadados
+incorporados, inclusive EXIF; o manifesto contém nomes científicos que
+podem indicar espécies sensíveis. A marcação pública não é licença nem
+revisão de privacidade. Não publique os dados no GitHub. A importação foi
+testada com imagens locais sintéticas, inclusive falhas e scan pelo CLI;
+o exemplo oficial só foi verificado no nível de metadados.
+
 ## Evidência e privacidade
 
 Testamos os quatro arquivos de metadados do
 [exemplo oficial da versão 1.0.2](../experiments/CAMTRAP_DP_EXAMPLE.md).
 Consulte as especificações TDWG de [dados](https://camtrap-dp.tdwg.org/data/)
 e [metadados](https://camtrap-dp.tdwg.org/metadata/) para validação completa,
-licenças e publicação. A saída agrega contagens e hashes, sem publicar
+licenças e publicação. A saída da pré-verificação agrega contagens e hashes, sem publicar
 coordenadas, identificadores brutos, nomes, datas, rótulos ou caminhos.
 Os arquivos de entrada podem conter dados sensíveis; mantenha-os locais
 e revise os agregados antes de compartilhar.

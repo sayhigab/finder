@@ -1,4 +1,4 @@
-# Camtrap DP metadata preflight
+# Camtrap DP metadata preflight and reviewed local import
 
 [Português brasileiro](CAMTRAP_DP.pt-BR.md)
 
@@ -33,7 +33,7 @@ normalized box, a linked event scoped to one deployment, in-range timestamp
 and no human or vehicle observation associated with that event in the
 available metadata. Event observations are not projected onto frames.
 There is no guarantee the underlying image, label, event, annotation or
-license is appropriate; no candidate is downloaded or turned into a manifest.
+license is appropriate; the preflight never downloads or converts candidates.
 
 ## Check an existing split plan
 
@@ -54,13 +54,63 @@ it does not test a media-level split. A reused identifier is a diagnostic
 flag, not proof of duplicate pixels or model exposure. Zero overlap is
 not independence. Without a plan the result is null, not zero overlap.
 
+## Build a private image manifest (opt-in)
+
+After checking the metadata and your permissions, create a **reviewed local
+image map**. This CSV explicitly identifies which existing local image file
+you have verified corresponds to each selected mediaID. Example identifiers
+below are illustrative; replace them with IDs from your package:
+
+```csv
+mediaID,image
+your-media-1,session-a/photo1.jpg
+your-media-2,session-b/photo2.jpg
+```
+
+The paths are relative to `--image-root`, not to the package descriptor;
+absolute paths, traversal and symlink escapes are rejected. Your split plan
+must cover every deployment, and your selected images must include a test
+sample. Run:
+
+```sh
+finder-audit import-camtrap-dp --package runs/package/datapackage.json --split-plan runs/package-splits.csv --image-map runs/reviewed-images.csv --image-root runs/local-photos --output runs/imported
+finder-audit scan --manifest runs/imported/dataset/manifest.csv --output runs/imported-scan
+```
+
+Only the explicitly selected public single-box animal candidates described
+above are supported, with a nonempty locationID and local single-frame
+JPEG/PNG matching the declared media type. Files with EXIF rotation are
+rejected to avoid ambiguous annotation geometry. The adapter rounds the
+left/top down and right/bottom up in the decoded image's pixel coordinates;
+it does not clip out-of-bounds boxes or fabricate labels. The whole-deployment
+split remains unchanged. Location and event aliases hide raw identifiers,
+preserving grouping within this import only (aliases are not stable across
+different selections). MediaID order determines the local image aliases.
+
+The output contains `dataset/manifest.csv`, selected original image copies
+under `dataset/images/`, a count-and-hash `camtrap_import.json` and `run.json`.
+Limits: 10,000 images, 64 MiB and 40 million pixels per image, 2 GiB total.
+Every selected row must pass; a validation failure leaves no final dataset.
+No remote media or schema access, automatic label propagation, or automatic
+split generation occurs. The image map is your declaration of correspondence,
+not independent proof that the files depict the recorded species. The
+preflight scope and duplicate-byte count do not establish pixel uniqueness;
+run the dataset scan and review its candidate queue before any model audit.
+
+**Keep the dataset private:** image bytes are preserved, including embedded
+metadata such as EXIF; scientific names are included in the manifest and may
+identify sensitive taxa. A public flag is not a license or a privacy review.
+Do not commit these inputs or results to GitHub. Synthetic local fixtures
+test the import, rejection paths and resulting manifest through the CLI
+and scan; the official example has only been checked at metadata level.
+
 ## Evidence and limitations
 
 The [official tagged example](../experiments/CAMTRAP_DP_EXAMPLE.md) was
 tested using only its four metadata files. Read the full [TDWG data
 specification](https://camtrap-dp.tdwg.org/data/) and [metadata
 specification](https://camtrap-dp.tdwg.org/metadata/) for standard
-validation, licensing and publication requirements. Finder's output
+validation, licensing and publication requirements. The metadata preflight output
 contains only aggregate counts and checksums, not source IDs, coordinates,
 dates, names, raw labels or media paths. Metadata files themselves can
 contain sensitive locations and people; keep them local and review output
