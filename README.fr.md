@@ -110,6 +110,8 @@ Finder signale les chevauchements de groupes et de séquences, les doublons dont
 
 Facultatif : ajoutez `--near-duplicates` à la commande d'audit pour signaler les similitudes perceptuelles entre partitions (hachage par différence sur 64 bits). Les paires candidates nécessitent une vérification, notamment pour les arrière-plans de caméras fixes ; une recherche tronquée est explicitement signalée comme incomplète. Consultez la [méthodologie](docs/METHODOLOGY.md).
 
+**Audit du jeu de données seul :** utilisez `finder-audit scan` pour vérifier les chevauchements et produire une file de vérification sans modèle. Le pHash secondaire facultatif classe les candidats sans en retirer. `finder-audit review` valide les décisions humaines, `finder-audit iwildcam` vérifie les métadonnées WILDS et chaque exécution consigne la provenance locale dans `run.json`. Consultez les [commandes, sources et limites](docs/UPSTREAM_DESIGN.md) et la [comparaison mesurée des hachages](experiments/HASH_CHALLENGE.md).
+
 ## Résultats et état du projet
 
 - [Benchmark synthétique contrôlé](docs/SYNTHETIC_BENCHMARK.fr.md) : 200 images d'entraînement, 160 images de test.

@@ -108,6 +108,8 @@ Finder reports group and sequence overlap, exact decoded-pixel duplicates, per-g
 
 Optional: add `--near-duplicates` to the audit command to flag cross-split perceptual similarity (64-bit difference hash). Candidates require review, especially for fixed camera backgrounds; a truncated search is explicitly reported as incomplete. See [methodology](docs/METHODOLOGY.md).
 
+**Dataset-only audit:** use `finder-audit scan` to inspect split overlap and produce a manual review queue without a model. The optional secondary pHash prioritizes candidates without removing any. `finder-audit review` validates human decisions, `finder-audit iwildcam` checks WILDS metadata, and each run records local provenance in `run.json`. See [commands, source attribution and limitations](docs/UPSTREAM_DESIGN.md) and the [measured hash challenge](experiments/HASH_CHALLENGE.md).
+
 ## Evidence and status
 
 - [Controlled synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): 200 training, 160 test images.
