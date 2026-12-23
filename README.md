@@ -118,6 +118,8 @@ Optional: add `--near-duplicates` to the audit command to flag cross-split perce
 
 **Dataset-only audit:** use `finder-audit scan` to inspect split overlap and produce a manual review queue without a model. The optional secondary pHash prioritizes candidates without removing any. `finder-audit review` validates human decisions, `finder-audit iwildcam` checks WILDS metadata, and each run records local provenance in `run.json`. See [commands, source attribution and limitations](docs/UPSTREAM_DESIGN.md) and the [measured hash challenge](experiments/HASH_CHALLENGE.md). For local Camtrap DP 1.0.2 packages, see the [metadata preflight and reviewed local image import](docs/CAMTRAP_DP.md).
 
+[Independent Copydays challenge](experiments/COPYDAYS_RESULTS.md): the fixed hashes missed most strongly edited copies (only 8/229 found even in their union). A complete scan is not proof of no leakage.
+
 ## Evidence and status
 
 - [Controlled synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): 200 training, 160 test images.

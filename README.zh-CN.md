@@ -120,6 +120,8 @@ Finder 报告组与序列的重叠、解码后像素完全相同的重复图像�
 
 **仅数据集审计：**使用 `finder-audit scan` 无需模型即可检查划分重叠并生成手动复核队列。可选的第二个 pHash 信号可排序候选而不移除任何候选。`finder-audit review` 验证人工决定，`finder-audit iwildcam` 检查 WILDS 元数据，每次运行在 `run.json` 中记录本地来源信息。参见[命令、源代码归属与局限](docs/UPSTREAM_DESIGN.md)以及[哈希对比实测](experiments/HASH_CHALLENGE.md)。 对于本地 Camtrap DP 1.0.2 数据包，请参阅[元数据预检及经审核的本地图像导入](docs/CAMTRAP_DP.md)。
 
+[独立 Copydays 测试](experiments/COPYDAYS_RESULTS.md)：固定哈希漏掉了大多数重度编辑副本（即使取并集也仅找到 8/229）。完整扫描并不能证明不存在数据泄漏。
+
 ## 证据与进展
 
 - [受控合成基准测试](docs/SYNTHETIC_BENCHMARK.zh-CN.md)：200 张训练图像，160 张测试图像。

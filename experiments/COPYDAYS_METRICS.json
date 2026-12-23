@@ -1,0 +1,88 @@
+{
+  "scope": "copydays_strong_only_no_distractors",
+  "threshold": 6,
+  "archives": {
+    "original": {
+      "sha256": "8b85b7914fd0145bc258bde3440f6a622243ca91ee085fe2025ce7bdeb0bfb8e",
+      "size_bytes": 217895397,
+      "images": 157
+    },
+    "strong": {
+      "sha256": "7852c64aa4a37e8329ce08159fc947c16f09c66737db0a2479a90fc9ae40760c",
+      "size_bytes": 62884651,
+      "images": 229
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "methods": {
+    "dhash": {
+      "pairs": 35953,
+      "labelled_positive_pairs": 229,
+      "other_reference_pairs": 35724,
+      "candidates": 9,
+      "labelled_match_candidates": 7,
+      "other_reference_candidates": 2,
+      "missed_labelled_matches": 222,
+      "precision_on_benchmark": 0.7777777777777778,
+      "recall_on_benchmark": 0.03056768558951965,
+      "query_source_returned_fraction": 0.03056768558951965,
+      "represented_source_groups": 157,
+      "equal_source_recall": 0.021443736730360933,
+      "index_comparisons": 783,
+      "index_exact_set_verified": true
+    },
+    "phash": {
+      "pairs": 35953,
+      "labelled_positive_pairs": 229,
+      "other_reference_pairs": 35724,
+      "candidates": 5,
+      "labelled_match_candidates": 5,
+      "other_reference_candidates": 0,
+      "missed_labelled_matches": 224,
+      "precision_on_benchmark": 1.0,
+      "recall_on_benchmark": 0.021834061135371178,
+      "query_source_returned_fraction": 0.021834061135371178,
+      "represented_source_groups": 157,
+      "equal_source_recall": 0.015074309978768578,
+      "index_comparisons": 650,
+      "index_exact_set_verified": true
+    },
+    "intersection": {
+      "pairs": 35953,
+      "labelled_positive_pairs": 229,
+      "other_reference_pairs": 35724,
+      "candidates": 4,
+      "labelled_match_candidates": 4,
+      "other_reference_candidates": 0,
+      "missed_labelled_matches": 225,
+      "precision_on_benchmark": 1.0,
+      "recall_on_benchmark": 0.017467248908296942,
+      "query_source_returned_fraction": 0.017467248908296942,
+      "represented_source_groups": 157,
+      "equal_source_recall": 0.00870488322717622
+    },
+    "union": {
+      "pairs": 35953,
+      "labelled_positive_pairs": 229,
+      "other_reference_pairs": 35724,
+      "candidates": 10,
+      "labelled_match_candidates": 8,
+      "other_reference_candidates": 2,
+      "missed_labelled_matches": 221,
+      "precision_on_benchmark": 0.8,
+      "recall_on_benchmark": 0.034934497816593885,
+      "query_source_returned_fraction": 0.034934497816593885,
+      "represented_source_groups": 157,
+      "equal_source_recall": 0.027813163481953288
+    }
+  },
+  "limitations": [
+    "Filename prefix defines benchmark correspondence, not independently reviewed negatives.",
+    "No crop/JPEG blocks or external distractors; not the standard retrieval mAP.",
+    "Correlated strong variants are not independent samples. No threshold tuning or automatic deletion."
+  ]
+}

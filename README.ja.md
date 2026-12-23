@@ -120,6 +120,8 @@ Finder は、グループとシーケンスの重複、デコード後のピク�
 
 **データセット単体の監査：** `finder-audit scan` はモデルなしで分割の重複をチェックし、手動レビューキューを生成します。オプションの第二の pHash は候補を削除せずに順位付けします。`finder-audit review` は人間の判断を検証し、`finder-audit iwildcam` は WILDS のメタデータを確認します。各実行の由来情報は `run.json` に記録されます。[コマンド、出典、限界](docs/UPSTREAM_DESIGN.md)および[ハッシュ比較の実測結果](experiments/HASH_CHALLENGE.md)を参照してください。 ローカルの Camtrap DP 1.0.2 パッケージについては、[メタデータの事前確認と確認済みローカル画像の取り込み](docs/CAMTRAP_DP.md)を参照してください。
 
+[独立した Copydays 検証](experiments/COPYDAYS_RESULTS.md)：固定ハッシュは大幅に編集されたコピーの大半を見逃しました（和集合でも 8/229）。完全なスキャンは漏洩がないことの証明ではありません。
+
 ## エビデンスと進捗状況
 
 - [制御された合成データのベンチマーク](docs/SYNTHETIC_BENCHMARK.ja.md)：学習画像 200 枚、テスト画像 160 枚。

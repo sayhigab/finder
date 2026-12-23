@@ -120,6 +120,8 @@ Facultatif : ajoutez `--near-duplicates` à la commande d'audit pour signaler le
 
 **Audit du jeu de données seul :** utilisez `finder-audit scan` pour vérifier les chevauchements et produire une file de vérification sans modèle. Le pHash secondaire facultatif classe les candidats sans en retirer. `finder-audit review` valide les décisions humaines, `finder-audit iwildcam` vérifie les métadonnées WILDS et chaque exécution consigne la provenance locale dans `run.json`. Consultez les [commandes, sources et limites](docs/UPSTREAM_DESIGN.md) et la [comparaison mesurée des hachages](experiments/HASH_CHALLENGE.md). Pour les paquets Camtrap DP 1.0.2 locaux, consultez la [vérification des métadonnées et importation locale contrôlée](docs/CAMTRAP_DP.md).
 
+[Défi indépendant Copydays](experiments/COPYDAYS_RESULTS.md) : les hachages fixes ont manqué la plupart des copies fortement modifiées (8/229 même avec leur union). Un scan complet ne prouve pas l’absence de fuite.
+
 ## Résultats et état du projet
 
 - [Benchmark synthétique contrôlé](docs/SYNTHETIC_BENCHMARK.fr.md) : 200 images d'entraînement, 160 images de test.

@@ -120,6 +120,8 @@ Opcional: añade `--near-duplicates` al comando de auditoría para señalar simi
 
 **Auditoría solo del conjunto de datos:** usa `finder-audit scan` para revisar solapamientos y generar una cola de revisión sin modelo. El pHash secundario opcional prioriza candidatos sin eliminar ninguno. `finder-audit review` valida las decisiones humanas, `finder-audit iwildcam` comprueba metadatos WILDS y cada ejecución registra la procedencia local en `run.json`. Consulta [comandos, fuentes y limitaciones](docs/UPSTREAM_DESIGN.md) y la [comparación medida de hashes](experiments/HASH_CHALLENGE.md). Para paquetes locales Camtrap DP 1.0.2, consulta la [verificación de metadatos e importación local revisada](docs/CAMTRAP_DP.md).
 
+[Desafío independiente Copydays](experiments/COPYDAYS_RESULTS.md): los hashes fijos no detectaron la mayoría de las copias muy modificadas (solo 8/229 incluso en su unión). Un análisis completo no demuestra ausencia de filtración.
+
 ## Evidencias y estado del proyecto
 
 - [Evaluación sintética controlada](docs/SYNTHETIC_BENCHMARK.es.md): 200 imágenes de entrenamiento, 160 de prueba.

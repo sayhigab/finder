@@ -22,13 +22,14 @@ for supported behavior and limits.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
 - [Locked evaluation](experiments/LOCKED_RESULTS.md): independent 400-image study; frozen MobileNetV3 reached 56% on new cameras, missing the predeclared 65% competence target. The held-out cohort must not be reused for tuning.
 - [Hash challenge](experiments/HASH_CHALLENGE.md): known transformations and a small, selected manual-review subset; this does not establish population precision or recall.
+- [Copydays strong-copy challenge](experiments/COPYDAYS_RESULTS.md): 386 external benchmark images; the index agrees with exhaustive search, but the union of fixed hashes returns only 8/229 strongly edited copies. No threshold tuning or population precision claim.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
+- Explore copy-specific representations or local geometric matching, with separate fixed calibration and evaluation. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria

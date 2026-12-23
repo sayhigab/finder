@@ -120,6 +120,8 @@ Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde bi
 
 **Yalnızca veri kümesi denetimi:** `finder-audit scan` ile model olmadan veri bölümü çakışmalarını inceleyin ve manuel inceleme kuyruğu oluşturun. İsteğe bağlı ikincil pHash adayları silmeden sıralar. `finder-audit review` insan kararlarını, `finder-audit iwildcam` WILDS üst verilerini doğrular; her çalıştırma `run.json` içinde yerel kaynak bilgisi kaydeder. [Komutlar, kaynaklar ve sınırlamalar](docs/UPSTREAM_DESIGN.md) ile [ölçülen karma karşılaştırmasına](experiments/HASH_CHALLENGE.md) bakın. Yerel Camtrap DP 1.0.2 paketleri için [üst veri ön denetimine ve gözden geçirilmiş yerel görüntü içe aktarmaya](docs/CAMTRAP_DP.md) bakın.
 
+[Bağımsız Copydays deneyi](experiments/COPYDAYS_RESULTS.md): sabit karmalar ağır biçimde düzenlenmiş kopyaların çoğunu kaçırdı (birleşimde bile 8/229). Tam tarama veri sızıntısı olmadığını kanıtlamaz.
+
 ## Kanıtlar ve mevcut durum
 
 - [Kontrollü sentetik karşılaştırma deneyi](docs/SYNTHETIC_BENCHMARK.tr.md): 200 eğitim görüntüsü, 160 test görüntüsü.

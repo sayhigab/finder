@@ -120,6 +120,8 @@ Finder는 그룹 및 시퀀스의 중복, 디코딩된 픽셀이 완전히 일�
 
 **데이터셋 전용 감사:** `finder-audit scan`으로 모델 없이 데이터 분할 중복을 확인하고 수동 검토 대기열을 만들 수 있습니다. 선택적 보조 pHash는 후보를 삭제하지 않고 순위를 지정합니다. `finder-audit review`는 사람의 결정을 검증하고 `finder-audit iwildcam`은 WILDS 메타데이터를 점검하며 각 실행의 출처 정보는 `run.json`에 기록됩니다. [명령, 출처 및 한계](docs/UPSTREAM_DESIGN.md)와 [해시 비교 실측 결과](experiments/HASH_CHALLENGE.md)를 참조하세요. 로컬 Camtrap DP 1.0.2 패키지는 [메타데이터 사전 점검 및 검토된 로컬 이미지 가져오기](docs/CAMTRAP_DP.md)을 참고하세요.
 
+[독립 Copydays 실험](experiments/COPYDAYS_RESULTS.md): 고정 해시는 크게 편집된 복사본 대부분을 놓쳤습니다(합집합에서도 8/229). 전체 검사 완료가 누출 부재를 증명하지는 않습니다.
+
 ## 근거 및 진행 상황
 
 - [통제된 합성 벤치마크](docs/SYNTHETIC_BENCHMARK.ko.md): 학습 이미지 200장, 테스트 이미지 160장.
