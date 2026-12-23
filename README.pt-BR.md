@@ -118,7 +118,7 @@ O Finder informa sobreposições de grupos e sequências, duplicatas com pixels 
 
 Opcional: adicione `--near-duplicates` ao comando de auditoria para sinalizar similaridade perceptual entre partições (hash de diferenças de 64 bits). Os pares candidatos exigem revisão, especialmente com fundos de câmeras fixas; uma busca truncada é marcada explicitamente como incompleta. Consulte a [metodologia](docs/METHODOLOGY.md).
 
-**Auditoria apenas do conjunto de dados:** use `finder-audit scan` para verificar sobreposições e gerar uma fila de revisão sem um modelo. O pHash secundário opcional prioriza candidatos sem remover nenhum. `finder-audit review` valida as decisões humanas, `finder-audit iwildcam` verifica metadados WILDS e cada execução registra a proveniência local em `run.json`. Veja [comandos, fontes e limitações](docs/UPSTREAM_DESIGN.md) e o [desafio com hashes medidos](experiments/HASH_CHALLENGE.md).
+**Auditoria apenas do conjunto de dados:** use `finder-audit scan` para verificar sobreposições e gerar uma fila de revisão sem um modelo. O pHash secundário opcional prioriza candidatos sem remover nenhum. `finder-audit review` valida as decisões humanas, `finder-audit iwildcam` verifica metadados WILDS e cada execução registra a proveniência local em `run.json`. Veja [comandos, fontes e limitações](docs/UPSTREAM_DESIGN.md) e o [desafio com hashes medidos](experiments/HASH_CHALLENGE.md). Para pacotes locais Camtrap DP 1.0.2, veja a [pré-verificação apenas de metadados](docs/CAMTRAP_DP.pt-BR.md).
 
 ## Evidências e status
 

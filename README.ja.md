@@ -118,7 +118,7 @@ Finder は、グループとシーケンスの重複、デコード後のピク�
 
 オプション：監査コマンドに `--near-duplicates` を追加すると、データ分割間の知覚的な類似性（64 ビット差分ハッシュ）を検出できます。特に固定カメラの背景では候補の確認が必要です。打ち切られた検索は明示的に未完了と表示されます。[方法論](docs/METHODOLOGY.md)を参照してください。
 
-**データセット単体の監査：** `finder-audit scan` はモデルなしで分割の重複をチェックし、手動レビューキューを生成します。オプションの第二の pHash は候補を削除せずに順位付けします。`finder-audit review` は人間の判断を検証し、`finder-audit iwildcam` は WILDS のメタデータを確認します。各実行の由来情報は `run.json` に記録されます。[コマンド、出典、限界](docs/UPSTREAM_DESIGN.md)および[ハッシュ比較の実測結果](experiments/HASH_CHALLENGE.md)を参照してください。
+**データセット単体の監査：** `finder-audit scan` はモデルなしで分割の重複をチェックし、手動レビューキューを生成します。オプションの第二の pHash は候補を削除せずに順位付けします。`finder-audit review` は人間の判断を検証し、`finder-audit iwildcam` は WILDS のメタデータを確認します。各実行の由来情報は `run.json` に記録されます。[コマンド、出典、限界](docs/UPSTREAM_DESIGN.md)および[ハッシュ比較の実測結果](experiments/HASH_CHALLENGE.md)を参照してください。 ローカルの Camtrap DP 1.0.2 パッケージについては、[メタデータのみの事前確認](docs/CAMTRAP_DP.md)を参照してください。
 
 ## エビデンスと進捗状況
 
