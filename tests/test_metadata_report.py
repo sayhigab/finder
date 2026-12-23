@@ -78,6 +78,9 @@ class MetadataReportTests(unittest.TestCase):
                              hashlib.sha256((run/"report.html").read_bytes()).hexdigest())
             self.assertEqual(report["counts"]["image_records"],1)
             self.assertNotIn("PRIVATE",(run/"report.html").read_text())
+            self.assertIn("Geometria das caixas declaradas",(run/"report.html").read_text())
+            self.assertIn("Anotações sem caixa",(run/"report.html").read_text())
+            self.assertEqual(report["box_geometry"]["annotation_states"]["absent"],1)
             before={p.name:p.read_bytes() for p in run.iterdir()}
             metadata.unlink()
             out=root/"new"

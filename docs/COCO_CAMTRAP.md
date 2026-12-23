@@ -16,9 +16,9 @@ checked; image filenames must be relative references, not URLs or
 absolute paths. String and legacy integer IDs are distinct. Category IDs
 are nonnegative integers. The report counts missing locations/sequences,
 repeated file references, annotation scope (explicit image, sequence,
-unspecified), category multiplicity, presence of bounding-box fields and
+unspecified), category multiplicity, bounding-box fields and geometry, and
 declared sequence count/frame-ordinal inconsistencies. A scope flag is
-not proof of animal visibility. Boxes are not geometrically validated.
+not proof of animal visibility. Boxes are checked against declared metadata, not image pixels.
 No dataset records, raw IDs, class names, filenames or media are exported.
 
 To verify a proposed image-level split, supply a private CSV with exactly
@@ -76,3 +76,23 @@ illustrates both a consistent one-based source convention and the
 difference between image-linked and sequence-level support.
 
 [HTML report walkthrough](METADATA_REPORT.md)
+
+## Check box geometry before reviewing images
+
+`box_field_presence` still counts which fields exist. The additive
+`box_geometry` diagnostic assigns each annotation one mutually exclusive
+state: absent, conflicting fields, invalid coordinates, out of bounds,
+invalid dimensions, missing dimensions, normalized bounds valid without
+dimensions, or valid absolute/relative geometry with declared dimensions.
+CCT uses top-left `[x,y,width,height]`; coordinates must be finite numbers,
+origins nonnegative, and extents positive. Normalized bounds cannot extend
+beyond 1; absolute bounds cannot exceed declared positive integer image
+dimensions. Missing dimensions (including null) are not fabricated. If
+one absolute axis has a known dimension, it is still checked. No clipping,
+rounding to pixels or media access takes place.
+
+Counts are broken down by annotation scope, and distinct images with
+fully bounded boxes are counted separately from those also carrying an
+explicit image-level flag. Unspecified and sequence labels are never
+promoted to image-level labels. These are geometry diagnostics, not a
+verified image manifest, permission audit or guarantee of valid labels.

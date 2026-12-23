@@ -41,6 +41,20 @@ T = {
     "coverage_note": ("Absent categories are counted against train in the same annotation scope. Coverage does not guarantee balance or model competence.",
                       "O relatório conta as categorias presentes na validação ou no teste, mas ausentes do treino, dentro do mesmo tipo de anotação. Isso não garante equilíbrio de classes nem qualidade do modelo."),
     "details": ("Detailed metadata counts", "Contagens detalhadas"),
+    "box_geometry": ("Declared box geometry", "Geometria das caixas declaradas"),
+    "box_geometry_note": ("Bounds are checked against declared dimensions or normalized coordinates, not image pixels. A valid box does not verify the animal, label, or permission to use the image.",
+                          "Os limites são verificados pelas dimensões declaradas ou coordenadas normalizadas, não pelos pixels. Uma caixa válida não confirma o animal, o rótulo nem a autorização de uso."),
+    "valid_absolute": ("Absolute boxes within declared dimensions", "Caixas absolutas dentro das dimensões declaradas"),
+    "valid_relative": ("Normalized boxes with declared dimensions", "Caixas normalizadas com dimensões declaradas"),
+    "relative_without_dimensions": ("Normalized bounds valid; dimensions missing", "Limites normalizados válidos; faltam dimensões"),
+    "missing_dimensions": ("Absolute bounds not fully checkable", "Limites absolutos sem verificação completa"),
+    "invalid_dimensions": ("Boxes with invalid declared dimensions", "Caixas com dimensões declaradas inválidas"),
+    "out_of_bounds": ("Boxes outside bounds", "Caixas fora dos limites"),
+    "invalid_coordinates": ("Invalid box coordinates", "Coordenadas de caixa inválidas"),
+    "conflicting_fields": ("Conflicting box fields", "Campos de caixa conflitantes"),
+    "absent": ("Annotations without a box", "Anotações sem caixa"),
+    "images_with_bounded_boxes": ("Image records with bounded boxes", "Registros de imagem com caixas dentro dos limites"),
+    "images_with_explicit_image_level_bounded_boxes": ("Image records with bounded boxes and explicit image scope", "Registros com caixas dentro dos limites e escopo explícito por imagem"),
     "ordinal_note": ("The CCT convention starts at zero. A complete one-based convention is reported separately; no ordinals are rewritten.",
                      "O padrão CCT numera os quadros a partir de zero. Se uma sequência completa começa em um, o relatório informa isso separadamente. Nenhum índice é alterado."),
     "footer": ("Finder · Local report. Consult the accompanying aggregate JSON for complete diagnostics and input fingerprints. Review the summary before sharing it.",
@@ -173,6 +187,15 @@ def render_metadata_report(report, command, locale="en"):
             f'<p class="muted">{t("readiness_note")}</p>'+cards(ready,("declared_public","declared_nonpublic","public_single_animal_box_event_candidates"))))
     else:
         sections.append(section("overview",f'<p>{t("wilds_note")}</p>'))
+
+    if command == "coco-camtrap" and report.get("box_geometry") is not None:
+        geometry=report["box_geometry"]
+        states=("valid_absolute","valid_relative","relative_without_dimensions",
+                "missing_dimensions","invalid_dimensions","out_of_bounds",
+                "invalid_coordinates","conflicting_fields","absent")
+        sections.append(section("box_geometry",f'<p>{t("box_geometry_note")}</p>'+
+            cards(geometry,("images_with_bounded_boxes","images_with_explicit_image_level_bounded_boxes"))+
+            indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
     if plan is None:
