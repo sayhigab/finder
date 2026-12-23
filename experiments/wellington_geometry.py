@@ -162,6 +162,18 @@ def materialize(rows,root):
     return refs,queries,query_sources,transform_names,inventory
 
 
+def exact_pixel_overlap(refs,queries):
+    references=Counter()
+    generated=Counter()
+    for rows,counts in ((refs,references),(queries,generated)):
+        for sample in rows:
+            with Image.open(sample.path) as im:
+                counts[pixel_digest(im.convert("RGB"))]+=1
+    shared=references.keys()&generated.keys()
+    return {"cross_partition_exact_pixel_pairs":sum(references[h]*generated[h] for h in shared),
+            "cross_partition_shared_pixel_hashes":len(shared)}
+
+
 def evaluate(refs,queries,query_sources,transform_names):
     n=len(refs); positive={(source,n+j) for j,source in enumerate(query_sources,1)}
     other_same={(i,n+j) for i,r in enumerate(refs,1) for j,q in enumerate(queries,1)
@@ -213,6 +225,7 @@ def main():
             "metadata_sha256":METADATA_SHA,**inventory,"source_count":len(refs),
             "query_count":len(queries),"metadata_location_keys":len({r["location"] for r in rows}),
             "cross_partition_pairs":len(refs)*len(queries),"source_pixel_duplicates":0,
+            "exact_pixel_overlap":exact_pixel_overlap(refs,queries),
             "versions":{"numpy":np.__version__,"Pillow":pillow_version},"methods":results,
             "provisional_review_selection_count":len(review),
             "limitations":["Other-source pairs are not confirmed visual negatives.",
