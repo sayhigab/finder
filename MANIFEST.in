@@ -4,6 +4,7 @@ recursive-include docs *.md *.svg
 recursive-include examples *.py
 recursive-include experiments *.md *.json *.py
 recursive-include tests *.py
+recursive-include tools *.py
 prune runs
 prune build
 prune dist
