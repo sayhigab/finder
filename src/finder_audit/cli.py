@@ -2,6 +2,7 @@ import argparse
 import importlib
 from pathlib import Path
 from .core import audit,load_manifest
+from . import __version__
 from .report import write_report
 from .provenance import record_run,stable_digest,file_sha256,load_completed_audit,scan_inputs,verify_scan_inputs
 import inspect
@@ -9,6 +10,7 @@ import json
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="finder-audit")
+    p.add_argument("--version",action="version",version=f"%(prog)s {__version__}")
     subs=p.add_subparsers(dest="command",required=True)
     demo=subs.add_parser("demo",help="Train two classifiers on synthetic images")
     run=subs.add_parser("audit",help="Evaluate a manifest using a trusted local classifier")

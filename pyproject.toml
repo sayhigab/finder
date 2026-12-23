@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "finder-vision-audit"
-version = "0.1.0a2"
+dynamic = ["version"]
 description = "Local shortcut-learning and split leakage audits for image classifiers"
 readme = "README.md"
 license = "MIT"
@@ -24,3 +24,6 @@ geometry = ["opencv-python-headless>=4.8,<5"]
 finder-audit = "finder_audit.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "finder_audit.__version__"}
