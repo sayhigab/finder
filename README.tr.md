@@ -9,33 +9,71 @@
 
 > **Araştırma prototipi.** Finder, görüntülerdeki kontrollü değişikliklere karşı duyarlılığı ölçer ve veri kümesinin beyan edilen bölümlerini denetler. Bir sınıflandırıcıyı sertifikalandırmaz, nedenselliği kanıtlamaz veya önceden eğitilmiş bir modelin bir test görüntüsünü hiç görmediğini doğrulamaz.
 
-*Ayrıntılı bağlantılı belgeler ve grafik şimdilik İngilizcedir.*
+*Bağlantılı ayrıntılı metodoloji ve gerçek görüntülerle ilgili rapor İngilizcedir. Bu README, grafiği ve sentetik karşılaştırma deneyi belgesi çevrilmiştir.*
 
 ## Neden Finder?
 
 Bir sınıflandırıcı, karedeki hayvan yerine kameranın konumunu tanıyabilir. Bilinen konumlardaki yüksek başarı, model yeni bir konumla karşılaştığında ortadan kalkabilir. Finder; veri bölümlerinin denetlenmesini, görüntüler üzerinde eşleştirilmiş müdahaleleri, grup bazında metrikleri ve çevrimdışı bir raporu tek bir iş akışında birleştirir.
 
-![Kontrollü sentetik karşılaştırma deneyinde ve gerçek görüntülerle pilot çalışmada gözlemlenen doğruluk](docs/assets/benchmark.svg)
+![Kontrollü sentetik karşılaştırma deneyinde ve gerçek görüntülerle pilot çalışmada gözlemlenen doğruluk](docs/assets/benchmark.tr.svg)
 
 Sentetik deneyde, test için ayrılan kameralarda arka plan korelasyonu bilinçli olarak tersine çevrilir. Görüntünün tamamını kullanan modelin doğruluğu %100'den %0'a düşerken yalnızca ön planı kullanan kontrollü karşılaştırma modeli %100 doğrulukta kalır. Küçük ölçekli Caltech pilot çalışması, denetimin yaban hayatı fotoğraflarında çalıştığını doğrular; ancak ilk sınıflandırıcı yeni kameralarda yalnızca %50 doğruluğa ulaşır. Bu sonuçların hiçbiri modelin gerçek dünyadaki etkinliğini kanıtlamaz. Aynı küçük veri bölümü yeniden kullanıldığında, farklı özellik temsillerinden yararlanan iki keşif amaçlı karşılaştırma modeli de performans farkları göstermiştir. Tüm sonuçlar için pilot çalışma notlarına bakın.
 
-## Hızlı başlangıç
+## Finder'ı kendiniz deneyin
 
-Python 3.10 veya üzeri gerekir. GPU ya da API anahtarı gerekmez.
+İlk test için yaban hayatı fotoğraflarına, eğitilmiş bir modele veya API anahtarına ihtiyacınız yok. Demo, 360 sentetik görüntü üretir; bunların 200'üyle iki küçük sınıflandırıcıyı eğitir ve 160'ıyla değerlendirir. Python 3.10+, Git ve bağımlılıkların kurulumu için internet bağlantısı gerekir. GPU gerekmez.
+
+1. Bir terminal açın (Windows'ta PowerShell; Linux/macOS'ta Terminal). İşletim sisteminize ait komut bloğunu satır satır kopyalayın. Komutlar Finder'ı indirir, yalıtılmış bir Python ortamı oluşturur, bağımlılıkları kurar ve karşılaştırma deneyini çalıştırır. git veya python komutu tanınmıyorsa Git ve Python'ı resmî web sitelerinden kurun, ardından terminali yeniden açın. finder klasörü zaten varsa git clone satırını atlayıp bu klasöre girin.
+
+### 2. Windows (PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-`runs/demo/report.html` dosyasını bir tarayıcıda açın. Beraberindeki JSON dosyası eşleştirilmiş tahminleri içerir. Demo, önceden yazılmış sonuçları tekrar göstermek yerine sınıflandırıcıları gerçekten eğitir.
+### 3. Raporunuzu açın
 
-## Kendi modelinizi denetleyin
+Terminalde Report: ile başlayan bir dosya yolu görüntülendiğinde runs/demo/report.html dosyasını tarayıcınızda açın. finder klasöründen Windows için aşağıdaki komutu kullanın veya Linux/macOS'ta dosyayı dosya yöneticinizden açın. audit.json dosyası makine tarafından okunabilen eşleştirilmiş tahminleri içerir. Demoyu tekrar çalıştırmak için runs/demo-2 gibi yeni bir çıktı klasörü seçin.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. Gördüğünüz sonuçları anlayın
+
+Bu bilinçli olarak yanlı oluşturulmuş sentetik karşılaştırma deneyinde, görüntünün tamamını gören model tanıdığı kameralarda %100, yeni kameralarda ise %0 doğruluğa ulaşır. Ön planı kullanan kontrollü model her iki durumda da %100 doğrulukta kalır. Orijinal ve maskelenmiş girdi satırlarını, örnek sayısını, doğruluk düşüşünü ve etiket değişikliklerini inceleyin. Demo, bilinen yapay bir kestirme yolu sınar; bu sonuçlar gerçek dünyadaki performansı yansıtmaz. Gerçek fotoğraflarla yapılan pilot çalışma ayrıca belgelenmiştir.
+
+### 5. Çalışan bir örnekle denetimi deneyin
+
+Demodan sonra, beraberinde gelen örnek adaptör basit bir şekil kuralı kullanarak oluşturulan manifesti denetleyebilir. Bu yalnızca bir gösterimdir; eğitilmiş veya kalibre edilmiş bir model değildir. İşletim sisteminize ait komut bloğunu çalıştırın, ardından runs/demo-custom/report.html dosyasını açın. Tekrarlanan çalıştırmalarda yeni bir çıktı klasörü kullanın.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## Kendi modelinizi denetleyin (ileri düzey)
 
 Dosya yolları manifest dosyasına göre bağıl olacak şekilde UTF-8 kodlamalı bir CSV oluşturun.
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 Her satır, etiketlenmiş tek bir görüntüyü ve tek bir sınırlayıcı kutuyu temsil eder (piksel koordinatları, üst sınır hariç). Gruplar kamera konumlarını, diziler ise birbirinden bağımsız çekim olaylarını temsil eder. İşlevi etiket ve güven skoru döndüren, yerel ve içe aktarılabilir **güvenilir** bir Python adaptörü kullanın.
 
+Aşağıdaki örnek, bağımsız bir model değil, adaptörün arayüz sözleşmesidir. Yer tutucuyu, gerçekten eğitilmiş modelinizin çıkarım işlemiyle değiştirin. Adaptör içe aktarılabilir ve güvenilir olmalıdır.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde birebir aynı görüntüleri, grup ve sınıf bazında metrikleri, her kameraya eşit ağırlık veren doğruluğu ve yeterli kamera sayısı koşuluna bağlı bootstrap özetlerini raporlar. Ayrıca eşleştirilmiş etiket değişikliklerini, ön plan veya arka plan maskelendiğinde doğruluğu ve mümkün olduğunda eşit alana sahip arka plan kontrol bölgelerini değerlendirir. Orijinal görüntüleri veya yerel dosya yollarını raporlara kopyalamaz. Bununla birlikte, grup adları ve sınıf etiketleri hassas bilgiler içerebilir.
@@ -62,7 +110,7 @@ Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde bi
 
 ## Kanıtlar ve mevcut durum
 
-- [Kontrollü sentetik karşılaştırma deneyi](docs/SYNTHETIC_BENCHMARK.md): 200 eğitim görüntüsü, 160 test görüntüsü.
+- [Kontrollü sentetik karşılaştırma deneyi](docs/SYNTHETIC_BENCHMARK.tr.md): 200 eğitim görüntüsü, 160 test görüntüsü.
 - [Gerçek görüntülerle pilot çalışma](experiments/REAL_PILOT.md): 120 fotoğraf, altı kamera, iki tür ve her çekim olayından seçilen bir görüntü.
 - [Metodoloji ve sınırlamalar](docs/METHODOLOGY.md): deney tasarımı, sonuçların yorumlanması ve kanıt eşikleri.
 - [Yol haritası](ROADMAP.md): gerçek verilerde daha güçlü karşılaştırma modeli, grup yapısını dikkate alan belirsizlik ölçümleri ve entegrasyonlar.

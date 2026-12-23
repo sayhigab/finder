@@ -9,33 +9,71 @@
 
 > **연구용 프로토타입.** Finder는 통제된 이미지 변화에 대한 민감도를 측정하고 명시된 데이터셋 분할을 확인합니다. 분류기를 인증하거나 인과관계를 증명하거나 사전 학습 모델이 테스트 이미지를 본 적이 없음을 입증하는 도구는 아닙니다.
 
-> 이 README는 한국어 번역본입니다. 링크된 상세 문서와 그래프는 영어로 제공됩니다.
+*링크된 상세 방법론과 실제 이미지 보고서는 영어로 제공됩니다. 이 README와 그래프, 합성 벤치마크는 번역되었습니다.*
 
 ## 왜 Finder인가요?
 
 분류기는 프레임 속 동물 대신 카메라 설치 위치를 인식할 수 있습니다. 익숙한 위치에서 얻은 높은 점수는 모델이 새로운 장소를 접하면 사라질 수 있습니다. Finder는 데이터 분할 점검, 짝지은 이미지 개입, 그룹별 평가 지표 및 오프라인 보고서를 하나의 작업 흐름으로 통합합니다.
 
-![통제된 합성 벤치마크와 실제 이미지 예비 실험에서 관찰된 정확도](docs/assets/benchmark.svg)
+![통제된 합성 벤치마크와 실제 이미지 예비 실험에서 관찰된 정확도](docs/assets/benchmark.ko.svg)
 
 합성 실험은 학습에서 제외한 카메라의 배경과 클래스 사이의 상관관계를 의도적으로 뒤집습니다. 전체 이미지를 활용하는 모델의 정확도는 100%에서 0%로 하락하지만, 통제된 전경 전용 기준 모델은 100%를 유지합니다. 소규모 Caltech 예비 실험에서는 야생동물 사진에 대한 감사가 가능함을 확인했으나, 첫 번째 분류기는 새로운 카메라에서 50%의 정확도만 달성했습니다. 두 실험의 결과 모두 실제 환경에서 모델이 효과적이라는 주장을 뒷받침하지 않습니다. 두 가지 탐색적 특징 기반 기준 모델에서도 동일한 소규모 데이터 분할을 재사용했을 때 성능 격차가 나타났습니다. 전체 결과는 예비 실험 기록을 참조하세요.
 
-## 빠른 시작
+## Finder 직접 테스트하기
 
-Python 3.10+가 필요하며 GPU나 API 키는 필요하지 않습니다.
+첫 번째 테스트에는 야생동물 사진, 학습된 모델 또는 API 키가 필요하지 않습니다. 데모는 합성 이미지 360장을 생성해 두 개의 소규모 분류기를 200장으로 학습시키고 160장으로 평가합니다. Python 3.10+, Git 및 의존성 설치를 위한 인터넷 연결이 필요합니다. GPU는 필요하지 않습니다.
+
+1. 터미널(Windows에서는 PowerShell, Linux/macOS에서는 터미널)을 열고 사용하는 운영체제에 맞는 명령을 한 줄씩 복사하세요. 아래 명령으로 Finder를 다운로드하고, 독립된 Python 환경을 생성하고, 의존성을 설치한 뒤 벤치마크를 실행합니다. git 또는 python 명령이 인식되지 않으면 공식 웹사이트에서 Git과 Python을 설치한 후 터미널을 다시 여세요. finder 폴더가 이미 있으면 git clone 명령을 건너뛰고 해당 폴더로 이동하세요.
+
+### 2. Windows(PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-브라우저에서 `runs/demo/report.html`을 여세요. 함께 제공되는 JSON에는 짝지은 예측 결과가 포함됩니다. 데모는 미리 작성된 점수를 재생하는 것이 아니라 실제 분류기를 학습시킵니다.
+### 3. 보고서 열기
 
-## 자신의 모델 감사하기
+터미널에 Report:로 시작하는 경로가 표시되면 브라우저에서 runs/demo/report.html 파일을 여세요. Windows에서는 finder 폴더에서 아래 명령을 실행하고, Linux/macOS에서는 파일 관리자에서 파일을 여세요. audit.json에는 기계 판독이 가능한 형식의 짝지은 예측 결과가 포함됩니다. 데모를 다시 실행하려면 runs/demo-2처럼 새로운 출력 폴더를 선택하세요.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. 결과 이해하기
+
+의도적으로 편향을 부여한 이 합성 벤치마크에서 전체 이미지를 활용하는 모델은 익숙한 카메라에서 100%, 새로운 카메라에서 0%의 정확도를 보입니다. 전경 전용 대조 모델은 두 경우 모두 100%를 유지합니다. 원본 입력과 마스킹된 입력에 해당하는 행, 표본 수, 정확도 하락 및 예측 레이블 변화를 살펴보세요. 데모는 알려진 인위적 지름길을 검증하는 실험이며 실제 환경 성능을 의미하지 않습니다. 실제 사진을 사용한 예비 실험은 별도로 문서화되어 있습니다.
+
+### 5. 동작하는 예제로 감사하기
+
+데모 실행 후, 함께 제공되는 예제 어댑터를 사용해 간단한 형태 판별 규칙으로 생성된 매니페스트를 감사할 수 있습니다. 이 예제는 시연용일 뿐, 학습되거나 보정된 모델이 아닙니다. 운영체제에 해당하는 명령을 실행한 다음 runs/demo-custom/report.html을 여세요. 다시 실행할 때는 새로운 출력 폴더를 사용하세요.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## 자신의 모델 감사하기(고급)
 
 매니페스트 파일을 기준으로 한 상대 경로가 포함된 UTF-8 CSV를 만드세요.
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 각 행은 레이블이 지정된 단일 이미지와 하나의 경계 상자(픽셀 좌표, 상한값 미포함)를 나타냅니다. 그룹은 카메라 위치를, 시퀀스는 독립적인 촬영 이벤트를 나타냅니다. 로컬에서 가져올 수 있는 **신뢰할 수 있는** Python 어댑터를 사용하고, 해당 함수가 예측 레이블과 신뢰도를 반환하도록 하세요.
 
+아래 예제는 어댑터 인터페이스를 보여 주며 단독으로 실행되는 모델이 아닙니다. 자리 표시자 부분을 실제로 학습한 모델의 추론 코드로 교체하세요. 어댑터는 가져올 수 있고 신뢰할 수 있어야 합니다.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder는 그룹 및 시퀀스의 중복, 디코딩된 픽셀이 완전히 일치하는 중복 이미지, 그룹별·클래스별 평가 지표, 카메라에 동일한 가중치를 적용한 정확도 및 최소 카메라 수 조건을 적용한 카메라 단위 부트스트랩 요약, 짝지은 예측 레이블 변화, 전경·배경 마스킹 시의 정확도, 그리고 가능한 경우 동일 면적의 배경 대조군을 보고합니다. 원본 이미지나 로컬 파일 경로는 보고서에 복사되지 않습니다. 다만 그룹 이름과 클래스 레이블은 여전히 민감할 수 있습니다.
@@ -62,7 +110,7 @@ Finder는 그룹 및 시퀀스의 중복, 디코딩된 픽셀이 완전히 일�
 
 ## 근거 및 진행 상황
 
-- [통제된 합성 벤치마크](docs/SYNTHETIC_BENCHMARK.md): 학습 이미지 200장, 테스트 이미지 160장.
+- [통제된 합성 벤치마크](docs/SYNTHETIC_BENCHMARK.ko.md): 학습 이미지 200장, 테스트 이미지 160장.
 - [실제 이미지 예비 실험](experiments/REAL_PILOT.md): 사진 120장, 카메라 6대, 두 종, 이벤트당 이미지 한 장 선택.
 - [방법론 및 한계](docs/METHODOLOGY.md): 실험 설계, 해석 및 증거 판단 기준.
 - [로드맵](ROADMAP.md): 더 강력한 실제 데이터 기준 모델, 그룹 구조를 고려한 불확실성 및 통합 기능.

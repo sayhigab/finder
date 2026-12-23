@@ -9,33 +9,71 @@
 
 > **Protótipo de pesquisa.** O Finder mede a sensibilidade a alterações controladas das imagens e verifica as partições declaradas do conjunto de dados. Ele não certifica um classificador, comprova causalidade nem estabelece que um modelo pré-treinado nunca tenha visto uma imagem de teste.
 
-*Os documentos técnicos vinculados e o gráfico permanecem em inglês.*
+*A metodologia detalhada e o relatório com imagens reais acessíveis pelos links estão em inglês; este README, seu gráfico e o benchmark sintético foram traduzidos.*
 
 ## Por que usar o Finder?
 
 Um classificador pode reconhecer o local da câmera, em vez do animal na imagem. Resultados elevados em locais conhecidos podem desaparecer quando o modelo encontra um novo local. O Finder reúne verificações das partições, intervenções pareadas nas imagens, métricas por grupo e um relatório offline em um único fluxo de trabalho.
 
-![Acurácia observada no benchmark sintético controlado e no piloto com imagens reais](docs/assets/benchmark.svg)
+![Acurácia observada no benchmark sintético controlado e no piloto com imagens reais](docs/assets/benchmark.pt-BR.svg)
 
 O experimento sintético inverte intencionalmente a correlação do fundo nas câmeras reservadas para teste. O modelo que usa a imagem inteira cai de 100% para 0%; um modelo de referência controlado que usa apenas o primeiro plano permanece em 100%. O pequeno piloto do Caltech confirma que a auditoria funciona com fotografias de animais silvestres, mas seu primeiro classificador atinge apenas 50% em câmeras novas. Nenhum desses resultados comprova a eficácia de um modelo em condições reais. Outros dois modelos de referência exploratórios, baseados em características extraídas das imagens, também apresentaram diferenças de desempenho na mesma pequena partição reutilizada: consulte as notas do piloto para ver todos os resultados.
 
-## Início rápido
+## Teste o Finder você mesmo
 
-Requer Python 3.10 ou superior, sem necessidade de GPU ou chave de API.
+Você não precisa de fotos de animais silvestres, de um modelo treinado ou de uma chave de API para o primeiro teste. A demonstração gera 360 imagens sintéticas, treina dois classificadores pequenos em 200 delas e os avalia nas 160 restantes. Requer Python 3.10+, Git e internet para instalar as dependências. Não é necessário ter uma GPU.
+
+1. Abra um terminal (PowerShell no Windows; Terminal no Linux/macOS). Copie o bloco correspondente ao seu sistema operacional, uma linha por vez. Os comandos baixam o Finder, criam um ambiente Python isolado, instalam as dependências e executam o benchmark. Se git ou python não forem reconhecidos, instale o [Git](https://git-scm.com/downloads) e o [Python](https://www.python.org/downloads/) a partir de seus sites oficiais e reabra o terminal. Se a pasta finder já existir, pule a linha git clone e entre nela.
+
+### 2. Windows (PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-Abra `runs/demo/report.html` em um navegador. O JSON correspondente inclui as predições pareadas. A demonstração treina classificadores em vez de reproduzir resultados previamente definidos.
+### 3. Abra seu relatório
 
-## Audite seu próprio modelo
+Quando o terminal exibir um caminho após Report:, abra o arquivo runs/demo/report.html no seu navegador. A partir da pasta finder, use o comando abaixo no Windows ou abra o arquivo pelo gerenciador de arquivos no Linux/macOS. O arquivo audit.json contém as predições pareadas em formato legível por máquina. Para repetir a demonstração, escolha uma nova pasta de saída, como runs/demo-2.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. Entenda o que está vendo
+
+O modelo que usa a imagem inteira obtém 100% em câmeras conhecidas e 0% em câmeras novas neste benchmark sintético deliberadamente enviesado. O modelo de controle que usa apenas o primeiro plano mantém 100% nos dois casos. Observe as linhas das entradas originais e mascaradas, o número de amostras, a queda de acurácia e as mudanças de rótulo. A demonstração verifica um atalho artificial conhecido; não representa o desempenho em condições reais. O piloto com fotografias reais é documentado separadamente.
+
+### 5. Experimente a auditoria com um exemplo funcional
+
+Após a demonstração, o adaptador de exemplo incluído pode auditar o manifesto gerado usando uma regra simples baseada no formato das figuras. É apenas uma demonstração, não um modelo treinado nem calibrado. Execute o bloco correspondente ao seu sistema operacional e abra runs/demo-custom/report.html. Use uma nova pasta de saída a cada nova execução.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## Audite seu próprio modelo (avançado)
 
 Crie um CSV em UTF-8 com caminhos relativos ao manifesto.
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 Cada linha representa uma única imagem rotulada e uma caixa delimitadora (coordenadas em pixels, com limite superior exclusivo). Os grupos representam os locais das câmeras; as sequências representam eventos de captura independentes. Use um adaptador Python local, importável e **confiável**, cuja função retorne o rótulo e a confiança da predição.
 
+O exemplo abaixo define o contrato do adaptador; não é um modelo independente. Substitua o código de exemplo pela inferência do seu modelo treinado real; o adaptador precisa ser importável e confiável.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 O Finder informa sobreposições de grupos e sequências, duplicatas com pixels decodificados idênticos, métricas por grupo e classe, acurácia com peso igual por câmera e resumos de bootstrap por câmera com critérios mínimos de suporte, mudanças pareadas de rótulo, acurácia com o primeiro plano ou o fundo mascarado e controles de fundo com área equivalente, quando viáveis. Ele não copia imagens originais nem caminhos locais de arquivos para os relatórios. Os nomes dos grupos e os rótulos das classes ainda podem ser informações sensíveis.
@@ -62,7 +110,7 @@ Opcional: adicione `--near-duplicates` ao comando de auditoria para sinalizar si
 
 ## Evidências e status
 
-- [Benchmark sintético controlado](docs/SYNTHETIC_BENCHMARK.md): 200 imagens de treinamento, 160 de teste.
+- [Benchmark sintético controlado](docs/SYNTHETIC_BENCHMARK.pt-BR.md): 200 imagens de treinamento, 160 de teste.
 - [Piloto com imagens reais](experiments/REAL_PILOT.md): 120 fotografias, seis câmeras, duas espécies, uma imagem selecionada por evento.
 - [Metodologia e limitações](docs/METHODOLOGY.md): desenho experimental, interpretação e critérios de evidência.
 - [Roadmap](ROADMAP.md): modelo de referência mais robusto para dados reais, incerteza que considera os grupos e integrações.

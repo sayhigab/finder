@@ -9,33 +9,71 @@
 
 > **研究用プロトタイプ。** Finder は制御された画像変化に対する感度を測定し、指定されたデータセットの分割を確認します。分類器の性能を保証したり、因果関係を証明したり、事前学習済みモデルがテスト画像を一度も見ていないと立証したりするものではありません。
 
-> この README は日本語訳です。リンク先の詳細なドキュメントや図表は英語のままです。
+*リンク先の詳細な方法論と実画像レポートは英語です。この README、図表、および合成データのベンチマークは翻訳済みです。*
 
 ## なぜ Finder なのか？
 
 分類器が画像内の動物ではなく、カメラの設置場所を識別していることがあります。既知の設置場所で高い性能を示していても、モデルが新たな場所の画像を処理すると、その性能が失われる可能性があります。Finder はデータ分割の確認、対応する画像への介入、グループ別の評価指標、オフラインレポートを一つのワークフローにまとめます。
 
-![制御された合成データのベンチマークと実画像での予備実験において観測された正解率](docs/assets/benchmark.svg)
+![制御された合成データのベンチマークと実画像での予備実験において観測された正解率](docs/assets/benchmark.ja.svg)
 
 合成データの実験では、学習から除外したカメラについて背景とクラスの相関を意図的に反転させています。画像全体を用いるモデルの正解率は 100% から 0% に低下し、前景のみを用いる制御されたベースラインは 100% を維持します。小規模な Caltech の予備実験では、野生動物の写真でも監査を実行できることを確認しましたが、最初の分類器が新しいカメラで達成した正解率は 50% にとどまります。いずれの結果も実環境でのモデルの有効性を主張するものではありません。また、二つの探索的な特徴量ベースラインでも、同じ小規模なデータ分割を再利用した際に性能差が観測されています。すべての結果については予備実験の記録を参照してください。
 
-## クイックスタート
+## Finder を実際に試す
 
-Python 3.10+ が必要です。GPU や API キーは不要です。
+最初のテストには野生動物の写真、学習済みモデル、API キーは不要です。デモは 360 枚の合成画像を生成し、そのうち 200 枚で二つの小規模な分類器を学習させ、160 枚で評価します。Python 3.10+、Git、依存関係をインストールするためのインターネット接続が必要です。GPU は不要です。
+
+1. ターミナル（Windows では PowerShell、Linux/macOS ではターミナル）を開きます。お使いの OS に対応するコマンドを一行ずつコピーしてください。Finder のダウンロード、独立した Python 環境の作成、依存関係のインストール、ベンチマークの実行が行われます。git または python が認識されない場合は、公式サイトから Git と Python をインストールしてターミナルを開き直してください。finder フォルダーがすでに存在する場合は git clone の行を省略し、そのフォルダーに移動してください。
+
+### 2. Windows（PowerShell）
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-ブラウザーで `runs/demo/report.html` を開いてください。付属の JSON には対応する予測結果が含まれます。このデモはあらかじめ記録したスコアを再生するのではなく、実際に分類器を学習させます。
+### 3. レポートを開く
 
-## 自分のモデルを監査する
+ターミナルに Report: に続くパスが表示されたら、runs/demo/report.html をブラウザーで開いてください。Windows では finder フォルダーから以下のコマンドを実行し、Linux/macOS ではファイルマネージャーからファイルを開きます。audit.json には機械可読な形式で対応する予測結果が含まれます。デモを繰り返すには、runs/demo-2 など新しい出力フォルダーを指定してください。
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. 結果の読み方
+
+意図的に偏りを設けたこの合成データのベンチマークでは、画像全体を用いるモデルは既知のカメラで 100%、新しいカメラで 0% の正解率になります。前景のみを用いる対照モデルはどちらでも 100% を維持します。元の入力とマスク済み入力の行、サンプル数、正解率の低下、予測ラベルの変化を確認してください。このデモは既知の人工的なショートカットを検証するものであり、実環境での性能を示すものではありません。実際の写真を使用した予備実験は別途文書化されています。
+
+### 5. 動作する例で監査を試す
+
+デモの実行後、付属のサンプルアダプターを使い、単純な形状判定ルールで生成済みマニフェストを監査できます。これはデモ用であり、学習済みモデルでも校正済みモデルでもありません。お使いの OS のコマンドを実行し、runs/demo-custom/report.html を開いてください。繰り返し実行するときには新しい出力フォルダーを指定します。
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## 自分のモデルを監査する（上級）
 
 マニフェストファイルからの相対パスを用いた UTF-8 の CSV を作成します。
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 各行は、ラベル付き画像一枚と一つのバウンディングボックス（ピクセル座標、上限値は含まない）を表します。グループはカメラの設置場所を、シーケンスは独立した撮影イベントを表します。ローカルでインポートできる**信頼できる** Python アダプターを使用し、その関数がラベルと信頼度を返すようにします。
 
+下の例はアダプターのインターフェースを示すものであり、単独で動作するモデルではありません。プレースホルダーを実際の学習済みモデルの推論処理に置き換えてください。アダプターはインポート可能で、信頼できるものである必要があります。
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder は、グループとシーケンスの重複、デコード後のピクセルが完全一致する重複画像、グループ別・クラス別の指標、カメラごとに等しい重みを与えた正解率と最小カメラ数の制約を設けたカメラ単位のブートストラップ集計、対応する予測ラベルの変化、前景・背景をマスクした場合の正解率、そして実施可能な場合の同面積の背景対照を報告します。元画像やローカルファイルパスはレポートにコピーされません。ただし、グループ名やクラスラベルにも機微な情報が含まれる可能性があります。
@@ -62,7 +110,7 @@ Finder は、グループとシーケンスの重複、デコード後のピク�
 
 ## エビデンスと進捗状況
 
-- [制御された合成データのベンチマーク](docs/SYNTHETIC_BENCHMARK.md)：学習画像 200 枚、テスト画像 160 枚。
+- [制御された合成データのベンチマーク](docs/SYNTHETIC_BENCHMARK.ja.md)：学習画像 200 枚、テスト画像 160 枚。
 - [実画像での予備実験](experiments/REAL_PILOT.md)：写真 120 枚、カメラ 6 台、2 種、各撮影イベントから画像 1 枚を選択。
 - [方法論と限界](docs/METHODOLOGY.md)：実験設計、解釈、エビデンスの判定基準。
 - [ロードマップ](ROADMAP.md)：より強力な実データのベースライン、グループ構造を考慮した不確実性、各種統合。

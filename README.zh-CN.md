@@ -9,33 +9,71 @@
 
 > **研究原型。** Finder 衡量模型对受控图像变化的敏感性，并检查所声明的数据集划分。它不能为分类器提供认证、证明因果关系，也不能证明预训练模型从未见过某张测试图像。
 
-> 本 README 提供中文翻译；链接中的详细文档和图表仍为英文。
+*链接中的详细方法论及真实图像报告为英文；本 README、其图表和合成基准测试均已翻译。*
 
 ## 为什么选择 Finder？
 
 分类器可能识别的是相机所在的位置，而不是画面中的动物。在熟悉地点取得的高分，可能在模型遇到新地点时消失。Finder 将数据集划分检查、配对图像干预、分组指标和离线报告整合到同一个工作流程中。
 
-![受控合成基准测试和真实图像试验中观测到的准确率](docs/assets/benchmark.svg)
+![受控合成基准测试和真实图像试验中观测到的准确率](docs/assets/benchmark.zh-CN.svg)
 
 合成实验在留出的相机组中故意反转背景相关性。整幅图像模型的准确率从 100% 降到 0%；受控的仅前景基线始终保持 100%。小规模 Caltech 试验证实审计流程可以处理野生动物照片，但其中第一个分类器在新相机上的准确率仅为 50%。这两项结果都不能作为模型具备实际应用效能的证明。另外，两种探索性特征基线在同一个重复使用的小规模划分上也出现了差距：所有结果见试验记录。
 
-## 快速开始
+## 亲自测试 Finder
 
-需要 Python 3.10+，不需要 GPU 或 API 密钥。
+首次测试不需要野生动物照片、训练好的模型或 API 密钥。演示会生成 360 张合成图像，使用其中 200 张训练两个小型分类器，并用剩余 160 张进行评估。需要 Python 3.10+、Git 和用于安装依赖的网络连接。不需要 GPU。
+
+1. 打开终端（Windows 使用 PowerShell；Linux/macOS 使用终端）。根据你的操作系统逐行复制相应的命令。这些命令会下载 Finder、创建独立的 Python 环境、安装依赖并运行基准测试。如果系统无法识别 git 或 python，请从官方网站安装 Git 和 Python，然后重新打开终端。如果 finder 文件夹已存在，跳过 git clone 命令并进入该文件夹。
+
+### 2. Windows（PowerShell）
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-在浏览器中打开 `runs/demo/report.html`。随附的 JSON 包含配对预测结果。演示会实际训练分类器，而不是重放预先写好的分数。
+### 3. 打开报告
 
-## 审计自己的模型
+当终端输出 Report: 路径时，在浏览器中打开 runs/demo/report.html 文件。在 finder 文件夹中，Windows 用户可以使用下方命令，Linux/macOS 用户可以从文件管理器打开该文件。audit.json 包含机器可读的配对预测结果。如需再次运行演示，请选择新的输出文件夹，例如 runs/demo-2。
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. 了解结果
+
+在这个刻意引入偏差的合成基准测试中，使用完整图像的模型在熟悉的相机上获得 100% 的准确率，但在新相机上降为 0%。仅前景对照模型在两种情况下均保持 100%。请查看原始输入和遮挡输入对应的行、样本数、准确率下降幅度及标签变化。演示检验的是已知的人工捷径，而非实际应用性能。真实照片试验另有文档记录。
+
+### 5. 使用可运行的示例尝试审计
+
+演示结束后，可以使用随附的示例适配器，通过简单的形状规则审计生成的清单。它只用于演示，并非训练或校准过的模型。运行与你的操作系统对应的命令，然后打开 runs/demo-custom/report.html。再次运行时请使用新的输出文件夹。
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## 审计自己的模型（进阶）
 
 创建 UTF-8 编码的 CSV 文件，图像路径相对于清单文件。
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 每行表示一张带标签的图像和一个边界框（像素坐标，上界不包含在内）。组代表相机位置；序列代表独立的拍摄事件。使用**可信的**、可在本地导入的 Python 适配器，其函数返回预测标签与置信度。
 
+下方示例展示的是适配器接口，而不是独立模型。请将占位符替换为实际训练模型的推理代码；适配器必须可导入且可信。
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder 报告组与序列的重叠、解码后像素完全相同的重复图像、按组和类别统计的指标、各相机等权准确率以及带最小相机数保护的相机级自助法摘要、配对标签变化、遮挡前景或背景后的准确率，以及可行时采用的等面积背景对照。报告不会复制原始图像或本地文件路径；但组名与类别标签仍可能包含敏感信息。
@@ -62,7 +110,7 @@ Finder 报告组与序列的重叠、解码后像素完全相同的重复图像�
 
 ## 证据与进展
 
-- [受控合成基准测试](docs/SYNTHETIC_BENCHMARK.md)：200 张训练图像，160 张测试图像。
+- [受控合成基准测试](docs/SYNTHETIC_BENCHMARK.zh-CN.md)：200 张训练图像，160 张测试图像。
 - [真实图像试验](experiments/REAL_PILOT.md)：120 张照片、六台相机、两个物种，每个事件选取一张图像。
 - [方法论与局限性](docs/METHODOLOGY.md)：设计、解释及证据阈值。
 - [发展路线图](ROADMAP.md)：更强的真实数据基线、考虑分组结构的不确定性以及集成方案。

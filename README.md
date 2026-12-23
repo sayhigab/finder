@@ -17,23 +17,61 @@ A classifier can recognize a camera location instead of the animal in the frame.
 
 The synthetic experiment intentionally reverses background correlation on held-out cameras. The whole-image model drops from 100% to 0%; a controlled foreground-only baseline stays at 100%. The small Caltech pilot confirms that the audit runs on wildlife photographs, but its first classifier reaches only 50% on new cameras. Neither result is a claim of real-world model efficacy. Two exploratory feature baselines also showed gaps on the same small reused split: see the pilot notes for all results.
 
-## Quick start
+## Test Finder for yourself
 
-Requires Python 3.10+, no GPU or API key.
+You do not need wildlife photos, a trained model or an API key for the first test. The demo generates 360 synthetic images, trains two small classifiers on 200 and evaluates them on 160. You need Python 3.10+, Git and internet for dependency installation. No GPU needed.
+
+1. Open a terminal (PowerShell on Windows; Terminal on Linux/macOS). Copy the block for your operating system, one line at a time. The commands download Finder, create an isolated Python environment, install dependencies and run the benchmark. If git or python is not recognized, install Git and Python from their [official](https://git-scm.com/downloads) [websites](https://www.python.org/downloads/), then reopen the terminal. If the finder folder already exists, skip the git clone line and enter that folder.
+
+### 2. Windows (PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-Open `runs/demo/report.html` in a browser. The accompanying JSON includes paired predictions. The demo trains classifiers, rather than replaying prewritten scores.
+### 3. Open your report
 
-## Audit your own model
+When the terminal prints a Report: path, open the runs/demo/report.html file in your browser. From the finder folder use the command below for Windows, or open the file from your file manager on Linux/macOS. audit.json contains the machine-readable paired predictions. To repeat the demo, choose a new output folder such as runs/demo-2.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. Understand what you see
+
+The model seeing the complete image achieves 100% on familiar cameras but 0% on new ones in this deliberately biased synthetic benchmark. The foreground-controlled model stays at 100% for both. Look at the original and masked input rows, sample count, accuracy drop, and label changes. The demo checks a known artificial shortcut; this is not real-world performance. The actual photo pilot is separately documented.
+
+### 5. Try the audit with a working example
+
+After the demo, the included example adapter can audit its generated manifest using a simple shape rule. It is only a demonstration, not a trained or calibrated model. Run the block for your operating system, then open runs/demo-custom/report.html. Use a new output folder on repeated runs.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## Audit your own model (advanced)
 
 Create a UTF-8 CSV with paths relative to the manifest.
 
@@ -44,14 +82,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 Each row represents a single labeled image and one bounding box (pixel coordinates, exclusive upper bound). Groups represent camera locations; sequences represent independent capture events. Use a **trusted** local, importable Python adapter whose function returns label and confidence.
 
+The example below is the adapter contract, not a standalone model. Replace the placeholder with inference for your actual trained model; the adapter must be importable and trusted.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder reports group and sequence overlap, exact decoded-pixel duplicates, per-group/class metrics, equal-camera accuracy and guarded camera bootstrap summaries, paired label changes, accuracy with foreground/background masked, and same-area background controls when feasible. It does not copy original images or local file paths into reports. Group names and class labels can still be sensitive.

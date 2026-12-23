@@ -9,33 +9,71 @@
 
 > **Prototype de recherche.** Finder mesure la sensibilité à des modifications contrôlées des images et vérifie les partitions déclarées du jeu de données. Il ne certifie pas un classificateur, ne démontre pas de lien de causalité et n'établit pas qu'un modèle préentraîné n'a jamais vu une image de test.
 
-*Les documents techniques accessibles par les liens et le graphique restent en anglais.*
+*La méthodologie détaillée et le rapport sur les images réelles accessibles par les liens sont en anglais ; ce README, son graphique et le benchmark synthétique sont traduits.*
 
 ## Pourquoi Finder ?
 
 Un classificateur peut reconnaître l'emplacement d'une caméra plutôt que l'animal présent dans l'image. Les bons résultats obtenus sur des sites connus peuvent disparaître lorsque le modèle découvre un nouveau site. Finder réunit, dans un seul flux de travail, les vérifications des partitions, les interventions appariées sur les images, les métriques par groupe et un rapport hors ligne.
 
-![Taux de bonnes classifications observés lors du benchmark synthétique contrôlé et de l'étude pilote sur des images réelles](docs/assets/benchmark.svg)
+![Taux de bonnes classifications observés lors du benchmark synthétique contrôlé et de l'étude pilote sur des images réelles](docs/assets/benchmark.fr.svg)
 
 L'expérience synthétique inverse volontairement la corrélation de l'arrière-plan pour les caméras réservées au test. Le modèle utilisant l'image entière passe de 100 % à 0 % ; un modèle de référence contrôlé n'utilisant que le premier plan reste à 100 %. La petite étude pilote de Caltech confirme que l'audit fonctionne sur des photographies d'animaux sauvages, mais son premier classificateur n'atteint que 50 % sur de nouvelles caméras. Aucun de ces résultats ne démontre l'efficacité d'un modèle en conditions réelles. Deux autres modèles de référence exploratoires, fondés sur des caractéristiques extraites des images, ont également présenté des écarts de performance sur la même petite partition réutilisée : consultez les notes de l'étude pilote pour obtenir tous les résultats.
 
-## Démarrage rapide
+## Testez Finder par vous-même
 
-Python 3.10 ou une version ultérieure est nécessaire. Aucun GPU ni clé d'API ne sont requis.
+Pour le premier test, vous n'avez besoin ni de photographies d'animaux sauvages, ni d'un modèle entraîné, ni d'une clé d'API. La démonstration génère 360 images synthétiques, entraîne deux petits classificateurs sur 200 d'entre elles et les évalue sur les 160 restantes. Elle nécessite Python 3.10+, Git et une connexion Internet pour installer les dépendances. Aucun GPU n'est requis.
+
+1. Ouvrez un terminal (PowerShell sous Windows ; Terminal sous Linux/macOS). Copiez le bloc correspondant à votre système d'exploitation, une ligne à la fois. Les commandes téléchargent Finder, créent un environnement Python isolé, installent les dépendances et exécutent le benchmark. Si git ou python ne sont pas reconnus, installez Git et Python depuis leurs sites officiels, puis rouvrez le terminal. Si le dossier finder existe déjà, ignorez la ligne git clone et placez-vous dans ce dossier.
+
+### 2. Windows (PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-Ouvrez `runs/demo/report.html` dans un navigateur. Le JSON associé contient les prédictions appariées. La démonstration entraîne des classificateurs au lieu de reproduire des scores prédéfinis.
+### 3. Ouvrez votre rapport
 
-## Auditez votre propre modèle
+Lorsque le terminal affiche un chemin après Report:, ouvrez le fichier runs/demo/report.html dans votre navigateur. Depuis le dossier finder, utilisez la commande ci-dessous sous Windows ou ouvrez le fichier depuis votre gestionnaire de fichiers sous Linux/macOS. Le fichier audit.json contient les prédictions appariées dans un format lisible par machine. Pour répéter la démonstration, choisissez un nouveau dossier de sortie, tel que runs/demo-2.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. Comprenez ce que vous voyez
+
+Le modèle utilisant l'image entière obtient 100 % sur les caméras connues, mais 0 % sur les nouvelles caméras dans ce benchmark synthétique délibérément biaisé. Le modèle de contrôle limité au premier plan conserve 100 % dans les deux cas. Examinez les lignes des entrées originales et masquées, le nombre d'échantillons, la baisse du taux de bonnes classifications et les changements d'étiquettes. La démonstration vérifie un raccourci artificiel connu ; elle ne représente pas les performances en conditions réelles. L'étude pilote sur des photographies réelles est documentée séparément.
+
+### 5. Essayez l'audit avec un exemple fonctionnel
+
+Une fois la démonstration terminée, l'adaptateur d'exemple inclus peut auditer le manifeste généré à l'aide d'une règle simple portant sur la forme des figures. Il s'agit uniquement d'une démonstration, et non d'un modèle entraîné ou calibré. Exécutez le bloc correspondant à votre système d'exploitation, puis ouvrez runs/demo-custom/report.html. Utilisez un nouveau dossier de sortie pour chaque nouvelle exécution.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## Auditez votre propre modèle (avancé)
 
 Créez un fichier CSV en UTF-8 contenant des chemins relatifs au manifeste.
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 Chaque ligne représente une seule image étiquetée et une boîte englobante (coordonnées en pixels, borne supérieure exclue). Les groupes représentent les emplacements des caméras ; les séquences correspondent à des événements de capture indépendants. Utilisez un adaptateur Python local, importable et **de confiance**, dont la fonction renvoie l'étiquette prédite et un score de confiance.
 
+L'exemple ci-dessous définit le contrat de l'adaptateur ; il ne s'agit pas d'un modèle autonome. Remplacez le code d'exemple par l'inférence de votre propre modèle entraîné ; l'adaptateur doit être importable et de confiance.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder signale les chevauchements de groupes et de séquences, les doublons dont les pixels décodés sont identiques, les métriques par groupe et par classe, le taux de bonnes classifications avec une pondération égale pour chaque caméra et les résumés du bootstrap par caméra soumis à des seuils minimaux d'effectif, les changements appariés d'étiquettes, le taux de bonnes classifications avec le premier plan ou l'arrière-plan masqué et, lorsque cela est possible, les contrôles sur des zones de l'arrière-plan de superficie équivalente. Il ne copie pas les images d'origine ni les chemins locaux des fichiers dans les rapports. Les noms de groupes et les étiquettes de classes peuvent néanmoins être sensibles.
@@ -62,7 +110,7 @@ Facultatif : ajoutez `--near-duplicates` à la commande d'audit pour signaler le
 
 ## Résultats et état du projet
 
-- [Benchmark synthétique contrôlé](docs/SYNTHETIC_BENCHMARK.md) : 200 images d'entraînement, 160 images de test.
+- [Benchmark synthétique contrôlé](docs/SYNTHETIC_BENCHMARK.fr.md) : 200 images d'entraînement, 160 images de test.
 - [Étude pilote sur des images réelles](experiments/REAL_PILOT.md) : 120 photographies, six caméras, deux espèces, une image sélectionnée par événement.
 - [Méthodologie et limites](docs/METHODOLOGY.md) : conception expérimentale, interprétation et critères de preuve.
 - [Feuille de route](ROADMAP.md) : modèle de référence plus robuste sur des données réelles, estimation de l'incertitude tenant compte des groupes et intégrations.

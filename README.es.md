@@ -9,33 +9,71 @@
 
 > **Prototipo de investigación.** Finder mide la sensibilidad ante cambios controlados de las imágenes y comprueba las particiones declaradas del conjunto de datos. No certifica un clasificador, demuestra causalidad ni establece que un modelo preentrenado nunca haya visto una imagen de prueba.
 
-*Los documentos técnicos enlazados y el gráfico siguen estando en inglés.*
+*La metodología detallada y el informe con imágenes reales enlazados están en inglés; este README, su gráfico y el benchmark sintético están traducidos.*
 
 ## ¿Por qué Finder?
 
 Un clasificador puede reconocer la ubicación de una cámara en lugar del animal que aparece en la imagen. Las puntuaciones altas obtenidas en ubicaciones conocidas pueden desaparecer cuando el modelo se enfrenta a una ubicación nueva. Finder integra las comprobaciones de las particiones, las intervenciones pareadas sobre las imágenes, las métricas por grupo y un informe sin conexión en un solo flujo de trabajo.
 
-![Exactitud observada en la evaluación sintética controlada y en el estudio piloto con imágenes reales](docs/assets/benchmark.svg)
+![Exactitud observada en la evaluación sintética controlada y en el estudio piloto con imágenes reales](docs/assets/benchmark.es.svg)
 
 El experimento sintético invierte intencionadamente la correlación del fondo en las cámaras reservadas para prueba. El modelo que utiliza la imagen completa cae del 100 % al 0 %; un modelo de referencia controlado que utiliza solamente el primer plano se mantiene en el 100 %. El pequeño estudio piloto de Caltech confirma que la auditoría funciona con fotografías de fauna silvestre, pero su primer clasificador solo alcanza el 50 % en cámaras nuevas. Ninguno de estos resultados demuestra la eficacia de un modelo en condiciones reales. Otros dos modelos de referencia exploratorios, basados en características extraídas de las imágenes, también mostraron diferencias de rendimiento en la misma partición reducida reutilizada: consulta las notas del estudio piloto para ver todos los resultados.
 
-## Inicio rápido
+## Prueba Finder por tu cuenta
 
-Requiere Python 3.10 o superior, sin necesidad de GPU ni clave de API.
+No necesitas fotografías de fauna silvestre, un modelo entrenado ni una clave de API para la primera prueba. La demostración genera 360 imágenes sintéticas, entrena dos clasificadores pequeños con 200 y los evalúa con las 160 restantes. Requiere Python 3.10+, Git e internet para instalar las dependencias. No hace falta una GPU.
+
+1. Abre una terminal (PowerShell en Windows; Terminal en Linux/macOS). Copia el bloque correspondiente a tu sistema operativo, una línea cada vez. Los comandos descargan Finder, crean un entorno Python aislado, instalan las dependencias y ejecutan el benchmark. Si git o python no se reconocen, instala Git y Python desde sus sitios web oficiales y vuelve a abrir la terminal. Si la carpeta finder ya existe, omite la línea git clone y entra en ella.
+
+### 2. Windows (PowerShell)
+
+```powershell
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[demo]"
+.\.venv\Scripts\python.exe -m finder_audit demo --output runs/demo
+```
+
+### 2. Linux/macOS
 
 ```bash
 git clone https://github.com/sayhigab/finder.git
 cd finder
-python -m venv .venv
-# Activate: source .venv/bin/activate (Linux/macOS)
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[demo]"
-finder-audit demo --output runs/demo
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[demo]"
+.venv/bin/python -m finder_audit demo --output runs/demo
 ```
 
-Abre `runs/demo/report.html` en un navegador. El JSON correspondiente incluye predicciones pareadas. La demostración entrena clasificadores en lugar de reproducir puntuaciones predefinidas.
+### 3. Abre tu informe
 
-## Audita tu propio modelo
+Cuando la terminal muestre una ruta tras Report:, abre el archivo runs/demo/report.html en tu navegador. Desde la carpeta finder, usa el comando de abajo en Windows o abre el archivo desde el gestor de archivos en Linux/macOS. audit.json contiene las predicciones pareadas en un formato legible por máquina. Para repetir la demostración, elige una nueva carpeta de salida, como runs/demo-2.
+
+```powershell
+Start-Process .\runs\demo\report.html
+```
+
+### 4. Entiende lo que estás viendo
+
+El modelo que utiliza la imagen completa obtiene el 100 % en cámaras conocidas, pero el 0 % en cámaras nuevas en este benchmark sintético deliberadamente sesgado. El modelo de control que utiliza solo el primer plano mantiene el 100 % en ambos casos. Observa las filas de las entradas originales y enmascaradas, el número de muestras, la caída en exactitud y los cambios de etiqueta. La demostración comprueba un atajo artificial conocido; no representa el rendimiento en condiciones reales. El estudio piloto con fotografías reales está documentado por separado.
+
+### 5. Prueba la auditoría con un ejemplo funcional
+
+Después de la demostración, el adaptador de ejemplo incluido puede auditar el manifiesto generado mediante una sencilla regla basada en la forma de las figuras. Es solo una demostración, no un modelo entrenado ni calibrado. Ejecuta el bloque correspondiente a tu sistema operativo y después abre runs/demo-custom/report.html. Usa una nueva carpeta de salida cada vez que repitas la ejecución.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+**Linux/macOS**
+
+```bash
+.venv/bin/python -m finder_audit audit --manifest runs/demo/synthetic/manifest.csv --predictor examples.demo_adapter:predict --output runs/demo-custom --near-duplicates
+```
+
+## Audita tu propio modelo (avanzado)
 
 Crea un CSV en UTF-8 con rutas relativas al manifiesto.
 
@@ -46,14 +84,24 @@ images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 
 Cada fila representa una única imagen etiquetada y un cuadro delimitador (coordenadas en píxeles, con límite superior exclusivo). Los grupos representan las ubicaciones de las cámaras; las secuencias representan eventos de captura independientes. Utiliza un adaptador Python local, importable y **de confianza**, cuya función devuelva la etiqueta y la confianza de la predicción.
 
+El ejemplo de abajo define el contrato del adaptador; no es un modelo independiente. Sustituye el código de ejemplo por la inferencia de tu modelo entrenado real; el adaptador debe ser importable y de confianza.
+
 ```python
 def predict(image):
     # Run your own model on a PIL RGB image; return its predicted label and score.
     ...
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+**Linux/macOS**
+
 ```bash
-finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+.venv/bin/python -m finder_audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
 ```
 
 Finder informa de solapamientos de grupos y secuencias, duplicados con píxeles decodificados idénticos, métricas por grupo y clase, exactitud con igual peso por cámara y resúmenes de bootstrap por cámara con requisitos mínimos de soporte, cambios pareados de etiquetas, exactitud con el primer plano o el fondo enmascarado y controles de fondo con área equivalente cuando son viables. No copia las imágenes originales ni las rutas locales de archivos en los informes. Los nombres de los grupos y las etiquetas de las clases pueden seguir siendo información sensible.
@@ -62,7 +110,7 @@ Opcional: añade `--near-duplicates` al comando de auditoría para señalar simi
 
 ## Evidencias y estado del proyecto
 
-- [Evaluación sintética controlada](docs/SYNTHETIC_BENCHMARK.md): 200 imágenes de entrenamiento, 160 de prueba.
+- [Evaluación sintética controlada](docs/SYNTHETIC_BENCHMARK.es.md): 200 imágenes de entrenamiento, 160 de prueba.
 - [Estudio piloto con imágenes reales](experiments/REAL_PILOT.md): 120 fotografías, seis cámaras, dos especies, una imagen seleccionada por evento.
 - [Metodología y limitaciones](docs/METHODOLOGY.md): diseño, interpretación y criterios de evidencia.
 - [Hoja de ruta](ROADMAP.md): un modelo de referencia más robusto con datos reales, incertidumbre que tiene en cuenta los grupos e integraciones.
