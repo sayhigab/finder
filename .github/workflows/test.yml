@@ -38,3 +38,15 @@ jobs:
         env:
           EXPECT_JIT: ${{ matrix.legacy }}
       - run: python -m unittest discover -s tests -p "test_model_adapter*.py" -v
+  mlflow-export:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[mlflow]"
+      - run: python -c "import mlflow; print(mlflow.__version__)"
+      - run: python -m unittest discover -s tests -p "test_mlflow_export.py" -v
