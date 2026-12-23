@@ -135,6 +135,8 @@ def audit_coco_camtrap(metadata, split_plan=None):
         boxes["both" if absolute and relative else "absolute" if absolute else "relative" if relative else "absent"] += 1
 
     sequence_summary = Counter()
+    ordinal_conventions = Counter({"complete_zero_based": 0, "complete_one_based": 0,
+                                   "complete_neither": 0, "not_comparable": 0})
     for rows in sequences.values():
         loc = {r[1] for r in rows if r[1] is not None}
         frames = [r[2] for r in rows if r[2] is not None]
@@ -147,6 +149,17 @@ def audit_coco_camtrap(metadata, split_plan=None):
         sequence_summary["inconsistent_declared_counts"] += len(declared)>1
         sequence_summary["declared_count_differs_from_records"] += len(declared)==1 and next(iter(declared))!=len(rows)
         sequence_summary["out_of_range_ordinals"] += len(declared)==1 and any(f>=next(iter(declared)) for f in frames)
+        # The CCT convention is zero-based. Also diagnose complete one-based
+        # sequences as a distinct convention, never rewrite a source ordinal.
+        if (len(declared) != 1 or any(r[3] is None for r in rows)
+                or len(frames) != len(rows) or next(iter(declared)) != len(rows)):
+            ordinal_conventions["not_comparable"] += 1
+        elif len(set(frames)) == len(rows) and min(frames) == 0 and max(frames) == len(rows)-1:
+            ordinal_conventions["complete_zero_based"] += 1
+        elif len(set(frames)) == len(rows) and min(frames) == 1 and max(frames) == len(rows):
+            ordinal_conventions["complete_one_based"] += 1
+        else:
+            ordinal_conventions["complete_neither"] += 1
     result = {
         "schema_version": 1, "dataset_format": "COCO Camera Traps",
         "scope": "local_metadata_preflight_only",
@@ -165,6 +178,7 @@ def audit_coco_camtrap(metadata, split_plan=None):
         },
         "annotation_scope_counts": dict(flag_counts), "box_field_presence": dict(boxes),
         "sequence_diagnostics": dict(sequence_summary),
+        "complete_sequence_ordinal_conventions": dict(ordinal_conventions),
         "split_plan": None,
         "limitations": [
             "Image records are not proof that corresponding files exist or may be accessed.",

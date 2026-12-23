@@ -62,6 +62,24 @@ class CocoCamtrapTests(unittest.TestCase):
         self.assertNotIn("PRIVATE", json.dumps(r))
         self.assertIsNone(audit_coco_camtrap(self.metadata)["split_plan"])
 
+    def test_ordinal_conventions_do_not_rewrite_source(self):
+        # Complete 1-based group plus a complete 0-based singleton.
+        self.data["images"][0]["frame_num"] = 1
+        self.data["images"][1]["frame_num"] = 2
+        self.data["images"][2]["frame_num"] = 0
+        self.write()
+        before = self.metadata.read_bytes()
+        r = audit_coco_camtrap(self.metadata)
+        self.assertEqual(r["sequence_diagnostics"]["out_of_range_ordinals"],1)
+        self.assertEqual(r["complete_sequence_ordinal_conventions"],{
+            "complete_zero_based":1, "complete_one_based":1,
+            "complete_neither":0, "not_comparable":0})
+        self.assertEqual(self.metadata.read_bytes(),before)
+        self.data["images"][1]["seq_num_frames"] = 3
+        self.write()
+        r = audit_coco_camtrap(self.metadata)
+        self.assertEqual(r["complete_sequence_ordinal_conventions"]["not_comparable"],1)
+
     def test_duplicate_ids_and_missing_references(self):
         self.data["images"].append(self.data["images"][0])
         self.write()
