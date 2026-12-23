@@ -57,8 +57,8 @@ def _local_image(root, value):
 
 def _pixel_box(observation, width, height):
     # Decimal avoids binary floating-point rounding at integral pixel edges.
-    # Extra precision is bounded by the source CSV field size; rational
-    # arithmetic avoids losing tiny positive boxes at boundaries.
+    # Bound decimal precision before exact rational arithmetic so tiny
+    # positive boxes stay positive without unbounded integer allocation.
     from fractions import Fraction
     decimals = [Decimal(observation[k]) for k in BOX]
     if any(len(v.as_tuple().digits)>64 or abs(v.as_tuple().exponent)>128 for v in decimals):

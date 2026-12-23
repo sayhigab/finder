@@ -126,6 +126,18 @@ class ImportTests(unittest.TestCase):
                 self.convert()
             self.assertEqual(list(self.out.iterdir()),[])
 
+    def test_import_limits_and_deterministic_selected_bytes(self):
+        for target, limit in (("MAX_IMAGES",1),("MAX_IMAGE_BYTES",10),
+                              ("MAX_TOTAL_BYTES",10),("MAX_PIXELS",20)):
+            with patch("finder_audit.camtrap_import."+target,limit):
+                with self.assertRaises(ValueError):
+                    self.convert()
+                self.assertFalse((self.out/"dataset").exists())
+        first=self.convert()
+        self.out=self.root/"another"
+        second=self.convert()
+        self.assertEqual(first,second)
+
     def test_exact_bounds_not_clipped(self):
         self.observations[1]["bboxX"]="0.9000000001"
         self.observations[1]["bboxWidth"]="0.1"
