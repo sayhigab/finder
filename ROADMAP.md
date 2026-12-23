@@ -26,6 +26,7 @@ for supported behavior and limits.
 - [Copydays strong-copy challenge](experiments/COPYDAYS_RESULTS.md): 386 external benchmark images; the index agrees with exhaustive search, but the union of fixed hashes returns only 8/229 strongly edited copies. No threshold tuning or population precision claim.
 - [Copydays geometry regression](experiments/COPYDAYS_GEOMETRY_RESULTS.md): 167/229 strong copies returned at fixed spatial heuristics; same prior cohort, not independent validation.
 - [Independent Wellington geometry challenge](experiments/WELLINGTON_GEOMETRY_RESULTS.md): 48 real camera-trap sources, 192 controlled copies; spatial recall 71.4% vs dHash 28.6%, but 599 other-source candidates and shared camera-footer correspondence in a small review.
+- [Wellington footer regression](experiments/WELLINGTON_FOOTER_RESULTS.md): explicit bottom-decile mask retained 47/48 known half-size JPEG copies and removed 495 cross-location other-source candidates, with one missed copy; same motivating cohort.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.

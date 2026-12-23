@@ -1,0 +1,131 @@
+{
+  "scope": "wellington_footer_regression_not_independent",
+  "cohort_sha256": "839399cade9084ed922ba330d16f9bf12e119b09638e65ac1d1f38f6f996676c",
+  "ordered_source_sha256_digest": "dd344c16054ece2848061963248600256e72f1f1a811cf0c82d6e505994dad49",
+  "transform": "half_jpeg25",
+  "exact_pixel_overlap": {
+    "cross_partition_exact_pixel_pairs": 0,
+    "cross_partition_shared_pixel_hashes": 0
+  },
+  "results": {
+    "full_image": {
+      "search": {
+        "algorithm": "sift_homography_v1",
+        "opencv_version": "4.14.0",
+        "parameters": {
+          "long_edge": 640,
+          "keypoint_limit": 256,
+          "ratio": 0.75,
+          "min_inliers": 8,
+          "min_inlier_fraction": 0.5,
+          "minimum_coverage": 0.01,
+          "reprojection_pixels": 3.0
+        },
+        "max_pairs": 100000,
+        "max_matches": 100000,
+        "total_cross_split_pairs": 2304,
+        "processed_pairs": 2304,
+        "featureless_pairs": 0,
+        "search_complete": true,
+        "stop_reason": null,
+        "images_without_descriptors": 0,
+        "ranking": "inliers_then_fraction",
+        "candidate_count": 613,
+        "limitations": [
+          "Shared planar regions are review candidates, not duplicate proof.",
+          "Static backgrounds, repeated structures and featureless images limit this method.",
+          "No global hash prefilter; incomplete runs do not rule out additional pairs."
+        ]
+      },
+      "known_copy": {
+        "pairs": 48,
+        "returned": 48
+      },
+      "other_source_within_location": {
+        "pairs": 144,
+        "returned": 70
+      },
+      "other_source_across_location": {
+        "pairs": 2112,
+        "returned": 495
+      }
+    },
+    "exclude_bottom_decile": {
+      "search": {
+        "algorithm": "sift_homography_v1",
+        "opencv_version": "4.14.0",
+        "parameters": {
+          "long_edge": 640,
+          "keypoint_limit": 256,
+          "ratio": 0.75,
+          "min_inliers": 8,
+          "min_inlier_fraction": 0.5,
+          "minimum_coverage": 0.01,
+          "reprojection_pixels": 3.0
+        },
+        "max_pairs": 100000,
+        "max_matches": 100000,
+        "total_cross_split_pairs": 2304,
+        "processed_pairs": 2304,
+        "featureless_pairs": 95,
+        "search_complete": true,
+        "stop_reason": null,
+        "images_without_descriptors": 2,
+        "ranking": "inliers_then_fraction",
+        "candidate_count": 77,
+        "limitations": [
+          "Shared planar regions are review candidates, not duplicate proof.",
+          "Static backgrounds, repeated structures and featureless images limit this method.",
+          "No global hash prefilter; incomplete runs do not rule out additional pairs.",
+          "Excluded regions remove potential evidence; compare against an unmasked scan."
+        ],
+        "exclusion": {
+          "scope": "same_rectangles_all_raw_rasters",
+          "rectangles": [
+            [
+              0.0,
+              0.9,
+              1.0,
+              1.0
+            ]
+          ],
+          "max_resized_excluded_fraction": 0.1,
+          "min_resized_excluded_fraction": 0.1,
+          "boundary_keypoints_rejected": 1384,
+          "support_radius_factor": 8.0,
+          "support_radius_padding_pixels": 2,
+          "original_images_modified": false
+        }
+      },
+      "known_copy": {
+        "pairs": 48,
+        "returned": 47
+      },
+      "other_source_within_location": {
+        "pairs": 144,
+        "returned": 30
+      },
+      "other_source_across_location": {
+        "pairs": 2112,
+        "returned": 0
+      }
+    }
+  },
+  "paired_changes": {
+    "known_copy": {
+      "retained": 47,
+      "added": 0,
+      "removed": 1
+    },
+    "other_source_within_location": {
+      "retained": 30,
+      "added": 0,
+      "removed": 40
+    },
+    "other_source_across_location": {
+      "retained": 0,
+      "added": 0,
+      "removed": 495
+    }
+  }
+}

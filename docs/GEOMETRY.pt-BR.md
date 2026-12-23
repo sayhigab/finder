@@ -73,6 +73,8 @@ idênticos. Compare com uma busca sem exclusões: remover uma região pode
 perder evidências legítimas e reduzir candidatas não comprova ausência
 de vazamento.
 
+Na [regressão pareada Wellington](../experiments/WELLINGTON_FOOTER_RESULTS.md), excluir os 10% inferiores removeu 495 candidatas de outras fontes entre locais e reteve 47 de 48 cópias conhecidas. O estudo reutilizou o conjunto que motivou a exclusão e apenas JPEGs redimensionados sem rotação; não é validação independente.
+
 ## Revise as candidatas
 
 Edite a coluna `decision` para `duplicate` (duplicada), `distinct`

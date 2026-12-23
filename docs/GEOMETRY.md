@@ -75,6 +75,8 @@ check is changed. The region can remove evidence, especially small or
 low-texture objects. Compare against a separate unmasked scan and review
 the candidate differences. Never infer absence of leakage from fewer hits.
 
+In the [paired Wellington footer regression](../experiments/WELLINGTON_FOOTER_RESULTS.md), the user-declared bottom 10% removed 495 cross-location other-source candidates, while retaining 47 of 48 known copies. This reused the motivating cohort and only same-orientation half-size JPEGs; it is not independent validation.
+
 ## Review
 
 Fill in the `decision` column with `duplicate`, `distinct`, `uncertain`
