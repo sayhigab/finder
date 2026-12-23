@@ -5,6 +5,7 @@ from .core import audit,load_manifest
 from .report import write_report
 from .provenance import record_run,stable_digest,file_sha256
 import inspect
+import json
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="finder-audit")
@@ -17,6 +18,8 @@ def main(argv=None):
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
     scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
     scan.add_argument("--manifest",required=True,type=Path)
+    wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
+    wilds.add_argument("--metadata",required=True,type=Path)
     for sub in (run,scan):
         sub.add_argument("--near-threshold",type=int,choices=range(9),default=6,
                          help="Maximum Hamming distance (0–8, default 6)")
@@ -25,15 +28,15 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan):
+    for sub in (demo,run,scan,wilds):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
     if args.output.exists(): p.error("Output already exists; choose a new directory")
-    if args.command!="demo" and (args.near_max_comparisons<1 or args.near_max_matches<1):
+    if args.command in ("audit","scan") and (args.near_max_comparisons<1 or args.near_max_matches<1):
         p.error("Near-duplicate budgets must be positive")
     config={"command":args.command,"seed":args.seed}
-    if args.command!="demo":
+    if args.command in ("audit","scan"):
         config.update({"near_threshold":args.near_threshold,
             "near_method":args.near_method,"near_rank_secondary":args.near_rank_secondary,
             "near_max_comparisons":args.near_max_comparisons,"near_max_matches":args.near_max_matches})
@@ -42,11 +45,17 @@ def main(argv=None):
         if not sep or not module or not function: p.error("Predictor must be module:function")
         config.update({"near_duplicates":args.near_duplicates,
                        "predictor_identifier_sha256":stable_digest(args.predictor)})
-    with record_run(args.output,config,manifest=getattr(args,"manifest",None),
+    with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",None)),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
         if args.command=="demo":
             from .demo import benchmark
             results=benchmark(args.output/"synthetic",args.seed)
+        elif args.command=="iwildcam":
+            from .iwildcam import audit_iwildcam_metadata
+            result=audit_iwildcam_metadata(args.metadata)
+            (args.output/"iwildcam.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Metadata audit: {args.output/'iwildcam.json'}")
+            return
         elif args.command=="scan":
             from .dataset_scan import scan_dataset,write_scan
             result=scan_dataset(load_manifest(args.manifest),method=args.near_method,
