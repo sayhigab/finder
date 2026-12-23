@@ -46,7 +46,7 @@ h4{font-size:1rem;margin:var(--space-5) 0 var(--space-2)}
 .pill.warn{background:var(--warn-bg);color:var(--gold)}
 .table-wrap{overflow-x:auto;margin:var(--space-3) 0 var(--space-5);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
 table{border-collapse:collapse;width:100%;min-width:770px;font-variant-numeric:tabular-nums;font-size:.89rem}
-.matched-table table{min-width:1000px}
+.matched-table table{min-width:1000px}.comparison table{min-width:690px}.comparison a{font-weight:720}
 th,td{padding:var(--space-3);text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
 th{background:var(--wash);color:var(--ink);font-weight:700}
 tr:last-child td,tr:last-child th{border-bottom:0}
@@ -246,6 +246,29 @@ def _event_table(result, t, locale):
     return "".join(out) + '</tbody></table></div></div>'
 
 
+def _compare_models(results, model_names, t, locale):
+    """Compare only measured original scores; missing support remains explicit."""
+    if len(results) < 2:
+        return ""
+    headers = ("model", "samples", "original_accuracy", "seen_accuracy", "unseen_accuracy", "gap")
+    out = [f'<p class="mobile-hint">{escape(t["table_hint"])}</p>'
+           f'<div class="table-wrap comparison" tabindex="0" role="region" aria-label="{escape(t["overview"])}"><table><thead><tr>',
+           "".join(f'<th scope="col">{escape(t[k])}</th>' for k in headers), "</tr></thead><tbody>"]
+    for i,(name,result) in enumerate(results.items(),1):
+        metrics=result["metrics"]
+        original=metrics["all_test"]["original"]
+        seen=metrics.get("declared_seen_groups",{}).get("original")
+        unseen=metrics.get("declared_unseen_groups",{}).get("original")
+        seen_text=_pct(seen["accuracy"],locale)+f' (n={seen["n"]})' if seen else t["no_support"]
+        unseen_text=_pct(unseen["accuracy"],locale)+f' (n={unseen["n"]})' if unseen else t["no_support"]
+        gap=_pp(seen["accuracy"]-unseen["accuracy"],locale)+" pp" if seen and unseen else t["no_support"]
+        out.append(f'<tr><th scope="row"><a href="#model-{i}">{escape(model_names[name])}</a></th>'
+                   + "".join(f'<td>{escape(str(value))}</td>' for value in
+                      (result["n_test"],_pct(original["accuracy"],locale),seen_text,unseen_text,gap))+"</tr>")
+    out.append("</tbody></table></div>")
+    return "".join(out)
+
+
 def write_report(results, output, *, locale="en", summary_only=False, synthetic=False, include_json=True):
     """Write JSON unchanged, and an HTML report in English or Brazilian Portuguese.
 
@@ -273,8 +296,9 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         f'<aside class="notice"><strong>{escape(t["limits"])}</strong><p>{escape(t["limits_short"])}</p>'
         + (f'<p>{escape(t["demo_note"])}</p>' if synthetic else "")
         + f'<details><summary>{escape(t["limits_expand"])}</summary><p>{escape(t["limits_body"])}</p><p>{escape(privacy)}</p></details></aside>',
-        f'<h2 style="margin-top:24px">{escape(t["overview"])}</h2><nav aria-label="{escape(t["overview"])}">'
-        + "".join(nav) + "</nav>",
+        f'<h2>{escape(t["overview"])}</h2>'
+        + (_compare_models(results,model_names,t,locale) if len(results)>1 else
+           f'<nav aria-label="{escape(t["overview"])}">'+"".join(nav)+"</nav>"),
     ]
     for i,(model,result) in enumerate(results.items(),1):
         parts.append(f'<section class="model" id="model-{i}"><div class="model-heading"><h2>{escape(model_names[model])}</h2><span class="report-kind">{escape(t["model"])} {i}</span></div><p class="muted">{escape(t["seed"])}: {int(result["seed"])}</p>')

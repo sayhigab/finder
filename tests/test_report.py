@@ -76,6 +76,17 @@ class ReportTests(unittest.TestCase):
                                 for attrs in parser.attrs))
             self.assertNotIn(str(root),en)
 
+    def test_model_comparison_links_and_missing_support(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);r=result(root)
+            write_report({"a":r,"b":r},root/"compare")
+            html=(root/"compare/report.html").read_text()
+            self.assertIn('class="table-wrap comparison"',html)
+            self.assertIn('<a href="#model-1">a</a>',html)
+            self.assertIn('<a href="#model-2">b</a>',html)
+            self.assertIn("Not available",html)
+            self.assertEqual(json.loads((root/"compare/audit.json").read_text()),{"a":r,"b":r})
+
     def test_missing_seen_unseen_and_random_control_support(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);r=result(root)
