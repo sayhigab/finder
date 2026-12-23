@@ -111,3 +111,18 @@ class VisualReviewTests(unittest.TestCase):
         rec.write_text(json.dumps(d))
         with self.assertRaisesRegex(ValueError,"rerun scan"):
             self.page("old")
+
+    def test_partial_scan_warning_and_empty_page(self):
+        partial=self.root/"partial"
+        main(["scan","--manifest",str(self.manifest),"--output",str(partial),"--near-max-matches","1"])
+        out=self.root/"partial-visual"
+        main(["visual-review","--manifest",str(self.manifest),"--run",str(partial),
+              "--output",str(out),"--include-images"])
+        html,data=self.payload(out)
+        self.assertIn("The search was incomplete.",html)
+        self.assertEqual(len(data["rows"]),1)
+        # Use an explicit empty queue fixture for rendering without images.
+        from finder_audit.visual_review import _render, TEXT
+        empty=_render(["decision","notes"],[],[],0,50,TEXT["en"],"en",True)
+        self.assertIn("No candidates returned",empty)
+        self.assertNotIn('class="card"',empty)
