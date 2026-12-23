@@ -28,3 +28,10 @@ workload by location-key stratum, coverage, and source/exact-pixel checks.
 Other-source pairs need not be genuine negatives. Do not infer population
 precision or change the default. No source images or raw location IDs
 will be published.
+
+Pre-score compatibility amendment: the first downloads were two-frame
+MPO containers (primary raster plus smaller auxiliary image). Accept
+only an unambiguous primary frame matching metadata, with a smaller
+second frame and raw orientation 1, as in the SWG preflight. Preserve
+the bytes of the downloaded originals and report source formats. No
+cohort or geometric matching setting was changed.

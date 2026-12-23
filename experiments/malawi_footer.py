@@ -87,7 +87,17 @@ def fetch(args):
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("Oversized local source")
     with Image.open(path) as im:
-        if im.format != "JPEG" or im.size != (row["width"], row["height"]) or getattr(im, "n_frames", 1) != 1:
+        if im.format == "MPO":
+            primary = im.size
+            if im.n_frames != 2:
+                raise ValueError("Ambiguous MPO")
+            im.seek(1)
+            if not all(a < b for a, b in zip(im.size, primary)):
+                raise ValueError("Ambiguous MPO")
+            im.seek(0)
+        elif im.format != "JPEG" or getattr(im, "n_frames", 1) != 1:
+            raise ValueError("Unexpected source format")
+        if im.size != (row["width"], row["height"]) or im.getexif().get(274,1) != 1:
             raise ValueError("Raster mismatch")
         return path, file_sha256(path), pixel_digest(im.convert("RGB"))
 
@@ -101,6 +111,11 @@ def materialize(metadata, work):
         raise ValueError("Duplicate decoded source pixels")
     inventory = {"cohort_sha256": stable_digest(rows),
                  "ordered_source_sha256_digest": stable_digest([f[1] for f in files])}
+    formats = Counter()
+    for path, _, _ in files:
+        with Image.open(path) as im:
+            formats[im.format] += 1
+    inventory["source_format_counts"] = dict(formats)
     lock = work / "inventory.json"
     if lock.exists() and json.loads(lock.read_text()) != inventory:
         raise ValueError("Changed source inventory")
