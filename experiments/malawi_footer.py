@@ -10,7 +10,6 @@ from urllib.parse import quote
 from urllib.request import urlopen
 import zipfile
 
-import cv2
 from PIL import Image, ImageDraw, __version__ as pillow_version
 from finder_audit.core import Sample
 from finder_audit.geometric_duplicates import geometric_candidates
@@ -21,6 +20,8 @@ METADATA_SHA = "5915d290527c4c565390b9c1d850a209371d8b152064aa94007bec6d2bb55671
 BASE = "https://storage.googleapis.com/public-datasets-lila/nkhotakota-camera-traps/"
 LABELS = {5: "yellow_baboon", 11: "cape_bushbuck"}
 REGION = (0, .9, 1, 1)
+COHORT_SHA = "9011c84e1c0235e6a5008a6b81f725a867043be4b3ebcb1e48688e2debd455d1"
+SOURCE_SHA = "47ee12ebfff3db4d18d658f5cc4a4f513cf2cd3fc12ce305aeb77cb54465d63c"
 
 
 def select(path):
@@ -116,6 +117,8 @@ def fetch(args):
 
 def materialize(metadata, work):
     rows = select(metadata)
+    if stable_digest(rows) != COHORT_SHA:
+        raise ValueError("Changed fixed cohort")
     work.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=8) as pool:
         files = list(pool.map(fetch, ((i, r, work) for i, r in enumerate(rows, 1))))
@@ -123,6 +126,8 @@ def materialize(metadata, work):
         raise ValueError("Duplicate decoded source pixels")
     inventory = {"cohort_sha256": stable_digest(rows),
                  "ordered_source_sha256_digest": stable_digest([f[1] for f in files])}
+    if inventory["ordered_source_sha256_digest"] != SOURCE_SHA:
+        raise ValueError("Changed fixed source bytes")
     formats = Counter()
     for path, _, _ in files:
         with Image.open(path) as im:
@@ -147,6 +152,7 @@ def materialize(metadata, work):
 
 
 def evaluate(rows, files, inventory, work):
+    import cv2
     refs, queries = [], []
     for i, (r, (path, _, _)) in enumerate(zip(rows, files), 1):
         group, event = f"location-{(i-1)//4+1:02d}", f"day-{i:03d}"
