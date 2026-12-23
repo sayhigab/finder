@@ -9,8 +9,8 @@ DECISIONS={"duplicate","distinct","uncertain","unreviewed"}
 def summarize_review(scan_path,review_path):
     scan=json.loads(Path(scan_path).read_text(encoding="utf-8"))
     near=scan["near_duplicates"]
-    fields=("first_sample","second_sample","first_split","second_split",
-            "hamming_distance","secondary_hamming_distance")
+    from .dataset_scan import candidate_fields
+    fields=tuple(candidate_fields(near.get("algorithm")))
     def identity(row):
         # Canonical CSV representation; missing secondary distance means empty field.
         return tuple(str(row.get(k,"")) for k in fields)

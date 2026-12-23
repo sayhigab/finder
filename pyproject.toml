@@ -19,6 +19,7 @@ onnx = ["onnxruntime>=1.17,<2"]
 torch = ["torch>=2.1,<2.16"]
 torch-export = ["torch>=2.6,<3"]
 mlflow = ["mlflow>=3.7,<4"]
+geometry = ["opencv-python-headless>=4.8,<5"]
 [project.scripts]
 finder-audit = "finder_audit.cli:main"
 [tool.setuptools.packages.find]

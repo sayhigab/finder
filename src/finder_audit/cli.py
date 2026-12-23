@@ -23,6 +23,10 @@ def main(argv=None):
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
     scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
     scan.add_argument("--manifest",required=True,type=Path)
+    geometry=subs.add_parser("scan-geometry",help="Find shared local image regions across splits (optional geometry extra)")
+    geometry.add_argument("--manifest",required=True,type=Path)
+    geometry.add_argument("--max-pairs",type=int,default=10_000)
+    geometry.add_argument("--max-matches",type=int,default=1000)
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local Camtrap DP 1.0.2 metadata; no images")
@@ -55,7 +59,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,wilds,camtrap,importer,review):
+    for sub in (demo,run,scan,geometry,wilds,camtrap,importer,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -102,6 +106,8 @@ def main(argv=None):
             args.model_artifact=args.onnx_model or args.torchscript_model or args.torch_export_model
             config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript" if args.torchscript_model else "torch_export",
                            "model_config_sha256":file_sha256(args.model_config)})
+    if args.command=="scan-geometry":
+        config.update({"max_pairs":args.max_pairs,"max_matches":args.max_matches})
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
     if args.command=="camtrap-dp": config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
@@ -139,6 +145,13 @@ def main(argv=None):
             record["manifest_scope"]="Package descriptor; output manifest and ordered image-byte digest recorded separately."
             (args.output/"camtrap_import.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             print(f"Private dataset: {args.output/'dataset'/'manifest.csv'}")
+            return
+        elif args.command=="scan-geometry":
+            from .dataset_scan import scan_geometry,write_scan
+            result=scan_geometry(load_manifest(args.manifest),max_pairs=args.max_pairs,
+                                 max_matches=args.max_matches)
+            print(f"Geometry scan: {write_scan(result,args.output)}")
+            print(f"Manual review: {args.output/'review.csv'}")
             return
         elif args.command=="scan":
             from .dataset_scan import scan_dataset,write_scan
