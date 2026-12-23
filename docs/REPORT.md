@@ -57,3 +57,11 @@ aggregate metrics. It is not anonymization or a guarantee of confidentiality.
 - The full report uses native expandable sections and scrollable tables.
   All numbers come from the audit JSON and localization is display-only. No
   model results are recalculated or changed.
+
+
+New audits include a **Foreground vs same-area control** panel. All three
+accuracy values use the same supported images; the difference is the foreground
+drop minus the control drop. Positive values indicate a larger foreground
+decrease. Score support requires compatible mappings for all three inputs.
+Equal-camera contrasts and intervals describe supported groups, not causality.
+Older audits explicitly state that this summary was not recorded.

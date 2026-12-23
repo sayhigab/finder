@@ -50,3 +50,26 @@ whether to exclude anything. Finder does not remove any samples automatically.
 ## Additional diagnostic score
 
 When an adapter explicitly returns a complete multiclass probability mapping as its third return value, compare the original and perturbed probabilities of the same ground-truth class, not the changing top-1 confidence. Report mean original-minus-perturbed score and matched support. Rows without matching class mappings are omitted; score sensitivity is not evidence of causality.
+
+
+## Matched comparison against the same-area control
+
+Fresh audits include a separate `matched_control` object for each aggregate,
+camera and class partition. It keeps only rows with original, foreground mask
+and same-area nonoverlapping background control predictions, without rerunning
+the classifier. Report matched and total image counts, original/foreground/
+control accuracy on that exact subset, both accuracy drops, and the contrast
+`control_accuracy - foreground_accuracy` (foreground drop minus control drop).
+Positive contrast means foreground masking had the larger accuracy decrease;
+negative values mean the opposite. Comparisons with zero shared support are
+null, not zero. Report a separate true-class score contrast and its paired
+support only where all three class mappings are compatible.
+
+The equal-camera contrast averages per-camera mean correctness differences
+rather than weighting cameras by their image counts. Its 2,000 group-resampling
+percentile interval is descriptive, reproducible at the audit seed, and omitted
+for fewer than five supported groups. It does not correct for correlated
+events within a camera or establish a causal effect. The full JSON retains
+subgroup diagnostics; the offline HTML and MLflow export show aggregate
+partitions only. Older saved audits remain unchanged and their reports mark
+this newer summary as not recorded.

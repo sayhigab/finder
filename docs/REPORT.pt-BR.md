@@ -52,6 +52,12 @@ grupos pequenos. Não é anonimização nem garantia de confidencialidade.
 - O mascaramento tem comparação pareada: a acurácia original usa as mesmas
   amostras de cada intervenção. A máscara aleatória pode ter menos
   amostras. Queda positiva indica piora da acurácia.
+- O painel “Primeiro plano versus controle de mesma área” compara as três
+  entradas no mesmo subconjunto, informa o suporte e a diferença de quedas.
+  Valores positivos indicam maior redução ao mascarar o objeto. A comparação
+  de probabilidades exige mapas compatíveis nas três entradas; o intervalo
+  por câmera é descritivo e exige cinco grupos com suporte. Auditorias
+  anteriores não têm esse resumo registrado.
 - A probabilidade da classe verdadeira é comparada apenas quando as duas
   predições fornecem probabilidades compatíveis. O bootstrap por câmera,
   quando disponível, descreve incerteza entre câmeras; não prova causalidade.
