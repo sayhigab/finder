@@ -7,6 +7,8 @@ The hash detector is inexpensive but missed heavily edited copies in the
 separate, optional spatial correspondence scan. It does not rely on hash
 candidates, does not load a learned model and does not access the network.
 
+The [Copydays geometry regression](../experiments/COPYDAYS_GEOMETRY_RESULTS.md) returned 167/229 labelled strong copies, compared with 8/229 for the hash union on the same previously studied cohort. It is not independent validation or a camera-trap precision estimate.
+
 ## Install and use
 
 From an existing Finder checkout (in the activated virtual environment):

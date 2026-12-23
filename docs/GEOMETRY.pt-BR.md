@@ -7,6 +7,8 @@ O método por hashes é barato, mas perdeu cópias fortemente editadas no
 uma busca espacial opcional, sem depender das candidatas dos hashes,
 sem carregar modelo treinado e sem acessar a internet.
 
+A [regressão geométrica Copydays](../experiments/COPYDAYS_GEOMETRY_RESULTS.md) encontrou 167/229 cópias rotuladas, contra 8/229 pela união dos hashes no mesmo conjunto já estudado. Não é uma validação independente nem estima a precisão em armadilhas fotográficas.
+
 ## Instalação e execução
 
 Na pasta do Finder, com o ambiente virtual ativado:
