@@ -1,0 +1,55 @@
+{
+  "threshold": 6,
+  "seed": 42,
+  "positive_transforms": {
+    "resize_half": {
+      "n": 30,
+      "dhash_hits": 30,
+      "phash_hits": 30,
+      "both_hits": 30
+    },
+    "jpeg_quality_40": {
+      "n": 30,
+      "dhash_hits": 30,
+      "phash_hits": 30,
+      "both_hits": 30
+    },
+    "brightness_80pct": {
+      "n": 30,
+      "dhash_hits": 30,
+      "phash_hits": 30,
+      "both_hits": 30
+    },
+    "crop_5pct_edges": {
+      "n": 30,
+      "dhash_hits": 23,
+      "phash_hits": 0,
+      "both_hits": 0
+    }
+  },
+  "all_positive_transforms": {
+    "n": 120,
+    "dhash_hits": 113,
+    "phash_hits": 90,
+    "both_hits": 90
+  },
+  "reviewed_cross_camera_distinct_challenge": {
+    "n": 17,
+    "dhash_hits": 17,
+    "phash_hits": 0,
+    "both_hits": 0
+  },
+  "same_camera_reviewed_challenge_unlabeled": {
+    "n": 10,
+    "dhash_hits": 10,
+    "phash_hits": 4,
+    "both_hits": 4
+  },
+  "locked_cohort_candidate_counts": {
+    "dhash": 2282,
+    "phash": 162,
+    "intersection": 138,
+    "union": 2306
+  },
+  "limitations": "Positive transforms are known variants of the same pilot image; hard cross-camera negative pairs are manually reviewed and dHash-selected. This is a biased challenge, not an unbiased estimate of precision/recall."
+}
