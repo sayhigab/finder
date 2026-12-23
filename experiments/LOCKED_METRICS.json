@@ -1,0 +1,2160 @@
+{
+  "schema_version": 1,
+  "study": "locked downstream camera holdout",
+  "reproduction": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "sklearn": "1.8.0",
+    "seed": 42,
+    "preflight": {
+      "original_counts": {
+        "train": 150,
+        "seen_test": 50,
+        "heldout_test": 200
+      },
+      "retained_counts": {
+        "train": 150,
+        "seen_test": 50,
+        "heldout_test": 200
+      },
+      "removed_exact_test_duplicates": 0,
+      "complete_support": true,
+      "n_train_cameras": 5,
+      "n_holdout_cameras": 5
+    },
+    "reviewed_candidate_count": 27,
+    "candidate_count": 2282,
+    "manifest_sha256": "123e4a9b4849119a2cb09478f2a1d25d8d4af72aaee7a8e5078b02094deaabd2",
+    "frozen_model": {
+      "torch": "2.7.1+cpu",
+      "torchvision": "0.22.1+cpu",
+      "weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+      "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+      "weight_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "pretraining_overlap": "unknown"
+    }
+  },
+  "models": {
+    "raw_pixels": {
+      "n_test": 250,
+      "split_overlap_counts": {
+        "group": 5,
+        "sequence": 0,
+        "pixels": 0
+      },
+      "metrics": {
+        "all_test": {
+          "background_masked": {
+            "n": 250,
+            "accuracy": 0.48,
+            "macro_f1": 0.4102061556329849,
+            "wilson_95_descriptive": [
+              0.4188413078841016,
+              0.5417640460058832
+            ],
+            "accuracy_drop_vs_paired_original": 0.11599999999999999,
+            "prediction_change_rate": 0.356,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.5025,
+              "bootstrap_95": [
+                0.45999999999999996,
+                0.5425
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 250,
+            "accuracy": 0.564,
+            "macro_f1": 0.5450675303427436,
+            "wilson_95_descriptive": [
+              0.5020198636060832,
+              0.6240430039459649
+            ],
+            "accuracy_drop_vs_paired_original": 0.03200000000000003,
+            "prediction_change_rate": 0.216,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.63,
+              "bootstrap_95": [
+                0.55,
+                0.7075
+              ]
+            }
+          },
+          "original": {
+            "n": 250,
+            "accuracy": 0.596,
+            "macro_f1": 0.5798598978352385,
+            "wilson_95_descriptive": [
+              0.5341642139406014,
+              0.6549300873874709
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.6425,
+              "bootstrap_95": [
+                0.535,
+                0.7649999999999999
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 250,
+            "accuracy": 0.488,
+            "macro_f1": 0.4814958843735822,
+            "wilson_95_descriptive": [
+              0.42668920404118976,
+              0.5496740082928011
+            ],
+            "accuracy_drop_vs_paired_original": 0.10799999999999998,
+            "prediction_change_rate": 0.284,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.485,
+              "bootstrap_95": [
+                0.39999999999999997,
+                0.5800000000000001
+              ]
+            }
+          }
+        },
+        "declared_seen_groups": {
+          "background_masked": {
+            "n": 50,
+            "accuracy": 0.54,
+            "macro_f1": 0.46236559139784944,
+            "wilson_95_descriptive": [
+              0.40398634328388083,
+              0.6703056539821737
+            ],
+            "accuracy_drop_vs_paired_original": 0.17999999999999994,
+            "prediction_change_rate": 0.5,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.54,
+              "bootstrap_95": [
+                0.5,
+                0.5800000000000001
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 50,
+            "accuracy": 0.74,
+            "macro_f1": 0.7398959583833533,
+            "wilson_95_descriptive": [
+              0.6044657801100008,
+              0.8412862034863262
+            ],
+            "accuracy_drop_vs_paired_original": -0.020000000000000018,
+            "prediction_change_rate": 0.22,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.74,
+              "bootstrap_95": [
+                0.7,
+                0.78
+              ]
+            }
+          },
+          "original": {
+            "n": 50,
+            "accuracy": 0.72,
+            "macro_f1": 0.72,
+            "wilson_95_descriptive": [
+              0.5833461285401034,
+              0.8252598564231963
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.72,
+              "bootstrap_95": [
+                0.5399999999999999,
+                0.9
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 50,
+            "accuracy": 0.48,
+            "macro_f1": 0.48,
+            "wilson_95_descriptive": [
+              0.3479691239550571,
+              0.6148848774119157
+            ],
+            "accuracy_drop_vs_paired_original": 0.24,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.48,
+              "bootstrap_95": [
+                0.34,
+                0.6199999999999999
+              ]
+            }
+          }
+        },
+        "declared_unseen_groups": {
+          "background_masked": {
+            "n": 200,
+            "accuracy": 0.465,
+            "macro_f1": 0.39736982906704965,
+            "wilson_95_descriptive": [
+              0.39718443070423204,
+              0.5341347897100506
+            ],
+            "accuracy_drop_vs_paired_original": 0.09999999999999992,
+            "prediction_change_rate": 0.32,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.465,
+              "bootstrap_95": [
+                0.41,
+                0.515
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 200,
+            "accuracy": 0.52,
+            "macro_f1": 0.488,
+            "wilson_95_descriptive": [
+              0.4510366005581654,
+              0.5882095592051018
+            ],
+            "accuracy_drop_vs_paired_original": 0.04499999999999993,
+            "prediction_change_rate": 0.215,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.5199999999999999,
+              "bootstrap_95": [
+                0.45499999999999996,
+                0.5800000000000001
+              ]
+            }
+          },
+          "original": {
+            "n": 200,
+            "accuracy": 0.565,
+            "macro_f1": 0.5372217346206016,
+            "wilson_95_descriptive": [
+              0.4957060908195922,
+              0.631843928411026
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.565,
+              "bootstrap_95": [
+                0.505,
+                0.6599999999999999
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 200,
+            "accuracy": 0.49,
+            "macro_f1": 0.47980416156670747,
+            "wilson_95_descriptive": [
+              0.4215615528275274,
+              0.5588153672908391
+            ],
+            "accuracy_drop_vs_paired_original": 0.07499999999999996,
+            "prediction_change_rate": 0.255,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.48999999999999994,
+              "bootstrap_95": [
+                0.4149999999999999,
+                0.62
+              ]
+            }
+          }
+        },
+        "group:holdout-1": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.475,
+            "macro_f1": 0.3220338983050847,
+            "wilson_95_descriptive": [
+              0.32935229550181694,
+              0.6250289314607027
+            ],
+            "accuracy_drop_vs_paired_original": 0.275,
+            "prediction_change_rate": 0.475,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.475,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.625,
+            "macro_f1": 0.6228786926461345,
+            "wilson_95_descriptive": [
+              0.47032160054531913,
+              0.7577722646420829
+            ],
+            "accuracy_drop_vs_paired_original": 0.125,
+            "prediction_change_rate": 0.225,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.625,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.75,
+            "macro_f1": 0.7493734335839599,
+            "wilson_95_descriptive": [
+              0.598057409330299,
+              0.8581303210445048
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.75,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.75,
+            "macro_f1": 0.7493734335839599,
+            "wilson_95_descriptive": [
+              0.598057409330299,
+              0.8581303210445048
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.15,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.75,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-2": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.425,
+            "macro_f1": 0.2982456140350877,
+            "wilson_95_descriptive": [
+              0.28509168524815875,
+              0.5780519956394001
+            ],
+            "accuracy_drop_vs_paired_original": 0.12500000000000006,
+            "prediction_change_rate": 0.425,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.425,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.4,
+            "macro_f1": 0.3939393939393939,
+            "wilson_95_descriptive": [
+              0.2634811061240136,
+              0.5540438017260649
+            ],
+            "accuracy_drop_vs_paired_original": 0.15000000000000002,
+            "prediction_change_rate": 0.35,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.4,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.55,
+            "macro_f1": 0.5454545454545454,
+            "wilson_95_descriptive": [
+              0.39828829888440775,
+              0.6929492471905531
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.55,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.4,
+            "macro_f1": 0.4,
+            "wilson_95_descriptive": [
+              0.2634811061240136,
+              0.5540438017260649
+            ],
+            "accuracy_drop_vs_paired_original": 0.15000000000000002,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.4,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-3": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.55,
+            "macro_f1": 0.5054945054945055,
+            "wilson_95_descriptive": [
+              0.39828829888440775,
+              0.6929492471905531
+            ],
+            "accuracy_drop_vs_paired_original": -0.050000000000000044,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.55,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.425,
+            "macro_f1": 0.3309090909090909,
+            "wilson_95_descriptive": [
+              0.28509168524815875,
+              0.5780519956394001
+            ],
+            "accuracy_drop_vs_paired_original": 0.07500000000000001,
+            "prediction_change_rate": 0.125,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.425,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-4": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.375,
+            "macro_f1": 0.34167215273206053,
+            "wilson_95_descriptive": [
+              0.2422277353579172,
+              0.529678399454681
+            ],
+            "accuracy_drop_vs_paired_original": 0.125,
+            "prediction_change_rate": 0.275,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.375,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.575,
+            "macro_f1": 0.5523370638578011,
+            "wilson_95_descriptive": [
+              0.42194800436059987,
+              0.7149083147518411
+            ],
+            "accuracy_drop_vs_paired_original": -0.07499999999999996,
+            "prediction_change_rate": 0.325,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.575,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.4949494949494949,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.45,
+            "macro_f1": 0.44862155388471175,
+            "wilson_95_descriptive": [
+              0.30705075280944694,
+              0.6017117011155924
+            ],
+            "accuracy_drop_vs_paired_original": 0.04999999999999999,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.45,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-5": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.4666666666666667,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.025000000000000022,
+            "prediction_change_rate": 0.225,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.4301994301994302,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.025000000000000022,
+            "prediction_change_rate": 0.175,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.525,
+            "macro_f1": 0.38660209846650523,
+            "wilson_95_descriptive": [
+              0.37497106853929735,
+              0.6706477044981831
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.525,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.425,
+            "macro_f1": 0.35709294199860236,
+            "wilson_95_descriptive": [
+              0.28509168524815875,
+              0.5780519956394001
+            ],
+            "accuracy_drop_vs_paired_original": 0.10000000000000003,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.425,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-1": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.7916666666666667,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.09999999999999998,
+            "prediction_change_rate": 0.1,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.9,
+            "macro_f1": 0.898989898989899,
+            "wilson_95_descriptive": [
+              0.5958436145024278,
+              0.9821242504842788
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.9,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.4949494949494949,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-2": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": -0.09999999999999998,
+            "prediction_change_rate": 0.7,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": -0.29999999999999993,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.4,
+            "macro_f1": 0.375,
+            "wilson_95_descriptive": [
+              0.16817758120350967,
+              0.6873304525498135
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.4,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.3,
+            "macro_f1": 0.29292929292929293,
+            "wilson_95_descriptive": [
+              0.10778928748621183,
+              0.6032267800204347
+            ],
+            "accuracy_drop_vs_paired_original": 0.10000000000000003,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.3,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-3": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.6,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": 0.30000000000000004,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "wilson_95_descriptive": [
+              0.7224598312333834,
+              1
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 1.0,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.3,
+            "macro_f1": 0.29292929292929293,
+            "wilson_95_descriptive": [
+              0.10778928748621183,
+              0.6032267800204347
+            ],
+            "accuracy_drop_vs_paired_original": 0.7,
+            "prediction_change_rate": 0.7,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.3,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-4": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.5238095238095238,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": -0.09999999999999998,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.5833333333333333,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": -0.09999999999999998,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-5": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.19999999999999996,
+            "prediction_change_rate": 0.6,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.8,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": -0.10000000000000009,
+            "prediction_change_rate": 0.1,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.6,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.09999999999999998,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "class:opossum": {
+          "background_masked": {
+            "n": 125,
+            "accuracy": 0.136,
+            "macro_f1": 0.23943661971830985,
+            "wilson_95_descriptive": [
+              0.08667558082869227,
+              0.20703079971920535
+            ],
+            "accuracy_drop_vs_paired_original": 0.264,
+            "prediction_change_rate": 0.44,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.145,
+              "bootstrap_95": [
+                0.04,
+                0.27999999999999997
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 125,
+            "accuracy": 0.36,
+            "macro_f1": 0.5294117647058824,
+            "wilson_95_descriptive": [
+              0.2811855308589631,
+              0.4471630770440744
+            ],
+            "accuracy_drop_vs_paired_original": 0.040000000000000036,
+            "prediction_change_rate": 0.232,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.495,
+              "bootstrap_95": [
+                0.32,
+                0.65
+              ]
+            }
+          },
+          "original": {
+            "n": 125,
+            "accuracy": 0.4,
+            "macro_f1": 0.5714285714285714,
+            "wilson_95_descriptive": [
+              0.31833626871118836,
+              0.4876270226481242
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.52,
+              "bootstrap_95": [
+                0.33,
+                0.7101249999999992
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 125,
+            "accuracy": 0.376,
+            "macro_f1": 0.5465116279069767,
+            "wilson_95_descriptive": [
+              0.29597552334190086,
+              0.4634189579436467
+            ],
+            "accuracy_drop_vs_paired_original": 0.02400000000000002,
+            "prediction_change_rate": 0.248,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.4149999999999999,
+              "bootstrap_95": [
+                0.2700000000000001,
+                0.5599999999999999
+              ]
+            }
+          }
+        },
+        "class:raccoon": {
+          "background_masked": {
+            "n": 125,
+            "accuracy": 0.824,
+            "macro_f1": 0.9035087719298246,
+            "wilson_95_descriptive": [
+              0.7478757357145998,
+              0.8808032002812276
+            ],
+            "accuracy_drop_vs_paired_original": -0.03199999999999992,
+            "prediction_change_rate": 0.272,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.86,
+              "bootstrap_95": [
+                0.76,
+                0.95
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 125,
+            "accuracy": 0.768,
+            "macro_f1": 0.8687782805429864,
+            "wilson_95_descriptive": [
+              0.6866850458237092,
+              0.8333333333333334
+            ],
+            "accuracy_drop_vs_paired_original": 0.02400000000000002,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.7649999999999999,
+              "bootstrap_95": [
+                0.6699999999999999,
+                0.8600000000000001
+              ]
+            }
+          },
+          "original": {
+            "n": 125,
+            "accuracy": 0.792,
+            "macro_f1": 0.8839285714285714,
+            "wilson_95_descriptive": [
+              0.7126703312982824,
+              0.853916857932525
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.7649999999999999,
+              "bootstrap_95": [
+                0.6000000000000001,
+                0.905
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 125,
+            "accuracy": 0.6,
+            "macro_f1": 0.75,
+            "wilson_95_descriptive": [
+              0.5123729773518758,
+              0.6816637312888115
+            ],
+            "accuracy_drop_vs_paired_original": 0.19200000000000006,
+            "prediction_change_rate": 0.32,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.5549999999999999,
+              "bootstrap_95": [
+                0.43500000000000005,
+                0.6701249999999993
+              ]
+            }
+          }
+        }
+      }
+    },
+    "mobilenet_frozen": {
+      "n_test": 250,
+      "split_overlap_counts": {
+        "group": 5,
+        "sequence": 0,
+        "pixels": 0
+      },
+      "metrics": {
+        "all_test": {
+          "background_masked": {
+            "n": 250,
+            "accuracy": 0.604,
+            "macro_f1": 0.6032318568749098,
+            "wilson_95_descriptive": [
+              0.5422409376574205,
+              0.6626112221146577
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.432,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.6174999999999999,
+              "bootstrap_95": [
+                0.5675,
+                0.6775
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 250,
+            "accuracy": 0.484,
+            "macro_f1": 0.48033323127991107,
+            "wilson_95_descriptive": [
+              0.42276331446858867,
+              0.5457209686433993
+            ],
+            "accuracy_drop_vs_paired_original": 0.12,
+            "prediction_change_rate": 0.216,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.5125000000000001,
+              "bootstrap_95": [
+                0.42750000000000005,
+                0.6075
+              ]
+            }
+          },
+          "original": {
+            "n": 250,
+            "accuracy": 0.604,
+            "macro_f1": 0.6032318568749098,
+            "wilson_95_descriptive": [
+              0.5422409376574205,
+              0.6626112221146577
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.67,
+              "bootstrap_95": [
+                0.575,
+                0.7625624999999997
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 250,
+            "accuracy": 0.596,
+            "macro_f1": 0.5956830154841395,
+            "wilson_95_descriptive": [
+              0.5341642139406014,
+              0.6549300873874709
+            ],
+            "accuracy_drop_vs_paired_original": 0.008000000000000007,
+            "prediction_change_rate": 0.128,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.65,
+              "bootstrap_95": [
+                0.55,
+                0.765
+              ]
+            }
+          }
+        },
+        "declared_seen_groups": {
+          "background_masked": {
+            "n": 50,
+            "accuracy": 0.64,
+            "macro_f1": 0.6376811594202898,
+            "wilson_95_descriptive": [
+              0.5014076201030195,
+              0.7586143703281711
+            ],
+            "accuracy_drop_vs_paired_original": 0.14,
+            "prediction_change_rate": 0.42,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.64,
+              "bootstrap_95": [
+                0.5599999999999999,
+                0.74
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 50,
+            "accuracy": 0.56,
+            "macro_f1": 0.56,
+            "wilson_95_descriptive": [
+              0.4230578680014353,
+              0.6883801278976466
+            ],
+            "accuracy_drop_vs_paired_original": 0.21999999999999997,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.56,
+              "bootstrap_95": [
+                0.42000000000000004,
+                0.7
+              ]
+            }
+          },
+          "original": {
+            "n": 50,
+            "accuracy": 0.78,
+            "macro_f1": 0.7777777777777778,
+            "wilson_95_descriptive": [
+              0.6475818431054045,
+              0.8724621377569771
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.78,
+              "bootstrap_95": [
+                0.68,
+                0.86
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 50,
+            "accuracy": 0.74,
+            "macro_f1": 0.7390606182256123,
+            "wilson_95_descriptive": [
+              0.6044657801100008,
+              0.8412862034863262
+            ],
+            "accuracy_drop_vs_paired_original": 0.040000000000000036,
+            "prediction_change_rate": 0.12,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.74,
+              "bootstrap_95": [
+                0.6,
+                0.8800000000000001
+              ]
+            }
+          }
+        },
+        "declared_unseen_groups": {
+          "background_masked": {
+            "n": 200,
+            "accuracy": 0.595,
+            "macro_f1": 0.5945032665014642,
+            "wilson_95_descriptive": [
+              0.5257958199999483,
+              0.6606234388755706
+            ],
+            "accuracy_drop_vs_paired_original": -0.03499999999999992,
+            "prediction_change_rate": 0.435,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.595,
+              "bootstrap_95": [
+                0.5499999999999999,
+                0.65
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 200,
+            "accuracy": 0.465,
+            "macro_f1": 0.4590358704719533,
+            "wilson_95_descriptive": [
+              0.39718443070423204,
+              0.5341347897100506
+            ],
+            "accuracy_drop_vs_paired_original": 0.09500000000000003,
+            "prediction_change_rate": 0.195,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.465,
+              "bootstrap_95": [
+                0.375,
+                0.56
+              ]
+            }
+          },
+          "original": {
+            "n": 200,
+            "accuracy": 0.56,
+            "macro_f1": 0.5571658615136876,
+            "wilson_95_descriptive": [
+              0.4907154834956251,
+              0.6270229957941764
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.5599999999999999,
+              "bootstrap_95": [
+                0.4699999999999999,
+                0.6599999999999999
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 200,
+            "accuracy": 0.56,
+            "macro_f1": 0.5588972431077694,
+            "wilson_95_descriptive": [
+              0.4907154834956251,
+              0.6270229957941764
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.13,
+            "camera_cluster_summary": {
+              "n_groups": 5,
+              "equal_camera_accuracy": 0.56,
+              "bootstrap_95": [
+                0.47000000000000003,
+                0.67
+              ]
+            }
+          }
+        },
+        "group:holdout-1": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.7,
+            "macro_f1": 0.6930946291560103,
+            "wilson_95_descriptive": [
+              0.545696893456796,
+              0.8192532908430471
+            ],
+            "accuracy_drop_vs_paired_original": 0.050000000000000044,
+            "prediction_change_rate": 0.35,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.325,
+            "macro_f1": 0.2890059249506254,
+            "wilson_95_descriptive": [
+              0.20084316962661725,
+              0.4798254191110201
+            ],
+            "accuracy_drop_vs_paired_original": 0.425,
+            "prediction_change_rate": 0.475,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.325,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.75,
+            "macro_f1": 0.7474747474747474,
+            "wilson_95_descriptive": [
+              0.598057409330299,
+              0.8581303210445048
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.75,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.775,
+            "macro_f1": 0.7737272155876807,
+            "wilson_95_descriptive": [
+              0.6249660359590695,
+              0.8768404674532148
+            ],
+            "accuracy_drop_vs_paired_original": -0.025000000000000022,
+            "prediction_change_rate": 0.175,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.775,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-2": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.625,
+            "macro_f1": 0.5943204868154158,
+            "wilson_95_descriptive": [
+              0.47032160054531913,
+              0.7577722646420829
+            ],
+            "accuracy_drop_vs_paired_original": -0.025000000000000022,
+            "prediction_change_rate": 0.325,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.625,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.65,
+            "macro_f1": 0.65,
+            "wilson_95_descriptive": [
+              0.4950559699353738,
+              0.7786566682895086
+            ],
+            "accuracy_drop_vs_paired_original": -0.050000000000000044,
+            "prediction_change_rate": 0.25,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.65,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.6,
+            "macro_f1": 0.595959595959596,
+            "wilson_95_descriptive": [
+              0.445956198273935,
+              0.7365188938759863
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.575,
+            "macro_f1": 0.5725958516656191,
+            "wilson_95_descriptive": [
+              0.42194800436059987,
+              0.7149083147518411
+            ],
+            "accuracy_drop_vs_paired_original": 0.025000000000000022,
+            "prediction_change_rate": 0.175,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.575,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-3": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.55,
+            "macro_f1": 0.5396419437340154,
+            "wilson_95_descriptive": [
+              0.39828829888440775,
+              0.6929492471905531
+            ],
+            "accuracy_drop_vs_paired_original": -0.07500000000000007,
+            "prediction_change_rate": 0.425,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.55,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.475,
+            "macro_f1": 0.4666666666666667,
+            "wilson_95_descriptive": [
+              0.32935229550181694,
+              0.6250289314607027
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.05,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.475,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.475,
+            "macro_f1": 0.47203016970458833,
+            "wilson_95_descriptive": [
+              0.32935229550181694,
+              0.6250289314607027
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.475,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.425,
+            "macro_f1": 0.41587301587301584,
+            "wilson_95_descriptive": [
+              0.28509168524815875,
+              0.5780519956394001
+            ],
+            "accuracy_drop_vs_paired_original": 0.04999999999999999,
+            "prediction_change_rate": 0.1,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.425,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-4": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.575,
+            "macro_f1": 0.5402298850574713,
+            "wilson_95_descriptive": [
+              0.42194800436059987,
+              0.7149083147518411
+            ],
+            "accuracy_drop_vs_paired_original": -0.14999999999999997,
+            "prediction_change_rate": 0.55,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.575,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.375,
+            "macro_f1": 0.37146448774355756,
+            "wilson_95_descriptive": [
+              0.2422277353579172,
+              0.529678399454681
+            ],
+            "accuracy_drop_vs_paired_original": 0.04999999999999999,
+            "prediction_change_rate": 0.15,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.375,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.425,
+            "macro_f1": 0.40683430045132174,
+            "wilson_95_descriptive": [
+              0.28509168524815875,
+              0.5780519956394001
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.425,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.4949494949494949,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": -0.07500000000000001,
+            "prediction_change_rate": 0.125,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:holdout-5": {
+          "background_masked": {
+            "n": 40,
+            "accuracy": 0.525,
+            "macro_f1": 0.5223130106851037,
+            "wilson_95_descriptive": [
+              0.37497106853929735,
+              0.6706477044981831
+            ],
+            "accuracy_drop_vs_paired_original": 0.025000000000000022,
+            "prediction_change_rate": 0.525,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.525,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 40,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333333333333333,
+            "wilson_95_descriptive": [
+              0.35199278797099753,
+              0.6480072120290025
+            ],
+            "accuracy_drop_vs_paired_original": 0.050000000000000044,
+            "prediction_change_rate": 0.05,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 40,
+            "accuracy": 0.55,
+            "macro_f1": 0.4357366771159875,
+            "wilson_95_descriptive": [
+              0.39828829888440775,
+              0.6929492471905531
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.55,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 40,
+            "accuracy": 0.525,
+            "macro_f1": 0.38660209846650523,
+            "wilson_95_descriptive": [
+              0.37497106853929735,
+              0.6706477044981831
+            ],
+            "accuracy_drop_vs_paired_original": 0.025000000000000022,
+            "prediction_change_rate": 0.075,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.525,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-1": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.5833333333333333,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.30000000000000004,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.4949494949494949,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.9,
+            "macro_f1": 0.898989898989899,
+            "wilson_95_descriptive": [
+              0.5958436145024278,
+              0.9821242504842788
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.9,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": 0.20000000000000007,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-2": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.7916666666666667,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.4,
+            "macro_f1": 0.4,
+            "wilson_95_descriptive": [
+              0.16817758120350967,
+              0.6873304525498135
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.4,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.7916666666666667,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": 0.10000000000000009,
+            "prediction_change_rate": 0.1,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-3": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.6,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.20000000000000007,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.8,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.8,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "wilson_95_descriptive": [
+              0.7224598312333834,
+              1
+            ],
+            "accuracy_drop_vs_paired_original": -0.19999999999999996,
+            "prediction_change_rate": 0.2,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 1.0,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-4": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.45054945054945056,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.09999999999999998,
+            "prediction_change_rate": 0.9,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": -0.09999999999999998,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.6,
+            "macro_f1": 0.5833333333333333,
+            "wilson_95_descriptive": [
+              0.3126695474501864,
+              0.8318224187964902
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.6,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.5,
+            "macro_f1": 0.4949494949494949,
+            "wilson_95_descriptive": [
+              0.23658959361548731,
+              0.7634104063845126
+            ],
+            "accuracy_drop_vs_paired_original": 0.09999999999999998,
+            "prediction_change_rate": 0.1,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.5,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "group:known-5": {
+          "background_masked": {
+            "n": 10,
+            "accuracy": 0.7,
+            "macro_f1": 0.696969696969697,
+            "wilson_95_descriptive": [
+              0.39677321997956516,
+              0.892210712513788
+            ],
+            "accuracy_drop_vs_paired_original": 0.10000000000000009,
+            "prediction_change_rate": 0.3,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.7,
+              "bootstrap_95": null
+            }
+          },
+          "foreground_masked": {
+            "n": 10,
+            "accuracy": 0.4,
+            "macro_f1": 0.4,
+            "wilson_95_descriptive": [
+              0.16817758120350967,
+              0.6873304525498135
+            ],
+            "accuracy_drop_vs_paired_original": 0.4,
+            "prediction_change_rate": 0.4,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.4,
+              "bootstrap_95": null
+            }
+          },
+          "original": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.8,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          },
+          "random_background_masked": {
+            "n": 10,
+            "accuracy": 0.8,
+            "macro_f1": 0.8,
+            "wilson_95_descriptive": [
+              0.49015684672072335,
+              0.9433190520193067
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 1,
+              "equal_camera_accuracy": 0.8,
+              "bootstrap_95": null
+            }
+          }
+        },
+        "class:opossum": {
+          "background_masked": {
+            "n": 125,
+            "accuracy": 0.648,
+            "macro_f1": 0.7864077669902912,
+            "wilson_95_descriptive": [
+              0.5610009206996934,
+              0.7261734080885242
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.448,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.675,
+              "bootstrap_95": [
+                0.544875,
+                0.8001249999999994
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 125,
+            "accuracy": 0.568,
+            "macro_f1": 0.7244897959183674,
+            "wilson_95_descriptive": [
+              0.48041341516184016,
+              0.6515315467138273
+            ],
+            "accuracy_drop_vs_paired_original": 0.08000000000000007,
+            "prediction_change_rate": 0.176,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.5650000000000001,
+              "bootstrap_95": [
+                0.43,
+                0.7000000000000001
+              ]
+            }
+          },
+          "original": {
+            "n": 125,
+            "accuracy": 0.648,
+            "macro_f1": 0.7864077669902912,
+            "wilson_95_descriptive": [
+              0.5610009206996934,
+              0.7261734080885242
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.66,
+              "bootstrap_95": [
+                0.515,
+                0.7999999999999999
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 125,
+            "accuracy": 0.624,
+            "macro_f1": 0.7684729064039408,
+            "wilson_95_descriptive": [
+              0.5365810420563534,
+              0.7040244766580991
+            ],
+            "accuracy_drop_vs_paired_original": 0.02400000000000002,
+            "prediction_change_rate": 0.12,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.645,
+              "bootstrap_95": [
+                0.5,
+                0.7999999999999999
+              ]
+            }
+          }
+        },
+        "class:raccoon": {
+          "background_masked": {
+            "n": 125,
+            "accuracy": 0.56,
+            "macro_f1": 0.717948717948718,
+            "wilson_95_descriptive": [
+              0.47247901488645894,
+              0.6439430102979536
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.416,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.5599999999999999,
+              "bootstrap_95": [
+                0.43,
+                0.6849999999999999
+              ]
+            }
+          },
+          "foreground_masked": {
+            "n": 125,
+            "accuracy": 0.4,
+            "macro_f1": 0.5714285714285714,
+            "wilson_95_descriptive": [
+              0.31833626871118836,
+              0.4876270226481242
+            ],
+            "accuracy_drop_vs_paired_original": 0.16000000000000003,
+            "prediction_change_rate": 0.256,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.4600000000000001,
+              "bootstrap_95": [
+                0.30500000000000005,
+                0.605
+              ]
+            }
+          },
+          "original": {
+            "n": 125,
+            "accuracy": 0.56,
+            "macro_f1": 0.717948717948718,
+            "wilson_95_descriptive": [
+              0.47247901488645894,
+              0.6439430102979536
+            ],
+            "accuracy_drop_vs_paired_original": 0.0,
+            "prediction_change_rate": 0.0,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.6799999999999999,
+              "bootstrap_95": [
+                0.515,
+                0.8300000000000001
+              ]
+            }
+          },
+          "random_background_masked": {
+            "n": 125,
+            "accuracy": 0.568,
+            "macro_f1": 0.7244897959183674,
+            "wilson_95_descriptive": [
+              0.48041341516184016,
+              0.6515315467138273
+            ],
+            "accuracy_drop_vs_paired_original": -0.007999999999999896,
+            "prediction_change_rate": 0.136,
+            "camera_cluster_summary": {
+              "n_groups": 10,
+              "equal_camera_accuracy": 0.655,
+              "bootstrap_95": [
+                0.49499999999999994,
+                0.79
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
