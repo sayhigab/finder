@@ -120,7 +120,8 @@ def camera_accuracy(rows, variant, seed, replicates=2000, minimum_groups=5):
     return result
 
 def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
-          near_max_comparisons=2_000_000,near_max_matches=1000):
+          near_max_comparisons=2_000_000,near_max_matches=1000,near_method="dhash",
+          near_rank_secondary=False):
     overlaps=leakage(samples)
     training={s.group for s in samples if s.split=="train"}
     rows=[]
@@ -154,5 +155,6 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
     if near_duplicates:
         from .near_duplicates import perceptual_candidates
         result["near_duplicates"] = perceptual_candidates(samples, threshold=near_threshold,
-            max_comparisons=near_max_comparisons, max_matches=near_max_matches)
+            max_comparisons=near_max_comparisons, max_matches=near_max_matches,
+            method=near_method, rank_secondary=near_rank_secondary)
     return result

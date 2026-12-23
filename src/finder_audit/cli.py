@@ -12,11 +12,17 @@ def main(argv=None):
     run.add_argument("--manifest",required=True,type=Path)
     run.add_argument("--predictor",required=True,help="Trusted importable module:function")
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
-    run.add_argument("--near-threshold",type=int,choices=range(9),default=6,
-                     help="Maximum Hamming distance (0–8, default 6)")
-    run.add_argument("--near-max-comparisons",type=int,default=2_000_000)
-    run.add_argument("--near-max-matches",type=int,default=1000)
-    for sub in (demo,run):
+    scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
+    scan.add_argument("--manifest",required=True,type=Path)
+    for sub in (run,scan):
+        sub.add_argument("--near-threshold",type=int,choices=range(9),default=6,
+                         help="Maximum Hamming distance (0–8, default 6)")
+        sub.add_argument("--near-max-comparisons",type=int,default=2_000_000)
+        sub.add_argument("--near-max-matches",type=int,default=1000)
+        sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
+        sub.add_argument("--near-rank-secondary",action="store_true",
+                         help="Rank candidates with a second hash (does not filter primary matches)")
+    for sub in (demo,run,scan):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -25,6 +31,16 @@ def main(argv=None):
         from .demo import benchmark
         args.output.mkdir(parents=True)
         results=benchmark(args.output/"synthetic",args.seed)
+    elif args.command=="scan":
+        from .dataset_scan import scan_dataset,write_scan
+        if args.near_max_comparisons < 1 or args.near_max_matches < 1:
+            p.error("Near-duplicate budgets must be positive")
+        result=scan_dataset(load_manifest(args.manifest),method=args.near_method,
+            threshold=args.near_threshold,rank_secondary=args.near_rank_secondary,
+            max_comparisons=args.near_max_comparisons,max_matches=args.near_max_matches)
+        print(f"Dataset scan: {write_scan(result,args.output)}")
+        print(f"Manual review: {args.output/'review.csv'}")
+        return
     else:
         if args.near_max_comparisons < 1 or args.near_max_matches < 1:
             p.error("Near-duplicate budgets must be positive")
@@ -33,7 +49,8 @@ def main(argv=None):
         predict=getattr(importlib.import_module(module),function)
         results={"custom_model":audit(load_manifest(args.manifest),predict,args.seed,
             near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
-            near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches)}
+            near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,
+            near_method=args.near_method,near_rank_secondary=args.near_rank_secondary)}
     write_report(results,args.output)
     print(f"Report: {args.output/'report.html'}")
 
