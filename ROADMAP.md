@@ -22,6 +22,8 @@ for supported behavior and limits.
 
 - Aggregate transitive location/device grouping, component support and supplied-plan crossing diagnostics; no automatic split generation.
 
+- Local COCO Camera Traps metadata, annotation-scope and sequence/location split preflight.
+
 ## Evidence collected
 - [Synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): controlled demonstration of a known background shortcut.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
@@ -36,6 +38,7 @@ for supported behavior and limits.
 - [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - [Independent Colombian GBIF publisher package](experiments/GBIF_CAMTRAP_RESULTS.md): 21,396 media records and zero public image candidates; illustrative location-only split still overlaps two device identifiers.
 - [Colombian joint-group follow-up](experiments/GBIF_COMPONENTS_RESULTS.md): 20 connected groups; one crosses the illustrative location-only plan, containing 3,452 image records. Independent graph algorithm agrees. No image access.
+- [Independent Orinoquía metadata experiment](experiments/ORINOQUIA_RESULTS.md): 112,221 image records, 18,402 sequences, 15,703 crossing sequences in fixed image-ID assignment; no filenames shared and no media accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next

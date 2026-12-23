@@ -1,0 +1,54 @@
+# Pré-verificação de metadados COCO Camera Traps
+
+[English](COCO_CAMTRAP.md)
+
+O Finder verifica um JSON local no [formato COCO Camera Traps](https://lila.science/coco-camera-traps)
+sem abrir fotos ou executar modelos. É uma verificação limitada de
+metadados, não uma validação completa do padrão COCO nem uma importação
+de imagens.
+
+```sh
+finder-audit coco-camtrap --metadata runs/local/annotations.json --output runs/cct-preflight
+```
+
+São necessários os três conjuntos de registros (images, categories,
+annotations), com limite de 64 MiB e 500 mil registros por conjunto.
+O sistema verifica chaves e referências, contabiliza locais e sequências
+ausentes, nomes de arquivos repetidos, escopo declarado da anotação
+(imagem, sequência ou não especificado), múltiplas categorias e presença
+de campos de caixas. Também identifica divergências no total declarado
+de quadros e índices dentro de uma sequência. IDs numéricos e textuais
+são distintos. O nome do arquivo deve ser relativo, sem URL ou caminhos
+absolutos. Nenhuma caixa é validada geometricamente nem um rótulo por
+sequência é transformado em rótulo de imagem. Nenhuma foto é aberta.
+
+Para verificar uma divisão existente por imagem, informe um CSV privado
+com exatamente as colunas `image_id,split`, uma linha para cada registro
+de imagem. Exemplo meramente ilustrativo:
+
+```csv
+image_id,split
+sua-imagem-1,train
+sua-imagem-2,validation
+sua-imagem-3,test
+```
+
+```sh
+finder-audit coco-camtrap --metadata runs/local/annotations.json --split-plan runs/private-splits.csv --output runs/cct-split-preflight
+```
+
+A saída `coco_camtrap.json` contabiliza locais, sequências e referências
+de arquivos que se repetem entre partições, além dos registros pertencentes
+a sequências repartidas. IDs ausentes e partições vazias são contabilizados
+separadamente; sem um plano, o diagnóstico é nulo. Nenhuma divisão é
+gerada ou modificada. O `run.json` registra os hashes de entrada e saída.
+Nenhum identificador bruto, nome de categoria, caminho ou foto é exportado.
+Separar sequências ainda pode deixar os mesmos locais em partições
+diferentes. Zero referência repetida não garante independência visual.
+Registro de imagem não significa que a foto está disponível ou autorizada.
+
+No [teste com a base Orinoquía](../experiments/ORINOQUIA_RESULTS.md),
+o Finder verificou 112.221 registros de metadados sem baixar o acervo
+de 72 GB de fotos. A divisão ilustrativa por ID individual repartiu
+15.703 sequências, afetando 103.436 registros. Mantenha os CSVs da
+divisão e metadados originais privados.

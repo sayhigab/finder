@@ -1,0 +1,165 @@
+{
+  "archive_sha256": "86ed898eb373e01336ad9df989bf486f28ae89f034ef1db410aed9d701612238",
+  "preflight": {
+    "schema_version": 1,
+    "dataset_format": "COCO Camera Traps",
+    "scope": "local_metadata_preflight_only",
+    "source_sha256": {
+      "metadata": "afcb58ad52a86474901029bbd1ccb974340596f46db6ef488fd1a24b855dc765"
+    },
+    "counts": {
+      "image_records": 112221,
+      "annotation_records": 112267,
+      "category_records": 58,
+      "locations": 49,
+      "sequences": 18402,
+      "images_without_location": 0,
+      "images_without_sequence": 0,
+      "repeated_file_references": 0,
+      "images_without_annotations": 0,
+      "images_with_multiple_category_ids": 44,
+      "images_with_sequence_level_annotations": 0,
+      "images_with_unspecified_annotation_scope": 0
+    },
+    "annotation_scope_counts": {
+      "image": 112267
+    },
+    "box_field_presence": {
+      "absent": 112267
+    },
+    "sequence_diagnostics": {
+      "multiple_locations": 0,
+      "incomplete_locations": 0,
+      "missing_frame_ordinals": 0,
+      "duplicate_frame_ordinals": 0,
+      "missing_declared_counts": 0,
+      "inconsistent_declared_counts": 0,
+      "declared_count_differs_from_records": 12,
+      "out_of_range_ordinals": 0
+    },
+    "split_plan": null,
+    "limitations": [
+      "Image records are not proof that corresponding files exist or may be accessed.",
+      "Sequence-level labels are not verified frame-level ground truth.",
+      "Box fields are counted, not geometrically validated; no boxes or labels inferred.",
+      "No image bytes or model accessed; file references and external resources never dereferenced.",
+      "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies."
+    ]
+  },
+  "assignments": {
+    "image": {
+      "available": true,
+      "key_counts": {
+        "train": 67332,
+        "validation": 22444,
+        "test": 22445
+      },
+      "plan_sha256": "2f3bd2c3760ecdabef37d187f485060397199b0059f60dd809c821dc3d3a96a1",
+      "split_plan": {
+        "assignment_scope": "image_records",
+        "split_summary": {
+          "train": {
+            "image_records": 67332,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "validation": {
+            "image_records": 22444,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "test": {
+            "image_records": 22445,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          }
+        },
+        "missing_splits": [],
+        "cross_split_location_ids": 49,
+        "cross_split_sequence_ids": 15703,
+        "image_records_in_cross_split_sequences": 103436,
+        "cross_split_exact_file_references": 0
+      },
+      "independent_sequence_check_agrees": true
+    },
+    "sequence": {
+      "available": true,
+      "key_counts": {
+        "train": 11041,
+        "validation": 3680,
+        "test": 3681
+      },
+      "plan_sha256": "dbda7f150c3b009795b1bba64009a2fc43e7a74c3e6dce63efad0783eae13a17",
+      "split_plan": {
+        "assignment_scope": "image_records",
+        "split_summary": {
+          "train": {
+            "image_records": 67594,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "validation": {
+            "image_records": 22684,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "test": {
+            "image_records": 21943,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          }
+        },
+        "missing_splits": [],
+        "cross_split_location_ids": 49,
+        "cross_split_sequence_ids": 0,
+        "image_records_in_cross_split_sequences": 0,
+        "cross_split_exact_file_references": 0
+      },
+      "independent_sequence_check_agrees": true
+    },
+    "location": {
+      "available": true,
+      "key_counts": {
+        "train": 29,
+        "validation": 9,
+        "test": 11
+      },
+      "plan_sha256": "d46314a42bb8752748e520a55866759040842bd741e3d1ecfc7e2305de8eaf63",
+      "split_plan": {
+        "assignment_scope": "image_records",
+        "split_summary": {
+          "train": {
+            "image_records": 70285,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "validation": {
+            "image_records": 18984,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          },
+          "test": {
+            "image_records": 22952,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 0
+          }
+        },
+        "missing_splits": [],
+        "cross_split_location_ids": 0,
+        "cross_split_sequence_ids": 0,
+        "image_records_in_cross_split_sequences": 0,
+        "cross_split_exact_file_references": 0
+      },
+      "independent_sequence_check_agrees": true
+    }
+  }
+}

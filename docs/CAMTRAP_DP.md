@@ -141,3 +141,5 @@ dates, names, raw labels or media paths. Metadata files themselves can
 contain sensitive locations and people; keep them local and review output
 counts before sharing. Source licenses and public flags do not by themselves
 authorize use of images.
+
+For the alternative COCO Camera Traps format, see [metadata preflight](COCO_CAMTRAP.md).

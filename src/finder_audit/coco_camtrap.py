@@ -166,7 +166,7 @@ def audit_coco_camtrap(metadata, split_plan=None):
             "Image records are not proof that corresponding files exist or may be accessed.",
             "Sequence-level labels are not verified frame-level ground truth.",
             "Box fields are counted, not geometrically validated; no boxes or labels inferred.",
-            "No image bytes, model, file references or external resources accessed.",
+            "No image bytes or model accessed; file references and external resources never dereferenced.",
             "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies.",
         ],
     }
