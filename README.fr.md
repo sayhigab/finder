@@ -122,6 +122,8 @@ Facultatif : ajoutez `--near-duplicates` à la commande d'audit pour signaler le
 
 [Défi indépendant Copydays](experiments/COPYDAYS_RESULTS.md) : les hachages fixes ont manqué la plupart des copies fortement modifiées (8/229 même avec leur union). Un scan complet ne prouve pas l’absence de fuite.
 
+[Révision visuelle hors ligne](docs/VISUAL_REVIEW.md) (guide en anglais) : comparez les miniatures et téléchargez le CSV complet. Le fichier HTML privé contient les images.
+
 La [recherche géométrique expérimentale](docs/GEOMETRY.md) recherche des régions locales correspondantes sans préfiltrage par hachage.
 
 ## Résultats et état du projet

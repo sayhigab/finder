@@ -122,6 +122,8 @@ Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde bi
 
 [Bağımsız Copydays deneyi](experiments/COPYDAYS_RESULTS.md): sabit karmalar ağır biçimde düzenlenmiş kopyaların çoğunu kaçırdı (birleşimde bile 8/229). Tam tarama veri sızıntısı olmadığını kanıtlamaz.
 
+[Çevrimdışı görsel inceleme](docs/VISUAL_REVIEW.md) (İngilizce kılavuz): küçük resimleri karşılaştırın ve tam CSV dosyasını indirin. Özel HTML dosyası görseller içerir.
+
 [Deneysel geometrik tarama](docs/GEOMETRY.md), karma ön filtresi olmadan eşleşen yerel bölgeleri arar.
 
 ## Kanıtlar ve mevcut durum
