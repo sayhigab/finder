@@ -28,6 +28,9 @@ def main(argv=None):
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
+    export=subs.add_parser("export-mlflow",help="Export verified aggregate audit metrics to a local MLflow database")
+    export.add_argument("--run",required=True,type=Path,help="Existing finished Finder audit/demo directory")
+    export.add_argument("--store",required=True,type=Path,help="Separate local folder for the SQLite database")
     for sub in (run,scan):
         sub.add_argument("--near-threshold",type=int,choices=range(9),default=6,
                          help="Maximum Hamming distance (0–8, default 6)")
@@ -40,6 +43,11 @@ def main(argv=None):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
+    if args.command=="export-mlflow":
+        from .mlflow_export import export_mlflow
+        ids=export_mlflow(args.run,args.store)
+        print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
+        return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
     if args.command in ("audit","scan") and (args.near_max_comparisons<1 or args.near_max_matches<1):
         p.error("Near-duplicate budgets must be positive")
