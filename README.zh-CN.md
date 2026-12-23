@@ -1,0 +1,76 @@
+<div align="center">
+  <img src="docs/assets/finder.svg" alt="Finder：相机陷阱图像上的放大镜" width="240" />
+  <h1>Finder</h1>
+  <p><a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <strong>简体中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
+  <p><strong>找出视觉模型究竟依赖什么。</strong></p>
+  <p>面向图像分类器的本地、可复现的捷径学习与数据泄漏审计工具。</p>
+  <a href="LICENSE">MIT 许可证</a> · <a href="docs/METHODOLOGY.md">方法论</a> · <a href="experiments/REAL_PILOT.md">真实数据试验</a> · <a href="CONTRIBUTING.md">参与贡献</a>
+</div>
+
+> **研究原型。** Finder 衡量模型对受控图像变化的敏感性，并检查所声明的数据集划分。它不能为分类器提供认证、证明因果关系，也不能证明预训练模型从未见过某张测试图像。
+
+> 本 README 提供中文翻译；链接中的详细文档和图表仍为英文。
+
+## 为什么选择 Finder？
+
+分类器可能识别的是相机所在的位置，而不是画面中的动物。在熟悉地点取得的高分，可能在模型遇到新地点时消失。Finder 将数据集划分检查、配对图像干预、分组指标和离线报告整合到同一个工作流程中。
+
+![受控合成基准测试和真实图像试验中观测到的准确率](docs/assets/benchmark.svg)
+
+合成实验在留出的相机组中故意反转背景相关性。整幅图像模型的准确率从 100% 降到 0%；受控的仅前景基线始终保持 100%。小规模 Caltech 试验证实审计流程可以处理野生动物照片，但其中第一个分类器在新相机上的准确率仅为 50%。这两项结果都不能作为模型具备实际应用效能的证明。另外，两种探索性特征基线在同一个重复使用的小规模划分上也出现了差距：所有结果见试验记录。
+
+## 快速开始
+
+需要 Python 3.10+，不需要 GPU 或 API 密钥。
+
+```bash
+git clone https://github.com/sayhigab/finder.git
+cd finder
+python -m venv .venv
+# Activate: source .venv/bin/activate (Linux/macOS)
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[demo]"
+finder-audit demo --output runs/demo
+```
+
+在浏览器中打开 `runs/demo/report.html`。随附的 JSON 包含配对预测结果。演示会实际训练分类器，而不是重放预先写好的分数。
+
+## 审计自己的模型
+
+创建 UTF-8 编码的 CSV 文件，图像路径相对于清单文件。
+
+```csv
+image,label,split,group,sequence,x0,y0,x1,y1
+images/frame.png,deer,test,camera-42,event-1,20,15,100,80
+```
+
+每行表示一张带标签的图像和一个边界框（像素坐标，上界不包含在内）。组代表相机位置；序列代表独立的拍摄事件。使用**可信的**、可在本地导入的 Python 适配器，其函数返回预测标签与置信度。
+
+```python
+def predict(image):
+    # Run your own model on a PIL RGB image; return its predicted label and score.
+    ...
+```
+
+```bash
+finder-audit audit --manifest data/manifest.csv --predictor my_adapter:predict --output runs/my-audit
+```
+
+Finder 报告组与序列的重叠、解码后像素完全相同的重复图像、按组和类别统计的指标、各相机等权准确率以及带最小相机数保护的相机级自助法摘要、配对标签变化、遮挡前景或背景后的准确率，以及可行时采用的等面积背景对照。报告不会复制原始图像或本地文件路径；但组名与类别标签仍可能包含敏感信息。
+
+## 证据与进展
+
+- [受控合成基准测试](docs/SYNTHETIC_BENCHMARK.md)：200 张训练图像，160 张测试图像。
+- [真实图像试验](experiments/REAL_PILOT.md)：120 张照片、六台相机、两个物种，每个事件选取一张图像。
+- [方法论与局限性](docs/METHODOLOGY.md)：设计、解释及证据阈值。
+- [发展路线图](ROADMAP.md)：更强的真实数据基线、考虑分组结构的不确定性以及集成方案。
+
+## 开发
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+代码采用 [MIT 许可证](LICENSE)，这不会改变外部数据或模型权重原有的许可证。本仓库不包含野生动物图像或外部来源的模型权重。
+
+科学基础：[Recognition in Terra Incognita](https://arxiv.org/abs/1807.04975) · [WILDS](https://wilds.stanford.edu/datasets/) · [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps) · [Camtrap DP](https://camtrap-dp.tdwg.org/).
