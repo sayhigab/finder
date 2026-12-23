@@ -2,8 +2,8 @@
   <img src="docs/assets/finder.svg" alt="Finder : une loupe sur une image de piège photographique" width="240" />
   <h1>Finder</h1>
   <p><a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.es.md">Español</a> · <strong>Français</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
-  <p><strong>Découvrez sur quoi repose réellement un modèle de vision.</strong></p>
-  <p>Audits locaux et reproductibles de l'apprentissage par raccourcis et des fuites de données dans les classificateurs d'images.</p>
+  <p><strong>Votre modèle de vision apprend-il les bons indices ?</strong></p>
+  <p>Finder audite les classificateurs d'images et leurs données grâce à des vérifications locales et reproductibles des raccourcis et des fuites de données.</p>
   <a href="LICENSE">Licence MIT</a> · <a href="docs/METHODOLOGY.md">Méthodologie</a> · <a href="experiments/REAL_PILOT.md">Étude pilote sur des images réelles</a> · <a href="CONTRIBUTING.md">Contribuer</a>
 </div>
 
@@ -13,7 +13,7 @@
 
 ## Pourquoi Finder ?
 
-Un classificateur peut reconnaître l'emplacement d'une caméra plutôt que l'animal présent dans l'image. Les bons résultats obtenus sur des sites connus peuvent disparaître lorsque le modèle découvre un nouveau site. Finder réunit, dans un seul flux de travail, les vérifications des partitions, les interventions appariées sur les images, les métriques par groupe et un rapport hors ligne.
+Un modèle entraîné à identifier des animaux peut reconnaître le décor plutôt que l'animal. Ses performances peuvent chuter si la caméra change de site. Finder vérifie le chevauchement des partitions, masque des régions d'une même image et compare les prédictions et les résultats par caméra. Le rapport se consulte hors ligne. Finder est un outil d'audit, pas un modèle d'identification d'espèces.
 
 ![Taux de bonnes classifications observés lors du benchmark synthétique contrôlé et de l'étude pilote sur des images réelles](docs/assets/benchmark.fr.svg)
 
@@ -94,7 +94,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-Chaque ligne représente une seule image étiquetée et une boîte englobante (coordonnées en pixels, borne supérieure exclue). Les groupes représentent les emplacements des caméras ; les séquences correspondent à des événements de capture indépendants. Utilisez un adaptateur Python local, importable et **de confiance**, dont la fonction renvoie l'étiquette prédite et un score de confiance.
+Chaque ligne représente une seule image étiquetée et une boîte englobante (coordonnées en pixels, borne supérieure exclue). Les groupes représentent les emplacements des caméras ; les séquences désignent des événements de capture déclarés, sans établir leur indépendance statistique. Utilisez un adaptateur Python local, importable et **de confiance**, dont la fonction renvoie l'étiquette prédite et un score de confiance.
 
 L'exemple ci-dessous définit le contrat de l'adaptateur ; il ne s'agit pas d'un modèle autonome. Remplacez le code d'exemple par l'inférence de votre propre modèle entraîné ; l'adaptateur doit être importable et de confiance.
 

@@ -2,8 +2,8 @@
   <img src="docs/assets/finder.svg" alt="Finder：相机陷阱图像上的放大镜" width="240" />
   <h1>Finder</h1>
   <p><a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <strong>简体中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
-  <p><strong>找出视觉模型究竟依赖什么。</strong></p>
-  <p>面向图像分类器的本地、可复现的捷径学习与数据泄漏审计工具。</p>
+  <p><strong>图像分类模型真的学到了该学的特征吗？</strong></p>
+  <p>Finder 是图像分类模型和数据集的审计工具，在本地进行可复现的检查，发现捷径学习和数据泄漏的迹象。</p>
   <a href="LICENSE">MIT 许可证</a> · <a href="docs/METHODOLOGY.md">方法论</a> · <a href="experiments/REAL_PILOT.md">真实数据试验</a> · <a href="CONTRIBUTING.md">参与贡献</a>
 </div>
 
@@ -13,7 +13,7 @@
 
 ## 为什么选择 Finder？
 
-分类器可能识别的是相机所在的位置，而不是画面中的动物。在熟悉地点取得的高分，可能在模型遇到新地点时消失。Finder 将数据集划分检查、配对图像干预、分组指标和离线报告整合到同一个工作流程中。
+用于识别动物的模型可能靠背景猜对答案，而不是真正识别动物。相机换个地点，准确率就可能下降。Finder 检查数据集划分是否重叠，遮挡同一张图像的不同区域并比较预测结果，同时按相机统计表现。报告可离线查看。Finder 是审计工具，而不是物种识别模型。
 
 ![受控合成基准测试和真实图像试验中观测到的准确率](docs/assets/benchmark.zh-CN.svg)
 
@@ -94,7 +94,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-每行表示一张带标签的图像和一个边界框（像素坐标，上界不包含在内）。组代表相机位置；序列代表独立的拍摄事件。使用**可信的**、可在本地导入的 Python 适配器，其函数返回预测标签与置信度。
+每行表示一张带标签的图像和一个边界框（像素坐标，上界不包含在内）。组代表相机位置；序列表示数据中记录的拍摄事件，并不保证统计独立性。使用**可信的**、可在本地导入的 Python 适配器，其函数返回预测标签与置信度。
 
 下方示例展示的是适配器接口，而不是独立模型。请将占位符替换为实际训练模型的推理代码；适配器必须可导入且可信。
 

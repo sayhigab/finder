@@ -2,8 +2,8 @@
   <img src="docs/assets/finder.svg" alt="Finder: fotokapan görüntüsü üzerinde bir büyüteç" width="240" />
   <h1>Finder</h1>
   <p><a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Türkçe</strong> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
-  <p><strong>Bir görsel modelin gerçekte hangi özelliklere dayandığını keşfedin.</strong></p>
-  <p>Görüntü sınıflandırıcıları için kestirme öğrenmeyi (shortcut learning) ve veri sızıntısını inceleyen yerel, tekrarlanabilir denetimler.</p>
+  <p><strong>Görüntü sınıflandırıcınız doğru özellikleri öğreniyor mu?</strong></p>
+  <p>Finder, görüntü sınıflandırıcılarını ve veri kümelerini yerel, tekrarlanabilir kontrollerle kestirme öğrenme ve veri sızıntısı açısından inceler.</p>
   <a href="LICENSE">MIT lisansı</a> · <a href="docs/METHODOLOGY.md">Metodoloji</a> · <a href="experiments/REAL_PILOT.md">Gerçek görüntülerle pilot çalışma</a> · <a href="CONTRIBUTING.md">Katkıda bulunun</a>
 </div>
 
@@ -13,7 +13,7 @@
 
 ## Neden Finder?
 
-Bir sınıflandırıcı, karedeki hayvan yerine kameranın konumunu tanıyabilir. Bilinen konumlardaki yüksek başarı, model yeni bir konumla karşılaştığında ortadan kalkabilir. Finder; veri bölümlerinin denetlenmesini, görüntüler üzerinde eşleştirilmiş müdahaleleri, grup bazında metrikleri ve çevrimdışı bir raporu tek bir iş akışında birleştirir.
+Hayvanları tanımak için eğitilen bir model, hayvanın kendisi yerine fotoğrafın arka planını tanıyarak doğru tahmin yapabilir. Kamera başka bir konuma taşındığında doğruluk düşebilir. Finder, veri bölümleri arasındaki örtüşmeyi kontrol eder, aynı görüntünün farklı bölgelerini maskeleyip tahminleri ve kamera bazındaki sonuçları karşılaştırır. Rapor çevrimdışı açılabilir. Finder bir denetim aracıdır, tür tanıma modeli değildir.
 
 ![Kontrollü sentetik karşılaştırma deneyinde ve gerçek görüntülerle pilot çalışmada gözlemlenen doğruluk](docs/assets/benchmark.tr.svg)
 
@@ -94,7 +94,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-Her satır, etiketlenmiş tek bir görüntüyü ve tek bir sınırlayıcı kutuyu temsil eder (piksel koordinatları, üst sınır hariç). Gruplar kamera konumlarını, diziler ise birbirinden bağımsız çekim olaylarını temsil eder. İşlevi etiket ve güven skoru döndüren, yerel ve içe aktarılabilir **güvenilir** bir Python adaptörü kullanın.
+Her satır, etiketlenmiş tek bir görüntüyü ve tek bir sınırlayıcı kutuyu temsil eder (piksel koordinatları, üst sınır hariç). Gruplar kamera konumlarını, diziler ise kaydedilmiş çekim olaylarını temsil eder; istatistiksel bağımsızlığı garanti etmez. İşlevi etiket ve güven skoru döndüren, yerel ve içe aktarılabilir **güvenilir** bir Python adaptörü kullanın.
 
 Aşağıdaki örnek, bağımsız bir model değil, adaptörün arayüz sözleşmesidir. Yer tutucuyu, gerçekten eğitilmiş modelinizin çıkarım işlemiyle değiştirin. Adaptör içe aktarılabilir ve güvenilir olmalıdır.
 

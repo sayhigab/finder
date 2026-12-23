@@ -2,8 +2,8 @@
   <img src="docs/assets/finder.svg" alt="Finder: una lupa sobre una imagen de una cámara trampa" width="240" />
   <h1>Finder</h1>
   <p><a href="README.md">English</a> · <a href="README.pt-BR.md">Português (BR)</a> · <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a></p>
-  <p><strong>Descubre en qué se apoya realmente un modelo de visión.</strong></p>
-  <p>Auditorías locales y reproducibles del aprendizaje por atajos y las fugas de datos en clasificadores de imágenes.</p>
+  <p><strong>¿Tu modelo de visión aprende lo que debería?</strong></p>
+  <p>Finder audita clasificadores de imágenes y sus datos mediante comprobaciones locales y reproducibles de aprendizaje por atajos y fugas de datos.</p>
   <a href="LICENSE">Licencia MIT</a> · <a href="docs/METHODOLOGY.md">Metodología</a> · <a href="experiments/REAL_PILOT.md">Estudio piloto con imágenes reales</a> · <a href="CONTRIBUTING.md">Contribuye</a>
 </div>
 
@@ -13,7 +13,7 @@
 
 ## ¿Por qué Finder?
 
-Un clasificador puede reconocer la ubicación de una cámara en lugar del animal que aparece en la imagen. Las puntuaciones altas obtenidas en ubicaciones conocidas pueden desaparecer cuando el modelo se enfrenta a una ubicación nueva. Finder integra las comprobaciones de las particiones, las intervenciones pareadas sobre las imágenes, las métricas por grupo y un informe sin conexión en un solo flujo de trabajo.
+Un modelo entrenado para identificar animales puede acertar porque reconoce el fondo de la foto, no al animal. Su precisión puede caer al cambiar de ubicación la cámara. Finder comprueba el solapamiento de las particiones, oculta regiones de una misma imagen y compara las predicciones y el rendimiento por cámara. Los resultados se pueden consultar sin conexión. Finder es una herramienta de auditoría, no un identificador de especies.
 
 ![Exactitud observada en la evaluación sintética controlada y en el estudio piloto con imágenes reales](docs/assets/benchmark.es.svg)
 
@@ -94,7 +94,7 @@ image,label,split,group,sequence,x0,y0,x1,y1
 images/frame.png,deer,test,camera-42,event-1,20,15,100,80
 ```
 
-Cada fila representa una única imagen etiquetada y un cuadro delimitador (coordenadas en píxeles, con límite superior exclusivo). Los grupos representan las ubicaciones de las cámaras; las secuencias representan eventos de captura independientes. Utiliza un adaptador Python local, importable y **de confianza**, cuya función devuelva la etiqueta y la confianza de la predicción.
+Cada fila representa una única imagen etiquetada y un cuadro delimitador (coordenadas en píxeles, con límite superior exclusivo). Los grupos representan las ubicaciones de las cámaras; las secuencias identifican eventos de captura declarados, sin demostrar independencia estadística. Utiliza un adaptador Python local, importable y **de confianza**, cuya función devuelva la etiqueta y la confianza de la predicción.
 
 El ejemplo de abajo define el contrato del adaptador; no es un modelo independiente. Sustituye el código de ejemplo por la inferencia de tu modelo entrenado real; el adaptador debe ser importable y de confianza.
 
