@@ -1,0 +1,216 @@
+{
+  "scope": "independent_wellington_known_transform_challenge",
+  "metadata_sha256": "fea4a44eba4132f99322407112e46b05b2d4d6ec765f2ac637977c184590528e",
+  "cohort_sha256": "839399cade9084ed922ba330d16f9bf12e119b09638e65ac1d1f38f6f996676c",
+  "ordered_source_sha256_digest": "dd344c16054ece2848061963248600256e72f1f1a811cf0c82d6e505994dad49",
+  "source_count": 48,
+  "query_count": 192,
+  "metadata_location_keys": 12,
+  "cross_partition_pairs": 9216,
+  "source_pixel_duplicates": 0,
+  "versions": {
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "methods": {
+    "dhash": {
+      "known_copy_matches": 55,
+      "known_copy_total": 192,
+      "known_copy_recall": 0.2864583333333333,
+      "candidate_count": 369,
+      "other_source_within_location": {
+        "hits": 47,
+        "pairs": 576
+      },
+      "other_source_across_location": {
+        "hits": 267,
+        "pairs": 8448
+      },
+      "by_transform": {
+        "half_jpeg25": {
+          "n": 48,
+          "found": 48,
+          "recall": 1.0
+        },
+        "crop60": {
+          "n": 48,
+          "found": 7,
+          "recall": 0.14583333333333334
+        },
+        "rotate30": {
+          "n": 48,
+          "found": 0,
+          "recall": 0.0
+        },
+        "crop50_rotate25_half_jpeg40": {
+          "n": 48,
+          "found": 0,
+          "recall": 0.0
+        }
+      },
+      "search": {
+        "algorithm": "dhash64_grayscale",
+        "threshold": 6,
+        "secondary_algorithm": null,
+        "ranking": "discovery_order",
+        "ranking_scope": "complete",
+        "max_comparisons": 100000,
+        "max_matches": 100000,
+        "comparisons": 3952,
+        "processed_samples": 240,
+        "search_complete": true,
+        "stop_reason": null,
+        "candidate_count": 369
+      }
+    },
+    "phash": {
+      "known_copy_matches": 48,
+      "known_copy_total": 192,
+      "known_copy_recall": 0.25,
+      "candidate_count": 58,
+      "other_source_within_location": {
+        "hits": 10,
+        "pairs": 576
+      },
+      "other_source_across_location": {
+        "hits": 0,
+        "pairs": 8448
+      },
+      "by_transform": {
+        "half_jpeg25": {
+          "n": 48,
+          "found": 48,
+          "recall": 1.0
+        },
+        "crop60": {
+          "n": 48,
+          "found": 0,
+          "recall": 0.0
+        },
+        "rotate30": {
+          "n": 48,
+          "found": 0,
+          "recall": 0.0
+        },
+        "crop50_rotate25_half_jpeg40": {
+          "n": 48,
+          "found": 0,
+          "recall": 0.0
+        }
+      },
+      "search": {
+        "algorithm": "phash64_grayscale",
+        "threshold": 6,
+        "secondary_algorithm": null,
+        "ranking": "discovery_order",
+        "ranking_scope": "complete",
+        "max_comparisons": 100000,
+        "max_matches": 100000,
+        "comparisons": 632,
+        "processed_samples": 240,
+        "search_complete": true,
+        "stop_reason": null,
+        "candidate_count": 58
+      }
+    },
+    "geometry": {
+      "known_copy_matches": 137,
+      "known_copy_total": 192,
+      "known_copy_recall": 0.7135416666666666,
+      "candidate_count": 736,
+      "other_source_within_location": {
+        "hits": 103,
+        "pairs": 576
+      },
+      "other_source_across_location": {
+        "hits": 496,
+        "pairs": 8448
+      },
+      "by_transform": {
+        "half_jpeg25": {
+          "n": 48,
+          "found": 48,
+          "recall": 1.0
+        },
+        "crop60": {
+          "n": 48,
+          "found": 31,
+          "recall": 0.6458333333333334
+        },
+        "rotate30": {
+          "n": 48,
+          "found": 48,
+          "recall": 1.0
+        },
+        "crop50_rotate25_half_jpeg40": {
+          "n": 48,
+          "found": 10,
+          "recall": 0.20833333333333334
+        }
+      },
+      "search": {
+        "algorithm": "sift_homography_v1",
+        "opencv_version": "4.14.0",
+        "parameters": {
+          "long_edge": 640,
+          "keypoint_limit": 256,
+          "ratio": 0.75,
+          "min_inliers": 8,
+          "min_inlier_fraction": 0.5,
+          "minimum_coverage": 0.01,
+          "reprojection_pixels": 3.0
+        },
+        "max_pairs": 100000,
+        "max_matches": 100000,
+        "total_cross_split_pairs": 9216,
+        "processed_pairs": 9216,
+        "featureless_pairs": 192,
+        "search_complete": true,
+        "stop_reason": null,
+        "images_without_descriptors": 4,
+        "ranking": "inliers_then_fraction",
+        "candidate_count": 736,
+        "limitations": [
+          "Shared planar regions are review candidates, not duplicate proof.",
+          "Static backgrounds, repeated structures and featureless images limit this method.",
+          "No global hash prefilter; incomplete runs do not rule out additional pairs."
+        ]
+      }
+    }
+  },
+  "provisional_review_selection_count": 12,
+  "limitations": [
+    "Other-source pairs are not confirmed visual negatives.",
+    "Transformations are generated from real new wildlife source images, not natural copy labels.",
+    "Sequence labels do not establish animals present in an individual image."
+  ],
+  "exact_pixel_overlap": {
+    "cross_partition_exact_pixel_pairs": 0,
+    "cross_partition_shared_pixel_hashes": 0
+  },
+  "provisional_visual_review": {
+    "scope": "assistant_visual_inspection_not_blinded_human_ground_truth",
+    "within_location": {
+      "distinct": 6
+    },
+    "across_location": {
+      "distinct": 5,
+      "uncertain": 1
+    },
+    "other_source_candidates_not_reviewed": 587
+  },
+  "post_outcome_footer_diagnostic": {
+    "within_location": {
+      "pairs": 6,
+      "majority_in_bottom_decile_both": 2,
+      "inliers": 230,
+      "inliers_bottom_decile_both": 70
+    },
+    "across_location": {
+      "pairs": 6,
+      "majority_in_bottom_decile_both": 6,
+      "inliers": 52,
+      "inliers_bottom_decile_both": 50
+    }
+  }
+}

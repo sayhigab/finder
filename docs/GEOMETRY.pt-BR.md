@@ -9,6 +9,8 @@ sem carregar modelo treinado e sem acessar a internet.
 
 A [regressão geométrica Copydays](../experiments/COPYDAYS_GEOMETRY_RESULTS.md) encontrou 167/229 cópias rotuladas, contra 8/229 pela união dos hashes no mesmo conjunto já estudado. Não é uma validação independente nem estima a precisão em armadilhas fotográficas.
 
+[Desafio independente Wellington](../experiments/WELLINGTON_GEOMETRY_RESULTS.md): a geometria encontrou 137/192 cópias com transformações conhecidas, contra 55/192 do dHash, mas retornou também 599 candidatas de outras imagens. Rodapés das câmeras confundiram a busca em uma pequena revisão provisória; não trate candidatas como duplicatas confirmadas.
+
 ## Instalação e execução
 
 Na pasta do Finder, com o ambiente virtual ativado:
