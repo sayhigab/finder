@@ -110,6 +110,11 @@ def main(argv=None):
             config.update({"predictor_backend":"onnx" if args.onnx_model else "torchscript" if args.torchscript_model else "torch_export",
                            "model_config_sha256":file_sha256(args.model_config)})
     if args.command=="scan-geometry":
+        from .geometric_duplicates import normalize_regions
+        try:
+            args.exclude_region=normalize_regions(args.exclude_region)
+        except ValueError as error:
+            p.error(str(error))
         config.update({"max_pairs":args.max_pairs,"max_matches":args.max_matches})
         if args.exclude_region:
             config["exclude_regions"]=args.exclude_region
