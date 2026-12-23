@@ -28,6 +28,11 @@ def main(argv=None):
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local Camtrap DP 1.0.2 metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
+    importer=subs.add_parser("import-camtrap-dp",help="Convert explicitly mapped local Camtrap DP images")
+    importer.add_argument("--package",required=True,type=Path)
+    importer.add_argument("--split-plan",required=True,type=Path)
+    importer.add_argument("--image-map",required=True,type=Path,help="Reviewed CSV: mediaID,image")
+    importer.add_argument("--image-root",required=True,type=Path,help="Root of trusted local images")
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
@@ -50,7 +55,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,wilds,camtrap,review):
+    for sub in (demo,run,scan,wilds,camtrap,importer,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -125,6 +130,15 @@ def main(argv=None):
             record["manifest_scope"]="Local package descriptor; separate metadata resource digests; no image bytes."
             (args.output/"camtrap_dp.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             print(f"Metadata preflight: {args.output/'camtrap_dp.json'}")
+            return
+        elif args.command=="import-camtrap-dp":
+            from .camtrap_import import import_camtrap_dp
+            result=import_camtrap_dp(args.package,args.split_plan,args.image_map,args.image_root,args.output,
+                                     expected_descriptor=record["manifest_sha256"])
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Package descriptor; output manifest and ordered image-byte digest recorded separately."
+            (args.output/"camtrap_import.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Private dataset: {args.output/'dataset'/'manifest.csv'}")
             return
         elif args.command=="scan":
             from .dataset_scan import scan_dataset,write_scan
