@@ -15,7 +15,9 @@ def scan_dataset(samples, *, method="dhash",threshold=6,rank_secondary=False,
 def write_scan(result,output):
     """Do not copy images or source paths into the queue or report."""
     output=Path(output)
-    output.mkdir(parents=True,exist_ok=False)
+    output.mkdir(parents=True,exist_ok=True)
+    if any((output/name).exists() for name in ('scan.json','review.csv')):
+        raise FileExistsError('Scan output already exists')
     (output/"scan.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     columns=["first_sample","second_sample","first_split","second_split",
              "hamming_distance","secondary_hamming_distance","decision","notes"]

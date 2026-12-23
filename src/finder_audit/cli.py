@@ -3,6 +3,8 @@ import importlib
 from pathlib import Path
 from .core import audit,load_manifest
 from .report import write_report
+from .provenance import record_run,stable_digest,file_sha256
+import inspect
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="finder-audit")
@@ -11,6 +13,7 @@ def main(argv=None):
     run=subs.add_parser("audit",help="Evaluate a manifest using a trusted Python predictor")
     run.add_argument("--manifest",required=True,type=Path)
     run.add_argument("--predictor",required=True,help="Trusted importable module:function")
+    run.add_argument("--model-artifact",type=Path,help="Optional local model file to hash for run provenance")
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
     scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
     scan.add_argument("--manifest",required=True,type=Path)
@@ -27,31 +30,42 @@ def main(argv=None):
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
     if args.output.exists(): p.error("Output already exists; choose a new directory")
-    if args.command=="demo":
-        from .demo import benchmark
-        args.output.mkdir(parents=True)
-        results=benchmark(args.output/"synthetic",args.seed)
-    elif args.command=="scan":
-        from .dataset_scan import scan_dataset,write_scan
-        if args.near_max_comparisons < 1 or args.near_max_matches < 1:
-            p.error("Near-duplicate budgets must be positive")
-        result=scan_dataset(load_manifest(args.manifest),method=args.near_method,
-            threshold=args.near_threshold,rank_secondary=args.near_rank_secondary,
-            max_comparisons=args.near_max_comparisons,max_matches=args.near_max_matches)
-        print(f"Dataset scan: {write_scan(result,args.output)}")
-        print(f"Manual review: {args.output/'review.csv'}")
-        return
-    else:
-        if args.near_max_comparisons < 1 or args.near_max_matches < 1:
-            p.error("Near-duplicate budgets must be positive")
+    if args.command!="demo" and (args.near_max_comparisons<1 or args.near_max_matches<1):
+        p.error("Near-duplicate budgets must be positive")
+    config={"command":args.command,"seed":args.seed}
+    if args.command!="demo":
+        config.update({"near_threshold":args.near_threshold,
+            "near_method":args.near_method,"near_rank_secondary":args.near_rank_secondary,
+            "near_max_comparisons":args.near_max_comparisons,"near_max_matches":args.near_max_matches})
+    if args.command=="audit":
         module,sep,function=args.predictor.partition(":")
         if not sep or not module or not function: p.error("Predictor must be module:function")
-        predict=getattr(importlib.import_module(module),function)
-        results={"custom_model":audit(load_manifest(args.manifest),predict,args.seed,
-            near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
-            near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,
-            near_method=args.near_method,near_rank_secondary=args.near_rank_secondary)}
-    write_report(results,args.output)
-    print(f"Report: {args.output/'report.html'}")
+        config.update({"near_duplicates":args.near_duplicates,
+                       "predictor_identifier_sha256":stable_digest(args.predictor)})
+    with record_run(args.output,config,manifest=getattr(args,"manifest",None),
+                    model_artifact=getattr(args,"model_artifact",None)) as record:
+        if args.command=="demo":
+            from .demo import benchmark
+            results=benchmark(args.output/"synthetic",args.seed)
+        elif args.command=="scan":
+            from .dataset_scan import scan_dataset,write_scan
+            result=scan_dataset(load_manifest(args.manifest),method=args.near_method,
+                threshold=args.near_threshold,rank_secondary=args.near_rank_secondary,
+                max_comparisons=args.near_max_comparisons,max_matches=args.near_max_matches)
+            print(f"Dataset scan: {write_scan(result,args.output)}")
+            print(f"Manual review: {args.output/'review.csv'}")
+            return
+        else:
+            predict=getattr(importlib.import_module(module),function)
+            try: source_file=inspect.getsourcefile(predict)
+            except TypeError: source_file=None
+            if source_file and Path(source_file).is_file():
+                record["predictor_source_sha256"]=file_sha256(source_file)
+            results={"custom_model":audit(load_manifest(args.manifest),predict,args.seed,
+                near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
+                near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,
+                near_method=args.near_method,near_rank_secondary=args.near_rank_secondary)}
+        write_report(results,args.output)
+        print(f"Report: {args.output/'report.html'}")
 
 if __name__=="__main__": main()
