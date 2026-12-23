@@ -77,6 +77,8 @@ After the demo, the included example adapter can audit its generated manifest us
 
 [Audit a local ONNX / torch.export or TorchScript model](docs/LOCAL_MODELS.md) — no custom Python adapter required.
 
+[Compare experiments in local MLflow](docs/MLFLOW.md).
+
 Create a UTF-8 CSV with paths relative to the manifest.
 
 ```csv

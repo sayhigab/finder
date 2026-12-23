@@ -79,6 +79,8 @@ Após a demonstração, o adaptador de exemplo incluído pode auditar o manifest
 
 [Audite um modelo local ONNX / torch.export ou TorchScript](docs/LOCAL_MODELS.pt-BR.md) — sem precisar programar um adaptador Python.
 
+[Compare experimentos no MLflow local](docs/MLFLOW.pt-BR.md).
+
 Crie um CSV em UTF-8 com caminhos relativos ao manifesto.
 
 ```csv

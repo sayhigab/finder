@@ -79,6 +79,8 @@ Start-Process .\runs\demo\report.html
 
 [Аудит локальної моделі ONNX / torch.export або TorchScript](docs/LOCAL_MODELS.md) (посібник англійською), без написання адаптера Python.
 
+[Порівняння експериментів у локальному MLflow](docs/MLFLOW.md) (посібник англійською).
+
 Створіть CSV-файл у кодуванні UTF-8 зі шляхами, заданими відносно файлу маніфесту.
 
 ```csv

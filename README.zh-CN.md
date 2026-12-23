@@ -79,6 +79,8 @@ Start-Process .\runs\demo\report.html
 
 [审计本地 ONNX / torch.export 或 TorchScript 模型](docs/LOCAL_MODELS.md)（英文指南），无需编写 Python 适配器。
 
+[使用本地 MLflow 比较实验](docs/MLFLOW.md)（英文指南）。
+
 创建 UTF-8 编码的 CSV 文件，图像路径相对于清单文件。
 
 ```csv

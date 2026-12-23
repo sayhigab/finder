@@ -79,6 +79,8 @@ Start-Process .\runs\demo\report.html
 
 [ローカルの ONNX / torch.export または TorchScript モデルを監査する](docs/LOCAL_MODELS.md)（英語ガイド）。Python アダプター不要。
 
+[ローカル MLflow で実験を比較](docs/MLFLOW.md)（英語ガイド）。
+
 マニフェストファイルからの相対パスを用いた UTF-8 の CSV を作成します。
 
 ```csv

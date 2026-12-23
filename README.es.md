@@ -79,6 +79,8 @@ Después de la demostración, el adaptador de ejemplo incluido puede auditar el 
 
 [Audita un modelo ONNX / torch.export o TorchScript local](docs/LOCAL_MODELS.md) (guía en inglés), sin escribir un adaptador Python.
 
+[Compara experimentos en MLflow local](docs/MLFLOW.md) (guía en inglés).
+
 Crea un CSV en UTF-8 con rutas relativas al manifiesto.
 
 ```csv

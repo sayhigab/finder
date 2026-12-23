@@ -79,6 +79,8 @@ Demodan sonra, beraberinde gelen örnek adaptör basit bir şekil kuralı kullan
 
 [Yerel ONNX / torch.export veya TorchScript modelini denetleyin](docs/LOCAL_MODELS.md) (İngilizce kılavuz); Python adaptörü yazmak gerekmez.
 
+[Yerel MLflow ile deneyleri karşılaştırın](docs/MLFLOW.md) (İngilizce kılavuz).
+
 Dosya yolları manifest dosyasına göre bağıl olacak şekilde UTF-8 kodlamalı bir CSV oluşturun.
 
 ```csv

@@ -79,6 +79,8 @@ Start-Process .\runs\demo\report.html
 
 [로컬 ONNX / torch.export 또는 TorchScript 모델 감사](docs/LOCAL_MODELS.md) (영어 안내서), Python 어댑터가 필요하지 않습니다.
 
+[로컬 MLflow에서 실험 비교](docs/MLFLOW.md) (영어 안내서).
+
 매니페스트 파일을 기준으로 한 상대 경로가 포함된 UTF-8 CSV를 만드세요.
 
 ```csv
