@@ -45,6 +45,7 @@ T = {
                      "O padrão CCT começa em zero. Uma convenção completa iniciada em um é informada separadamente; nenhum índice é alterado."),
     "footer": ("Finder · Local report. Consult the accompanying aggregate JSON for complete diagnostics and input fingerprints. Review aggregates before sharing.",
                "Finder · Relatório local. Consulte o JSON agregado correspondente para todos os diagnósticos e hashes de entrada. Revise os agregados antes de compartilhar."),
+    "scroll_hint": ("Swipe or scroll the table to see all columns.", "Deslize a tabela para ver todas as colunas."),
     "indicator": ("Indicator", "Indicador"), "count": ("Count", "Contagem"),
     "partition": ("Partition", "Partição"), "share": ("Share of records", "Fração dos registros"),
     "scope": ("Annotation scope", "Escopo da anotação"),
@@ -148,14 +149,19 @@ def render_metadata_report(report, command, locale="en"):
     def table(headers, rows):
         if not rows:
             return ""
-        return ('<div class="table-wrap" tabindex="0"><table><thead><tr>'+
+        wide=len(headers)>4
+        hint=f'<p class="mobile-hint">{t("scroll_hint")}</p>' if wide else ""
+        cls="table-wrap wide-table" if wide else "table-wrap"
+        return (hint+f'<div class="{cls}" tabindex="0"><table><thead><tr>'+
                 ''.join('<th scope="col">'+t(x)+'</th>' for x in headers)+
                 '</tr></thead><tbody>'+''.join('<tr><th scope="row">'+row[0]+'</th>'+
                 ''.join('<td>'+value+'</td>' for value in row[1:])+'</tr>' for row in rows)+
                 '</tbody></table></div>')
     def indicators(mapping,fields):
         return table(("indicator","count"),[(t(k),n(mapping[k],k.endswith("_fraction"))) for k in fields if k in mapping])
+    anchors=[]
     def section(key, body):
+        anchors.append(key)
         return f'<section class="model" id="{key}"><h2>{t(key)}</h2>{body}</section>'
     counts=report.get("counts",{})
     sections=[]
@@ -228,13 +234,14 @@ def render_metadata_report(report, command, locale="en"):
         detail+=f'<p>{t("ordinal_note")}</p>'+indicators(report["complete_sequence_ordinal_conventions"],("complete_zero_based","complete_one_based","complete_neither","not_comparable"))
     if detail: sections.append(section("details",detail))
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
-    extra="table{min-width:0}th,td{white-space:normal}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:75px;max-width:220px;height:13px;accent-color:#145e50}#support table{min-width:760px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
+    extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:760px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
+    nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
             '<title>Finder · '+t("title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
             '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("title")+'</h1><p>'+t("intro")+'</p></header>'
-            '<aside class="notice" role="note">'+t("limit")+'</aside>'+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
+            '<aside class="notice" role="note">'+t("limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 
 def write_metadata_report(report, command, output, locale="en"):
