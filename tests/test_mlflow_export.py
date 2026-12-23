@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from finder_audit.mlflow_export import prepare_export, export_mlflow, store_uri, _metrics
 from finder_audit.paired_control import matched_control
+from finder_audit.event_support import event_diagnostics
 from finder_audit.provenance import record_run
 
 
@@ -27,6 +28,8 @@ def sample_audit(root, command="audit", matched=False):
             "original":{"label":"a"}, "foreground_masked":{"label":"a"}}}]
         aggregate=matched_control(rows)
         audit[name]["matched_control"]={"all_test":aggregate,"group:PRIVATE_CAMERA_X":aggregate}
+        event=event_diagnostics([(rows[0],"PRIVATE_EVENT"),(rows[1],"PRIVATE_EVENT_TWO")])
+        audit[name]["event_support"]={"all_test":event,"group:PRIVATE_CAMERA_X":event}
     with record_run(root, {"command": command, "seed": 42, "private_unrecognized": "PRIVATE_CONFIG_Z"}):
         (root / "audit.json").write_text(json.dumps(audit), encoding="utf-8")
 
@@ -55,6 +58,11 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn(prefix+"fixed_score_contrast",metrics)
             self.assertNotIn(prefix+"bootstrap_low",metrics)
             self.assertNotIn("PRIVATE_",json.dumps(metrics))
+            event="all_test.event.original_accuracy."
+            self.assertEqual(metrics[event+"n_events"],2)
+            self.assertEqual(metrics[event+"interval_available"],0)
+            self.assertEqual(metrics["all_test.event.matched_control_contrast.equal_event_mean"],1)
+            self.assertNotIn(event+"bootstrap_low",metrics)
             audit=json.loads((root/"audit.json").read_text())["custom_model"]
             audit["matched_control"]["all_test"]["n"]=3
             with self.assertRaisesRegex(ValueError,"Invalid matched-control support"):
@@ -102,3 +110,4 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(runs[0].info.status, "FINISHED")
             self.assertEqual(runs[0].data.metrics["all_test.original.accuracy"], 0.5)
             self.assertEqual(runs[0].data.metrics["all_test.matched_control.accuracy_contrast"],1)
+            self.assertEqual(runs[0].data.metrics["all_test.event.original_accuracy.n_events"],2)

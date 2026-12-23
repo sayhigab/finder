@@ -72,6 +72,39 @@ def _matched_metrics(section, total, prefix):
     return out
 
 
+def _event_metrics(item, expected_n, prefix, *, low):
+    n, events, groups = (item[k] for k in ("n_images", "n_events", "n_groups"))
+    if (any(type(v) is not int for v in (n, events, groups))
+            or n != expected_n or not 0 <= groups <= events <= n
+            or (n > 0 and not groups)):
+        raise ValueError("Invalid capture-event support")
+    out = {prefix+"n_images": n, prefix+"n_events": events, prefix+"n_groups": groups}
+    for key, maximum in (("multi_image_events", events), ("mixed_label_events", events),
+                         ("max_images_per_event", n), ("single_event_groups", groups)):
+        value = item[key]
+        if type(value) is not int or not 0 <= value <= maximum:
+            raise ValueError("Invalid capture-event count")
+        if key == "max_images_per_event" and n and value < 1:
+            raise ValueError("Invalid largest capture-event support")
+        out[prefix+key] = value
+    for key in ("equal_event_mean", "equal_camera_event_mean"):
+        if n:
+            out[prefix+key] = _number(item[key], low, 1, key)
+        elif item[key] is not None:
+            raise ValueError("Zero-support event mean must be null")
+    interval = item["hierarchical_bootstrap_95"]
+    out[prefix+"interval_available"] = int(interval is not None)
+    if interval is not None:
+        if groups < 5 or not isinstance(interval, list) or len(interval) != 2:
+            raise ValueError("Invalid hierarchical interval")
+        lo, hi = (_number(x, low, 1, "hierarchical interval") for x in interval)
+        if lo > hi:
+            raise ValueError("Invalid hierarchical interval order")
+        out[prefix+"bootstrap_low"] = lo
+        out[prefix+"bootstrap_high"] = hi
+    return out
+
+
 def _metrics(result):
     metrics = {}
     sections = result["metrics"]
@@ -110,6 +143,14 @@ def _metrics(result):
         matched = result.get("matched_control", {}).get(group)
         if matched is not None:
             metrics.update(_matched_metrics(matched, section["original"]["n"], group+".matched_control."))
+        event = result.get("event_support", {}).get(group)
+        if event is not None:
+            if matched is None:
+                raise ValueError("Event diagnostics require matched-control support")
+            metrics.update(_event_metrics(event["original_accuracy"], section["original"]["n"],
+                                          group+".event.original_accuracy.", low=0))
+            metrics.update(_event_metrics(event["matched_control_contrast"], matched["n"],
+                                          group+".event.matched_control_contrast.", low=-1))
     return metrics
 
 
