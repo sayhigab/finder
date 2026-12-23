@@ -7,6 +7,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
+from .prediction import normalize_prediction,fixed_target_drop
 from PIL import Image
 
 @dataclass(frozen=True)
@@ -128,11 +129,7 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
     for i,s in enumerate(r for r in samples if r.split=="test"):
         preds={}
         for name,im in variants(image(s),s.box,seed+i).items():
-            label,confidence=predict(im)
-            confidence=float(confidence)
-            if not isinstance(label,str) or not label or not math.isfinite(confidence) or not 0<=confidence<=1:
-                raise ValueError("Predictor returned invalid label or confidence")
-            preds[name]={"label":label,"confidence":confidence}
+            preds[name]=normalize_prediction(predict(im))
         rows.append({"group":s.group,"label":s.label,"seen_group":s.group in training if training else None,"predictions":preds})
     groups={"all_test":rows,"declared_seen_groups":[r for r in rows if r["seen_group"] is True],
             "declared_unseen_groups":[r for r in rows if r["seen_group"] is False]}
@@ -150,6 +147,7 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
             m["accuracy_drop_vs_paired_original"]=original["accuracy"]-m["accuracy"]
             m["prediction_change_rate"]=sum(r["predictions"][name]["label"]!=r["predictions"]["original"]["label"] for r in paired)/len(paired)
             m["camera_cluster_summary"]=camera_accuracy(paired,name,seed)
+            m["fixed_true_class_score_drop"]=fixed_target_drop(paired,name)
             results[group][name]=m
     result = {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows}
     if near_duplicates:
