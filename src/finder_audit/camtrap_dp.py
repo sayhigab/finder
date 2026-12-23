@@ -139,10 +139,10 @@ def _split_plan(raw, deployments, media, observations):
             "cross_split_location_ids": sum(len(s)>1 for s in location.values()),
             "cross_split_camera_device_ids": sum(len(s)>1 for s in camera.values()),
             "cross_split_exact_media_references": sum(len(s)>1 for s in paths.values()),
-            "cross_split_reused_event_ids": sum(len(s)>1 for s in events.values())}
+            "cross_split_reused_event_ids": sum(len(s)>1 for s in events.values())}, plan
 
 
-def audit_camtrap_dp(package, splits=None):
+def _inspect_camtrap_dp(package, splits=None):
     package = Path(package).resolve()
     package_raw = _read(package)
     data = json.loads(package_raw)
@@ -227,7 +227,7 @@ def audit_camtrap_dp(package, splits=None):
         observation_types[kind]+=1
         boxes[_box(o)]+=1
     images=[(key,m) for key,m in media.items() if m["fileMediatype"].startswith("image/")]
-    candidates=0
+    candidates={}
     uncovered=0
     ambiguous_events=0
     for key,m in images:
@@ -243,13 +243,14 @@ def audit_camtrap_dp(package, splits=None):
                 and not event_types[m["deploymentID"],o["eventID"]] & {"human","vehicle"}
                 and periods[m["deploymentID"]][0]<=times[key]<=periods[m["deploymentID"]][1]
                 and _date(o["eventStart"],"observations")<=times[key]<=_date(o["eventEnd"],"observations")):
-            candidates+=1
+            candidates[key]=o
     plan=None
+    assignments=None
     if splits is not None:
         raw=_read(splits)
         sources["splits"]=_digest(raw)
-        plan=_split_plan(raw,deployments,media,observations)
-    return {"schema_version":1,"dataset_format":"Camtrap DP","profile_version":VERSION,
+        plan,assignments=_split_plan(raw,deployments,media,observations)
+    report={"schema_version":1,"dataset_format":"Camtrap DP","profile_version":VERSION,
             "scope":"local_metadata_preflight_only","source_sha256":sources,
             "counts":{"deployments":len(deployments),"media":len(media),"observations":len(observations),
                       "location_ids":len({d["locationID"] for d in deployments.values() if d["locationID"]}),
@@ -268,7 +269,7 @@ def audit_camtrap_dp(package, splits=None):
                                "without_media_observations":uncovered,
                                "multiple_media_observations":sum(len(linked[k])>1 for k,_ in images),
                                "multiple_linked_event_ids":ambiguous_events,
-                               "public_single_animal_box_event_candidates":candidates},
+                               "public_single_animal_box_event_candidates":len(candidates)},
             "split_plan":plan,
             "limitations":["Limited Camtrap DP preflight, not full schema or Frictionless validation.",
                 "No photos, media URLs or remote schemas accessed; no dimensions, exact pixels, inference or licenses verified.",
@@ -276,3 +277,10 @@ def audit_camtrap_dp(package, splits=None):
                 "Public flags and box coordinates alone do not authorize use or establish image quality.",
                 "Location and camera device IDs are separate; repeated IDs are review signals, not proof of leakage.",
                 "No split plan is inferred when none is provided."]}
+
+    return report, deployments, media, candidates, assignments
+
+
+def audit_camtrap_dp(package, splits=None):
+    """Return only aggregate metadata; never expose internal row mappings."""
+    return _inspect_camtrap_dp(package, splits)[0]
