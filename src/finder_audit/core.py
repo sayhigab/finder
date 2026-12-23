@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from .prediction import normalize_prediction,fixed_target_drop
 from .paired_control import matched_control
+from .event_support import event_diagnostics
 from PIL import Image
 
 @dataclass(frozen=True)
@@ -127,11 +128,14 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
     overlaps=leakage(samples)
     training={s.group for s in samples if s.split=="train"}
     rows=[]
+    event_keys={}
     for i,s in enumerate(r for r in samples if r.split=="test"):
         preds={}
         for name,im in variants(image(s),s.box,seed+i).items():
             preds[name]=normalize_prediction(predict(im))
-        rows.append({"group":s.group,"label":s.label,"seen_group":s.group in training if training else None,"predictions":preds})
+        row={"group":s.group,"label":s.label,"seen_group":s.group in training if training else None,"predictions":preds}
+        rows.append(row)
+        event_keys[id(row)]=s.sequence
     groups={"all_test":rows,"declared_seen_groups":[r for r in rows if r["seen_group"] is True],
             "declared_unseen_groups":[r for r in rows if r["seen_group"] is False]}
     groups.update({f"group:{g}":[r for r in rows if r["group"]==g] for g in sorted({r["group"] for r in rows})})
@@ -151,7 +155,9 @@ def audit(samples,predict,seed=42,*,near_duplicates=False,near_threshold=6,
             m["fixed_true_class_score_drop"]=fixed_target_drop(paired,name)
             results[group][name]=m
     result = {"schema_version":1,"seed":seed,"split_leakage":overlaps,"train_metadata_available":bool(training),"n_test":len(rows),"metrics":results,"rows":rows,
-              "matched_control": {name: matched_control(selected,seed) for name, selected in groups.items() if selected}}
+              "matched_control": {name: matched_control(selected,seed) for name, selected in groups.items() if selected},
+              "event_support": {name: event_diagnostics(((r,event_keys[id(r)]) for r in selected),seed)
+                                for name, selected in groups.items() if selected}}
     if near_duplicates:
         from .near_duplicates import perceptual_candidates
         result["near_duplicates"] = perceptual_candidates(samples, threshold=near_threshold,
