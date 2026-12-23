@@ -1,0 +1,30 @@
+# Independent Nkhotakota fixed-region challenge
+
+Specified before downloading cohort images or computing matches. Source:
+[Nkhotakota Camera Traps](https://lila.science/datasets/nkhotakota-camera-traps/),
+Appel et al. (2025), [Ecological Applications 35(6), e70096](https://doi.org/10.1002/eap.70096),
+CDLA permissive. The pinned June 2025 metadata archive is available from
+[the dataset host](https://lilawildlife.blob.core.windows.net/lila-wildlife/nkhotakota-camera-traps/nkhotakota_camera_traps.json.zip).
+Human images are excluded by the provider; additionally require all image
+annotations to be either yellow baboon alone or cape bushbuck alone.
+
+Select 12 metadata location keys, two sources of each class per location,
+using the same SHA-256 rank (seed 42) as Wellington. Within each location
+select four distinct calendar dates to avoid burst frames; no explicit
+sequence identifiers exist in this metadata, so dates are a conservative
+proxy, not verified independent capture events. Skip missing dates, invalid
+paths and unsuitable raster sizes. No replacement after inspecting images
+or matching outcomes. Require 48 unique decoded originals. Select only
+by metadata, not apparent overlay, scene similarity or detection result.
+
+Before scoring, inspect the contact sheet for footer layout. Retain all
+sources regardless of layout, including any without visible footer.
+Compare the exact previously specified rectangle (bottom 10%, normalized
+raw raster) to full image matching using unchanged default thresholds.
+Each query is a half-size JPEG quality 25 version of its source. This
+preserves relative footer position. All 2,304 cross-partition pairs must
+be processed in each mode. Report known-copy gains/losses, candidate
+workload by location-key stratum, coverage, and source/exact-pixel checks.
+Other-source pairs need not be genuine negatives. Do not infer population
+precision or change the default. No source images or raw location IDs
+will be published.
