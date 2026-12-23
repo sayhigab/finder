@@ -95,6 +95,8 @@ class ReportTests(unittest.TestCase):
             page=(out/"report.html").read_text(encoding="utf-8")
             self.assertIn("Demonstração sintética",page)
             self.assertIn("Atalho sintético conhecido",page)
+            audit_data=json.loads((out/"audit.json").read_text())
+            self.assertEqual(audit_data["raw_pixels"]["metrics"]["all_test"]["original"]["fixed_true_class_score_drop"]["n"],160)
             self.assertNotIn("Expandir resultados por câmera e classe",page)
             record=json.loads((out/"run.json").read_text())
             self.assertEqual(record["config"]["report_locale"],"pt-BR")

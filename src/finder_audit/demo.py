@@ -51,6 +51,6 @@ def benchmark(folder,seed=42):
         def predict(im):
             probs=model.predict_proba(feature(im).reshape(1,-1))[0]
             i=int(np.argmax(probs))
-            return str(model.classes_[i]),float(probs[i])
+            return str(model.classes_[i]),float(probs[i]),dict(zip(map(str,model.classes_),map(float,probs)))
         results[name]=audit(samples,predict,seed)
     return results
