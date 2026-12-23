@@ -118,7 +118,7 @@ Finder; grup ve dizi çakışmalarını, kodu çözülmüş piksel düzeyinde bi
 
 İsteğe bağlı: veri bölümleri arasındaki algısal benzerliği (64 bit fark karması) işaretlemek için denetim komutuna `--near-duplicates` ekleyin. Aday çiftler, özellikle sabit kamera arka planlarında incelenmelidir; sınır nedeniyle kesilen arama açıkça tamamlanmamış olarak belirtilir. [Metodolojiye](docs/METHODOLOGY.md) bakın.
 
-**Yalnızca veri kümesi denetimi:** `finder-audit scan` ile model olmadan veri bölümü çakışmalarını inceleyin ve manuel inceleme kuyruğu oluşturun. İsteğe bağlı ikincil pHash adayları silmeden sıralar. `finder-audit review` insan kararlarını, `finder-audit iwildcam` WILDS üst verilerini doğrular; her çalıştırma `run.json` içinde yerel kaynak bilgisi kaydeder. [Komutlar, kaynaklar ve sınırlamalar](docs/UPSTREAM_DESIGN.md) ile [ölçülen karma karşılaştırmasına](experiments/HASH_CHALLENGE.md) bakın. Yerel Camtrap DP 1.0.2 paketleri için [yalnızca üst veri ön denetimine](docs/CAMTRAP_DP.md) bakın.
+**Yalnızca veri kümesi denetimi:** `finder-audit scan` ile model olmadan veri bölümü çakışmalarını inceleyin ve manuel inceleme kuyruğu oluşturun. İsteğe bağlı ikincil pHash adayları silmeden sıralar. `finder-audit review` insan kararlarını, `finder-audit iwildcam` WILDS üst verilerini doğrular; her çalıştırma `run.json` içinde yerel kaynak bilgisi kaydeder. [Komutlar, kaynaklar ve sınırlamalar](docs/UPSTREAM_DESIGN.md) ile [ölçülen karma karşılaştırmasına](experiments/HASH_CHALLENGE.md) bakın. Yerel Camtrap DP 1.0.2 paketleri için [üst veri ön denetimine ve gözden geçirilmiş yerel görüntü içe aktarmaya](docs/CAMTRAP_DP.md) bakın.
 
 ## Kanıtlar ve mevcut durum
 

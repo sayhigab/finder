@@ -118,7 +118,7 @@ Finder 报告组与序列的重叠、解码后像素完全相同的重复图像�
 
 可选：在审计命令中添加 `--near-duplicates`，以标记不同数据划分之间的感知相似性（64 位差分哈希）。候选图像对需要人工复核，尤其是固定相机的背景；截断的搜索会明确标记为不完整。详见[方法论](docs/METHODOLOGY.md)。
 
-**仅数据集审计：**使用 `finder-audit scan` 无需模型即可检查划分重叠并生成手动复核队列。可选的第二个 pHash 信号可排序候选而不移除任何候选。`finder-audit review` 验证人工决定，`finder-audit iwildcam` 检查 WILDS 元数据，每次运行在 `run.json` 中记录本地来源信息。参见[命令、源代码归属与局限](docs/UPSTREAM_DESIGN.md)以及[哈希对比实测](experiments/HASH_CHALLENGE.md)。 对于本地 Camtrap DP 1.0.2 数据包，请参阅[仅元数据预检](docs/CAMTRAP_DP.md)。
+**仅数据集审计：**使用 `finder-audit scan` 无需模型即可检查划分重叠并生成手动复核队列。可选的第二个 pHash 信号可排序候选而不移除任何候选。`finder-audit review` 验证人工决定，`finder-audit iwildcam` 检查 WILDS 元数据，每次运行在 `run.json` 中记录本地来源信息。参见[命令、源代码归属与局限](docs/UPSTREAM_DESIGN.md)以及[哈希对比实测](experiments/HASH_CHALLENGE.md)。 对于本地 Camtrap DP 1.0.2 数据包，请参阅[元数据预检及经审核的本地图像导入](docs/CAMTRAP_DP.md)。
 
 ## 证据与进展
 
