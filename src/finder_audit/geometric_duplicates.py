@@ -6,6 +6,7 @@ image regions, not confirmed duplicates. No global-hash prefilter is used.
 from collections import Counter
 from dataclasses import dataclass
 from itertools import combinations
+import math
 from PIL import Image
 import numpy as np
 
@@ -21,6 +22,9 @@ MIN_INLIERS = 8
 MIN_INLIER_FRACTION = .5
 MIN_COVERAGE = .01
 REPROJECTION_PIXELS = 3.0
+MAX_REGIONS = 4
+MAX_REGION_AREA = .5
+SUPPORT_RADIUS_FACTOR = 8.0
 GEOMETRY_FIELDS = ("mutual_matches","inliers","inlier_fraction","first_coverage","second_coverage")
 
 
@@ -39,25 +43,85 @@ class Features:
     points: np.ndarray
     descriptors: np.ndarray | None
     size: tuple[int,int]
+    excluded_fraction: float = 0.0
+    boundary_keypoints_rejected: int = 0
 
 
-def features(path, cv2, detector):
+def normalize_regions(regions):
+    """Validate explicit normalized rectangles in the unrotated raster."""
+    regions=list(regions)
+    if len(regions)>MAX_REGIONS:
+        raise ValueError("At most four geometry exclusion rectangles are supported")
+    result=[]
+    for rectangle in regions:
+        if not isinstance(rectangle,(tuple,list)) or len(rectangle)!=4:
+            raise ValueError("Each exclusion needs x0,y0,x1,y1")
+        if any(type(v) not in (int,float) or not math.isfinite(v) for v in rectangle):
+            raise ValueError("Geometry exclusion coordinates must be finite numbers")
+        x0,y0,x1,y1=map(float,rectangle)
+        if not (0<=x0<x1<=1 and 0<=y0<y1<=1):
+            raise ValueError("Geometry exclusion needs ordered normalized coordinates in [0,1]")
+        result.append((x0,y0,x1,y1))
+    # Conservative additive cap: overlapping regions count separately.
+    if sum((x1-x0)*(y1-y0) for x0,y0,x1,y1 in result)>MAX_REGION_AREA+1e-12:
+        raise ValueError("Total declared exclusion rectangle area exceeds half the image")
+    return tuple(result)
+
+
+def _raster_regions(regions,size):
+    w,h=size
+    return [(math.floor(x0*w),math.floor(y0*h),math.ceil(x1*w),math.ceil(y1*h))
+            for x0,y0,x1,y1 in regions]
+
+
+def _safe_keypoint(keypoint,rectangles):
+    x,y=keypoint.pt
+    radius=SUPPORT_RADIUS_FACTOR*keypoint.size+2
+    # Conservative circular support around the descriptor center; not a
+    # mathematical guarantee for a multi-scale Gaussian pyramid.
+    for x0,y0,x1,y1 in rectangles:
+        dx=max(x0-x,0,x-x1)
+        dy=max(y0-y,0,y-y1)
+        if math.hypot(dx,dy)<=radius:
+            return False
+    return True
+
+
+def features(path, cv2, detector, regions=()):
     with Image.open(path) as im:
         if im.width*im.height>MAX_PIXELS:
             raise ValueError("Geometry scan image exceeds 40 million pixels")
         gray=im.convert("L")
+        # Remove excluded raw intensities before resampling. Do not modify
+        # the original image, manifest, or exact-pixel analysis.
+        for bounds in _raster_regions(regions,gray.size):
+            gray.paste(127,bounds)
         gray.thumbnail((LONG_EDGE,LONG_EDGE),Image.Resampling.LANCZOS)
         size=gray.size
+        rectangles=_raster_regions(regions,size)
+        mask=None
+        fraction=0.0
+        if rectangles:
+            mask=np.full((size[1],size[0]),255,dtype=np.uint8)
+            for x0,y0,x1,y1 in rectangles:
+                gray.paste(127,(x0,y0,x1,y1))
+                mask[y0:y1,x0:x1]=0
+            fraction=float(np.count_nonzero(mask==0)/mask.size)
         if min(size)<16:
-            return Features(np.empty((0,2),dtype=np.float32),None,size)
-        keypoints, descriptors=detector.detectAndCompute(np.asarray(gray),None)
+            return Features(np.empty((0,2),dtype=np.float32),None,size,fraction)
+        keypoints, descriptors=detector.detectAndCompute(np.asarray(gray),mask)
     if descriptors is None or len(keypoints)<2:
-        return Features(np.empty((0,2),dtype=np.float32),None,size)
-    # OpenCV may retain ties beyond nfeatures. Enforce the actual cap.
-    order=sorted(range(len(keypoints)),key=lambda i:(-keypoints[i].response,
+        return Features(np.empty((0,2),dtype=np.float32),None,size,fraction)
+    # Masking the keypoint center alone can admit descriptors containing
+    # synthetic mask edges. Discard nearby support conservatively too.
+    allowed=[i for i,k in enumerate(keypoints) if _safe_keypoint(k,rectangles)]
+    rejected=len(keypoints)-len(allowed)
+    if len(allowed)<2:
+        return Features(np.empty((0,2),dtype=np.float32),None,size,fraction,rejected)
+    order=sorted(allowed,key=lambda i:(-keypoints[i].response,
                     *keypoints[i].pt,keypoints[i].size,keypoints[i].angle,i))[:KEYPOINT_LIMIT]
     return Features(np.array([keypoints[i].pt for i in order],dtype=np.float32),
-                    np.ascontiguousarray(descriptors[order],dtype=np.float32),size)
+                    np.ascontiguousarray(descriptors[order],dtype=np.float32),size,fraction,rejected)
 
 
 def _ratio_matches(matcher, left, right):
@@ -110,8 +174,9 @@ def match_features(a,b,cv2,matcher):
             "first_coverage":cov_a,"second_coverage":cov_b}
 
 
-def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000):
+def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000, exclude_regions=()):
     """Enumerate cross-split pairs under explicit CPU/memory/output limits."""
+    regions=normalize_regions(exclude_regions)
     samples=list(samples)
     if len(samples)>MAX_SAMPLES:
         raise ValueError("Geometry scan is limited to 2,000 samples")
@@ -124,7 +189,7 @@ def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000):
     try:
         detector=cv2.SIFT_create(nfeatures=KEYPOINT_LIMIT)
         matcher=cv2.BFMatcher(cv2.NORM_L2)
-        representations=[features(s.path,cv2,detector) for s in samples]
+        representations=[features(s.path,cv2,detector,regions) for s in samples]
         split_counts=Counter(s.split for s in samples)
         total=sum(a*b for a,b in combinations(split_counts.values(),2))
         processed=featureless=0
@@ -150,7 +215,7 @@ def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000):
                                   "first_split":a.split,"second_split":b.split,**result})
         candidates.sort(key=lambda p:(-p["inliers"],-p["inlier_fraction"],
                                       p["first_sample"],p["second_sample"]))
-        return {"algorithm":ALGORITHM,"opencv_version":cv2.__version__,
+        result={"algorithm":ALGORITHM,"opencv_version":cv2.__version__,
                 "parameters":{"long_edge":LONG_EDGE,"keypoint_limit":KEYPOINT_LIMIT,
                     "ratio":RATIO,"min_inliers":MIN_INLIERS,"min_inlier_fraction":MIN_INLIER_FRACTION,
                     "minimum_coverage":MIN_COVERAGE,"reprojection_pixels":REPROJECTION_PIXELS},
@@ -163,5 +228,17 @@ def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000):
                 "limitations":["Shared planar regions are review candidates, not duplicate proof.",
                     "Static backgrounds, repeated structures and featureless images limit this method.",
                     "No global hash prefilter; incomplete runs do not rule out additional pairs."]}
+        if regions:
+            fractions=[f.excluded_fraction for f in representations]
+            result["exclusion"]={"scope":"same_rectangles_all_raw_rasters",
+                "rectangles":[list(r) for r in regions],
+                "max_resized_excluded_fraction":max(fractions,default=0.),
+                "min_resized_excluded_fraction":min(fractions,default=0.),
+                "boundary_keypoints_rejected":sum(f.boundary_keypoints_rejected for f in representations),
+                "support_radius_factor":SUPPORT_RADIUS_FACTOR,
+                "support_radius_padding_pixels":2,
+                "original_images_modified":False}
+            result["limitations"].append("Excluded regions remove potential evidence; compare against an unmasked scan.")
+        return result
     finally:
         cv2.setNumThreads(previous_threads)
