@@ -9,7 +9,7 @@ features, measured evidence and future work.
 - Equal-camera accuracy and guarded camera-cluster bootstrap intervals; matched same-area control contrasts with explicit shared image and score support; event-balanced means and guarded camera/event hierarchical intervals.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo. Responsive English/Portuguese report, summary mode and integrity-checked re-rendering without inference.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
-- Local run provenance, WILDS iWildCam metadata-only split audit and optional paired fixed-ground-truth-class score drops.
+- Local run provenance, WILDS iWildCam metadata-only split audit, Camtrap DP 1.0.2 local metadata preflight and optional paired fixed-ground-truth-class score drops.
 - Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Optional local MLflow export of verified aggregate audit metrics (no source artifacts or per-camera/class details).
 - Ten localized READMEs and synthetic benchmark graphics.
@@ -23,11 +23,12 @@ for supported behavior and limits.
 - [Locked evaluation](experiments/LOCKED_RESULTS.md): independent 400-image study; frozen MobileNetV3 reached 56% on new cameras, missing the predeclared 65% competence target. The held-out cohort must not be reused for tuning.
 - [Hash challenge](experiments/HASH_CHALLENGE.md): known transformations and a small, selected manual-review subset; this does not establish population precision or recall.
 - [Independent SWG study](experiments/SWG_RESULTS.md): 288 real images from 18 location groups. ResNet50 achieved 82.6% held-out accuracy (passing its predefined 65% target), MobileNetV3 84.7%; matched-mask sensitivity differs by model. Bounded duplicate review and pretraining uncertainty remain.
+- [Camtrap DP tagged example](experiments/CAMTRAP_DP_EXAMPLE.md): 423 image metadata records, 549 observations, 20 conservative box candidates; no photos accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and Camtrap DP input.
+- Evaluate duplicate candidates against independent labeled duplicate and non-duplicate pairs; explore optional FiftyOne visualization and a reviewed Camtrap DP-to-manifest conversion.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria
