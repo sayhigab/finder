@@ -23,7 +23,7 @@ MAX_INPUT = 16 * 1024**2
 
 TEXT = {
     "en": {
-        "title": "Candidate review", "private": "PRIVATE • contains image content",
+        "title": "Review similar image pairs", "private": "PRIVATE • contains image content",
         "intro": "Inspect both images. Similar backgrounds or camera overlays do not establish duplication.",
         "limited": "The search was incomplete. Unreturned pairs have not been ruled out.",
         "page": "Showing candidates {start}–{end} of {total}.",
@@ -38,18 +38,18 @@ TEXT = {
         "validation": "Validation", "test": "Test",
     },
     "pt-BR": {
-        "title": "Revisão de candidatas", "private": "PRIVADO • contém imagens",
-        "intro": "Compare as duas imagens. Fundos ou rodapés semelhantes não comprovam duplicação.",
+        "title": "Revisão de imagens semelhantes", "private": "PRIVADO • contém imagens",
+        "intro": "Compare cada par de imagens. Fundos ou rodapés semelhantes não confirmam que sejam duplicatas.",
         "limited": "A busca foi incompleta. Pares não retornados não foram descartados.",
-        "page": "Candidatas {start}–{end} de {total}.",
-        "empty": "Nenhuma candidata retornada nesta busca.",
+        "page": "Pares {start}–{end} de {total}.",
+        "empty": "Nenhum par semelhante encontrado nesta busca.",
         "sample": "Amostra", "download": "Baixar CSV completo de revisão",
-        "progress": "Revisadas", "save": "Baixe antes de sair. As mudanças não são salvas automaticamente.",
+        "progress": "Revisadas", "save": "Baixe o CSV antes de sair. Suas decisões não são salvas automaticamente.",
         "unreviewed": "Não revisada", "duplicate": "Duplicata", "distinct": "Distinta", "uncertain": "Incerta",
-        "caption": "Miniaturas mostram a orientação original, sem máscara. Consulte os originais se necessário.",
+        "caption": "As miniaturas mantêm a orientação original, sem ocultar partes da imagem. Consulte as fotos originais se tiver dúvidas.",
         "continue": "Para continuar em outra página, gere uma nova com o CSV baixado em --previous-review.",
         "noscript": "JavaScript desativado; use o CSV original.",
-        "measurement": "Medições", "candidate": "Candidata", "train": "Treino",
+        "measurement": "Medições", "candidate": "Par", "train": "Treino",
         "validation": "Validação", "test": "Teste",
     },
 }

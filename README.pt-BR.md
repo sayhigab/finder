@@ -13,7 +13,7 @@
 
 ## Por que usar o Finder?
 
-Uma IA treinada para identificar animais pode acertar por reconhecer o fundo da foto, e não o animal. Quando a câmera muda de local, a acurácia pode cair. O Finder verifica se há sobreposição entre os conjuntos de treino e teste, oculta regiões da mesma imagem para comparar as previsões e mede o desempenho por câmera. Os resultados aparecem em um relatório que funciona sem internet. O Finder é uma ferramenta de auditoria, não um identificador de espécies.
+Uma IA treinada para identificar animais pode acertar por reconhecer o fundo da foto, e não o animal. Quando a câmera muda de local, a acurácia pode cair. O Finder verifica se há sobreposição entre os conjuntos de treino, validação e teste, oculta regiões da mesma imagem para comparar as previsões e mede o desempenho por câmera. Os resultados aparecem em um relatório que funciona sem internet. O Finder é uma ferramenta de auditoria, não um identificador de espécies.
 
 ![Acurácia observada no benchmark sintético controlado e no piloto com imagens reais](docs/assets/benchmark.pt-BR.svg)
 

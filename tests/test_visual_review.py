@@ -46,7 +46,7 @@ class VisualReviewTests(unittest.TestCase):
         original = file_sha256(self.scan/"scan.json")
         output = self.page(more=("--locale","pt-BR","--limit","1","--offset","1"))
         html, data = self.payload(output)
-        self.assertIn("Candidatas 2–2 de 2",html)
+        self.assertIn("Pares 2–2 de 2",html)
         self.assertEqual(html.count('class="card"'),1)
         self.assertEqual(len(data["rows"]),2)
         self.assertNotIn("secret-",html)

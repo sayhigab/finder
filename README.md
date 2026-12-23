@@ -19,7 +19,7 @@ The synthetic experiment intentionally reverses background correlation on held-o
 
 **Study with 400 images:** the [locked downstream evaluation](experiments/LOCKED_RESULTS.md) measured 78% accuracy on familiar cameras and 56% on new cameras for frozen MobileNetV3, below the predeclared 65% held-out target. The raw-pixel baseline reached 72% and 56.5%. This negative result is fully reported; it does not establish causal shortcut learning or real-world efficacy.
 
-**SWG study (288 images, 18 location groups):** [locked results](experiments/SWG_RESULTS.md) reached 82.6% held-out accuracy with frozen ResNet50 and 84.7% with MobileNetV3. The foreground response differed by model; these are descriptive, not causal, results.
+**Independent SWG study (288 images, 18 location groups):** [locked results](experiments/SWG_RESULTS.md) reached 82.6% held-out accuracy with frozen ResNet50 and 84.7% with MobileNetV3. The foreground response differed by model; these are descriptive, not causal, results.
 
 ## Test Finder for yourself
 
