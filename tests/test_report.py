@@ -61,6 +61,9 @@ class ReportTests(unittest.TestCase):
             self.assertIn("100,0%",pt)
             self.assertIn("audit.json contém registros detalhados",pt)
             self.assertIn("Primeiro plano versus controle de mesma área",pt)
+            self.assertIn("Suporte por evento de captura",pt)
+            self.assertIn("2 / 2 / 2",pt)
+            self.assertIn("Menos de cinco câmeras",pt)
             self.assertIn("1 / 2",pt)
             self.assertEqual(json.loads((root/"pt/audit.json").read_text()),{model:r})
             self.assertEqual((root/"pt/audit.json").read_bytes(),(root/"en/audit.json").read_bytes())
@@ -93,10 +96,12 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);r=result(root)
             del r["matched_control"]
+            del r["event_support"]
             write_report({"custom_model":r},root/"report")
             html=(root/"report/report.html").read_text()
             self.assertIn("This audit predates the matched-control summary",html)
             self.assertNotIn("Matched / total",html)
+            self.assertIn("This audit predates the capture-event summary",html)
             self.assertEqual(json.loads((root/"report/audit.json").read_text()),{"custom_model":r})
 
     def test_cli_report_locale_and_provenance(self):

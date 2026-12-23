@@ -187,6 +187,41 @@ def _matched_table(result, t, locale):
     return "".join(out) + '</tbody></table></div></div>'
 
 
+def _event_table(result, t, locale):
+    title = t["event_title"]
+    out = [f'<div class="panel"><h3>{escape(title)}</h3>']
+    support = result.get("event_support")
+    if support is None:
+        return "".join(out) + f'<p class="muted">{escape(t["event_legacy"])}</p></div>'
+    headers = [t[k] for k in ("matched_subset", "event_metric", "event_images_events",
+               "event_burst", "event_mixed", "event_equal", "event_camera_equal", "event_interval")]
+    out.append(f'<p class="muted">{escape(t["event_intro"])}</p>'
+               f'<p class="mobile-hint">{escape(t["table_hint"])}</p>'
+               f'<div class="table-wrap matched-table" tabindex="0" role="region" aria-label="{escape(title)}">'
+               '<table><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+               + '</tr></thead><tbody>')
+    for group in AGGREGATES:
+        for key, name in (("original_accuracy", "event_original"),
+                          ("matched_control_contrast", "event_contrast")):
+            if group not in support or key not in support[group]:
+                continue
+            m = support[group][key]
+            fmt = _pct if key == "original_accuracy" else _pp
+            values = [t[name], f'{m["n_images"]} / {m["n_events"]} / {m["n_groups"]}',
+                      f'{m["multi_image_events"]} / {m["max_images_per_event"]}',
+                      f'{m["mixed_label_events"]} / {m["single_event_groups"]}']
+            values.extend(fmt(m[k], locale) if m[k] is not None else t["no_support"]
+                          for k in ("equal_event_mean", "equal_camera_event_mean"))
+            interval = m["hierarchical_bootstrap_95"]
+            reason = m.get("interval_unavailable_reason")
+            values.append(f'{fmt(interval[0],locale)} – {fmt(interval[1],locale)}'
+                          if interval is not None else t.get("event_reason_"+str(reason),t["no_support"]))
+            out.append(f'<tr><th scope="row">{escape(t[group])}</th>'
+                       + "".join(f'<td>{escape(value)}</td>' for value in values[:-1])
+                       + f'<td style="white-space:normal;min-width:120px">{escape(values[-1])}</td></tr>')
+    return "".join(out) + '</tbody></table></div></div>'
+
+
 def write_report(results, output, *, locale="en", summary_only=False, synthetic=False, include_json=True):
     """Write JSON unchanged, and an HTML report in English or Brazilian Portuguese.
 
@@ -224,6 +259,7 @@ def write_report(results, output, *, locale="en", summary_only=False, synthetic=
         parts.append(_leakage(result,t))
         parts.append(_cluster(result,t,locale))
         parts.append(_matched_table(result,t,locale))
+        parts.append(_event_table(result,t,locale))
         parts.append(f'<h3>{escape(t["paired"])}</h3><p class="muted">{escape(t["paired_intro"])}</p>'
                      f'<p class="muted">{escape(t["fixed_intro"])}</p>')
         for group in AGGREGATES:
