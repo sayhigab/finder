@@ -1,0 +1,198 @@
+"""Bounded metadata-only COCO Camera Traps preflight.
+
+No media are resolved, opened or downloaded. Annotation presence is not
+frame-level ground truth or verified image availability.
+"""
+import csv
+from collections import Counter, defaultdict
+import hashlib
+from io import StringIO
+import json
+from pathlib import Path, PurePosixPath, PureWindowsPath
+
+MAX_BYTES = 64 * 1024**2
+MAX_ROWS = 500_000
+SPLITS = ("train", "validation", "test")
+
+
+def _read(path):
+    with Path(path).open("rb") as f:
+        raw = f.read(MAX_BYTES+1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("CCT metadata exceeds 64 MiB limit")
+    return raw
+
+
+def _identity(value, *, optional=False):
+    # This limited profile accepts exact string identities, and legacy
+    # nonnegative integer identities. Never conflate number 1 with string "1".
+    if optional and value in (None, ""):
+        return None
+    if type(value) is str and value.strip() and value == value.strip():
+        return value
+    if type(value) is int and value >= 0:
+        return value
+    raise ValueError("CCT invalid identifier")
+
+
+def _unique(rows, table):
+    if not isinstance(rows, list) or len(rows) > MAX_ROWS:
+        raise ValueError(f"CCT {table}: invalid table or row limit exceeded")
+    result = {}
+    for row in rows:
+        if not isinstance(row, dict) or "id" not in row:
+            raise ValueError(f"CCT {table}: missing row identifier")
+        key = _identity(row["id"])
+        if key in result:
+            raise ValueError(f"CCT {table}: duplicate identifier")
+        result[key] = row
+    return result
+
+
+def _relative_reference(value):
+    if (type(value) is not str or not value.strip()
+            or value != value.strip() or "\\" in value):
+        raise ValueError("CCT invalid file reference")
+    posix, windows = PurePosixPath(value), PureWindowsPath(value)
+    if posix.is_absolute() or windows.is_absolute() or windows.drive or ":" in value or ".." in posix.parts:
+        raise ValueError("CCT file reference must be local relative path")
+    return value
+
+
+def _ordinal(value):
+    if value is None:
+        return None
+    if type(value) is not int or value < 0:
+        raise ValueError("CCT invalid frame ordinal/count")
+    return value
+
+
+def _plan(raw, images):
+    reader = csv.DictReader(StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    if reader.fieldnames != ["image_id", "split"]:
+        raise ValueError("CCT split plan requires image_id,split columns")
+    # CSV values are strings. Refuse ambiguous numeric/string renderings.
+    lookup = {str(k): k for k in images}
+    if len(lookup) != len(images):
+        raise ValueError("CCT ambiguous image identifiers in CSV plan")
+    assignments = {}
+    for n, row in enumerate(reader, 1):
+        if n > MAX_ROWS or None in row or any(v is None for v in row.values()):
+            raise ValueError("CCT invalid split plan row")
+        key, split = row["image_id"], row["split"]
+        if key not in lookup or lookup[key] in assignments or split not in SPLITS:
+            raise ValueError("CCT unknown/duplicate image or unsupported split")
+        assignments[lookup[key]] = split
+    if set(assignments) != set(images):
+        raise ValueError("CCT plan must assign every image record exactly once")
+    return assignments
+
+
+def audit_coco_camtrap(metadata, split_plan=None):
+    raw = _read(metadata)
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("CCT expected a JSON object")
+    images, annotations, categories = (_unique(data.get(t), t) for t in ("images", "annotations", "categories"))
+    if not images:
+        raise ValueError("CCT no image metadata")
+    for key, row in categories.items():
+        if type(key) is not int or type(row.get("name")) is not str or not row["name"].strip():
+            raise ValueError("CCT category requires nonnegative integer ID and name")
+    references = Counter()
+    sequences = defaultdict(list)
+    locations = {}
+    seq_ids = {}
+    for key, row in images.items():
+        references[_relative_reference(row.get("file_name"))] += 1
+        loc = _identity(row.get("location"), optional=True)
+        seq = _identity(row.get("seq_id"), optional=True)
+        locations[key], seq_ids[key] = loc, seq
+        frame, declared = (_ordinal(row.get(f)) for f in ("frame_num", "seq_num_frames"))
+        if seq is not None:
+            sequences[seq].append((key, loc, frame, declared))
+
+    labels = defaultdict(set)
+    annotation_scope = defaultdict(set)
+    flag_counts = Counter()
+    boxes = Counter()
+    for row in annotations.values():
+        img, cat = (_identity(row.get(f)) for f in ("image_id", "category_id"))
+        if img not in images or type(cat) is not int or cat not in categories:
+            raise ValueError("CCT missing image/category reference")
+        flag = row.get("sequence_level_annotation")
+        if flag is not None and type(flag) is not bool:
+            raise ValueError("CCT invalid sequence annotation flag")
+        level = "sequence" if flag is True else "image" if flag is False else "unspecified"
+        flag_counts[level] += 1
+        annotation_scope[img].add(level)
+        labels[img].add(cat)
+        absolute, relative = "bbox" in row, "bbox_relative" in row
+        boxes["both" if absolute and relative else "absolute" if absolute else "relative" if relative else "absent"] += 1
+
+    sequence_summary = Counter()
+    for rows in sequences.values():
+        loc = {r[1] for r in rows if r[1] is not None}
+        frames = [r[2] for r in rows if r[2] is not None]
+        declared = {r[3] for r in rows if r[3] is not None}
+        sequence_summary["multiple_locations"] += len(loc)>1
+        sequence_summary["incomplete_locations"] += any(r[1] is None for r in rows)
+        sequence_summary["missing_frame_ordinals"] += len(frames)!=len(rows)
+        sequence_summary["duplicate_frame_ordinals"] += len(frames)!=len(set(frames))
+        sequence_summary["missing_declared_counts"] += any(r[3] is None for r in rows)
+        sequence_summary["inconsistent_declared_counts"] += len(declared)>1
+        sequence_summary["declared_count_differs_from_records"] += len(declared)==1 and next(iter(declared))!=len(rows)
+        sequence_summary["out_of_range_ordinals"] += len(declared)==1 and any(f>=next(iter(declared)) for f in frames)
+    result = {
+        "schema_version": 1, "dataset_format": "COCO Camera Traps",
+        "scope": "local_metadata_preflight_only",
+        "source_sha256": {"metadata": hashlib.sha256(raw).hexdigest()},
+        "counts": {
+            "image_records": len(images), "annotation_records": len(annotations), "category_records": len(categories),
+            "locations": len({v for v in locations.values() if v is not None}),
+            "sequences": len(sequences),
+            "images_without_location": sum(v is None for v in locations.values()),
+            "images_without_sequence": sum(v is None for v in seq_ids.values()),
+            "repeated_file_references": sum(v>1 for v in references.values()),
+            "images_without_annotations": len(images)-len(labels),
+            "images_with_multiple_category_ids": sum(len(v)>1 for v in labels.values()),
+            "images_with_sequence_level_annotations": sum("sequence" in v for v in annotation_scope.values()),
+            "images_with_unspecified_annotation_scope": sum("unspecified" in v for v in annotation_scope.values()),
+        },
+        "annotation_scope_counts": dict(flag_counts), "box_field_presence": dict(boxes),
+        "sequence_diagnostics": dict(sequence_summary),
+        "split_plan": None,
+        "limitations": [
+            "Image records are not proof that corresponding files exist or may be accessed.",
+            "Sequence-level labels are not verified frame-level ground truth.",
+            "Box fields are counted, not geometrically validated; no boxes or labels inferred.",
+            "No image bytes, model, file references or external resources accessed.",
+            "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies.",
+        ],
+    }
+    if split_plan is not None:
+        plan_raw = _read(split_plan)
+        plan = _plan(plan_raw, images)
+        result["source_sha256"]["splits"] = hashlib.sha256(plan_raw).hexdigest()
+        loc_parts, seq_parts, ref_parts = (defaultdict(set) for _ in range(3))
+        split_counts = {s: Counter() for s in SPLITS}
+        for key, split in plan.items():
+            summary = split_counts[split]
+            summary["image_records"] += 1
+            summary["images_without_location"] += locations[key] is None
+            summary["images_without_sequence"] += seq_ids[key] is None
+            summary["images_with_sequence_level_annotations"] += "sequence" in annotation_scope.get(key, set())
+            for value, index in ((locations[key], loc_parts), (seq_ids[key], seq_parts),
+                                 (images[key]["file_name"], ref_parts)):
+                if value is not None:
+                    index[value].add(split)
+        crossing = {s for s, parts in seq_parts.items() if len(parts)>1}
+        result["split_plan"] = {
+            "assignment_scope": "image_records", "split_summary": {s: dict(v) for s,v in split_counts.items()},
+            "missing_splits": [s for s in SPLITS if not split_counts[s]],
+            "cross_split_location_ids": sum(len(v)>1 for v in loc_parts.values()),
+            "cross_split_sequence_ids": len(crossing),
+            "image_records_in_cross_split_sequences": sum(len(sequences[s]) for s in crossing),
+            "cross_split_exact_file_references": sum(len(v)>1 for v in ref_parts.values()),
+        }
+    return result

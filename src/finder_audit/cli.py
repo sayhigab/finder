@@ -34,6 +34,9 @@ def main(argv=None):
                           help="Explicit normalized rectangle applied to all geometry images; repeat up to four times")
     wilds=subs.add_parser("iwildcam",help="Audit official WILDS iWildCam metadata (no photos needed)")
     wilds.add_argument("--metadata",required=True,type=Path)
+    cct=subs.add_parser("coco-camtrap",help="Audit local COCO Camera Traps metadata and optional split")
+    cct.add_argument("--metadata",required=True,type=Path)
+    cct.add_argument("--split-plan",type=Path,help="Optional image_id,split CSV")
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local TDWG/GBIF Camtrap DP metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
@@ -74,7 +77,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,camtrap,importer,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,importer,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -143,7 +146,7 @@ def main(argv=None):
         if args.exclude_region:
             config["exclude_regions"]=args.exclude_region
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
-    if args.command=="camtrap-dp": config["split_plan_supplied"]=args.split_plan is not None
+    if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
         if args.command=="demo":
@@ -160,6 +163,16 @@ def main(argv=None):
             result=audit_iwildcam_metadata(args.metadata)
             (args.output/"iwildcam.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             print(f"Metadata audit: {args.output/'iwildcam.json'}")
+            return
+        elif args.command=="coco-camtrap":
+            from .coco_camtrap import audit_coco_camtrap
+            result=audit_coco_camtrap(args.metadata,args.split_plan)
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"]:
+                raise ValueError("CCT metadata changed during preflight")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Local CCT metadata; no image bytes"
+            (args.output/"coco_camtrap.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
             return
         elif args.command=="camtrap-dp":
             from .camtrap_dp import audit_camtrap_dp
