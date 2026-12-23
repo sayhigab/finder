@@ -122,6 +122,8 @@ Opcional: adicione `--near-duplicates` ao comando de auditoria para sinalizar si
 
 [Desafio independente Copydays](experiments/COPYDAYS_RESULTS.md): os hashes fixos perderam a maioria das cópias fortemente editadas (apenas 8/229 encontrados mesmo na união). Um scan completo não prova ausência de vazamento.
 
+[Revisão visual local](docs/VISUAL_REVIEW.pt-BR.md): compare as miniaturas e baixe o CSV completo de revisão. O HTML privado contém imagens.
+
 A [busca geométrica experimental](docs/GEOMETRY.pt-BR.md) procura regiões locais correspondentes sem pré-filtro de hashes.
 
 ## Evidências e status

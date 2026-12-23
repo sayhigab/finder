@@ -81,6 +81,8 @@ The separate [Nkhotakota challenge](../experiments/MALAWI_FOOTER_RESULTS.md) tes
 
 ## Review
 
+For side-by-side thumbnails and a downloadable full queue, use the [private visual review page](VISUAL_REVIEW.md).
+
 Fill in the `decision` column with `duplicate`, `distinct`, `uncertain`
 or `unreviewed`. Keep all rows and candidate fields unchanged. Then run:
 

@@ -79,6 +79,8 @@ O [desafio independente de Nkhotakota](../experiments/MALAWI_FOOTER_RESULTS.md),
 
 ## Revise as candidatas
 
+Para comparar miniaturas lado a lado e baixar a fila completa, use a [página de revisão visual privada](VISUAL_REVIEW.pt-BR.md).
+
 Edite a coluna `decision` para `duplicate` (duplicada), `distinct`
 (distinta), `uncertain` (incerta) ou `unreviewed` (não revisada). Não
 remova linhas nem altere os campos da candidata.

@@ -33,6 +33,7 @@ TEXT = {
         "unreviewed": "Not reviewed", "duplicate": "Duplicate", "distinct": "Distinct", "uncertain": "Uncertain",
         "caption": "Thumbnails show original raw orientation, not a masked rendering. Inspect originals if uncertain.",
         "continue": "To continue on another page, generate a new page with the downloaded CSV as --previous-review.",
+        "noscript": "JavaScript is disabled; use the original CSV instead.",
         "measurement": "Measurements", "candidate": "Candidate", "train": "Train",
         "validation": "Validation", "test": "Test",
     },
@@ -47,6 +48,7 @@ TEXT = {
         "unreviewed": "Não revisada", "duplicate": "Duplicata", "distinct": "Distinta", "uncertain": "Incerta",
         "caption": "Miniaturas mostram a orientação original, sem máscara. Consulte os originais se necessário.",
         "continue": "Para continuar em outra página, gere uma nova com o CSV baixado em --previous-review.",
+        "noscript": "JavaScript desativado; use o CSV original.",
         "measurement": "Medições", "candidate": "Candidata", "train": "Treino",
         "validation": "Validação", "test": "Teste",
     },
@@ -206,7 +208,8 @@ def _render(columns, rows, samples, start, limit, text, locale, complete):
         for field, val in zip(columns[4:-2], row[4:-2]):
             if val:
                 name = MEASUREMENT_PT.get(field, field) if locale == "pt-BR" else field.replace("_"," ").capitalize()
-                measure.append(f'<span>{escape(name)}: {escape(val)}</span>')
+                display = f"{float(val):.1%}" if field in ("inlier_fraction","first_coverage","second_coverage") else val
+                measure.append(f'<span>{escape(name)}: {escape(display)}</span>')
         options = "".join(f'<option value="{d}"{" selected" if row[-2]==d else ""}>{escape(text[d])}</option>'
                           for d in ("unreviewed","duplicate","distinct","uncertain"))
         cards.append(f'<section class="card"><h2>{text["candidate"]} {i+1}</h2><div class="pair">{"".join(figs)}</div>'
@@ -220,13 +223,13 @@ def _render(columns, rows, samples, start, limit, text, locale, complete):
     return (f'<!doctype html><html lang="{locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta http-equiv="Content-Security-Policy" content="{policy}"><title>{text["title"]} · Finder</title><style>{CSS}</style>'
             f'<main><header><div class="private">{text["private"]}</div><h1>{text["title"]}</h1><p>{text["intro"]}</p>'
-            f'{warning}<div class="toolbar"><button id="download">{text["download"]}</button><span>{text["progress"]}: <strong id="progress"></strong></span></div>'
+            f'<noscript><p>{text["noscript"]}</p></noscript>{warning}<div class="toolbar"><button id="download">{text["download"]}</button><span>{text["progress"]}: <strong id="progress"></strong></span></div>'
             f'<p class="muted">{text["save"]}</p></header><p>{message}</p><p class="muted">{text["caption"]}</p>'
             f'{"".join(cards)}<p>{text["continue"]}</p></main><script type="application/json" id="queue">{payload}</script><script>{SCRIPT}</script></html>')
 
 
 def write_visual_review(directory, manifest, output, *, locale="en", offset=0, limit=50, previous=None):
-    if locale not in TEXT or type(offset) is not int or offset < 0 or not 1 <= limit <= MAX_PAGE:
+    if locale not in TEXT or type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= MAX_PAGE:
         raise ValueError("Invalid review locale, offset or page size")
     record, scan, samples, scan_sha = _read_scan(directory, manifest)
     columns, rows = _rows(scan["near_duplicates"], samples, previous)
