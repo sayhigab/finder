@@ -139,6 +139,7 @@ class CamtrapDPTests(unittest.TestCase):
         r=audit_camtrap_dp(self.package)
         self.assertEqual(r["counts"]["media_outside_deployment"],1)
         self.assertEqual(r["counts"]["media_observations_outside_event"],1)
+        self.assertEqual(r["image_readiness"]["public_single_animal_box_event_candidates"],0)
 
     def test_cli_provenance_and_no_private_identifiers(self):
         out=self.root/"out"

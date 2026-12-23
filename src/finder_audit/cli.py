@@ -119,6 +119,8 @@ def main(argv=None):
         elif args.command=="camtrap-dp":
             from .camtrap_dp import audit_camtrap_dp
             result=audit_camtrap_dp(args.package,args.split_plan)
+            if record["manifest_sha256"]!=result["source_sha256"]["datapackage"]:
+                raise ValueError("Package descriptor changed during preflight")
             record["metadata_source_sha256"]=result["source_sha256"]
             record["manifest_scope"]="Local package descriptor; separate metadata resource digests; no image bytes."
             (args.output/"camtrap_dp.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

@@ -240,7 +240,9 @@ def audit_camtrap_dp(package, splits=None):
         o=rows[0]
         if (o["observationType"]=="animal" and o["scientificName"] and o["eventID"]
                 and _box(o)=="valid" and len(event_deployments[o["eventID"]])==1
-                and not event_types[m["deploymentID"],o["eventID"]] & {"human","vehicle"}):
+                and not event_types[m["deploymentID"],o["eventID"]] & {"human","vehicle"}
+                and periods[m["deploymentID"]][0]<=times[key]<=periods[m["deploymentID"]][1]
+                and _date(o["eventStart"],"observations")<=times[key]<=_date(o["eventEnd"],"observations")):
             candidates+=1
     plan=None
     if splits is not None:
