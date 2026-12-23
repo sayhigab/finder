@@ -24,7 +24,7 @@ Download only those 12 public animal-category paths. Verify byte limit,
 actual decoded dimensions, single-frame JPEG/PNG, orientation, and the
 declared box. Record unsupported formats (including MPO) separately; do
 not transcode them or silently substitute a different image. Visually review
-only supported local photos and their annotated boxes in private; reject
+supported local photos and their annotated boxes in private; reject
 ambiguous, non-animal or human-containing photos. The review is provisional
 AI-assisted review, not an independent identification. Use the importer only
 on the reviewed compatible subset, with no changes to the source metadata.
@@ -44,3 +44,10 @@ no identifiers or values changed. Original SHA-256
 `19210bf1daccdfa3b3378d58b2df823e6a3acc291fe037490ec58fb6d66dc055`;
 compact SHA-256
 `e696d22489db6a17c7b8e22117872d8cf61631f393266dff90b093359c5b20d9`.
+
+
+Selection lock (before image download): SHA-256
+`969d129de6decf4d1c928b680ea1009916b3da536932039958583dbd8e137439`,
+12 rows. For a negative format test only, an unsupported MPO's primary
+frame may also be inspected privately if dimensions and geometry match.
+The original MPO remains unsupported and cannot enter the positive run.

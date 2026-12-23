@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 from swg_selection import ARCHIVE_SHA256, COHORT_SHA256, MEMBER, LABELS, select, selection_digest
 from swg_materialize import fetch_bytes
 
+SUBSET_SHA = "969d129de6decf4d1c928b680ea1009916b3da536932039958583dbd8e137439"
 COMPACT_SHA = "e696d22489db6a17c7b8e22117872d8cf61631f393266dff90b093359c5b20d9"
 
 
@@ -40,7 +41,7 @@ def prepare(archive, out):
         for group in groups:
             for label in sorted(LABELS.values()):
                 picked.append(next(r for r in original if r["role"]==role and r["group"]==group and r["label"]==label))
-    if len(picked)!=12 or len({r["sequence"] for r in picked})!=12:
+    if len(picked)!=12 or len({r["sequence"] for r in picked})!=12 or selection_digest(picked)!=SUBSET_SHA:
         raise ValueError("Unexpected subset")
     selection={"selection_sha256":selection_digest(picked),"rows":picked}
     (out/"metadata.json").write_bytes(compact)
@@ -56,7 +57,7 @@ def prepare(archive, out):
 def download(out):
     selection=json.loads((out/"fixed-selection.json").read_text())
     rows=selection["rows"]
-    if selection_digest(rows)!=selection["selection_sha256"] or len(rows)!=12:
+    if selection_digest(rows)!=SUBSET_SHA or selection["selection_sha256"]!=SUBSET_SHA or len(rows)!=12:
         raise ValueError("Private selection digest mismatch")
     local=out/"local";local.mkdir(exist_ok=False)
     def one(pair):
@@ -65,9 +66,9 @@ def download(out):
             raw=fetch_bytes(row["file_name"])
             with Image.open(BytesIO(raw)) as im:
                 fmt=im.format
-                if fmt not in ("JPEG","PNG"):
+                if fmt not in ("JPEG","PNG","MPO"):
                     return {"index":i,"state":"unsupported_format","format":fmt}
-                if im.n_frames!=1 or im.getexif().get(274,1)!=1:
+                if fmt!="MPO" and (getattr(im,"n_frames",1)!=1 or im.getexif().get(274,1)!=1):
                     return {"index":i,"state":"unsupported_orientation_or_frames","format":fmt}
                 if im.size!=(row["width"],row["height"]):
                     return {"index":i,"state":"dimension_mismatch","format":fmt}
@@ -79,9 +80,10 @@ def download(out):
                 sx,sy=thumb.width/im.width,thumb.height/im.height
                 ImageDraw.Draw(thumb).rectangle((float(x)*sx,float(y)*sy,float(x+w)*sx,float(y+h)*sy),outline="yellow",width=3)
                 thumb.save(out/f"review-{i:02d}.png")
-            name=f"sample-{i:02d}.jpg" if fmt=="JPEG" else f"sample-{i:02d}.png"
+            name=f"sample-{i:02d}.png" if fmt=="PNG" else f"sample-{i:02d}.jpg"
             (local/name).write_bytes(raw)
-            return {"index":i,"state":"review_pending","format":fmt,"name":name,"sha256":hashlib.sha256(raw).hexdigest()}
+            return {"index":i,"state":"unsupported_format" if fmt=="MPO" else "review_pending",
+                    "format":fmt,"name":name,"sha256":hashlib.sha256(raw).hexdigest()}
         except HTTPError as e:
             return {"index":i,"state":f"http_{e.code}"}
         except (OSError,ValueError) as e:
@@ -89,14 +91,14 @@ def download(out):
     with ThreadPoolExecutor(max_workers=4) as pool:
         outcomes=list(pool.map(one,enumerate(rows,1)))
     (out/"download-private.json").write_text(json.dumps(outcomes,indent=2))
-    pending=[r for r in outcomes if r["state"]=="review_pending"]
+    pending=[r for r in outcomes if "name" in r]
     if pending:
         sheet=Image.new("RGB",(900,300*math.ceil(len(pending)/2)),"#202020")
         draw=ImageDraw.Draw(sheet)
         for j,r in enumerate(pending):
             crop=Image.open(out/f"review-{r['index']:02d}.png")
             x,y=(j%2)*450,(j//2)*300
-            draw.text((x+6,y+5),f"{r['index']:02d}: {rows[r['index']-1]['label']}",fill="white")
+            draw.text((x+6,y+5),f"{r['index']:02d}: {rows[r['index']-1]['label']} ({r['format']})",fill="white")
             sheet.paste(crop,(x+6,y+24))
         sheet.save(out/"review-private.png")
     # Unsupported source files are retained separately only for the explicit
