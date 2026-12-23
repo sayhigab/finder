@@ -2,6 +2,8 @@ import copy
 import importlib.util
 from pathlib import Path
 import random
+import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -61,6 +63,16 @@ class WellingtonTests(unittest.TestCase):
         self.assertGreater(cases["rotate30"][0].width,100)
         self.assertEqual(cases["crop50_rotate25_half_jpeg40"][1]["quality"],40)
         self.assertEqual(im.size,(100,80))
+
+    def test_exact_pixel_overlap_counts_all_pairs(self):
+        with tempfile.TemporaryDirectory() as root:
+            path=Path(root)/"same.png"
+            other=Path(root)/"different.png"
+            Image.new("RGB",(10,10),"black").save(path)
+            Image.new("RGB",(10,10),"red").save(other)
+            a,b=SimpleNamespace(path=path),SimpleNamespace(path=other)
+            self.assertEqual(w.exact_pixel_overlap([a,a],[a,b]),
+                             {"cross_partition_exact_pixel_pairs":2,"cross_partition_shared_pixel_hashes":1})
 
     def test_other_source_stratification(self):
         refs=[Sample(Path("a"),"source","train","same","a",(0,0,10,10)),
