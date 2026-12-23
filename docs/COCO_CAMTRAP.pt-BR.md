@@ -52,3 +52,27 @@ o Finder verificou 112.221 registros de metadados sem baixar o acervo
 de 72 GB de fotos. A divisão ilustrativa por ID individual repartiu
 15.703 sequências, afetando 103.436 registros. Mantenha os CSVs da
 divisão e metadados originais privados.
+
+## Interprete a cobertura de classes sem inflar a amostra
+
+O campo `annotation_support` separa todos os rótulos declarados dos
+rótulos explicitamente por imagem, por sequência e de escopo não
+especificado. Conta pares distintos de categoria com registro de
+imagem, sequência ou local. Mostra mínimo, mediana e máximo de unidades
+por categoria, quantas categorias não têm unidade conhecida e quantas
+aparecem em apenas uma unidade. IDs ausentes não viram uma unidade
+compartilhada. Não exporta nomes ou contagens por categoria. São
+contagens de suporte declarado, não tamanhos de amostra independente.
+
+Ao fornecer um plano, `split_coverage` mostra quantas categorias de
+cada escopo não aparecem no treino do mesmo escopo. O Finder não
+inventa observações nem garante uma divisão equilibrada. Diferenças
+entre conjuntos de categorias declaradas por sequência nos registros
+rotulados são alertas para revisão, não erros confirmados.
+
+`complete_sequence_ordinal_conventions` diferencia sequências completas
+com índices iniciados em zero, iniciados em um, outras convenções e
+sequências não comparáveis. A checagem original baseada em zero
+continua estrita, nenhum índice é alterado. O
+[experimento com Snapshot Karoo](../experiments/KAROO_SEQUENCE_RESULTS.md)
+mostra a importância dessa distinção e da cobertura por evento.

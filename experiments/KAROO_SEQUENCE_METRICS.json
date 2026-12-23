@@ -1,0 +1,975 @@
+{
+  "archive_sha256": "92d684be665d883182d3781bb8b3fee36165500acb988b9197dddd8f1fca1858",
+  "preflight": {
+    "schema_version": 1,
+    "dataset_format": "COCO Camera Traps",
+    "scope": "local_metadata_preflight_only",
+    "source_sha256": {
+      "metadata": "7984674fa8d66e09ce4309968f2a79065b330a46de1f3974add9963cd49dbc17"
+    },
+    "counts": {
+      "image_records": 38293,
+      "annotation_records": 38320,
+      "category_records": 38,
+      "locations": 15,
+      "sequences": 14889,
+      "images_without_location": 0,
+      "images_without_sequence": 0,
+      "repeated_file_references": 0,
+      "images_without_annotations": 0,
+      "images_with_multiple_category_ids": 27,
+      "images_with_sequence_level_annotations": 38293,
+      "images_with_unspecified_annotation_scope": 0
+    },
+    "annotation_scope_counts": {
+      "sequence": 38320
+    },
+    "box_field_presence": {
+      "absent": 38320
+    },
+    "sequence_diagnostics": {
+      "multiple_locations": 0,
+      "incomplete_locations": 0,
+      "missing_frame_ordinals": 0,
+      "duplicate_frame_ordinals": 0,
+      "missing_declared_counts": 0,
+      "inconsistent_declared_counts": 0,
+      "declared_count_differs_from_records": 0,
+      "out_of_range_ordinals": 14889
+    },
+    "complete_sequence_ordinal_conventions": {
+      "complete_zero_based": 0,
+      "complete_one_based": 14889,
+      "complete_neither": 0,
+      "not_comparable": 0
+    },
+    "split_plan": null,
+    "limitations": [
+      "Image records are not proof that corresponding files exist or may be accessed.",
+      "Sequence-level labels are not verified frame-level ground truth.",
+      "Box fields are counted, not geometrically validated; no boxes or labels inferred.",
+      "No image bytes or model accessed; file references and external resources never dereferenced.",
+      "Location and sequence IDs are declared metadata only; missing IDs can hide dependencies."
+    ],
+    "annotation_support": {
+      "support_by_annotation_scope": {
+        "all_declared": {
+          "categories": 38,
+          "annotated_image_records": 38293,
+          "image_record_support": {
+            "category_unit_pairs": 38320,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 4,
+            "min_units_per_category": 1,
+            "median_units_per_category": 13.5,
+            "max_units_per_category": 31792
+          },
+          "declared_sequence_support": {
+            "category_unit_pairs": 14900,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 8,
+            "min_units_per_category": 1,
+            "median_units_per_category": 8.0,
+            "max_units_per_category": 12306
+          },
+          "declared_location_support": {
+            "category_unit_pairs": 221,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 9,
+            "min_units_per_category": 1,
+            "median_units_per_category": 4.0,
+            "max_units_per_category": 15
+          }
+        },
+        "image": {
+          "categories": 0,
+          "annotated_image_records": 0,
+          "image_record_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          },
+          "declared_sequence_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          },
+          "declared_location_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          }
+        },
+        "sequence": {
+          "categories": 38,
+          "annotated_image_records": 38293,
+          "image_record_support": {
+            "category_unit_pairs": 38320,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 4,
+            "min_units_per_category": 1,
+            "median_units_per_category": 13.5,
+            "max_units_per_category": 31792
+          },
+          "declared_sequence_support": {
+            "category_unit_pairs": 14900,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 8,
+            "min_units_per_category": 1,
+            "median_units_per_category": 8.0,
+            "max_units_per_category": 12306
+          },
+          "declared_location_support": {
+            "category_unit_pairs": 221,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 9,
+            "min_units_per_category": 1,
+            "median_units_per_category": 4.0,
+            "max_units_per_category": 15
+          }
+        },
+        "unspecified": {
+          "categories": 0,
+          "annotated_image_records": 0,
+          "image_record_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          },
+          "declared_sequence_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          },
+          "declared_location_support": {
+            "category_unit_pairs": 0,
+            "categories_without_known_unit": 0,
+            "categories_with_one_unit": 0,
+            "min_units_per_category": null,
+            "median_units_per_category": null,
+            "max_units_per_category": null
+          }
+        }
+      },
+      "records_with_sequence_labels_but_no_sequence_id": 0,
+      "sequences_with_explicit_sequence_labels": 14889,
+      "sequences_with_sequence_labels_on_multiple_records": 11703,
+      "sequences_with_different_sequence_label_sets_across_labeled_records": 0,
+      "split_coverage": null
+    }
+  },
+  "assignments": {
+    "sequence": {
+      "key_counts": {
+        "train": 8933,
+        "validation": 2977,
+        "test": 2979
+      },
+      "source_sha256": {
+        "metadata": "7984674fa8d66e09ce4309968f2a79065b330a46de1f3974add9963cd49dbc17",
+        "splits": "af259a564400428520a8f796a67480389a56facb6883135b7b1b4a41611b665f"
+      },
+      "split_plan": {
+        "assignment_scope": "image_records",
+        "split_summary": {
+          "train": {
+            "image_records": 23007,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 23007
+          },
+          "validation": {
+            "image_records": 7629,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 7629
+          },
+          "test": {
+            "image_records": 7657,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 7657
+          }
+        },
+        "missing_splits": [],
+        "cross_split_location_ids": 15,
+        "cross_split_sequence_ids": 0,
+        "image_records_in_cross_split_sequences": 0,
+        "cross_split_exact_file_references": 0
+      },
+      "coverage": {
+        "all_declared": {
+          "train": {
+            "categories": 34,
+            "annotated_image_records": 23007,
+            "image_record_support": {
+              "category_unit_pairs": 23026,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 4,
+              "min_units_per_category": 1,
+              "median_units_per_category": 18.5,
+              "max_units_per_category": 19145
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 8940,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 7.5,
+              "max_units_per_category": 7399
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 189,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.0,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 26,
+            "annotated_image_records": 7629,
+            "image_record_support": {
+              "category_unit_pairs": 7633,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 2,
+              "min_units_per_category": 1,
+              "median_units_per_category": 16.5,
+              "max_units_per_category": 6319
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 2979,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 6.5,
+              "max_units_per_category": 2457
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 132,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 8,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.0,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 2
+          },
+          "test": {
+            "categories": 25,
+            "annotated_image_records": 7657,
+            "image_record_support": {
+              "category_unit_pairs": 7661,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 2,
+              "min_units_per_category": 1,
+              "median_units_per_category": 27,
+              "max_units_per_category": 6328
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 2981,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 4,
+              "min_units_per_category": 1,
+              "median_units_per_category": 10,
+              "max_units_per_category": 2450
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 138,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 5,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 2
+          }
+        },
+        "image": {
+          "train": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "test": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        },
+        "sequence": {
+          "train": {
+            "categories": 34,
+            "annotated_image_records": 23007,
+            "image_record_support": {
+              "category_unit_pairs": 23026,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 4,
+              "min_units_per_category": 1,
+              "median_units_per_category": 18.5,
+              "max_units_per_category": 19145
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 8940,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 7.5,
+              "max_units_per_category": 7399
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 189,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.0,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 26,
+            "annotated_image_records": 7629,
+            "image_record_support": {
+              "category_unit_pairs": 7633,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 2,
+              "min_units_per_category": 1,
+              "median_units_per_category": 16.5,
+              "max_units_per_category": 6319
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 2979,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 6.5,
+              "max_units_per_category": 2457
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 132,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 8,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.0,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 2
+          },
+          "test": {
+            "categories": 25,
+            "annotated_image_records": 7657,
+            "image_record_support": {
+              "category_unit_pairs": 7661,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 2,
+              "min_units_per_category": 1,
+              "median_units_per_category": 27,
+              "max_units_per_category": 6328
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 2981,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 4,
+              "min_units_per_category": 1,
+              "median_units_per_category": 10,
+              "max_units_per_category": 2450
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 138,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 5,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4,
+              "max_units_per_category": 15
+            },
+            "categories_absent_from_train_in_same_scope": 2
+          }
+        },
+        "unspecified": {
+          "train": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "test": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        }
+      },
+      "independent_distinct_pair_counts_agree": true
+    },
+    "location": {
+      "key_counts": {
+        "train": 9,
+        "validation": 3,
+        "test": 3
+      },
+      "source_sha256": {
+        "metadata": "7984674fa8d66e09ce4309968f2a79065b330a46de1f3974add9963cd49dbc17",
+        "splits": "56371f067d5c4ef1d3a019ea0c8f3e00e209e5adaba8fdcd5c61003819f94b5e"
+      },
+      "split_plan": {
+        "assignment_scope": "image_records",
+        "split_summary": {
+          "train": {
+            "image_records": 14452,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 14452
+          },
+          "validation": {
+            "image_records": 10110,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 10110
+          },
+          "test": {
+            "image_records": 13731,
+            "images_without_location": 0,
+            "images_without_sequence": 0,
+            "images_with_sequence_level_annotations": 13731
+          }
+        },
+        "missing_splits": [],
+        "cross_split_location_ids": 0,
+        "cross_split_sequence_ids": 0,
+        "image_records_in_cross_split_sequences": 0,
+        "cross_split_exact_file_references": 0
+      },
+      "coverage": {
+        "all_declared": {
+          "train": {
+            "categories": 35,
+            "annotated_image_records": 14452,
+            "image_record_support": {
+              "category_unit_pairs": 14476,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 3,
+              "min_units_per_category": 1,
+              "median_units_per_category": 14,
+              "max_units_per_category": 9275
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 5126,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 8,
+              "max_units_per_category": 3207
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 145,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 3,
+              "max_units_per_category": 9
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 28,
+            "annotated_image_records": 10110,
+            "image_record_support": {
+              "category_unit_pairs": 10113,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.5,
+              "max_units_per_category": 9503
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 4211,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 11,
+              "min_units_per_category": 1,
+              "median_units_per_category": 2.5,
+              "max_units_per_category": 3811
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 47,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 15,
+              "min_units_per_category": 1,
+              "median_units_per_category": 1.0,
+              "max_units_per_category": 3
+            },
+            "categories_absent_from_train_in_same_scope": 3
+          },
+          "test": {
+            "categories": 17,
+            "annotated_image_records": 13731,
+            "image_record_support": {
+              "category_unit_pairs": 13731,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": 3,
+              "median_units_per_category": 24,
+              "max_units_per_category": 13014
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 5563,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 1,
+              "min_units_per_category": 1,
+              "median_units_per_category": 8,
+              "max_units_per_category": 5288
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 29,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 10,
+              "min_units_per_category": 1,
+              "median_units_per_category": 1,
+              "max_units_per_category": 3
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        },
+        "image": {
+          "train": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "test": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        },
+        "sequence": {
+          "train": {
+            "categories": 35,
+            "annotated_image_records": 14452,
+            "image_record_support": {
+              "category_unit_pairs": 14476,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 3,
+              "min_units_per_category": 1,
+              "median_units_per_category": 14,
+              "max_units_per_category": 9275
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 5126,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 6,
+              "min_units_per_category": 1,
+              "median_units_per_category": 8,
+              "max_units_per_category": 3207
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 145,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 3,
+              "max_units_per_category": 9
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 28,
+            "annotated_image_records": 10110,
+            "image_record_support": {
+              "category_unit_pairs": 10113,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 7,
+              "min_units_per_category": 1,
+              "median_units_per_category": 4.5,
+              "max_units_per_category": 9503
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 4211,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 11,
+              "min_units_per_category": 1,
+              "median_units_per_category": 2.5,
+              "max_units_per_category": 3811
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 47,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 15,
+              "min_units_per_category": 1,
+              "median_units_per_category": 1.0,
+              "max_units_per_category": 3
+            },
+            "categories_absent_from_train_in_same_scope": 3
+          },
+          "test": {
+            "categories": 17,
+            "annotated_image_records": 13731,
+            "image_record_support": {
+              "category_unit_pairs": 13731,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": 3,
+              "median_units_per_category": 24,
+              "max_units_per_category": 13014
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 5563,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 1,
+              "min_units_per_category": 1,
+              "median_units_per_category": 8,
+              "max_units_per_category": 5288
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 29,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 10,
+              "min_units_per_category": 1,
+              "median_units_per_category": 1,
+              "max_units_per_category": 3
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        },
+        "unspecified": {
+          "train": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "validation": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          },
+          "test": {
+            "categories": 0,
+            "annotated_image_records": 0,
+            "image_record_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_sequence_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "declared_location_support": {
+              "category_unit_pairs": 0,
+              "categories_without_known_unit": 0,
+              "categories_with_one_unit": 0,
+              "min_units_per_category": null,
+              "median_units_per_category": null,
+              "max_units_per_category": null
+            },
+            "categories_absent_from_train_in_same_scope": 0
+          }
+        }
+      },
+      "independent_distinct_pair_counts_agree": true
+    }
+  },
+  "independent_distinct_pair_counts_agree": true
+}

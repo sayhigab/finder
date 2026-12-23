@@ -24,6 +24,8 @@ for supported behavior and limits.
 
 - Local COCO Camera Traps metadata, annotation-scope and sequence/location split preflight.
 
+- Scope-separated category support by image record, sequence and location; split coverage and explicit frame-index convention diagnostics.
+
 ## Evidence collected
 - [Synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md): controlled demonstration of a known background shortcut.
 - [Real-image pilot](experiments/REAL_PILOT.md): exploratory results from 120 wildlife photos.
@@ -39,6 +41,7 @@ for supported behavior and limits.
 - [Independent Colombian GBIF publisher package](experiments/GBIF_CAMTRAP_RESULTS.md): 21,396 media records and zero public image candidates; illustrative location-only split still overlaps two device identifiers.
 - [Colombian joint-group follow-up](experiments/GBIF_COMPONENTS_RESULTS.md): 20 connected groups; one crosses the illustrative location-only plan, containing 3,452 image records. Independent graph algorithm agrees. No image access.
 - [Independent Orinoquía metadata experiment](experiments/ORINOQUIA_RESULTS.md): 112,221 image records, 18,402 sequences, 15,703 crossing sequences in fixed image-ID assignment; no filenames shared and no media accessed.
+- [Independent Snapshot Karoo validation](experiments/KAROO_SEQUENCE_RESULTS.md): 38,320 sequence-level annotations collapse to 14,900 category/sequence pairs; 14,889 complete one-based sequences; no images accessed.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 ## Next

@@ -63,6 +63,9 @@ population-level performance claim.
 ## Reproduce
 
 Download the source metadata ZIP from LILA's publisher-linked page.
+Use commit `7c943726c2431d3f76c39ce0bfba325351b12f4b` for an exact
+reproduction of the original aggregate JSON; newer versions add scope
+coverage and frame-index convention diagnostics.
 Run locally (the work directory must not already exist):
 
 ```sh
