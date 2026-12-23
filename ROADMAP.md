@@ -9,7 +9,7 @@ features, measured evidence and future work.
 - Equal-camera accuracy and guarded camera-cluster bootstrap intervals; matched same-area control contrasts with explicit shared image and score support; event-balanced means and guarded camera/event hierarchical intervals.
 - Local CLI and offline HTML/JSON outputs; reproducible synthetic demo. Responsive English/Portuguese report, summary mode and integrity-checked re-rendering without inference.
 - Bounded dHash/pHash candidate search, optional dual-signal ranking, model-free dataset scan and manual review CSV with validated decisions. No automatic image removal.
-- Experimental bounded local SIFT/homography search, without a hash prefilter, with reviewed candidate workflow and optional OpenCV dependency.
+- Experimental bounded local SIFT/homography search without a hash prefilter, with explicitly declared exclusion rectangles, reviewed candidate workflow and optional OpenCV dependency.
 - Local run provenance, WILDS iWildCam metadata-only split audit, Camtrap DP 1.0.2 local metadata preflight and explicit reviewed local-image manifest import; optional paired fixed-ground-truth-class score drops.
 - Optional local ONNX, torch.export and legacy TorchScript CPU model adapters, explicit preprocessing and config/model provenance.
 - Optional local MLflow export of verified aggregate audit metrics (no source artifacts or per-camera/class details).
@@ -32,7 +32,7 @@ for supported behavior and limits.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
-- Investigate explicitly reviewed exclusion regions for camera overlays; validate on separately selected data. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
+- Validate explicitly reviewed camera-overlay exclusion regions on separately selected data, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings.
 - Real WILDS metadata validation and richer visual evidence.
 
 ## Release criteria

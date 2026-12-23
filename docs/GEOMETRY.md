@@ -43,6 +43,38 @@ pairs, number of images without descriptors, completion and stop reason.
 A budget hit returns a partial result, not proof that the remaining pairs
 are distinct. No spatial match is required for exact-pixel duplicate flags.
 
+## Explicitly exclude known camera overlays
+
+If you visually verify that the same lower strip of every raw image contains
+camera-generated graphics (timestamp, temperature, branding), you may ask
+the geometry scan to omit that region. For example, this excludes the
+bottom 10% of the raster:
+
+```sh
+finder-audit scan-geometry --manifest runs/my-dataset/manifest.csv --exclude-region 0 0.9 1 1 --output runs/geometry-without-footer
+```
+
+Coordinates are normalized `x0 y0 x1 y1` relative to the **raw, unrotated
+raster**. Repeat the flag for up to four rectangles; the sum of their
+declared areas must not exceed 50% (even if overlapping). One configuration
+applies to every sample: do not use a fixed footer rectangle on a mixture
+of orientations, cropping or different overlay layouts unless you have
+reviewed those inputs. Nothing is inferred automatically; without the flag
+the original whole-image operation is unchanged.
+
+The scan neutralizes excluded grayscale pixels in memory before resizing,
+masks keypoint centers in the excluded regions and conservatively rejects
+near-boundary descriptor support (eight times keypoint size plus two
+working pixels). This is a heuristic guard, not a proof that the multi-scale
+pyramid is unaffected by the mask boundary. The reported excluded area
+is measured on the resized raster; it can differ slightly from the nominal
+rectangle due to pixel rounding. The report includes rectangles, min/max
+excluded fraction and boundary-keypoint rejection count, while run.json
+retains the exact configuration. No original image, manifest or exact-pixel
+check is changed. The region can remove evidence, especially small or
+low-texture objects. Compare against a separate unmasked scan and review
+the candidate differences. Never infer absence of leakage from fewer hits.
+
 ## Review
 
 Fill in the `decision` column with `duplicate`, `distinct`, `uncertain`

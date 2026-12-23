@@ -43,6 +43,36 @@ imagens sem descritores, conclusão e motivo da interrupção. Um limite
 atingido indica busca parcial, não prova de ausência de outros pares.
 A detecção de pixels idênticos não depende de correspondência espacial.
 
+## Exclua explicitamente marcas conhecidas da câmera
+
+Se você verificou que a mesma faixa inferior de todas as fotos originais
+contém data, temperatura ou logotipo da câmera, pode excluir essa região
+da busca geométrica. Exemplo para excluir os 10% inferiores:
+
+```sh
+finder-audit scan-geometry --manifest runs/my-dataset/manifest.csv --exclude-region 0 0.9 1 1 --output runs/geometry-without-footer
+```
+
+As coordenadas `x0 y0 x1 y1` são normalizadas em relação à imagem bruta,
+sem rotação automática. Repita a opção para até quatro retângulos; a soma
+das áreas declaradas não pode exceder 50%, mesmo se houver sobreposição.
+A mesma configuração vale para todas as imagens: revise a orientação
+e a posição das marcas, especialmente se houver recortes ou rotações.
+Não existe exclusão automática; sem a opção, a busca original na imagem
+inteira é mantida.
+
+A busca neutraliza os pixels excluídos em memória antes de redimensionar,
+restringe os centros dos pontos SIFT e rejeita descritores próximos às
+bordas da região (oito vezes o tamanho do ponto mais dois pixels da
+imagem de trabalho). Essa margem é uma heurística, não uma prova de
+ausência de efeitos na pirâmide de escalas. A área medida pode diferir
+um pouco da área nominal por arredondamento. O relatório registra regiões,
+área mínima/máxima e quantidade de pontos descartados; o run.json registra
+a configuração. Nada modifica fotos, manifesto ou detecção de pixels
+idênticos. Compare com uma busca sem exclusões: remover uma região pode
+perder evidências legítimas e reduzir candidatas não comprova ausência
+de vazamento.
+
 ## Revise as candidatas
 
 Edite a coluna `decision` para `duplicate` (duplicada), `distinct`
