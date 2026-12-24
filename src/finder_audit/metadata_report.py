@@ -15,7 +15,8 @@ from .report import CSS
 
 FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
-           "iwildcam": ("WILDS iWildCam", "iwildcam.json")}
+           "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
+           "microscopy-wells": ("Microscopy wells", "microscopy_wells.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -132,6 +133,27 @@ T = {
     "camera_overlap_ood_val_test": ("OOD validation / test cameras", "Câmeras validação / teste fora do domínio"),
     "cross_split_filename_count": ("Crossing file names", "Nomes de arquivo repartidos"),
     "cross_split_sequence_count": ("Crossing sequences", "Sequências repartidas"),
+    "microscopy_note": ("These are declared wells, not individual images or cells. Unknown or ambiguous batches do not participate in known-batch overlap. Perturbation and target reuse may be intentional.", "São poços declarados, não imagens ou células individuais. Lotes desconhecidos ou ambíguos não entram na sobreposição de lotes conhecidos. Reutilização de perturbações e alvos pode ser intencional."),
+    "well_records": ("Well records", "Registros de poços"),
+    "plates": ("Plates", "Placas"),
+    "known_batches": ("Known batches", "Lotes conhecidos"),
+    "cell_lines": ("Cell lines", "Linhagens celulares"),
+    "modalities": ("Modalities", "Modalidades"),
+    "perturbations": ("Perturbation IDs by modality", "IDs de perturbação por modalidade"),
+    "declared_targets": ("Declared target IDs", "IDs de alvo declarados"),
+    "contexts": ("Perturbation contexts", "Contextos de perturbação"),
+    "wells_with_unknown_batch": ("Wells with unknown batch", "Poços com lote desconhecido"),
+    "wells_with_ambiguous_batch": ("Wells with ambiguous batch", "Poços com lote ambíguo"),
+    "wells_without_declared_target": ("Wells without declared target", "Poços sem alvo declarado"),
+    "plates_with_unknown_batch": ("Plates with unknown batch", "Placas com lote desconhecido"),
+    "plates_with_ambiguous_batch": ("Plates with ambiguous batch", "Placas com lote ambíguo"),
+    "shared_units": ("Shared units", "Unidades compartilhadas"),
+    "well_records_in_shared_units": ("Wells in shared units", "Poços em unidades compartilhadas"),
+    "train_validation": ("Train / validation", "Treino / validação"),
+    "train_test": ("Train / test", "Treino / teste"),
+    "validation_test": ("Validation / test", "Validação / teste"),
+    "perturbations_absent_from_train": ("Perturbations absent from train", "Perturbações ausentes do treino"),
+    "declared_targets_absent_from_train": ("Declared targets absent from train", "Alvos declarados ausentes do treino"),
     "wilds_note": ("WILDS ID camera overlap can be intentional; OOD overlap requires review. The report is not an official evaluation.",
                    "A sobreposição de câmeras no domínio do WILDS pode ser intencional; fora dele exige revisão. O relatório não é uma avaliação oficial."),
     "candidate_support": ("Support within eligible candidates", "Suporte dentro das candidatas elegíveis"),
@@ -196,6 +218,10 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-wells":
+        body=f'<p>{t("microscopy_note")}</p>'+cards(counts,("well_records","plates","known_batches","cell_lines","modalities","perturbations","declared_targets","contexts"))
+        body+=indicators(counts,("wells_with_unknown_batch","wells_with_ambiguous_batch","plates_with_unknown_batch","plates_with_ambiguous_batch","wells_without_declared_target"))
+        sections.append(section("overview",body))
     elif command=="camtrap-dp":
         ready=report.get("image_readiness",{})
         sections.append(section("overview",cards(counts,("media","deployments","location_ids","camera_device_ids","event_ids"))+
@@ -237,7 +263,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="image_records" if command=="coco-camtrap" else "images"
+        record_key="well_records" if command=="microscopy-wells" else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -253,7 +279,17 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        content+=f'<h3>{t("overlap")}</h3><p class="muted">{t("split_note")}</p>'+indicators(plan,fields)
+        if command=="microscopy-wells":
+            cols=("shared_units","well_records_in_shared_units","train_validation","train_test","validation_test")
+            content+=f'<h3>{t("overlap")}</h3><p>{t("microscopy_note")}</p>'+table(("indicator",*cols),[
+                (t(k),*(n(plan["overlap_by_unit"][k][col]) for col in cols))
+                for k in ("plates","known_batches","cell_lines","modalities","perturbations","declared_targets","contexts")])
+            cov=("plates","known_batches","wells_with_unknown_batch","wells_with_ambiguous_batch",
+                 "perturbations_absent_from_train","declared_targets_absent_from_train")
+            content+=f'<h3>{t("coverage")}</h3>'+table(("partition",*cov),[
+                (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        else:
+            content+=f'<h3>{t("overlap")}</h3><p class="muted">{t("split_note")}</p>'+indicators(plan,fields)
         sections.append(section("split",content))
     groups=report.get("location_device_components")
     if groups is not None:

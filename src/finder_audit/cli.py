@@ -40,6 +40,8 @@ def main(argv=None):
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local TDWG/GBIF Camtrap DP metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
+    microscopy=subs.add_parser("microscopy-wells",help="Audit declared microscopy well, plate and batch splits; no images")
+    microscopy.add_argument("--metadata",required=True,type=Path)
     importer=subs.add_parser("import-camtrap-dp",help="Convert explicitly mapped local Camtrap DP images")
     importer.add_argument("--package",required=True,type=Path)
     importer.add_argument("--split-plan",required=True,type=Path)
@@ -76,7 +78,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,mrender):
+    for sub in (wilds,cct,camtrap,microscopy,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -91,7 +93,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -178,7 +180,7 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells"):
         config["report_locale"]=args.report_locale
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
@@ -215,6 +217,19 @@ def main(argv=None):
             from .metadata_report import write_metadata_report
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="microscopy-wells":
+            from .microscopy import audit_microscopy_wells
+            result=audit_microscopy_wells(args.metadata)
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"]:
+                raise ValueError("Microscopy metadata changed during preflight")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Explicit local microscopy well metadata; no image bytes"
+            (args.output/"microscopy_wells.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Metadata preflight: {args.output/'microscopy_wells.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="camtrap-dp":
