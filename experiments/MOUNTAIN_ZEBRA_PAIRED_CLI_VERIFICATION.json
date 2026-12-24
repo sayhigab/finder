@@ -1,0 +1,31 @@
+{
+  "verified_against": "MOUNTAIN_ZEBRA_PILOT_METRICS.json",
+  "model_result_reproduced_byte_for_byte": true,
+  "missing_real_prediction_rejected": true,
+  "models": {
+    "raw_rgb_48": {
+      "source_sha256": {
+        "metadata": "cbfd3cb48b99e49183652a345b36d607f04c6f6c2b747383fb4afab5dc3805a0",
+        "first": "52b5e2f8b176b530c6541884ce49095ad04283259e526a9d3f7f7ccdc7834781",
+        "second": "09bc7ac768111d00c224e25dbe31dcc475df6564febc6876b9b53dc2459aba11"
+      },
+      "aggregate_sha256": "262c0a90ef81e71e0dec6d71da4b40ccd0b99e0026594e5cd7a65bb7ab54017c",
+      "paired_metrics_match": true,
+      "events": 178,
+      "first_correct": 108,
+      "second_correct": 111
+    },
+    "resnet50_frozen": {
+      "source_sha256": {
+        "metadata": "cbfd3cb48b99e49183652a345b36d607f04c6f6c2b747383fb4afab5dc3805a0",
+        "first": "4b9b9afc8c0bb2391b81d41994a96cf213ebb42d848f71dfe2c00efd36674668",
+        "second": "f6a676ede1d56f3c0aee35a10add43acabce490cf0bc150859ea14c888a2bf34"
+      },
+      "aggregate_sha256": "f6e013519c5dfd3f311f7cdd81e63b47a4ff8a06c00e687895e4f5313610d02a",
+      "paired_metrics_match": true,
+      "events": 178,
+      "first_correct": 152,
+      "second_correct": 153
+    }
+  }
+}

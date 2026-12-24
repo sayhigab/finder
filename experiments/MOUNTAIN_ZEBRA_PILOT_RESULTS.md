@@ -90,3 +90,13 @@ finder-audit paired-event-predictions --metadata runs/mtz/pilot/private-paired-i
 
 Use the same command with `raw_rgb_48` and another output directory
 for the raw representation. See the [generic paired comparison guide](../docs/PAIRED_EVENT_PREDICTIONS.md).
+
+[Standalone CLI verification](MOUNTAIN_ZEBRA_PAIRED_CLI_VERIFICATION.json):
+reacquired the identical 263 JPEGs, reproduced the original model metrics
+byte for byte, exported the two sets of 178 predictions locally and ran
+the standalone CLI for both representations. Every paired and
+equal-stratum metric matched the original results. English and Brazilian
+Portuguese HTML were rendered from verified metadata. Removing a single
+prediction from the real export caused the audit to reject the input;
+it did not silently evaluate 177 events. Only source/aggregate digests
+and counts are committed here.
