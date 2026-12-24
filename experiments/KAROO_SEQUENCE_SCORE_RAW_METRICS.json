@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "dataset_format": "Sequence prediction scores",
+  "scope": "declared_event_labels_mean_frame_probabilities",
+  "source_sha256": {
+    "metadata": "6289172b317c92a462d23a61841b4f5b1acc8800177094f6bc13affa33d818f4",
+    "frames": "11c1c7e0640d71891c2d9a6b404deceae70a4e5dff127c1c040fe597a58adc67",
+    "scores": "7a5ac4033d2a8f9b5c108336bc6f1a980737cfe9d99d2b70c5ee1099f1518840",
+    "class_order": "7b7d329156b5d1869d5597f103666daaed9af2c18336d1036f845a6fa00770d3"
+  },
+  "counts": {
+    "event_records": 80,
+    "frame_records": 240,
+    "camera_groups": 10,
+    "configured_class_count": 2,
+    "multi_frame_events": 80,
+    "cross_split_groups": 5,
+    "train_validation_groups": 0,
+    "train_test_groups": 5,
+    "validation_test_groups": 0
+  },
+  "frames_per_event_histogram": [
+    {
+      "frames": 3,
+      "events": 80
+    }
+  ],
+  "metrics_by_scope": {
+    "train": {
+      "event_records": 30,
+      "camera_groups": 5,
+      "configured_class_count": 2,
+      "classes_in_truth": 2,
+      "correct_events": 30,
+      "event_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "equal_camera_event_accuracy": 1.0,
+      "hierarchical_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "interval_unavailable_reason": null,
+      "top_score_ties": 0,
+      "confusion_cells": [
+        {
+          "actual_index": 0,
+          "predicted_index": 0,
+          "events": 15
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 1,
+          "events": 15
+        }
+      ],
+      "frame_records": 90,
+      "labels_absent_from_train": 0
+    },
+    "validation": {
+      "event_records": 0,
+      "camera_groups": 0,
+      "configured_class_count": 2,
+      "classes_in_truth": 0,
+      "correct_events": 0,
+      "event_accuracy": null,
+      "macro_f1": null,
+      "equal_camera_event_accuracy": null,
+      "hierarchical_bootstrap_95": null,
+      "interval_unavailable_reason": "no_support",
+      "top_score_ties": 0,
+      "confusion_cells": [],
+      "frame_records": 0,
+      "labels_absent_from_train": 0
+    },
+    "test": {
+      "event_records": 50,
+      "camera_groups": 10,
+      "configured_class_count": 2,
+      "classes_in_truth": 2,
+      "correct_events": 26,
+      "event_accuracy": 0.52,
+      "macro_f1": 0.5169082125603865,
+      "equal_camera_event_accuracy": 0.55,
+      "hierarchical_bootstrap_95": [
+        0.35,
+        0.7378124999999983
+      ],
+      "interval_unavailable_reason": null,
+      "top_score_ties": 0,
+      "confusion_cells": [
+        {
+          "actual_index": 0,
+          "predicted_index": 0,
+          "events": 11
+        },
+        {
+          "actual_index": 0,
+          "predicted_index": 1,
+          "events": 14
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 0,
+          "events": 10
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 1,
+          "events": 15
+        }
+      ],
+      "frame_records": 150,
+      "labels_absent_from_train": 0
+    },
+    "validation_known_groups": {
+      "event_records": 0,
+      "camera_groups": 0,
+      "configured_class_count": 2,
+      "classes_in_truth": 0,
+      "correct_events": 0,
+      "event_accuracy": null,
+      "macro_f1": null,
+      "equal_camera_event_accuracy": null,
+      "hierarchical_bootstrap_95": null,
+      "interval_unavailable_reason": "no_support",
+      "top_score_ties": 0,
+      "confusion_cells": [],
+      "frame_records": 0,
+      "labels_absent_from_train": 0
+    },
+    "validation_new_groups": {
+      "event_records": 0,
+      "camera_groups": 0,
+      "configured_class_count": 2,
+      "classes_in_truth": 0,
+      "correct_events": 0,
+      "event_accuracy": null,
+      "macro_f1": null,
+      "equal_camera_event_accuracy": null,
+      "hierarchical_bootstrap_95": null,
+      "interval_unavailable_reason": "no_support",
+      "top_score_ties": 0,
+      "confusion_cells": [],
+      "frame_records": 0,
+      "labels_absent_from_train": 0
+    },
+    "test_known_groups": {
+      "event_records": 10,
+      "camera_groups": 5,
+      "configured_class_count": 2,
+      "classes_in_truth": 2,
+      "correct_events": 6,
+      "event_accuracy": 0.6,
+      "macro_f1": 0.5833333333333333,
+      "equal_camera_event_accuracy": 0.6,
+      "hierarchical_bootstrap_95": [
+        0.3,
+        0.9
+      ],
+      "interval_unavailable_reason": null,
+      "top_score_ties": 0,
+      "confusion_cells": [
+        {
+          "actual_index": 0,
+          "predicted_index": 0,
+          "events": 2
+        },
+        {
+          "actual_index": 0,
+          "predicted_index": 1,
+          "events": 3
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 0,
+          "events": 1
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 1,
+          "events": 4
+        }
+      ],
+      "frame_records": 30,
+      "labels_absent_from_train": 0
+    },
+    "test_new_groups": {
+      "event_records": 40,
+      "camera_groups": 5,
+      "configured_class_count": 2,
+      "classes_in_truth": 2,
+      "correct_events": 20,
+      "event_accuracy": 0.5,
+      "macro_f1": 0.4987468671679198,
+      "equal_camera_event_accuracy": 0.5,
+      "hierarchical_bootstrap_95": [
+        0.3,
+        0.7
+      ],
+      "interval_unavailable_reason": null,
+      "top_score_ties": 0,
+      "confusion_cells": [
+        {
+          "actual_index": 0,
+          "predicted_index": 0,
+          "events": 9
+        },
+        {
+          "actual_index": 0,
+          "predicted_index": 1,
+          "events": 11
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 0,
+          "events": 9
+        },
+        {
+          "actual_index": 1,
+          "predicted_index": 1,
+          "events": 11
+        }
+      ],
+      "frame_records": 120,
+      "labels_absent_from_train": 0
+    }
+  },
+  "limitations": [
+    "Each label belongs only to its declared event; no frame-level ground truth, accuracy or animal presence is inferred.",
+    "Mean probabilities use every declared frame exactly once. This is not mean-feature pooling or a temporal model.",
+    "Known and new groups are relative to the supplied train event groups, not verified physical cameras or model training history.",
+    "Group sharing and class coverage are measured using declared identifiers only. The tool does not inspect image content, model execution, or pretraining overlap.",
+    "Intervals are descriptive hierarchical resampling, not proof of independence or causal shortcut learning. Empty scopes have no measured accuracy.",
+    "No event, frame, group, label strings or individual predictions are exported; numeric class indices follow the exact hashed order contract."
+  ]
+}
