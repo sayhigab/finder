@@ -61,6 +61,7 @@ directory.
 python experiments/cpjump1_acquisition.py --directory runs/acquisition
 finder-audit microscopy-acquisition --metadata runs/acquisition/acquisitions.csv --output runs/acquisition/audit --report-locale pt-BR
 finder-audit render-metadata-report --run runs/acquisition/audit --output runs/acquisition/report-en --report-locale en
+python experiments/cpjump1_acquisition.py --directory runs/acquisition --report runs/acquisition/audit/microscopy_acquisition.json
 ```
 
 Compare aggregate JSON `order_diagnostics` to the independently computed

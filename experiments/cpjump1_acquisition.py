@@ -33,6 +33,8 @@ EPOCH=datetime(1970,1,1,tzinfo=timezone.utc)
 def timestamp(text):
     m=STAMP.fullmatch(text)
     if not m: raise ValueError("Explicit offset timestamp required")
+    if m[3]!="Z" and (int(m[3][1:3])>23 or int(m[3][4:])>59):
+        raise ValueError("Invalid UTC offset")
     base=datetime.fromisoformat(m[1]+("+00:00" if m[3]=="Z" else m[3])).astimezone(timezone.utc)
     offset=base-EPOCH
     return Decimal(offset.days*86400+offset.seconds)+Decimal("0."+ (m[2] or "0"))
@@ -125,4 +127,17 @@ def run(directory):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory",required=True,type=Path)
-    run(p.parse_args().directory)
+    p.add_argument("--report",type=Path,help="Verify an existing aggregate instead of fetching metadata")
+    args=p.parse_args()
+    if args.report is None:
+        run(args.directory)
+    else:
+        expected=json.loads((args.directory/"reference.json").read_text())
+        report=json.loads(args.report.read_text())
+        if report["source_sha256"]["metadata"]!=hashlib.sha256((args.directory/"acquisitions.csv").read_bytes()).hexdigest():
+            raise ValueError("Report source metadata differs")
+        for scope,values in expected.items():
+            for key,value in values.items():
+                if report["order_diagnostics"][scope][key]!=value:
+                    raise ValueError("Reference aggregate disagreement")
+        print("Independent timestamp reference agrees in all four scopes.")
