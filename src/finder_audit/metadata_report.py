@@ -19,7 +19,8 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
            "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
            "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json"),
-           "microscopy-tensors": ("Microscopy tensors", "microscopy_tensors.json")}
+           "microscopy-tensors": ("Microscopy tensors", "microscopy_tensors.json"),
+           "microscopy-onnx": ("Microscopy ONNX", "microscopy_onnx.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -139,6 +140,14 @@ T = {
     "tiff_width": ("Width (pixels)","Largura (pixels)"),
     "tiff_height": ("Height (pixels)","Altura (pixels)"),
     "tiff_bit_depth": ("Bit depth","Profundidade de bits"),
+    'onnx_title': ('Local ONNX classifier compatibility check', 'Verificação de compatibilidade do classificador ONNX local'),
+    'onnx_intro': ('Check explicitly prepared multichannel inputs and valid classifier distributions.', 'Confira entradas multicanais preparadas explicitamente e distribuições válidas do classificador.'),
+    'onnx_limit': ('A trusted local classifier was run on selected sites with no ground-truth labels. No accuracy, calibration, registration or biological generalization is established.', 'Um classificador local confiável foi executado nos sítios selecionados, sem rótulos de referência. Não se comprovam acurácia, calibração, alinhamento nem generalização biológica.'),
+    'onnx_note': ('Counts describe compatible model outputs. Class diversity or exact ties do not establish predictive quality. No individual predictions or class names are displayed.', 'As contagens descrevem saídas compatíveis do modelo. Diversidade de classes ou empates exatos não comprovam qualidade preditiva. Não são exibidos nomes de classes nem previsões individuais.'),
+    'checked_sites': ('Sites with valid class distributions', 'Sítios com distribuições de classes válidas'),
+    'configured_class_count': ('Configured output classes', 'Classes de saída declaradas'),
+    'predicted_class_count': ('Distinct predicted classes', 'Classes previstas distintas'),
+    'exact_top_ties': ('Sites with exact top-score ties', 'Sítios com empate exato na maior pontuação'),
     'tensor_title': ('Local multichannel tensor preflight', 'Pré-verificação de tensores multicanais locais'),
     'tensor_intro': ('Validate explicit channel order, dimensions and fixed scaling before model evaluation.', 'Confira ordem dos canais, dimensões e escala fixa antes de avaliar um modelo.'),
     'tensor_limit': ('Selected local TIFF channels were decoded and prepared as float32 NCHW tensors. No model ran. Contract agreement does not prove model compatibility, registration or biological independence.', 'Os canais TIFF locais selecionados foram decodificados e preparados como tensores float32 NCHW. Nenhum modelo foi executado. O contrato não prova compatibilidade com um modelo, alinhamento ou independência biológica.'),
@@ -280,6 +289,10 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-onnx":
+        body=f'<p>{t("onnx_note")}</p>'+cards(counts,("well_records","checked_sites","decoded_tiffs","expected_channel_count","configured_class_count","predicted_class_count"))
+        body+=indicators(counts,("exact_top_ties",))
+        sections.append(section("overview",body))
     elif command=="microscopy-tensors":
         body=f'<p>{t("tensor_note")}</p>'+cards(counts,("well_records","prepared_sites","decoded_tiffs","expected_channel_count","tensor_height","tensor_width"))
         body+=indicators(counts,("eight_bit_channels","sixteen_bit_channels","raw_count_channels","full_range_channels",
@@ -350,7 +363,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -366,7 +379,11 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        if command=="microscopy-tensors":
+        if command=="microscopy-onnx":
+            cov=("checked_sites","decoded_tiffs","predicted_class_count","exact_top_ties")
+            content+=f'<h3>{t("coverage")}</h3><p>{t("onnx_note")}</p>'+table(("partition",*cov),[
+                (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-tensors":
             cov=("prepared_sites","decoded_tiffs","tensor_values","total_file_bytes","total_tensor_bytes")
             content+=f'<h3>{t("coverage")}</h3><p>{t("tensor_note")}</p>'+table(("partition",*cov),[
                 (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
@@ -430,12 +447,13 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
+    prefix={"microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
-            '<title>Finder · '+t("tensor_title" if command=="microscopy-tensors" else ("tiff_title" if command=="microscopy-tiffs" else "title"))+'</title><style>'+CSS+extra+'</style></head><body><main>'
-            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("tensor_title" if command=="microscopy-tensors" else ("tiff_title" if command=="microscopy-tiffs" else "title"))+'</h1><p>'+t("tensor_intro" if command=="microscopy-tensors" else ("tiff_intro" if command=="microscopy-tiffs" else "intro"))+'</p></header>'
-            '<aside class="notice" role="note">'+t("tensor_limit" if command=="microscopy-tensors" else ("tiff_limit" if command=="microscopy-tiffs" else "limit"))+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
+            '<title>Finder · '+t(prefix+"title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
+            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t(prefix+"title")+'</h1><p>'+t(prefix+"intro")+'</p></header>'
+            '<aside class="notice" role="note">'+t(prefix+"limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 
 def write_metadata_report(report, command, output, locale="en"):

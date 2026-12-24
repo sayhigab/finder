@@ -14,7 +14,7 @@ import platform
 import subprocess
 import uuid
 
-ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","microscopy_sites.json","microscopy_tiffs.json","microscopy_tensors.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
+ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","microscopy_sites.json","microscopy_tiffs.json","microscopy_tensors.json","microscopy_onnx.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
 
 def stable_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),
@@ -41,7 +41,7 @@ def git_state():
 
 def versions():
     out={"python":platform.python_version()}
-    for name in ("finder-vision-audit","numpy","Pillow","scikit-learn","torch","onnxruntime","opencv-python-headless"):
+    for name in ("finder-vision-audit","numpy","Pillow","scikit-learn","torch","onnxruntime","onnx","opencv-python-headless"):
         try: out[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError: out[name]=None
     return out

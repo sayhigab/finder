@@ -70,19 +70,26 @@ class ModelConfig:
         return np.ascontiguousarray(tensor.transpose(2, 0, 1)[None])
 
     def decode(self, output):
-        values = np.asarray(output)
-        if values.shape != (1, len(self.labels)) or values.dtype.kind != "f":
-            raise ValueError("Model must return a floating-point tensor shaped [1, number_of_labels]")
-        scores = values[0].astype(np.float64)
-        if not np.isfinite(scores).all():
-            raise ValueError("Non-finite model output")
-        if self.output == "logits":
-            scores = np.exp(scores - scores.max())
-            scores /= scores.sum()
-        index = int(np.argmax(scores))
-        prediction = (self.labels[index], float(scores[index]), dict(zip(self.labels, map(float, scores))))
-        normalize_prediction(prediction)
-        return prediction
+        return decode_classifier_output(output,self.labels,self.output)
+
+
+def decode_classifier_output(output, labels, output_kind):
+    """Validate explicit classifier output semantics without image preprocessing."""
+    if output_kind not in ("logits","probabilities"):
+        raise ValueError("Model output must be logits or probabilities")
+    values = np.asarray(output)
+    if values.shape != (1, len(labels)) or values.dtype.kind != "f":
+        raise ValueError("Model must return a floating-point tensor shaped [1, number_of_labels]")
+    scores = values[0].astype(np.float64)
+    if not np.isfinite(scores).all():
+        raise ValueError("Non-finite model output")
+    if output_kind == "logits":
+        scores = np.exp(scores - scores.max())
+        scores /= scores.sum()
+    index = int(np.argmax(scores))
+    prediction = (labels[index], float(scores[index]), dict(zip(labels, map(float, scores))))
+    normalize_prediction(prediction)
+    return prediction
 
 
 def _check_onnx_shape(shape, expected, kind):

@@ -54,6 +54,13 @@ def main(argv=None):
     tensors.add_argument("--metadata",required=True,type=Path,help="Selected local TIFF manifest")
     tensors.add_argument("--contract",required=True,type=Path,help="Ordered channel and scaling contract JSON")
     tensors.add_argument("--image-root",required=True,type=Path)
+    micro_model=subs.add_parser("microscopy-onnx",help="Check a trusted local ONNX classifier on prepared multichannel tensors")
+    micro_model.add_argument("--metadata",required=True,type=Path)
+    micro_model.add_argument("--contract",required=True,type=Path)
+    micro_model.add_argument("--image-root",required=True,type=Path)
+    micro_model.add_argument("--onnx-model",required=True,type=Path)
+    micro_model.add_argument("--model-config",required=True,type=Path)
+    micro_model.add_argument("--trusted-local-model",action="store_true",required=True)
     importer=subs.add_parser("import-camtrap-dp",help="Convert explicitly mapped local Camtrap DP images")
     importer.add_argument("--package",required=True,type=Path)
     importer.add_argument("--split-plan",required=True,type=Path)
@@ -90,7 +97,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,microscopy,sites,tiffs,tensors,mrender):
+    for sub in (wilds,cct,camtrap,microscopy,sites,tiffs,tensors,micro_model,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -105,7 +112,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,sites,tiffs,tensors,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,sites,tiffs,tensors,micro_model,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -192,7 +199,7 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx"):
         config["report_locale"]=args.report_locale
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
@@ -284,6 +291,23 @@ def main(argv=None):
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Tensor preflight: {args.output/'microscopy_tensors.json'}")
             print(f"Tensor report: {args.output/'report.html'}")
+            return
+        elif args.command=="microscopy-onnx":
+            from .microscopy_onnx import audit_microscopy_onnx
+            result=audit_microscopy_onnx(args.metadata,args.contract,args.image_root,args.onnx_model,args.model_config,
+                                         trusted=args.trusted_local_model)
+            hashes=result["source_sha256"]
+            if record["manifest_sha256"]!=hashes["metadata"] or any(
+                file_sha256(path)!=hashes[key] for path,key in ((args.contract,"contract"),(args.model_config,"model_config"),(args.onnx_model,"model"))):
+                raise ValueError("Microscopy classifier inputs changed during preflight")
+            record["metadata_source_sha256"]=hashes
+            record["model_artifact_sha256"]=hashes["model"]
+            record["manifest_scope"]="Selected local TIFF channels with explicitly trusted local ONNX compatibility check; no ground truth"
+            (args.output/"microscopy_onnx.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"ONNX preflight: {args.output/'microscopy_onnx.json'}")
+            print(f"ONNX report: {args.output/'report.html'}")
             return
         elif args.command=="camtrap-dp":
             from .camtrap_dp import audit_camtrap_dp

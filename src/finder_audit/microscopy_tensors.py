@@ -85,7 +85,7 @@ def tensor_digest(tensor):
     return h.hexdigest()
 
 
-def open_microscopy_tensors(manifest, contract_path, image_root):
+def open_microscopy_tensors(manifest, contract_path, image_root, *, max_sites=None):
     """Return contract and input hashes, plus a bounded, single-pass site iterator.
 
     Sites are ordered lexically by the four explicit IDs, channels by the
@@ -97,6 +97,8 @@ def open_microscopy_tensors(manifest, contract_path, image_root):
     sites=defaultdict(dict)
     for key,channel,split,path in bindings:
         sites[key][channel]=path
+    if max_sites is not None and len(sites)>max_sites:
+        raise ValueError("Selected sites exceed site budget")
     expected={ch for ch,bits,scale in contract.channels}
     for members in sites.values():
         if set(members)!=expected:
