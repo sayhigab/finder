@@ -17,7 +17,8 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
-           "microscopy-sites": ("Microscopy sites", "microscopy_sites.json")}
+           "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
+           "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -134,6 +135,25 @@ T = {
     "camera_overlap_ood_val_test": ("OOD validation / test cameras", "Câmeras validação / teste fora do domínio"),
     "cross_split_filename_count": ("Crossing file names", "Nomes de arquivo repartidos"),
     "cross_split_sequence_count": ("Crossing sequences", "Sequências repartidas"),
+    "tiff_width": ("Width (pixels)","Largura (pixels)"),
+    "tiff_height": ("Height (pixels)","Altura (pixels)"),
+    "tiff_bit_depth": ("Bit depth","Profundidade de bits"),
+    'tiff_title': ('Local TIFF channel preflight', 'Pré-verificação de canais TIFF locais'),
+    'tiff_intro': ('Check explicitly selected grayscale channel files before model evaluation.', 'Confira os arquivos de canais em escala de cinza selecionados antes de avaliar um modelo.'),
+    'tiff_limit': ('Selected local TIFF pixels were decoded without RGB conversion. No classifier ran. Equal dimensions do not prove registration, biological independence or image rights.', 'Os pixels dos TIFFs locais selecionados foram decodificados sem conversão RGB. Nenhum classificador foi executado. Dimensões iguais não comprovam alinhamento, independência biológica ou direitos de uso.'),
+    'tiff_note': ('Complete geometry requires the expected channels, identical dimensions and bit depth. Exact decoded duplicates compare shape, bit depth and every pixel; they do not establish biological identity.', 'A geometria completa exige os canais esperados, dimensões e profundidade de bits iguais. Duplicatas exatas de pixels comparam forma, profundidade e cada pixel, sem comprovar identidade biológica.'),
+    'decoded_tiffs': ('Decoded TIFF channels', 'Canais TIFF decodificados'),
+    'complete_geometry_sites': ('Sites with complete channel geometry', 'Sítios com geometria completa dos canais'),
+    'eight_bit_tiffs': ('8-bit TIFF channels', 'Canais TIFF de 8 bits'),
+    'sixteen_bit_tiffs': ('16-bit TIFF channels', 'Canais TIFF de 16 bits'),
+    'total_file_bytes': ('Total file bytes', 'Total de bytes dos arquivos'),
+    'decoded_pixels': ('Decoded pixel values', 'Valores de pixel decodificados'),
+    'sites_with_shape_mismatch': ('Sites with different channel shapes', 'Sítios com dimensões de canal divergentes'),
+    'sites_with_mixed_bit_depth': ('Sites with mixed bit depth', 'Sítios com profundidades de bits distintas'),
+    'repeated_byte_groups': ('Exact file-byte duplicate groups', 'Grupos de arquivos com bytes idênticos'),
+    'cross_split_byte_groups': ('Exact file-byte groups across splits', 'Grupos de bytes idênticos entre partições'),
+    'repeated_pixel_groups': ('Exact decoded-pixel duplicate groups', 'Grupos de pixels decodificados idênticos'),
+    'cross_split_pixel_groups': ('Exact decoded-pixel groups across splits', 'Grupos de pixels idênticos entre partições'),
     'sites_note': ('Completeness means one reference per expected channel at an observed site, without unexpected, duplicate or reused references. Missing entire sites cannot be inferred. Unbound files do not count toward declared wells.', 'Completude significa uma referência por canal esperado em um sítio observado, sem referências inesperadas, duplicadas ou reutilizadas. Não é possível inferir sítios inteiros ausentes. Arquivos sem poço declarado não contam para a cobertura.'),
     'observed_sites': ('Observed acquisition sites', 'Sítios observados por aquisição'),
     'complete_observed_sites': ('Complete observed sites', 'Sítios observados completos'),
@@ -244,6 +264,15 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-tiffs":
+        body=f'<p>{t("tiff_note")}</p>'+cards(counts,("well_records","decoded_tiffs","observed_sites","complete_geometry_sites","eight_bit_tiffs","sixteen_bit_tiffs"))
+        body+=indicators(counts,("expected_channel_count","total_file_bytes","decoded_pixels",
+                                "missing_expected_channel_slots","unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth",
+                                "repeated_byte_groups","repeated_pixel_groups","cross_split_byte_groups","cross_split_pixel_groups"))
+        body+=table(("tiff_width","tiff_height","tiff_bit_depth","decoded_tiffs"),[
+            tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
+            for row in report["shape_histogram"]])
+        sections.append(section("overview",body))
     elif command=="microscopy-sites":
         body=f'<p>{t("sites_note")}</p>'+cards(counts,("well_records","wells_with_inventory","observed_sites","complete_observed_sites","expected_channel_count","total_inventory_rows"))
         body+=indicators(counts,("wells_without_inventory","wells_with_multiple_acquisitions","declared_acquisition_plate_pairs",
@@ -300,7 +329,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command in ("microscopy-wells","microscopy-sites") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -316,7 +345,12 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        if command=="microscopy-sites":
+        if command=="microscopy-tiffs":
+            cov=("decoded_tiffs","observed_sites","complete_geometry_sites","missing_expected_channel_slots",
+                 "unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth")
+            content+=f'<h3>{t("coverage")}</h3><p>{t("tiff_note")}</p>'+table(("partition",*cov),[
+                (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-sites":
             cov=("wells_with_inventory","wells_without_inventory","inventory_rows","observed_sites","complete_observed_sites",
                  "sites_missing_expected_channels","sites_with_duplicate_channel_slots","sites_with_reused_references")
             content+=f'<h3>{t("coverage")}</h3><p>{t("sites_note")}</p>'+table(("partition",*cov),[
@@ -374,9 +408,9 @@ def render_metadata_report(report, command, locale="en"):
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
-            '<title>Finder · '+t("title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
-            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("title")+'</h1><p>'+t("intro")+'</p></header>'
-            '<aside class="notice" role="note">'+t("limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
+            '<title>Finder · '+t("tiff_title" if command=="microscopy-tiffs" else "title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
+            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("tiff_title" if command=="microscopy-tiffs" else "title")+'</h1><p>'+t("tiff_intro" if command=="microscopy-tiffs" else "intro")+'</p></header>'
+            '<aside class="notice" role="note">'+t("tiff_limit" if command=="microscopy-tiffs" else "limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 
 def write_metadata_report(report, command, output, locale="en"):
