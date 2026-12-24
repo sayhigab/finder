@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "dataset_format": "Candidate event support",
+  "scope": "returned_cross_split_candidates_only",
+  "search_complete": true,
+  "algorithm": "dhash64_grayscale",
+  "search_progress": {
+    "unit": "samples",
+    "processed": 240,
+    "total": 240
+  },
+  "manifest_samples": 240,
+  "declared_events": 80,
+  "participating_events": 7,
+  "same_event_frame_pairs": 0,
+  "same_events_with_candidates": 0,
+  "clock_supplied": true,
+  "frame_pairs": {
+    "pairs": 20,
+    "decisions": {
+      "distinct": 0,
+      "duplicate": 0,
+      "uncertain": 0,
+      "unreviewed": 20
+    },
+    "clock_support": {
+      "comparable": 20
+    },
+    "within_threshold": [
+      {
+        "threshold_seconds": 0,
+        "pairs": 0
+      },
+      {
+        "threshold_seconds": 60,
+        "pairs": 0
+      },
+      {
+        "threshold_seconds": 600,
+        "pairs": 12
+      },
+      {
+        "threshold_seconds": 3600,
+        "pairs": 19
+      },
+      {
+        "threshold_seconds": 86400,
+        "pairs": 19
+      }
+    ]
+  },
+  "distinct_event_pairs": {
+    "pairs": 4,
+    "decisions": {
+      "distinct": 0,
+      "duplicate": 0,
+      "uncertain": 0,
+      "unreviewed": 4
+    },
+    "clock_support": {
+      "comparable": 4
+    },
+    "within_threshold": [
+      {
+        "threshold_seconds": 0,
+        "pairs": 0
+      },
+      {
+        "threshold_seconds": 60,
+        "pairs": 0
+      },
+      {
+        "threshold_seconds": 600,
+        "pairs": 2
+      },
+      {
+        "threshold_seconds": 3600,
+        "pairs": 3
+      },
+      {
+        "threshold_seconds": 86400,
+        "pairs": 3
+      }
+    ]
+  },
+  "limitations": "Returned candidates only; incomplete search is not evidence of absence. Events are declared group/sequence keys, not verified individuals or independent encounters. Review decisions are supplied annotations, not verified duplicate truth. Only distinct events within the same group and explicitly comparable clock are timed. No source changes, deletion or reassignment."
+}
