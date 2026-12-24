@@ -54,6 +54,12 @@ def main(argv=None):
     paired_events.add_argument("--metadata",required=True,type=Path,help="Fixed event_id,stratum,label CSV")
     paired_events.add_argument("--first",required=True,type=Path,help="First event_id,prediction CSV")
     paired_events.add_argument("--second",required=True,type=Path,help="Second event_id,prediction CSV")
+    paired_sequences=subs.add_parser("paired-sequence-scores",help="Compare two complete frame probability exports on fixed test events")
+    paired_sequences.add_argument("--metadata",required=True,type=Path,help="Declared event/group/split/label CSV")
+    paired_sequences.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
+    paired_sequences.add_argument("--first",required=True,type=Path,help="First complete frame probability CSV")
+    paired_sequences.add_argument("--second",required=True,type=Path,help="Second complete frame probability CSV")
+    paired_sequences.add_argument("--class-order",required=True,type=Path,help="Shared explicit JSON class order")
     sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
     sequence_scores.add_argument("--metadata",required=True,type=Path,help="Event labels CSV")
     sequence_scores.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
@@ -134,7 +140,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -149,7 +155,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -253,7 +259,7 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","event-temporal-components","event-chronology","paired-event-predictions","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","event-temporal-components","event-chronology","paired-event-predictions","paired-sequence-scores","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
@@ -342,6 +348,20 @@ def main(argv=None):
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Temporal audit: {args.output/'event_temporal.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="paired-sequence-scores":
+            from .paired_sequence_scores import audit_paired_sequence_scores
+            result=audit_paired_sequence_scores(args.metadata,args.frames,args.first,args.second,args.class_order)
+            paths={"metadata":args.metadata,"frames":args.frames,"first_scores":args.first,"second_scores":args.second,"class_order":args.class_order}
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
+                file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):
+                raise ValueError("Paired sequence input changed during evaluation")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Explicit event labels, frame membership, common class order and two complete supplied probability exports"
+            (args.output/"paired_sequence_scores.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Paired sequence scores: {args.output/'paired_sequence_scores.json'}")
             return
         elif args.command=="paired-event-predictions":
             from .paired_event_predictions import audit_paired_event_predictions

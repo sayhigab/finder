@@ -13,7 +13,8 @@ import uuid
 from .provenance import stable_digest
 from .report import CSS
 
-FORMATS = {"paired-event-predictions": ("Paired event predictions", "paired_event_predictions.json"),
+FORMATS = {"paired-sequence-scores": ("Paired sequence scores", "paired_sequence_scores.json"),
+           "paired-event-predictions": ("Paired event predictions", "paired_event_predictions.json"),
            "event-chronology": ("Fixed-test chronology", "event_chronology.json"),
            "candidate-support": ("Candidate event support", "candidate_support.json"),
            "coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
@@ -32,6 +33,16 @@ FORMATS = {"paired-event-predictions": ("Paired event predictions", "paired_even
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "paired_sequence_title": ("Paired whole-event predictions","Previsões pareadas por sequência"),
+    "paired_sequence_intro": ("Pool complete frame probabilities for both models and compare identical declared test events.","Agregue probabilidades completas por quadro para os dois modelos e compare os mesmos eventos declarados de teste."),
+    "paired_sequence_limit": ("Known/new groups are relative to the declared train membership. No frame ground truth, inference, independence, causal leakage or significance is established. Empty scopes have no measured accuracy.","Grupos conhecidos/novos dependem do treino declarado. Não se estabelece verdade por quadro, inferência, independência, vazamento causal ou significância. Escopos vazios não têm acurácia medida."),
+    "paired_sequence_support": ("Paired sequence support","Suporte das sequências pareadas"),
+    "paired_sequence_metrics": ("Paired correctness and accuracy by scope","Acertos pareados e acurácia por escopo"),
+    "paired_sequence_first_ties": ("First top-score ties","Empates no primeiro"),
+    "paired_sequence_second_ties": ("Second top-score ties","Empates no segundo"),
+    "paired_sequence_disagree": ("Prediction disagreements","Previsões divergentes"),
+    "paired_sequence_group_note": ("Equal-group accuracy assigns the same weight to each declared group. The anonymous group table is for the complete test scope; no source group IDs appear.","A acurácia com peso igual por grupo atribui o mesmo peso a cada grupo declarado. A tabela anônima de grupos usa o teste completo; não exibe IDs de origem."),
+
     "paired_event_title": ("Paired event predictions","Previsões pareadas por evento"),
     "paired_event_intro": ("Compare two complete sets of predictions against the same declared test events.","Compare dois conjuntos completos de previsões nos mesmos eventos declarados de teste."),
     "paired_event_limit": ("Supplied labels and predictions only. No training, inference or filtering; equal-stratum weighting is descriptive, not evidence of independence, leakage, causality or significance.","Apenas classes e previsões fornecidas. Sem treino, inferência ou filtragem; o peso igual por estrato é descritivo, não comprova independência, vazamento, causalidade ou significância."),
@@ -554,6 +565,38 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="paired-sequence-scores":
+        sections.append(section("overview",cards(counts,("event_records","frame_records","configured_class_count","train_events","test_events","multi_frame_events"))))
+        keys=("test","test_known_groups","test_new_groups")
+        scopes=report["metrics_by_scope"]
+        body=table(("partition","event_records","frame_records","camera_groups","labels_absent_from_train","paired_sequence_first_ties","paired_sequence_second_ties","paired_sequence_disagree"),[
+            (t(key),*(n(scopes[key][field]) for field in ("event_records","frame_records","camera_groups","labels_absent_from_train","first_top_ties","second_top_ties","prediction_disagreements"))) for key in keys])
+        sections.append(section("paired_sequence_support",body))
+        counts_fields=("both_correct","first_only_correct","second_only_correct","both_incorrect")
+        headers=("partition",*("paired_"+k for k in counts_fields),"paired_first_accuracy","paired_second_accuracy",
+                 "paired_accuracy_difference","paired_first_macro","paired_second_macro","paired_macro_difference")
+        rows=[]
+        for key in keys:
+            r=scopes[key]["paired_test"]
+            if r is None:
+                if scopes[key]["event_records"]!=0:
+                    raise ValueError("Nonempty paired sequence scope lacks metrics")
+                rows.append((t(key),*("—",)*10))
+            else:
+                rows.append((t(key),*(n(r[k]) for k in counts_fields),n(r["first_accuracy"],True),n(r["second_accuracy"],True),
+                    signed_pp(r["accuracy_difference"]),n(r["first_macro_stratum_accuracy"],True),
+                    n(r["second_macro_stratum_accuracy"],True),signed_pp(r["macro_stratum_accuracy_difference"])))
+        sections.append(section("paired_sequence_metrics",table(headers,rows)))
+        r=scopes["test"]["paired_test"]
+        if r is not None:
+            rows=r["stratum_results"]
+            if len(rows)!=r["strata"] or not 1<=len(rows)<=1000:
+                raise ValueError("Invalid paired sequence group support")
+            body=f'<p>{t("paired_sequence_group_note")}</p>'+table(
+                ("paired_ordinal","paired_event_count",*("paired_"+k for k in counts_fields),"paired_first_accuracy","paired_second_accuracy","paired_accuracy_difference"),
+                [(n(row["ordinal"]),n(row["events"]),*(n(row[k]) for k in counts_fields),n(row["first_accuracy"],True),
+                  n(row["second_accuracy"],True),signed_pp(row["accuracy_difference"])) for row in rows])
+            sections.append(section("paired_event_strata",body))
     elif command=="paired-event-predictions":
         r=report["paired_test"]
         body=cards({"paired_event_count":r["events"],"paired_strata_count":r["strata"]},("paired_event_count","paired_strata_count"))
@@ -715,7 +758,7 @@ def render_metadata_report(report, command, locale="en"):
             indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
-    if command in ("sequence-scores","candidate-support","event-chronology","paired-event-predictions"):
+    if command in ("sequence-scores","candidate-support","event-chronology","paired-event-predictions","paired-sequence-scores"):
         pass # Separate event scopes are rendered above.
     elif plan is None:
         sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
@@ -819,7 +862,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"paired-event-predictions":"paired_event_","event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"paired-sequence-scores":"paired_sequence_","paired-event-predictions":"paired_event_","event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
