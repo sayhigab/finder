@@ -1,5 +1,6 @@
 """Fixed models on locked events; no frame-label metric or bounding boxes."""
 import argparse
+import csv
 from collections import Counter,defaultdict
 import hashlib
 import json
@@ -54,7 +55,23 @@ def verify_metrics(rows,report):
     np.testing.assert_allclose(report["equal_camera_event_accuracy"],np.mean([np.mean(v) for v in by_group.values()]),rtol=0,atol=1e-12)
 
 
-def evaluate(directory):
+def export_inputs(directory,events,model_name,frame_probabilities):
+    """Explicit local-only export for reproducing the score CLI; never public."""
+    output=directory/"private-score-inputs"/model_name
+    output.mkdir(parents=True,exist_ok=False)
+    def write(name,header,rows):
+        with (output/name).open("x",encoding="utf-8",newline="") as f:
+            w=csv.writer(f);w.writerow(header);w.writerows(rows)
+    write("events.csv",("event_id","group","split","label"),
+          [(e["event"],e["location"],"train" if e["split"]=="train" else "test",e["label"]) for e in events])
+    write("frames.csv",("frame_id","event_id"),[(f["id"],e["event"]) for e in events for f in e["frames"]])
+    write("scores.csv",("frame_id","probabilities"),[(f["id"],json.dumps(frame_probabilities[i,j].tolist(),allow_nan=False,separators=(",",":")))
+          for i,e in enumerate(events) for j,f in enumerate(e["frames"])])
+    (output/"classes.json").write_text(json.dumps({"schema_version":1,"labels":list(LABEL_ORDER)},indent=2)+"\n",encoding="utf-8")
+    return output
+
+
+def evaluate(directory,export_frame_scores=False):
     events=locked(directory)
     preflight,review=load_review(directory)
     hashes=json.loads((directory/"byte-hashes.json").read_text())
@@ -99,6 +116,7 @@ def evaluate(directory):
                 return result
             summary[s]={"primary_mean_features":metric(primary),"alternative_mean_frame_probabilities":metric(alternate),
                         "event_predictions_differ":int(sum(primary[i].argmax()!=alternate[i].argmax() for i in ids))}
+        if export_frame_scores:export_inputs(directory,events,name,frame_probs)
         results[name]=summary
     report={"schema_version":1,"scope":"whole_event_predictions_only","selection_sha256":SELECTION,
        "model":model_meta,"preflight":preflight,"review":{"frames_visually_screened":240,
@@ -114,4 +132,6 @@ def evaluate(directory):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory",required=True,type=Path)
-    evaluate(p.parse_args().directory)
+    p.add_argument("--export-frame-scores",action="store_true",help="Explicit private local score inputs; never share automatically")
+    args=p.parse_args()
+    evaluate(args.directory,args.export_frame_scores)
