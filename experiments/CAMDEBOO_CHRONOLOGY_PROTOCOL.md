@@ -79,3 +79,13 @@ and 10,222 images, not on any gap or model outcome. Apply the unchanged
 chronological rule if and only if structural and clock support permits.
 Do not substitute inferred times from filenames if the fallback also lacks
 them.
+
+Fallback archive pinned before calculating gaps: Kgalagadi ZIP SHA-256
+`eccad79e09a6afa6e083b7d15a051f5b6443263ca894bf0882fb8691b8877dee`,
+member `SnapshotKgalagai_S1_v1.0.json` (publisher's literal spelling)
+SHA-256 `16e013fef2e45a6504b8a0d2e3b681a136a11d4737a129b277929e44c0f4966d`.
+Preliminary structural inventory: 3,611 complete one-based events at
+20 locations, 10,357 image records, 10,402 annotations, all recorded
+time strings syntactically formatted. No actual gaps or labels inspected
+before this lock. Metadata image count and publisher image availability
+count are distinct as above.
