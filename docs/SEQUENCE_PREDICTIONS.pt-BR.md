@@ -45,5 +45,5 @@ identidade, composição e separação dos eventos com os metadados.
 A API não decodifica imagens nem comprova os rótulos, independência
 ou causalidade.
 
-[Protocolo Snapshot Karoo por evento](../experiments/KAROO_EVENT_PROTOCOL.md)
+[Benchmark Snapshot Karoo por evento](../experiments/KAROO_EVENT_RESULTS.md)
 (em inglês).

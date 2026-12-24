@@ -44,4 +44,4 @@ The caller is responsible for validating event identity, membership and
 split separation against source metadata. The API does not decode images or
 establish ground truth, data independence or causal importance.
 
-[Snapshot Karoo event-level protocol](../experiments/KAROO_EVENT_PROTOCOL.md).
+[Snapshot Karoo event-level benchmark](../experiments/KAROO_EVENT_RESULTS.md).
