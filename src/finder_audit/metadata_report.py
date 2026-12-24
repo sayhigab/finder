@@ -18,7 +18,8 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
            "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
-           "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json")}
+           "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json"),
+           "microscopy-tensors": ("Microscopy tensors", "microscopy_tensors.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -138,6 +139,21 @@ T = {
     "tiff_width": ("Width (pixels)","Largura (pixels)"),
     "tiff_height": ("Height (pixels)","Altura (pixels)"),
     "tiff_bit_depth": ("Bit depth","Profundidade de bits"),
+    'tensor_title': ('Local multichannel tensor preflight', 'Pré-verificação de tensores multicanais locais'),
+    'tensor_intro': ('Validate explicit channel order, dimensions and fixed scaling before model evaluation.', 'Confira ordem dos canais, dimensões e escala fixa antes de avaliar um modelo.'),
+    'tensor_limit': ('Selected local TIFF channels were decoded and prepared as float32 NCHW tensors. No model ran. Contract agreement does not prove model compatibility, registration or biological independence.', 'Os canais TIFF locais selecionados foram decodificados e preparados como tensores float32 NCHW. Nenhum modelo foi executado. O contrato não prova compatibilidade com um modelo, alinhamento ou independência biológica.'),
+    'tensor_note': ('Raw counts are cast exactly to float32. Full-range scaling divides by the declared unsigned maximum, never by measured extrema. No missing-channel fill, resize or RGB conversion.', 'Valores brutos são convertidos exatamente para float32. A escala de faixa completa divide pelo máximo sem sinal declarado, nunca pelos extremos observados. Não há preenchimento de canais ausentes, redimensionamento ou conversão RGB.'),
+    'prepared_sites': ('Prepared site tensors', 'Tensores de sítios preparados'),
+    'tensor_values': ('Tensor values', 'Valores nos tensores'),
+    'total_tensor_bytes': ('Total tensor bytes', 'Total de bytes dos tensores'),
+    'eight_bit_channels': ('8-bit contract channels', 'Canais de 8 bits do contrato'),
+    'sixteen_bit_channels': ('16-bit contract channels', 'Canais de 16 bits do contrato'),
+    'raw_count_channels': ('Raw-count channels', 'Canais com valores brutos'),
+    'full_range_channels': ('Full-range scaled channels', 'Canais com escala de faixa completa'),
+    'repeated_tensor_groups': ('Exact tensor duplicate groups', 'Grupos de tensores idênticos'),
+    'cross_split_tensor_groups': ('Exact tensor groups across splits', 'Grupos de tensores idênticos entre partições'),
+    'tensor_height': ('Tensor height', 'Altura do tensor'),
+    'tensor_width': ('Tensor width', 'Largura do tensor'),
     'tiff_title': ('Local TIFF channel preflight', 'Pré-verificação de canais TIFF locais'),
     'tiff_intro': ('Check explicitly selected grayscale channel files before model evaluation.', 'Confira os arquivos de canais em escala de cinza selecionados antes de avaliar um modelo.'),
     'tiff_limit': ('Selected local TIFF pixels were decoded without RGB conversion. No classifier ran. Equal dimensions do not prove registration, biological independence or image rights.', 'Os pixels dos TIFFs locais selecionados foram decodificados sem conversão RGB. Nenhum classificador foi executado. Dimensões iguais não comprovam alinhamento, independência biológica ou direitos de uso.'),
@@ -264,6 +280,11 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-tensors":
+        body=f'<p>{t("tensor_note")}</p>'+cards(counts,("well_records","prepared_sites","decoded_tiffs","expected_channel_count","tensor_height","tensor_width"))
+        body+=indicators(counts,("eight_bit_channels","sixteen_bit_channels","raw_count_channels","full_range_channels",
+                                "tensor_values","total_file_bytes","total_tensor_bytes","repeated_tensor_groups","cross_split_tensor_groups"))
+        sections.append(section("overview",body))
     elif command=="microscopy-tiffs":
         body=f'<p>{t("tiff_note")}</p>'+cards(counts,("well_records","decoded_tiffs","observed_sites","complete_geometry_sites","eight_bit_tiffs","sixteen_bit_tiffs"))
         body+=indicators(counts,("expected_channel_count","total_file_bytes","decoded_pixels",
@@ -329,7 +350,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -345,7 +366,11 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        if command=="microscopy-tiffs":
+        if command=="microscopy-tensors":
+            cov=("prepared_sites","decoded_tiffs","tensor_values","total_file_bytes","total_tensor_bytes")
+            content+=f'<h3>{t("coverage")}</h3><p>{t("tensor_note")}</p>'+table(("partition",*cov),[
+                (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-tiffs":
             cov=("decoded_tiffs","observed_sites","complete_geometry_sites","missing_expected_channel_slots",
                  "unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth")
             content+=f'<h3>{t("coverage")}</h3><p>{t("tiff_note")}</p>'+table(("partition",*cov),[
@@ -408,9 +433,9 @@ def render_metadata_report(report, command, locale="en"):
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
-            '<title>Finder · '+t("tiff_title" if command=="microscopy-tiffs" else "title")+'</title><style>'+CSS+extra+'</style></head><body><main>'
-            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("tiff_title" if command=="microscopy-tiffs" else "title")+'</h1><p>'+t("tiff_intro" if command=="microscopy-tiffs" else "intro")+'</p></header>'
-            '<aside class="notice" role="note">'+t("tiff_limit" if command=="microscopy-tiffs" else "limit")+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
+            '<title>Finder · '+t("tensor_title" if command=="microscopy-tensors" else ("tiff_title" if command=="microscopy-tiffs" else "title"))+'</title><style>'+CSS+extra+'</style></head><body><main>'
+            '<header><div class="brand">FINDER · '+FORMATS[command][0]+'</div><h1>'+t("tensor_title" if command=="microscopy-tensors" else ("tiff_title" if command=="microscopy-tiffs" else "title"))+'</h1><p>'+t("tensor_intro" if command=="microscopy-tensors" else ("tiff_intro" if command=="microscopy-tiffs" else "intro"))+'</p></header>'
+            '<aside class="notice" role="note">'+t("tensor_limit" if command=="microscopy-tensors" else ("tiff_limit" if command=="microscopy-tiffs" else "limit"))+'</aside>'+nav+''.join(sections)+'<footer>'+t("footer")+'</footer></main></body></html>\n')
 
 
 def write_metadata_report(report, command, output, locale="en"):
