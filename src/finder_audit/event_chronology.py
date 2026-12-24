@@ -5,11 +5,12 @@ import hashlib
 from pathlib import Path
 
 from .event_temporal import _parse, MAX_BYTES, MAX_SECONDS
+from .chronology_labels import read_labels, LabelSupport
 
 MAX_GAPS = 32
 
 
-def audit_event_chronology(metadata, gaps):
+def audit_event_chronology(metadata, gaps, labels_path=None):
     # Exactly the snapshot parsed is hashed, with no source data in the output.
     gaps=list(gaps)
     if (not 1<=len(gaps)<=MAX_GAPS or any(type(x) is not int or not 0<=x<=MAX_SECONDS for x in gaps)
@@ -20,17 +21,28 @@ def audit_event_chronology(metadata, gaps):
         raw=handle.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:
         raise ValueError("Chronology metadata exceeds 64 MiB")
+    labels, label_digest = read_labels(labels_path) if labels_path is not None else (None, None)
+    label_support = LabelSupport(gaps) if labels is not None else None
     domains=defaultdict(lambda:defaultdict(list))
     totals=Counter()
     unknown=Counter()
     groups=set()
-    for _,group,split,clock,start,end in _parse(raw):
+    for event,group,split,clock,start,end in _parse(raw):
+        label = ""
+        if labels is not None:
+            if event not in labels:
+                raise ValueError("Event label CSV must cover exactly the declared events")
+            label = labels.pop(event)
+            if split == "test":
+                label_support.add_test(label, clock)
         totals[split]+=1
         groups.add(group)
         if clock is None:
             unknown[split]+=1
         else:
-            domains[group,clock][split].append((start,end))
+            domains[group,clock][split].append((start,end,label))
+    if labels:
+        raise ValueError("Event label CSV contains undeclared events")
     if not totals:
         raise ValueError("No declared event records")
     train=totals["train"]
@@ -62,20 +74,25 @@ def audit_event_chronology(metadata, gaps):
             counts["test_without_comparable_train"]+=len(after)
             continue
         counts["test_domains_with_comparable_train"]+=1
-        cutoff=min(start for start,end in after)
+        cutoff=min(start for start,end,label in after)
         earlier=[]
-        for start,end in before:
+        earlier_labels=[]
+        for start,end,label in before:
             if start>=cutoff:
                 counts["train_later_or_at_cutoff"]+=1
             elif end>=cutoff:
                 counts["train_straddle_or_touch"]+=1
             else:
                 earlier.append(end)
+                if label_support is not None:
+                    earlier_labels.append((end,label))
         counts["train_strictly_before"]+=len(earlier)
         if earlier:
             counts["test_domains_with_strict_train"]+=1
             counts["test_events_with_strict_train"]+=len(after)
             strict_groups.add(group)
+        if label_support is not None:
+            label_support.add_domain(cutoff, earlier_labels, after)
         earlier.sort()
         for i,gap in enumerate(gaps):
             # End must be strictly less than boundary minus gap. A gap
@@ -90,7 +107,7 @@ def audit_event_chronology(metadata, gaps):
                  "train_later_or_at_cutoff","train_straddle_or_touch","train_strictly_before")):
         raise AssertionError("Train support accounting differs")
     counts["test_groups_with_strict_train"]=len(strict_groups)
-    return {"schema_version":1,"dataset_format":"Fixed-test chronology",
+    result = {"schema_version":1,"dataset_format":"Fixed-test chronology",
             "scope":"declared_train_and_fixed_test_group_clock_intervals",
             "source_sha256":{"metadata":hashlib.sha256(raw).hexdigest()},
             "counts":counts,
@@ -106,3 +123,7 @@ def audit_event_chronology(metadata, gaps):
                 "Validation events are not used. Unknown or incomparable clock domains are unsupported, "
                 "not safe negatives. The earliest test start bounds the entire same-domain training pool. "
                 "Retained support describes a hypothetical filter, not a recommendation or evidence of independence."}
+    if label_support is not None:
+        result["source_sha256"]["labels"] = label_digest
+        result["label_support"] = label_support.summarize(result["gap_summary"], test)
+    return result

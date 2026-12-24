@@ -31,6 +31,20 @@ FORMATS = {"event-chronology": ("Fixed-test chronology", "event_chronology.json"
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "chronology_labels": ("Declared label support","Suporte das classes declaradas"),
+    "chronology_label_note": ("Known test labels without retained training are counted separately from unknown labels. Same-domain support requires an identical group and known clock. Loss is relative to the zero-second gap; not model accuracy or evidence of independence.","Classes conhecidas sem treino mantido são contadas separadamente das desconhecidas. Suporte no mesmo domínio exige grupo e relógio conhecido idênticos. A perda é relativa ao intervalo de zero segundos; não mede acurácia nem independência."),
+    "known_test_events": ("Test events with known label","Eventos de teste com classe conhecida"),
+    "unknown_test_events": ("Test events with unknown label","Eventos de teste com classe desconhecida"),
+    "known_test_events_unknown_clock": ("Known-label test events with unknown clock","Teste com classe conhecida e relógio desconhecido"),
+    "known_test_labels": ("Distinct known test labels","Classes distintas conhecidas no teste"),
+    "known_retained_train_events": ("Retained training with known label","Treino mantido com classe conhecida"),
+    "unknown_retained_train_events": ("Retained training with unknown label","Treino mantido com classe desconhecida"),
+    "known_retained_train_labels": ("Distinct retained training labels","Classes distintas no treino mantido"),
+    "known_test_labels_absent_globally": ("Test labels absent globally","Classes de teste ausentes globalmente"),
+    "known_test_events_without_label_globally": ("Known test events without global label support","Teste conhecido sem suporte global da classe"),
+    "known_test_events_without_label_same_domain": ("Known test events without same-domain label support","Teste conhecido sem suporte da classe no domínio"),
+    "known_test_events_losing_label_globally": ("Known test events losing global support","Teste conhecido que perde suporte global"),
+    "known_test_events_losing_label_same_domain": ("Known test events losing same-domain support","Teste conhecido que perde suporte no domínio"),
     "chronology_title": ("Fixed-test chronology","Cronologia de teste fixo"),
     "chronology_intro": ("Compare hypothetical training support before a fixed future test set at different declared elapsed-time gaps.","Compare o suporte hipotético de treino antes de um teste futuro fixo para diferentes intervalos de tempo declarados."),
     "chronology_limit": ("No assignment, training or inference. Unknown and incomparable clocks are unsupported, not evidence of separation. Retaining training events is not a recommendation or proof of independence.","Sem reatribuição, treinamento ou inferência. Relógios desconhecidos ou incompatíveis não comprovam separação. Manter eventos de treino não é recomendação nem prova de independência."),
@@ -523,6 +537,13 @@ def render_metadata_report(report, command, locale="en"):
         sections.append(section("overview",body))
         fields=("gap_seconds","retained_train_events","strict_train_events_excluded_by_gap","fixed_test_events","test_events_with_retained_train","test_events_without_retained_train","test_domains_with_retained_train","test_domains_losing_strict_train","test_groups_with_retained_train")
         sections.append(section("chronology_gap_summary",table(fields,[tuple(n(row[k]) for k in fields) for row in report["gap_summary"]])))
+        if "label_support" in report:
+            support=report["label_support"]
+            body=f'<p>{t("chronology_label_note")}</p>'
+            body+=cards(support,("known_test_events","unknown_test_events","known_test_events_unknown_clock","known_test_labels"))
+            fields=("gap_seconds","known_retained_train_events","unknown_retained_train_events","known_retained_train_labels","known_test_labels_absent_globally","known_test_events_without_label_globally","known_test_events_without_label_same_domain","known_test_events_losing_label_globally","known_test_events_losing_label_same_domain")
+            body+=table(fields,[tuple(n(row[k]) for k in fields) for row in support["gap_summary"]])
+            sections.append(section("chronology_labels",body))
     elif command=="candidate-support":
         body=f'<p>{t("candidate_event_complete" if report["search_complete"] else "candidate_event_incomplete")}</p>'
         body+=cards(report,("manifest_samples","declared_events","participating_events","same_event_frame_pairs","same_events_with_candidates"))

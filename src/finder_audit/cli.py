@@ -46,6 +46,7 @@ def main(argv=None):
     temporal_components.add_argument("--private-review",action="store_true",help="Write a private, linkable input-row-ordinal review CSV")
     chronology=subs.add_parser("event-chronology",help="Audit training support before an unchanged declared test window")
     chronology.add_argument("--metadata",required=True,type=Path)
+    chronology.add_argument("--labels",type=Path,help="Optional exact event_id,label CSV (blank for unknown)")
     chronology.add_argument("--gap-seconds",required=True,type=int,action="append",help="Inclusive exclusion gap; repeat up to 32 times")
     temporal=subs.add_parser("event-temporal",help="Audit declared event interval proximity across partitions; no photos")
     temporal.add_argument("--metadata",required=True,type=Path,help="Event/group/split and explicit clock interval CSV")
@@ -295,7 +296,9 @@ def main(argv=None):
             return
         elif args.command=="event-chronology":
             from .event_chronology import audit_event_chronology
-            result=audit_event_chronology(args.metadata,args.gap_seconds)
+            result=audit_event_chronology(args.metadata,args.gap_seconds,args.labels)
+            if args.labels is not None and file_sha256(args.labels)!=result["source_sha256"]["labels"]:
+                raise ValueError("Chronology labels changed during audit")
             if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or file_sha256(args.metadata)!=result["source_sha256"]["metadata"]:
                 raise ValueError("Chronology metadata changed during audit")
             record["metadata_source_sha256"]=result["source_sha256"]
