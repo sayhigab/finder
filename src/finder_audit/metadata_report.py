@@ -13,7 +13,8 @@ import uuid
 from .provenance import stable_digest
 from .report import CSS
 
-FORMATS = {"event-chronology": ("Fixed-test chronology", "event_chronology.json"),
+FORMATS = {"paired-event-predictions": ("Paired event predictions", "paired_event_predictions.json"),
+           "event-chronology": ("Fixed-test chronology", "event_chronology.json"),
            "candidate-support": ("Candidate event support", "candidate_support.json"),
            "coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
@@ -31,6 +32,28 @@ FORMATS = {"event-chronology": ("Fixed-test chronology", "event_chronology.json"
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "paired_event_title": ("Paired event predictions","Previsões pareadas por evento"),
+    "paired_event_intro": ("Compare two complete sets of predictions against the same declared test events.","Compare dois conjuntos completos de previsões nos mesmos eventos declarados de teste."),
+    "paired_event_limit": ("Supplied labels and predictions only. No training, inference or filtering; equal-stratum weighting is descriptive, not evidence of independence, leakage, causality or significance.","Apenas classes e previsões fornecidas. Sem treino, inferência ou filtragem; o peso igual por estrato é descritivo, não comprova independência, vazamento, causalidade ou significância."),
+    "paired_event_summary": ("Accuracy on identical test events","Acurácia nos mesmos eventos de teste"),
+    "paired_event_strata": ("Anonymous stratum breakdown","Detalhamento por estrato anônimo"),
+    "paired_event_stratum_note": ("Each row is an anonymous stratum in sorted input-stratum order. Macro accuracy weights all declared strata equally, regardless of their event counts. A small stratum can strongly affect the macro result.","Cada linha representa um estrato anônimo na ordem dos identificadores de entrada. A acurácia macro dá peso igual a todos os estratos, independentemente da quantidade de eventos. Um estrato pequeno pode influenciar muito esse resultado."),
+    "paired_event_count": ("Paired events","Eventos pareados"),
+    "paired_strata_count": ("Declared strata","Estratos declarados"),
+    "paired_first_correct": ("First correct","Primeiro correto"),
+    "paired_second_correct": ("Second correct","Segundo correto"),
+    "paired_both_correct": ("Both correct","Ambos corretos"),
+    "paired_first_only_correct": ("First only correct","Só o primeiro correto"),
+    "paired_second_only_correct": ("Second only correct","Só o segundo correto"),
+    "paired_both_incorrect": ("Both incorrect","Ambos incorretos"),
+    "paired_first_accuracy": ("First accuracy","Acurácia do primeiro"),
+    "paired_second_accuracy": ("Second accuracy","Acurácia do segundo"),
+    "paired_accuracy_difference": ("Second minus first (pp)","Segundo menos primeiro (p.p.)"),
+    "paired_first_macro": ("First equal-stratum accuracy","Acurácia do primeiro com peso igual por estrato"),
+    "paired_second_macro": ("Second equal-stratum accuracy","Acurácia do segundo com peso igual por estrato"),
+    "paired_macro_difference": ("Macro difference (pp)","Diferença macro (p.p.)"),
+    "paired_ordinal": ("Stratum number","Número do estrato"),
+
     "chronology_labels": ("Declared label support","Suporte das classes declaradas"),
     "chronology_label_note": ("Known test labels without retained training are counted separately from unknown labels. Same-domain support requires an identical group and known clock. Loss is relative to the zero-second gap; not model accuracy or evidence of independence.","Classes conhecidas sem treino mantido são contadas separadamente das desconhecidas. Suporte no mesmo domínio exige grupo e relógio conhecido idênticos. A perda é relativa ao intervalo de zero segundos; não mede acurácia nem independência."),
     "known_test_events": ("Test events with known label","Eventos de teste com classe conhecida"),
@@ -531,6 +554,31 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="paired-event-predictions":
+        r=report["paired_test"]
+        body=cards({"paired_event_count":r["events"],"paired_strata_count":r["strata"]},("paired_event_count","paired_strata_count"))
+        fields=("first_correct","second_correct","both_correct","first_only_correct","second_only_correct","both_incorrect")
+        body+=indicators({"paired_"+k:r[k] for k in fields},tuple("paired_"+k for k in fields))
+        sections.append(section("overview",body))
+        body=table(("indicator","count"),[
+            (t("paired_first_accuracy"),n(r["first_accuracy"],True)),
+            (t("paired_second_accuracy"),n(r["second_accuracy"],True)),
+            (t("paired_accuracy_difference"),signed_pp(r["accuracy_difference"])),
+            (t("paired_first_macro"),n(r["first_macro_stratum_accuracy"],True)),
+            (t("paired_second_macro"),n(r["second_macro_stratum_accuracy"],True)),
+            (t("paired_macro_difference"),signed_pp(r["macro_stratum_accuracy_difference"]))])
+        sections.append(section("paired_event_summary",body))
+        fields=("first_correct","second_correct","both_correct","first_only_correct","second_only_correct","both_incorrect")
+        headers=("paired_ordinal","paired_event_count",*("paired_"+k for k in fields),
+                 "paired_first_accuracy","paired_second_accuracy","paired_accuracy_difference")
+        rows=r["stratum_results"]
+        if len(rows)!=r["strata"] or not 1<=len(rows)<=1000:
+            raise ValueError("Invalid paired stratum support")
+        body=f'<p>{t("paired_event_stratum_note")}</p>'
+        body+=table(headers,[(n(row["ordinal"]),n(row["events"]),*(n(row[k]) for k in fields),
+              n(row["first_accuracy"],True),n(row["second_accuracy"],True),signed_pp(row["accuracy_difference"]))
+              for row in rows])
+        sections.append(section("paired_event_strata",body))
     elif command=="event-chronology":
         body=cards(counts,("event_records","train_events","test_events","validation_events","train_strictly_before","test_events_with_strict_train"))
         body+=indicators({"chronology_groups":counts["groups"],**counts},("chronology_groups","clock_domains","train_unknown_clock","test_unknown_clock","validation_unknown_clock","train_without_comparable_test","test_without_comparable_train","train_later_or_at_cutoff","train_straddle_or_touch","test_clock_domains","test_domains_with_comparable_train","test_domains_with_strict_train","test_groups_with_strict_train"))
@@ -667,7 +715,7 @@ def render_metadata_report(report, command, locale="en"):
             indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
-    if command in ("sequence-scores","candidate-support","event-chronology"):
+    if command in ("sequence-scores","candidate-support","event-chronology","paired-event-predictions"):
         pass # Separate event scopes are rendered above.
     elif plan is None:
         sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
@@ -771,7 +819,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"paired-event-predictions":"paired_event_","event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
