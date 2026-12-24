@@ -113,3 +113,5 @@ split separation against source metadata. The API does not decode images or
 establish ground truth, data independence or causal importance.
 
 [Snapshot Karoo event-level benchmark](../experiments/KAROO_EVENT_RESULTS.md).
+
+[Verified score-file CLI on the locked benchmark](../experiments/KAROO_SEQUENCE_SCORE_RESULTS.md).

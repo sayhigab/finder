@@ -119,3 +119,5 @@ ou causalidade.
 
 [Benchmark Snapshot Karoo por evento](../experiments/KAROO_EVENT_RESULTS.md)
 (em inglês).
+
+[Verificação do comando com as probabilidades reais do benchmark](../experiments/KAROO_SEQUENCE_SCORE_RESULTS.md) (em inglês).
