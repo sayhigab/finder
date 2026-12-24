@@ -50,3 +50,17 @@ Its gap is measured in rows, not elapsed time; irregular camera triggers
 require a different unit and whole-event boundaries. No upstream code is
 copied. This metadata-only experiment will not assert independence, a
 recommended split, a new model result or accuracy improvement.
+
+## Structural stop and pre-analysis amendment
+
+The original strict gate stopped before any chronological assignments or
+gap outcomes. A complete structural inventory found exactly one event with
+two records at positions 1 and 3 although three frames were declared;
+12,131 events have complete one-based membership, all have a single
+location, and no repeated frame positions were found. Do not reconstruct
+the missing frame or use the shortened interval as complete. We preserve
+this event in the metadata-only inventory with unknown clock and the unused
+validation partition, and apply the unchanged fixed-window rule to the
+remaining structurally complete events. Any other structural ambiguity
+still stops the run. This documented amendment follows the structural
+check only; no gap counts or model outcomes were inspected.
