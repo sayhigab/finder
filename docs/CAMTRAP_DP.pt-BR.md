@@ -77,6 +77,20 @@ ligações não resolve identidade física, eventos, referências repetidas,
 equilíbrio de classes ou conteúdo visual. Veja o
 [teste complementar na Colômbia](../experiments/GBIF_COMPONENTS_RESULTS.md).
 
+## Suporte entre as candidatas elegíveis
+
+O agregado `candidate_support` diferencia imagens elegíveis de
+instalações, IDs de local, dispositivos, eventos e categorias declaradas.
+IDs ausentes são contados separadamente; a contagem do maior evento
+mostra quantas imagens podem representar um único evento. O relatório
+conta categorias em um só evento, sem local conhecido ou em um só local
+conhecido, sem publicar nomes. Com plano de divisão, apresenta as mesmas
+contagens por partição e categorias candidatas ausentes do treino; sem
+plano, o resultado por partição é nulo. A importação informa
+`selected_support` apenas sobre as imagens selecionadas. São unidades
+declaradas, não prova de independência, visibilidade ou acurácia.
+Uma importação que só contém teste não tem comparação entre partições.
+
 ## Converta imagens locais em um manifesto privado
 
 Depois de conferir os metadados e os direitos de uso, prepare um CSV
@@ -123,7 +137,7 @@ incorporados, inclusive EXIF; o manifesto contém nomes científicos que
 podem indicar espécies sensíveis. A marcação pública não é licença nem
 revisão de privacidade. Não publique os dados no GitHub. A importação foi
 testada com imagens locais sintéticas, inclusive falhas e scan pelo CLI;
-o exemplo oficial só foi verificado no nível de metadados.
+uma [importação real de três fotos](../experiments/CAMTRAP_DP_IMPORT_RESULTS.md) também conferiu os bytes originais e as caixas em pixels.
 
 ## Evidência e privacidade
 

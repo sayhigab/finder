@@ -77,6 +77,21 @@ split is generated. Additional event/media-reference constraints, physical
 identity errors, label balance and image content are not covered by this
 graph. See the [Colombian follow-up](../experiments/GBIF_COMPONENTS_RESULTS.md).
 
+## Count support among eligible candidates
+
+The aggregate `candidate_support` distinguishes eligible images from
+declared deployments, location IDs, device IDs, events and categories.
+Missing locations and devices are counted separately, and the largest
+event count shows how many images may represent one event. Categories
+with one event, no known locations or just one known location are
+counted without publishing their names. A supplied split adds the
+same counts per partition, including candidate categories absent from
+candidate train; without a plan, the per-split result is null.
+The import's `selected_support` repeats these diagnostics only for
+the explicitly selected subset. This is declared support, not proof of
+independence, visibility, readiness or accuracy. An import containing
+only test images has no cross-split comparison to evaluate.
+
 ## Build a private image manifest (opt-in)
 
 After checking the metadata and your permissions, create a **reviewed local
@@ -125,14 +140,15 @@ metadata such as EXIF; scientific names are included in the manifest and may
 identify sensitive taxa. A public flag is not a license or a privacy review.
 Do not commit these inputs or results to GitHub. Synthetic local fixtures
 test the import, rejection paths and resulting manifest through the CLI
-and scan; the official example has only been checked at metadata level.
+and scan. A separate [three-photo real import](../experiments/CAMTRAP_DP_IMPORT_RESULTS.md) also checks original bytes and pixel geometry.
 
 ## Evidence and limitations
 
 The [independent GBIF publisher export](../experiments/GBIF_CAMTRAP_RESULTS.md) checked 21,396 media records from 82 deployments. No images were eligible (all explicitly nonpublic, no event IDs). A location-key split illustration eliminated location overlap but left two camera-device keys shared across splits. This tested metadata only.
 
 The [official tagged example](../experiments/CAMTRAP_DP_EXAMPLE.md) was
-tested using only its four metadata files. Read the full [TDWG data
+initially tested using its four metadata files; the separate real-media
+regression is scoped to three public reviewed photos from one event. Read the full [TDWG data
 specification](https://camtrap-dp.tdwg.org/data/) and [metadata
 specification](https://camtrap-dp.tdwg.org/metadata/) for standard
 validation, licensing and publication requirements. The metadata preflight output
