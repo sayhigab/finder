@@ -1,6 +1,7 @@
 """Event-level prediction metrics without inventing frame ground truth."""
 from collections import defaultdict
 import math
+from itertools import islice
 import numpy as np
 from .event_support import event_summary
 
@@ -27,10 +28,11 @@ def pool_event_probabilities(expected_frames, frame_scores, class_count):
     """
     if type(class_count) is not int or not 2<=class_count<=MAX_CLASSES:
         raise ValueError("Expected 2–4096 classes")
-    expected=list(expected_frames)
-    if not 1<=len(expected)<=MAX_FRAMES_PER_EVENT or len(set(expected))!=len(expected):
+    expected=list(islice(expected_frames,MAX_FRAMES_PER_EVENT+1))
+    if (not 1<=len(expected)<=MAX_FRAMES_PER_EVENT or any(not isinstance(k,str) or not k for k in expected)
+            or len(set(expected))!=len(expected)):
         raise ValueError("Empty, repeated or too many declared frames")
-    if set(frame_scores)!=set(expected):
+    if len(frame_scores)!=len(expected) or set(frame_scores)!=set(expected):
         raise ValueError("Frame probability scores must cover the exact declared event")
     return np.mean([_scores(frame_scores[k],class_count) for k in expected],axis=0)
 
