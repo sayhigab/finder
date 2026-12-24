@@ -7,7 +7,7 @@
 The deterministic rule reproduced all five qualifying label pairs and
 selected the pair with greatest fixed test support. It has two source
 labels in two declared sites and 178 fixed future test events (four
-label/domain strata of 83, 6, 44 and 45 events). The same 80 training
+label/domain strata of 83, 6, 44 and 45 events). The 80 training
 events per arm are balanced by stratum (20 each). 75 training events
 are shared; five earlier events beyond 24 hours in the far arm are
 replaced by five within the inclusive 24-hour gap in the exposed arm.
