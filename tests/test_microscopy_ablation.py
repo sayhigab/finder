@@ -10,7 +10,8 @@ from PIL import Image
 
 from finder_audit.cli import main
 from finder_audit.metadata_report import load_completed_metadata,render_metadata_report
-from finder_audit.microscopy_ablation import audit_microscopy_ablation
+from finder_audit.microscopy_ablation import audit_microscopy_ablation, load_baseline
+from finder_audit.microscopy_tensors import TensorContract
 from finder_audit.microscopy_tiffs import FIELDS
 
 
@@ -104,6 +105,33 @@ class MicroscopyAblationTests(unittest.TestCase):
             return "PRIVATE-A",p,{"PRIVATE-A":p,"PRIVATE-B":1-p}
         with patch("finder_audit.microscopy_ablation.open_microscopy_onnx",return_value=(drift,self.model_hash)):
             with self.assertRaisesRegex(ValueError,"Unchanged repeat"):self.audit()
+
+    def test_nonzero_baseline_preserves_declared_input_scaling(self):
+        spec=json.loads(self.contract.read_text())
+        spec["channels"][0]["scale"]="full_range"
+        spec["channels"][1].update({"scale":"full_range","bit_depth":16})
+        self.contract.write_text(json.dumps(spec))
+        contract,sha=TensorContract.load(self.contract)
+        self.spec["tensor_contract_sha256"]=sha
+        self.spec["channels"][0]["raw_value"]=255
+        self.spec["channels"][1]["raw_value"]=32768
+        self.baseline.write_text(json.dumps(self.spec))
+        raw,scaled,tolerance,_=load_baseline(self.baseline,contract,sha)
+        self.assertEqual(raw,[255,32768])
+        self.assertEqual(scaled[0],np.float32(1))
+        self.assertEqual(scaled[1],np.float32(32768/65535))
+        self.assertEqual(tolerance,1e-6)
+
+    def test_noop_replacement_drift_fails(self):
+        self.spec["channels"][0]["raw_value"]=8
+        self.baseline.write_text(json.dumps(self.spec))
+        def drift(t):
+            p=0.8 if len(self.inputs)<2 else 0.79
+            self.inputs.append(t.copy())
+            return "PRIVATE-A",p,{"PRIVATE-A":p,"PRIVATE-B":1-p}
+        with patch("finder_audit.microscopy_ablation.open_microscopy_onnx",return_value=(drift,self.model_hash)):
+            with self.assertRaisesRegex(ValueError,"Unchanged channel replacement"):
+                self.audit()
 
     def test_cli_rerender_and_model_hash(self):
         out=self.root/"out"
