@@ -67,3 +67,6 @@ diagnostic only.
 The optional [fixed numerical fixture](../experiments/CPJUMP1_ONNX_RESULTS.md)
 shows a comparison against an independent decoder and reference computation;
 it is deliberately untrained.
+
+For paired channel sensitivity with a fixed target and explicit baseline,
+see [channel replacement audit](MICROSCOPY_ABLATION.md).

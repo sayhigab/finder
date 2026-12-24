@@ -68,3 +68,6 @@ Diversidade de classes é apenas um indicador de compatibilidade.
 A [conferência numérica fixa](../experiments/CPJUMP1_ONNX_RESULTS.md)
 compara a saída com um decodificador e cálculo de referência
 independentes; o modelo é deliberadamente não treinado.
+
+Para conferir sensibilidade pareada com alvo fixo e referência explícita,
+consulte a [auditoria de substituição de canais](MICROSCOPY_ABLATION.pt-BR.md).
