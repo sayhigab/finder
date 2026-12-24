@@ -1,4 +1,6 @@
 import hashlib
+from io import BytesIO
+import struct
 import json
 import os
 from pathlib import Path
@@ -40,10 +42,10 @@ class CCTImportTests(unittest.TestCase):
     def write(self):
         self.metadata.write_text(json.dumps(self.data))
 
-    def convert(self, reviewed=True):
+    def convert(self, reviewed=True, **kwargs):
         self.out.mkdir(exist_ok=True)
         with patch("urllib.request.urlopen",side_effect=AssertionError("No network")):
-            return import_coco_camtrap(self.metadata,self.splits,self.review,self.local,self.out,reviewed=reviewed)
+            return import_coco_camtrap(self.metadata,self.splits,self.review,self.local,self.out,reviewed=reviewed,**kwargs)
 
     def test_preserves_originals_exact_boxes_and_typed_group_identity(self):
         r=self.convert()
@@ -163,6 +165,86 @@ class CCTImportTests(unittest.TestCase):
         self.assertEqual(result["selected_cross_split_sequences"],1)
         self.assertEqual(result["selected_repeated_byte_hashes"],1)
 
+    def mpo(self, size=(20, 10), *, thumbnail=True, extra=False, rotated=False):
+        out=BytesIO()
+        first=Image.new("RGB",(101,53),"blue")
+        exif=Image.Exif()
+        if rotated:
+            exif[274]=6
+        frames=[Image.new("RGB",size,"green")]
+        if extra:
+            frames.append(Image.new("RGB",(10,5),"red"))
+        first.save(out,format="MPO",save_all=True,append_images=frames,**({"exif":exif} if rotated else {}))
+        raw=out.getvalue()
+        if thumbnail:
+            # Pillow's encoder uses Undefined for later frames. Change only
+            # the fixture MP type, not pixels or frame offsets, to a VGA thumbnail.
+            with Image.open(BytesIO(raw)) as im:
+                entry=im.mpinfo[0xB002][1]
+                old=struct.pack("<LLLHH",0,entry["Size"],entry["DataOffset"],0,0)
+                self.assertEqual(raw.count(old),1)
+                raw=raw.replace(old,struct.pack("<LLLHH",0x010001,entry["Size"],entry["DataOffset"],0,0),1)
+        return raw
+
+    def test_mpo_default_rejected_opt_in_preserves_bytes_and_primary(self):
+        raw=self.mpo()
+        (self.local/"two.png").write_bytes(raw)
+        with self.assertRaisesRegex(ValueError,"explicit primary-frame"):
+            self.convert()
+        self.assertFalse((self.out/"dataset").exists())
+        r=self.convert(allow_verified_primary_mpo=True)
+        self.assertEqual(r["selected_source_formats"],{"JPEG":1,"PNG":0,"MPO":1})
+        self.assertIs(r["allow_verified_primary_mpo"],True)
+        sample=load_manifest(self.out/"dataset/manifest.csv")[1]
+        self.assertEqual(sample.path.suffix,".jpg")
+        self.assertEqual(sample.path.read_bytes(),raw)
+        with Image.open(sample.path) as im:
+            self.assertEqual(im.tell(),0)
+            self.assertEqual(im.size,(101,53))
+            pixel=im.convert("RGB").getpixel((50,25))
+            self.assertGreater(pixel[2],pixel[1])
+        self.assertEqual(sample.box,(10,5,31,16))
+
+    def test_mpo_rejects_ambiguous_corrupt_and_rotated_frames_atomically(self):
+        inputs=[self.mpo((101,53)), self.mpo((20,53)),
+                self.mpo(thumbnail=False), self.mpo(extra=True),
+                self.mpo(rotated=True), self.mpo()[:-100]]
+        for raw in inputs:
+            with self.subTest(length=len(raw)):
+                (self.local/"two.png").write_bytes(raw)
+                with self.assertRaises((ValueError,OSError)):
+                    self.convert(allow_verified_primary_mpo=True)
+                self.assertFalse((self.out/"dataset").exists())
+        (self.local/"two.png").write_bytes(self.mpo())
+        self.data["images"][1]["width"]=102
+        self.write()
+        with self.assertRaisesRegex(ValueError,"primary dimensions"):
+            self.convert(allow_verified_primary_mpo=True)
+        self.assertFalse((self.out/"dataset").exists())
+
+    def test_mpo_keeps_camtrap_dp_single_frame_rule_and_cli_scans(self):
+        from finder_audit.camtrap_import import _image_details
+        raw=self.mpo()
+        with self.assertRaisesRegex(ValueError,"JPEG/PNG"):
+            _image_details(raw,"image/jpeg")
+        (self.local/"two.png").write_bytes(raw)
+        repo=Path(__file__).resolve().parents[1]
+        env={**os.environ,"PYTHONPATH":str(repo/"src")}
+        def cli(*args):
+            return subprocess.run([sys.executable,"-m","finder_audit",*map(str,args)],
+                                  cwd=repo,env=env,capture_output=True,text=True)
+        args=("import-coco-camtrap","--metadata",self.metadata,"--split-plan",self.splits,
+              "--image-map",self.review,"--image-root",self.local,"--reviewed-local-images")
+        failed=cli(*args,"--output",self.root/"bad")
+        self.assertNotEqual(failed.returncode,0)
+        self.assertFalse((self.root/"bad"/"dataset").exists())
+        result=cli(*args,"--allow-verified-primary-mpo","--output",self.out)
+        self.assertEqual(result.returncode,0,result.stderr)
+        record=json.loads((self.out/"run.json").read_text())
+        self.assertIs(record["config"]["allow_verified_primary_mpo"],True)
+        result=cli("scan","--manifest",self.out/"dataset/manifest.csv","--output",self.root/"scan")
+        self.assertEqual(result.returncode,0,result.stderr)
+
     def test_cli_import_scan_and_failed_run(self):
         repo=Path(__file__).resolve().parents[1]
         env={**os.environ,"PYTHONPATH":str(repo/"src")}
@@ -179,6 +261,7 @@ class CCTImportTests(unittest.TestCase):
         r=json.loads((self.out/"run.json").read_text())
         self.assertEqual(r["status"],"FINISHED")
         self.assertIs(r["config"]["reviewed_local_images"],True)
+        self.assertIs(r["config"]["allow_verified_primary_mpo"],False)
         self.assertEqual(r["ordered_image_sha256_digest"],
                          json.loads((self.out/"coco_import.json").read_text())["ordered_image_sha256_digest"])
         self.assertIn("coco_import.json",r["artifacts"])

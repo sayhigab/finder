@@ -52,6 +52,8 @@ def main(argv=None):
     cct_import.add_argument("--image-root",required=True,type=Path)
     cct_import.add_argument("--reviewed-local-images",action="store_true",required=True,
                             help="Confirm local use permission and animal-only image/label review")
+    cct_import.add_argument("--allow-verified-primary-mpo",action="store_true",
+                            help="Allow reviewed MPO with tagged primary and smaller thumbnail; retain original bytes")
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
@@ -173,7 +175,9 @@ def main(argv=None):
         if args.exclude_region:
             config["exclude_regions"]=args.exclude_region
     if args.command=="review": config["review_sha256"]=file_sha256(args.review)
-    if args.command=="import-coco-camtrap": config["reviewed_local_images"]=args.reviewed_local_images
+    if args.command=="import-coco-camtrap":
+        config["reviewed_local_images"]=args.reviewed_local_images
+        config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
     if args.command in ("iwildcam","camtrap-dp","coco-camtrap"):
         config["report_locale"]=args.report_locale
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
@@ -238,7 +242,8 @@ def main(argv=None):
         elif args.command=="import-coco-camtrap":
             from .coco_import import import_coco_camtrap
             result=import_coco_camtrap(args.metadata,args.split_plan,args.image_map,args.image_root,args.output,
-                                       reviewed=args.reviewed_local_images,expected_metadata=record["manifest_sha256"])
+                                       reviewed=args.reviewed_local_images,expected_metadata=record["manifest_sha256"],
+                                       allow_verified_primary_mpo=args.allow_verified_primary_mpo)
             record["metadata_source_sha256"]=result["source_sha256"]
             record["manifest_scope"]="CCT metadata; output manifest and ordered image-byte digest recorded separately."
             record["ordered_image_sha256_digest"]=result["ordered_image_sha256_digest"]

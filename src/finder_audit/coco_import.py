@@ -3,12 +3,14 @@ from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
 import hashlib
-from io import StringIO
+from io import BytesIO, StringIO
 import math
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
 
-from .camtrap_import import (FIELDS, MAX_IMAGES, MAX_IMAGE_BYTES, MAX_TOTAL_BYTES,
+from PIL import Image
+
+from .camtrap_import import (FIELDS, MAX_IMAGES, MAX_IMAGE_BYTES, MAX_TOTAL_BYTES, MAX_PIXELS,
                              _image_details, _local_image)
 from .coco_camtrap import (_inspect_coco_camtrap, _read, _box_state, _dimension_state, SPLITS)
 from .core import load_manifest
@@ -60,8 +62,49 @@ def _aliases(keys, name):
     return {k: f"{name}-{i:05d}" for i,k in enumerate(sorted(set(keys), key=lambda v:(type(v).__name__,v)),1)}
 
 
+def _cct_image_details(raw, declared_size, allow_mpo):
+    """Accept only a declared primary plus a tagged, smaller JPEG thumbnail."""
+    with Image.open(BytesIO(raw)) as im:
+        fmt = im.format
+        if fmt != "MPO":
+            # Pillow can fall back to JPEG on malformed MPF data.
+            if fmt == "JPEG" and any(marker == "APP2" and data.startswith(b"MPF\0")
+                                     for marker, data in im.applist):
+                raise ValueError("Invalid or ambiguous multi-picture JPEG metadata")
+            width, height, suffix = _image_details(raw, None)
+            return width, height, suffix, fmt
+        if allow_mpo is not True:
+            raise ValueError("Selected image must be JPEG/PNG; MPO requires explicit primary-frame opt-in")
+        if im.n_frames != 2 or im.tell() != 0:
+            raise ValueError("MPO must have exactly two frames")
+        entries = im.mpinfo.get(0xB002, [])
+        if (len(entries) != 2
+                or entries[0]["Attribute"]["MPType"] != "Baseline MP Primary Image"
+                or entries[1]["Attribute"]["MPType"] not in {
+                    "Large Thumbnail (VGA Equivalent)", "Large Thumbnail (Full HD Equivalent)"}):
+            raise ValueError("MPO needs an explicitly tagged primary and thumbnail")
+        if im.size != declared_size or im.width * im.height > MAX_PIXELS:
+            raise ValueError("MPO primary dimensions differ from declaration or exceed pixel limit")
+        if im.getexif().get(274, 1) != 1:
+            raise ValueError("MPO primary must have no EXIF orientation transform")
+        im.load()
+        primary = im.size
+        im.seek(1)
+        if (not all(0 < a < b for a, b in zip(im.size, primary))
+                or im.width * im.height > MAX_PIXELS
+                or im.getexif().get(274, 1) != 1):
+            raise ValueError("MPO thumbnail must be smaller on both axes and unrotated")
+        im.load()
+    # Reopen the unchanged byte stream, just as downstream Finder readers do.
+    with Image.open(BytesIO(raw)) as primary_image:
+        if primary_image.format != "MPO" or primary_image.tell() != 0 or primary_image.size != declared_size:
+            raise ValueError("MPO primary is not stable on reopen")
+        primary_image.load()
+    return *declared_size, ".jpg", "MPO"
+
+
 def import_coco_camtrap(metadata, splits, image_map, image_root, output, *,
-                        reviewed=False, expected_metadata=None):
+                        reviewed=False, expected_metadata=None, allow_verified_primary_mpo=False):
     if reviewed is not True:
         raise ValueError("Explicit review and local image use permission must be confirmed")
     report, images, annotations, categories, plan = _inspect_coco_camtrap(metadata, splits)
@@ -121,7 +164,7 @@ def import_coco_camtrap(metadata, splits, image_map, image_root, output, *,
     groups = _aliases((r[4] for r in selected),"location")
     sequences = _aliases((r[5] for r in selected),"sequence")
     group_parts, sequence_parts = defaultdict(set), defaultdict(set)
-    counts, hashes, total = Counter(), [], 0
+    counts, formats, hashes, total = Counter(), Counter(), [], 0
     with TemporaryDirectory(prefix=".cct-stage-",dir=output) as stage:
         stage = Path(stage)
         (stage/"images").mkdir()
@@ -134,7 +177,8 @@ def import_coco_camtrap(metadata, splits, image_map, image_root, output, *,
                     raw=handle.read(MAX_IMAGE_BYTES+1)
                 if len(raw)>MAX_IMAGE_BYTES or total+len(raw)>MAX_TOTAL_BYTES:
                     raise ValueError("Selected images exceed per-file or total byte limit")
-                width,height,suffix=_image_details(raw,None)
+                width,height,suffix,fmt=_cct_image_details(raw,(im["width"],im["height"]),allow_verified_primary_mpo)
+                formats[fmt]+=1
                 if (width,height)!=(im["width"],im["height"]):
                     raise ValueError("Actual image dimensions differ from CCT declaration")
                 relative=f"images/image-{i:05d}{suffix}"
@@ -149,6 +193,8 @@ def import_coco_camtrap(metadata, splits, image_map, image_root, output, *,
         result={"schema_version":1,"scope":"explicit_reviewed_local_cct_import",
                 "source_sha256":{**report["source_sha256"],"image_map":hashlib.sha256(raw_map).hexdigest()},
                 "selected_images":len(selected),"selected_bytes":total,
+                "allow_verified_primary_mpo":bool(allow_verified_primary_mpo),
+                "selected_source_formats":{f:formats[f] for f in ("JPEG","PNG","MPO")},
                 "selected_splits":{s:counts[s] for s in SPLITS},
                 "selected_location_groups":len(groups),"selected_sequences":len(sequences),
                 "selected_cross_split_locations":sum(len(p)>1 for p in group_parts.values()),
@@ -159,7 +205,8 @@ def import_coco_camtrap(metadata, splits, image_map, image_root, output, *,
                 "ordered_image_sha256_digest":stable_digest(hashes),
                 "limitations":["Review map asserts permission and reviewed animal labels; these are not independently authenticated.",
                                "No source file references or media URLs fetched. No inferred labels, locations or sequence IDs.",
-                               "Original bytes including embedded metadata retained; keep dataset private.",
+                               "Original bytes including embedded metadata and auxiliary frames retained; keep dataset private.",
+                               "MPO opt-in checks decoder, frame tags, dimensions and orientation, not annotation correctness or matching thumbnail content. Only primary pixels enter downstream analysis.",
                                "No duplicate removal or independence guarantee. Run scan next."]}
         stage.rename(output/"dataset")
     return result
