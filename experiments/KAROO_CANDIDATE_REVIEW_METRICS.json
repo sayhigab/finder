@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "scope": "locked_candidate_review",
+  "candidate_digest": "8d008e5b8d8f90a40c61fece486d98c4399c15fb089e57f6a5856bd45464ec8c",
+  "decisions_sha256": "d1d5f7cc4b45eb2e0e430b5fb56f62ff7cbb3ad3099b549d2ed4afcfe7647b0a",
+  "clock_sha256": "5f0baa82cd8edb581ae19300e327ef39bfe33149c858df36a08ce1488dbe8229",
+  "reviewer": "single_assistant_visual_review",
+  "display": "paired_thumbnails_bottom_ten_percent_masked",
+  "counts": {
+    "all": {
+      "frame_pairs": {
+        "total": 33,
+        "observations": {
+          "distinct_visible_content": 33
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 3
+          },
+          {
+            "seconds": 600,
+            "pairs": 15
+          },
+          {
+            "seconds": 3600,
+            "pairs": 23
+          },
+          {
+            "seconds": 86400,
+            "pairs": 23
+          }
+        ]
+      },
+      "event_pairs": {
+        "total": 8,
+        "observations": {
+          "distinct_visible_content": 8
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 1
+          },
+          {
+            "seconds": 600,
+            "pairs": 3
+          },
+          {
+            "seconds": 3600,
+            "pairs": 5
+          },
+          {
+            "seconds": 86400,
+            "pairs": 5
+          }
+        ]
+      }
+    },
+    "cross_partition": {
+      "frame_pairs": {
+        "total": 20,
+        "observations": {
+          "distinct_visible_content": 20
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 0
+          },
+          {
+            "seconds": 600,
+            "pairs": 12
+          },
+          {
+            "seconds": 3600,
+            "pairs": 19
+          },
+          {
+            "seconds": 86400,
+            "pairs": 19
+          }
+        ]
+      },
+      "event_pairs": {
+        "total": 4,
+        "observations": {
+          "distinct_visible_content": 4
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 0
+          },
+          {
+            "seconds": 600,
+            "pairs": 2
+          },
+          {
+            "seconds": 3600,
+            "pairs": 3
+          },
+          {
+            "seconds": 86400,
+            "pairs": 3
+          }
+        ]
+      }
+    },
+    "same_partition": {
+      "frame_pairs": {
+        "total": 13,
+        "observations": {
+          "distinct_visible_content": 13
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 3
+          },
+          {
+            "seconds": 600,
+            "pairs": 3
+          },
+          {
+            "seconds": 3600,
+            "pairs": 4
+          },
+          {
+            "seconds": 86400,
+            "pairs": 4
+          }
+        ]
+      },
+      "event_pairs": {
+        "total": 4,
+        "observations": {
+          "distinct_visible_content": 4
+        },
+        "unknown_clock_pairs": 0,
+        "within_threshold": [
+          {
+            "seconds": 0,
+            "pairs": 0
+          },
+          {
+            "seconds": 60,
+            "pairs": 1
+          },
+          {
+            "seconds": 600,
+            "pairs": 1
+          },
+          {
+            "seconds": 3600,
+            "pairs": 2
+          },
+          {
+            "seconds": 86400,
+            "pairs": 2
+          }
+        ]
+      }
+    }
+  }
+}
