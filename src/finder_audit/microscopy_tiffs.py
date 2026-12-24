@@ -42,8 +42,8 @@ def _single(value):
     return value
 
 
-def inspect_tiff(raw, pixel_budget=None):
-    """Return exact grayscale shape, bit depth, and canonical decoded digest."""
+def decode_tiff(raw, pixel_budget=None):
+    """Return a native unsigned 2D channel without reducing its bit depth."""
     # Explicit format restricts decoding to TIFF. No implicit RGB/8-bit conversion.
     with Image.open(BytesIO(raw), formats=("TIFF",)) as im:
         if im.n_frames != 1:
@@ -62,23 +62,28 @@ def inspect_tiff(raw, pixel_budget=None):
         if (pixels.shape != (height, width) or pixels.dtype.kind != "u"
                 or pixels.dtype.itemsize * 8 != bits):
             raise ValueError("Decoded TIFF does not preserve declared grayscale bit depth and shape")
-        # Include shape and bit-depth; normalize endian only, never intensities.
-        canonical = pixels.astype("u1" if bits == 8 else "<u2", copy=False)
-        h = hashlib.sha256(struct.pack(">QQB", width, height, bits))
-        h.update(canonical.tobytes(order="C"))
-        return width, height, bits, h.hexdigest()
+        return pixels.astype("u1" if bits == 8 else "=u2", copy=False)
 
 
-def audit_microscopy_tiffs(manifest, channels, image_root):
+def pixel_digest(pixels):
+    height, width = pixels.shape
+    bits = pixels.dtype.itemsize * 8
+    canonical = np.ascontiguousarray(pixels, dtype="u1" if bits == 8 else "<u2")
+    h = hashlib.sha256(struct.pack(">QQB", width, height, bits))
+    h.update(memoryview(canonical).cast("B"))
+    return h.hexdigest()
+
+
+def inspect_tiff(raw, pixel_budget=None):
+    """Return exact grayscale shape, bit depth, and canonical decoded digest."""
+    pixels = decode_tiff(raw, pixel_budget)
+    height, width = pixels.shape
+    return width, height, pixels.dtype.itemsize * 8, pixel_digest(pixels)
+
+
+def validated_bindings(manifest, image_root):
+    """Validate all declared slots and local paths before decoding any pixel."""
     manifest_hash, rows = _rows(manifest, FIELDS)
-    channel_hash, channel_rows = _rows(channels, ("channel_id",))
-    expected = set()
-    for (channel,) in channel_rows:
-        if channel in expected or len(expected) >= 64:
-            raise ValueError("Duplicate or more than 64 expected channels")
-        expected.add(channel)
-    if not expected:
-        raise ValueError("No expected channels")
     root = Path(image_root)
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Image root must be a trusted local directory")
@@ -103,6 +108,34 @@ def audit_microscopy_tiffs(manifest, channels, image_root):
     if not bindings:
         raise ValueError("TIFF manifest is empty")
 
+    return manifest_hash, bindings, well_splits
+
+
+def read_tiff_bytes(path, remaining_bytes, seen_inodes):
+    with path.open("rb") as f:
+        stat = os.fstat(f.fileno())
+        inode = (stat.st_dev, stat.st_ino)
+        if stat.st_ino and inode in seen_inodes:
+            raise ValueError("Repeated physical TIFF file")
+        if stat.st_ino:
+            seen_inodes.add(inode)
+        raw = f.read(min(MAX_FILE_BYTES,remaining_bytes)+1)
+    if not raw or len(raw)>MAX_FILE_BYTES or len(raw)>remaining_bytes:
+        raise ValueError("TIFF file or aggregate byte budget exceeded")
+    return raw
+
+
+def audit_microscopy_tiffs(manifest, channels, image_root):
+    channel_hash, channel_rows = _rows(channels, ("channel_id",))
+    expected = set()
+    for (channel,) in channel_rows:
+        if channel in expected or len(expected) >= 64:
+            raise ValueError("Duplicate or more than 64 expected channels")
+        expected.add(channel)
+    if not expected:
+        raise ValueError("No expected channels")
+    manifest_hash, bindings, well_splits = validated_bindings(manifest, image_root)
+
     sites = defaultdict(dict)
     byte_groups, pixel_groups = defaultdict(Counter), defaultdict(Counter)
     depth = Counter()
@@ -113,17 +146,8 @@ def audit_microscopy_tiffs(manifest, channels, image_root):
     digest_records = []
     seen_inodes = set()
     for key, channel, split, path in bindings:
-        with path.open("rb") as f:
-            stat = os.fstat(f.fileno())
-            inode = (stat.st_dev, stat.st_ino)
-            if stat.st_ino and inode in seen_inodes:
-                raise ValueError("Repeated physical TIFF file")
-            if stat.st_ino:
-                seen_inodes.add(inode)
-            raw = f.read(min(MAX_FILE_BYTES,MAX_TOTAL_BYTES-total)+1)
+        raw = read_tiff_bytes(path, MAX_TOTAL_BYTES-total, seen_inodes)
         total += len(raw)
-        if not raw or len(raw)>MAX_FILE_BYTES or total>MAX_TOTAL_BYTES:
-            raise ValueError("TIFF file or aggregate byte budget exceeded")
         byte_hash = hashlib.sha256(raw).hexdigest()
         width,height,bits,pixel_hash = inspect_tiff(raw, MAX_TOTAL_PIXELS-decoded_pixels)
         decoded_pixels += width*height
