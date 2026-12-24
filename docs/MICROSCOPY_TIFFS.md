@@ -46,3 +46,6 @@ file hashes. Reports can be rendered again without the TIFFs. No images
 are copied, rewritten or exported, and no model is run.
 
 [Real CPJUMP1 TIFF result](../experiments/CPJUMP1_TIFFS_RESULTS.md).
+
+To explicitly prepare a multichannel float32 input without losing the original
+unsigned precision, see [tensor input contract](MICROSCOPY_TENSORS.md).

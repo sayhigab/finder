@@ -48,3 +48,6 @@ Os relatórios podem ser gerados novamente sem os TIFFs. Nenhuma imagem é
 copiada, reescrita ou exportada; nenhum modelo é executado.
 
 [Resultado real com TIFFs CPJUMP1](../experiments/CPJUMP1_TIFFS_RESULTS.md).
+
+Para preparar uma entrada float32 multicanal com contrato explícito e
+precisão de origem recuperável, consulte o [contrato de entrada](MICROSCOPY_TENSORS.pt-BR.md).
