@@ -152,3 +152,7 @@ class MicroscopyOnnxTests(unittest.TestCase):
         for path in self.images.iterdir():path.unlink()
         main(["render-metadata-report","--run",str(out),"--output",str(self.root/"en")])
         self.assertIn("Local ONNX classifier compatibility check",(self.root/"en/report.html").read_text())
+        record["model_artifact_sha256"]="0"*64
+        (out/"run.json").write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError,"model digest"):
+            load_completed_metadata(out)

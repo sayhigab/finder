@@ -490,4 +490,6 @@ def load_completed_metadata(directory):
     report=json.loads(raw)
     if command!="iwildcam" and report.get("source_sha256")!=record.get("metadata_source_sha256"):
         raise ValueError("Metadata source digest record mismatch")
+    if command=="microscopy-onnx" and record.get("model_artifact_sha256")!=report["source_sha256"].get("model"):
+        raise ValueError("ONNX model digest record mismatch")
     return record,report

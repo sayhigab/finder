@@ -201,6 +201,8 @@ def main(argv=None):
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
     if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx"):
         config["report_locale"]=args.report_locale
+    if args.command=="microscopy-onnx":
+        config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
                     model_artifact=getattr(args,"model_artifact",None)) as record:
