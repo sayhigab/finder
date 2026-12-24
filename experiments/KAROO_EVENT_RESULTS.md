@@ -109,3 +109,7 @@ The recorded execution identifiers:
 
 No raw images, source identifiers, per-event or frame predictions, private
 review sheets or learned weights are distributed.
+
+**Follow-up:** the 33 same-location candidates unresolved at benchmark time
+were later examined in the [locked visual and temporal review](KAROO_CANDIDATE_REVIEW_RESULTS.md).
+The observations do not revise this benchmark or establish independent events.

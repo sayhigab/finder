@@ -96,3 +96,7 @@ Aggregate reports: [Locked](KAROO_TEMPORAL_LOCKED_METRICS.json),
 
 The normalized source event/timestamp tables stay private. No raw photos,
 timestamps, individual identifiers, model or private metadata are distributed.
+
+See the [locked visual candidate follow-up](KAROO_CANDIDATE_REVIEW_RESULTS.md)
+for the overlap between the previously unresolved dHash frame pairs and
+recorded event intervals.
