@@ -53,3 +53,5 @@ and verified table containment and separate scrolling for wide tables.
 Both report languages and integrity-checked re-rendering were tested.
 iWildCam workflow validation uses synthetic metadata, not an official
 full-dataset evaluation.
+
+For microscopy well and plate metadata, see the [dedicated guide](MICROSCOPY_WELLS.md).

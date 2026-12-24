@@ -69,3 +69,5 @@ têm rolagem própria. Foram verificadas as versões em inglês e português,
 a integridade da re-renderização e a ausência de arquivos externos.
 A validação do fluxo iWildCam ainda usa metadados sintéticos;
 não é uma avaliação do conjunto oficial completo.
+
+Para metadados de poços e placas de microscopia, consulte o [guia específico](MICROSCOPY_WELLS.pt-BR.md).
