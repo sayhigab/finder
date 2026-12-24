@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -52,6 +53,7 @@ def list_objects(prefix,delimiter=None):
 
 
 def lock(directory):
+    if (directory/"selection-lock.json").exists(): raise ValueError("Selection already locked; use a new directory to reproduce")
     wells=directory/"wells.csv"
     if not wells.exists(): prepare(directory/"source",wells)
     if digest(wells)!=WELLS_SHA: raise ValueError("Pinned metadata differs")
@@ -91,15 +93,37 @@ def lock(directory):
     save_json(directory/"objects.json",objects)
     save_json(directory/"contract.json",{"schema_version":1,"layout":"NCHW","dtype":"float32","height":1080,"width":1080,
               "channels":[{"channel_id":ch,"bit_depth":16,"scale":"full_range"} for ch in CHANNELS]})
+    seal(directory)
     print("Locked objects:",len(objects),"bytes:",sum(x["size"] for x in objects),flush=True)
 
 
+LOCK_FILES=("wells.csv","manifest.csv","labels.csv","objects.json","contract.json")
+
+
+def seal(directory):
+    """Record manifest and object selection fingerprints before fetching bytes."""
+    path=directory/"selection-lock.json"
+    expected={name:digest(directory/name) for name in LOCK_FILES}
+    if path.exists():
+        if json.loads(path.read_text())!=expected: raise ValueError("Selection lock changed")
+    else:
+        save_json(path,expected)
+
+
+def check_lock(directory):
+    path=directory/"selection-lock.json"
+    if not path.is_file(): raise ValueError("Selection lock is required before image access")
+    seal(directory)
+
+
 def fetch(directory):
+    check_lock(directory)
     objects=json.loads((directory/"objects.json").read_text())
     if len(objects)!=64 or sum(x["size"] for x in objects)>MAX_TOTAL: raise ValueError("Incorrect object list")
     local=directory/"local";local.mkdir(exist_ok=True)
     hashes=[]
-    for i,obj in enumerate(objects):
+    def download(pair):
+        i,obj=pair
         name=f"sample-{i+1:02d}.tiff"
         if obj["image"]!=name or not obj["key"].startswith(ROOT) or not 0<obj["size"]<=MAX_FILE:
             raise ValueError("Incorrect lock row")
@@ -109,12 +133,19 @@ def fetch(directory):
             if len(raw)!=obj["size"]: raise ValueError("Downloaded size differs")
             path.write_bytes(raw)
         if path.stat().st_size!=obj["size"]: raise ValueError("Local file changed size")
-        hashes.append(digest(path))
-        if (i+1)%8==0: print("Fetched",i+1,flush=True)
-    save_json(directory/"byte-hashes.json",hashes)
+        return digest(path)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for h in pool.map(download,enumerate(objects)):
+            hashes.append(h)
+            if len(hashes)%8==0: print("Fetched",len(hashes),flush=True)
+    hash_path=directory/"byte-hashes.json"
+    if hash_path.exists() and json.loads(hash_path.read_text())!=hashes:
+        raise ValueError("Previously downloaded byte hashes differ")
+    save_json(hash_path,hashes)
 
 
 def train(directory):
+    check_lock(directory)
     import tifffile
     from sklearn.preprocessing import StandardScaler
     from sklearn.linear_model import LogisticRegression
@@ -173,6 +204,7 @@ def train(directory):
     baseline_errors=[]; ablation_errors=[]; pred={}; ablation=defaultdict(list)
     for item in items:
         k=item.site_key
+        assert item.split==labels[k][0]
         features=np.array([[by_site[k][ch] for ch in CHANNELS]])
         reference=clf.predict_proba(scaler.transform(features))[0]
         label,_,scores=predict(item.tensor)
@@ -218,7 +250,7 @@ def train(directory):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=("lock","fetch","train"))
+    p.add_argument("stage",choices=("lock","seal","fetch","train"))
     p.add_argument("--directory",required=True,type=Path)
     a=p.parse_args()
-    {"lock":lock,"fetch":fetch,"train":train}[a.stage](a.directory)
+    {"lock":lock,"seal":seal,"fetch":fetch,"train":train}[a.stage](a.directory)
