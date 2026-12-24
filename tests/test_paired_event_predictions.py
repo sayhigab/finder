@@ -64,3 +64,19 @@ class PairedEventPredictionTests(unittest.TestCase):
             write(m,("event_id","stratum","label"),[(str(i),str(i),"a") for i in range(1001)])
             for f in (a,b):write(f,("event_id","prediction"),[(str(i),"a") for i in range(1001)])
             with self.assertRaisesRegex(ValueError,"1,000"):audit_paired_event_predictions(m,a,b)
+
+    def test_input_budgets_and_exact_encoding(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);m=root/"m.csv";a=root/"a.csv";b=root/"b.csv"
+            m.write_bytes(b"\xef\xbb\xbfevent_id,stratum,label\na,g,X\nb,g,x\n")
+            write(a,("event_id","prediction"),[("a","x"),("b","x")])
+            write(b,("event_id","prediction"),[("a","X"),("b","X")])
+            r=audit_paired_event_predictions(m,a,b)["paired_test"]
+            self.assertEqual((r["first_only_correct"],r["second_only_correct"]),(1,1))
+            with patch("finder_audit.paired_event_predictions.MAX_EVENTS",1):
+                with self.assertRaisesRegex(ValueError,"100,000"):audit_paired_event_predictions(m,a,b)
+            with patch("finder_audit.paired_event_predictions.MAX_BYTES",5):
+                with self.assertRaisesRegex(ValueError,"64 MiB"):audit_paired_event_predictions(m,a,b)
+            b.write_bytes(b"event_id,prediction\na,\xff\nb,x\n")
+            with self.assertRaises(ValueError):audit_paired_event_predictions(m,a,b)
