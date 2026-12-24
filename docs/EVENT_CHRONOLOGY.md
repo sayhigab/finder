@@ -51,3 +51,30 @@ finder-audit render-metadata-report --run runs/chronology --report-locale pt-BR 
 See the [Camdeboo negative preflight and Kgalagadi real metadata check](../experiments/KGALAGADI_CHRONOLOGY_RESULTS.md).
 The fixed-test approach is inspired by [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html),
 but here the gap is elapsed seconds over intact event intervals, not rows.
+
+## Optional label coverage
+
+Add `--labels labels.csv` to audit declared single-label class support
+without changing the fixed event plan. Supply exactly one row per event
+(including validation), with exact columns `event_id,label`. Use a blank
+label for unavailable or task-excluded labels; this does not imply the
+source has no annotation. Missing, duplicate or extra event IDs are
+rejected. The input is bounded to 64 MiB / 500,000 rows and labels are
+opaque exact strings, not inferred species. No label values are published.
+
+```csv
+event_id,label
+a,fox
+b,deer
+c,fox
+d,
+```
+
+The optional report separates known and unknown test labels, known and
+unknown retained training, labels absent globally, and known test events
+without matching retained labels globally or in the same declared
+group/clock. Global support may exist without same-domain support; unknown
+test clocks cannot have same-domain support. All losses are relative to
+gap zero, even if zero is not requested. These counts are not accuracy,
+class balance or adequate sample size. See the
+[real Kgalagadi label study](../experiments/KGALAGADI_LABEL_SUPPORT_RESULTS.md).

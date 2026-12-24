@@ -50,3 +50,30 @@ finder-audit render-metadata-report --run runs/chronology --report-locale en --o
 Veja a [pré-verificação negativa Camdeboo e o teste em metadados reais Kgalagadi](../experiments/KGALAGADI_CHRONOLOGY_RESULTS.md).
 A abordagem de teste fixo tem inspiração no [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html),
 mas aqui o intervalo usa segundos decorridos e eventos inteiros, não linhas.
+
+## Cobertura opcional de classes
+
+Acrescente `--labels labels.csv` para auditar o suporte das classes
+declaradas sem alterar o plano fixo. Forneça exatamente uma linha por
+evento (inclusive validação), nas colunas `event_id,label`. Deixe a classe
+em branco quando indisponível ou excluída da tarefa; isso não significa
+que a fonte não contém anotação. IDs ausentes, duplicados ou adicionais
+são rejeitados. O limite é 64 MiB / 500 mil linhas. As classes são textos
+exatos, sem inferência de espécie, e não aparecem no relatório.
+
+```csv
+event_id,label
+a,raposa
+b,veado
+c,raposa
+d,
+```
+
+O relatório separa eventos de teste com classe conhecida ou desconhecida,
+treino mantido com classe conhecida ou desconhecida, classes ausentes
+globalmente e eventos conhecidos sem suporte da mesma classe no treino
+global ou no mesmo grupo/relógio. Suporte global não garante suporte
+local; relógios desconhecidos não têm suporte no mesmo domínio. As perdas
+são relativas ao intervalo zero, mesmo se não solicitado. Essas contagens
+não medem acurácia, equilíbrio de classes ou tamanho adequado de amostra.
+Veja o [estudo de Kgalagadi](../experiments/KGALAGADI_LABEL_SUPPORT_RESULTS.md).
