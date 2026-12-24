@@ -16,6 +16,7 @@ from .report import CSS
 FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
+           "event-temporal": ("Event temporal proximity", "event_temporal.json"),
            "sequence-scores": ("Sequence prediction scores", "sequence_scores.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
            "microscopy-acquisition": ("Microscopy acquisition order", "microscopy_acquisition.json"),
@@ -27,6 +28,32 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "temporal_title": ("Cross-partition temporal proximity","Proximidade temporal entre partições"),
+    "temporal_intro": ("Check whether selected events are close in recorded time within a declared group and clock domain.",
+                       "Verifique se eventos selecionados estão próximos no tempo registrado dentro de um grupo e domínio de relógio declarados."),
+    "temporal_limit": ("No images or model were opened. Comparable times use only explicitly declared clock domains; unverified clock alignment and repeated visits can affect the result. Proximity is not duplicate detection or causal proof.",
+                       "Nenhuma imagem ou modelo foi aberto. Os tempos comparáveis usam apenas domínios de relógio declarados; alinhamento não verificado e visitas repetidas podem influenciar o resultado. Proximidade não comprova duplicatas nem causalidade."),
+    "clock_domains": ("Group/clock domains","Domínios grupo/relógio"),
+    "events_with_declared_clock": ("Events with declared time bounds","Eventos com limites temporais declarados"),
+    "events_without_declared_clock": ("Events without declared time bounds","Eventos sem limites temporais declarados"),
+    "groups_with_multiple_clock_domains": ("Groups with multiple clock domains","Grupos com vários domínios de relógio"),
+    "same_group_pairs": ("Pairs in the same group","Pares no mesmo grupo"),
+    "comparable_pairs": ("Pairs with comparable clock domain","Pares com domínio de relógio comparável"),
+    "uncomparable_same_group_pairs": ("Same-group pairs not comparable","Pares do mesmo grupo não comparáveis"),
+    "shared_groups": ("Shared groups","Grupos compartilhados"),
+    "comparable_groups": ("Comparable groups","Grupos comparáveis"),
+    "comparable_clock_domains": ("Comparable clock domains","Domínios de relógio comparáveis"),
+    "first_events_with_comparable": ("First partition: comparable events","Primeira partição: eventos comparáveis"),
+    "second_events_with_comparable": ("Second partition: comparable events","Segunda partição: eventos comparáveis"),
+    "threshold_seconds": ("Gap at most (seconds)","Intervalo de até (segundos)"),
+    "pairs_within_threshold": ("Pairs","Pares"),
+    "first_events_within_threshold": ("First partition: events","Primeira partição: eventos"),
+    "second_events_within_threshold": ("Second partition: events","Segunda partição: eventos"),
+    "groups_within_threshold": ("Groups","Grupos"),
+    "temporal_pairs": ("Temporal pairs by partition","Pares temporais por partição"),
+    "temporal_note": ("Thresholds are cumulative. A zero gap includes overlapping or touching closed intervals. No time comparison is made between different declared clocks. Zero comparable pairs means no support, not measured separation.",
+                      "Os limiares são cumulativos. Intervalo zero inclui intervalos fechados sobrepostos ou encostados. Relógios declarados diferentes não são comparados. Zero pares comparáveis indica ausência de suporte, não separação medida."),
+
     "sequence_title": ("Whole-event prediction evaluation","Avaliação de previsões por evento"),
     "sequence_intro": ("Evaluate one label per event using all declared frame probability vectors.","Avalie um rótulo por evento usando os vetores de probabilidade de todos os quadros declarados."),
     "sequence_limit": ("No model or image was opened. The scores and event labels are supplied by you. They do not establish frame-level accuracy, real camera identity, generalization beyond this cohort or causal effects.",
@@ -409,6 +436,19 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="event-temporal":
+        body=cards(counts,("event_records","camera_groups","clock_domains","events_with_declared_clock"))
+        body+=indicators(counts,("events_without_declared_clock","groups_with_multiple_clock_domains","cross_split_groups"))
+        sections.append(section("overview",body))
+        body=f'<p>{t("temporal_note")}</p>'
+        fields=("same_group_pairs","comparable_pairs","uncomparable_same_group_pairs","shared_groups","comparable_groups",
+                "comparable_clock_domains","first_events_with_comparable","second_events_with_comparable")
+        cols=("threshold_seconds","pairs_within_threshold","first_events_within_threshold","second_events_within_threshold","groups_within_threshold")
+        for a,b in (("train","validation"),("train","test"),("validation","test")):
+            r=report["temporal_pairs"][a+"_"+b]
+            body+=f'<h3>{t(a)} / {t(b)}</h3>'+indicators(r,fields)
+            body+=table(cols,[tuple(n(row[k]) for k in cols) for row in r["thresholds"]])
+        sections.append(section("temporal_pairs",body))
     elif command=="sequence-scores":
         body=cards(counts,("event_records","frame_records","camera_groups","configured_class_count"))
         body+=indicators(counts,("multi_frame_events","cross_split_groups","train_validation_groups","train_test_groups","validation_test_groups"))
@@ -499,7 +539,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="acquisition_records" if command=="microscopy-acquisition" else "well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="event_records" if command=="event-temporal" else "acquisition_records" if command=="microscopy-acquisition" else "well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -531,6 +571,9 @@ def render_metadata_report(report, command, locale="en"):
                  "unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth")
             content+=f'<h3>{t("coverage")}</h3><p>{t("tiff_note")}</p>'+table(("partition",*cov),[
                 (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="event-temporal":
+            cov=("camera_groups","events_with_declared_clock","events_without_declared_clock")
+            content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
         elif command=="microscopy-acquisition":
             cov=("plates","sessions","labels","labels_absent_from_train")
             content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
@@ -589,7 +632,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'

@@ -87,7 +87,7 @@ def audit_event_temporal(metadata):
     summary={}
     for split in SPLITS:
         summary[split]={"event_records":known[split]+unknown[split],"events_with_declared_clock":known[split],
-                        "events_without_declared_clock":unknown[split],"groups":sum(split in s for s in groups.values())}
+                        "events_without_declared_clock":unknown[split],"camera_groups":sum(split in s for s in groups.values())}
     pair_summaries={}
     for first,second in PARTITION_PAIRS:
         total_pairs=sum(s[first]*s[second] for s in groups.values())
@@ -116,7 +116,7 @@ def audit_event_temporal(metadata):
     clock_count=Counter(group for group,clock in domains)
     return {"schema_version":1,"dataset_format":"Event temporal proximity","scope":"declared_group_clock_intervals_only",
             "source_sha256":{"metadata":fingerprint},
-            "counts":{"event_records":sum(known.values())+sum(unknown.values()),"groups":len(groups),
+            "counts":{"event_records":sum(known.values())+sum(unknown.values()),"camera_groups":len(groups),
                       "clock_domains":len(domains),"events_with_declared_clock":sum(known.values()),
                       "events_without_declared_clock":sum(unknown.values()),
                       "groups_with_multiple_clock_domains":sum(n>1 for n in clock_count.values()),
