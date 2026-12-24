@@ -60,3 +60,6 @@ validade de rótulos nem fornece orientação biomédica. Nenhuma caixa,
 rótulo ou máscara é inventada.
 
 [Resultado real com CPJUMP1](../experiments/CPJUMP1_WELLS_RESULTS.md).
+
+Para conferir um inventário separado de campos de visão e canais declarados,
+consulte a [pré-verificação de sítios e canais](MICROSCOPY_SITES.pt-BR.md).

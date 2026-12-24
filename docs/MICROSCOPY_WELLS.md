@@ -59,3 +59,6 @@ label validation, or biomedical advice. No dummy boxes, fake labels, or
 masks are generated.
 
 [Real CPJUMP1 interoperability result](../experiments/CPJUMP1_WELLS_RESULTS.md).
+
+For a separate inventory of fields of view and declared channels, see
+[microscopy site/channel preflight](MICROSCOPY_SITES.md).
