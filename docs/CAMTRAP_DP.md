@@ -38,6 +38,28 @@ available metadata. Event observations are not projected onto frames.
 There is no guarantee the underlying image, label, event, annotation or
 license is appropriate; the preflight never downloads or converts candidates.
 
+## Exact normalized box geometry
+
+Preflight and import use the same decimal-to-rational validation. Each
+complete coordinate must be a finite decimal number with at most 256
+characters, 64 coefficient digits and an absolute decimal exponent
+at most 128 (scientific notation is supported). The origin must be
+nonnegative; width and height must be positive; the exact right and
+bottom edges must not exceed 1. No floating-point tolerance or clipping
+is applied. Profile-specific missing tokens are handled before validation.
+
+The legacy `box_rows` summary remains missing/partial/invalid/valid.
+`box_validation_details` distinguishes missing and partial boxes,
+invalid numeric input, unsupported precision, nonpositive extents,
+out-of-bounds geometry and valid boxes. The candidate gate uses the
+same exact rule, before decoding selected images. For imports, valid
+coordinates become enclosing whole-pixel edges. Extremely small
+positive boxes remain positive. An out-of-bounds flag, including
+a tiny decimal overrun, is a review signal, not verified visual harm;
+the source metadata is never changed.
+
+[Independent exact-geometry check](../experiments/CAMTRAP_DP_GEOMETRY_RESULTS.md).
+
 ## Check an existing split plan
 
 If you have a whole-deployment assignment, provide a separate CSV with

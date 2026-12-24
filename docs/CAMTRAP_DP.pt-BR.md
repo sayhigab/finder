@@ -38,6 +38,29 @@ disponíveis. Observações por evento não são projetadas nas fotos.
 A pré-verificação não baixa nem converte candidatas. Rótulos,
 dimensões reais, qualidade e direitos ainda precisam de revisão.
 
+## Geometria normalizada exata das caixas
+
+A pré-verificação e a importação usam a mesma validação decimal e
+racional. Uma coordenada completa deve ser um número decimal finito,
+com até 256 caracteres, 64 dígitos no coeficiente e expoente decimal
+de módulo até 128 (notação científica aceita). A origem deve ser não
+negativa, largura e altura positivas, e as bordas direita e inferior
+exatas não podem ultrapassar 1. Não há tolerância de ponto flutuante
+nem recorte. Valores ausentes são tratados conforme o perfil antes
+da validação.
+
+O resumo `box_rows` mantém ausente/parcial/inválida/válida.
+`box_validation_details` distingue caixas ausentes, parciais, números
+inválidos, precisão não suportada, largura/altura não positiva,
+caixas fora dos limites e caixas válidas. O filtro de candidatas usa
+essa mesma regra antes de decodificar as imagens. Na importação as
+bordas válidas são arredondadas para fora até pixels inteiros. Caixas
+positivas muito pequenas continuam positivas. Uma ultrapassagem
+decimal mínima é um sinal para revisão, não prova de problema visual;
+os metadados originais não são alterados.
+
+[Verificação geométrica independente](../experiments/CAMTRAP_DP_GEOMETRY_RESULTS.md).
+
 ## Verifique uma divisão existente
 
 Forneça, opcionalmente, um CSV privado `deploymentID,split`, atribuindo
