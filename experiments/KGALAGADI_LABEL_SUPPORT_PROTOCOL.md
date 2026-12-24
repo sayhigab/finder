@@ -4,7 +4,7 @@ This metadata-only follow-up fixes the previously published Kgalagadi
 chronology archive, JSON, event plan and gaps (0, 60, 600, 3600, 86400 s)
 unchanged; see [chronology results](KGALAGADI_CHRONOLOGY_RESULTS.md).
 The plan SHA-256 is e73ef7ec82f79278a6826470c4098b31adf671d932408105cf485007d9d83d44.
-No photo bytes, model outputs or per-site identities are accessed or
+No photo bytes or model outputs are accessed; no per-site identities are
 published. The source's labels are not independent frame ground truth.
 
 Before looking at label support: reject duplicate image, annotation or
