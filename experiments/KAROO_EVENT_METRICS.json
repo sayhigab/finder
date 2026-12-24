@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "scope": "whole_event_predictions_only",
+  "selection_sha256": "50fae7a77f02f8a0480312cced25461c449cc4fe10479dc91fc41afeaa93c554",
+  "model": {
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "weights": "ResNet50_Weights.IMAGENET1K_V2",
+    "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+    "weight_url": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+    "pretraining_overlap": "unknown"
+  },
+  "preflight": {
+    "selection_sha256": "50fae7a77f02f8a0480312cced25461c449cc4fe10479dc91fc41afeaa93c554",
+    "frames": 240,
+    "events": 80,
+    "total_bytes": 244651283,
+    "unique_decoded_pixels": 240,
+    "cross_event_exact_duplicate_groups": 0,
+    "cross_event_comparisons": 28440,
+    "candidate_count": 33,
+    "cross_location_candidates": 0,
+    "cross_partition_candidates": 20,
+    "cross_location_zero_candidates": 0,
+    "review_count": 0,
+    "ordered_byte_hash_digest": "d65695ddf489eb8d0f154518c25c9a34cd7c82b2da9bcfe07498e863bd23f9ab",
+    "ordered_pixel_hash_digest": "897af666e8414d3f67ba1551f06da104414953118cd63576dd2d70bdb2552be3"
+  },
+  "review": {
+    "frames_visually_screened": 240,
+    "candidate_decisions": {},
+    "unreviewed_candidates": 33
+  },
+  "class_order": [
+    "gemsbokoryx",
+    "kudu"
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "sklearn": "1.8.0"
+  },
+  "models": {
+    "raw_pixels": {
+      "train": {
+        "primary_mean_features": {
+          "event_records": 30,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "equal_camera_event_accuracy": 1.0,
+          "hierarchical_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 15
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 15
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 30,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "equal_camera_event_accuracy": 1.0,
+          "hierarchical_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 15
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 15
+            }
+          ]
+        },
+        "event_predictions_differ": 0
+      },
+      "seen_test": {
+        "primary_mean_features": {
+          "event_records": 10,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 6,
+          "event_accuracy": 0.6,
+          "macro_f1": 0.5833333333333333,
+          "equal_camera_event_accuracy": 0.6,
+          "hierarchical_bootstrap_95": [
+            0.3,
+            0.9
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 2
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 3
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 1
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 4
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 10,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 6,
+          "event_accuracy": 0.6,
+          "macro_f1": 0.5833333333333333,
+          "equal_camera_event_accuracy": 0.6,
+          "hierarchical_bootstrap_95": [
+            0.3,
+            0.9
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 2
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 3
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 1
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 4
+            }
+          ]
+        },
+        "event_predictions_differ": 0
+      },
+      "heldout_test": {
+        "primary_mean_features": {
+          "event_records": 40,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 20,
+          "event_accuracy": 0.5,
+          "macro_f1": 0.4987468671679198,
+          "equal_camera_event_accuracy": 0.5,
+          "hierarchical_bootstrap_95": [
+            0.3,
+            0.7
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 9
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 11
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 9
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 11
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 40,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 20,
+          "event_accuracy": 0.5,
+          "macro_f1": 0.4987468671679198,
+          "equal_camera_event_accuracy": 0.5,
+          "hierarchical_bootstrap_95": [
+            0.3,
+            0.7
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 9
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 11
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 9
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 11
+            }
+          ]
+        },
+        "event_predictions_differ": 0
+      }
+    },
+    "resnet50_frozen": {
+      "train": {
+        "primary_mean_features": {
+          "event_records": 30,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "equal_camera_event_accuracy": 1.0,
+          "hierarchical_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 15
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 15
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 30,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "equal_camera_event_accuracy": 1.0,
+          "hierarchical_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 15
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 15
+            }
+          ]
+        },
+        "event_predictions_differ": 0
+      },
+      "seen_test": {
+        "primary_mean_features": {
+          "event_records": 10,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 8,
+          "event_accuracy": 0.8,
+          "macro_f1": 0.8,
+          "equal_camera_event_accuracy": 0.8,
+          "hierarchical_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 4
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 1
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 1
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 4
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 10,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 9,
+          "event_accuracy": 0.9,
+          "macro_f1": 0.898989898989899,
+          "equal_camera_event_accuracy": 0.9,
+          "hierarchical_bootstrap_95": [
+            0.6,
+            1.0
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 4
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 1
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 5
+            }
+          ]
+        },
+        "event_predictions_differ": 1
+      },
+      "heldout_test": {
+        "primary_mean_features": {
+          "event_records": 40,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 0.75,
+          "macro_f1": 0.7493734335839599,
+          "equal_camera_event_accuracy": 0.75,
+          "hierarchical_bootstrap_95": [
+            0.575,
+            0.875
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 16
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 4
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 6
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 14
+            }
+          ]
+        },
+        "alternative_mean_frame_probabilities": {
+          "event_records": 40,
+          "camera_groups": 5,
+          "configured_class_count": 2,
+          "classes_in_truth": 2,
+          "correct_events": 30,
+          "event_accuracy": 0.75,
+          "macro_f1": 0.7493734335839599,
+          "equal_camera_event_accuracy": 0.75,
+          "hierarchical_bootstrap_95": [
+            0.575,
+            0.875
+          ],
+          "interval_unavailable_reason": null,
+          "top_score_ties": 0,
+          "confusion_cells": [
+            {
+              "actual_index": 0,
+              "predicted_index": 0,
+              "events": 16
+            },
+            {
+              "actual_index": 0,
+              "predicted_index": 1,
+              "events": 4
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 0,
+              "events": 6
+            },
+            {
+              "actual_index": 1,
+              "predicted_index": 1,
+              "events": 14
+            }
+          ]
+        },
+        "event_predictions_differ": 0
+      }
+    }
+  },
+  "reference_metrics_agree": true
+}
