@@ -16,6 +16,7 @@ from .report import CSS
 FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
+           "sequence-scores": ("Sequence prediction scores", "sequence_scores.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
            "microscopy-acquisition": ("Microscopy acquisition order", "microscopy_acquisition.json"),
            "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
@@ -26,6 +27,37 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "sequence_title": ("Whole-event prediction evaluation","Avaliação de previsões por evento"),
+    "sequence_intro": ("Evaluate one label per event using all declared frame probability vectors.","Avalie um rótulo por evento usando os vetores de probabilidade de todos os quadros declarados."),
+    "sequence_limit": ("No model or image was opened. The scores and event labels are supplied by you. They do not establish frame-level accuracy, real camera identity, generalization beyond this cohort or causal effects.",
+                       "Nenhum modelo ou imagem foi aberto. Os escores e rótulos por evento foram fornecidos. Eles não comprovam acurácia por quadro, identidade física da câmera, generalização além da coorte ou causalidade."),
+    "sequence_scope_note": ("Known/new groups are relative to declared train groups only. Every event receives equal weight in event accuracy; every group receives equal weight in group accuracy. Intervals are descriptive resampling, not independence.",
+                            "Grupos conhecidos/novos são relativos apenas aos grupos declarados de treino. A acurácia por evento dá peso igual aos eventos; a acurácia por grupo dá peso igual aos grupos. Os intervalos são reamostragens descritivas, não independência."),
+    "event_records": ("Events","Eventos"), "frame_records": ("Frames","Quadros"),
+    "camera_groups": ("Declared groups","Grupos declarados"),
+    "multi_frame_events": ("Events with multiple frames","Eventos com vários quadros"),
+    "cross_split_groups": ("Groups crossing partitions","Grupos compartilhados entre partições"),
+    "train_validation_groups": ("Train / validation groups","Grupos treino / validação"),
+    "train_test_groups": ("Train / test groups","Grupos treino / teste"),
+    "validation_test_groups": ("Validation / test groups","Grupos validação / teste"),
+    "event_accuracy": ("Event accuracy","Acurácia por evento"),
+    "macro_f1": ("Macro-F1","Macro-F1"),
+    "equal_camera_event_accuracy": ("Equal-group accuracy","Acurácia média por grupo"),
+    "correct_events": ("Correct events","Eventos corretos"),
+    "event_interval": ("95% descriptive interval","Intervalo descritivo de 95%"),
+    "classes_in_truth": ("Classes in ground truth","Classes na referência"),
+    "top_score_ties": ("Exact top-score ties","Empates exatos no escore máximo"),
+    "validation_known_groups": ("Validation · known groups","Validação · grupos conhecidos"),
+    "validation_new_groups": ("Validation · new groups","Validação · grupos novos"),
+    "test_known_groups": ("Test · known groups","Teste · grupos conhecidos"),
+    "test_new_groups": ("Test · new groups","Teste · grupos novos"),
+    "sequence_metrics": ("Event-level metrics by partition","Métricas por evento e partição"),
+    "sequence_support": ("Class and group coverage","Cobertura de classes e grupos"),
+    "sequence_interval_note": ("An empty scope has no measured accuracy. Intervals are unavailable with fewer than five groups or insufficient resampling budget; see the JSON for the reason.",
+                               "Sem registros não há acurácia medida. O intervalo não é calculado com menos de cinco grupos ou orçamento de reamostragem insuficiente; consulte o JSON para o motivo."),
+    "sequence_confusion_note": ("Sparse confusion counts are in the JSON; zero-valued cells are omitted. Numeric class indices refer to the hashed class-order contract.",
+                               "As contagens esparsas de confusão estão no JSON; células com zero são omitidas. Os índices numéricos correspondem ao contrato de ordem de classes registrado pelo hash."),
+
     "acquisition_records": ("Acquisition records","Registros de aquisição"),
     "sessions": ("Declared sessions","Sessões declaradas"),
     "labels": ("Declared labels","Rótulos declarados"),
@@ -377,6 +409,27 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="sequence-scores":
+        body=cards(counts,("event_records","frame_records","camera_groups","configured_class_count"))
+        body+=indicators(counts,("multi_frame_events","cross_split_groups","train_validation_groups","train_test_groups","validation_test_groups"))
+        body+=table(("frame_records","event_records"),[(n(row["frames"]),n(row["events"])) for row in report["frames_per_event_histogram"]])
+        sections.append(section("overview",body))
+        scopes=("train","validation","test","validation_known_groups","validation_new_groups","test_known_groups","test_new_groups")
+        metrics=report["metrics_by_scope"]
+        def interval(value):
+            if value is None:return "—"
+            if not isinstance(value,list) or len(value)!=2 or value[0]>value[1]:
+                raise ValueError("Invalid event interval")
+            return n(value[0],True)+" – "+n(value[1],True)
+        fields=("event_records","correct_events","event_accuracy","macro_f1","equal_camera_event_accuracy","event_interval")
+        body=f'<p>{t("sequence_scope_note")}</p>'
+        body+=table(("partition",*fields),[(t(key),n(metrics[key]["event_records"]),n(metrics[key]["correct_events"]),
+                *(n(metrics[key][field],True) for field in ("event_accuracy","macro_f1","equal_camera_event_accuracy")),
+                interval(metrics[key]["hierarchical_bootstrap_95"])) for key in scopes])
+        body+=f'<p>{t("sequence_interval_note")}</p><p>{t("sequence_confusion_note")}</p>'
+        sections.append(section("sequence_metrics",body))
+        cov=("frame_records","camera_groups","classes_in_truth","labels_absent_from_train","top_score_ties")
+        sections.append(section("sequence_support",table(("partition",*cov),[(t(key),*(n(metrics[key][field]) for field in cov)) for key in scopes])))
     elif command=="microscopy-acquisition":
         body=cards(counts,("acquisition_records","plates","sessions","labels"))
         body+=indicators(counts,("plates_with_repeat_acquisitions","labels_in_one_session","cross_split_plates","cross_split_sessions"))
@@ -439,7 +492,9 @@ def render_metadata_report(report, command, locale="en"):
             indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
-    if plan is None:
+    if command=="sequence-scores":
+        pass # Separate event scopes are rendered above.
+    elif plan is None:
         sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
     else:
         summary=plan["split_summary"]
@@ -534,7 +589,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'

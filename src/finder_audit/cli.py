@@ -40,6 +40,11 @@ def main(argv=None):
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local TDWG/GBIF Camtrap DP metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
+    sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
+    sequence_scores.add_argument("--metadata",required=True,type=Path,help="Event labels CSV")
+    sequence_scores.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
+    sequence_scores.add_argument("--scores",required=True,type=Path,help="Frame probability vectors CSV")
+    sequence_scores.add_argument("--class-order",required=True,type=Path,help="Explicit JSON class order")
     microscopy=subs.add_parser("microscopy-wells",help="Audit declared microscopy well, plate and batch splits; no images")
     microscopy.add_argument("--metadata",required=True,type=Path)
     acquisition=subs.add_parser("microscopy-acquisition",help="Audit declared acquisition order and session-label overlap; no images")
@@ -108,7 +113,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (wilds,cct,camtrap,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -123,7 +128,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -210,7 +215,7 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
@@ -251,6 +256,21 @@ def main(argv=None):
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="sequence-scores":
+            from .sequence_scores import audit_sequence_scores
+            result=audit_sequence_scores(args.metadata,args.frames,args.scores,args.class_order,args.seed)
+            paths={"metadata":args.metadata,"frames":args.frames,"scores":args.scores,"class_order":args.class_order}
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
+                file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):
+                raise ValueError("Sequence input changed during evaluation")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Explicit event labels, frame membership and supplied probabilities; no images or model"
+            (args.output/"sequence_scores.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Sequence score audit: {args.output/'sequence_scores.json'}")
+            print(f"Sequence report: {args.output/'report.html'}")
             return
         elif args.command=="microscopy-wells":
             from .microscopy import audit_microscopy_wells
