@@ -113,3 +113,22 @@ class CandidateSupportTests(unittest.TestCase):
         near["candidates"].append(dict(near["candidates"][0],hamming_distance=1))
         with self.assertRaises(ValueError):
             summarize_candidates(load_manifest(self.manifest),near,["unreviewed"]*len(near["candidates"]))
+
+    def test_real_geometry_scan_and_clock_collision(self):
+        try:
+            import cv2
+        except ImportError:
+            self.skipTest("geometry extra not installed")
+        out=self.root/"geometry"
+        main(["scan-geometry","--manifest",str(self.manifest),"--max-pairs","3","--output",str(out)])
+        actual=audit_candidate_support(out,self.manifest,clock=self.clock)
+        self.assertFalse(actual["search_complete"])
+        self.assertEqual(actual["search_progress"],{"unit":"cross_split_pairs","processed":3,"total":9})
+        # Even identical local clock names in different groups are not comparable.
+        self.clock.write_text(self.clock.read_text().replace("B,two,,,","B,two,c,0,10"))
+        actual=audit_candidate_support(self.scan,self.manifest,clock=self.clock)
+        self.assertEqual(actual["frame_pairs"]["clock_support"]["different_group"],4)
+        self.assertEqual(actual["frame_pairs"]["clock_support"]["comparable"],3)
+        self.clock.write_text(self.clock.read_text().replace("A,two,c","A,two,other"))
+        actual=audit_candidate_support(self.scan,self.manifest,clock=self.clock)
+        self.assertEqual(actual["frame_pairs"]["clock_support"]["different_clock"],2)
