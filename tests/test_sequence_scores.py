@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -97,6 +98,23 @@ class TestSequenceScores(unittest.TestCase):
             self.assertNotIn("private",f.read_text(encoding="utf-8"))
         with (out/"sequence_scores.json").open("a") as f:f.write(" ")
         with self.assertRaises(ValueError):load_completed_metadata(out)
+
+    def test_documented_examples(self):
+        docs=Path(__file__).resolve().parents[1]/"docs"
+        for locale,name in (("en","SEQUENCE_PREDICTIONS.md"),("pt","SEQUENCE_PREDICTIONS.pt-BR.md")):
+            text=(docs/name).read_text(encoding="utf-8")
+            blocks=re.findall(r"```(?:csv|json)\n(.*?)```",text,re.DOTALL)
+            self.assertEqual(len(blocks),4)
+            d=self.root/locale;d.mkdir()
+            paths=[d/name for name in ("events.csv","frames.csv","scores.csv","classes.json")]
+            for path,block in zip(paths,blocks):path.write_text(block,encoding="utf-8")
+            report=audit_sequence_scores(*paths)
+            m=report["metrics_by_scope"]
+            self.assertEqual(m["test"]["event_records"],2)
+            self.assertEqual(m["test"]["frame_records"],3)
+            self.assertEqual(m["test"]["event_accuracy"],.5)
+            self.assertEqual(m["test_known_groups"]["event_accuracy"],1.)
+            self.assertEqual(m["test_new_groups"]["event_accuracy"],0.)
 
     def test_failed_run_no_partial_results(self):
         self.scores.pop();self.write();out=self.root/"failure"
