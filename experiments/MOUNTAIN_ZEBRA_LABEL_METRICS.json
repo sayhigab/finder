@@ -1,0 +1,174 @@
+{
+  "source_archive_sha256": "79cd1bb5aff15b01a4c6ee118a595a5e23022ab00093adcde45423789a751ced",
+  "source_metadata_sha256": "07c684418a33de3cba145b963746fdedfa59007969f158fac2861b8ad9c09212",
+  "plan_sha256": "22e032b71b4c5fe6da0eb4c5838fcf5f367b7bd65bc4adf8b8846c0d70976354",
+  "label_source_sha256": "6bbdb979e15ce21a4f64864641ebb7cf6988144d576aa663f6f7180ed262f500",
+  "label_quality": {
+    "non_target_source_category": 66095,
+    "known_consistent_source_label": 5557,
+    "conflicting_categories": 36
+  },
+  "label_quality_by_split": {
+    "test": {
+      "known_consistent_source_label": 1096,
+      "non_target_source_category": 13244,
+      "conflicting_categories": 5
+    },
+    "train": {
+      "non_target_source_category": 52851,
+      "known_consistent_source_label": 4461,
+      "conflicting_categories": 31
+    }
+  },
+  "status": "audited",
+  "independently_checked_train_test_margins": 79210806,
+  "chronology_counts": {
+    "event_records": 71688,
+    "groups": 19,
+    "clock_domains": 19,
+    "train_events": 57343,
+    "test_events": 14345,
+    "validation_events": 0,
+    "train_unknown_clock": 0,
+    "test_unknown_clock": 0,
+    "validation_unknown_clock": 0,
+    "train_without_comparable_test": 0,
+    "test_without_comparable_train": 0,
+    "train_later_or_at_cutoff": 0,
+    "train_straddle_or_touch": 0,
+    "train_strictly_before": 57343,
+    "test_clock_domains": 19,
+    "test_domains_with_comparable_train": 19,
+    "test_domains_with_strict_train": 19,
+    "test_events_with_strict_train": 14345,
+    "test_groups_with_strict_train": 19
+  },
+  "chronology_gaps": [
+    {
+      "gap_seconds": 0,
+      "retained_train_events": 57343,
+      "strict_train_events_excluded_by_gap": 0,
+      "fixed_test_events": 14345,
+      "test_events_with_retained_train": 14345,
+      "test_events_without_retained_train": 0,
+      "test_domains_with_retained_train": 19,
+      "test_domains_losing_strict_train": 0,
+      "test_groups_with_retained_train": 19
+    },
+    {
+      "gap_seconds": 60,
+      "retained_train_events": 57337,
+      "strict_train_events_excluded_by_gap": 6,
+      "fixed_test_events": 14345,
+      "test_events_with_retained_train": 14345,
+      "test_events_without_retained_train": 0,
+      "test_domains_with_retained_train": 19,
+      "test_domains_losing_strict_train": 0,
+      "test_groups_with_retained_train": 19
+    },
+    {
+      "gap_seconds": 600,
+      "retained_train_events": 57249,
+      "strict_train_events_excluded_by_gap": 94,
+      "fixed_test_events": 14345,
+      "test_events_with_retained_train": 14345,
+      "test_events_without_retained_train": 0,
+      "test_domains_with_retained_train": 19,
+      "test_domains_losing_strict_train": 0,
+      "test_groups_with_retained_train": 19
+    },
+    {
+      "gap_seconds": 3600,
+      "retained_train_events": 56915,
+      "strict_train_events_excluded_by_gap": 428,
+      "fixed_test_events": 14345,
+      "test_events_with_retained_train": 14345,
+      "test_events_without_retained_train": 0,
+      "test_domains_with_retained_train": 19,
+      "test_domains_losing_strict_train": 0,
+      "test_groups_with_retained_train": 19
+    },
+    {
+      "gap_seconds": 86400,
+      "retained_train_events": 55196,
+      "strict_train_events_excluded_by_gap": 2147,
+      "fixed_test_events": 14345,
+      "test_events_with_retained_train": 14345,
+      "test_events_without_retained_train": 0,
+      "test_domains_with_retained_train": 19,
+      "test_domains_losing_strict_train": 0,
+      "test_groups_with_retained_train": 19
+    }
+  ],
+  "label_support": {
+    "known_test_events": 1096,
+    "unknown_test_events": 13249,
+    "known_test_events_unknown_clock": 0,
+    "known_test_labels": 43,
+    "baseline_gap_seconds": 0,
+    "gap_summary": [
+      {
+        "gap_seconds": 0,
+        "known_retained_train_events": 4461,
+        "unknown_retained_train_events": 52882,
+        "known_retained_train_labels": 49,
+        "known_test_labels_absent_globally": 3,
+        "known_test_events_without_label_globally": 11,
+        "known_test_events_without_label_same_domain": 112,
+        "known_test_events_losing_label_globally": 0,
+        "known_test_events_losing_label_same_domain": 0
+      },
+      {
+        "gap_seconds": 60,
+        "known_retained_train_events": 4460,
+        "unknown_retained_train_events": 52877,
+        "known_retained_train_labels": 49,
+        "known_test_labels_absent_globally": 3,
+        "known_test_events_without_label_globally": 11,
+        "known_test_events_without_label_same_domain": 112,
+        "known_test_events_losing_label_globally": 0,
+        "known_test_events_losing_label_same_domain": 0
+      },
+      {
+        "gap_seconds": 600,
+        "known_retained_train_events": 4458,
+        "unknown_retained_train_events": 52791,
+        "known_retained_train_labels": 49,
+        "known_test_labels_absent_globally": 3,
+        "known_test_events_without_label_globally": 11,
+        "known_test_events_without_label_same_domain": 112,
+        "known_test_events_losing_label_globally": 0,
+        "known_test_events_losing_label_same_domain": 0
+      },
+      {
+        "gap_seconds": 3600,
+        "known_retained_train_events": 4451,
+        "unknown_retained_train_events": 52464,
+        "known_retained_train_labels": 49,
+        "known_test_labels_absent_globally": 3,
+        "known_test_events_without_label_globally": 11,
+        "known_test_events_without_label_same_domain": 112,
+        "known_test_events_losing_label_globally": 0,
+        "known_test_events_losing_label_same_domain": 0
+      },
+      {
+        "gap_seconds": 86400,
+        "known_retained_train_events": 4415,
+        "unknown_retained_train_events": 50781,
+        "known_retained_train_labels": 49,
+        "known_test_labels_absent_globally": 3,
+        "known_test_events_without_label_globally": 11,
+        "known_test_events_without_label_same_domain": 216,
+        "known_test_events_losing_label_globally": 0,
+        "known_test_events_losing_label_same_domain": 104
+      }
+    ]
+  },
+  "pilot_screen": {
+    "domains_with_at_least_two_eligible_labels": 9,
+    "qualifying_label_pairs": 5,
+    "maximum_eligible_domains": 2,
+    "maximum_known_test_events": 178,
+    "maximum_removed_train_events": 20
+  }
+}

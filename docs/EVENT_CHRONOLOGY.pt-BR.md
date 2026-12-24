@@ -77,3 +77,8 @@ local; relógios desconhecidos não têm suporte no mesmo domínio. As perdas
 são relativas ao intervalo zero, mesmo se não solicitado. Essas contagens
 não medem acurácia, equilíbrio de classes ou tamanho adequado de amostra.
 Veja o [estudo de Kgalagadi](../experiments/KGALAGADI_LABEL_SUPPORT_RESULTS.md).
+
+A replicação independente em [Mountain Zebra](../experiments/MOUNTAIN_ZEBRA_LABEL_RESULTS.md)
+mostra a importância de distinguir cobertura global e no mesmo domínio:
+os 19 domínios mantiveram treino, mas 104 eventos de teste rotulados
+adicionais perderam suporte da classe no próprio domínio após 24 horas.

@@ -78,3 +78,8 @@ test clocks cannot have same-domain support. All losses are relative to
 gap zero, even if zero is not requested. These counts are not accuracy,
 class balance or adequate sample size. See the
 [real Kgalagadi label study](../experiments/KGALAGADI_LABEL_SUPPORT_RESULTS.md).
+
+Independent replication on [Mountain Zebra](../experiments/MOUNTAIN_ZEBRA_LABEL_RESULTS.md)
+shows why global class coverage and same-domain coverage must be distinguished:
+all 19 clock domains retained training, but 104 additional labeled test
+events lost same-domain label support at a 24-hour buffer.
