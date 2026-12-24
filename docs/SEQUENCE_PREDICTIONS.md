@@ -152,3 +152,7 @@ exported. Review small-cell aggregates before sharing. Re-render with
 `finder-audit render-metadata-report --run runs/paired-sequences --output runs/paired-sequences-pt --report-locale pt-BR`.
 For already pooled event predictions, use
 [paired-event-predictions](PAIRED_EVENT_PREDICTIONS.md).
+
+The [locked Karoo paired CLI verification](../experiments/KAROO_PAIRED_SEQUENCE_RESULTS.md)
+reproduced the original score exports for 240 frames, compared 50 test
+events and rejected an incomplete second export.

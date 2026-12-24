@@ -160,3 +160,7 @@ e hashes de origem. Revise contagens pequenas antes de compartilhar.
 Para renderizar em inglês: `finder-audit render-metadata-report --run runs/paired-sequences --output runs/paired-sequences-en --report-locale en`.
 Se as previsões já estiverem agregadas por evento, use a
 [comparação pareada de eventos](PAIRED_EVENT_PREDICTIONS.pt-BR.md).
+
+A [verificação pareada de Karoo](../experiments/KAROO_PAIRED_SEQUENCE_RESULTS.md)
+reproduziu as exportações originais de 240 quadros, comparou 50 eventos
+de teste e rejeitou uma segunda exportação incompleta.

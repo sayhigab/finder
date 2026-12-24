@@ -1,0 +1,32 @@
+{
+  "source_hashes_match_both_prior_reports": true,
+  "independent_scope_metrics_agree": true,
+  "aggregate_sha256": "06a5416077fd11279e275b284d22b7b59becb9fb26bf88e38c1ea54d4cb8b4f2",
+  "metrics": {
+    "test": {
+      "events": 50,
+      "both_correct": 24,
+      "first_only_correct": 2,
+      "second_only_correct": 15,
+      "both_incorrect": 9,
+      "prediction_disagreements": 17
+    },
+    "test_known_groups": {
+      "events": 10,
+      "both_correct": 6,
+      "first_only_correct": 0,
+      "second_only_correct": 3,
+      "both_incorrect": 1,
+      "prediction_disagreements": 3
+    },
+    "test_new_groups": {
+      "events": 40,
+      "both_correct": 18,
+      "first_only_correct": 2,
+      "second_only_correct": 12,
+      "both_incorrect": 8,
+      "prediction_disagreements": 14
+    }
+  },
+  "missing_real_frame_prediction_rejected": true
+}
