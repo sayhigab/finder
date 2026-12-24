@@ -16,6 +16,7 @@ from .report import CSS
 FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
+           "event-temporal-components": ("Temporal components", "temporal_components.json"),
            "event-temporal": ("Event temporal proximity", "event_temporal.json"),
            "sequence-scores": ("Sequence prediction scores", "sequence_scores.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
@@ -28,6 +29,27 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "temporal_component_title": ("Temporal components for review","Componentes temporais para revisão"),
+    "temporal_component_intro": ("Group events through chains of nearby intervals in explicitly declared group/clock domains.",
+                                 "Agrupe eventos por cadeias de intervalos próximos em domínios de grupo/relógio declarados."),
+    "temporal_component_limit": ("No partition was changed and no record was removed. Unknown-clock events remain ungrouped. Components flag possible dependence, not duplicate images, physical identities or independence.",
+                                 "Nenhuma partição foi alterada e nenhum registro foi removido. Eventos sem relógio permanecem sem grupo temporal. Componentes sinalizam possível dependência, não duplicatas, identidades físicas ou independência."),
+    "gap_seconds": ("Explicit inclusive gap (seconds)","Intervalo inclusivo declarado (segundos)"),
+    "groups_with_cross_split_components": ("Groups with crossing components","Grupos com componentes compartilhados"),
+    "multi_event_components": ("Components with multiple events","Componentes com vários eventos"),
+    "singleton_components": ("Single-event components","Componentes de um evento"),
+    "largest_component_events": ("Events in largest component","Eventos no maior componente"),
+    "components_with_pairs_beyond_gap": ("Components with pairs farther apart than gap","Componentes com pares mais distantes que o limite"),
+    "events_in_cross_split_components": ("Events in crossing components","Eventos em componentes compartilhados"),
+    "events_with_direct_cross_split_neighbor": ("Events with direct cross-partition neighbor","Eventos com vizinho direto em outra partição"),
+    "transitive_only_events": ("Events connected only transitively across partitions","Eventos ligados a outra partição apenas por cadeia"),
+    "cross_split_components_with_pairs_beyond_gap": ("Crossing components with pairs farther than gap","Componentes compartilhados com pares mais distantes que o limite"),
+    "minimum_events_not_retained_in_current_split": ("Lower bound: events not kept in current partition","Limite inferior: eventos não mantidos na partição atual"),
+    "events_in_one_partition_components": ("Events in single-partition components","Eventos em componentes de uma só partição"),
+    "temporal_component_groups": ("Transitive component diagnostics","Diagnóstico de componentes transitivos"),
+    "temporal_component_note": ("A chain can link events whose pairwise gaps exceed the declared threshold. Counts of direct neighbors and transitively linked events are separate. The lower bound is arithmetic only, ignoring class balance, missing clocks and other constraints; it is not a recommended reassignment or deletion.",
+                                "Uma cadeia pode ligar eventos cuja distância entre si supera o limite declarado. Vizinhos diretos e eventos ligados apenas por cadeia são contados separadamente. O limite inferior é somente aritmético, sem balanceamento de classes, relógios ausentes ou outras restrições; não recomenda reatribuição nem exclusão."),
+
     "temporal_title": ("Cross-partition temporal proximity","Proximidade temporal entre partições"),
     "temporal_intro": ("Check whether selected events are close in recorded time within a declared group and clock domain.",
                        "Verifique se eventos selecionados estão próximos no tempo registrado dentro de um grupo e domínio de relógio declarados."),
@@ -436,6 +458,19 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="event-temporal-components":
+        body=cards(counts,("event_records","events_with_declared_clock","events_without_declared_clock","component_count"))
+        body+=indicators({"gap_seconds":report["gap_seconds"],**counts},("gap_seconds","camera_groups","clock_domains",
+               "multi_event_components","singleton_components","largest_component_events","components_with_pairs_beyond_gap"))
+        sections.append(section("overview",body))
+        body=f'<p>{t("temporal_component_note")}</p>'
+        body+=indicators(counts,("cross_split_components","groups_with_cross_split_components","events_in_cross_split_components",
+               "events_with_direct_cross_split_neighbor","transitive_only_events","cross_split_components_with_pairs_beyond_gap",
+               "minimum_events_not_retained_in_current_split"))
+        body+=table(("partition","cross_split_components"),[(t(a)+" / "+t(b),n(report["pairwise_crossing_components"][a+"_"+b]))
+               for a,b in (("train","validation"),("train","test"),("validation","test"))])
+        body+=table(("event_records","component_count","cross_split_components"),[(n(row["events"]),n(row["components"]),n(row["cross_split_components"])) for row in report["component_size_histogram"]])
+        sections.append(section("temporal_component_groups",body))
     elif command=="event-temporal":
         body=cards(counts,("event_records","camera_groups","clock_domains","events_with_declared_clock"))
         body+=indicators(counts,("events_without_declared_clock","groups_with_multiple_clock_domains","cross_split_groups"))
@@ -539,7 +574,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="event_records" if command=="event-temporal" else "acquisition_records" if command=="microscopy-acquisition" else "well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="event_records" if command in ("event-temporal","event-temporal-components") else "acquisition_records" if command=="microscopy-acquisition" else "well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -571,6 +606,10 @@ def render_metadata_report(report, command, locale="en"):
                  "unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth")
             content+=f'<h3>{t("coverage")}</h3><p>{t("tiff_note")}</p>'+table(("partition",*cov),[
                 (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="event-temporal-components":
+            cov=("events_with_declared_clock","events_without_declared_clock","events_in_cross_split_components",
+                 "events_with_direct_cross_split_neighbor","transitive_only_events","events_in_one_partition_components")
+            content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
         elif command=="event-temporal":
             cov=("camera_groups","events_with_declared_clock","events_without_declared_clock")
             content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
@@ -632,7 +671,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'

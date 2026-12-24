@@ -40,6 +40,10 @@ def main(argv=None):
     camtrap=subs.add_parser("camtrap-dp",help="Preflight local TDWG/GBIF Camtrap DP metadata; no images")
     camtrap.add_argument("--package",required=True,type=Path,help="Local datapackage.json")
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
+    temporal_components=subs.add_parser("event-temporal-components",help="Group nearby events transitively for review; never assign or remove records")
+    temporal_components.add_argument("--metadata",required=True,type=Path)
+    temporal_components.add_argument("--gap-seconds",required=True,type=int,help="Explicit inclusive gap; no default")
+    temporal_components.add_argument("--private-review",action="store_true",help="Write a private, linkable input-row-ordinal review CSV")
     temporal=subs.add_parser("event-temporal",help="Audit declared event interval proximity across partitions; no photos")
     temporal.add_argument("--metadata",required=True,type=Path,help="Event/group/split and explicit clock interval CSV")
     sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
@@ -115,7 +119,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,temporal,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (wilds,cct,camtrap,temporal,temporal_components,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -130,7 +134,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -217,10 +221,12 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","event-temporal-components","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
+    if args.command=="event-temporal-components":
+        config.update({"gap_seconds":args.gap_seconds,"private_review":args.private_review})
     if args.command=="microscopy-ablation": config["max_inferences"]=args.max_inferences
     if args.command in ("camtrap-dp","coco-camtrap"): config["split_plan_supplied"]=args.split_plan is not None
     with record_run(args.output,config,manifest=getattr(args,"manifest",getattr(args,"metadata",getattr(args,"package",getattr(args,"scan",None)))),
@@ -257,6 +263,24 @@ def main(argv=None):
             from .metadata_report import write_metadata_report
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="event-temporal-components":
+            from .temporal_components import audit_temporal_components
+            result,review=audit_temporal_components(args.metadata,args.gap_seconds,include_private_review=args.private_review)
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or file_sha256(args.metadata)!=result["source_sha256"]["metadata"]:
+                raise ValueError("Temporal metadata changed during component review")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Explicit event/group/clock intervals; review only; no split assignment"
+            (args.output/"temporal_components.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            if review is not None:
+                import csv
+                with (args.output/"temporal_component_review.csv").open("x",encoding="utf-8",newline="") as f:
+                    w=csv.writer(f);w.writerow(("input_data_row","component_number","current_split","review_status"));w.writerows(review)
+                print(f"Private review (linkable row ordinals): {args.output/'temporal_component_review.csv'}")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Temporal components: {args.output/'temporal_components.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="event-temporal":
