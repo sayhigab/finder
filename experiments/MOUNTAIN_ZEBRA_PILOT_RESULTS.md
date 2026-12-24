@@ -73,3 +73,20 @@ are recorded for reproducibility; numerical details may depend on the
 software/runtime. Paired counts are independently recomputed with
 NumPy and scikit-learn. The public JSON contains only aggregate
 correctness, anonymous stratum ordinals, model provenance and digests.
+
+## Independent audit of the exported event predictions
+
+The evaluator can export paired input CSVs locally with
+`--export-paired-inputs`. It will not publish the files: they contain
+the fixed event identifiers, declared strata, source-label ordinals and
+per-event model predictions. Use the generic CLI to independently join
+the two predictions with the fixed truth; do not merge only the
+intersection of successful predictions.
+
+```sh
+python experiments/mountain_zebra_pilot_evaluate.py --directory runs/mtz/pilot --export-paired-inputs
+finder-audit paired-event-predictions --metadata runs/mtz/pilot/private-paired-inputs/resnet50_frozen/metadata.csv --first runs/mtz/pilot/private-paired-inputs/resnet50_frozen/first.csv --second runs/mtz/pilot/private-paired-inputs/resnet50_frozen/second.csv --output runs/mtz/paired-resnet --report-locale pt-BR
+```
+
+Use the same command with `raw_rgb_48` and another output directory
+for the raw representation. See the [generic paired comparison guide](../docs/PAIRED_EVENT_PREDICTIONS.md).
