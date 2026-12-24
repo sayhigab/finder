@@ -64,3 +64,18 @@ validation partition, and apply the unchanged fixed-window rule to the
 remaining structurally complete events. Any other structural ambiguity
 still stops the run. This documented amendment follows the structural
 check only; no gap counts or model outcomes were inspected.
+
+## Clock availability stop and independent fallback
+
+All 30,551 metadata records have an empty `datetime` string, so the
+12,131 structurally complete events also lack usable recorded times.
+The 12,132 events are consequently ineligible for the fixed future-window
+test, and the CLI correctly refuses a plan with neither train nor test.
+No zero-gap risk or absence of leakage can be concluded. The negative
+preflight is preserved. For an independent metadata-only fallback, choose
+the smaller, publicly documented [Snapshot Kgalagadi](https://lila.science/datasets/snapshot-kgalagadi)
+season 1 (same CDLA-Permissive terms) based on its stated 3,611 sequences
+and 10,222 images, not on any gap or model outcome. Apply the unchanged
+chronological rule if and only if structural and clock support permits.
+Do not substitute inferred times from filenames if the fallback also lacks
+them.
