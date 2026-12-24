@@ -1,0 +1,53 @@
+# Fixed-test chronology
+
+An image model tested at the same camera in the future answers a different
+question from testing at previously unseen cameras. `event-chronology`
+checks the declared training pool against a **fixed** test set. It never
+makes assignments, removes records, trains a model or measures accuracy.
+
+Use the same event interval CSV as [event-temporal](EVENT_TEMPORAL.md).
+Declare a unique event ID, camera/group, partition, clock domain and both
+interval bounds. Use all three empty clock fields for unknown timing.
+Times are canonical integer seconds in explicitly declared local clock
+domains, not inferred dates. Validation rows are counted but unused.
+
+```csv
+event_id,group,split,clock_id,start_seconds,end_seconds
+a,camera-a,train,clock-a,0,20
+b,camera-a,train,clock-a,70,90
+c,camera-a,test,clock-a,100,105
+d,camera-b,test,,,
+```
+
+```sh
+finder-audit event-chronology --metadata events.csv --gap-seconds 0 --gap-seconds 60 --gap-seconds 3600 --output runs/chronology
+```
+
+Repeat `--gap-seconds` for up to 32 distinct nonnegative integer
+thresholds (no default, maximum 2^63−1). For each group and declared clock
+with any test events, identify the earliest test **start**. Training
+starting at or after that boundary and training straddling or touching it
+are counted separately and not retained. Among strictly earlier training
+events, hypothetical retained events must have
+`first_test_start - train_end > gap_seconds`. Equality is excluded. The
+test set stays unchanged for every gap. Training without comparable test
+and unknown-clock training cannot be treated as eligible by this audit.
+Results count retained training, training sacrificed beyond the strict
+baseline, test events with any retained same-domain training, and test
+domains/groups still supported. This does not guarantee class coverage,
+enough training data or independent animals. Even a domain with retained
+training can be unsuitable for a model.
+
+Outputs: `event_chronology.json`, offline `report.html` (EN/PT-BR) and
+`run.json`. No event IDs, file names, individual timestamps or coordinates
+are included. The file is bounded to 64 MiB and 500,000 event rows. A
+dataset with no declared train or no declared test is rejected; unknown
+clocks are not assigned a fabricated order.
+
+```sh
+finder-audit render-metadata-report --run runs/chronology --report-locale pt-BR --output runs/chronology-pt
+```
+
+See the [Camdeboo negative preflight and Kgalagadi real metadata check](../experiments/KGALAGADI_CHRONOLOGY_RESULTS.md).
+The fixed-test approach is inspired by [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html),
+but here the gap is elapsed seconds over intact event intervals, not rows.

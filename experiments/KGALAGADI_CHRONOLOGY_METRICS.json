@@ -1,0 +1,110 @@
+{
+  "reference_pairwise_margins": 348426,
+  "reference_agrees": true,
+  "preflight": {
+    "source": "kgalagadi",
+    "source_archive_sha256": "eccad79e09a6afa6e083b7d15a051f5b6443263ca894bf0882fb8691b8877dee",
+    "source_metadata_sha256": "16e013fef2e45a6504b8a0d2e3b681a136a11d4737a129b277929e44c0f4966d",
+    "source_image_records": 10357,
+    "source_annotations": 10402,
+    "source_events": 3611,
+    "source_groups": 20,
+    "empty_datetime_image_records": 0,
+    "timestamp_quality": {
+      "valid_time_events": 3611
+    },
+    "eligible_domains": 20,
+    "assignment": {
+      "train": 2881,
+      "test": 730
+    },
+    "plan_sha256": "e73ef7ec82f79278a6826470c4098b31adf671d932408105cf485007d9d83d44"
+  },
+  "chronology": {
+    "schema_version": 1,
+    "dataset_format": "Fixed-test chronology",
+    "scope": "declared_train_and_fixed_test_group_clock_intervals",
+    "source_sha256": {
+      "metadata": "e73ef7ec82f79278a6826470c4098b31adf671d932408105cf485007d9d83d44"
+    },
+    "counts": {
+      "event_records": 3611,
+      "groups": 20,
+      "clock_domains": 20,
+      "train_events": 2881,
+      "test_events": 730,
+      "validation_events": 0,
+      "train_unknown_clock": 0,
+      "test_unknown_clock": 0,
+      "validation_unknown_clock": 0,
+      "train_without_comparable_test": 0,
+      "test_without_comparable_train": 0,
+      "train_later_or_at_cutoff": 0,
+      "train_straddle_or_touch": 0,
+      "train_strictly_before": 2881,
+      "test_clock_domains": 20,
+      "test_domains_with_comparable_train": 20,
+      "test_domains_with_strict_train": 20,
+      "test_events_with_strict_train": 730,
+      "test_groups_with_strict_train": 20
+    },
+    "gap_summary": [
+      {
+        "gap_seconds": 0,
+        "retained_train_events": 2881,
+        "strict_train_events_excluded_by_gap": 0,
+        "fixed_test_events": 730,
+        "test_events_with_retained_train": 730,
+        "test_events_without_retained_train": 0,
+        "test_domains_with_retained_train": 20,
+        "test_domains_losing_strict_train": 0,
+        "test_groups_with_retained_train": 20
+      },
+      {
+        "gap_seconds": 60,
+        "retained_train_events": 2881,
+        "strict_train_events_excluded_by_gap": 0,
+        "fixed_test_events": 730,
+        "test_events_with_retained_train": 730,
+        "test_events_without_retained_train": 0,
+        "test_domains_with_retained_train": 20,
+        "test_domains_losing_strict_train": 0,
+        "test_groups_with_retained_train": 20
+      },
+      {
+        "gap_seconds": 600,
+        "retained_train_events": 2873,
+        "strict_train_events_excluded_by_gap": 8,
+        "fixed_test_events": 730,
+        "test_events_with_retained_train": 730,
+        "test_events_without_retained_train": 0,
+        "test_domains_with_retained_train": 20,
+        "test_domains_losing_strict_train": 0,
+        "test_groups_with_retained_train": 20
+      },
+      {
+        "gap_seconds": 3600,
+        "retained_train_events": 2807,
+        "strict_train_events_excluded_by_gap": 74,
+        "fixed_test_events": 730,
+        "test_events_with_retained_train": 730,
+        "test_events_without_retained_train": 0,
+        "test_domains_with_retained_train": 20,
+        "test_domains_losing_strict_train": 0,
+        "test_groups_with_retained_train": 20
+      },
+      {
+        "gap_seconds": 86400,
+        "retained_train_events": 2745,
+        "strict_train_events_excluded_by_gap": 136,
+        "fixed_test_events": 730,
+        "test_events_with_retained_train": 730,
+        "test_events_without_retained_train": 0,
+        "test_domains_with_retained_train": 20,
+        "test_domains_losing_strict_train": 0,
+        "test_groups_with_retained_train": 20
+      }
+    ],
+    "limitations": "Fixed declared test events; no training, inference, reassignment or source edits. Validation events are not used. Unknown or incomparable clock domains are unsupported, not safe negatives. The earliest test start bounds the entire same-domain training pool. Retained support describes a hypothetical filter, not a recommendation or evidence of independence."
+  }
+}
