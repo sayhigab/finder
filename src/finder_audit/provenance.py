@@ -14,7 +14,7 @@ import platform
 import subprocess
 import uuid
 
-ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","sequence_scores.json","event_temporal.json","temporal_components.json","temporal_component_review.csv","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","microscopy_acquisition.json","microscopy_sites.json","microscopy_tiffs.json","microscopy_tensors.json","microscopy_onnx.json","microscopy_ablation.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
+ARTIFACTS=("candidate_support.json","audit.json","report.html","scan.json","review.csv","iwildcam.json","sequence_scores.json","event_temporal.json","temporal_components.json","temporal_component_review.csv","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","microscopy_acquisition.json","microscopy_sites.json","microscopy_tiffs.json","microscopy_tensors.json","microscopy_onnx.json","microscopy_ablation.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
 
 def stable_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),

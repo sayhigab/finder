@@ -13,7 +13,8 @@ import uuid
 from .provenance import stable_digest
 from .report import CSS
 
-FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
+FORMATS = {"candidate-support": ("Candidate event support", "candidate_support.json"),
+           "coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
            "event-temporal-components": ("Temporal components", "temporal_components.json"),
@@ -29,6 +30,33 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "candidate_event_title": ("Candidate support by event","Suporte de candidatos por evento"),
+    "candidate_event_intro": ("Count similar-image candidates without treating repeated frames as separate events.","Conte pares de imagens semelhantes sem tratar quadros repetidos como eventos separados."),
+    "candidate_event_limit": ("Returned candidates only. Review decisions are supplied annotations; event identity and recorded clocks are not independently verified. No changes or removals.","Somente candidatos retornados. As decisões são anotações fornecidas; identidade dos eventos e relógios não foram verificados independentemente. Nenhuma alteração ou exclusão."),
+    "candidate_event_complete": ("Search completed within its configured scope.","Busca concluída dentro do escopo configurado."),
+    "candidate_event_incomplete": ("Incomplete search: additional matches may remain.","Busca incompleta: podem existir outros pares."),
+    "candidate_frame_pairs": ("Frame pairs","Pares de imagens"),
+    "candidate_distinct_event_pairs": ("Distinct event pairs","Pares de eventos distintos"),
+    "candidate_decisions": ("Supplied review decisions","Decisões de revisão fornecidas"),
+    "candidate_event_clock": ("Declared clock support","Suporte de relógio declarado"),
+    "candidate_event_gaps": ("Cumulative event interval gaps","Intervalos acumulados entre eventos"),
+    "candidate_same_event": ("Same declared event","Mesmo evento declarado"),
+    "candidate_different_group": ("Different group","Grupo diferente"),
+    "candidate_clock_not_supplied": ("Clock not supplied","Relógio não fornecido"),
+    "candidate_unknown_clock": ("Unknown clock","Relógio desconhecido"),
+    "candidate_different_clock": ("Different clock","Relógio diferente"),
+    "candidate_comparable": ("Comparable recorded intervals","Intervalos registrados comparáveis"),
+    "candidate_duplicate": ("Duplicate (review annotation)","Duplicata (anotação de revisão)"),
+    "candidate_distinct": ("Distinct (review annotation)","Distinta (anotação de revisão)"),
+    "candidate_uncertain": ("Uncertain","Incerta"),
+    "candidate_unreviewed": ("Unreviewed","Não revisada"),
+    "candidate_mixed": ("Mixed decisions within event pair","Decisões mistas no par de eventos"),
+    "manifest_samples": ("Manifest samples","Amostras do manifesto"),
+    "declared_events": ("Declared events","Eventos declarados"),
+    "participating_events": ("Events with candidates","Eventos com candidatos"),
+    "same_event_frame_pairs": ("Frame pairs in same event","Pares de imagens no mesmo evento"),
+    "same_events_with_candidates": ("Events with within-event candidates","Eventos com candidatos internos"),
+
     "temporal_component_title": ("Temporal components for review","Componentes temporais para revisão"),
     "temporal_component_intro": ("Group events through chains of nearby intervals in explicitly declared group/clock domains.",
                                  "Agrupe eventos por cadeias de intervalos próximos em domínios de grupo/relógio declarados."),
@@ -458,6 +486,20 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="candidate-support":
+        body=f'<p>{t("candidate_event_complete" if report["search_complete"] else "candidate_event_incomplete")}</p>'
+        body+=cards(report,("manifest_samples","declared_events","participating_events","same_event_frame_pairs","same_events_with_candidates"))
+        f,e=report["frame_pairs"],report["distinct_event_pairs"]
+        body+=table(("indicator","candidate_frame_pairs","candidate_distinct_event_pairs"),[(t("count"),n(f["pairs"]),n(e["pairs"]))])
+        sections.append(section("overview",body))
+        decisions=("duplicate","distinct","uncertain","unreviewed","mixed")
+        body=table(("indicator","candidate_frame_pairs","candidate_distinct_event_pairs"),[(t("candidate_"+k),n(f["decisions"].get(k,0)),n(e["decisions"].get(k,0))) for k in decisions])
+        sections.append(section("candidate_decisions",body))
+        states=("same_event","different_group","clock_not_supplied","unknown_clock","different_clock","comparable")
+        body=table(("indicator","candidate_frame_pairs","candidate_distinct_event_pairs"),[(t("candidate_"+k),n(f["clock_support"].get(k,0)),n(e["clock_support"].get(k,0))) for k in states])
+        sections.append(section("candidate_event_clock",body))
+        body=table(("threshold_seconds","candidate_frame_pairs","candidate_distinct_event_pairs"),[(n(x["threshold_seconds"]),n(x["pairs"]),n(y["pairs"])) for x,y in zip(f["within_threshold"],e["within_threshold"],strict=True)])
+        sections.append(section("candidate_event_gaps",body))
     elif command=="event-temporal-components":
         body=cards(counts,("event_records","events_with_declared_clock","events_without_declared_clock","component_count"))
         body+=indicators({"gap_seconds":report["gap_seconds"],**counts},("gap_seconds","camera_groups","clock_domains",
@@ -567,7 +609,7 @@ def render_metadata_report(report, command, locale="en"):
             indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
-    if command=="sequence-scores":
+    if command in ("sequence-scores","candidate-support"):
         pass # Separate event scopes are rendered above.
     elif plan is None:
         sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
@@ -671,7 +713,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'

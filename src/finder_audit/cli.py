@@ -100,6 +100,13 @@ def main(argv=None):
     review=subs.add_parser("review",help="Validate human decisions against the original scan")
     review.add_argument("--scan",required=True,type=Path)
     review.add_argument("--review",required=True,type=Path)
+    candidate_support=subs.add_parser("candidate-support",help="Summarize verified cross-split candidates by declared event")
+    candidate_support.add_argument("--run",required=True,type=Path)
+    candidate_support.add_argument("--manifest",required=True,type=Path)
+    candidate_support.add_argument("--review",type=Path,help="Optional complete queue with supplied review decisions")
+    candidate_support.add_argument("--clock",type=Path,help="Optional complete scoped event clock CSV")
+    candidate_support.add_argument("--output",required=True,type=Path)
+    candidate_support.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     visual=subs.add_parser("visual-review",help="Create a private offline candidate review page with image thumbnails")
     visual.add_argument("--run",required=True,type=Path)
     visual.add_argument("--manifest",required=True,type=Path)
@@ -144,6 +151,23 @@ def main(argv=None):
         print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
         return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
+    if args.command=="candidate-support":
+        from .candidate_support import audit_candidate_support
+        from .metadata_report import write_metadata_report
+        if args.run.resolve() in args.output.resolve().parents:
+            p.error("Choose an output outside the original scan")
+        config={"command":args.command,"report_locale":args.report_locale,
+                "review_supplied":args.review is not None,"clock_supplied":args.clock is not None}
+        with record_run(args.output,config,manifest=args.manifest) as record:
+            result=audit_candidate_support(args.run,args.manifest,args.review,args.clock)
+            if result["source_sha256"]["manifest"]!=record["manifest_sha256"]:
+                raise ValueError("Manifest differs from current run")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Verified scan manifest and ordered image bytes; aggregate event support only"
+            (args.output/"candidate_support.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+        print(f"Candidate event support: {args.output/'candidate_support.json'}")
+        return
     if args.command=="visual-review":
         from .visual_review import write_visual_review
         if args.run.resolve() in args.output.resolve().parents:
