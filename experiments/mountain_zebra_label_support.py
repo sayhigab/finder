@@ -17,6 +17,7 @@ from karoo_temporal import naive_seconds
 ARCHIVE_SHA = "79cd1bb5aff15b01a4c6ee118a595a5e23022ab00093adcde45423789a751ced"
 METADATA_SHA = "07c684418a33de3cba145b963746fdedfa59007969f158fac2861b8ad9c09212"
 MEMBER = "SnapshotMountainZebra_S1_v1.0.json"
+PLAN_SHA = "22e032b71b4c5fe6da0eb4c5838fcf5f367b7bd65bc4adf8b8846c0d70976354"
 
 
 def unique(records):
@@ -115,10 +116,149 @@ def prepare_plan(events, output):
     return aggregate
 
 
+def labels_for_events(events, ann, categories):
+    labels, reasons = {},{}
+    for event,frames in events.items():
+        per_frame=[ann.get(f["id"],[]) for f in frames]
+        ids={category for values in per_frame for category in values}
+        label=""
+        if any(not values for values in per_frame):
+            reason="missing_frame_annotation"
+        elif len(ids)!=1:
+            reason="conflicting_categories"
+        elif any(len(values)!=1 for values in per_frame):
+            reason="repeated_frame_annotation"
+        else:
+            category=categories[next(iter(ids))]
+            if category["name"].casefold() in ("empty","human"):
+                reason="non_target_source_category"
+            else:
+                label=str(category["id"])
+                reason="known_consistent_source_label"
+        labels[event]=label
+        reasons[event]=reason
+    return labels,reasons
+
+
+def reference_pools(rows, labels):
+    """Compare every train end with every test start; bounded blocks."""
+    domains=defaultdict(lambda:defaultdict(list))
+    for r in rows:
+        if r["clock_id"]:
+            domains[r["group"],r["clock_id"]][r["split"]].append(r)
+    known={gap:Counter() for gap in THRESHOLDS}
+    totals=Counter()
+    comparisons=0
+    for domain,by_split in domains.items():
+        tr,te=by_split["train"],by_split["test"]
+        if not tr or not te:
+            continue
+        starts=np.array([int(r["start_seconds"]) for r in te],dtype=np.int64)
+        for i in range(0,len(tr),128):
+            block=tr[i:i+128]
+            ends=np.array([int(r["end_seconds"]) for r in block],dtype=np.int64)
+            margins=starts[None,:]-ends[:,None]
+            comparisons+=margins.size
+            for gap in THRESHOLDS:
+                mask=(margins>gap).all(axis=1)
+                totals[gap]+=int(mask.sum())
+                for r,ok in zip(block,mask):
+                    label=labels[r["event_id"]]
+                    if ok and label:
+                        known[gap][domain+(label,)]+=1
+    return known,totals,comparisons
+
+
+def verify_and_screen(rows, labels, result):
+    known,totals,comparisons=reference_pools(rows,labels)
+    tests=Counter((r["group"],r["clock_id"],labels[r["event_id"]])
+                  for r in rows if r["split"]=="test" and labels[r["event_id"]])
+    test_labels={key[-1] for key in tests}
+    labeled=sum(tests.values())
+    test_total=sum(r["split"]=="test" for r in rows)
+    support=result["label_support"]
+    assert support["known_test_events"]==labeled
+    assert support["unknown_test_events"]==test_total-labeled
+    assert support["known_test_labels"]==len(test_labels)
+    assert support["known_test_events_unknown_clock"]==sum(n for k,n in tests.items() if not k[1])
+    for row,chrono in zip(support["gap_summary"],result["gap_summary"]):
+        gap=row["gap_seconds"]
+        pool=known[gap]
+        gl={k[-1] for k in pool}
+        g=sum(n for k,n in tests.items() if k[-1] in gl)
+        loc=sum(n for k,n in tests.items() if k in pool)
+        if gap==0:
+            bg,bl=g,loc
+        assert chrono["retained_train_events"]==totals[gap]
+        expected={"gap_seconds":gap,"known_retained_train_events":sum(pool.values()),
+            "unknown_retained_train_events":totals[gap]-sum(pool.values()),
+            "known_retained_train_labels":len(gl),"known_test_labels_absent_globally":len(test_labels-gl),
+            "known_test_events_without_label_globally":labeled-g,
+            "known_test_events_without_label_same_domain":labeled-loc,
+            "known_test_events_losing_label_globally":bg-g,
+            "known_test_events_losing_label_same_domain":bl-loc}
+        if row!=expected:
+            raise AssertionError("Independent label support differs")
+    eligible=defaultdict(list)
+    for key,count in tests.items():
+        group,clock,label=key
+        if clock and count>=5 and known[0][key]>=10 and known[86400][key]>=10:
+            eligible[group,clock].append(label)
+    pairs=defaultdict(list)
+    for domain,classes in eligible.items():
+        for pair in combinations(sorted(classes),2):
+            pairs[pair].append(domain)
+    feasible=[]
+    for pair,domains in pairs.items():
+        if len(domains)<2:
+            continue
+        removed=sum(known[0][dom+(label,)]-known[86400][dom+(label,)] for dom in domains for label in pair)
+        if removed:
+            feasible.append((len(domains),sum(tests[dom+(label,)] for dom in domains for label in pair),removed))
+    return comparisons,{"domains_with_at_least_two_eligible_labels":sum(len(v)>=2 for v in eligible.values()),
+        "qualifying_label_pairs":len(feasible),
+        "maximum_eligible_domains":max((v[0] for v in feasible),default=0),
+        "maximum_known_test_events":max((v[1] for v in feasible),default=0),
+        "maximum_removed_train_events":max((v[2] for v in feasible),default=0)}
+
+
+def evaluate(events, ann, categories, plan, output):
+    if hashlib.sha256(plan.read_bytes()).hexdigest()!=PLAN_SHA:
+        raise ValueError("Locked future-window plan differs")
+    with plan.open(newline="",encoding="utf-8") as f:
+        rows=list(csv.DictReader(f))
+    if len(rows)!=len(events) or {r["event_id"] for r in rows}!=set(events):
+        raise ValueError("Plan membership differs")
+    labels,reasons=labels_for_events(events,ann,categories)
+    quality=Counter(reasons.values())
+    split_quality=defaultdict(Counter)
+    for r in rows:
+        split_quality[r["split"]][reasons[r["event_id"]]]+=1
+    output.mkdir(parents=True,exist_ok=False)
+    path=output/"labels.csv"
+    with path.open("x",newline="",encoding="utf-8") as f:
+        w=csv.writer(f);w.writerow(("event_id","label"));w.writerows(sorted(labels.items()))
+    aggregate={"source_archive_sha256":ARCHIVE_SHA,"source_metadata_sha256":METADATA_SHA,
+        "plan_sha256":PLAN_SHA,"label_source_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+        "label_quality":dict(quality),"label_quality_by_split":{k:dict(v) for k,v in sorted(split_quality.items())}}
+    if not any(r["split"]=="train" for r in rows) or not any(r["split"]=="test" for r in rows):
+        aggregate["status"]="fixed_split_unavailable"
+    else:
+        result=audit_event_chronology(plan,THRESHOLDS,path)
+        comparisons,screen=verify_and_screen(rows,labels,result)
+        aggregate.update(status="audited",independently_checked_train_test_margins=comparisons,
+                         chronology_counts=result["counts"],chronology_gaps=result["gap_summary"],
+                         label_support=result["label_support"],pilot_screen=screen)
+    (output/"metrics.json").write_text(json.dumps(aggregate,indent=2)+"\n",encoding="utf-8")
+    return aggregate
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--plan",type=Path,help="If supplied, evaluate the locked assignment; do not create one")
     a=parser.parse_args()
-    events,_,_=load_source(a.archive)
-    print(json.dumps(prepare_plan(events,a.output),indent=2))
+    events,ann,categories=load_source(a.archive)
+    result=evaluate(events,ann,categories,a.plan,a.output) if a.plan else prepare_plan(events,a.output)
+    print(json.dumps(result,indent=2))
