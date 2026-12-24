@@ -1,0 +1,49 @@
+{
+  "source_plan_sha256": "22e032b71b4c5fe6da0eb4c5838fcf5f367b7bd65bc4adf8b8846c0d70976354",
+  "selection_sha256": "bc47fcc2d79b3e207d01842911add42e4fce21d409fc3dd7da384b468bb51030",
+  "selection_file_sha256": "f9ff35df12eeeabccbfa11ac1439abdea11b4fb6d14600c1fcdc4bb154fdf5b2",
+  "qualifying_pairs": 5,
+  "selected_domains": 2,
+  "selected_labels": 2,
+  "unique_events": 263,
+  "unique_frames": 263,
+  "shared_train_events": 75,
+  "far_only_train_events": 5,
+  "near_only_train_events": 5,
+  "per_arm_train_events": 80,
+  "fixed_test_events": 178,
+  "strata": [
+    {
+      "stratum": 1,
+      "far_train": 20,
+      "near_train": 20,
+      "shared": 17,
+      "near_replacements": 3,
+      "test": 83
+    },
+    {
+      "stratum": 2,
+      "far_train": 20,
+      "near_train": 20,
+      "shared": 20,
+      "near_replacements": 0,
+      "test": 6
+    },
+    {
+      "stratum": 3,
+      "far_train": 20,
+      "near_train": 20,
+      "shared": 20,
+      "near_replacements": 0,
+      "test": 44
+    },
+    {
+      "stratum": 4,
+      "far_train": 20,
+      "near_train": 20,
+      "shared": 18,
+      "near_replacements": 2,
+      "test": 45
+    }
+  ]
+}
