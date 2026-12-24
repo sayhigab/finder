@@ -3,7 +3,79 @@
 O rótulo de uma sequência pode descrever um encontro registrado por
 uma armadilha fotográfica mesmo quando alguns quadros não mostram o animal.
 Não copie esse rótulo para todos os quadros para medir acurácia por imagem.
-A API Python permite avaliação por evento, sem exigir caixas delimitadoras.
+O Finder oferece um comando no terminal e uma API Python para avaliar
+eventos, sem exigir caixas delimitadoras.
+
+## Pelo terminal
+
+Crie quatro arquivos locais. A tabela de eventos é a única com rótulos
+de referência; as tabelas de quadros e probabilidades não contêm rótulo
+de referência por imagem.
+
+`events.csv`:
+```csv
+event_id,group,split,label
+e1,camera-a,train,classe-a
+e2,camera-a,train,classe-b
+e3,camera-a,test,classe-a
+e4,camera-b,test,classe-b
+```
+
+`frames.csv`:
+```csv
+frame_id,event_id
+f1,e1
+f2,e2
+f3,e3
+f4,e3
+f5,e4
+```
+
+`scores.csv` (as probabilidades são um vetor JSON entre aspas):
+```csv
+frame_id,probabilities
+f1,"[0.8,0.2]"
+f2,"[0.1,0.9]"
+f3,"[0.9,0.1]"
+f4,"[0.3,0.7]"
+f5,"[0.7,0.3]"
+```
+
+`classes.json`:
+```json
+{"schema_version":1,"labels":["classe-a","classe-b"]}
+```
+
+Execute:
+
+```sh
+finder-audit sequence-scores --metadata events.csv --frames frames.csv --scores scores.csv --class-order classes.json --output runs/sequence-audit --report-locale pt-BR
+finder-audit render-metadata-report --run runs/sequence-audit --output runs/sequence-en --report-locale en
+```
+
+O exemplo tem dois eventos de teste (três quadros), um acerto e acurácia
+por evento de 50%: acerta o evento do grupo conhecido e erra o do grupo
+novo. Isso não é acurácia por quadro. O relatório separa partições e
+grupos conhecidos/novos em relação aos grupos declarados de treino, não
+ao histórico de treinamento comprovado do modelo. Nenhum modelo é executado.
+O JSON e o HTML offline exportam contagens, métricas agregadas e hashes,
+não IDs privados, nomes de rótulos ou escores individuais. As células
+esparsas de confusão usam índices de classe a partir de zero, no contrato
+de ordem registrado pelo hash.
+
+As colunas devem coincidir exatamente com os exemplos. IDs de eventos
+e quadros são únicos em suas respectivas tabelas. Cada evento precisa
+ter pelo menos um quadro, e cada quadro pertence a um único evento e deve
+receber exatamente um vetor de probabilidades na ordem de classes declarada.
+As probabilidades devem ser números finitos entre 0 e 1, com soma unitária
+dentro de 1e-6; não há normalização ou omissão automática de quadros.
+Treino e teste são obrigatórios; validação é opcional. Sobreposição de grupos
+é sinalizada. Limites: 64 MiB por CSV, 20 mil eventos, 100 mil quadros,
+4.096 quadros por evento, 4.096 classes, 64 KiB de contrato de classes,
+2 milhões de células de probabilidade. O relatório distingue ausência
+de suporte de acurácia medida igual a zero.
+
+## API Python
 
 ```python
 from finder_audit.sequence_prediction import (

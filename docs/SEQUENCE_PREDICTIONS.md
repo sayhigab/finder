@@ -2,8 +2,76 @@
 
 A sequence label may describe an entire camera-trap encounter even when some
 frames do not show the animal. Do not copy the sequence label into every frame
-and report frame accuracy. The Python API supports a separate event-level
-evaluation without requiring bounding boxes.
+and report frame accuracy. Finder supports a terminal command and a Python API for
+event-level evaluation without requiring bounding boxes.
+
+## Terminal workflow
+
+Create these four local files. The event table alone supplies ground truth;
+frame membership and scores never contain a ground-truth frame class.
+
+`events.csv`:
+```csv
+event_id,group,split,label
+e1,camera-a,train,class-a
+e2,camera-a,train,class-b
+e3,camera-a,test,class-a
+e4,camera-b,test,class-b
+```
+
+`frames.csv`:
+```csv
+frame_id,event_id
+f1,e1
+f2,e2
+f3,e3
+f4,e3
+f5,e4
+```
+
+`scores.csv` (probabilities are a quoted JSON array):
+```csv
+frame_id,probabilities
+f1,"[0.8,0.2]"
+f2,"[0.1,0.9]"
+f3,"[0.9,0.1]"
+f4,"[0.3,0.7]"
+f5,"[0.7,0.3]"
+```
+
+`classes.json`:
+```json
+{"schema_version":1,"labels":["class-a","class-b"]}
+```
+
+Run:
+
+```sh
+finder-audit sequence-scores --metadata events.csv --frames frames.csv --scores scores.csv --class-order classes.json --output runs/sequence-audit
+finder-audit render-metadata-report --run runs/sequence-audit --output runs/sequence-pt --report-locale pt-BR
+```
+
+The example has two test events (three test frames), one correct event,
+50% event accuracy: the known-group event is correct and the new-group event
+is wrong. Neither is a frame-label result. The report provides both
+partitions and known/new group scopes relative to *declared train groups*,
+not verified training history. No model is executed. The output JSON and
+offline HTML contain aggregate counts and fingerprints, not private IDs,
+label names or per-frame scores. The sparse confusion cells use zero-based
+class indices from the exact hashed class order file.
+
+All CSV columns must match exactly. Event and frame IDs are globally unique
+within their respective tables. Every event must have at least one frame;
+each frame must map to one declared event and receive exactly one probability
+array of the same length/order as the classes JSON. Scores must be finite
+numeric probabilities in [0,1] summing to one within 1e-6; no normalization
+or dropping missing frames. Train and test events are required, validation
+optional. Group overlap is reported, not silently removed. Limits:
+64 MiB per CSV, 20,000 events, 100,000 frames, 4,096 frames per event,
+4,096 classes, 64 KiB class contract, 2,000,000 total probability cells.
+The report distinguishes no support from zero measured accuracy.
+
+## Python API
 
 ```python
 from finder_audit.sequence_prediction import (
