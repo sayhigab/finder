@@ -120,7 +120,7 @@ Finder は、グループとシーケンスの重複、デコード後のピク�
 
 オプション：監査コマンドに `--near-duplicates` を追加すると、データ分割間の知覚的な類似性（64 ビット差分ハッシュ）を検出できます。特に固定カメラの背景では候補の確認が必要です。打ち切られた検索は明示的に未完了と表示されます。[方法論](docs/METHODOLOGY.md)を参照してください。
 
-**データセット単体の監査：** `finder-audit scan` はモデルなしで分割の重複をチェックし、手動レビューキューを生成します。オプションの第二の pHash は候補を削除せずに順位付けします。`finder-audit review` は人間の判断を検証し、`finder-audit iwildcam` は WILDS のメタデータを確認します。各実行の由来情報は `run.json` に記録されます。[コマンド、出典、限界](docs/UPSTREAM_DESIGN.md)および[ハッシュ比較の実測結果](experiments/HASH_CHALLENGE.md)を参照してください。 ローカルの Camtrap DP 1.0.2 パッケージについては、[メタデータの事前確認と確認済みローカル画像の取り込み](docs/CAMTRAP_DP.md)を参照してください。 顕微鏡画像については、[ウェルのメタデータ事前確認](docs/MICROSCOPY_WELLS.md)で画像を開かずにウェル、プレート、バッチの分割情報を確認できます。 [視野・チャネルのインベントリ](docs/MICROSCOPY_SITES.md)では、取得、ウェル、視野ごとにファイルの網羅性を確認します。 [ローカル TIFF の検査](docs/MICROSCOPY_TIFFS.md)では、ビット深度を下げずに選択したグレースケールチャネルを確認します。
+**データセット単体の監査：** `finder-audit scan` はモデルなしで分割の重複をチェックし、手動レビューキューを生成します。オプションの第二の pHash は候補を削除せずに順位付けします。`finder-audit review` は人間の判断を検証し、`finder-audit iwildcam` は WILDS のメタデータを確認します。各実行の由来情報は `run.json` に記録されます。[コマンド、出典、限界](docs/UPSTREAM_DESIGN.md)および[ハッシュ比較の実測結果](experiments/HASH_CHALLENGE.md)を参照してください。 ローカルの Camtrap DP 1.0.2 パッケージについては、[メタデータの事前確認と確認済みローカル画像の取り込み](docs/CAMTRAP_DP.md)を参照してください。 顕微鏡画像については、[ウェルのメタデータ事前確認](docs/MICROSCOPY_WELLS.md)で画像を開かずにウェル、プレート、バッチの分割情報を確認できます。 [視野・チャネルのインベントリ](docs/MICROSCOPY_SITES.md)では、取得、ウェル、視野ごとにファイルの網羅性を確認します。 [ローカル TIFF の検査](docs/MICROSCOPY_TIFFS.md)では、ビット深度を下げずに選択したグレースケールチャネルを確認します。 [明示的なテンソル入力契約](docs/MICROSCOPY_TENSORS.md)は RGB 変換やデータに基づくスケーリングの学習を行わず、順序付き float32 チャネルを準備します。
 
 [独立した Copydays 検証](experiments/COPYDAYS_RESULTS.md)：固定ハッシュは大幅に編集されたコピーの大半を見逃しました（和集合でも 8/229）。完全なスキャンは漏洩がないことの証明ではありません。
 
