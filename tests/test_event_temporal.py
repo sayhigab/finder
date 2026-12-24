@@ -2,6 +2,7 @@ import csv
 import json
 from pathlib import Path
 import random
+import re
 import tempfile
 import unittest
 
@@ -90,6 +91,18 @@ class TestEventTemporal(unittest.TestCase):
         self.assertIn("Cross-partition temporal proximity",(dest/"report.html").read_text(encoding="utf-8"))
         with (out/"event_temporal.json").open("a") as f:f.write(" ")
         with self.assertRaises(ValueError):load_completed_metadata(out)
+
+    def test_documented_workflows(self):
+        root=Path(__file__).resolve().parents[1]/"docs"
+        for name in ("EVENT_TEMPORAL.md","EVENT_TEMPORAL.pt-BR.md"):
+            examples=re.findall(r"```csv\n(.*?)```",(root/name).read_text(encoding="utf-8"),re.DOTALL)
+            self.assertEqual(len(examples),1)
+            self.csv.write_text(examples[0],encoding="utf-8")
+            t=audit_event_temporal(self.csv)["temporal_pairs"]["train_test"]
+            self.assertEqual(t["same_group_pairs"],3)
+            self.assertEqual(t["comparable_pairs"],1)
+            self.assertEqual(t["thresholds"][0]["pairs_within_threshold"],0)
+            self.assertEqual(t["thresholds"][1]["pairs_within_threshold"],1)
 
     def test_failed_run_has_no_partial_output(self):
         self.write([("a","g","train","clock","5","2")])
