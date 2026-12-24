@@ -72,3 +72,6 @@ Consume the iterator once, keep source files stable, and don't retain
 unbounded batches. The fingerprint describes the tensor **at preparation**;
 mutating it later is outside the audit. The CLI does not perform inference.
 [Fixed real CPJUMP1 input check](../experiments/CPJUMP1_TENSORS_RESULTS.md).
+
+For the explicit trusted local classifier compatibility step, see
+[ONNX multichannel check](MICROSCOPY_ONNX.md).

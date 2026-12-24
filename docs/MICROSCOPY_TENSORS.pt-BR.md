@@ -75,3 +75,6 @@ acumule lotes sem limite. A impressão digital representa o tensor no
 momento da preparação; alterações posteriores estão fora da auditoria.
 A CLI não executa inferência.
 [Conferência real da entrada CPJUMP1](../experiments/CPJUMP1_TENSORS_RESULTS.md).
+
+Para a conferência de compatibilidade com um classificador local confiável,
+consulte a [verificação ONNX multicanal](MICROSCOPY_ONNX.pt-BR.md).
