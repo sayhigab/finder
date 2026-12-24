@@ -57,3 +57,6 @@ pixels, disponibilidade dos arquivos, segmentação, acurácia de modelos
 nem independência biológica.
 
 [Conferência real da listagem pública CPJUMP1](../experiments/CPJUMP1_SITES_RESULTS.md).
+
+Para decodificar uma seleção limitada de canais TIFF locais em escala de
+cinza, consulte a [pré-verificação de canais TIFF](MICROSCOPY_TIFFS.pt-BR.md).

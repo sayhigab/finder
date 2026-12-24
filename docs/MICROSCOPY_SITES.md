@@ -56,3 +56,6 @@ exported. This does not validate pixel content, image availability,
 segmentation, model accuracy or biological independence.
 
 [Real CPJUMP1 public-object listing check](../experiments/CPJUMP1_SITES_RESULTS.md).
+
+For bounded decoding of explicitly selected local grayscale TIFF channels,
+see [TIFF channel preflight](MICROSCOPY_TIFFS.md).
