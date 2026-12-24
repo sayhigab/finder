@@ -46,3 +46,21 @@ class MountainZebraPilotTests(unittest.TestCase):
         self.assertEqual(crossing_roles("far_only","near_only"),())
         self.assertEqual(crossing_roles("test","test"),())
         with self.assertRaises(ValueError): crossing_roles("other","test")
+
+    def test_review_gate_requires_complete_binding_and_decisions(self):
+        from finder_audit.provenance import stable_digest
+        from mountain_zebra_pilot_media import SELECTION
+        from mountain_zebra_pilot_review import validate_review
+        pairs=[[0,1,2,["far"]]]
+        digest=stable_digest(pairs)
+        p={"selection_sha256":SELECTION,"status":"private_visual_review_required",
+           "cross_event_exact_duplicate_groups":0,"events":263,
+           "cross_train_test_candidates_union":1,"candidate_digest":digest}
+        r={"preflight_sha256":"abc","candidate_digest":digest,
+           "event_decisions":["no_recognizable_person"]*263,"candidate_decisions":["distinct_visible_content"]}
+        self.assertEqual(validate_review(p,pairs,r,"abc")["candidate_review"],{"distinct_visible_content":1})
+        for changed in (dict(r,candidate_decisions=["uncertain"]),dict(r,event_decisions=["unreviewed"]*263),
+                        dict(r,preflight_sha256="other"),dict(r,candidate_digest="other")):
+            with self.assertRaises(ValueError):validate_review(p,pairs,changed,"abc")
+        with self.assertRaises(ValueError):
+            validate_review(dict(p,cross_event_exact_duplicate_groups=1),pairs,r,"abc")

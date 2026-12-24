@@ -133,7 +133,8 @@ def preflight(directory):
        "unique_decoded_pixels":len(seen),"cross_event_exact_duplicate_groups":crossing,
        "cross_event_comparisons":comparisons,"cross_event_dhash_candidates":len(matches),
        "cross_train_test_candidates_union":len(review),"cross_train_test_far":arms["far"],
-       "cross_train_test_near":arms["near"],"ordered_byte_hash_digest":stable_digest(hashes),
+       "cross_train_test_near":arms["near"],"candidate_digest":stable_digest(review),
+       "ordered_byte_hash_digest":stable_digest(hashes),
        "ordered_pixel_hash_digest":stable_digest([r[4] for r in records]),
        "status":"stop_exact_cross_event_duplicate" if crossing else "private_visual_review_required"}
     (directory/"preflight.json").write_text(json.dumps(aggregate,indent=2)+"\n",encoding="utf-8")
