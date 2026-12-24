@@ -128,6 +128,15 @@ T = {
     "cross_split_sequence_count": ("Crossing sequences", "Sequências repartidas"),
     "wilds_note": ("WILDS ID camera overlap can be intentional; OOD overlap requires review. The report is not an official evaluation.",
                    "A sobreposição de câmeras no domínio do WILDS pode ser intencional; fora dele exige revisão. O relatório não é uma avaliação oficial."),
+    "candidate_support": ("Support within eligible candidates", "Suporte dentro das candidatas elegíveis"),
+    "candidate_support_note": ("These counts describe only the conservative candidate subset, not verified observations or independent samples. Many frames can belong to one event or location.", "Estas contagens descrevem apenas as candidatas conservadoras, não observações verificadas nem amostras independentes. Várias fotos podem pertencer a um evento ou local."),
+    "candidate_images": ("Candidate images", "Imagens candidatas"),
+    "images_without_device": ("Images without device ID", "Imagens sem ID de dispositivo"),
+    "largest_event_images": ("Images in largest event", "Imagens no maior evento"),
+    "categories_with_one_event": ("Categories in one event", "Categorias em um evento"),
+    "categories_with_zero_known_locations": ("Categories without known locations", "Categorias sem locais conhecidos"),
+    "categories_with_one_known_location": ("Categories in one known location", "Categorias em um local conhecido"),
+    "categories_absent_from_train": ("Categories absent from candidate train split", "Categorias ausentes das candidatas de treino"),
     "readiness_note": ("Public flag and box/event eligibility do not verify use rights or label/box accuracy.",
                        "Marca pública e elegibilidade de caixa/evento não comprovam direitos de uso nem precisão de rótulos e caixas."),
 }
@@ -187,6 +196,20 @@ def render_metadata_report(report, command, locale="en"):
             f'<p class="muted">{t("readiness_note")}</p>'+cards(ready,("declared_public","declared_nonpublic","public_single_animal_box_event_candidates"))))
     else:
         sections.append(section("overview",f'<p>{t("wilds_note")}</p>'))
+
+    if command == "camtrap-dp" and report.get("candidate_support") is not None:
+        support=report["candidate_support"]
+        fields=("candidate_images","deployments","location_ids","camera_device_ids","event_ids","categories")
+        body=f'<p>{t("candidate_support_note")}</p>'+cards(support,fields)
+        body+=indicators(support,("images_without_location","images_without_device","largest_event_images",
+                                 "categories_with_one_event","categories_with_zero_known_locations",
+                                 "categories_with_one_known_location"))
+        if support.get("by_split") is not None:
+            columns=("candidate_images","location_ids","event_ids","categories","categories_absent_from_train")
+            rows=[(t(split),*(n(support["by_split"][split][k]) for k in columns))
+                  for split in ("train","validation","test")]
+            body+=table(("partition",*columns),rows)
+        sections.append(section("candidate_support",body))
 
     if command == "coco-camtrap" and report.get("box_geometry") is not None:
         geometry=report["box_geometry"]

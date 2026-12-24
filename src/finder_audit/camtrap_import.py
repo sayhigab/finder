@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
 
 from PIL import Image
-from .camtrap_dp import _inspect_camtrap_dp, _read, _digest, BOX
+from .camtrap_dp import _inspect_camtrap_dp, _candidate_support, _read, _digest, BOX
 from .core import load_manifest
 from .provenance import file_sha256, stable_digest
 
@@ -154,6 +154,7 @@ def import_camtrap_dp(package, splits, image_map, image_root, output, *, expecte
                   "selected_images":len(selected),"selected_bytes":total,
                   "selected_splits":{s:counts[s] for s in ("train","validation","test")},
                   "selected_location_groups":len(locations),"selected_events":len(events),
+                  "selected_support":_candidate_support({key:candidates[key] for key in bindings},deployments,media,plan),
                   "selected_repeated_byte_hashes":sum(v>1 for v in Counter(images).values()),
                   "package_split_preflight":report["split_plan"],
                   "manifest_sha256":file_sha256(manifest),

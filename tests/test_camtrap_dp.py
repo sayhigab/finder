@@ -76,6 +76,45 @@ class CamtrapDPTests(unittest.TestCase):
         self.assertEqual(result["source_sha256"]["media"],
                          hashlib.sha256((self.root/"media.csv").read_bytes()).hexdigest())
 
+    def test_candidate_support_separates_repeated_frames_from_units_and_missing_keys(self):
+        self.media[1]["filePublic"]="true"
+        self.deployments[1]["locationID"]=""
+        self.deployments[1]["cameraID"]=""
+        self.observations[1]["scientificName"]="PRIVATE_OTHER_TAXON"
+        self.media.append(media("m3","d1"))
+        self.observations.append(obs("o3","d1","m3",event="e1"))
+        self.write()
+        splits=self.root/"splits.csv"
+        csv_write(splits,[{"deploymentID":"d1","split":"train"},{"deploymentID":"d2","split":"test"}])
+        report=audit_camtrap_dp(self.package,splits)
+        support=report["candidate_support"]
+        self.assertEqual(support["candidate_images"],3)
+        self.assertEqual(support["deployments"],2)
+        self.assertEqual(support["event_ids"],2)
+        self.assertEqual(support["largest_event_images"],2)
+        self.assertEqual(support["categories"],2)
+        self.assertEqual(support["categories_with_one_event"],2)
+        self.assertEqual(support["location_ids"],1)
+        self.assertEqual(support["images_without_location"],1)
+        self.assertEqual(support["images_without_device"],1)
+        self.assertEqual(support["categories_with_zero_known_locations"],1)
+        self.assertEqual(support["categories_with_one_known_location"],1)
+        self.assertEqual(support["by_split"]["train"]["candidate_images"],2)
+        self.assertEqual(support["by_split"]["validation"]["candidate_images"],0)
+        self.assertEqual(support["by_split"]["test"]["categories_absent_from_train"],1)
+        self.assertNotIn("PRIVATE",json.dumps(support))
+        from finder_audit.metadata_report import render_metadata_report
+        html=render_metadata_report(report,"camtrap-dp","pt-BR")
+        self.assertIn("Suporte dentro das candidatas",html)
+        self.assertIn("Categorias ausentes das candidatas de treino",html)
+        self.assertNotIn("PRIVATE",html)
+        self.media=[dict(m,filePublic="false") for m in self.media]
+        self.write()
+        zero=audit_camtrap_dp(self.package)["candidate_support"]
+        self.assertEqual(zero["candidate_images"],0)
+        self.assertEqual(zero["largest_event_images"],0)
+        self.assertIsNone(zero["by_split"])
+
     def use_gbif_profile(self):
         self.data["profile"]=GBIF_PROFILE
         for resource in self.data["resources"][:3]:

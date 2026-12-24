@@ -149,6 +149,53 @@ def _split_plan(raw, deployments, media, observations):
             "cross_split_reused_event_ids": sum(len(s)>1 for s in events.values())}, plan
 
 
+def _candidate_support(candidates, deployments, media, assignments):
+    """Aggregate support only within the conservative candidate subset."""
+    def summarize(keys):
+        events=Counter()
+        locs,devices,deps,taxa=set(),set(),set(),set()
+        taxon_events,taxon_locations=defaultdict(set),defaultdict(set)
+        missing_location=missing_device=0
+        for key in keys:
+            o=candidates[key]
+            dep=media[key]["deploymentID"]
+            d=deployments[dep]
+            taxon=o["scientificName"]
+            event=o["eventID"]
+            deps.add(dep);taxa.add(taxon);events[event]+=1
+            taxon_events[taxon].add(event)
+            if d["locationID"]:
+                locs.add(d["locationID"])
+                taxon_locations[taxon].add(d["locationID"])
+            else:
+                missing_location+=1
+            if d["cameraID"]:
+                devices.add(d["cameraID"])
+            else:
+                missing_device+=1
+        result={"candidate_images":len(keys),"deployments":len(deps),
+                "location_ids":len(locs),"camera_device_ids":len(devices),
+                "event_ids":len(events),"categories":len(taxa),
+                "images_without_location":missing_location,
+                "images_without_device":missing_device,
+                "largest_event_images":max(events.values(),default=0),
+                "categories_with_one_event":sum(len(taxon_events[t])==1 for t in taxa),
+                "categories_with_zero_known_locations":sum(not taxon_locations[t] for t in taxa),
+                "categories_with_one_known_location":sum(len(taxon_locations[t])==1 for t in taxa)}
+        return result,taxa
+    totals,_=summarize(list(candidates))
+    totals["by_split"]=None
+    if assignments is not None:
+        partitioned={s:[] for s in SPLITS}
+        for key in candidates:
+            partitioned[assignments[media[key]["deploymentID"]]["split"]].append(key)
+        stats={s:summarize(partitioned[s]) for s in SPLITS}
+        train=stats["train"][1]
+        totals["by_split"]={s:{**counts,"categories_absent_from_train":len(taxa-train)}
+                            for s,(counts,taxa) in stats.items()}
+    return totals
+
+
 def _inspect_camtrap_dp(package, splits=None):
     package = Path(package).resolve()
     package_raw = _read(package)
@@ -288,12 +335,14 @@ def _inspect_camtrap_dp(package, splits=None):
                                "multiple_media_observations":sum(len(linked[k])>1 for k,_ in images),
                                "multiple_linked_event_ids":ambiguous_events,
                                "public_single_animal_box_event_candidates":len(candidates)},
+            "candidate_support":_candidate_support(candidates,deployments,media,assignments),
             "split_plan":plan,
             "location_device_components":summarize_components(deployments, media, assignments),
             "limitations":["Limited Camtrap DP preflight, not full schema or Frictionless validation.",
                 "No photos, media URLs or remote schemas accessed; no dimensions, exact pixels, inference or licenses verified.",
                 "Event-level observations are not propagated to frames or converted to boxes.",
                 "Public flags and box coordinates alone do not authorize use or establish image quality.",
+                "Candidate support counts describe declared units, not independent samples, verified labels, or classifier readiness.",
                 "Location and camera device IDs are separate; repeated IDs are review signals, not proof of leakage.",
                 "Connected groups use declared location/device IDs only; missing IDs, extra event/media links and identity errors can hide dependencies.",
                 "No split plan is inferred when none is provided."]}
