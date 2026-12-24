@@ -121,3 +121,42 @@ ou causalidade.
 (em inglês).
 
 [Verificação do comando com as probabilidades reais do benchmark](../experiments/KAROO_SEQUENCE_SCORE_RESULTS.md) (em inglês).
+
+## Compare duas exportações de probabilidades por quadro
+
+Se os dois modelos produziram previsões nos mesmos quadros declarados
+e usam a **mesma ordem de classes**, compare diretamente sem exportar
+ou juntar previsões individuais de eventos:
+
+```sh
+finder-audit paired-sequence-scores --metadata events.csv --frames frames.csv --first model-a-scores.csv --second model-b-scores.csv --class-order classes.json --output runs/paired-sequences --report-locale pt-BR
+```
+
+Os metadados, a associação de quadros e a ordem de classes seguem os
+mesmos contratos de `sequence-scores`. Os dois arquivos de probabilidades
+devem conter todos os quadros declarados, inclusive treino e validação,
+exatamente uma vez. Previsões ausentes, adicionais, repetidas ou inválidas
+em qualquer arquivo rejeitam toda a execução: não se avalia só a
+interseção nem se normalizam valores silenciosamente. Permanecem os
+limites de 64 MiB por CSV, 20 mil eventos, 100 mil quadros, 2 milhões
+de valores de probabilidade **por modelo** e 4.096 quadros por evento.
+O relatório pareado aceita até mil grupos de teste.
+
+O Finder calcula a média das probabilidades completas de cada evento,
+em ordem estável de IDs dos quadros. Em empate exato de maior valor,
+escolhe a primeira classe na ordem compartilhada e conta o empate.
+Compara os mesmos eventos fixos de teste no conjunto completo e nos
+grupos conhecidos ou novos em relação ao treino declarado. Escopos
+vazios não têm acurácia medida. A divergência inclui previsões erradas
+diferentes, enquanto os acertos pareados distinguem ambos corretos,
+só o primeiro, só o segundo e ambos incorretos. A média por grupo dá
+peso igual a cada grupo declarado. Os resultados são descritivos:
+não comprovam significância, causalidade ou independência. Não se
+infere verdade por quadro.
+
+Saídas: `paired_sequence_scores.json`, `report.html`, `run.json`.
+Só são exportados agregados numéricos, números anônimos de grupos
+e hashes de origem. Revise contagens pequenas antes de compartilhar.
+Para renderizar em inglês: `finder-audit render-metadata-report --run runs/paired-sequences --output runs/paired-sequences-en --report-locale en`.
+Se as previsões já estiverem agregadas por evento, use a
+[comparação pareada de eventos](PAIRED_EVENT_PREDICTIONS.pt-BR.md).

@@ -115,3 +115,40 @@ establish ground truth, data independence or causal importance.
 [Snapshot Karoo event-level benchmark](../experiments/KAROO_EVENT_RESULTS.md).
 
 [Verified score-file CLI on the locked benchmark](../experiments/KAROO_SEQUENCE_SCORE_RESULTS.md).
+
+## Compare two frame-probability exports
+
+When both models have predictions for the same declared frames and share
+the **same class order**, compare them directly without exporting or
+joining individual event predictions:
+
+```sh
+finder-audit paired-sequence-scores --metadata events.csv --frames frames.csv --first model-a-scores.csv --second model-b-scores.csv --class-order classes.json --output runs/paired-sequences
+```
+
+The metadata, frame membership and class order have exactly the same
+contracts as `sequence-scores`. Both probability files must contain
+every declared frame, including training and validation frames, exactly
+once. Missing, extra, repeated or invalid probabilities in either file
+reject the whole run; there is no intersection-only evaluation or
+silent normalization. The 64 MiB per CSV, 20,000 event, 100,000 frame,
+2 million probability cells **per model**, and 4,096 frame-per-event
+bounds remain. The paired report accepts at most 1,000 test groups.
+
+Finder averages complete frame probabilities per whole event in stable
+frame-ID order, selects the first class in the shared order in an exact
+top-score tie, and counts the ties. It compares the same fixed test
+events overall and separately in known/new groups relative to declared
+training group membership. Empty scopes have no accuracy. Prediction
+disagreements include different wrong predictions, while paired
+correctness distinguishes both correct, first only, second only and
+both incorrect. The group-weighted mean weights each declared group
+equally. These counts are descriptive, not a significance test or proof
+of independence or causality. No frame-level truth is inferred.
+
+Outputs: `paired_sequence_scores.json`, `report.html`, `run.json`.
+Only aggregate numbers, anonymous group ordinals and source hashes are
+exported. Review small-cell aggregates before sharing. Re-render with
+`finder-audit render-metadata-report --run runs/paired-sequences --output runs/paired-sequences-pt --report-locale pt-BR`.
+For already pooled event predictions, use
+[paired-event-predictions](PAIRED_EVENT_PREDICTIONS.md).
