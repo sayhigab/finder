@@ -27,7 +27,7 @@ Formatos aceitos: TIFF de página única, escala de cinza MINISBLACK sem sinal,
 8 ou 16 bits, uma amostra por pixel, orientação normal e sem amostras extras.
 O Pillow deve decodificar a profundidade original e a forma bidimensional.
 Não há conversão RGB, normalização de intensidades, empilhamento de canais,
-redimensionamento, alinhamento ou segmentação. Arquivos corrompidos ou
+redimensionamento, alinhamento ou segmentação. Erros de decodificação detectados ou formatos
 incompatíveis interrompem a execução. Limites: 4.096 arquivos, 64 MiB por
 arquivo, 2 GiB de bytes no total, 40 milhões de pixels por arquivo e
 500 milhões de pixels decodificados no total. Os CSV mantêm os limites do

@@ -27,7 +27,7 @@ Supported: single-page unsigned 8-bit or 16-bit MINISBLACK grayscale TIFF,
 one sample per pixel, normal orientation, no extra samples. Pillow must
 decode the original bit depth and 2D shape. No RGB conversion, intensity
 normalization, stacking, resizing, registration or segmentation takes place.
-Unsupported/corrupt files fail the run. Bounds: 4,096 files, 64 MiB per file,
+Unsupported formats and detected decoding errors fail the run. Bounds: 4,096 files, 64 MiB per file,
 2 GiB total file bytes, 40 million pixels per file and 500 million total
 decoded pixels. CSVs retain the inventory CSV bounds.
 
