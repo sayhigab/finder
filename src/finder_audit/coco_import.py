@@ -70,7 +70,18 @@ def _cct_image_details(raw, declared_size, allow_mpo):
             # Pillow can fall back to JPEG on malformed MPF data.
             if fmt == "JPEG" and any(marker == "APP2" and data.startswith(b"MPF\0")
                                      for marker, data in im.applist):
-                raise ValueError("Invalid or ambiguous multi-picture JPEG metadata")
+                # SWG also contains legitimate single-image MP indexes.
+                # Pillow's MP parser is used by its own MPO format detection.
+                try:
+                    index = im._getmp()
+                    entries = index[0xB002]
+                    valid = (index[0xB001] == 1 and len(entries) == 1
+                             and entries[0]["DataOffset"] == 0
+                             and entries[0]["Attribute"]["MPType"] == "Baseline MP Primary Image")
+                except (AttributeError, KeyError, TypeError, ValueError, SyntaxError, IndexError):
+                    valid = False
+                if not valid:
+                    raise ValueError("Invalid or ambiguous multi-picture JPEG metadata")
             width, height, suffix = _image_details(raw, None)
             return width, height, suffix, fmt
         if allow_mpo is not True:

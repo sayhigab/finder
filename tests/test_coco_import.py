@@ -186,6 +186,24 @@ class CCTImportTests(unittest.TestCase):
                 raw=raw.replace(old,struct.pack("<LLLHH",0x010001,entry["Size"],entry["DataOffset"],0,0),1)
         return raw
 
+    def test_single_index_jpeg_remains_supported_even_with_stale_size(self):
+        raw=(self.local/"one.jpg").read_bytes()
+        # A camera may retain a one-entry MP index after rewriting JPEG.
+        directory=(b"II\x2a\x00"+struct.pack("<L",8)+struct.pack("<H",3)
+                   +struct.pack("<HHI4s",0xB000,7,4,b"0100")
+                   +struct.pack("<HHII",0xB001,4,1,1)
+                   +struct.pack("<HHII",0xB002,7,16,50)
+                   +struct.pack("<I",0)
+                   +struct.pack("<LLLHH",0x030000,len(raw)+123,0,0,0))
+        payload=b"MPF\0"+directory
+        encoded=raw[:2]+b"\xff\xe2"+struct.pack(">H",len(payload)+2)+payload+raw[2:]
+        (self.local/"one.jpg").write_bytes(encoded)
+        with Image.open(BytesIO(encoded)) as im:
+            self.assertEqual(im.format,"JPEG")
+        result=self.convert()
+        self.assertEqual(result["selected_source_formats"],{"JPEG":1,"PNG":1,"MPO":0})
+        self.assertEqual(load_manifest(self.out/"dataset/manifest.csv")[0].path.read_bytes(),encoded)
+
     def test_mpo_default_rejected_opt_in_preserves_bytes_and_primary(self):
         raw=self.mpo()
         (self.local/"two.png").write_bytes(raw)
