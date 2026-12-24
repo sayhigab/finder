@@ -59,7 +59,7 @@ def _reject_constant(value):
     raise ValueError("Nonfinite JSON probability")
 
 
-def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,seed=42):
+def load_sequence_plan(events_path,frames_path,class_order_path):
     order_hash,labels=_class_order(class_order_path)
     class_index={label:i for i,label in enumerate(labels)}
     n=len(labels)
@@ -82,6 +82,10 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
         members[event].append(frame)
         frames[frame]=event
     if set(members)!=set(events):raise ValueError("Every declared event needs at least one frame")
+    return events,frames,members,n,{"metadata":events_hash,"frames":frames_hash,"class_order":order_hash}
+
+
+def load_sequence_probabilities(scores_path,frames,n):
     score_hash,score_rows=_rows(scores_path,SCORE_FIELDS,MAX_FRAMES)
     scores={}
     for frame,value in score_rows:
@@ -91,16 +95,29 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
             raise ValueError("Frame probabilities must be a numeric array in the declared class order")
         scores[frame]=_scores(p,n)
     if len(scores)!=len(frames):raise ValueError("Missing declared frame predictions; no partial-event evaluation")
+    return scores,score_hash
+
+
+def pool_declared_events(events,members,scores,n):
+    # Stable order means arbitrary CSV row ordering cannot alter pooling.
+    for event,(group,split,label) in sorted(events.items()):
+        expected=sorted(members[event])
+        p=pool_event_probabilities(expected,{k:scores[k] for k in expected},n)
+        yield event,group,split,label,p
+
+
+def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,seed=42):
+    events,frames,members,n,source=load_sequence_plan(events_path,frames_path,class_order_path)
+    scores,score_hash=load_sequence_probabilities(scores_path,frames,n)
     train_groups={g for g,s,l in events.values() if s=="train"}
     train_labels={l for g,s,l in events.values() if s=="train"}
     groups=defaultdict(set)
     scope=defaultdict(list)
     frame_counts=Counter()
     # Stable order means arbitrary CSV row ordering cannot alter pooling or resampling.
-    for event,(group,split,label) in sorted(events.items()):
+    for event,group,split,label,p in pool_declared_events(events,members,scores,n):
         groups[group].add(split)
-        expected=sorted(members[event])
-        p=pool_event_probabilities(expected,{k:scores[k] for k in expected},n)
+        expected=members[event]
         row=(group,event,label,p)
         scopes=[split]
         if split!="train":scopes.append(split+("_known_groups" if group in train_groups else "_new_groups"))
@@ -117,7 +134,7 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
         by_scope[key]=metric
     hist=Counter(len(v) for v in members.values())
     return {"schema_version":1,"dataset_format":"Sequence prediction scores","scope":"declared_event_labels_mean_frame_probabilities",
-            "source_sha256":{"metadata":events_hash,"frames":frames_hash,"scores":score_hash,"class_order":order_hash},
+            "source_sha256":{"metadata":source["metadata"],"frames":source["frames"],"scores":score_hash,"class_order":source["class_order"]},
             "counts":{"event_records":len(events),"frame_records":len(frames),"camera_groups":len(groups),
                       "configured_class_count":n,"multi_frame_events":sum(k>1 for k in map(len,members.values())),
                       "cross_split_groups":sum(len(s)>1 for s in groups.values()),
