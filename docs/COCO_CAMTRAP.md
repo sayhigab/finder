@@ -130,7 +130,7 @@ It never upgrades unspecified scope or infers missing identity, even
 when a publisher describes the dataset as image-level. It rejects
 known non-animal category names but cannot independently recognize
 humans or confirm the category. It supports single-frame JPEG and PNG
-with no EXIF orientation transform, not MPO or video. Paths outside the
+with no EXIF orientation transform by default, not MPO or video. Paths outside the
 root, symlinks, duplicate bindings, malformed maps and selections
 without a test image are rejected. Maximum: 10,000 selected images,
 64 MiB each, 40 million pixels each, 2 GiB total.
@@ -144,3 +144,26 @@ dataset. `coco_import.json` and `run.json` include fingerprints and
 aggregate counts, including byte duplicates and cross-split group
 overlap. The import preserves the supplied split rather than silently
 repairing it. Run `scan` before an audit.
+
+
+### Optional primary-frame MPO support
+
+Some wildlife cameras produce a primary JPEG plus a smaller, explicitly
+tagged thumbnail in a multi-picture file (MPO). Add
+`--allow-verified-primary-mpo` to the CCT import command **only** after
+reviewing both retained frames and confirming the category and box on
+the primary. The default remains single-frame JPEG/PNG; this option
+does not change Camtrap DP import rules.
+
+The decoder must identify exactly two frames, a tagged Baseline MP
+Primary Image and a tagged VGA/Full HD thumbnail. The first must match
+the declared dimensions, both must decode without EXIF rotation, and
+the thumbnail must be smaller on both axes. Ambiguous frames or
+unsupported structures are rejected. Finder copies the original bytes
+(including the thumbnail and metadata) and reads frame zero for
+pixel-based audits. These checks do not prove that the annotation is
+correct, that the thumbnail depicts the same scene, or that the file
+conforms fully to the MPO specification. Keep all retained bytes
+private. The run records the opt-in and counts by decoded source format.
+
+[Real SWG regression](../experiments/SWG_MPO_RESULTS.md).

@@ -134,7 +134,7 @@ O Finder não promove escopo não especificado nem inventa IDs, mesmo
 quando a descrição da base informa que ela é por imagem. Nomes comuns
 de categorias não animais são barrados, mas o sistema não reconhece
 pessoas nem confirma categorias por conta própria. Aceita JPEG e PNG
-de quadro único sem transformação de orientação EXIF; não MPO ou vídeo.
+de quadro único sem transformação de orientação EXIF por padrão; não MPO ou vídeo.
 Caminhos externos, links simbólicos, referências duplicadas, CSVs
 malformados e seleções sem imagem de teste são rejeitados. Limites:
 10 mil imagens, 64 MiB por arquivo, 40 milhões de pixels por foto e
@@ -148,3 +148,26 @@ se toda a seleção passar. `coco_import.json` e `run.json` registram hashes
 e contagens agregadas de duplicatas por bytes e grupos compartilhados
 entre partições. A divisão fornecida é preservada, sem correção
 silenciosa. Execute `scan` antes de auditar o modelo.
+
+
+### Suporte opcional ao quadro primário de MPO
+
+Algumas câmeras registram um JPEG primário e uma miniatura menor,
+explicitamente identificada, no mesmo arquivo MPO. Acrescente
+`--allow-verified-primary-mpo` ao comando de importação CCT **somente**
+depois de revisar os dois quadros preservados e confirmar categoria e
+caixa no primário. O padrão continua JPEG/PNG de quadro único; a opção
+não muda as regras de importação Camtrap DP.
+
+O decodificador deve identificar exatamente dois quadros, um primário
+Baseline MP Primary Image e uma miniatura VGA/Full HD identificada.
+O primário precisa ter as dimensões declaradas. Ambos precisam ser
+decodificados sem rotação EXIF, e a miniatura deve ser menor nas duas
+dimensões. Estruturas ambíguas ou não suportadas são rejeitadas.
+O Finder copia os bytes originais, incluindo a miniatura e metadados,
+e usa o quadro zero nas análises de pixels. Isso não prova a correção
+da anotação, que a miniatura representa a mesma cena ou que o arquivo
+segue integralmente a especificação MPO. Mantenha os bytes privados.
+O relatório registra a opção e a contagem por formato decodificado.
+
+[Regressão com dados reais SWG](../experiments/SWG_MPO_RESULTS.md).

@@ -107,10 +107,11 @@ def download(out):
                       "formats":dict(Counter(r.get("format","unavailable") for r in outcomes))}))
 
 
-def verify(out, run):
+def verify(out, run, review_map=None, allow_mpo=False):
     selected=json.loads((out/"fixed-selection.json").read_text())["rows"]
-    files={r["name"]:r for r in json.loads((out/"download-private.json").read_text()) if r["state"]=="review_pending"}
-    with (out/"reviewed.csv").open(newline="") as f:
+    files={r["name"]:r for r in json.loads((out/"download-private.json").read_text())
+           if r["state"]=="review_pending" or (allow_mpo and r.get("format")=="MPO" and "name" in r)}
+    with (review_map or out/"reviewed.csv").open(newline="") as f:
         reviewed=list(csv.DictReader(f))
     by_id={str(r["image_id"]):r for r in selected}
     expected=[]
@@ -124,16 +125,24 @@ def verify(out, run):
         actual=list(csv.DictReader(f))
     assert len(actual)==len(expected)
     group_map,sequence_map={},{}
-    counts=Counter()
+    counts, formats=Counter(), Counter()
     for record,(row,raw,box) in zip(actual,expected):
         assert record["label"]==row["label"] and record["split"]==("train" if row["role"]=="train" else "test")
         assert tuple(int(record[k]) for k in ("x0","y0","x1","y1"))==box
-        assert (run/"dataset"/record["image"]).read_bytes()==raw
+        path=run/"dataset"/record["image"]
+        assert path.read_bytes()==raw
+        # Separate decoder calls establish that analysis opens the same primary
+        # raster after import, not the smaller embedded image.
+        with Image.open(BytesIO(raw)) as src, Image.open(path) as dst:
+            assert src.tell()==dst.tell()==0
+            assert src.size==dst.size==(row["width"],row["height"])
+            assert hashlib.sha256(src.convert("RGB").tobytes()).digest()==hashlib.sha256(dst.convert("RGB").tobytes()).digest()
+            formats[src.format]+=1
         assert group_map.setdefault(row["group"],record["group"])==record["group"]
         assert sequence_map.setdefault(row["sequence"],record["sequence"])==record["sequence"]
         counts[record["split"]]+=1
     assert len(set(group_map.values()))==len(group_map) and len(set(sequence_map.values()))==len(sequence_map)
-    print(json.dumps({"verified_rows":len(actual),"splits":dict(counts),"groups":len(group_map),"sequences":len(sequence_map)}))
+    print(json.dumps({"verified_rows":len(actual),"splits":dict(counts),"groups":len(group_map),"sequences":len(sequence_map),"formats":dict(formats)}))
 
 
 if __name__=="__main__":
@@ -142,7 +151,9 @@ if __name__=="__main__":
     p.add_argument("--output",required=True,type=Path)
     p.add_argument("--archive",type=Path)
     p.add_argument("--run",type=Path)
+    p.add_argument("--review-map",type=Path)
+    p.add_argument("--allow-mpo",action="store_true",help="Verify an explicitly reviewed MPO map; never approve images")
     a=p.parse_args()
     if a.stage=="prepare": prepare(a.archive,a.output)
     elif a.stage=="download": download(a.output)
-    else: verify(a.output,a.run)
+    else: verify(a.output,a.run,a.review_map,a.allow_mpo)
