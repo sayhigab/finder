@@ -14,7 +14,7 @@ import platform
 import subprocess
 import uuid
 
-ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
+ARTIFACTS=("audit.json","report.html","scan.json","review.csv","iwildcam.json","coco_camtrap.json","camtrap_dp.json","microscopy_wells.json","microscopy_sites.json","camtrap_import.json","coco_import.json","dataset/manifest.csv","review_summary.json","visual_review.html")
 
 def stable_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),

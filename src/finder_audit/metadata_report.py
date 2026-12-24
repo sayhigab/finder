@@ -16,7 +16,8 @@ from .report import CSS
 FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
-           "microscopy-wells": ("Microscopy wells", "microscopy_wells.json")}
+           "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
+           "microscopy-sites": ("Microscopy sites", "microscopy_sites.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -133,6 +134,31 @@ T = {
     "camera_overlap_ood_val_test": ("OOD validation / test cameras", "Câmeras validação / teste fora do domínio"),
     "cross_split_filename_count": ("Crossing file names", "Nomes de arquivo repartidos"),
     "cross_split_sequence_count": ("Crossing sequences", "Sequências repartidas"),
+    'sites_note': ('Completeness means one reference per expected channel at an observed site, without unexpected, duplicate or reused references. Missing entire sites cannot be inferred. Unbound files do not count toward declared wells.', 'Completude significa uma referência por canal esperado em um sítio observado, sem referências inesperadas, duplicadas ou reutilizadas. Não é possível inferir sítios inteiros ausentes. Arquivos sem poço declarado não contam para a cobertura.'),
+    'observed_sites': ('Observed acquisition sites', 'Sítios observados por aquisição'),
+    'complete_observed_sites': ('Complete observed sites', 'Sítios observados completos'),
+    'expected_channel_count': ('Expected channels', 'Canais esperados'),
+    'total_inventory_rows': ('Total file inventory rows', 'Registros totais do inventário'),
+    'inventory_rows': ('Bound inventory rows', 'Registros vinculados a poços'),
+    'wells_with_inventory': ('Wells with listed files', 'Poços com arquivos listados'),
+    'wells_without_inventory': ('Wells without listed files', 'Poços sem arquivos listados'),
+    'wells_with_multiple_acquisitions': ('Wells with multiple acquisitions', 'Poços com múltiplas aquisições'),
+    'missing_expected_channel_slots': ('Missing expected channel slots', 'Canais esperados ausentes'),
+    'sites_missing_expected_channels': ('Sites missing expected channels', 'Sítios com canais esperados ausentes'),
+    'unexpected_channel_rows': ('Unexpected channel records', 'Registros de canais inesperados'),
+    'sites_with_unexpected_channels': ('Sites with unexpected channels', 'Sítios com canais inesperados'),
+    'duplicate_channel_slot_rows': ('Extra records of same site/channel', 'Registros extras do mesmo sítio/canal'),
+    'sites_with_duplicate_channel_slots': ('Sites with repeated channel slots', 'Sítios com canais repetidos'),
+    'sites_with_reused_references': ('Sites with reused references', 'Sítios com referências reutilizadas'),
+    'unbound_inventory_rows': ('Inventory rows without declared well', 'Registros sem poço declarado'),
+    'unbound_unexpected_channel_rows': ('Unexpected channels without declared well', 'Canais inesperados sem poço declarado'),
+    'reused_file_references': ('Reused file references', 'Referências de arquivo reutilizadas'),
+    'cross_split_file_references': ('File references across splits', 'Referências de arquivo entre partições'),
+    'declared_acquisition_plate_pairs': ('Observed acquisition/plate pairs', 'Pares aquisição/placa observados'),
+    "observed_acquisition_well_pairs": ("Observed acquisition/well pairs","Pares aquisição/poço observados"),
+    "min_sites_per_observed_acquisition_well": ("Minimum sites per observed acquisition/well","Mínimo de sítios por aquisição/poço observado"),
+    "max_sites_per_observed_acquisition_well": ("Maximum sites per observed acquisition/well","Máximo de sítios por aquisição/poço observado"),
+    "acquisition_well_pairs": ("Acquisition/well pairs","Pares aquisição/poço"),
     "microscopy_note": ("These are declared wells, not individual images or cells. Unknown or ambiguous batches do not participate in known-batch overlap. Perturbation and target reuse may be intentional.", "São poços declarados, não imagens ou células individuais. Lotes desconhecidos ou ambíguos não entram na sobreposição de lotes conhecidos. Reutilização de perturbações e alvos pode ser intencional."),
     "well_records": ("Well records", "Registros de poços"),
     "plates": ("Plates", "Placas"),
@@ -218,6 +244,17 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-sites":
+        body=f'<p>{t("sites_note")}</p>'+cards(counts,("well_records","wells_with_inventory","observed_sites","complete_observed_sites","expected_channel_count","total_inventory_rows"))
+        body+=indicators(counts,("wells_without_inventory","wells_with_multiple_acquisitions","declared_acquisition_plate_pairs",
+                                "missing_expected_channel_slots","sites_missing_expected_channels","unexpected_channel_rows","sites_with_unexpected_channels",
+                                "duplicate_channel_slot_rows","sites_with_duplicate_channel_slots","sites_with_reused_references",
+                                "unbound_inventory_rows","unbound_unexpected_channel_rows","reused_file_references","cross_split_file_references",
+                                "observed_acquisition_well_pairs","min_sites_per_observed_acquisition_well","max_sites_per_observed_acquisition_well"))
+        body+=table(("observed_sites","acquisition_well_pairs"),[
+            (n(row["observed_sites"]),n(row["acquisition_well_pairs"]))
+            for row in report["observed_sites_per_acquisition_well_histogram"]])
+        sections.append(section("overview",body))
     elif command=="microscopy-wells":
         body=f'<p>{t("microscopy_note")}</p>'+cards(counts,("well_records","plates","known_batches","cell_lines","modalities","perturbations","declared_targets","contexts"))
         body+=indicators(counts,("wells_with_unknown_batch","wells_with_ambiguous_batch","plates_with_unknown_batch","plates_with_ambiguous_batch","wells_without_declared_target"))
@@ -263,7 +300,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command=="microscopy-wells" else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="well_records" if command in ("microscopy-wells","microscopy-sites") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -279,7 +316,12 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        if command=="microscopy-wells":
+        if command=="microscopy-sites":
+            cov=("wells_with_inventory","wells_without_inventory","inventory_rows","observed_sites","complete_observed_sites",
+                 "sites_missing_expected_channels","sites_with_duplicate_channel_slots","sites_with_reused_references")
+            content+=f'<h3>{t("coverage")}</h3><p>{t("sites_note")}</p>'+table(("partition",*cov),[
+                (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-wells":
             cols=("shared_units","well_records_in_shared_units","train_validation","train_test","validation_test")
             content+=f'<h3>{t("overlap")}</h3><p>{t("microscopy_note")}</p>'+table(("indicator",*cols),[
                 (t(k),*(n(plan["overlap_by_unit"][k][col]) for col in cols))
