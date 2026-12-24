@@ -50,6 +50,12 @@ T = {
     "missing_dimensions": ("Absolute bounds not fully checkable", "Limites absolutos sem verificação completa"),
     "invalid_dimensions": ("Boxes with invalid declared dimensions", "Caixas com dimensões declaradas inválidas"),
     "out_of_bounds": ("Boxes outside bounds", "Caixas fora dos limites"),
+    "missing": ("Missing box", "Caixa ausente"),
+    "partial": ("Incomplete box", "Caixa incompleta"),
+    "invalid_numeric": ("Invalid numeric coordinates", "Coordenadas numéricas inválidas"),
+    "unsupported_precision": ("Outside supported decimal precision", "Fora da precisão decimal suportada"),
+    "nonpositive_extent": ("Nonpositive box extent", "Largura ou altura não positiva"),
+    "valid": ("Valid exact normalized box", "Caixa normalizada exata válida"),
     "invalid_coordinates": ("Invalid box coordinates", "Coordenadas de caixa inválidas"),
     "conflicting_fields": ("Conflicting box fields", "Campos de caixa conflitantes"),
     "absent": ("Annotations without a box", "Anotações sem caixa"),
@@ -210,6 +216,11 @@ def render_metadata_report(report, command, locale="en"):
                   for split in ("train","validation","test")]
             body+=table(("partition",*columns),rows)
         sections.append(section("candidate_support",body))
+
+    if command == "camtrap-dp" and report.get("box_validation_details") is not None:
+        sections.append(section("box_geometry",f'<p>{t("box_geometry_note")}</p>'+
+            indicators(report["box_validation_details"],("missing","partial","invalid_numeric",
+                "unsupported_precision","nonpositive_extent","out_of_bounds","valid"))))
 
     if command == "coco-camtrap" and report.get("box_geometry") is not None:
         geometry=report["box_geometry"]

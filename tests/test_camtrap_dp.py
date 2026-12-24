@@ -107,6 +107,8 @@ class CamtrapDPTests(unittest.TestCase):
         html=render_metadata_report(report,"camtrap-dp","pt-BR")
         self.assertIn("Suporte dentro das candidatas",html)
         self.assertIn("Categorias ausentes das candidatas de treino",html)
+        self.assertIn("Caixa normalizada exata válida",html)
+        self.assertIn("Fora da precisão decimal suportada",html)
         self.assertNotIn("PRIVATE",html)
         self.media=[dict(m,filePublic="false") for m in self.media]
         self.write()

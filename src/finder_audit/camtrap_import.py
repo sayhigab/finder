@@ -6,15 +6,15 @@ copied unchanged, so the resulting dataset must remain private.
 """
 from collections import Counter
 import csv
-from decimal import Decimal
 import hashlib
 from io import BytesIO, StringIO
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
 
 from PIL import Image
-from .camtrap_dp import _inspect_camtrap_dp, _candidate_support, _read, _digest, BOX
+from .camtrap_dp import _inspect_camtrap_dp, _candidate_support, _read, _digest
 from .core import load_manifest
+from .normalized_box import pixel_box as _pixel_box
 from .provenance import file_sha256, stable_digest
 
 MAX_IMAGES = 10_000
@@ -55,24 +55,6 @@ def _local_image(root, value):
     return path
 
 
-def _pixel_box(observation, width, height):
-    # Decimal avoids binary floating-point rounding at integral pixel edges.
-    # Bound decimal precision before exact rational arithmetic so tiny
-    # positive boxes stay positive without unbounded integer allocation.
-    from fractions import Fraction
-    decimals = [Decimal(observation[k]) for k in BOX]
-    if any(len(v.as_tuple().digits)>64 or abs(v.as_tuple().exponent)>128 for v in decimals):
-        raise ValueError("Selected box exceeds supported decimal precision")
-    x, y, w, h = map(Fraction, decimals)
-    if min(x, y) < 0 or min(w, h) <= 0 or x+w > 1 or y+h > 1:
-        raise ValueError("Selected box exceeds exact normalized bounds")
-    import math
-    box = (math.floor(x*width), math.floor(y*height),
-           math.ceil((x+w)*width), math.ceil((y+h)*height))
-    if not (0 <= box[0] < box[2] <= width and 0 <= box[1] < box[3] <= height):
-        raise ValueError("Selected box cannot be represented in image pixels")
-    return box
-
 
 def _image_details(raw, declared_type):
     with Image.open(BytesIO(raw)) as im:
@@ -109,7 +91,7 @@ def import_camtrap_dp(package, splits, image_map, image_root, output, *, expecte
     paths = set()
     for key, value in sorted(bindings.items()):
         if key not in candidates:
-            raise ValueError("Selected media is unknown or fails conservative candidate rules")
+            raise ValueError("Selected media is unknown or fails conservative candidate rules (including exact normalized bounds)")
         m, o = media[key], candidates[key]
         d = deployments[m["deploymentID"]]
         if not d["locationID"]:

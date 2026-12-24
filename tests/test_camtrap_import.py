@@ -178,8 +178,14 @@ class ImportTests(unittest.TestCase):
         self.observations[1]["bboxX"]="0.9000000001"
         self.observations[1]["bboxWidth"]="0.1"
         self.write()
-        with self.assertRaisesRegex(ValueError,"exact normalized bounds"):
-            self.convert()
+        from finder_audit.camtrap_dp import audit_camtrap_dp
+        report=audit_camtrap_dp(self.package,self.splits)
+        self.assertEqual(report["box_rows"],{"valid":1,"invalid":1})
+        self.assertEqual(report["box_validation_details"]["out_of_bounds"],1)
+        self.assertEqual(report["image_readiness"]["public_single_animal_box_event_candidates"],1)
+        with patch("finder_audit.camtrap_import._image_details",side_effect=AssertionError("Must reject before decoding")):
+            with self.assertRaisesRegex(ValueError,"exact normalized bounds"):
+                self.convert()
         self.assertFalse((self.out/"dataset").exists())
 
     def test_repeated_content_flag_and_locations_preserved(self):

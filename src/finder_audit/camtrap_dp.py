@@ -10,10 +10,10 @@ from datetime import datetime
 import hashlib
 from io import StringIO
 import json
-import math
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from .split_components import summarize_components
+from .normalized_box import BOX, STATES, normalized_box
 
 VERSION = "1.0.2"
 PROFILE_ROOT = f"https://raw.githubusercontent.com/tdwg/camtrap-dp/{VERSION}/"
@@ -23,7 +23,6 @@ MAX_BYTES = 64 * 1024 * 1024
 MAX_ROWS = 500_000
 SPLITS = ("train", "validation", "test")
 TABLES = ("deployments", "media", "observations")
-BOX = ("bboxX", "bboxY", "bboxWidth", "bboxHeight")
 REQUIRED = {
     "deployments": {"deploymentID", "deploymentStart", "deploymentEnd"},
     "media": {"mediaID", "deploymentID", "timestamp", "filePath", "filePublic", "fileMediatype"},
@@ -99,20 +98,8 @@ def _date(value, table):
 
 
 def _box(row):
-    values = [row[k] for k in BOX]
-    if not any(values):
-        return "missing"
-    if not all(values):
-        return "partial"
-    try:
-        x, y, w, h = map(float, values)
-    except ValueError:
-        return "invalid"
-    if (not all(math.isfinite(v) for v in (x,y,w,h)) or min(x,y) < 0
-            or min(w,h) <= 0 or max(x,y,w,h) > 1
-            or x+w > 1+1e-9 or y+h > 1+1e-9):
-        return "invalid"
-    return "valid"
+    state,_=normalized_box(row)
+    return state if state in ("missing","partial","valid") else "invalid"
 
 
 def _split_plan(raw, deployments, media, observations):
@@ -266,6 +253,8 @@ def _inspect_camtrap_dp(package, splits=None):
     level_counts=Counter()
     observation_types=Counter()
     boxes=Counter()
+    box_states=Counter()
+    valid_box_ids=set()
     outside_event=0
     for o in observations.values():
         deployment=o["deploymentID"]
@@ -290,7 +279,11 @@ def _inspect_camtrap_dp(package, splits=None):
             event_types[deployment,o["eventID"]].add(kind)
         level_counts[level]+=1
         observation_types[kind]+=1
-        boxes[_box(o)]+=1
+        state,_=normalized_box(o)
+        box_states[state]+=1
+        boxes[state if state in ("missing","partial","valid") else "invalid"]+=1
+        if state=="valid":
+            valid_box_ids.add(o["observationID"])
     images=[(key,m) for key,m in media.items() if m["fileMediatype"].startswith("image/")]
     candidates={}
     uncovered=0
@@ -304,7 +297,7 @@ def _inspect_camtrap_dp(package, splits=None):
             continue
         o=rows[0]
         if (o["observationType"]=="animal" and o["scientificName"] and o["eventID"]
-                and _box(o)=="valid" and len(event_deployments[o["eventID"]])==1
+                and o["observationID"] in valid_box_ids and len(event_deployments[o["eventID"]])==1
                 and not event_types[m["deploymentID"],o["eventID"]] & {"human","vehicle"}
                 and periods[m["deploymentID"]][0]<=times[key]<=periods[m["deploymentID"]][1]
                 and _date(o["eventStart"],"observations")<=times[key]<=_date(o["eventEnd"],"observations")):
@@ -328,6 +321,7 @@ def _inspect_camtrap_dp(package, splits=None):
                       "media_outside_deployment":outside,"media_observations_outside_event":outside_event},
             "media_types":dict(media_types),"observation_levels":dict(level_counts),
             "observation_types":dict(observation_types),"box_rows":dict(boxes),
+            "box_validation_details":{state:box_states[state] for state in STATES},
             "image_readiness":{"image_count":len(images),
                                "declared_public":sum(m["filePublic"]=="true" for _,m in images),
                                "declared_nonpublic":sum(m["filePublic"]=="false" for _,m in images),
