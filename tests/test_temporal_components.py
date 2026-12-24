@@ -2,6 +2,7 @@ import csv
 import json
 from pathlib import Path
 import random
+import re
 import tempfile
 import unittest
 
@@ -116,6 +117,20 @@ class TestTemporalComponents(unittest.TestCase):
         self.assertIn("Temporal components for review",(self.root/"en"/"report.html").read_text(encoding="utf-8"))
         with (out/"temporal_components.json").open("a") as f:f.write(" ")
         with self.assertRaises(ValueError):load_completed_metadata(out)
+
+    def test_bilingual_documented_chain(self):
+        root=Path(__file__).resolve().parents[1]/"docs"
+        for name in ("TEMPORAL_COMPONENTS.md","TEMPORAL_COMPONENTS.pt-BR.md"):
+            source=(root/name).read_text(encoding="utf-8")
+            blocks=re.findall(r"```csv\n(.*?)```",source,re.DOTALL)
+            self.assertEqual(len(blocks),1)
+            self.csv.write_text(blocks[0],encoding="utf-8")
+            r,_=audit_temporal_components(self.csv,60)
+            self.assertEqual(r["counts"]["component_count"],1)
+            self.assertEqual(r["counts"]["cross_split_components"],1)
+            self.assertEqual(r["counts"]["events_with_direct_cross_split_neighbor"],2)
+            self.assertEqual(r["counts"]["transitive_only_events"],1)
+            self.assertEqual(r["counts"]["events_without_declared_clock"],1)
 
     def test_invalid_and_private_review_not_default(self):
         self.write([("a","g","train","clock","0","1")])
