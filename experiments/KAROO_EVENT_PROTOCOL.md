@@ -71,3 +71,13 @@ verified physical hardware. Repeated/dependent captures, illumination,
 background and pretraining overlap remain possible. A poorer held-out score
 is descriptive, not proof of shortcut learning. A good score does not prove
 recognition of the animal rather than context.
+
+## Metadata lock
+
+The deterministic metadata-only selection completed with 30 train events,
+10 seen-test events, 40 held-out events, ten locations and 240 frames.
+Normalized cohort fingerprint:
+`50fae7a77f02f8a0480312cced25461c449cc4fe10479dc91fc41afeaa93c554`.
+Private selection JSON SHA-256:
+`3d9793786a744f37dfa5f60474a8ddbad34f60a007a3a8e3589feeb650b8e547`.
+No selected image bytes were accessed before locking these values.
