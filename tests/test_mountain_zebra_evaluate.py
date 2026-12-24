@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import unittest
+import tempfile
 
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"))
@@ -17,7 +18,12 @@ class MountainZebraEvaluateTests(unittest.TestCase):
         a,b,t=masks(events)
         self.assertEqual((int(a.sum()),int(b.sum()),int(t.sum())),(80,80,178))
         matrix=np.array([[e["label_ordinal"],e["stratum"]/10] for e in events],dtype=float)
-        result=fit_compare(matrix,events)
+        with tempfile.TemporaryDirectory() as d:
+            output=Path(d)/"private"
+            result=fit_compare(matrix,events,output)
+            self.assertTrue((output/"metadata.csv").is_file())
+            self.assertTrue((output/"first.csv").is_file())
+            self.assertTrue((output/"second.csv").is_file())
         self.assertEqual(result["paired_test"]["events"],178)
         self.assertEqual(result["paired_test"]["both_correct"],178)
         self.assertEqual(result["paired_test"]["accuracy_difference"],0)

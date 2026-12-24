@@ -1,6 +1,7 @@
 """Evaluate the locked near/far arms on an unchanged future test cohort."""
 import argparse
 from collections import Counter
+import csv
 import hashlib
 from io import BytesIO
 import json
@@ -75,7 +76,20 @@ def masks(events):
     return first,second,test
 
 
-def fit_compare(features,events):
+def export_paired_input(directory,rows):
+    """Explicit local-only exact test IDs and predictions; never publish."""
+    directory.mkdir(parents=True,exist_ok=False)
+    for name,header,indices in (
+        ("metadata.csv",("event_id","stratum","label"),(0,1,2)),
+        ("first.csv",("event_id","prediction"),(0,3)),
+        ("second.csv",("event_id","prediction"),(0,4)),
+    ):
+        with (directory/name).open("x",encoding="utf-8",newline="") as f:
+            w=csv.writer(f);w.writerow(header)
+            w.writerows(tuple(r[i] for i in indices) for r in rows)
+
+
+def fit_compare(features,events,export_directory=None):
     first,second,test=masks(events)
     targets=np.array([int(e["label_ordinal"]) for e in events])
     if features.ndim!=2 or features.shape[0]!=len(events) or not np.isfinite(features).all():
@@ -109,10 +123,17 @@ def fit_compare(features,events):
     assert report["first_only_correct"]==int((a&~b).sum())
     assert report["second_only_correct"]==int((~a&b).sum())
     assert report["both_incorrect"]==int((~a&~b).sum())
+    if export_directory is not None:
+        export_paired_input(export_directory,rows)
+        from finder_audit.paired_event_predictions import audit_paired_event_predictions
+        independently_joined=audit_paired_event_predictions(export_directory/"metadata.csv",
+            export_directory/"first.csv",export_directory/"second.csv")
+        if independently_joined["paired_test"]!=report:
+            raise AssertionError("Exported prediction audit differs")
     return {"far_fit":fits[0],"near_fit":fits[1],"paired_test":report}
 
 
-def evaluate(directory):
+def evaluate(directory,export_paired_inputs=False):
     events=locked(directory)
     preflight,review=pinned_review(directory)
     hashes=json.loads((directory/"byte-hashes.json").read_text())
@@ -137,7 +158,7 @@ def evaluate(directory):
         matrix=np.stack(pooled)
         if matrix.shape!=(263,6912 if name=="raw_rgb_48" else 2048):
             raise ValueError("Unexpected fixed feature dimension")
-        output[name]=fit_compare(matrix,events)
+        output[name]=fit_compare(matrix,events,directory/"private-paired-inputs"/name if export_paired_inputs else None)
         output[name]["feature_dimension"]=matrix.shape[1]
         output[name]["feature_digest_sha256"]=hashlib.sha256(matrix.astype("<f8",copy=False).tobytes()).hexdigest()
     result={"protocol":"MOUNTAIN_ZEBRA_PILOT_PROTOCOL.md","selection_sha256":SELECTION,
@@ -156,4 +177,5 @@ def evaluate(directory):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory",required=True,type=Path)
-    a=p.parse_args();evaluate(a.directory)
+    p.add_argument("--export-paired-inputs",action="store_true",help="Explicit local-only fixed test labels and predictions; never publish")
+    a=p.parse_args();evaluate(a.directory,a.export_paired_inputs)
