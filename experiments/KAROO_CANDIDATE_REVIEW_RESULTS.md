@@ -60,6 +60,9 @@ PYTHONPATH=src python experiments/karoo_temporal.py prepare --archive runs/karoo
 PYTHONPATH=src python experiments/karoo_event_candidate_review.py aggregate --directory runs/karoo --decisions runs/karoo/private-candidate-review/decisions.json --clock runs/karoo/temporal/locked.csv --output runs/karoo/candidate-review.json
 ```
 
+An independent exhaustive bit-comparison over all 28,440 eligible frame
+pairs reproduced the candidate digest, all frame/event support counts and
+all cumulative gap counts. This checks arithmetic, not reviewer agreement.
 The program rejects differing source fingerprints, incomplete decisions,
 wrong candidate ordering and differing temporal metadata. A separate reviewer
 may legitimately make different observations; their decision digest need not
