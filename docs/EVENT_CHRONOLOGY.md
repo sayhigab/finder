@@ -83,3 +83,9 @@ Independent replication on [Mountain Zebra](../experiments/MOUNTAIN_ZEBRA_LABEL_
 shows why global class coverage and same-domain coverage must be distinguished:
 all 19 clock domains retained training, but 104 additional labeled test
 events lost same-domain label support at a 24-hour buffer.
+
+A [matched model pilot](../experiments/MOUNTAIN_ZEBRA_PILOT_RESULTS.md)
+uses an unchanged future test and equal training counts in each
+label/domain stratum. Only five training events were substituted;
+the frozen ResNet50's pooled accuracy changed by one correct event,
+not evidence of a general temporal leakage effect.

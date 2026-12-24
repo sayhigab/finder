@@ -82,3 +82,9 @@ A replicação independente em [Mountain Zebra](../experiments/MOUNTAIN_ZEBRA_LA
 mostra a importância de distinguir cobertura global e no mesmo domínio:
 os 19 domínios mantiveram treino, mas 104 eventos de teste rotulados
 adicionais perderam suporte da classe no próprio domínio após 24 horas.
+
+O [piloto pareado com modelos](../experiments/MOUNTAIN_ZEBRA_PILOT_RESULTS.md)
+mantém o teste futuro e a mesma quantidade de treino por classe/domínio.
+Foram substituídos apenas cinco eventos de treino; a acurácia global
+do ResNet50 congelado mudou em um evento correto, o que não comprova
+um efeito geral de vazamento temporal.
