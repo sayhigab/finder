@@ -39,3 +39,33 @@ duplicate photo stops the pilot. Only then privately review every
 event and all crossing train/test hash candidates. Do not infer duplicate
 ground truth from a perceptual distance. The selection, raw images,
 hash lists and review sheets remain in local ignored run directories.
+
+## Media preflight and manual screening
+
+[Preflight](MOUNTAIN_ZEBRA_PILOT_PREFLIGHT.json) ·
+[Review aggregate](MOUNTAIN_ZEBRA_PILOT_REVIEW.json)
+
+All 263 locked JPEGs were acquired (261,095,344 bytes); all decoded
+geometries matched their source metadata, all pixel hashes were unique.
+Of 34,453 distinct-event frame comparisons, 122 had dHash distance
+at most six. Ten pairs cross train/test in at least one arm (10 far,
+9 near, with shared pairs), and all ten were privately inspected; each
+showed clearly different visible content. This does not establish
+independence of animals. The 11 private contact sheets covered every
+event, with no recognizable person observed. Some frames are occluded,
+dark or overexposed; this is not validation of frame-level species labels.
+The source camera footer remains part of the original images and is a
+possible shortcut. All raw photographs and individual decisions remain
+private; the public aggregate pins the exact ordered byte/pixel
+fingerprints and candidate digest. No automatic data changes occurred.
+
+To reproduce, compare the generated preflight to the committed JSON,
+inspect the local review sheets, then complete the explicitly blank
+local JSON decision template. The review gate rejects any unresolved
+or changed result. It does not perform visual screening automatically.
+
+```sh
+python experiments/mountain_zebra_pilot_review.py template --directory runs/mtz/pilot
+# Complete the private review.json from the actual visual inspection.
+python experiments/mountain_zebra_pilot_review.py gate --directory runs/mtz/pilot
+```
