@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "dataset_format": "Event temporal proximity",
+  "scope": "declared_group_clock_intervals_only",
+  "source_sha256": {
+    "metadata": "61407101b2b765b5ee00d8f9edc288b5defda5d45ebfc747556db3cd5e9b5c87"
+  },
+  "counts": {
+    "event_records": 14889,
+    "camera_groups": 15,
+    "clock_domains": 15,
+    "events_with_declared_clock": 14889,
+    "events_without_declared_clock": 0,
+    "groups_with_multiple_clock_domains": 0,
+    "cross_split_groups": 15
+  },
+  "split_plan": {
+    "assignment_scope": "declared_events",
+    "split_summary": {
+      "train": {
+        "event_records": 8933,
+        "events_with_declared_clock": 8933,
+        "events_without_declared_clock": 0,
+        "camera_groups": 15
+      },
+      "validation": {
+        "event_records": 2977,
+        "events_with_declared_clock": 2977,
+        "events_without_declared_clock": 0,
+        "camera_groups": 15
+      },
+      "test": {
+        "event_records": 2979,
+        "events_with_declared_clock": 2979,
+        "events_without_declared_clock": 0,
+        "camera_groups": 15
+      }
+    }
+  },
+  "temporal_pairs": {
+    "train_validation": {
+      "same_group_pairs": 3764503,
+      "comparable_pairs": 3764503,
+      "uncomparable_same_group_pairs": 0,
+      "shared_groups": 15,
+      "comparable_groups": 15,
+      "comparable_clock_domains": 15,
+      "first_events_with_comparable": 8933,
+      "second_events_with_comparable": 2977,
+      "thresholds": [
+        {
+          "threshold_seconds": 0,
+          "pairs_within_threshold": 0,
+          "first_events_within_threshold": 0,
+          "second_events_within_threshold": 0,
+          "groups_within_threshold": 0
+        },
+        {
+          "threshold_seconds": 60,
+          "pairs_within_threshold": 513,
+          "first_events_within_threshold": 483,
+          "second_events_within_threshold": 430,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 600,
+          "pairs_within_threshold": 12864,
+          "first_events_within_threshold": 5439,
+          "second_events_within_threshold": 2397,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 3600,
+          "pairs_within_threshold": 68330,
+          "first_events_within_threshold": 7351,
+          "second_events_within_threshold": 2689,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 86400,
+          "pairs_within_threshold": 749655,
+          "first_events_within_threshold": 8425,
+          "second_events_within_threshold": 2918,
+          "groups_within_threshold": 15
+        }
+      ]
+    },
+    "train_test": {
+      "same_group_pairs": 3724527,
+      "comparable_pairs": 3724527,
+      "uncomparable_same_group_pairs": 0,
+      "shared_groups": 15,
+      "comparable_groups": 15,
+      "comparable_clock_domains": 15,
+      "first_events_with_comparable": 8933,
+      "second_events_with_comparable": 2979,
+      "thresholds": [
+        {
+          "threshold_seconds": 0,
+          "pairs_within_threshold": 0,
+          "first_events_within_threshold": 0,
+          "second_events_within_threshold": 0,
+          "groups_within_threshold": 0
+        },
+        {
+          "threshold_seconds": 60,
+          "pairs_within_threshold": 499,
+          "first_events_within_threshold": 474,
+          "second_events_within_threshold": 408,
+          "groups_within_threshold": 14
+        },
+        {
+          "threshold_seconds": 600,
+          "pairs_within_threshold": 12552,
+          "first_events_within_threshold": 5358,
+          "second_events_within_threshold": 2345,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 3600,
+          "pairs_within_threshold": 66594,
+          "first_events_within_threshold": 7370,
+          "second_events_within_threshold": 2656,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 86400,
+          "pairs_within_threshold": 744662,
+          "first_events_within_threshold": 8460,
+          "second_events_within_threshold": 2917,
+          "groups_within_threshold": 15
+        }
+      ]
+    },
+    "validation_test": {
+      "same_group_pairs": 1249560,
+      "comparable_pairs": 1249560,
+      "uncomparable_same_group_pairs": 0,
+      "shared_groups": 15,
+      "comparable_groups": 15,
+      "comparable_clock_domains": 15,
+      "first_events_with_comparable": 2977,
+      "second_events_with_comparable": 2979,
+      "thresholds": [
+        {
+          "threshold_seconds": 0,
+          "pairs_within_threshold": 0,
+          "first_events_within_threshold": 0,
+          "second_events_within_threshold": 0,
+          "groups_within_threshold": 0
+        },
+        {
+          "threshold_seconds": 60,
+          "pairs_within_threshold": 172,
+          "first_events_within_threshold": 168,
+          "second_events_within_threshold": 164,
+          "groups_within_threshold": 11
+        },
+        {
+          "threshold_seconds": 600,
+          "pairs_within_threshold": 4130,
+          "first_events_within_threshold": 1791,
+          "second_events_within_threshold": 1774,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 3600,
+          "pairs_within_threshold": 22044,
+          "first_events_within_threshold": 2493,
+          "second_events_within_threshold": 2426,
+          "groups_within_threshold": 15
+        },
+        {
+          "threshold_seconds": 86400,
+          "pairs_within_threshold": 249853,
+          "first_events_within_threshold": 2835,
+          "second_events_within_threshold": 2805,
+          "groups_within_threshold": 15
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Seconds and clock domain are explicitly supplied. No timestamps, time zones, or clock identity are inferred from file names, labels, or group IDs.",
+    "Only events in the same declared group and clock domain are compared. Missing clocks and incomparable same-group pairs are counted separately.",
+    "Distance is the nonnegative gap between closed intervals; overlapping or touching intervals have distance zero.",
+    "Threshold counts are cumulative, exact, and count pairs and distinct matched events separately. They are not a measure of independent encounters or duplicate image content.",
+    "Temporal similarity can indicate serial dependence, not proof of the same individual or model leakage. No images, labels, model, raw IDs, or recorded times are exported."
+  ]
+}
