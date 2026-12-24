@@ -17,6 +17,7 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
            "microscopy-wells": ("Microscopy wells", "microscopy_wells.json"),
+           "microscopy-acquisition": ("Microscopy acquisition order", "microscopy_acquisition.json"),
            "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
            "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json"),
            "microscopy-tensors": ("Microscopy tensors", "microscopy_tensors.json"),
@@ -25,6 +26,26 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "acquisition_records": ("Acquisition records","Registros de aquisição"),
+    "sessions": ("Declared sessions","Sessões declaradas"),
+    "labels": ("Declared labels","Rótulos declarados"),
+    "plates_with_repeat_acquisitions": ("Plates with repeat acquisitions","Placas com aquisições repetidas"),
+    "labels_in_one_session": ("Labels in only one session","Rótulos presentes em apenas uma sessão"),
+    "cross_split_plates": ("Plates shared across partitions","Placas compartilhadas entre partições"),
+    "cross_split_sessions": ("Sessions shared across partitions","Sessões compartilhadas entre partições"),
+    "single_label_sessions": ("Single-label sessions","Sessões com um único rótulo"),
+    "multi_label_sessions": ("Multi-label sessions","Sessões com vários rótulos"),
+    "multi_label_sessions_with_all_disjoint_spans": ("Multi-label sessions with all label spans disjoint","Sessões multirrótulo com todos os intervalos separados"),
+    "multi_label_sessions_with_any_disjoint_spans": ("Multi-label sessions with at least one separated pair","Sessões multirrótulo com pelo menos um par separado"),
+    "within_session_label_pairs": ("Within-session label pairs","Pares de rótulos dentro da sessão"),
+    "disjoint_label_span_pairs": ("Pairs with disjoint order spans","Pares com intervalos de ordem separados"),
+    "consecutive_selected_pairs": ("Consecutive selected pairs","Pares consecutivos selecionados"),
+    "consecutive_label_changes": ("Label transitions between selected records","Mudanças de rótulo entre registros selecionados"),
+    "labels_absent_from_train": ("Labels absent from training","Rótulos ausentes do treino"),
+    "acq_order": ("Acquisition order diagnostics","Diagnóstico da ordem de aquisição"),
+    "acq_note": ("Sessions and order are explicitly declared. Single-label sessions are not comparable by label pair. A separated span suggests possible order confounding, not a causal finding. Consecutive selected records need not be consecutive instrument acquisitions.",
+                 "Sessões e ordem são declaradas explicitamente. Sessões com um rótulo não permitem comparar pares de rótulos. Intervalos separados sugerem possível confusão com a ordem, sem comprovar causalidade. Registros consecutivos selecionados não precisam ser aquisições consecutivas no instrumento."),
+
     "title": ("Dataset metadata preflight", "Pré-verificação de metadados"),
     "intro": ("Check the dataset records, annotations and train/test splits before evaluating a model.",
               "Confira os registros da base, as anotações e as divisões de treino e teste antes de avaliar um modelo."),
@@ -356,6 +377,17 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="microscopy-acquisition":
+        body=cards(counts,("acquisition_records","plates","sessions","labels"))
+        body+=indicators(counts,("plates_with_repeat_acquisitions","labels_in_one_session","cross_split_plates","cross_split_sessions"))
+        sections.append(section("overview",body))
+        fields=("sessions","single_label_sessions","multi_label_sessions","multi_label_sessions_with_all_disjoint_spans",
+                "multi_label_sessions_with_any_disjoint_spans","within_session_label_pairs","disjoint_label_span_pairs",
+                "consecutive_selected_pairs","consecutive_label_changes")
+        body=f'<p>{t("acq_note")}</p>'
+        for split in ("all","train","validation","test"):
+            body+=f'<h3>{t("all_declared" if split=="all" else split)}</h3>'+indicators(report["order_diagnostics"][split],fields)
+        sections.append(section("acq_order",body))
     elif command=="microscopy-sites":
         body=f'<p>{t("sites_note")}</p>'+cards(counts,("well_records","wells_with_inventory","observed_sites","complete_observed_sites","expected_channel_count","total_inventory_rows"))
         body+=indicators(counts,("wells_without_inventory","wells_with_multiple_acquisitions","declared_acquisition_plate_pairs",
@@ -412,7 +444,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="acquisition_records" if command=="microscopy-acquisition" else "well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -444,6 +476,9 @@ def render_metadata_report(report, command, locale="en"):
                  "unexpected_channel_rows","sites_with_shape_mismatch","sites_with_mixed_bit_depth")
             content+=f'<h3>{t("coverage")}</h3><p>{t("tiff_note")}</p>'+table(("partition",*cov),[
                 (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-acquisition":
+            cov=("plates","sessions","labels","labels_absent_from_train")
+            content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
         elif command=="microscopy-sites":
             cov=("wells_with_inventory","wells_without_inventory","inventory_rows","observed_sites","complete_observed_sites",
                  "sites_missing_expected_channels","sites_with_duplicate_channel_slots","sites_with_reused_references")

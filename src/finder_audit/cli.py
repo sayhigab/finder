@@ -42,6 +42,8 @@ def main(argv=None):
     camtrap.add_argument("--split-plan",type=Path,help="Optional CSV assigning each deploymentID to a split")
     microscopy=subs.add_parser("microscopy-wells",help="Audit declared microscopy well, plate and batch splits; no images")
     microscopy.add_argument("--metadata",required=True,type=Path)
+    acquisition=subs.add_parser("microscopy-acquisition",help="Audit declared acquisition order and session-label overlap; no images")
+    acquisition.add_argument("--metadata",required=True,type=Path)
     sites=subs.add_parser("microscopy-sites",help="Audit declared well/site/channel file inventory; no images")
     sites.add_argument("--metadata",required=True,type=Path,help="Declared well plan CSV")
     sites.add_argument("--inventory",required=True,type=Path)
@@ -106,7 +108,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,microscopy,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (wilds,cct,camtrap,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -121,7 +123,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -208,7 +210,7 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
@@ -261,6 +263,19 @@ def main(argv=None):
             from .metadata_report import write_metadata_report
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'microscopy_wells.json'}")
+            print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="microscopy-acquisition":
+            from .microscopy_acquisition import audit_microscopy_acquisition
+            result=audit_microscopy_acquisition(args.metadata)
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"]:
+                raise ValueError("Acquisition metadata changed during preflight")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Explicit local acquisition order metadata; no images"
+            (args.output/"microscopy_acquisition.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Metadata preflight: {args.output/'microscopy_acquisition.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
             return
         elif args.command=="microscopy-sites":
