@@ -20,7 +20,8 @@ FORMATS = {"coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "microscopy-sites": ("Microscopy sites", "microscopy_sites.json"),
            "microscopy-tiffs": ("Microscopy TIFFs", "microscopy_tiffs.json"),
            "microscopy-tensors": ("Microscopy tensors", "microscopy_tensors.json"),
-           "microscopy-onnx": ("Microscopy ONNX", "microscopy_onnx.json")}
+           "microscopy-onnx": ("Microscopy ONNX", "microscopy_onnx.json"),
+           "microscopy-ablation": ("Microscopy channel ablation", "microscopy_ablation.json")}
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
@@ -140,6 +141,28 @@ T = {
     "tiff_width": ("Width (pixels)","Largura (pixels)"),
     "tiff_height": ("Height (pixels)","Altura (pixels)"),
     "tiff_bit_depth": ("Bit depth","Profundidade de bits"),
+    'ablation_title': ('Paired channel replacement sensitivity', 'Sensibilidade à substituição pareada de canais'),
+    'ablation_intro': ('Compare the same original top-class probability after replacing one channel at a time.', 'Compare a probabilidade da mesma classe originalmente prevista após substituir um canal por vez.'),
+    'ablation_limit': ('No ground-truth labels are supplied. Replacement may move inputs outside the model training distribution. These are descriptive score changes, not accuracy, causal attribution or biological importance.', 'Não há rótulos de referência. A substituição pode deslocar entradas para fora da distribuição de treino. São mudanças descritivas de pontuação, não acurácia, atribuição causal ou importância biológica.'),
+    'ablation_note': ('Positive drop means the fixed original-class probability decreased, negative means it increased. Effects are averaged by site and by physical well; neither establishes statistical independence. Unchanged repeats must pass the tolerance and top-class check.', 'Queda positiva indica redução da probabilidade da classe original fixa; negativa indica aumento. As médias são por sítio e por poço físico, sem comprovar independência estatística. A repetição sem mudanças deve respeitar a tolerância e a classe prevista.'),
+    'ablation_channels': ('One-channel replacement outcomes', 'Resultados da substituição de um canal'),
+    'ablation_all': ('All selected sites', 'Todos os sítios selecionados'),
+    'inference_calls': ('Model calls', 'Chamadas ao modelo'),
+    'max_inferences': ('Maximum calls', 'Máximo de chamadas'),
+    'calls_per_site': ('Calls per site', 'Chamadas por sítio'),
+    'repeat_abs_tolerance_fraction': ('Repeat probability tolerance', 'Tolerância da probabilidade na repetição'),
+    'max_repeat_drift_fraction': ('Largest unchanged-repeat drift', 'Maior variação sem mudança na entrada'),
+    'channel_index': ('Contract channel index', 'Índice de canal no contrato'),
+    'baseline_raw_value': ('Raw replacement count', 'Valor bruto de substituição'),
+    'paired_sites': ('Paired sites', 'Sítios pareados'),
+    'paired_wells': ('Paired physical wells', 'Poços físicos pareados'),
+    'site_mean_drop_fraction': ('Mean site drop (pp)', 'Queda média por sítio (pp)'),
+    'well_mean_drop_fraction': ('Mean well drop (pp)', 'Queda média por poço (pp)'),
+    'site_mean_absolute_drop_fraction': ('Mean absolute change (pp)', 'Mudança absoluta média (pp)'),
+    'sites_drop_beyond_tolerance': ('Sites with drop beyond tolerance', 'Sítios com queda além da tolerância'),
+    'sites_gain_beyond_tolerance': ('Sites with gain beyond tolerance', 'Sítios com aumento além da tolerância'),
+    'top_class_changes': ('Top class changes', 'Mudanças na classe de maior pontuação'),
+    'unchanged_input_sites': ('Unchanged inputs', 'Entradas sem alteração'),
     'onnx_title': ('Local ONNX classifier compatibility check', 'Verificação de compatibilidade do classificador ONNX local'),
     'onnx_intro': ('Check explicitly prepared multichannel inputs and valid classifier distributions.', 'Confira entradas multicanais preparadas explicitamente e distribuições válidas do classificador.'),
     'onnx_limit': ('A trusted local classifier was run on selected sites with no ground-truth labels. No accuracy, calibration, registration or biological generalization is established.', 'Um classificador local confiável foi executado nos sítios selecionados, sem rótulos de referência. Não se comprovam acurácia, calibração, alinhamento nem generalização biológica.'),
@@ -264,6 +287,17 @@ def render_metadata_report(report, command, locale="en"):
         raise ValueError("Metadata report type mismatch")
     t=lambda key: escape(T[key][locale=="pt-BR"])
     n=lambda value, fraction=False: _numeric(value,locale,fraction)
+    def signed_pp(value, signed=True):
+        if value is None: return "—"
+        if type(value) not in (int,float) or not math.isfinite(value) or not (-1 if signed else 0)<=value<=1:
+            raise ValueError("Invalid ablation probability change")
+        result=f"{100*value:+.4f}" if signed else f"{100*value:.4f}"
+        return result.replace(".",",") if locale=="pt-BR" else result
+    def small_probability(value):
+        if type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=1:
+            raise ValueError("Invalid ablation probability tolerance")
+        result=f"{value:.6g}"
+        return result.replace(".",",") if locale=="pt-BR" else result
     def cards(mapping, fields):
         return '<dl class="cards">'+''.join(
             f'<div class="card"><dt>{t(k)}</dt><dd>{n(mapping[k],k.endswith("_fraction"))}</dd></div>'
@@ -289,6 +323,21 @@ def render_metadata_report(report, command, locale="en"):
     sections=[]
     if command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
+    elif command=="microscopy-ablation":
+        body=f'<p>{t("ablation_note")}</p>'+cards(counts,("well_records","checked_sites","expected_channel_count","configured_class_count","inference_calls"))
+        body+=indicators(counts,("max_inferences","calls_per_site","exact_top_ties"))
+        body+=table(("indicator","count"),[(t(k),small_probability(counts[k])) for k in
+                                           ("repeat_abs_tolerance_fraction","max_repeat_drift_fraction")])
+        sections.append(section("overview",body))
+        body=""
+        fields=("channel_index","baseline_raw_value","paired_sites","paired_wells","site_mean_drop_fraction",
+                "well_mean_drop_fraction","site_mean_absolute_drop_fraction","sites_drop_beyond_tolerance",
+                "sites_gain_beyond_tolerance","top_class_changes","unchanged_input_sites")
+        for split in ("all","train","validation","test"):
+            body+=f'<h3>{t("ablation_all" if split=="all" else split)}</h3>'
+            body+=table(fields,[tuple(signed_pp(row[k],signed=k!="site_mean_absolute_drop_fraction") if k.endswith("_fraction") else n(row[k])
+                                      for k in fields) for row in report["channel_summary"][split]])
+        sections.append(section("ablation_channels",body))
     elif command=="microscopy-onnx":
         body=f'<p>{t("onnx_note")}</p>'+cards(counts,("well_records","checked_sites","decoded_tiffs","expected_channel_count","configured_class_count","predicted_class_count"))
         body+=indicators(counts,("exact_top_ties",))
@@ -363,7 +412,7 @@ def render_metadata_report(report, command, locale="en"):
     else:
         summary=plan["split_summary"]
         keys=("train","val","test","id_val","id_test") if command=="iwildcam" else ("train","validation","test")
-        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx") else ("image_records" if command=="coco-camtrap" else "images")
+        record_key="well_records" if command in ("microscopy-wells","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation") else ("image_records" if command=="coco-camtrap" else "images")
         values=[summary.get(k,{}).get(record_key,0) for k in keys]
         for v in values: n(v)
         total=sum(values)
@@ -379,7 +428,10 @@ def render_metadata_report(report, command, locale="en"):
                 "image_records_in_cross_split_sequences") if command!="iwildcam" else (
                 "camera_overlap_train_ood_val","camera_overlap_train_ood_test","camera_overlap_train_id_val",
                 "camera_overlap_train_id_test","camera_overlap_ood_val_test","cross_split_filename_count","cross_split_sequence_count")
-        if command=="microscopy-onnx":
+        if command=="microscopy-ablation":
+            cov=("checked_sites","inference_calls","exact_top_ties")
+            content+=table(("partition",*cov),[(t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
+        elif command=="microscopy-onnx":
             cov=("checked_sites","decoded_tiffs","predicted_class_count","exact_top_ties")
             content+=f'<h3>{t("coverage")}</h3><p>{t("onnx_note")}</p>'+table(("partition",*cov),[
                 (t(s),*(n(summary[s][col]) for col in cov)) for s in ("train","validation","test")])
@@ -447,7 +499,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
@@ -490,6 +542,6 @@ def load_completed_metadata(directory):
     report=json.loads(raw)
     if command!="iwildcam" and report.get("source_sha256")!=record.get("metadata_source_sha256"):
         raise ValueError("Metadata source digest record mismatch")
-    if command=="microscopy-onnx" and record.get("model_artifact_sha256")!=report["source_sha256"].get("model"):
+    if command in ("microscopy-onnx","microscopy-ablation") and record.get("model_artifact_sha256")!=report["source_sha256"].get("model"):
         raise ValueError("ONNX model digest record mismatch")
     return record,report
