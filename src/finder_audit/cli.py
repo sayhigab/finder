@@ -44,6 +44,9 @@ def main(argv=None):
     temporal_components.add_argument("--metadata",required=True,type=Path)
     temporal_components.add_argument("--gap-seconds",required=True,type=int,help="Explicit inclusive gap; no default")
     temporal_components.add_argument("--private-review",action="store_true",help="Write a private, linkable input-row-ordinal review CSV")
+    chronology=subs.add_parser("event-chronology",help="Audit training support before an unchanged declared test window")
+    chronology.add_argument("--metadata",required=True,type=Path)
+    chronology.add_argument("--gap-seconds",required=True,type=int,action="append",help="Inclusive exclusion gap; repeat up to 32 times")
     temporal=subs.add_parser("event-temporal",help="Audit declared event interval proximity across partitions; no photos")
     temporal.add_argument("--metadata",required=True,type=Path,help="Event/group/split and explicit clock interval CSV")
     sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
@@ -126,7 +129,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,temporal,temporal_components,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (wilds,cct,camtrap,temporal,temporal_components,chronology,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -141,7 +144,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -245,10 +248,11 @@ def main(argv=None):
     if args.command=="import-coco-camtrap":
         config["reviewed_local_images"]=args.reviewed_local_images
         config["allow_verified_primary_mpo"]=args.allow_verified_primary_mpo
-    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","event-temporal-components","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
+    if args.command in ("iwildcam","camtrap-dp","coco-camtrap","event-temporal","event-temporal-components","event-chronology","sequence-scores","microscopy-wells","microscopy-acquisition","microscopy-sites","microscopy-tiffs","microscopy-tensors","microscopy-onnx","microscopy-ablation"):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
+    if args.command=="event-chronology": config["gap_seconds"]=sorted(args.gap_seconds)
     if args.command=="event-temporal-components":
         config.update({"gap_seconds":args.gap_seconds,"private_review":args.private_review})
     if args.command=="microscopy-ablation": config["max_inferences"]=args.max_inferences
@@ -288,6 +292,18 @@ def main(argv=None):
             write_metadata_report(result,args.command,args.output,args.report_locale)
             print(f"Metadata preflight: {args.output/'coco_camtrap.json'}")
             print(f"Metadata report: {args.output/'report.html'}")
+            return
+        elif args.command=="event-chronology":
+            from .event_chronology import audit_event_chronology
+            result=audit_event_chronology(args.metadata,args.gap_seconds)
+            if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or file_sha256(args.metadata)!=result["source_sha256"]["metadata"]:
+                raise ValueError("Chronology metadata changed during audit")
+            record["metadata_source_sha256"]=result["source_sha256"]
+            record["manifest_scope"]="Declared fixed train/test event intervals; metadata only"
+            (args.output/"event_chronology.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            from .metadata_report import write_metadata_report
+            write_metadata_report(result,args.command,args.output,args.report_locale)
+            print(f"Fixed-test chronology: {args.output/'event_chronology.json'}")
             return
         elif args.command=="event-temporal-components":
             from .temporal_components import audit_temporal_components

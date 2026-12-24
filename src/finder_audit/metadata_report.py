@@ -13,7 +13,8 @@ import uuid
 from .provenance import stable_digest
 from .report import CSS
 
-FORMATS = {"candidate-support": ("Candidate event support", "candidate_support.json"),
+FORMATS = {"event-chronology": ("Fixed-test chronology", "event_chronology.json"),
+           "candidate-support": ("Candidate event support", "candidate_support.json"),
            "coco-camtrap": ("COCO Camera Traps", "coco_camtrap.json"),
            "camtrap-dp": ("Camtrap DP", "camtrap_dp.json"),
            "iwildcam": ("WILDS iWildCam", "iwildcam.json"),
@@ -30,6 +31,36 @@ FORMATS = {"candidate-support": ("Candidate event support", "candidate_support.j
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "chronology_title": ("Fixed-test chronology","Cronologia de teste fixo"),
+    "chronology_intro": ("Compare hypothetical training support before a fixed future test set at different declared elapsed-time gaps.","Compare o suporte hipotético de treino antes de um teste futuro fixo para diferentes intervalos de tempo declarados."),
+    "chronology_limit": ("No assignment, training or inference. Unknown and incomparable clocks are unsupported, not evidence of separation. Retaining training events is not a recommendation or proof of independence.","Sem reatribuição, treinamento ou inferência. Relógios desconhecidos ou incompatíveis não comprovam separação. Manter eventos de treino não é recomendação nem prova de independência."),
+    "chronology_groups": ("Declared groups","Grupos declarados"),
+    "train_events": ("Training events","Eventos de treino"),
+    "test_events": ("Fixed test events","Eventos fixos de teste"),
+    "validation_events": ("Validation events (unused)","Eventos de validação (não usados)"),
+    "train_unknown_clock": ("Training events with unknown clock","Eventos de treino com relógio desconhecido"),
+    "test_unknown_clock": ("Test events with unknown clock","Eventos de teste com relógio desconhecido"),
+    "validation_unknown_clock": ("Validation events with unknown clock","Eventos de validação com relógio desconhecido"),
+    "train_without_comparable_test": ("Training without comparable test","Treino sem teste comparável"),
+    "test_without_comparable_train": ("Test without comparable training","Teste sem treino comparável"),
+    "train_later_or_at_cutoff": ("Training starting at or after test boundary","Treino começando a partir do limite de teste"),
+    "train_straddle_or_touch": ("Training straddling or touching test boundary","Treino atravessando ou tocando o limite de teste"),
+    "train_strictly_before": ("Training strictly before test boundary","Treino estritamente anterior ao limite"),
+    "test_clock_domains": ("Test clock domains","Domínios de relógio no teste"),
+    "test_domains_with_comparable_train": ("Test domains with comparable training","Domínios de teste com treino comparável"),
+    "test_domains_with_strict_train": ("Test domains with strictly earlier training","Domínios de teste com treino estritamente anterior"),
+    "test_events_with_strict_train": ("Test events with strictly earlier training","Eventos de teste com treino estritamente anterior"),
+    "test_groups_with_strict_train": ("Test groups with strictly earlier training","Grupos de teste com treino estritamente anterior"),
+    "retained_train_events": ("Retained training events","Eventos de treino mantidos"),
+    "strict_train_events_excluded_by_gap": ("Earlier training excluded by gap","Treino anterior excluído pelo intervalo"),
+    "fixed_test_events": ("Unchanged test events","Eventos de teste inalterados"),
+    "test_events_with_retained_train": ("Test events with retained training","Eventos de teste com treino mantido"),
+    "test_events_without_retained_train": ("Test events without retained training","Eventos de teste sem treino mantido"),
+    "test_domains_with_retained_train": ("Test domains with retained training","Domínios de teste com treino mantido"),
+    "test_domains_losing_strict_train": ("Test domains losing all earlier training","Domínios de teste que perderam todo o treino anterior"),
+    "test_groups_with_retained_train": ("Test groups with retained training","Grupos de teste com treino mantido"),
+    "chronology_gap_summary": ("Elapsed-time gap comparison","Comparação por intervalo de tempo"),
+
     "candidate_event_title": ("Candidate support by event","Suporte de candidatos por evento"),
     "candidate_event_intro": ("Count similar-image candidates without treating repeated frames as separate events.","Conte pares de imagens semelhantes sem tratar quadros repetidos como eventos separados."),
     "candidate_event_limit": ("Returned candidates only. Review decisions are supplied annotations; event identity and recorded clocks are not independently verified. No changes or removals.","Somente candidatos retornados. As decisões são anotações fornecidas; identidade dos eventos e relógios não foram verificados independentemente. Nenhuma alteração ou exclusão."),
@@ -486,6 +517,12 @@ def render_metadata_report(report, command, locale="en"):
             tuple(n(row[k]) for k in ("width","height","bit_depth","decoded_tiffs"))
             for row in report["shape_histogram"]])
         sections.append(section("overview",body))
+    elif command=="event-chronology":
+        body=cards(counts,("event_records","train_events","test_events","validation_events","train_strictly_before","test_events_with_strict_train"))
+        body+=indicators({"chronology_groups":counts["groups"],**counts},("chronology_groups","clock_domains","train_unknown_clock","test_unknown_clock","validation_unknown_clock","train_without_comparable_test","test_without_comparable_train","train_later_or_at_cutoff","train_straddle_or_touch","test_clock_domains","test_domains_with_comparable_train","test_domains_with_strict_train","test_groups_with_strict_train"))
+        sections.append(section("overview",body))
+        fields=("gap_seconds","retained_train_events","strict_train_events_excluded_by_gap","fixed_test_events","test_events_with_retained_train","test_events_without_retained_train","test_domains_with_retained_train","test_domains_losing_strict_train","test_groups_with_retained_train")
+        sections.append(section("chronology_gap_summary",table(fields,[tuple(n(row[k]) for k in fields) for row in report["gap_summary"]])))
     elif command=="candidate-support":
         body=f'<p>{t("candidate_event_complete" if report["search_complete"] else "candidate_event_incomplete")}</p>'
         body+=cards(report,("manifest_samples","declared_events","participating_events","same_event_frame_pairs","same_events_with_candidates"))
@@ -609,7 +646,7 @@ def render_metadata_report(report, command, locale="en"):
             indicators(geometry["annotation_states"],states)))
 
     plan=report.get("split_plan") if command!="iwildcam" else report
-    if command in ("sequence-scores","candidate-support"):
+    if command in ("sequence-scores","candidate-support","event-chronology"):
         pass # Separate event scopes are rendered above.
     elif plan is None:
         sections.append(section("split",f'<p class="notice">{t("no_plan")}</p>'))
@@ -713,7 +750,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
