@@ -81,3 +81,8 @@ taxonomy before rating an independent Brazilian challenge. No source
 images, sensitive location IDs, image paths, or raw private reviews are
 published. Numeric model artifacts and aggregate metrics are published
 for research reproducibility, not automatic deployment.
+
+The COCO export page for [São Paulo v9](https://universe.roboflow.com/brazilian-wildlife-trail-cams/fauna-do-interior-de-sao-paulo/dataset/9/download/coco)
+was inspected on December 25. Its download dialog requires login or a free
+account. No account was created, archive downloaded, or image inspected;
+do not infer usable metadata or rights beyond the public listing.
