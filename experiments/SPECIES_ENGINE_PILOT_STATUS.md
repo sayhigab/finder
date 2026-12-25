@@ -1,6 +1,6 @@
 # Species engine pilot: real-data preflight
 
-The first implementation of Finder-owned species identification is in the experimental branch. It is **not a trained or validated species classifier yet**.
+The first implementation of Finder-owned species identification is in the experimental branch. The registered independent benchmark remains blocked. A separate [training-only development head](SPECIES_ENGINE_TRAINING_ONLY_HEAD.json) is now fitted; it is **not a validated species classifier**.
 
 - Selected and retrieved 410 licensed WCS camera-trap photographs, one per event, from 273 disjoint official location groups. All six target labels are represented. No Brazil camera sites are asserted.
 - All 410 files decoded with the expected metadata dimensions. The complete 47,944 cross-split comparison screen found zero exact-byte and zero exact-decoded-pixel duplicate groups. dHash found 411 candidates; SIFT/homography found 1,076; the union is 1,463. Candidate evidence is **not** proof of duplication; repeated camera background, branding and timestamps can generate false positives. These pairs remain unresolved.
@@ -8,11 +8,11 @@ The first implementation of Finder-owned species identification is in the experi
 - The amended minimum failed: only three visibly eligible ocelot validation events (minimum four). The fail-closed training gate correctly refused fitting. No accuracy, confidence, or model quality claim is justified.
 - An offline inference entry point and non-executable numeric model head format are implemented. The actual upstream MobileNet checkpoint was hash-verified, and a synthetic image produced a reproducible 576-feature vector. A **synthetic, untrained** head returned the expected abstention. These are engineering checks, not evidence of species recognition.
 
-The next pilot must preregister a revised metadata/quality selection before fitting. Use broader reviewed reserve cohorts, verify more negative examples from the same biome/camera conditions, and adjudicate candidate pairs or explicitly remove their endpoints without model scores. Do not relax the failed gate or report species recognition from the synthetic smoke test.
+The next evaluated pilot must preregister a revised metadata/quality selection before calibrated fitting and held-out inference. Use broader reviewed reserve cohorts, verify more negative examples from the same biome/camera conditions, and adjudicate candidate pairs or explicitly remove their endpoints without model scores. Do not relax the failed gate or report species recognition from the synthetic smoke test.
 
 Private photographs, locations, IDs, per-photo decisions and manifests are not published. Aggregate results and source hashes: [selection](SPECIES_ENGINE_SELECTION.json), [preflight](SPECIES_ENGINE_PREFLIGHT.json), [protocol](SPECIES_ENGINE_PILOT_PROTOCOL.md). WCS data attribution: Wildlife Conservation Society via [LILA BC](https://lila.science/datasets/wcscameratraps), CDLA Permissive 1.0. The pinned generic ImageNet backbone is from [Torchvision MobileNetV3](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html); its original checkpoint is not redistributed.
 
-## Reproduction (development, no trained head)
+## Reproduction (blocked independent benchmark)
 
 Use the four pinned source files from the protocol in a local metadata directory. Install Finder's demo/geometry extras and the compatible PyTorch and Torchvision CPU packages from their official distribution. Run:
 
@@ -39,3 +39,15 @@ The training command additionally needs a complete, bound private review and the
 These are metadata ceilings, not reviewed animal photographs. The source labels armadillos at an unknown taxon level and has no confirmed crab-eating raccoon category, so it cannot supply a full six-target benchmark. Consider it for an independently preregistered external challenge or a bounded extra validation cohort, after verifying corresponding scientific taxonomy. Do not use its image labels as boxes. The first WCS cohort has no fitted model; any revised protocol must be locked before inference.
 
 The TropiCam-AI archive includes Brazilian camera-trap imagery but lists CC BY-NC 1.0, and the current iNaturalist platform terms prohibit commercial AI training. Neither source is automatically cleared for a generally reusable Finder model; avoid ingesting them until the intended downstream licensing is resolved. No photographs from either source were accessed.
+
+## First actual fitted head (engineering-only)
+
+Under the separate [train-only protocol](SPECIES_ENGINE_TRAINING_ONLY_PROTOCOL.md), fit 156 real reviewed training photographs (26 per class), covering 125 source location groups. No validation or test image was used to fit the head; no validation/test predictions were generated. The numeric head is 95,858 bytes, SHA-256 `7cc91c0a4c3567fdcedc33c53be053a5586255df2f4c4b5dc50c62bb3bc87442`. Serialized scores agreed with the fitted estimator to a maximum absolute deviation of approximately 6.51e-9 on the training features (serialization check, not model performance). Extraction and fitting took about 7.35 seconds on the cloud CPU; runtime on Gabriel's computers is not measured.
+
+The actual CLI produced a ranked candidate on an in-sample animal photo and also produced a confident-looking score on random noise (85.4% for the highest closed-set candidate). **Both abstained**, as intended. This is precisely why the artifact must not be accepted as a calibrated species recognizer. It always returns `scientific_name: null` and a top-k list marked unvalidated until a separate independently evaluated engine exists.
+
+See [model artifact](SPECIES_ENGINE_TRAINING_ONLY_HEAD.json), [aggregate training-only results](SPECIES_ENGINE_TRAINING_ONLY_METRICS.json), and [Portuguese test instructions](../docs/SPECIES_ENGINE.pt-BR.md).
+
+## Overlay diagnostic
+
+The preregistered [top/bottom 12% diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC_PROTOCOL.md) completed every cross-split pair. The 1,076 unmasked SIFT candidates dropped to zero with the exclusions; none survived and no new candidates appeared. But 87 of 370 annotated animal boxes intersected these regions. This is evidence that raster borders strongly influence the geometry search, not that all candidates were false positives. Do not automatically accept masked-away candidates or remove animal evidence; the dHash queue is unchanged. [Aggregate diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC.json).
