@@ -1,0 +1,145 @@
+{
+  "automatic_identifications": 0,
+  "available": 75,
+  "cross_dhash_pairs": 0,
+  "cross_exact_groups": {
+    "file_sha256": 0,
+    "pixel_sha256": 0
+  },
+  "cross_excluded_endpoints": 0,
+  "cross_pairs": 10200,
+  "cross_sift_pairs": 0,
+  "cross_union": 0,
+  "elapsed_seconds": 0.8656818299998577,
+  "metrics": {
+    "crop": {
+      "cuniculus paca": {
+        "n": 2,
+        "ranked_first": {
+          "eira barbara": 2
+        },
+        "score_at_least": {
+          "0.5": 2,
+          "0.8": 2,
+          "0.9": 0,
+          "0.95": 0
+        },
+        "top1": 0,
+        "top3": 0,
+        "top_score_max": 0.8864846763765432,
+        "top_score_median": 0.8827605226406614
+      },
+      "didelphis marsupialis": {
+        "n": 1,
+        "ranked_first": {
+          "eira barbara": 1
+        },
+        "score_at_least": {
+          "0.5": 1,
+          "0.8": 0,
+          "0.9": 0,
+          "0.95": 0
+        },
+        "top_score_max": 0.7326707408754132,
+        "top_score_median": 0.7326707408754132
+      },
+      "nasua narica": {
+        "n": 13,
+        "ranked_first": {
+          "eira barbara": 13
+        },
+        "score_at_least": {
+          "0.5": 13,
+          "0.8": 11,
+          "0.9": 8,
+          "0.95": 7
+        },
+        "top_score_max": 0.9979446834545551,
+        "top_score_median": 0.9721435957561452
+      }
+    },
+    "full": {
+      "cuniculus paca": {
+        "n": 2,
+        "ranked_first": {
+          "dasypus novemcinctus": 2
+        },
+        "score_at_least": {
+          "0.5": 2,
+          "0.8": 1,
+          "0.9": 1,
+          "0.95": 1
+        },
+        "top1": 0,
+        "top3": 0,
+        "top_score_max": 0.9869259927130678,
+        "top_score_median": 0.7547796180203026
+      },
+      "didelphis marsupialis": {
+        "n": 1,
+        "ranked_first": {
+          "dasypus novemcinctus": 1
+        },
+        "score_at_least": {
+          "0.5": 1,
+          "0.8": 1,
+          "0.9": 1,
+          "0.95": 0
+        },
+        "top_score_max": 0.9198533149995778,
+        "top_score_median": 0.9198533149995778
+      },
+      "nasua narica": {
+        "n": 13,
+        "ranked_first": {
+          "dasypus novemcinctus": 3,
+          "eira barbara": 1,
+          "leopardus pardalis": 1,
+          "nasua nasua": 8
+        },
+        "score_at_least": {
+          "0.5": 9,
+          "0.8": 4,
+          "0.9": 3,
+          "0.95": 1
+        },
+        "top_score_max": 0.9632558910471624,
+        "top_score_median": 0.572325583250648
+      }
+    },
+    "paired_known_top1": {
+      "full_wrong/crop_wrong": 2
+    }
+  },
+  "model_pins": {
+    "crop_head": "dd9d1f192ffba1ea625c6ec589d5bd1c203722955d21f874ad449371b0bbd3dc",
+    "full_head": "039e0a72ab3632f3399ef16c977981246ea66d0aed7de7f3100fa21e136b1cc6",
+    "localizer": "c653ea202840ad2d12ee3b03076a013000caba4152aaf0baddceffdb6d570b89"
+  },
+  "retained_by_label": {
+    "cuniculus paca": 2,
+    "didelphis marsupialis": 1,
+    "nasua narica": 13
+  },
+  "review_counts": {
+    "multiple_animals": 13,
+    "unclear_or_obscured": 8,
+    "visible_annotated_animal_no_person": 54
+  },
+  "review_sha256": "14bfb36487970fd71a7dc15f6f409a346437c9208e5975a24f72e55359b3be1a",
+  "reviewed_by_label": {
+    "cuniculus paca": 26,
+    "didelphis marsupialis": 13,
+    "nasua narica": 15
+  },
+  "screen_sha256": "7ae990661ade289a2bc5ce1c686fdc18f818a6e174d166e302888d26dc18d449",
+  "selected": 75,
+  "selection_sha256": "3ef9d7ed9c2000a700737901c93e2eebabf54acdd3b46874e332107b12e99190",
+  "source_boxes_available": false,
+  "source_event_ids_available": false,
+  "source_revision": "38f975bbf735a56e3f00b9e8d22a6a2f450d564d",
+  "threshold": null,
+  "within_dhash_excluded": 43,
+  "within_dhash_pairs": 76,
+  "within_exact_excluded": 0
+}

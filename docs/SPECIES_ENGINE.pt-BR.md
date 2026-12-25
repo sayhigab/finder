@@ -91,3 +91,12 @@ uma proposta experimental: mesmo uma imagem vazia poderá receber uma caixa.
 O classificador das seis espécies continua retornando `abstain`.
 Os resultados de treino não medem a capacidade de identificar uma espécie
 nova ou reconhecê-la em outra câmera. [Protocolo e resultados do localizador](../experiments/SPECIES_ENGINE_LOCALIZATION_RESULTS.md).
+
+**Resultado externo mais recente:** em uma pequena seleção da Costa Rica,
+o novo localizador não generalizou bem. Só duas fotos de paca restaram após
+a revisão e a triagem de imagens semelhantes; nenhuma foi reconhecida no
+top 3 por nenhuma das abordagens. O recorte proposto ainda classificou todos
+os 16 exemplos retidos como irara, inclusive espécies fora do escopo. A
+inspeção mostrou caixas recorrentes sobre o chão e o bebedouro, sem
+acompanhar o animal. Isso mostra por que não liberamos uma identificação
+automática. [Teste, falhas e próximos passos](../experiments/SPECIES_ENGINE_LOCALIZATION_COSTA_RESULTS.md).
