@@ -1,0 +1,40 @@
+{
+  "previous_gate_sha256": "d2ac01d243dce9d902d676b8568558d37f5026ea6c7d6021b44cb96e76b174e0",
+  "previous_pilot_sha256": "0cd1031523bb9e2ef014f45b36b114f61558a2b74a388dca2ea2631a6f95a594",
+  "seed": "finder-species-presence-heldout-v1",
+  "selection_sha256": "69a126a4ddabe48d001649ac11b8026635f3a8d6f72ca7d1ef86ebd48ae2b3a7",
+  "source_sha256": {
+    "boxes.zip": "59f5e0b7774ea35a2fd250fbdb05d493a7738602aa1450ccfbaa8d7f5147b382",
+    "full.zip": "bf5f1591fcb16c9fb7627e3cb6579fd791a9923a0ecee5d0e3d18097877a513d",
+    "species.csv": "a182fc01be825e4bd5b5166b5cc6f257fdc707638fd6cb89d46280785d904358",
+    "splits.json": "c5fda786e263ef536d338d70d9f1dade9e24998770dc97538de9eb008e825c8f"
+  },
+  "support": {
+    "test": {
+      "animal_labels": {
+        "cuniculus paca": 4,
+        "dasypus novemcinctus": 1,
+        "leopardus pardalis": 3,
+        "tapirus terrestris": 3,
+        "tayassu pecari": 3
+      },
+      "eligible_locations": 14,
+      "new_location_count": 4,
+      "selected_pairs": 14,
+      "selected_previous_locations": 10
+    },
+    "val": {
+      "animal_labels": {
+        "cuniculus paca": 4,
+        "dasyprocta punctata": 4,
+        "leopardus pardalis": 6,
+        "pecari tajacu": 6,
+        "procyon cancrivorus": 1
+      },
+      "eligible_locations": 21,
+      "new_location_count": 6,
+      "selected_pairs": 21,
+      "selected_previous_locations": 15
+    }
+  }
+}
