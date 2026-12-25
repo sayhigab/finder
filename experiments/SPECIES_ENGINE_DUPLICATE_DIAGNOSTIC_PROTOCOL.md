@@ -1,0 +1,5 @@
+# WCS camera overlay candidate diagnostic (not a fit)
+
+Following the first pre-prediction WCS screen, the review shows burned-in timestamps and camera marks near the upper and lower borders. The initial full-raster screen contains 1,076 SIFT/homography candidates and 411 dHash candidates across 47,944 pairs. Neither proves duplicate frames.
+
+Before running the diagnostic, fix the rectangles at the top and bottom 12% of the raster: `(0,0,1,0.12)` and `(0,0.88,1,1)`. Apply only as an explicit geometry comparison using Finder's existing bounded exclusion machinery. Compare the complete unmasked candidate set to the masked set by pair; report shared, lost and new candidates, not only a reduced total. Also report annotated animal bounding boxes intersecting the rectangles and stop for any incomplete search. No change to images, dataset splits, dHash results, or candidate decisions. A disappearing match is **not** evidence of unique content; relevant animal texture can also be masked. The diagnostic informs the next independently preregistered media protocol and is not a filter or permission to train.
