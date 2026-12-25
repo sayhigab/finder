@@ -54,3 +54,25 @@ class HeldoutPresenceTests(unittest.TestCase):
         for bad in ([(math.nan,.5)],[(1.1,.2)],[(.1,)]):
             with self.assertRaises(ValueError):
                 metrics(bad)
+
+class IslandPresenceTests(unittest.TestCase):
+    def test_timestamp_pair_boundaries_and_determinism(self):
+        from datetime import datetime,timedelta
+        from species_presence_island_selection import pair_location
+        t=datetime(2020,1,1,12)
+        a=row("a","cat",1,split="external")
+        near=row("a","empty",2,split="external")
+        matched=row("a","empty",3,split="external")
+        far=row("a","empty",4,split="external")
+        blanks=[(t+timedelta(minutes=29),near),(t+timedelta(minutes=30),matched),
+                (t+timedelta(hours=2,seconds=1),far)]
+        self.assertEqual(pair_location([(t,a)],blanks),[a,matched])
+        self.assertEqual(pair_location([(t,a)],list(reversed(blanks))),[a,matched])
+        self.assertEqual(pair_location([(t,a)],blanks[:1]),[])
+
+    def test_exact_duplicate_pairs_are_excluded_across_selected_locations(self):
+        from species_presence_island_evaluate import exact_within
+        h=[{"file_sha256":"a","pixel_sha256":"p"},{"file_sha256":"b","pixel_sha256":"p"},
+           {"file_sha256":"c","pixel_sha256":"q"},{"file_sha256":"c","pixel_sha256":"r"},
+           {"file_sha256":"e","pixel_sha256":"s"}]
+        self.assertEqual(exact_within(h,[1,2,5,6,9]),{1,2,5,6})
