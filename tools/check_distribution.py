@@ -48,6 +48,11 @@ def check_archives(directory):
                   "experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md",
                   "experiments/SPECIES_ENGINE_TRAINING_ONLY_HEAD.json",
                   "experiments/SPECIES_ENGINE_TRAINING_ONLY_METRICS.json",
+                  "experiments/SPECIES_ENGINE_EXTERNAL_PROTOCOL.md",
+                  "experiments/SPECIES_ENGINE_EXTERNAL_METRICS.json",
+                  "experiments/SPECIES_ENGINE_EXTERNAL_SCREEN.json",
+                  "experiments/SPECIES_ENGINE_EXTERNAL_RESULTS.md",
+                  "tests/test_species_external.py",
                   "docs/SPECIES_ENGINE.pt-BR.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")

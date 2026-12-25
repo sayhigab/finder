@@ -54,6 +54,23 @@ class ExternalSpeciesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             metrics(rows,p)
 
+    def test_published_external_result_is_bound_not_calibrated(self):
+        root=Path(__file__).resolve().parents[1]/"experiments"
+        screen=json.loads((root/"SPECIES_ENGINE_EXTERNAL_SCREEN.json").read_text())
+        d=json.loads((root/"SPECIES_ENGINE_EXTERNAL_METRICS.json").read_text())
+        from species_external_evaluate import HEAD_SHA
+        self.assertEqual(screen["private_screen_sha256"],d["screen_sha256"])
+        self.assertEqual(d["head_sha256"],HEAD_SHA)
+        self.assertEqual(screen["cross_source_pairs"],240*155)
+        self.assertEqual(sum(d["review_counts"].values()),155)
+        self.assertEqual(sum(d["retained_support"].values()),68)
+        self.assertEqual(d["known_top1_correct"],20)
+        self.assertEqual(d["known_top3_correct"],29)
+        self.assertEqual(d["known_n"],33)
+        self.assertEqual(d["fixed_cut_diagnostics"]["0.95"]["empty"]["accepted"],7)
+        self.assertIsNone(d["head_threshold"])
+        self.assertEqual(d["status"],"external_ranking_evaluated_not_calibrated")
+
     def test_review_gate_stops_before_model_scores(self):
         rows=[{"category":"empty","label":"empty","location":"A"}]
         result={"search_complete":True,"candidates":[],"processed_samples":241,
