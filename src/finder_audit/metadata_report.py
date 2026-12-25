@@ -64,6 +64,26 @@ T = {
     "paired_second_macro": ("Second equal-stratum accuracy","Acurácia do segundo com peso igual por estrato"),
     "paired_macro_difference": ("Macro difference (pp)","Diferença macro (p.p.)"),
     "paired_ordinal": ("Stratum number","Número do estrato"),
+    "class_support_title": ("Class support and balanced accuracy","Suporte por classe e acurácia balanceada"),
+    "class_support_note": ("Balanced accuracy is mean recall over classes present in the declared truth. Predictions outside truth count as errors. A single prediction on multi-class truth is an observed concentration warning, not proof of a model defect. Anonymous classes are sorted by input label; review small counts before sharing.","A acurácia balanceada é a média da revocação das classes presentes na verdade declarada. Previsões fora dessas classes contam como erros. Uma única previsão em teste multiclasse sinaliza concentração observada, não comprova defeito do modelo. Classes anônimas seguem a ordem dos rótulos de entrada; revise contagens pequenas antes de compartilhar."),
+    "class_ordinal": ("Class number","Número da classe"),
+    "class_truth_count": ("Truth classes","Classes na verdade"),
+    "class_majority_baseline": ("Majority-class baseline","Referência da classe majoritária"),
+    "class_balanced_accuracy": ("Balanced accuracy","Acurácia balanceada"),
+    "class_distinct_predictions": ("Distinct predicted classes","Classes distintas previstas"),
+    "class_unpredicted_truth_classes": ("Truth classes never predicted","Classes da verdade nunca previstas"),
+    "class_outside_truth_events": ("Events predicted outside truth classes","Eventos previstos fora das classes da verdade"),
+    "class_largest_share": ("Largest prediction share","Maior proporção de previsões"),
+    "class_single_prediction": ("Single prediction on multi-class truth","Uma só classe prevista em teste multiclasse"),
+    "class_first_predicted": ("First predicted count","Quantidade prevista pelo primeiro"),
+    "class_second_predicted": ("Second predicted count","Quantidade prevista pelo segundo"),
+    "class_first_recall": ("First recall","Revocação do primeiro"),
+    "class_second_recall": ("Second recall","Revocação do segundo"),
+    "class_first_model": ("First model","Primeiro modelo"),
+    "class_second_model": ("Second model","Segundo modelo"),
+    "class_yes": ("Yes","Sim"),
+    "class_no": ("No","Não"),
+
 
     "chronology_labels": ("Declared label support","Suporte das classes declaradas"),
     "chronology_label_note": ("Known test labels without retained training are counted separately from unknown labels. Same-domain support requires an identical group and known clock. Loss is relative to the zero-second gap; not model accuracy or evidence of independence.","Classes conhecidas sem treino mantido são contadas separadamente das desconhecidas. Suporte no mesmo domínio exige grupo e relógio conhecido idênticos. A perda é relativa ao intervalo de zero segundos; não mede acurácia nem independência."),
@@ -622,6 +642,34 @@ def render_metadata_report(report, command, locale="en"):
               n(row["first_accuracy"],True),n(row["second_accuracy"],True),signed_pp(row["accuracy_difference"]))
               for row in rows])
         sections.append(section("paired_event_strata",body))
+        if "class_support" in report:
+            c=report["class_support"]
+            classes=c["class_results"]
+            if c["events"]!=r["events"] or len(classes)!=c["truth_classes"] or not 1<=len(classes)<=1000:
+                raise ValueError("Invalid paired class support")
+            body=f'<p>{t("class_support_note")}</p>'
+            body+=table(("indicator","count"),[
+                (t("class_truth_count"),n(c["truth_classes"])),
+                (t("class_majority_baseline"),n(c["majority_baseline_accuracy"],True)),
+                (t("paired_macro_difference"),signed_pp(c["balanced_accuracy_difference"]))])
+            rows=[]
+            for label,key,percent in (
+                ("class_balanced_accuracy","balanced_accuracy",True),
+                ("class_distinct_predictions","distinct_predictions",False),
+                ("class_unpredicted_truth_classes","unpredicted_truth_classes",False),
+                ("class_outside_truth_events","outside_truth_events",False),
+                ("class_largest_share","largest_prediction_share",True)):
+                rows.append((t(label),n(c["first_"+key],percent),n(c["second_"+key],percent)))
+            rows.append((t("class_single_prediction"),*(t("class_yes" if c[k+"_single_prediction_on_multiclass_truth"] else "class_no") for k in ("first","second"))))
+            body+=table(("indicator","class_first_model","class_second_model"),rows)
+            body+=table(("class_ordinal","paired_event_count","class_first_predicted","class_second_predicted",
+                         "paired_both_correct","paired_first_only_correct","paired_second_only_correct","paired_both_incorrect",
+                         "class_first_recall","class_second_recall","paired_accuracy_difference"),
+                        [(n(row["ordinal"]),n(row["events"]),n(row["first_predicted"]),n(row["second_predicted"]),
+                          *(n(row[k]) for k in ("both_correct","first_only_correct","second_only_correct","both_incorrect")),
+                          n(row["first_recall"],True),n(row["second_recall"],True),signed_pp(row["recall_difference"]))
+                         for row in classes])
+            sections.append(section("class_support_title",body))
     elif command=="event-chronology":
         body=cards(counts,("event_records","train_events","test_events","validation_events","train_strictly_before","test_events_with_strict_train"))
         body+=indicators({"chronology_groups":counts["groups"],**counts},("chronology_groups","clock_domains","train_unknown_clock","test_unknown_clock","validation_unknown_clock","train_without_comparable_test","test_without_comparable_train","train_later_or_at_cutoff","train_straddle_or_touch","test_clock_domains","test_domains_with_comparable_train","test_domains_with_strict_train","test_groups_with_strict_train"))

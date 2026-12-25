@@ -80,3 +80,25 @@ class PairedEventPredictionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"64 MiB"):audit_paired_event_predictions(m,a,b)
             b.write_bytes(b"event_id,prediction\na,\xff\nb,x\n")
             with self.assertRaises(ValueError):audit_paired_event_predictions(m,a,b)
+
+    def test_opt_in_class_support_and_offline_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);m=root/"m.csv";a=root/"a.csv";b=root/"b.csv"
+            write(m,("event_id","stratum","label"),[("id-private-"+str(i),"site-private","label-private-"+("m" if i<9 else "n")) for i in range(10)])
+            write(a,("event_id","prediction"),[("id-private-"+str(i),"label-private-"+("m" if i<9 else "n")) for i in range(10)])
+            write(b,("event_id","prediction"),[("id-private-"+str(i),"label-private-m") for i in range(10)])
+            default=audit_paired_event_predictions(m,a,b)
+            enabled=audit_paired_event_predictions(m,a,b,class_support=True)
+            self.assertEqual(default,{k:v for k,v in enabled.items() if k!="class_support"})
+            self.assertEqual(enabled["class_support"]["second_balanced_accuracy"],.5)
+            self.assertTrue(enabled["class_support"]["second_single_prediction_on_multiclass_truth"])
+            out=root/"out"
+            main(["paired-event-predictions","--metadata",str(m),"--first",str(a),"--second",str(b),"--class-support","--output",str(out),"--report-locale","pt-BR"])
+            record,loaded=load_completed_metadata(out)
+            self.assertEqual(loaded,enabled)
+            self.assertIn("Suporte por classe e acurácia balanceada",(out/"report.html").read_text())
+            for f in ("report.html","paired_event_predictions.json","run.json"):
+                self.assertNotIn("-private", (out/f).read_text())
+            for f in (m,a,b): f.unlink()
+            main(["render-metadata-report","--run",str(out),"--output",str(root/"en")])
+            self.assertIn("Class support and balanced accuracy",(root/"en"/"report.html").read_text())
