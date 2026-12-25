@@ -65,3 +65,12 @@ A future Brazilian challenge candidate, Roboflow Fauna do interior de São
 Paulo v9, is reserved from tuning. It is listed CC BY 4.0 with 3,189 images,
 but the export, origin, taxon verification and event/site grouping are not
 yet established. Do not treat the default image split as camera independence.
+
+If the conservative cross-split screen or review leaves insufficient support
+for the full experiment, a separately labelled **training-only** fit may use
+only reviewed train-split rows, excluding every within-train exact duplicate
+endpoint regardless of label. In this fallback do not run validation/test
+inference or select thresholds; no performance or independence claim is
+permitted. Report the reason and support, preserve the original full gate
+criteria, and require a fresh external challenge before any release. This
+fallback is fixed before any media access or predictions.
