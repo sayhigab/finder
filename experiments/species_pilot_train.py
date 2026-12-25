@@ -21,6 +21,52 @@ from species_pilot_selection import digest
 GRID = tuple(i/100 for i in range(50, 100, 5)) + (0.99,)
 
 
+def retained_indices(rows, decisions, pairs=(), pair_decisions=()):
+    if len(decisions) != len(rows):
+        raise ValueError("Incomplete photo review")
+    rejected = {"possible_label_mismatch", "multiple_animals", "unclear_or_obscured",
+                "person_or_privacy_concern"}
+    retained = set()
+    for i, (row, decision) in enumerate(zip(rows, decisions)):
+        expected = ("visible_empty_no_person" if row["label"] == "empty"
+                    else "visible_annotated_animal_no_person")
+        if decision == expected:
+            retained.add(i)
+        elif decision not in rejected:
+            raise ValueError("Invalid or unresolved photo decision")
+    if len(pairs) != len(pair_decisions):
+        raise ValueError("Incomplete retained candidate review")
+    for pair, decision in zip(pairs, pair_decisions):
+        if (len(pair) != 2 or not all(type(i) is int and 1 <= i <= len(rows) for i in pair)
+                or pair[0] >= pair[1] or rows[pair[0]-1]["split"] == rows[pair[1]-1]["split"]
+                or decision not in {"distinct_visible_content", "uncertain", "duplicate"}):
+            raise ValueError("Invalid candidate evidence")
+        if decision != "distinct_visible_content":
+            retained.difference_update(i-1 for i in pair)
+    result = []
+    counts = Counter((rows[i]["split"], rows[i]["label"]) for i in retained)
+    for split, minimum in (("train", 24), ("val", 4), ("test", 6)):
+        quota = min(counts[split, label] for label in LABELS)
+        if quota < minimum:
+            raise ValueError(f"Reviewed {split} minimum failed: {quota} per class < {minimum}")
+        caps = dict.fromkeys(LABELS, quota)
+        if split != "train":
+            from species_pilot_selection import UNKNOWN
+            for label in UNKNOWN[split]:
+                if counts[split, label] < 6:
+                    raise ValueError(f"Reviewed {split} unknown support failed")
+                caps[label] = counts[split, label]
+            if counts[split, "empty"] < 12:
+                raise ValueError(f"Reviewed {split} empty support failed")
+            caps["empty"] = counts[split, "empty"]
+        for i in sorted(retained):
+            row = rows[i]
+            if row["split"] == split and caps.get(row["label"], 0) > 0:
+                result.append(i)
+                caps[row["label"]] -= 1
+    return result
+
+
 def verify_review(rows, media, review_file):
     summary = json.loads((media / "summary.json").read_text())
     details_path = media / "private-preflight.json"
@@ -34,22 +80,30 @@ def verify_review(rows, media, review_file):
             summary["search_complete"] is not True or
             any(summary["exact_duplicate_groups"].values())):
         raise ValueError("Missing or inconsistent pre-prediction preflight")
-    expected = ["visible_empty_no_person" if r["label"] == "empty"
-                else "visible_annotated_animal_no_person" for r in rows]
-    if review.get("photo_decisions") != expected:
-        raise ValueError("Unresolved photo evidence; stop before fit")
-    if (len(details["pairs"]) != summary["candidate_union"] or
-            review.get("candidate_pairs") != details["pairs"] or
-            review.get("candidate_decisions") != ["distinct_visible_content"]*len(details["pairs"])):
-        raise ValueError("Unresolved candidate evidence; stop before fit")
+    decisions = review.get("photo_decisions", [])
+    # Check support even before reviewing pairs. A failure cannot be repaired by
+    # excluding further images, and must not lead to classifier predictions.
+    retained_indices(rows, decisions)
+    cleared = {i+1 for i, d in enumerate(decisions) if d.startswith("visible_")}
+    if len(details["pairs"]) != summary["candidate_union"]:
+        raise ValueError("Candidate preflight support mismatch")
+    pairs = [pair for pair in details["pairs"] if set(pair) <= cleared]
+    if review.get("candidate_pairs") != pairs:
+        raise ValueError("Incomplete retained candidate evidence")
+    keep = retained_indices(rows, decisions, pairs, review.get("candidate_decisions", []))
     if len(details["hashes"]) != len(rows):
         raise ValueError("Photo hash support mismatch")
     paths = [media / "photos" / f"{i:04d}.jpg" for i in range(1, len(rows)+1)]
     for path, row, expected_hash in zip(paths, rows, details["hashes"]):
         if inspect_image(path, row) != expected_hash:
             raise ValueError("Media bytes changed after review")
-    return paths, {"preflight_sha256": digest(details_path), "review_sha256": digest(review_file),
-                   "reviewed_photos": len(rows), "reviewed_candidates": len(details["pairs"])}
+    import hashlib
+    derived = hashlib.sha256(json.dumps(keep, separators=(",", ":")).encode()).hexdigest()
+    return [rows[i] for i in keep], [paths[i] for i in keep], {
+        "preflight_sha256": digest(details_path), "review_sha256": digest(review_file),
+        "derived_cohort_sha256": derived, "reviewed_photos": len(rows),
+        "retained_photos": len(keep), "photo_decisions": dict(Counter(decisions)),
+        "reviewed_candidates": len(pairs)}
 
 
 def choose_threshold(known, unknown, empty, known_correct):
@@ -116,7 +170,7 @@ def run(selection, media, review, checkpoint, output):
     if output.exists():
         raise ValueError("Choose a new output directory")
     rows = load_selection(selection)
-    paths, proof = verify_review(rows, media, review)
+    rows, paths, proof = verify_review(rows, media, review)
     feature = encoder(checkpoint)
     train = np.array([i for i, r in enumerate(rows) if r["split"] == "train"])
     val = np.array([i for i, r in enumerate(rows) if r["split"] == "val"])
