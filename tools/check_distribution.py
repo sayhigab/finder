@@ -20,7 +20,7 @@ def check_archives(directory):
         raise ValueError("Finder should be a pure-Python wheel")
     with zipfile.ZipFile(wheel) as archive:
         names=set(archive.namelist())
-        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py","finder_audit/species_engine.py"}
+        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py","finder_audit/species_engine.py","finder_audit/species_gate.py"}
         if not required<=names or not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
             raise ValueError("Required package files absent from wheel")
         if any(not (n.startswith("finder_audit/") and n.endswith(".py") or ".dist-info/" in n) for n in names):
@@ -53,6 +53,12 @@ def check_archives(directory):
                   "experiments/SPECIES_ENGINE_EXTERNAL_SCREEN.json",
                   "experiments/SPECIES_ENGINE_EXTERNAL_RESULTS.md",
                   "tests/test_species_external.py",
+                  "tests/test_species_gate.py",
+                  "experiments/SPECIES_ENGINE_PRESENCE_HEAD.json",
+                  "experiments/SPECIES_ENGINE_PRESENCE_METRICS.json",
+                  "experiments/SPECIES_ENGINE_GATE_UNMATCHED_HEAD.json",
+                  "experiments/SPECIES_ENGINE_GATE_UNMATCHED_METRICS.json",
+                  "experiments/SPECIES_ENGINE_GATE_RESULTS.md",
                   "docs/SPECIES_ENGINE.pt-BR.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")

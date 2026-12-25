@@ -43,3 +43,27 @@ difícil (2/9 no primeiro lugar). O modelo também gerou pontuações altas em
 animais fora das seis classes e em imagens vazias. Por isso continua sem
 emitir identificação automática. A amostra é pequena e não foi coletada
 no Brasil. [Resultados completos](../experiments/SPECIES_ENGINE_EXTERNAL_RESULTS.md).
+
+## Experimental: verificar se existe um animal na imagem
+
+Agora existe um segundo classificador próprio, treinada com 22 pares de
+imagens vazias/com animal, cada par de uma mesma localização de câmera.
+Ela não precisa de recorte feito à mão. Para testar com a foto anterior,
+acrescente `--presence`:
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit.species_engine --head experiments\SPECIES_ENGINE_TRAINING_ONLY_HEAD.json --presence experiments\SPECIES_ENGINE_PRESENCE_HEAD.json --backbone runs\species-model\mobilenet_v3_small-047dcff4.pth --image "C:\caminho\foto.jpg"
+```
+
+O campo `presence` inclui pontuações experimentais `animal` e `empty`.
+Não use essas pontuações como certeza de que há um animal. O teste em
+câmeras independentes ficou para a próxima etapa; a amostra de treino é
+pequena, e identificar uma espécie desconhecida continua um problema
+distinto. Por isso a opção não libera nenhuma identificação automática.
+O primeiro gate de três grupos, com 178 imagens, foi preservado para
+comparação científica, mas não é recomendado como filtro de produção:
+as imagens vazias vinham de câmeras diferentes das imagens de animais.
+
+[Resultados e limitações dos dois novos artefatos](../experiments/SPECIES_ENGINE_GATE_RESULTS.md).
+O rótulo histórico `Dasypus novemcinctus` também precisa passar por revisão
+taxonômica antes de ser apresentado como espécie moderna confirmada.
