@@ -20,7 +20,7 @@ def check_archives(directory):
         raise ValueError("Finder should be a pure-Python wheel")
     with zipfile.ZipFile(wheel) as archive:
         names=set(archive.namelist())
-        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py"}
+        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py","finder_audit/species_engine.py"}
         if not required<=names or not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
             raise ValueError("Required package files absent from wheel")
         if any(not (n.startswith("finder_audit/") and n.endswith(".py") or ".dist-info/" in n) for n in names):
@@ -45,7 +45,10 @@ def check_archives(directory):
                   "experiments/KAROO_RESNET_POSITION_RESULTS.md","tests/test_karoo_position_experiment.py",
                   "experiments/KAROO_RESNET_FULL_FRAME_PROTOCOL.md",
                   "experiments/KAROO_RESNET_FULL_FRAME_METRICS.json",
-                  "experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md"}
+                  "experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md",
+                  "experiments/SPECIES_ENGINE_TRAINING_ONLY_HEAD.json",
+                  "experiments/SPECIES_ENGINE_TRAINING_ONLY_METRICS.json",
+                  "docs/SPECIES_ENGINE.pt-BR.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")
         for name in paths:
@@ -76,6 +79,7 @@ def main():
         execute("-m","pip","install",str(wheel))
         execute("-m","pip","check")
         execute(str(smoke),"--mode","base")
+        execute("-m","finder_audit.species_engine","--help")
         execute("-m","pip","install",f"finder-vision-audit[demo] @ {wheel.as_uri()}")
         execute("-m","pip","check")
         execute(str(smoke),"--mode","demo")

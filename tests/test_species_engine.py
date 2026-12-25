@@ -42,3 +42,17 @@ class SpeciesHeadTests(unittest.TestCase):
         self.assertIn("Unvalidated", result["score_note"])
         with self.assertRaisesRegex(ValueError, "must abstain"):
             SpeciesHead(dict(payload, threshold=.5))
+
+    def test_published_head_is_bound_and_abstains(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        from finder_audit.species_engine import load_head
+        root = Path(__file__).resolve().parents[1]/"experiments"
+        path = root/"SPECIES_ENGINE_TRAINING_ONLY_HEAD.json"
+        metadata = json.loads((root/"SPECIES_ENGINE_TRAINING_ONLY_METRICS.json").read_text())
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), metadata["head_sha256"])
+        self.assertEqual(metadata["training_photos"], 156)
+        self.assertEqual(metadata["test_predictions"], 0)
+        self.assertEqual(metadata["validation_predictions"], 0)
+        self.assertEqual(load_head(path).classify(np.zeros(FEATURES))["status"], "abstain")
