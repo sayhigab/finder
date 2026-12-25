@@ -33,7 +33,7 @@ PINS={"localizer":"c653ea202840ad2d12ee3b03076a013000caba4152aaf0baddceffdb6d570
       "full_head":"039e0a72ab3632f3399ef16c977981246ea66d0aed7de7f3100fa21e136b1cc6",
       "crop_head":"dd9d1f192ffba1ea625c6ec589d5bd1c203722955d21f874ad449371b0bbd3dc"}
 # This constant is pinned in a separate pre-media selection commit.
-PIN=None
+PIN="3ef9d7ed9c2000a700737901c93e2eebabf54acdd3b46874e332107b12e99190"
 MAX_BYTES=20*1024*1024
 MAX_PIXELS=40_000_000
 
