@@ -19,7 +19,7 @@ from threadpoolctl import threadpool_limits
 from evaluate_locked import raw_feature
 from evaluate_swg import frozen_feature
 from finder_audit.paired_event_accuracy import paired_event_accuracy
-from mountain_zebra_pilot_evaluate import HERE, masks, pinned_review
+from mountain_zebra_pilot_evaluate import HERE, masks, pinned_review, export_paired_input
 from mountain_zebra_pilot_media import SELECTION, locked, path
 
 
@@ -108,7 +108,7 @@ def fit_original(matrix,events,prior):
     return models,predictions,test,targets
 
 
-def evaluate(directory):
+def evaluate(directory, export_paired_inputs=False):
     events=locked(directory)
     preflight,review=pinned_review(directory)
     hashes=json.loads((directory/"byte-hashes.json").read_text())
@@ -149,7 +149,13 @@ def evaluate(directory):
                 a,b=predictions[first],predictions[second]
                 row=compare(events,test,targets,a,b)
                 row["prediction_disagreements"]=int((a!=b).sum())
-                comparisons[first+"_vs_"+second]=row
+                comparison=first+"_vs_"+second
+                comparisons[comparison]=row
+                if export_paired_inputs:
+                    ids=np.flatnonzero(test)
+                    export_paired_input(directory/"private-footer-paired-inputs"/name/arm/comparison,
+                        [(events[i]["event"],str(events[i]["stratum"]),str(y),str(p),str(q))
+                         for i,y,p,q in zip(ids,targets[test],a,b)])
             results[name][arm]=comparisons
     out={"protocol":"MOUNTAIN_ZEBRA_FOOTER_PROTOCOL.md","selection_sha256":SELECTION,
          "preflight_sha256":prior["preflight_sha256"],"review_sha256":review["review_sha256"],
@@ -165,4 +171,5 @@ def evaluate(directory):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory",type=Path,required=True)
-    a=p.parse_args();evaluate(a.directory)
+    p.add_argument("--export-paired-inputs",action="store_true",help="Write explicit private local event truth and prediction CSVs")
+    a=p.parse_args();evaluate(a.directory,a.export_paired_inputs)

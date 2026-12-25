@@ -71,3 +71,33 @@ finder-audit render-metadata-report --run runs/paired --output runs/paired-en --
 
 Veja o [piloto real de Mountain Zebra](../experiments/MOUNTAIN_ZEBRA_PILOT_RESULTS.md)
 com exportação local opcional das previsões.
+
+## Diagnóstico opcional com peso igual por classe
+
+Acrescente `--class-support` ao mesmo comando. As métricas anteriores
+por evento e estrato são preservadas; o JSON e o HTML passam a incluir
+uma análise anônima por classe. A acurácia balanceada é a média simples
+da revocação das classes presentes na verdade do teste fixo, e não a
+acurácia com peso igual por estrato. A referência da classe majoritária
+é a quantidade de eventos da maior classe dividida pelo total, uma
+comparação descritiva, não um classificador treinado no teste.
+
+A tabela por classe mostra o suporte da verdade, as quantidades
+previstas pelos dois modelos, os acertos pareados e a revocação.
+Previsões fora das classes da verdade contam como erros e aparecem
+separadamente, sem incluir novas classes no denominador da acurácia
+balanceada. O diagnóstico mostra quantas classes foram previstas,
+quantas classes da verdade nunca foram previstas e a maior proporção
+de previsões. Quando o teste tem mais de uma classe e o modelo prevê
+apenas uma, há um aviso explícito, mesmo se a previsão estiver fora
+das classes da verdade. Com apenas uma classe verdadeira, o aviso
+não é aplicável. O limite é de 1.000 classes da verdade. Essas
+contagens são descritivas e não comprovam defeito ou significância.
+
+```sh
+finder-audit paired-event-predictions --metadata metadata.csv --first first.csv --second second.csv --class-support --output runs/paired-classes --report-locale pt-BR
+```
+
+Os números anônimos seguem a ordem dos rótulos exatos. Revise
+contagens pequenas antes de compartilhar; a ausência do aviso não
+comprova qualidade da classificação ou generalização.

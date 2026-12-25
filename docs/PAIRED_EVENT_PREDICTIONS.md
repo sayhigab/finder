@@ -70,3 +70,35 @@ finder-audit render-metadata-report --run runs/paired --output runs/paired-pt --
 
 See the [real Mountain Zebra matched-training pilot](../experiments/MOUNTAIN_ZEBRA_PILOT_RESULTS.md)
 and its explicit opt-in local prediction export.
+
+## Optional class-balanced diagnosis
+
+Add `--class-support` to the same command. This preserves every
+existing event/stratum metric and adds an anonymous class breakdown in
+JSON and HTML. Balanced accuracy is the unweighted mean of recall
+over the classes present in the fixed test truth, not equal-stratum
+accuracy. The majority-class baseline is the largest truth-class
+support divided by the total test events; it is a descriptive baseline,
+not a classifier trained on test data.
+
+The per-class table reports truth support, total predictions of that
+class, paired correctness and recall for both models. Predictions
+outside the test truth are counted as errors and reported separately;
+they do not create extra classes in the balanced-accuracy denominator.
+The overall diagnostics count distinct predicted classes, true classes
+never predicted, and the largest prediction share. A single predicted
+class on multi-class truth is explicitly flagged, including when that
+prediction is outside the truth vocabulary. With one true class, such
+a warning cannot establish multi-class collapse. At most 1,000 truth
+classes can be reported. This flag is descriptive, not a test of
+statistical significance. Legitimate task distributions or supplied
+label restrictions also affect these counts.
+
+```sh
+finder-audit paired-event-predictions --metadata metadata.csv --first first.csv --second second.csv --class-support --output runs/paired-classes
+```
+
+Class ordinals follow sorted exact input labels; no labels or per-event
+predictions are published. Anonymity of counts is not guaranteed:
+review small-cell aggregates before sharing. Do not interpret an
+absent flag as proof of good classification or generalization.

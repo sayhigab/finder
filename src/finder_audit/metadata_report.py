@@ -70,6 +70,7 @@ T = {
     "class_truth_count": ("Truth classes","Classes na verdade"),
     "class_majority_baseline": ("Majority-class baseline","Referência da classe majoritária"),
     "class_balanced_accuracy": ("Balanced accuracy","Acurácia balanceada"),
+    "class_balanced_difference": ("Balanced accuracy difference (pp)","Diferença de acurácia balanceada (p.p.)"),
     "class_distinct_predictions": ("Distinct predicted classes","Classes distintas previstas"),
     "class_unpredicted_truth_classes": ("Truth classes never predicted","Classes da verdade nunca previstas"),
     "class_outside_truth_events": ("Events predicted outside truth classes","Eventos previstos fora das classes da verdade"),
@@ -651,7 +652,7 @@ def render_metadata_report(report, command, locale="en"):
             body+=table(("indicator","count"),[
                 (t("class_truth_count"),n(c["truth_classes"])),
                 (t("class_majority_baseline"),n(c["majority_baseline_accuracy"],True)),
-                (t("paired_macro_difference"),signed_pp(c["balanced_accuracy_difference"]))])
+                (t("class_balanced_difference"),signed_pp(c["balanced_accuracy_difference"]))])
             rows=[]
             for label,key,percent in (
                 ("class_balanced_accuracy","balanced_accuracy",True),
