@@ -19,3 +19,25 @@ class DetectorGeometryTests(unittest.TestCase):
         for bad in ([2,0,.1,.1],[0,0,0,.1],[0,0,float("nan"),1]):
             with self.assertRaises(ValueError):
                 decode_box(0,bad)
+
+    def test_numeric_head_round_trip_and_reject_threshold(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Optional torch not installed")
+        from finder_audit.species_detector import Detector, network, SCHEMA, CHANNELS
+        from finder_audit.species_engine import BACKBONE_NAME, BACKBONE_SHA256
+        torch.manual_seed(42)
+        model=network()
+        payload={"schema":SCHEMA,"backbone":BACKBONE_NAME,"backbone_sha256":BACKBONE_SHA256,
+                 "grid":GRID,"status":"unvalidated_training_only","threshold":None,
+                 "mean":[0.]*CHANNELS,"scale":[1.]*CHANNELS,
+                 "weights":{k:v.detach().tolist() for k,v in model.state_dict().items()}}
+        actual=Detector(payload).propose(np.zeros((CHANNELS,GRID,GRID)))
+        self.assertTrue(0<=actual["score"]<=1)
+        b=actual["box_xyxy_normalized"]
+        self.assertTrue(0<=b[0]<b[2]<=1 and 0<=b[1]<b[3]<=1)
+        with self.assertRaises(ValueError):
+            Detector(dict(payload,threshold=.9))
+        with self.assertRaises(ValueError):
+            Detector(dict(payload,scale=[0.]*CHANNELS))
