@@ -100,3 +100,12 @@ Portuguese HTML were rendered from verified metadata. Removing a single
 prediction from the real export caused the audit to reject the input;
 it did not silently evaluate 177 events. Only source/aggregate digests
 and counts are committed here.
+
+## Secondary matched-border experiment
+
+[Results and protocol](MOUNTAIN_ZEBRA_FOOTER_RESULTS.md) compare
+test-only bottom and top 5% masks with unchanged training and the
+same 178 test events. Both raw RGB fits collapsed to the majority
+class under the bottom mask despite higher pooled accuracy; the
+frozen ResNet50 was less sensitive to either border. This is a
+descriptive intervention, not proof of camera-footer reliance.
