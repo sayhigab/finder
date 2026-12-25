@@ -61,6 +61,32 @@ def check_base(root):
                for stage in ("scan","visual","review"))
 
 
+def check_position_audit(root):
+    inputs=root/"position-inputs"
+    inputs.mkdir()
+    Image.new("RGB",(4,4),color="red").save(inputs/"red.png")
+    with (inputs/"manifest.csv").open("w",encoding="utf-8",newline="") as f:
+        csv.writer(f).writerows([["image","label","split","group","sequence"],
+                                ["red.png","a","test","private-group","private-event"]])
+    # Trusted local module in the current directory, exposed only via python -m.
+    (root/"position_smoke_predictor.py").write_text(
+        'def predict(im):\n    assert im.size == (8,8)\n    return ("a",.75,{"a":.75,"b":.25})\n',encoding="utf-8")
+    run(root,"position-audit","--manifest","position-inputs/manifest.csv",
+        "--predictor","position_smoke_predictor:predict","--canvas","8","8","--shift","2","2",
+        "--fill","127","--report-locale","pt-BR","--output","positions",console=False)
+    report=read(root/"positions/position_audit.json")
+    assert report["test_events"]==1 and report["inferences"]==6
+    assert report["metrics_by_scope"]["all_test"]["variants"]["right"]["prediction_change_rate"]==0
+    assert report["metrics_by_scope"]["test_new_groups"] is None
+    assert "Auditoria controlada de posição" in (root/"positions/report.html").read_text(encoding="utf-8")
+    assert "private-group" not in (root/"positions/position_audit.json").read_text(encoding="utf-8")
+    (inputs/"red.png").unlink()
+    (inputs/"manifest.csv").unlink()
+    (root/"position_smoke_predictor.py").unlink()
+    run(root,"render-metadata-report","--run","positions","--output","positions-en")
+    assert "Controlled position audit" in (root/"positions-en/report.html").read_text(encoding="utf-8")
+
+
 def check_sequence_calibration(root):
     # Base installation only: one full declared event per partition.
     inputs={
@@ -124,6 +150,7 @@ def main():
                 assert importlib.util.find_spec(module) is None, f"Unexpected optional dependency: {module}"
             check_base(root)
             check_sequence_calibration(root)
+            check_position_audit(root)
         else:
             check_demo(root)
     print(f"Installed Finder {version}: {args.mode} smoke passed ({sys.platform}, Python {sys.version.split()[0]})")
