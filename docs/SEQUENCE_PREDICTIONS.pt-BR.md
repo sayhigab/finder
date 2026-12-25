@@ -175,3 +175,42 @@ Se as previsões já estiverem agregadas por evento, use a
 A [verificação pareada de Karoo](../experiments/KAROO_PAIRED_SEQUENCE_RESULTS.md)
 reproduziu as exportações originais de 240 quadros, comparou 50 eventos
 de teste e rejeitou uma segunda exportação incompleta.
+
+### Diagnósticos opcionais das probabilidades por evento
+
+Acrescente `--calibration` a `sequence-scores` ou
+`paired-sequence-scores`. O relatório padrão permanece inalterado. Por exemplo,
+adicione a opção ao comando pareado acima juntamente com `--class-support`
+para obter os dois diagnósticos. Cada evento completo tem peso igual, não
+cada quadro. O diagnóstico pareado usa os mesmos eventos fixos de teste e a
+mesma ordem de classes nos dois modelos, com diferenças do segundo menos o
+primeiro.
+
+O objeto opcional `calibration` em cada escopo contém:
+
+- Confiança média da classe de maior probabilidade, acurácia por evento e a
+  diferença com sinal (confiança menos acurácia).
+- Escore de Brier multiclasse: média por evento da **soma** dos erros
+  quadráticos de todas as classes configuradas em relação ao rótulo verdadeiro
+  codificado como vetor unitário; intervalo de 0 a 2.
+- Média do negativo do logaritmo natural da probabilidade da classe verdadeira
+  por evento (perda logarítmica, menor é melhor). Se algum evento atribuir
+  probabilidade exatamente zero à classe verdadeira, o valor matemático é
+  infinito: o JSON usa `null` e informa quantos eventos têm probabilidade
+  zero, sem recorte ou exclusão silenciosa.
+- Erro de calibração esperado (ECE) da classe prevista e dez faixas de
+  confiança com largura fixa de 0,1. As faixas incluem o limite inferior e
+  excluem o superior, salvo a última, que inclui 1. Cada faixa informa número
+  de eventos, confiança média e acurácia; o ECE pondera as diferenças
+  absolutas por número de eventos. Faixas vazias não têm medidas.
+
+As probabilidades médias são normalizadas apenas para essas métricas, dentro
+da tolerância de soma já aceita. Empates exatos mantêm a ordem declarada de
+classes. Escopos vazios têm `calibration: null`; a diferença pareada de perda
+logarítmica é nula se alguma delas for infinita. Os resultados são descritivos:
+ECE pequeno não comprova calibração, independência nem ausência de atalhos.
+O tamanho da amostra, o agrupamento, a mistura de classes e as faixas fixas
+influenciam a interpretação; nenhum calibrador é ajustado no conjunto de teste.
+O relatório não exporta IDs nem probabilidades individuais. Revise contagens
+pequenas antes de compartilhar. O HTML apresenta os resultados em português do
+Brasil ou inglês.

@@ -166,3 +166,37 @@ For already pooled event predictions, use
 The [locked Karoo paired CLI verification](../experiments/KAROO_PAIRED_SEQUENCE_RESULTS.md)
 reproduced the original score exports for 240 frames, compared 50 test
 events and rejected an incomplete second export.
+
+### Optional event probability diagnostics
+
+Add `--calibration` to either `sequence-scores` or
+`paired-sequence-scores`. It leaves the default report unchanged. For example,
+append it to the paired command above together with `--class-support` if you
+want both diagnostics. Every complete event counts once, not every frame.
+The paired diagnostic uses the same fixed test events and class order on both
+sides and reports the second minus first differences.
+
+The optional `calibration` object in each scope includes:
+
+- Mean confidence of the highest-probability class, event accuracy and their
+  signed difference (confidence minus accuracy).
+- Multiclass Brier score: mean over events of the **sum** of squared errors
+  across all configured classes against the one-hot event label; range 0–2.
+- Mean negative natural logarithm of the true-class event probability (log
+  loss, lower is better). If any event has exactly zero true-class probability,
+  the mean is mathematically infinite: the JSON uses `null` plus the number of
+  zero-probability events, without clipping or silently excluding them.
+- Top-label expected calibration error (ECE) and ten confidence bins of fixed
+  width 0.1. Bins are lower-inclusive/upper-exclusive except the last, which
+  includes 1. Each bin reports event count, mean confidence and accuracy; ECE
+  weights absolute bin gaps by event count. Empty bins have null measurements.
+
+Mean-pooled probabilities are normalized only for these metrics, within the
+existing accepted sum tolerance. Exact top-score ties retain the declared
+class order. Empty scopes have `calibration: null`, and the paired loss
+difference is null if either log loss is infinite. All results are
+descriptive: a small ECE is not proof of a calibrated model, independence,
+or shortcut-free recognition. Sample size, grouping, mixture of classes and
+fixed bin choice matter; no recalibration is fitted on the test set. The report
+exports no event IDs or per-event probabilities. Inspect small aggregate counts
+before sharing. The HTML shows the same results in English or Brazilian Portuguese.
