@@ -1,0 +1,83 @@
+{
+  "eligible_events": {
+    "test/cuniculus paca": 96,
+    "test/dasypus novemcinctus": 22,
+    "test/eira barbara": 9,
+    "test/empty": 3707,
+    "test/leopardus pardalis": 48,
+    "test/nasua nasua": 14,
+    "test/procyon cancrivorus": 32,
+    "test/tapirus terrestris": 58,
+    "test/tayassu pecari": 189,
+    "train/cerdocyon thous": 99,
+    "train/cuniculus paca": 494,
+    "train/dasypus novemcinctus": 143,
+    "train/eira barbara": 112,
+    "train/empty": 30305,
+    "train/leopardus pardalis": 565,
+    "train/nasua nasua": 73,
+    "train/procyon cancrivorus": 80,
+    "train/puma concolor": 139,
+    "val/cuniculus paca": 73,
+    "val/dasyprocta punctata": 106,
+    "val/dasypus novemcinctus": 9,
+    "val/eira barbara": 6,
+    "val/empty": 4136,
+    "val/leopardus pardalis": 73,
+    "val/nasua nasua": 8,
+    "val/pecari tajacu": 52,
+    "val/procyon cancrivorus": 10
+  },
+  "location_counts": {
+    "test": 70,
+    "train": 177,
+    "val": 74
+  },
+  "matched_box_rows": 32563,
+  "overlap_previous_events": {
+    "test": 34,
+    "train": 41,
+    "val": 26
+  },
+  "reconstructed_previous_selection_sha256": "0cd1031523bb9e2ef014f45b36b114f61558a2b74a388dca2ea2631a6f95a594",
+  "seed": "finder-species-gate-v1",
+  "selected_counts": {
+    "test/cuniculus paca": 9,
+    "test/dasypus novemcinctus": 9,
+    "test/eira barbara": 9,
+    "test/empty": 40,
+    "test/leopardus pardalis": 9,
+    "test/nasua nasua": 9,
+    "test/procyon cancrivorus": 9,
+    "test/tapirus terrestris": 20,
+    "test/tayassu pecari": 20,
+    "train/cerdocyon thous": 20,
+    "train/cuniculus paca": 24,
+    "train/dasypus novemcinctus": 24,
+    "train/eira barbara": 24,
+    "train/empty": 48,
+    "train/leopardus pardalis": 24,
+    "train/nasua nasua": 24,
+    "train/procyon cancrivorus": 24,
+    "train/puma concolor": 24,
+    "val/cuniculus paca": 6,
+    "val/dasyprocta punctata": 20,
+    "val/dasypus novemcinctus": 6,
+    "val/eira barbara": 6,
+    "val/empty": 40,
+    "val/leopardus pardalis": 6,
+    "val/nasua nasua": 6,
+    "val/pecari tajacu": 20,
+    "val/procyon cancrivorus": 6
+  },
+  "selection_sha256": "d2ac01d243dce9d902d676b8568558d37f5026ea6c7d6021b44cb96e76b174e0",
+  "shortages": {
+    "train/cerdocyon thous": 4
+  },
+  "source_sha256": {
+    "boxes.zip": "59f5e0b7774ea35a2fd250fbdb05d493a7738602aa1450ccfbaa8d7f5147b382",
+    "full.zip": "bf5f1591fcb16c9fb7627e3cb6579fd791a9923a0ecee5d0e3d18097877a513d",
+    "species.csv": "a182fc01be825e4bd5b5166b5cc6f257fdc707638fd6cb89d46280785d904358",
+    "splits.json": "c5fda786e263ef536d338d70d9f1dade9e24998770dc97538de9eb008e825c8f"
+  }
+}

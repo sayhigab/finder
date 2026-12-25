@@ -100,13 +100,12 @@ def choose(rows, quota, cap):
     return selected
 
 
-def select(root):
+def eligible_rows(root, wanted, include_train_empty=False):
     if any(digest(root / key) != value for key, value in PINNED.items()):
         raise ValueError("Metadata hash mismatch")
     groups = group_map(json.loads((root / "splits.json").read_text()))
     boxdata = read_zip(root / "boxes.zip", "wcs_20220205_bboxes_with_classes.json")
     box_categories = {c["id"]: c["name"] for c in boxdata["categories"]}
-    wanted = set(KNOWN) | set(UNKNOWN["val"]) | set(UNKNOWN["test"])
     boxanns = defaultdict(list)
     for ann in boxdata["annotations"]:
         boxanns[ann["image_id"]].append(ann)
@@ -159,11 +158,21 @@ def select(root):
             if row == make_row(im, label, split, row["bbox"]):
                 eligible[(split, label)].append(row)
                 box_matched += 1
-        elif label == "empty" and split != "train":
+        elif label == "empty" and (split != "train" or include_train_empty):
             eligible[(split, label)].append(make_row(im, label, split, None))
     if set(class_labels) != full_seen:
         raise ValueError("Mismatch between full annotations and image IDs")
     del full, class_labels, full_seen
+    eligible = {key: [r for r in rows if
+                  evidence[r["sequence"]] | box_evidence.get(r["sequence"], set())
+                  == {(r["location"], r["label"])}]
+                for key, rows in eligible.items()}
+    return eligible, groups, box_matched
+
+
+def select(root):
+    wanted = set(KNOWN) | set(UNKNOWN["val"]) | set(UNKNOWN["test"])
+    eligible, groups, box_matched = eligible_rows(root, wanted)
     selected = []
     availability = {}
     shortages = []
@@ -172,9 +181,7 @@ def select(root):
         if split != "train":
             labels += [*UNKNOWN[split], "empty"]
         for label in labels:
-            rows = [r for r in eligible[(split, label)]
-                    if evidence[r["sequence"]] | box_evidence.get(r["sequence"], set())
-                    == {(r["location"], label)}]
+            rows = eligible.get((split, label), [])
             quota = ({"train": 40, "val": 6, "test": 9}[split] if label in KNOWN
                      else 20 if label == "empty" else 10)
             availability[f"{split}/{label}"] = len({r["sequence"] for r in rows})
