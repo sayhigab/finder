@@ -73,7 +73,8 @@ jobs:
             python: "3.12"
           - os: windows-latest
             python: "3.12"
-          - os: macos-latest
+          # Pin a supported ARM64 image; macos-latest was cancelled before startup.
+          - os: macos-15
             python: "3.12"
     steps:
       - uses: actions/checkout@v4
