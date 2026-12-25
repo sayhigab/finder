@@ -1,0 +1,148 @@
+{
+  "animal_label_counts": {
+    "test": {},
+    "val": {
+      "leopardus pardalis": 1
+    }
+  },
+  "automatic_identifications": 0,
+  "available_images": 69,
+  "by_split": {
+    "test": {
+      "n_pairs": 0,
+      "status": "no_eligible_pairs"
+    },
+    "val": {
+      "always_animal": {
+        "animal_recall": 1,
+        "empty_false_positive_rate": 1
+      },
+      "always_empty": {
+        "animal_recall": 0,
+        "empty_false_positive_rate": 0
+      },
+      "cutoffs": {
+        "0.5": {
+          "animal_recall": 1.0,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.95,
+          "true_positive": 1
+        },
+        "0.8": {
+          "animal_recall": 1.0,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.95,
+          "true_positive": 1
+        },
+        "0.9": {
+          "animal_recall": 1.0,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.95,
+          "true_positive": 1
+        },
+        "0.95": {
+          "animal_recall": 1.0,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.95,
+          "true_positive": 1
+        }
+      },
+      "n_pairs": 1,
+      "paired_ranking_accuracy": 1.0,
+      "paired_ranking_correct": 1,
+      "status": "exploratory",
+      "ties": 0
+    }
+  },
+  "candidate_union": 834,
+  "dhash_candidates": 28,
+  "elapsed_seconds": 0.191330435999987,
+  "exact_cross_groups": {
+    "file_sha256": 0,
+    "pixel_sha256": 0
+  },
+  "excluded_endpoints": 57,
+  "geometry_candidates": 829,
+  "head_sha256": "fca3759491b2e29f1f5c829a092b9de200ba88f5fda691f12787afa3f83c3885",
+  "low_chroma_strata": {
+    "test": {
+      "matched": {
+        "n_pairs": 0,
+        "status": "no_eligible_pairs"
+      },
+      "mismatched": {
+        "n_pairs": 0,
+        "status": "no_eligible_pairs"
+      }
+    },
+    "val": {
+      "matched": {
+        "always_animal": {
+          "animal_recall": 1,
+          "empty_false_positive_rate": 1
+        },
+        "always_empty": {
+          "animal_recall": 0,
+          "empty_false_positive_rate": 0
+        },
+        "cutoffs": {
+          "0.5": {
+            "animal_recall": 1.0,
+            "empty_false_positive_rate": 0.0,
+            "false_positive": 0,
+            "fp_one_sided_95_upper": 0.95,
+            "true_positive": 1
+          },
+          "0.8": {
+            "animal_recall": 1.0,
+            "empty_false_positive_rate": 0.0,
+            "false_positive": 0,
+            "fp_one_sided_95_upper": 0.95,
+            "true_positive": 1
+          },
+          "0.9": {
+            "animal_recall": 1.0,
+            "empty_false_positive_rate": 0.0,
+            "false_positive": 0,
+            "fp_one_sided_95_upper": 0.95,
+            "true_positive": 1
+          },
+          "0.95": {
+            "animal_recall": 1.0,
+            "empty_false_positive_rate": 0.0,
+            "false_positive": 0,
+            "fp_one_sided_95_upper": 0.95,
+            "true_positive": 1
+          }
+        },
+        "n_pairs": 1,
+        "paired_ranking_accuracy": 1.0,
+        "paired_ranking_correct": 1,
+        "status": "exploratory",
+        "ties": 0
+      },
+      "mismatched": {
+        "n_pairs": 0,
+        "status": "no_eligible_pairs"
+      }
+    }
+  },
+  "reconstructed_training_pairs": 22,
+  "retained_complete_pairs": 1,
+  "review_counts": {
+    "unavailable": 1,
+    "unclear_or_obscured": 18,
+    "visible_annotated_animal_no_person": 25,
+    "visible_empty_no_person": 26
+  },
+  "review_sha256": "e2409942f7c6f2ee7f2fd9d5d85b8cc6649be4839c9e1858d37af3cd289c1dec",
+  "reviewed_complete_pairs": 17,
+  "screen_cross_pairs": 4184,
+  "screen_sha256": "2b89559485d2b8ba2d8d23bc9f74dc8c6b1094ddbe4a2821e892c175a2893183",
+  "selection_sha256": "69a126a4ddabe48d001649ac11b8026635f3a8d6f72ca7d1ef86ebd48ae2b3a7",
+  "threshold": null
+}
