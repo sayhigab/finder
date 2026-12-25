@@ -1,0 +1,60 @@
+{
+  "automatic_identifications": 0,
+  "cross_split_screen_complete": false,
+  "feature_and_fit_seconds": 14.926596224999912,
+  "gate_bytes": 59559,
+  "gate_sha256": "abb64aff440e0124baf09d505b37f381f50e3be2a0dc2c0fb13dad96b1e24e5d",
+  "review_decisions": {
+    "possible_label_mismatch": 4,
+    "unclear_or_obscured": 54,
+    "visible_annotated_animal_no_person": 136,
+    "visible_empty_no_person": 42
+  },
+  "review_sha256": "83e611b9cc17fd8b04fcb59bed311e57195cd6123f1e20fad80d7abd52660940",
+  "reviewed_training_images": 236,
+  "runtime": {
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "selection_sha256": "d2ac01d243dce9d902d676b8568558d37f5026ea6c7d6021b44cb96e76b174e0",
+  "serialization_max_abs_error": 4.280510945697813e-09,
+  "status": "training_only_full_acquisition_blocked",
+  "test_images_used_for_fit": 0,
+  "test_predictions": 0,
+  "threshold": null,
+  "train_indices_sha256": "ee70e954280e7a537c0494a03be5d99c2a8b47c87148fb51f080ddb7b5a99c36",
+  "training_images": 178,
+  "training_support": {
+    "groups": {
+      "empty": {
+        "locations": 33,
+        "n": 42
+      },
+      "known": {
+        "locations": 85,
+        "n": 100
+      },
+      "other": {
+        "locations": 29,
+        "n": 36
+      }
+    },
+    "labels": {
+      "cerdocyon thous": 15,
+      "cuniculus paca": 15,
+      "dasypus novemcinctus": 18,
+      "eira barbara": 20,
+      "empty": 42,
+      "leopardus pardalis": 17,
+      "nasua nasua": 16,
+      "procyon cancrivorus": 14,
+      "puma concolor": 21
+    },
+    "passes": true
+  },
+  "validation_images_used_for_fit": 0,
+  "validation_predictions": 0,
+  "within_train_exact_duplicate_rows_excluded": 0
+}
