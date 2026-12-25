@@ -48,6 +48,8 @@ for supported behavior and limits.
 - [SWG reviewed import compatibility check](experiments/SWG_IMPORT_RESULTS.md): 12 fixed real source photos, eight unsupported MPO files, two ambiguous JPEGs excluded, two original JPEGs successfully imported and independently checked. No model benchmark.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
+- [Karoo fixed-position model comparison](experiments/KAROO_RESNET_POSITION_RESULTS.md): paired 150-frame/50-event diagnostic; frozen ResNet50 pipeline accuracy 74% centered vs 68% right/up, despite intact composition. Raw baseline exactly reproduced; subsequent center cropping confounds interpretation. Reused cohort, not independent validation.
+
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.
 - Extend overlay validation to mixed layouts, crop/rotation and independent adjudicated pairs, including loss of legitimate region evidence. Evaluate copy-specific representations and manual negative pairs without tuning held-out cohorts. Evaluate camera-trap near-duplicates with reviewed pairs; explore optional FiftyOne visualization and independent validation of Camtrap DP image bindings and optional explicit verified-primary-frame MPO compatibility for CCT. CCT single-frame import now has a small real-media check on the existing SWG cohort.
