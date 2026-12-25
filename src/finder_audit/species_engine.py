@@ -79,10 +79,10 @@ def load_head(path):
     return SpeciesHead(json.loads(path.read_text(encoding="utf-8")))
 
 
-def encoder(checkpoint):
+def load_backbone(checkpoint):
     """No downloads or executable third-party imports from the model artifact."""
     import torch
-    from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights
+    from torchvision.models import mobilenet_v3_small
     if not 0 < checkpoint.stat().st_size < 32 * 1024 * 1024:
         raise ValueError("Invalid backbone size")
     if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != BACKBONE_SHA256:
@@ -91,17 +91,31 @@ def encoder(checkpoint):
     model = mobilenet_v3_small(weights=None)
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     model.eval()
+    return model
+
+
+def open_rgb(path):
+    with Image.open(path) as im:
+        if im.width * im.height > MAX_IMAGE_PIXELS:
+            raise ValueError("Image too large")
+        return im.convert("RGB")
+
+
+def pooled_encoder(model):
+    import torch
+    from torchvision.models import MobileNet_V3_Small_Weights
     transform = MobileNet_V3_Small_Weights.IMAGENET1K_V1.transforms()
 
-    def feature(path):
-        with Image.open(path) as im:
-            if im.width * im.height > MAX_IMAGE_PIXELS:
-                raise ValueError("Image too large")
-            rgb = im.convert("RGB")
+    def feature(rgb):
         with torch.inference_mode():
             x = transform(rgb).unsqueeze(0)
             return model.avgpool(model.features(x)).flatten().cpu().numpy()
     return feature
+
+
+def encoder(checkpoint):
+    feature = pooled_encoder(load_backbone(checkpoint))
+    return lambda path: feature(open_rgb(path))
 
 
 def main():
