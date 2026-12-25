@@ -1,4 +1,4 @@
-"""Execute only the fixed raw-pixel Karoo position protocol; publish aggregates."""
+"""Execute the fixed raw-pixel or frozen-ResNet50 Karoo position protocol."""
 import argparse
 import csv
 import hashlib
@@ -10,15 +10,41 @@ import numpy as np
 from PIL import Image, __version__ as pillow_version
 import sklearn
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from evaluate_locked import raw_feature
+from evaluate_swg import frozen_feature
 from karoo_event_materialize import locked, local_path, SELECTION
 from finder_audit.position_audit import audit_position, load_position_manifest, DIRECTIONS
 from finder_audit.provenance import stable_digest, ordered_image_digest
 
 
-def evaluate(directory, output):
+def verify_original_baseline(model, original, labels, events, published, model_name):
+    previous_accuracy = {}
+    for name in ("train", "seen_test", "heldout_test"):
+        mask = np.array([e["split"] == name for e in events])
+        predicted = model.classes_[original[mask].argmax(axis=1)]
+        accuracy = float(np.mean(predicted == labels[mask]))
+        expected = published["models"][model_name][name]["alternative_mean_frame_probabilities"]
+        np.testing.assert_allclose(accuracy, expected["event_accuracy"], rtol=0, atol=1e-12)
+        if model_name == "resnet50_frozen":
+            matrix = np.zeros((2, 2), dtype=int)
+            for row in expected["confusion_cells"]:
+                matrix[row["actual_index"], row["predicted_index"]] = row["events"]
+            actual = np.array([[np.sum((labels[mask] == a) & (predicted == b))
+                                for b in model.classes_] for a in model.classes_])
+            np.testing.assert_array_equal(actual, matrix)
+        previous_accuracy[name] = accuracy
+    return previous_accuracy
+
+
+def evaluate(directory, output, model_name="raw_pixels"):
+    if model_name not in ("raw_pixels", "resnet50_frozen"):
+        raise ValueError("Choose a preregistered model")
+    if output.exists():
+        raise FileExistsError("Choose a new aggregate output path")
     events = locked(directory)
     published = json.loads(Path(__file__).with_name("KAROO_EVENT_METRICS.json").read_text())
     preflight = json.loads((directory / "preflight.json").read_text())
@@ -35,32 +61,41 @@ def evaluate(directory, output):
                 raise ValueError("Image bytes differ from previous review")
     train = np.array([event["split"] == "train" for event in events])
     labels = np.array([event["label"] for event in events])
-    # Same original (unpadded) features and fit as the existing raw-pixel model.
+    # Both model branches reuse the original (unpadded) feature extractor and fit.
+    if model_name == "resnet50_frozen":
+        versions = {"python": platform.python_version(), "numpy": np.__version__,
+                    "pillow": pillow_version, "sklearn": sklearn.__version__}
+        if versions != published["versions"]:
+            raise ValueError("Feature extraction or classifier runtime differs from reference")
+        extract, model_meta = frozen_feature(model_name, directory / "weights")
+        if model_meta != published["model"]:
+            raise ValueError("Frozen model artifact or runtime differs from locked reference")
+    else:
+        extract, model_meta = raw_feature, None
     features = []
     for i in range(len(events)):
         blocks = []
         for j in range(3):
             with Image.open(local_path(directory, i, j)) as im:
-                blocks.append(raw_feature(im.convert("RGB")))
+                blocks.append(extract(im.convert("RGB")))
         features.append(np.stack(blocks))
+        if model_name == "resnet50_frozen" and (i+1)%20==0:
+            print("Original ResNet50 features", i+1, "of 80 events", flush=True)
     features = np.asarray(features, dtype=np.float64)
-    model = LogisticRegression(C=1, max_iter=1000, random_state=42)
+    if not np.isfinite(features).all():
+        raise ValueError("Nonfinite feature")
+    estimator = LogisticRegression(C=1, max_iter=1000, random_state=42)
+    model = make_pipeline(StandardScaler(), estimator) if model_name == "resnet50_frozen" else estimator
     with threadpool_limits(limits=2):
         model.fit(features.mean(axis=1)[train], labels[train])
-    if model.n_iter_.max() >= 1000 or tuple(model.classes_) != ("gemsbokoryx","kudu"):
+    if estimator.n_iter_.max() >= 1000 or tuple(model.classes_) != ("gemsbokoryx","kudu"):
         raise ValueError("Fit/label order differs")
     test = ~train
     # Verify old aggregate baseline (original inputs, mean frame probabilities),
     # not used as the reference for the new position comparison.
     original = model.predict_proba(features.reshape(-1, features.shape[-1])).reshape(80,3,2).mean(axis=1)
-    previous_accuracy = {}
-    for name in ("train","seen_test","heldout_test"):
-        mask = np.array([e["split"] == name for e in events])
-        accuracy = float(np.mean(model.classes_[original[mask].argmax(axis=1)] == labels[mask]))
-        expected = published["models"]["raw_pixels"][name]["alternative_mean_frame_probabilities"]["event_accuracy"]
-        np.testing.assert_allclose(accuracy, expected, rtol=0, atol=1e-12)
-        previous_accuracy[name] = accuracy
-    manifest = directory / "position-manifest.csv"
+    previous_accuracy = verify_original_baseline(model, original, labels, events, published, model_name)
+    manifest = directory / ("position-manifest.csv" if model_name == "raw_pixels" else "resnet-position-manifest.csv")
     with manifest.open("x",encoding="utf-8",newline="") as f:
         writer=csv.writer(f)
         writer.writerow(("image","label","split","group","sequence"))
@@ -76,7 +111,7 @@ def evaluate(directory, output):
     def predict(im):
         # Full fixed probability vector; store only in local process memory
         # for independent aggregate verification below.
-        probs=model.predict_proba(raw_feature(im).astype(np.float64)[None])[0]
+        probs=model.predict_proba(extract(im).astype(np.float64)[None])[0]
         predictions.append(probs)
         index=int(probs.argmax())
         if len(predictions)%180==0:
@@ -117,6 +152,13 @@ def evaluate(directory, output):
             "versions":{"python":platform.python_version(),"numpy":np.__version__,"pillow":pillow_version,
                         "sklearn":sklearn.__version__},
             "independent_numpy_reference_agrees":True,"position_audit":result}
+    if model_name == "resnet50_frozen":
+        report.pop("prior_raw_event_accuracy_reproduced")
+        report["prior_resnet50_event_accuracy_reproduced"] = previous_accuracy
+        report["prior_resnet50_confusion_counts_reproduced"] = True
+        report["model"] = "resnet50_frozen_standardized_logistic_regression_original_train_events"
+        report["model_provenance"] = model_meta
+        report["preprocessing"] = "Original IMAGENET1K_V2 resize shorter side 232, center crop 224, normalize; may clip content after composition"
     with output.open("x",encoding="utf-8") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")
@@ -127,5 +169,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
+    parser.add_argument("--model",choices=("raw_pixels","resnet50_frozen"),default="raw_pixels")
     args=parser.parse_args()
-    evaluate(args.directory,args.output)
+    evaluate(args.directory,args.output,args.model)
