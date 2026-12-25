@@ -32,3 +32,14 @@ No Linux/macOS, use `.venv/bin/python` e caminhos com barras normais. A execuç�
 O JSON retorna até três candidatos dentre seis rótulos de origem (paca, tatu-galinha, irara, jaguatirica, quati e mão-pelada). A lista de candidatos é uma demonstração de ranking fechado; não representa a probabilidade de que aquela espécie esteja na foto. O campo `scientific_name` fica nulo e `status` é `abstain` enquanto o modelo não for validado. Não remova esse bloqueio por conta própria. Os dados de treino são armadilhas fotográficas neotropicais WCS, não fotos brasileiras verificadas.
 
 [Protocolo](../experiments/SPECIES_ENGINE_TRAINING_ONLY_PROTOCOL.md) · [Resultados de engenharia](../experiments/SPECIES_ENGINE_TRAINING_ONLY_METRICS.json) · [Limitações e próxima etapa](../experiments/SPECIES_ENGINE_PILOT_STATUS.md).
+
+## Primeiro teste com fotos de outra coleção
+
+O modelo foi avaliado separadamente em uma seleção de armadilhas fotográficas
+da Colômbia, sem retreinamento: entre 33 fotos revisadas de quatro espécies
+conhecidas, a primeira opção estava correta em 20 (60,6%) e a espécie correta
+apareceu entre as três primeiras em 29 (87,9%). A jaguatirica foi a classe mais
+difícil (2/9 no primeiro lugar). O modelo também gerou pontuações altas em
+animais fora das seis classes e em imagens vazias. Por isso continua sem
+emitir identificação automática. A amostra é pequena e não foi coletada
+no Brasil. [Resultados completos](../experiments/SPECIES_ENGINE_EXTERNAL_RESULTS.md).

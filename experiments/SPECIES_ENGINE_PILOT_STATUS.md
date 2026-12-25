@@ -36,7 +36,7 @@ The training command additionally needs a complete, bound private review and the
 | tayra | 25 | 10 | 11 |
 | ocelot | 13 | 12 | 9 |
 
-These are metadata ceilings, not reviewed animal photographs. The source labels armadillos at an unknown taxon level and has no confirmed crab-eating raccoon category, so it cannot supply a full six-target benchmark. Consider it for an independently preregistered external challenge or a bounded extra validation cohort, after verifying corresponding scientific taxonomy. Do not use its image labels as boxes. The first WCS cohort has no fitted model; any revised protocol must be locked before inference.
+These are metadata ceilings, not reviewed animal photographs. The source labels armadillos at an unknown taxon level and has no confirmed crab-eating raccoon category, so it cannot supply a full six-target benchmark. Consider it for an independently preregistered external challenge or a bounded extra validation cohort, after verifying corresponding scientific taxonomy. Do not use its image labels as boxes. The original WCS independent calibration remained blocked; the separate training-only head is frozen and any new protocol must be locked before inference.
 
 The TropiCam-AI archive includes Brazilian camera-trap imagery but lists CC BY-NC 1.0, and the current iNaturalist platform terms prohibit commercial AI training. Neither source is automatically cleared for a generally reusable Finder model; avoid ingesting them until the intended downstream licensing is resolved. No photographs from either source were accessed.
 
@@ -53,3 +53,15 @@ See [model artifact](SPECIES_ENGINE_TRAINING_ONLY_HEAD.json), [aggregate trainin
 The preregistered [top/bottom 12% diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC_PROTOCOL.md) completed every cross-split pair. The 1,076 unmasked SIFT candidates dropped to zero with the exclusions; none survived and no new candidates appeared. But 87 of 370 annotated animal boxes intersected these regions. This is evidence that raster borders strongly influence the geometry search, not that all candidates were false positives. Do not automatically accept masked-away candidates or remove animal evidence; the dHash queue is unchanged. [Aggregate diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC.json).
 
 An independent repeat of the same training-only command in a fresh output directory produced a byte-identical numeric head with the same SHA-256. This is implementation reproducibility on this environment, not replication across hardware or a species accuracy estimate.
+
+## First external ranking challenge
+
+The frozen training-only head has now completed a separate four-overlapping-species
+Orinoquía ranking evaluation. On 33 reviewed known animals it ranked 20/33
+(60.6%) first and 29/33 (87.9%) in the top three. It also assigned very high
+closed-set scores to unknown animals and empty photos; it remains abstaining.
+The original six-species WCS calibration gate is still blocked. The external
+results do not establish automatic identification or Brazil performance.
+
+[External protocol](SPECIES_ENGINE_EXTERNAL_PROTOCOL.md) ·
+[Results and limitations](SPECIES_ENGINE_EXTERNAL_RESULTS.md).
