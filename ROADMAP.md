@@ -49,6 +49,7 @@ for supported behavior and limits.
 - iWildCam metadata audit has a synthetic schema test, not full real-dataset validation.
 
 - [Karoo fixed-position model comparison](experiments/KAROO_RESNET_POSITION_RESULTS.md): paired 150-frame/50-event diagnostic; frozen ResNet50 pipeline accuracy 74% centered vs 68% right/up, despite intact composition. Raw baseline exactly reproduced; subsequent center cropping confounds interpretation. Reused cohort, not independent validation.
+- [Karoo whole-frame position follow-up](experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md): same frozen weights and fixed cropped-feature head, no downstream center crop; unseen-camera centered accuracy 65% vs 52.5% shifted up/down. Unpadded accuracy also declined; altered preprocessing is out of distribution for the fitted head. Descriptive intervention on reused cohort, not an independent trained comparison.
 
 ## Next
 - Validate real-world event annotations and uncertainty on independent data without tuning the locked Caltech or SWG cohorts.

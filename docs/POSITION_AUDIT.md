@@ -27,3 +27,5 @@ A centered padded image is the reference, not the unpadded original. Padding edg
 ## Worked example
 
 The [Karoo comparison](../experiments/KAROO_RESNET_POSITION_RESULTS.md) applies these controls to a raw-pixel classifier and a frozen ResNet50 pipeline. On the same 50 events, ResNet50's accuracy fell from 74% to 68% for right and up shifts, even though composition preserved every source pixel. Its subsequent center crop is an important confound; the comparison describes the two complete pipelines, not intrinsic architectural invariance.
+
+The [whole-frame follow-up](../experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md) removed the center crop while preserving the frozen weights and original fitted head. Sensitivity remained: whole-frame accuracy on unseen cameras fell from 65% at center to 52.5% shifted up or down. Unpadded accuracy also declined with the alternate preprocessing. This fixed-head intervention changes the model input distribution and field of view; it is not an independently trained whole-frame model or a causal estimate of cropping.

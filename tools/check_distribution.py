@@ -42,7 +42,10 @@ def check_archives(directory):
                   "experiments/KAROO_CALIBRATION_VERIFICATION.json","tests/test_position_audit.py",
                   "docs/POSITION_AUDIT.pt-BR.md","experiments/KAROO_POSITION_PROTOCOL.md",
                   "experiments/KAROO_RESNET_POSITION_PROTOCOL.md","experiments/KAROO_RESNET_POSITION_METRICS.json",
-                  "experiments/KAROO_RESNET_POSITION_RESULTS.md","tests/test_karoo_position_experiment.py"}
+                  "experiments/KAROO_RESNET_POSITION_RESULTS.md","tests/test_karoo_position_experiment.py",
+                  "experiments/KAROO_RESNET_FULL_FRAME_PROTOCOL.md",
+                  "experiments/KAROO_RESNET_FULL_FRAME_METRICS.json",
+                  "experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")
         for name in paths:

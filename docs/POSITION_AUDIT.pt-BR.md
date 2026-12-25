@@ -27,3 +27,5 @@ A referência é a imagem centralizada com borda, e não a imagem original sem b
 ## Exemplo com dados reais
 
 A [comparação de Karoo](../experiments/KAROO_RESNET_POSITION_RESULTS.md) aplica esses controles a um classificador de pixels brutos e outro com ResNet50 congelada. Nos mesmos 50 eventos, a acurácia da ResNet50 caiu de 74% para 68% nos deslocamentos para a direita e para cima, embora a composição tenha preservado todos os pixels da imagem. O recorte central posterior pode influenciar o resultado: a comparação descreve os dois fluxos completos, não a invariância intrínseca das arquiteturas.
+
+O [experimento complementar sem recorte](../experiments/KAROO_RESNET_FULL_FRAME_RESULTS.md) removeu o recorte central, mantendo os pesos congelados e o classificador já ajustado. A sensibilidade persistiu: nas câmeras inéditas, a acurácia caiu de 65% no centro para 52,5% com deslocamento para cima ou para baixo. A acurácia sem a borda artificial também caiu ao mudar o pré-processamento. Como essa intervenção altera o campo de visão e a distribuição de entrada do classificador, não equivale a treinar um modelo sem recorte nem estima um efeito causal do recorte.
