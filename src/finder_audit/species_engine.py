@@ -111,6 +111,7 @@ def main():
     parser.add_argument("--image", type=Path, required=True)
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--gate", type=Path, help="Optional experimental presence/scope head")
+    parser.add_argument("--presence", type=Path, help="Optional experimental camera-matched animal/empty head")
     args = parser.parse_args()
     head = load_head(args.head)
     feature = encoder(args.backbone)(args.image)
@@ -121,6 +122,11 @@ def main():
         # The gate has never received independent release validation.
         result.update(status="abstain", scientific_name=None,
                       score_note="Experimental presence/scope gate; always abstains.")
+    if args.presence is not None:
+        from finder_audit.species_gate import load_presence
+        result["presence"] = load_presence(args.presence).describe(feature)
+        result.update(status="abstain", scientific_name=None,
+                      score_note="Experimental animal/empty presence head; always abstains.")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
