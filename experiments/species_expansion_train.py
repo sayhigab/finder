@@ -176,6 +176,7 @@ def run(a):
                 "supplemental_selection_sha256":MATCH_PIN,"supplemental_review_sha256":MATCH_REVIEW_SHA,
                 "prior_review_sha256":digest(a.gate_media/"private-train-review.json"),
                 "train_subset_sha256":hashlib.sha256(json.dumps([h for _,_,h in entries],sort_keys=True).encode()).hexdigest()}
+    rank_subset_sha256=hashlib.sha256(json.dumps([entries[i][2] for i in known],sort_keys=True).encode()).hexdigest()
     boxes=[None if r["bbox"] is None else normalized_box(r["bbox"],r["width"],r["height"]) for r,_,_ in entries]
     result={"status":"training_only_mandatory_abstention","original_reviewed_animals":len(original),
             "expansion_reviewed_rows":len(new),"supplemental_reviewed_rows":len(supplemental),
@@ -183,7 +184,7 @@ def run(a):
             "fit_rows":len(entries),"known_class_counts":dict(counts),"animal_locations":len(animal_loc),
             "matched_blank_locations":len(blank_locations),"in_sample_only":True,
             "validation_predictions":0,"test_predictions":0,"automatic_identifications":0,
-            "threshold":None,**provenance}
+            "threshold":None,"rank_train_subset_sha256":rank_subset_sha256,**provenance}
     start=time.perf_counter()
     model=load_backbone(a.backbone)
     pool=pooled_encoder(model)
@@ -197,7 +198,9 @@ def run(a):
             crops.append(pool(pixel_crop(rgb,boxes[i])))
         fp,full_head,ferr=fit_rank(full,labels,known)
         cp,crop_head,cerr=fit_rank(crops,labels,known)
-        fp.update(provenance); cp.update(provenance)
+        rank_provenance={**provenance,"fit_cohort_sha256":provenance["train_subset_sha256"],
+                         "train_subset_sha256":rank_subset_sha256}
+        fp.update(rank_provenance); cp.update(rank_provenance)
         result.update(in_sample_full=ranking_metrics(full_head,full,labels),
                       in_sample_oracle_crop=ranking_metrics(crop_head,crops,labels),
                       rank_serialization_max_abs_errors=[ferr,cerr])

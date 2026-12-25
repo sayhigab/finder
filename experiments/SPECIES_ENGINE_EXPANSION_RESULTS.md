@@ -55,7 +55,9 @@ despite a low detection score.
 
 The CPU fit completed in approximately 43 seconds, and an independent
 repeat in approximately 46 seconds reproduced numerically identical
-artifacts before the provenance correction. See the machine-readable
+artifacts. A third run (approximately 46 seconds) recorded distinct exact
+digests for the full training cohort and the ranking-only subset; all
+numeric weights were unchanged. See the machine-readable
 [metrics](SPECIES_ENGINE_EXPANSION_METRICS.json). No validation/test images
 were used in fitting or predictions. The previous external Costa Rica failure
 is not erased by these results.
