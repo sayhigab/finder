@@ -46,9 +46,9 @@ no Brasil. [Resultados completos](../experiments/SPECIES_ENGINE_EXTERNAL_RESULTS
 
 ## Experimental: verificar se existe um animal na imagem
 
-Agora existe um segundo classificador próprio, treinada com 22 pares de
+Agora existe um segundo classificador próprio, treinado com 22 pares de
 imagens vazias/com animal, cada par de uma mesma localização de câmera.
-Ela não precisa de recorte feito à mão. Para testar com a foto anterior,
+Ele não precisa de recorte feito à mão. Para testar com a foto anterior,
 acrescente `--presence`:
 
 ```powershell
@@ -56,14 +56,19 @@ acrescente `--presence`:
 ```
 
 O campo `presence` inclui pontuações experimentais `animal` e `empty`.
-Não use essas pontuações como certeza de que há um animal. O teste em
-câmeras independentes ficou para a próxima etapa; a amostra de treino é
-pequena, e identificar uma espécie desconhecida continua um problema
-distinto. Por isso a opção não libera nenhuma identificação automática.
+Não use essas pontuações como certeza de que há um animal. Em uma coleção externa (Island Conservation), ele ordenou a foto
+com animal acima da foto vazia em 14 de 17 pares de câmeras (82,4%).
+No corte exploratório de 0,90, detectou 12 dos 17 animais e não aceitou
+nenhuma das 17 imagens vazias. O limite superior unilateral de 95% para
+a taxa de falsos positivos ainda é 16,2%, sob hipótese simplificadora
+de independência das câmeras. Isso não valida um limiar nem a identificação
+de espécies; cinco animais passaram despercebidos. A amostra de treino e
+a amostra de teste são pequenas. Identificar uma espécie desconhecida
+continua um problema distinto. Por isso a opção não libera nenhuma identificação automática.
 O primeiro gate de três grupos, com 178 imagens, foi preservado para
 comparação científica, mas não é recomendado como filtro de produção:
 as imagens vazias vinham de câmeras diferentes das imagens de animais.
 
-[Resultados e limitações dos dois novos artefatos](../experiments/SPECIES_ENGINE_GATE_RESULTS.md).
+[Resultados e limitações dos artefatos](../experiments/SPECIES_ENGINE_GATE_RESULTS.md) · [Teste externo de presença](../experiments/SPECIES_ENGINE_PRESENCE_ISLAND_RESULTS.md) · [Limitação do teste WCS](../experiments/SPECIES_ENGINE_PRESENCE_HELDOUT_RESULTS.md).
 O rótulo histórico `Dasypus novemcinctus` também precisa passar por revisão
 taxonômica antes de ser apresentado como espécie moderna confirmada.
