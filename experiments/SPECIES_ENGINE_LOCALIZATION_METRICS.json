@@ -1,0 +1,158 @@
+{
+  "automatic_identifications": 0,
+  "center_cell_correct": 136,
+  "crop-head_bytes": 96473,
+  "crop-head_sha256": "dd9d1f192ffba1ea625c6ec589d5bd1c203722955d21f874ad449371b0bbd3dc",
+  "feature_and_fit_seconds": 12.518007355000009,
+  "full-head_bytes": 96134,
+  "full-head_sha256": "039e0a72ab3632f3399ef16c977981246ea66d0aed7de7f3100fa21e136b1cc6",
+  "in_sample_full": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 15,
+        "top1": 15,
+        "top3": 15
+      },
+      "dasypus novemcinctus": {
+        "n": 18,
+        "top1": 18,
+        "top3": 18
+      },
+      "eira barbara": {
+        "n": 20,
+        "top1": 20,
+        "top3": 20
+      },
+      "leopardus pardalis": {
+        "n": 17,
+        "top1": 17,
+        "top3": 17
+      },
+      "nasua nasua": {
+        "n": 16,
+        "top1": 16,
+        "top3": 16
+      },
+      "procyon cancrivorus": {
+        "n": 14,
+        "top1": 14,
+        "top3": 14
+      }
+    },
+    "n": 100,
+    "top1": 100,
+    "top3": 100
+  },
+  "in_sample_learned_crop": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 15,
+        "top1": 15,
+        "top3": 15
+      },
+      "dasypus novemcinctus": {
+        "n": 18,
+        "top1": 18,
+        "top3": 18
+      },
+      "eira barbara": {
+        "n": 20,
+        "top1": 20,
+        "top3": 20
+      },
+      "leopardus pardalis": {
+        "n": 17,
+        "top1": 17,
+        "top3": 17
+      },
+      "nasua nasua": {
+        "n": 16,
+        "top1": 16,
+        "top3": 16
+      },
+      "procyon cancrivorus": {
+        "n": 14,
+        "top1": 14,
+        "top3": 14
+      }
+    },
+    "n": 100,
+    "top1": 100,
+    "top3": 100
+  },
+  "in_sample_only": true,
+  "in_sample_oracle_crop": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 15,
+        "top1": 15,
+        "top3": 15
+      },
+      "dasypus novemcinctus": {
+        "n": 18,
+        "top1": 18,
+        "top3": 18
+      },
+      "eira barbara": {
+        "n": 20,
+        "top1": 20,
+        "top3": 20
+      },
+      "leopardus pardalis": {
+        "n": 17,
+        "top1": 17,
+        "top3": 17
+      },
+      "nasua nasua": {
+        "n": 16,
+        "top1": 16,
+        "top3": 16
+      },
+      "procyon cancrivorus": {
+        "n": 14,
+        "top1": 14,
+        "top3": 14
+      }
+    },
+    "n": 100,
+    "top1": 100,
+    "top3": 100
+  },
+  "iou_gte_half": 136,
+  "iou_mean": 0.9880314875410566,
+  "localizer_bytes": 105433,
+  "localizer_negative_cells": 6528,
+  "localizer_positive_cells": 136,
+  "localizer_sha256": "c653ea202840ad2d12ee3b03076a013000caba4152aaf0baddceffdb6d570b89",
+  "localizer_training_locations": 111,
+  "localizer_training_rows": 136,
+  "localizer_training_species": {
+    "cerdocyon thous": 15,
+    "cuniculus paca": 15,
+    "dasypus novemcinctus": 18,
+    "eira barbara": 20,
+    "leopardus pardalis": 17,
+    "nasua nasua": 16,
+    "procyon cancrivorus": 14,
+    "puma concolor": 21
+  },
+  "paired_rank_training_locations": 85,
+  "paired_rank_training_rows": 100,
+  "review_sha256": "83e611b9cc17fd8b04fcb59bed311e57195cd6123f1e20fad80d7abd52660940",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "selection_sha256": "d2ac01d243dce9d902d676b8568558d37f5026ea6c7d6021b44cb96e76b174e0",
+  "serialization_max_abs_errors": {
+    "crop": 2.220446049250313e-16,
+    "full": 3.3306690738754696e-16,
+    "localizer": 4.440892098500626e-16
+  },
+  "status": "training_only_mandatory_abstention",
+  "test_predictions": 0,
+  "threshold": null,
+  "validation_predictions": 0
+}
