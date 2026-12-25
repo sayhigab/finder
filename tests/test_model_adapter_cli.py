@@ -62,6 +62,23 @@ class RuntimeTests(unittest.TestCase):
         self.assertTrue(record["predictor_source_sha256"])
         self.assertNotIn(str(folder), (output / "run.json").read_text())
         self.assertTrue((output / "report.html").is_file())
+        position_output = folder / "position"
+        position_cli = cli("position-audit", "--manifest", manifest, flag, path,
+                           "--model-config", config, "--canvas", "12", "8",
+                           "--shift", "2", "2", "--fill", "127",
+                           "--output", position_output, check=False)
+        self.assertEqual(position_cli.returncode, 0, position_cli.stderr)
+        position = json.loads((position_output / "position_audit.json").read_text())
+        self.assertEqual(position["test_events"], 2)
+        self.assertEqual(position["inferences"], 12)
+        self.assertEqual(position["repeat_center_max_probability_difference"], 0.0)
+        for direction in position["metrics_by_scope"]["all_test"]["variants"].values():
+            self.assertEqual(direction["event_accuracy"], 1.0)
+            self.assertEqual(direction["prediction_change_rate"], 0.0)
+        provenance = json.loads((position_output / "run.json").read_text())
+        self.assertEqual(provenance["model_artifact_sha256"], file_sha256(path))
+        self.assertIn("position_audit.json", provenance["artifacts"])
+
 
     @unittest.skipUnless(has_torchscript(), "legacy TorchScript APIs unavailable")
     def test_torchscript_cli_real_model(self):

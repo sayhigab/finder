@@ -54,7 +54,7 @@ class PositionTests(unittest.TestCase):
 
     def test_invariant_predictor_and_event_support(self):
         def invariant(im):
-            a=(255,0,0) in set(im.getdata())
+            a=any(pixel==(255,0,0) for _,pixel in im.getcolors(maxcolors=80))
             return ("a",.9,{"a":.9,"b":.1}) if a else ("b",.8,{"a":.2,"b":.8})
         result=self.run_audit(self.dataset(),invariant)
         self.assertEqual((result["test_frames"],result["test_events"],result["inferences"]),(3,2,18))
