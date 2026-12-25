@@ -64,9 +64,11 @@ def whole_frame_baseline(model, extract, directory, events, labels):
     if not np.isfinite(probabilities).all():
         raise ValueError("Nonfinite whole-frame probabilities")
     predicted = model.classes_[probabilities.reshape(len(events), 3, 2).mean(axis=1).argmax(axis=1)]
-    return {name: float(np.mean(predicted[mask] == labels[mask]))
-            for name in ("train", "seen_test", "heldout_test")
-            for mask in [np.array([e["split"] == name for e in events])]}
+    accuracy = {}
+    for name in ("train", "seen_test", "heldout_test"):
+        mask = np.array([event["split"] == name for event in events])
+        accuracy[name] = float(np.mean(predicted[mask] == labels[mask]))
+    return accuracy
 
 
 def compare_scopes(result, comparator):

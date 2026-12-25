@@ -2,6 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 import tempfile
+from unittest.mock import patch
 import copy
 from PIL import Image
 from types import SimpleNamespace
@@ -11,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 try:
     from karoo_position_evaluate import (verify_original_baseline, evaluate,
-        compare_scopes, read_cropped_comparator)
+        compare_scopes, read_cropped_comparator, whole_frame_baseline)
     from evaluate_swg import whole_frame_transform, frozen_feature
 except ModuleNotFoundError as error:
     if error.name != "sklearn":
@@ -112,3 +113,32 @@ class KarooPositionExperimentTests(unittest.TestCase):
         torch.testing.assert_close(F.center_crop(full, base.crop_size), base(im), rtol=0, atol=0)
         self.assertGreater(float(full[0, 116, 0]), float(full[0, 116, 150]))
         self.assertGreater(float(full[1, 116, -1]), float(full[1, 116, 150]))
+
+    def test_whole_frame_baseline_does_not_fit_or_change_head(self):
+        # Only an already fitted head's predict_proba is exposed here.
+        class FixedHead:
+            classes_ = np.array(["a", "b"])
+            calls = 0
+
+            def predict_proba(self, features):
+                self.calls += 1
+                self.assert_shape(features)
+                return np.array([[.75, .25]])
+
+            @staticmethod
+            def assert_shape(features):
+                if features.shape != (1, 2048):
+                    raise AssertionError("Unexpected feature dimensions")
+        head = FixedHead()
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            image = directory / "frame.png"
+            Image.new("RGB", (8, 8)).save(image)
+            with patch("karoo_position_evaluate.local_path", return_value=image):
+                accuracy = whole_frame_baseline(head, lambda im: np.zeros(2048),
+                                                directory, self.events, self.labels)
+                self.assertEqual(head.calls, 18)
+                self.assertEqual(accuracy, {"train": .5, "seen_test": .5, "heldout_test": .5})
+                with self.assertRaises(ValueError):
+                    whole_frame_baseline(head, lambda im: np.zeros(7),
+                                         directory, self.events, self.labels)
