@@ -20,7 +20,7 @@ def check_archives(directory):
         raise ValueError("Finder should be a pure-Python wheel")
     with zipfile.ZipFile(wheel) as archive:
         names=set(archive.namelist())
-        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py"}
+        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py"}
         if not required<=names or not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
             raise ValueError("Required package files absent from wheel")
         if any(not (n.startswith("finder_audit/") and n.endswith(".py") or ".dist-info/" in n) for n in names):
@@ -38,7 +38,8 @@ def check_archives(directory):
             paths.add(str(PurePosixPath(*path.parts[1:])))
         required={"LICENSE","README.md","README.pt-BR.md","docs/VISUAL_REVIEW.pt-BR.md",
                   "experiments/MALAWI_FOOTER_METRICS.json","examples/demo_adapter.py",
-                  "tools/package_smoke.py","tests/test_visual_review.py"}
+                  "tools/package_smoke.py","tests/test_visual_review.py","tests/test_calibration.py",
+                  "experiments/KAROO_CALIBRATION_VERIFICATION.json"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")
         for name in paths:

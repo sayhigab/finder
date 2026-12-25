@@ -61,6 +61,35 @@ def check_base(root):
                for stage in ("scan","visual","review"))
 
 
+def check_sequence_calibration(root):
+    # Base installation only: one full declared event per partition.
+    inputs={
+        "events.csv": [["event_id","group","split","label"],["e1","g1","train","a"],["e2","g2","test","b"]],
+        "frames.csv": [["frame_id","event_id"],["f1","e1"],["f2","e2"]],
+        "first.csv": [["frame_id","probabilities"],["f1","[1,0]"],["f2","[1,0]"]],
+        "second.csv": [["frame_id","probabilities"],["f1","[1,0]"],["f2","[0,1]"]],
+    }
+    for name,rows in inputs.items():
+        with (root/name).open("w",newline="",encoding="utf-8") as handle:
+            csv.writer(handle).writerows(rows)
+    (root/"classes.json").write_text('{"schema_version":1,"labels":["a","b"]}',encoding="utf-8")
+    run(root,"paired-sequence-scores","--metadata","events.csv","--frames","frames.csv",
+        "--first","first.csv","--second","second.csv","--class-order","classes.json",
+        "--calibration","--class-support","--output","sequence","--report-locale","pt-BR")
+    data=read(root/"sequence/paired_sequence_scores.json")["metrics_by_scope"]
+    quality=data["test"]["calibration"]
+    assert quality["first"]["multiclass_brier"]==2
+    assert quality["first"]["mean_negative_log_likelihood"] is None
+    assert quality["first"]["zero_true_probability_events"]==1
+    assert quality["second"]["multiclass_brier"]==0
+    assert data["test_known_groups"]["calibration"] is None
+    assert "Qualidade das probabilidades" in (root/"sequence/report.html").read_text(encoding="utf-8")
+    for name in (*inputs,"classes.json"):
+        (root/name).unlink()
+    run(root,"render-metadata-report","--run","sequence","--output","sequence-en")
+    assert "Event probability quality" in (root/"sequence-en/report.html").read_text(encoding="utf-8")
+
+
 def check_demo(root):
     run(root,"demo","--output","demo","--report-locale","pt-BR",console=False)
     result=read(root/"demo/audit.json")
@@ -94,6 +123,7 @@ def main():
             for module in ("sklearn","torch","onnxruntime","cv2","mlflow"):
                 assert importlib.util.find_spec(module) is None, f"Unexpected optional dependency: {module}"
             check_base(root)
+            check_sequence_calibration(root)
         else:
             check_demo(root)
     print(f"Installed Finder {version}: {args.mode} smoke passed ({sys.platform}, Python {sys.version.split()[0]})")
