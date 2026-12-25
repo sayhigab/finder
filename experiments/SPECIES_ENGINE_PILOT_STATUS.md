@@ -24,3 +24,18 @@ python -m finder_audit.species_engine --help
 ```
 
 The training command additionally needs a complete, bound private review and the pinned upstream checkpoint. It intentionally refuses the current insufficient cohort. Do not create synthetic review approvals or distribute a mock head as a trained model.
+
+## Next-source feasibility (metadata only)
+
+[Orinoquía Camera Traps](https://lila.science/datasets/orinoquia-camera-traps/) (Colombia, expert-reviewed photos, CDLA Permissive) is a complementary collection, not a substitute for Brazilian validation. Rechecked the pinned archive from the existing [Orinoquía metadata audit](ORINOQUIA_RESULTS.md). In the fixed 60/20/20 location split, unique sequences with one consistent label and a cap of four train / three validation or test events per location support the following overlapping WCS target categories:
+
+| Source category | Train capped events | Validation capped events | Test capped events |
+|---|---:|---:|---:|
+| spotted_paca | 68 | 10 | 20 |
+| south_american_coati | 86 | 22 | 25 |
+| tayra | 25 | 10 | 11 |
+| ocelot | 13 | 12 | 9 |
+
+These are metadata ceilings, not reviewed animal photographs. The source labels armadillos at an unknown taxon level and has no confirmed crab-eating raccoon category, so it cannot supply a full six-target benchmark. Consider it for an independently preregistered external challenge or a bounded extra validation cohort, after verifying corresponding scientific taxonomy. Do not use its image labels as boxes. The first WCS cohort has no fitted model; any revised protocol must be locked before inference.
+
+The TropiCam-AI archive includes Brazilian camera-trap imagery but lists CC BY-NC 1.0, and the current iNaturalist platform terms prohibit commercial AI training. Neither source is automatically cleared for a generally reusable Finder model; avoid ingesting them until the intended downstream licensing is resolved. No photographs from either source were accessed.
