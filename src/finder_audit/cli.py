@@ -54,6 +54,7 @@ def main(argv=None):
     paired_events.add_argument("--metadata",required=True,type=Path,help="Fixed event_id,stratum,label CSV")
     paired_events.add_argument("--first",required=True,type=Path,help="First event_id,prediction CSV")
     paired_events.add_argument("--second",required=True,type=Path,help="Second event_id,prediction CSV")
+    paired_events.add_argument("--class-support",action="store_true",help="Include anonymous class-balanced recall and prediction support")
     paired_sequences=subs.add_parser("paired-sequence-scores",help="Compare two complete frame probability exports on fixed test events")
     paired_sequences.add_argument("--metadata",required=True,type=Path,help="Declared event/group/split/label CSV")
     paired_sequences.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
@@ -263,6 +264,7 @@ def main(argv=None):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
+    if args.command=="paired-event-predictions" and args.class_support: config["class_support"]=True
     if args.command=="event-chronology": config["gap_seconds"]=sorted(args.gap_seconds)
     if args.command=="event-temporal-components":
         config.update({"gap_seconds":args.gap_seconds,"private_review":args.private_review})
@@ -365,7 +367,7 @@ def main(argv=None):
             return
         elif args.command=="paired-event-predictions":
             from .paired_event_predictions import audit_paired_event_predictions
-            result=audit_paired_event_predictions(args.metadata,args.first,args.second)
+            result=audit_paired_event_predictions(args.metadata,args.first,args.second,class_support=args.class_support)
             paths={"metadata":args.metadata,"first":args.first,"second":args.second}
             if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
                 file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):

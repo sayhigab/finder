@@ -37,7 +37,7 @@ def _read(path, fields):
     return values, hashlib.sha256(raw).hexdigest()
 
 
-def audit_paired_event_predictions(metadata_path, first_path, second_path):
+def audit_paired_event_predictions(metadata_path, first_path, second_path, *, class_support=False):
     metadata, metadata_sha = _read(metadata_path, METADATA_FIELDS)
     first, first_sha = _read(first_path, PREDICTION_FIELDS)
     second, second_sha = _read(second_path, PREDICTION_FIELDS)
@@ -48,7 +48,7 @@ def audit_paired_event_predictions(metadata_path, first_path, second_path):
     result = paired_event_accuracy(
         (event, stratum, label, first[event][0], second[event][0])
         for event, (stratum, label) in metadata.items())
-    return {
+    report = {
         "schema_version": 1,
         "dataset_format": "Paired event predictions",
         "scope": "fixed_declared_test_events_two_prediction_files",
@@ -58,3 +58,9 @@ def audit_paired_event_predictions(metadata_path, first_path, second_path):
                        "reassignment or filtering. Equal-stratum weighting is descriptive, "
                        "not evidence of independence, causality, leakage or statistical significance.",
     }
+    if class_support:
+        from .paired_class_support import paired_class_support
+        report["class_support"] = paired_class_support(
+            (label, first[event][0], second[event][0])
+            for event, (_, label) in metadata.items())
+    return report
