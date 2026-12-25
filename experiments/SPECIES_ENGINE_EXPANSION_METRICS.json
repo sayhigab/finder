@@ -1,0 +1,175 @@
+{
+  "animal_locations": 199,
+  "automatic_identifications": 0,
+  "conflicting_duplicate_rows": 0,
+  "crop-head_bytes": 96131,
+  "crop-head_sha256": "2e6ae83d5451cca9359fabf275cadbc61c1e1e6a59bebcab82d3b8473351a3b1",
+  "detector_bytes": 152871,
+  "detector_sha256": "e39e22f457d3aaeb0f22bb7f0f870bd75b04286f707cae9535a96aac93e19cf0",
+  "detector_status": "fit_training_only",
+  "duplicates_removed": 0,
+  "expansion_reviewed_rows": 125,
+  "fit_rows": 268,
+  "full-head_bytes": 95826,
+  "full-head_sha256": "0d553543cccd45b49af90dfd6f95f34d884ccaa51f17d2c95c9b17368e961a25",
+  "in_sample_full": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 40,
+        "top1": 40,
+        "top3": 40
+      },
+      "dasypus novemcinctus": {
+        "n": 39,
+        "top1": 39,
+        "top3": 39
+      },
+      "eira barbara": {
+        "n": 37,
+        "top1": 37,
+        "top3": 37
+      },
+      "leopardus pardalis": {
+        "n": 40,
+        "top1": 40,
+        "top3": 40
+      },
+      "nasua nasua": {
+        "n": 28,
+        "top1": 28,
+        "top3": 28
+      },
+      "procyon cancrivorus": {
+        "n": 29,
+        "top1": 29,
+        "top3": 29
+      }
+    },
+    "n": 213,
+    "top1": 213,
+    "top3": 213
+  },
+  "in_sample_learned_crop": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 40,
+        "top1": 39,
+        "top3": 40
+      },
+      "dasypus novemcinctus": {
+        "n": 39,
+        "top1": 37,
+        "top3": 39
+      },
+      "eira barbara": {
+        "n": 37,
+        "top1": 37,
+        "top3": 37
+      },
+      "leopardus pardalis": {
+        "n": 40,
+        "top1": 40,
+        "top3": 40
+      },
+      "nasua nasua": {
+        "n": 28,
+        "top1": 27,
+        "top3": 28
+      },
+      "procyon cancrivorus": {
+        "n": 29,
+        "top1": 28,
+        "top3": 29
+      }
+    },
+    "n": 213,
+    "top1": 208,
+    "top3": 213
+  },
+  "in_sample_only": true,
+  "in_sample_oracle_crop": {
+    "by_class": {
+      "cuniculus paca": {
+        "n": 40,
+        "top1": 40,
+        "top3": 40
+      },
+      "dasypus novemcinctus": {
+        "n": 39,
+        "top1": 39,
+        "top3": 39
+      },
+      "eira barbara": {
+        "n": 37,
+        "top1": 37,
+        "top3": 37
+      },
+      "leopardus pardalis": {
+        "n": 40,
+        "top1": 40,
+        "top3": 40
+      },
+      "nasua nasua": {
+        "n": 28,
+        "top1": 28,
+        "top3": 28
+      },
+      "procyon cancrivorus": {
+        "n": 29,
+        "top1": 29,
+        "top3": 29
+      }
+    },
+    "n": 213,
+    "top1": 213,
+    "top3": 213
+  },
+  "known_class_counts": {
+    "cuniculus paca": 40,
+    "dasypus novemcinctus": 39,
+    "eira barbara": 37,
+    "leopardus pardalis": 40,
+    "nasua nasua": 28,
+    "procyon cancrivorus": 29
+  },
+  "matched_blank_locations": 19,
+  "original_reviewed_animals": 136,
+  "prior_review_sha256": "83e611b9cc17fd8b04fcb59bed311e57195cd6123f1e20fad80d7abd52660940",
+  "rank_serialization_max_abs_errors": [
+    3.3306690738754696e-16,
+    2.220446049250313e-16
+  ],
+  "review_sha256": "b432671c64464770e0053b90e8cbcfdef287f2b9f634934ebb0d05aba7abba38",
+  "runtime": {
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "seconds": 42.62725873699992,
+  "selection_sha256": "a479690ced7649e399057e2d883742472c106e3e02b0c3207366874d14980c83",
+  "status": "training_only_mandatory_abstention",
+  "supplemental_review_sha256": "7f191a4becd937b50acd983aa6060d99fba99329d4e7671a472bc0670f9015a2",
+  "supplemental_reviewed_rows": 15,
+  "supplemental_selection_sha256": "39bfee4b199cefcacf99b24f60eb7a835e9150ffb330810c3bc76ad89bc7a9b1",
+  "test_predictions": 0,
+  "threshold": null,
+  "train_subset_sha256": "a043cf7c7ac166d74d44ba4dfc141beabe8518dcc3442ac59e470c51d8358224",
+  "v1_development_comparator": {
+    "blank_images": 19,
+    "iou_gte_half": 143,
+    "mean_blank_score": 0.36468124256409734,
+    "mean_iou": 0.6395375883146959,
+    "mean_positive_score": 0.8527505301515819,
+    "positive_images": 249
+  },
+  "v2_train_smoke": {
+    "blank_images": 19,
+    "iou_gte_half": 220,
+    "mean_blank_score": 0.09202346033845588,
+    "mean_iou": 0.7227197530253119,
+    "mean_positive_score": 0.997488885519495,
+    "positive_images": 249
+  },
+  "validation_predictions": 0
+}
