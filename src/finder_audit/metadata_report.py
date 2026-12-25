@@ -64,6 +64,19 @@ T = {
     "paired_second_macro": ("Second equal-stratum accuracy","Acurácia do segundo com peso igual por estrato"),
     "paired_macro_difference": ("Macro difference (pp)","Diferença macro (p.p.)"),
     "paired_ordinal": ("Stratum number","Número do estrato"),
+    "calibration_title": ("Event probability quality and calibration diagnostics","Qualidade das probabilidades e diagnóstico de calibração por evento"),
+    "calibration_note": ("Each complete pooled event has equal weight; probabilities are normalized within the accepted sum tolerance. Brier is the sum of squared errors over all classes (0–2); log loss uses natural logarithms, with no clipping. Any zero true-class mass yields infinite log loss, shown as unavailable in this finite report. Top-label ECE uses ten fixed bins [lower, upper), last inclusive. Small or dependent samples and bin choice limit calibration interpretation; no calibrator was fitted. Review small counts before sharing.","Cada evento completo tem peso igual; as probabilidades são normalizadas dentro da tolerância de soma aceita. Brier é a soma dos erros quadráticos em todas as classes (0–2); a perda logarítmica usa log natural, sem recorte. Qualquer probabilidade zero da classe verdadeira gera perda logarítmica infinita, exibida como indisponível neste relatório finito. ECE da classe prevista usa dez faixas fixas [inferior, superior), a última inclusiva. Amostras pequenas ou dependentes e as faixas limitam a interpretação; nenhum calibrador foi ajustado. Revise contagens pequenas antes de compartilhar."),
+    "calibration_mean_confidence": ("Mean top-label confidence","Confiança média da classe prevista"),
+    "calibration_accuracy": ("Event accuracy","Acurácia por evento"),
+    "calibration_confidence_minus_accuracy": ("Confidence minus accuracy (pp)","Confiança menos acurácia (p.p.)"),
+    "calibration_multiclass_brier": ("Multiclass Brier score (lower is better)","Escore de Brier multiclasse (menor é melhor)"),
+    "calibration_mean_negative_log_likelihood": ("Mean log loss (lower is better)","Perda logarítmica média (menor é melhor)"),
+    "calibration_zero_true_probability_events": ("Events with zero true-class probability","Eventos com probabilidade zero da classe verdadeira"),
+    "calibration_top_label_ece": ("Top-label ECE","ECE da classe prevista"),
+    "calibration_bin": ("Confidence interval","Faixa de confiança"),
+    "calibration_delta": ("Second minus first","Segundo menos primeiro"),
+    "calibration_delta_ece": ("Top-label ECE difference (pp)","Diferença de ECE (p.p.)"),
+    "calibration_no_events": ("No declared events in this scope.","Nenhum evento declarado neste escopo."),
     "class_scope_note": ("Class ordinals are local to each scope in shared class order; do not align ordinals or compare balanced accuracy across scopes with different truth classes.", "Os índices anônimos são locais a cada escopo, na ordem de classes compartilhada; não alinhe índices nem compare acurácia balanceada entre escopos com classes verdadeiras diferentes."),
     "class_empty_scope": ("No declared test events in this scope.", "Nenhum evento de teste declarado neste escopo."),
     "class_support_title": ("Class support and balanced accuracy","Suporte por classe e acurácia balanceada"),
@@ -547,6 +560,62 @@ def render_metadata_report(report, command, locale="en"):
                 '</tbody></table></div>')
     def indicators(mapping,fields):
         return table(("indicator","count"),[(t(k),n(mapping[k],k.endswith("_fraction"))) for k in fields if k in mapping])
+    def calibration_decimal(value, *, signed=False):
+        if value is None: return "—"
+        if type(value) not in (int,float) or not math.isfinite(value) or (not signed and value<0):
+            raise ValueError("Invalid probability quality aggregate")
+        result=f"{value:+.6f}" if signed else f"{value:.6f}"
+        return result.replace(".",",") if locale=="pt-BR" else result
+    def calibration_values(c,event_count):
+        if c["events"]!=event_count or not event_count or not 0<=c["zero_true_probability_events"]<=event_count:
+            raise ValueError("Invalid event probability support")
+        if (c["mean_negative_log_likelihood"] is None)!=(c["zero_true_probability_events"]>0):
+            raise ValueError("Inconsistent zero probability log loss")
+        if not 0<=c["multiclass_brier"]<=2+1e-12:
+            raise ValueError("Invalid multiclass Brier score")
+        return (n(c["mean_confidence"],True),n(c["accuracy"],True),signed_pp(c["confidence_minus_accuracy"]),
+                calibration_decimal(c["multiclass_brier"]),calibration_decimal(c["mean_negative_log_likelihood"]),
+                n(c["zero_true_probability_events"]),n(c["top_label_ece"],True))
+    calibration_fields=("mean_confidence","accuracy","confidence_minus_accuracy","multiclass_brier",
+                        "mean_negative_log_likelihood","zero_true_probability_events","top_label_ece")
+    def calibration_bins(c,event_count):
+        from .calibration import BIN_EDGES
+        bins=c["confidence_bins"]
+        if len(bins)!=10 or sum(b["events"] for b in bins)!=event_count:
+            raise ValueError("Invalid calibration bin support")
+        rows=[]
+        for i,b in enumerate(bins):
+            if (b["lower"],b["upper"])!=(BIN_EDGES[i],BIN_EDGES[i+1]):
+                raise ValueError("Invalid calibration bin boundaries")
+            if b["events"]==0:
+                if b["mean_confidence"] is not None or b["accuracy"] is not None:
+                    raise ValueError("Empty calibration bin has measured metrics")
+            elif b["mean_confidence"] is None or b["accuracy"] is None:
+                raise ValueError("Nonempty calibration bin lacks metrics")
+            label=f'[{n(b["lower"],True)}, {n(b["upper"],True)}'+("]" if i==9 else ")")
+            rows.append((label,n(b["events"]),n(b["mean_confidence"],True),n(b["accuracy"],True)))
+        return table(("calibration_bin","event_records","calibration_mean_confidence","calibration_accuracy"),rows)
+    def calibration_single_body(c,event_count):
+        if c is None:
+            if event_count: raise ValueError("Nonempty scope lacks calibration diagnostics")
+            return f'<p>{t("calibration_no_events")}</p>'
+        values=calibration_values(c,event_count)
+        return table(("indicator","count"),[(t("calibration_"+k),v) for k,v in zip(calibration_fields,values)])+calibration_bins(c,event_count)
+    def calibration_paired_body(c,event_count):
+        if c is None:
+            if event_count: raise ValueError("Nonempty scope lacks calibration diagnostics")
+            return f'<p>{t("calibration_no_events")}</p>'
+        a,b=c["first"],c["second"]
+        av,bv=calibration_values(a,event_count),calibration_values(b,event_count)
+        result=table(("indicator","class_first_model","class_second_model"),[(t("calibration_"+k),x,y) for k,x,y in zip(calibration_fields,av,bv)])
+        delta=c["second_minus_first"]
+        result+=table(("indicator","calibration_delta"),[
+            (t("calibration_multiclass_brier"),calibration_decimal(delta["multiclass_brier"],signed=True)),
+            (t("calibration_mean_negative_log_likelihood"),calibration_decimal(delta["mean_negative_log_likelihood"],signed=True)),
+            (t("calibration_delta_ece"),signed_pp(delta["top_label_ece"]))])
+        for k,model in (("class_first_model",a),("class_second_model",b)):
+            result+=f'<h4>{t(k)}</h4>'+calibration_bins(model,event_count)
+        return result
     def class_support_body(c,event_count):
         classes=c["class_results"]
         if c["events"]!=event_count or len(classes)!=c["truth_classes"] or not 1<=len(classes)<=1000:
@@ -659,6 +728,11 @@ def render_metadata_report(report, command, locale="en"):
                 else:
                     body+=class_support_body(c,scopes[key]["event_records"])
             sections.append(section("class_support_title",body))
+        if any("calibration" in scopes[key] for key in keys):
+            body=f'<p>{t("calibration_note")}</p>'
+            for key in keys:
+                body+=f'<h3>{t(key)}</h3>'+calibration_paired_body(scopes[key]["calibration"],scopes[key]["event_records"])
+            sections.append(section("calibration_title",body))
     elif command=="paired-event-predictions":
         r=report["paired_test"]
         body=cards({"paired_event_count":r["events"],"paired_strata_count":r["strata"]},("paired_event_count","paired_strata_count"))
@@ -762,6 +836,11 @@ def render_metadata_report(report, command, locale="en"):
         sections.append(section("sequence_metrics",body))
         cov=("frame_records","camera_groups","classes_in_truth","labels_absent_from_train","top_score_ties")
         sections.append(section("sequence_support",table(("partition",*cov),[(t(key),*(n(metrics[key][field]) for field in cov)) for key in scopes])))
+        if any("calibration" in metrics[key] for key in scopes):
+            body=f'<p>{t("calibration_note")}</p>'
+            for key in scopes:
+                body+=f'<h3>{t(key)}</h3>'+calibration_single_body(metrics[key]["calibration"],metrics[key]["event_records"])
+            sections.append(section("calibration_title",body))
     elif command=="microscopy-acquisition":
         body=cards(counts,("acquisition_records","plates","sessions","labels"))
         body+=indicators(counts,("plates_with_repeat_acquisitions","labels_in_one_session","cross_split_plates","cross_split_sessions"))

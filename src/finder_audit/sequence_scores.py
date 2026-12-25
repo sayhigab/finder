@@ -106,7 +106,7 @@ def pool_declared_events(events,members,scores,n):
         yield event,group,split,label,p
 
 
-def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,seed=42):
+def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,seed=42,*,calibration=False):
     events,frames,members,n,source=load_sequence_plan(events_path,frames_path,class_order_path)
     scores,score_hash=load_sequence_probabilities(scores_path,frames,n)
     train_groups={g for g,s,l in events.values() if s=="train"}
@@ -114,6 +114,9 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
     groups=defaultdict(set)
     scope=defaultdict(list)
     frame_counts=Counter()
+    quality=defaultdict(list) if calibration else None
+    if calibration:
+        from .calibration import event_probability_quality, summarize_probability_quality
     # Stable order means arbitrary CSV row ordering cannot alter pooling or resampling.
     for event,group,split,label,p in pool_declared_events(events,members,scores,n):
         groups[group].add(split)
@@ -121,7 +124,9 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
         row=(group,event,label,p)
         scopes=[split]
         if split!="train":scopes.append(split+("_known_groups" if group in train_groups else "_new_groups"))
+        evidence=event_probability_quality(label,p,n) if calibration else None
         for key in scopes:
+            if calibration: quality[key].append(evidence)
             scope[key].append(row)
             frame_counts[key]+=len(expected)
     keys=("train","validation","test","validation_known_groups","validation_new_groups","test_known_groups","test_new_groups")
@@ -131,6 +136,7 @@ def audit_sequence_scores(events_path,frames_path,scores_path,class_order_path,s
         metric=sequence_prediction_metrics(rows,n,seed)
         metric["frame_records"]=frame_counts[key]
         metric["labels_absent_from_train"]=len({r[2] for r in rows}-train_labels)
+        if calibration: metric["calibration"]=summarize_probability_quality(quality[key])
         by_scope[key]=metric
     hist=Counter(len(v) for v in members.values())
     return {"schema_version":1,"dataset_format":"Sequence prediction scores","scope":"declared_event_labels_mean_frame_probabilities",

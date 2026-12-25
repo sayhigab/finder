@@ -9,22 +9,26 @@ SCOPES=("test","test_known_groups","test_new_groups")
 MAX_TEST_GROUPS=1000
 
 
-def _top_predictions(events,members,frames,n,path):
+def _top_predictions(events,members,frames,n,path,calibration=False):
     scores,digest=load_sequence_probabilities(path,frames,n)
     result={}
+    quality={} if calibration else None
+    if calibration:
+        from .calibration import event_probability_quality
     for event,group,split,label,p in pool_declared_events(events,members,scores,n):
         if split=="test":
             top=int(np.argmax(p))
             result[event]=(top,int(np.count_nonzero(p==p[top])>1))
-    return result,digest
+            if calibration: quality[event]=event_probability_quality(label,p,n)
+    return result,digest,quality
 
 
-def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,class_order,*,class_support=False):
+def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,class_order,*,class_support=False,calibration=False):
     events,frames,members,n,source=load_sequence_plan(metadata,frames_path,class_order)
     if len({group for group,split,label in events.values() if split=="test"})>MAX_TEST_GROUPS:
         raise ValueError("Paired sequence report exceeds 1,000 declared test groups")
-    first,first_hash=_top_predictions(events,members,frames,n,first_path)
-    second,second_hash=_top_predictions(events,members,frames,n,second_path)
+    first,first_hash,first_quality=_top_predictions(events,members,frames,n,first_path,calibration)
+    second,second_hash,second_quality=_top_predictions(events,members,frames,n,second_path,calibration)
     train_groups={g for g,s,l in events.values() if s=="train"}
     train_labels={l for g,s,l in events.values() if s=="train"}
     scopes=defaultdict(list)
@@ -46,6 +50,10 @@ def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,cla
             "prediction_disagreements":sum(r[3]!=r[4] for r in rows),
             "paired_test":paired_event_accuracy(rows) if rows else None,
         }
+        if calibration:
+            from .calibration import paired_probability_quality
+            by_scope[scope]["calibration"]=paired_probability_quality(
+                (first_quality[r[0]] for r in rows),(second_quality[r[0]] for r in rows))
         if class_support:
             from .paired_class_support import paired_class_support
             # Fixed-width indices preserve declared class order in the shared helper.

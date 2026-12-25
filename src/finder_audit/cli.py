@@ -62,11 +62,13 @@ def main(argv=None):
     paired_sequences.add_argument("--second",required=True,type=Path,help="Second complete frame probability CSV")
     paired_sequences.add_argument("--class-order",required=True,type=Path,help="Shared explicit JSON class order")
     paired_sequences.add_argument("--class-support",action="store_true",help="Include anonymous class-balanced recall and prediction support by test scope")
+    paired_sequences.add_argument("--calibration",action="store_true",help="Include descriptive pooled event probability quality by test scope")
     sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
     sequence_scores.add_argument("--metadata",required=True,type=Path,help="Event labels CSV")
     sequence_scores.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
     sequence_scores.add_argument("--scores",required=True,type=Path,help="Frame probability vectors CSV")
     sequence_scores.add_argument("--class-order",required=True,type=Path,help="Explicit JSON class order")
+    sequence_scores.add_argument("--calibration",action="store_true",help="Include descriptive pooled event probability quality by partition")
     microscopy=subs.add_parser("microscopy-wells",help="Audit declared microscopy well, plate and batch splits; no images")
     microscopy.add_argument("--metadata",required=True,type=Path)
     acquisition=subs.add_parser("microscopy-acquisition",help="Audit declared acquisition order and session-label overlap; no images")
@@ -266,6 +268,7 @@ def main(argv=None):
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
     if args.command in ("paired-event-predictions","paired-sequence-scores") and args.class_support: config["class_support"]=True
+    if args.command in ("sequence-scores","paired-sequence-scores") and args.calibration: config["calibration"]=True
     if args.command=="event-chronology": config["gap_seconds"]=sorted(args.gap_seconds)
     if args.command=="event-temporal-components":
         config.update({"gap_seconds":args.gap_seconds,"private_review":args.private_review})
@@ -354,7 +357,7 @@ def main(argv=None):
             return
         elif args.command=="paired-sequence-scores":
             from .paired_sequence_scores import audit_paired_sequence_scores
-            result=audit_paired_sequence_scores(args.metadata,args.frames,args.first,args.second,args.class_order,class_support=args.class_support)
+            result=audit_paired_sequence_scores(args.metadata,args.frames,args.first,args.second,args.class_order,class_support=args.class_support,calibration=args.calibration)
             paths={"metadata":args.metadata,"frames":args.frames,"first_scores":args.first,"second_scores":args.second,"class_order":args.class_order}
             if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
                 file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):
@@ -382,7 +385,7 @@ def main(argv=None):
             return
         elif args.command=="sequence-scores":
             from .sequence_scores import audit_sequence_scores
-            result=audit_sequence_scores(args.metadata,args.frames,args.scores,args.class_order,args.seed)
+            result=audit_sequence_scores(args.metadata,args.frames,args.scores,args.class_order,args.seed,calibration=args.calibration)
             paths={"metadata":args.metadata,"frames":args.frames,"scores":args.scores,"class_order":args.class_order}
             if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
                 file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):
