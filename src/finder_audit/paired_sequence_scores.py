@@ -19,7 +19,7 @@ def _top_predictions(events,members,frames,n,path):
     return result,digest
 
 
-def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,class_order):
+def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,class_order,*,class_support=False):
     events,frames,members,n,source=load_sequence_plan(metadata,frames_path,class_order)
     if len({group for group,split,label in events.values() if split=="test"})>MAX_TEST_GROUPS:
         raise ValueError("Paired sequence report exceeds 1,000 declared test groups")
@@ -46,6 +46,12 @@ def audit_paired_sequence_scores(metadata,frames_path,first_path,second_path,cla
             "prediction_disagreements":sum(r[3]!=r[4] for r in rows),
             "paired_test":paired_event_accuracy(rows) if rows else None,
         }
+        if class_support:
+            from .paired_class_support import paired_class_support
+            # Fixed-width indices preserve declared class order in the shared helper.
+            by_scope[scope]["class_support"]=paired_class_support(
+                (y.zfill(4), a.zfill(4), b.zfill(4))
+                for _,_,y,a,b in rows) if rows else None
     return {
         "schema_version":1,"dataset_format":"Paired sequence scores",
         "scope":"fixed_test_events_mean_probabilities_two_complete_score_files",

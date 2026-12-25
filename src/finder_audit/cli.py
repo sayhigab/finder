@@ -61,6 +61,7 @@ def main(argv=None):
     paired_sequences.add_argument("--first",required=True,type=Path,help="First complete frame probability CSV")
     paired_sequences.add_argument("--second",required=True,type=Path,help="Second complete frame probability CSV")
     paired_sequences.add_argument("--class-order",required=True,type=Path,help="Shared explicit JSON class order")
+    paired_sequences.add_argument("--class-support",action="store_true",help="Include anonymous class-balanced recall and prediction support by test scope")
     sequence_scores=subs.add_parser("sequence-scores",help="Evaluate event labels from complete local frame probability vectors")
     sequence_scores.add_argument("--metadata",required=True,type=Path,help="Event labels CSV")
     sequence_scores.add_argument("--frames",required=True,type=Path,help="Complete frame/event membership CSV")
@@ -264,7 +265,7 @@ def main(argv=None):
         config["report_locale"]=args.report_locale
     if args.command in ("microscopy-onnx","microscopy-ablation"):
         config.update({"predictor_backend":"onnx_cpu","trusted_local_model":args.trusted_local_model})
-    if args.command=="paired-event-predictions" and args.class_support: config["class_support"]=True
+    if args.command in ("paired-event-predictions","paired-sequence-scores") and args.class_support: config["class_support"]=True
     if args.command=="event-chronology": config["gap_seconds"]=sorted(args.gap_seconds)
     if args.command=="event-temporal-components":
         config.update({"gap_seconds":args.gap_seconds,"private_review":args.private_review})
@@ -353,7 +354,7 @@ def main(argv=None):
             return
         elif args.command=="paired-sequence-scores":
             from .paired_sequence_scores import audit_paired_sequence_scores
-            result=audit_paired_sequence_scores(args.metadata,args.frames,args.first,args.second,args.class_order)
+            result=audit_paired_sequence_scores(args.metadata,args.frames,args.first,args.second,args.class_order,class_support=args.class_support)
             paths={"metadata":args.metadata,"frames":args.frames,"first_scores":args.first,"second_scores":args.second,"class_order":args.class_order}
             if record["manifest_sha256"]!=result["source_sha256"]["metadata"] or any(
                 file_sha256(path)!=result["source_sha256"][key] for key,path in paths.items()):

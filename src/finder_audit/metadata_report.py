@@ -64,6 +64,8 @@ T = {
     "paired_second_macro": ("Second equal-stratum accuracy","Acurácia do segundo com peso igual por estrato"),
     "paired_macro_difference": ("Macro difference (pp)","Diferença macro (p.p.)"),
     "paired_ordinal": ("Stratum number","Número do estrato"),
+    "class_scope_note": ("Class ordinals are local to each scope in shared class order; do not align ordinals or compare balanced accuracy across scopes with different truth classes.", "Os índices anônimos são locais a cada escopo, na ordem de classes compartilhada; não alinhe índices nem compare acurácia balanceada entre escopos com classes verdadeiras diferentes."),
+    "class_empty_scope": ("No declared test events in this scope.", "Nenhum evento de teste declarado neste escopo."),
     "class_support_title": ("Class support and balanced accuracy","Suporte por classe e acurácia balanceada"),
     "class_support_note": ("Balanced accuracy is mean recall over classes present in the declared truth. Predictions outside truth count as errors. A single prediction on multi-class truth is an observed concentration warning, not proof of a model defect. Anonymous classes are sorted by input label; review small counts before sharing.","A acurácia balanceada é a média da revocação das classes presentes na verdade declarada. Previsões fora dessas classes contam como erros. Uma única previsão em teste multiclasse sinaliza concentração observada, não comprova defeito do modelo. Classes anônimas seguem a ordem dos rótulos de entrada; revise contagens pequenas antes de compartilhar."),
     "class_ordinal": ("Class number","Número da classe"),
@@ -545,6 +547,33 @@ def render_metadata_report(report, command, locale="en"):
                 '</tbody></table></div>')
     def indicators(mapping,fields):
         return table(("indicator","count"),[(t(k),n(mapping[k],k.endswith("_fraction"))) for k in fields if k in mapping])
+    def class_support_body(c,event_count):
+        classes=c["class_results"]
+        if c["events"]!=event_count or len(classes)!=c["truth_classes"] or not 1<=len(classes)<=1000:
+            raise ValueError("Invalid paired class support")
+        body=f'<p>{t("class_support_note")}</p>'
+        body+=table(("indicator","count"),[
+            (t("class_truth_count"),n(c["truth_classes"])),
+            (t("class_majority_baseline"),n(c["majority_baseline_accuracy"],True)),
+            (t("class_balanced_difference"),signed_pp(c["balanced_accuracy_difference"]))])
+        rows=[]
+        for label,key,percent in (
+            ("class_balanced_accuracy","balanced_accuracy",True),
+            ("class_distinct_predictions","distinct_predictions",False),
+            ("class_unpredicted_truth_classes","unpredicted_truth_classes",False),
+            ("class_outside_truth_events","outside_truth_events",False),
+            ("class_largest_share","largest_prediction_share",True)):
+            rows.append((t(label),n(c["first_"+key],percent),n(c["second_"+key],percent)))
+        rows.append((t("class_single_prediction"),*(t("class_yes" if c[k+"_single_prediction_on_multiclass_truth"] else "class_no") for k in ("first","second"))))
+        body+=table(("indicator","class_first_model","class_second_model"),rows)
+        body+=table(("class_ordinal","paired_event_count","class_first_predicted","class_second_predicted",
+                     "paired_both_correct","paired_first_only_correct","paired_second_only_correct","paired_both_incorrect",
+                     "class_first_recall","class_second_recall","paired_accuracy_difference"),
+                    [(n(row["ordinal"]),n(row["events"]),n(row["first_predicted"]),n(row["second_predicted"]),
+                      *(n(row[k]) for k in ("both_correct","first_only_correct","second_only_correct","both_incorrect")),
+                      n(row["first_recall"],True),n(row["second_recall"],True),signed_pp(row["recall_difference"]))
+                     for row in classes])
+        return body
     anchors=[]
     def section(key, body):
         anchors.append(key)
@@ -618,6 +647,18 @@ def render_metadata_report(report, command, locale="en"):
                 [(n(row["ordinal"]),n(row["events"]),*(n(row[k]) for k in counts_fields),n(row["first_accuracy"],True),
                   n(row["second_accuracy"],True),signed_pp(row["accuracy_difference"])) for row in rows])
             sections.append(section("paired_event_strata",body))
+        if any("class_support" in scopes[key] for key in keys):
+            body=f'<p>{t("class_scope_note")}</p>'
+            for key in keys:
+                c=scopes[key]["class_support"]
+                body+=f'<h3>{t(key)}</h3>'
+                if c is None:
+                    if scopes[key]["event_records"]:
+                        raise ValueError("Nonempty sequence scope lacks class support")
+                    body+=f'<p>{t("class_empty_scope")}</p>'
+                else:
+                    body+=class_support_body(c,scopes[key]["event_records"])
+            sections.append(section("class_support_title",body))
     elif command=="paired-event-predictions":
         r=report["paired_test"]
         body=cards({"paired_event_count":r["events"],"paired_strata_count":r["strata"]},("paired_event_count","paired_strata_count"))
@@ -645,31 +686,7 @@ def render_metadata_report(report, command, locale="en"):
         sections.append(section("paired_event_strata",body))
         if "class_support" in report:
             c=report["class_support"]
-            classes=c["class_results"]
-            if c["events"]!=r["events"] or len(classes)!=c["truth_classes"] or not 1<=len(classes)<=1000:
-                raise ValueError("Invalid paired class support")
-            body=f'<p>{t("class_support_note")}</p>'
-            body+=table(("indicator","count"),[
-                (t("class_truth_count"),n(c["truth_classes"])),
-                (t("class_majority_baseline"),n(c["majority_baseline_accuracy"],True)),
-                (t("class_balanced_difference"),signed_pp(c["balanced_accuracy_difference"]))])
-            rows=[]
-            for label,key,percent in (
-                ("class_balanced_accuracy","balanced_accuracy",True),
-                ("class_distinct_predictions","distinct_predictions",False),
-                ("class_unpredicted_truth_classes","unpredicted_truth_classes",False),
-                ("class_outside_truth_events","outside_truth_events",False),
-                ("class_largest_share","largest_prediction_share",True)):
-                rows.append((t(label),n(c["first_"+key],percent),n(c["second_"+key],percent)))
-            rows.append((t("class_single_prediction"),*(t("class_yes" if c[k+"_single_prediction_on_multiclass_truth"] else "class_no") for k in ("first","second"))))
-            body+=table(("indicator","class_first_model","class_second_model"),rows)
-            body+=table(("class_ordinal","paired_event_count","class_first_predicted","class_second_predicted",
-                         "paired_both_correct","paired_first_only_correct","paired_second_only_correct","paired_both_incorrect",
-                         "class_first_recall","class_second_recall","paired_accuracy_difference"),
-                        [(n(row["ordinal"]),n(row["events"]),n(row["first_predicted"]),n(row["second_predicted"]),
-                          *(n(row[k]) for k in ("both_correct","first_only_correct","second_only_correct","both_incorrect")),
-                          n(row["first_recall"],True),n(row["second_recall"],True),signed_pp(row["recall_difference"]))
-                         for row in classes])
+            body=class_support_body(c,r["events"])
             sections.append(section("class_support_title",body))
     elif command=="event-chronology":
         body=cards(counts,("event_records","train_events","test_events","validation_events","train_strictly_before","test_events_with_strict_train"))
