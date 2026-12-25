@@ -72,3 +72,22 @@ as imagens vazias vinham de câmeras diferentes das imagens de animais.
 [Resultados e limitações dos artefatos](../experiments/SPECIES_ENGINE_GATE_RESULTS.md) · [Teste externo de presença](../experiments/SPECIES_ENGINE_PRESENCE_ISLAND_RESULTS.md) · [Limitação do teste WCS](../experiments/SPECIES_ENGINE_PRESENCE_HELDOUT_RESULTS.md).
 O rótulo histórico `Dasypus novemcinctus` também precisa passar por revisão
 taxonômica antes de ser apresentado como espécie moderna confirmada.
+
+## Experimental: localizar o animal antes de sugerir a espécie
+
+Agora há um localizador próprio treinado em 136 fotos revisadas com caixas
+anotadas e uma cabeça de classificação treinada nos recortes de 100 fotos
+das seis espécies. O Finder tenta localizar o animal e usa o recorte que
+ele mesmo produziu, não uma caixa informada pelo usuário. A base visual
+MobileNetV3 continua pré-treinada em ImageNet.
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit.species_localization --localizer experiments\SPECIES_ENGINE_LOCALIZATION_LOCALIZER.json --crop-head experiments\SPECIES_ENGINE_LOCALIZATION_CROP_HEAD.json --backbone runs\species-model\mobilenet_v3_small-047dcff4.pth --image "C:\caminho\foto.jpg"
+```
+
+A saída inclui `proposal.box_xyxy_normalized` (esquerda, topo, direita,
+base, entre 0 e 1) e as três sugestões de nome científico. A caixa é apenas
+uma proposta experimental: mesmo uma imagem vazia poderá receber uma caixa.
+O classificador das seis espécies continua retornando `abstain`.
+Os resultados de treino não medem a capacidade de identificar uma espécie
+nova ou reconhecê-la em outra câmera. [Protocolo e resultados do localizador](../experiments/SPECIES_ENGINE_LOCALIZATION_RESULTS.md).

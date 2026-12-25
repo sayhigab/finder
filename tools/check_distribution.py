@@ -20,7 +20,7 @@ def check_archives(directory):
         raise ValueError("Finder should be a pure-Python wheel")
     with zipfile.ZipFile(wheel) as archive:
         names=set(archive.namelist())
-        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py","finder_audit/species_engine.py","finder_audit/species_gate.py"}
+        required={"finder_audit/cli.py","finder_audit/demo_adapter.py","finder_audit/visual_review.py","finder_audit/calibration.py","finder_audit/position_audit.py","finder_audit/species_engine.py","finder_audit/species_gate.py","finder_audit/species_localization.py"}
         if not required<=names or not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
             raise ValueError("Required package files absent from wheel")
         if any(not (n.startswith("finder_audit/") and n.endswith(".py") or ".dist-info/" in n) for n in names):
@@ -65,6 +65,13 @@ def check_archives(directory):
                   "experiments/SPECIES_ENGINE_PRESENCE_ISLAND_RESULTS.md",
                   "experiments/SPECIES_ENGINE_PRESENCE_ISLAND_METRICS.json",
                   "tests/test_species_presence_heldout.py",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_LOCALIZER.json",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_CROP_HEAD.json",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_FULL_HEAD.json",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_METRICS.json",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_PROTOCOL.md",
+                  "experiments/SPECIES_ENGINE_LOCALIZATION_RESULTS.md",
+                  "tests/test_species_localization.py",
                   "docs/SPECIES_ENGINE.pt-BR.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")
@@ -97,6 +104,7 @@ def main():
         execute("-m","pip","check")
         execute(str(smoke),"--mode","base")
         execute("-m","finder_audit.species_engine","--help")
+        execute("-m","finder_audit.species_localization","--help")
         execute("-m","pip","install",f"finder-vision-audit[demo] @ {wheel.as_uri()}")
         execute("-m","pip","check")
         execute(str(smoke),"--mode","demo")
