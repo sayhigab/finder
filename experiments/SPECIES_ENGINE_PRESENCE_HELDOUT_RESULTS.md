@@ -40,3 +40,13 @@ Next: evaluate an untouched dataset from a different source with camera-level
 animal/empty matching, and investigate the effect of overlays separately
 without changing this experiment's exclusions or reporting a relaxed score.
 A high number of geometric candidates alone is not proof of data leakage.
+
+## Separate overlay sensitivity diagnostic (no new predictions)
+
+Applying the same fixed top/bottom 12% geometry exclusions used in the earlier
+WCS diagnostic reduced 829 geometric candidates to zero over exactly the
+same 4,184 cross-split pairs. Seventeen of 56 annotated boxes intersected
+the excluded bands, so this is not evidence that every removed candidate
+was false or that those regions are safe to ignore. The original conservative
+exclusions and one-pair result remain unchanged. Diagnostic details:
+[SPECIES_ENGINE_PRESENCE_HELDOUT_OVERLAY.json](SPECIES_ENGINE_PRESENCE_HELDOUT_OVERLAY.json).
