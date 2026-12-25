@@ -59,6 +59,12 @@ def check_archives(directory):
                   "experiments/SPECIES_ENGINE_GATE_UNMATCHED_HEAD.json",
                   "experiments/SPECIES_ENGINE_GATE_UNMATCHED_METRICS.json",
                   "experiments/SPECIES_ENGINE_GATE_RESULTS.md",
+                  "experiments/SPECIES_ENGINE_PRESENCE_HELDOUT_RESULTS.md",
+                  "experiments/SPECIES_ENGINE_PRESENCE_HELDOUT_METRICS.json",
+                  "experiments/SPECIES_ENGINE_PRESENCE_HELDOUT_OVERLAY.json",
+                  "experiments/SPECIES_ENGINE_PRESENCE_ISLAND_RESULTS.md",
+                  "experiments/SPECIES_ENGINE_PRESENCE_ISLAND_METRICS.json",
+                  "tests/test_species_presence_heldout.py",
                   "docs/SPECIES_ENGINE.pt-BR.md"}
         if not required<=paths:
             raise ValueError("Expected documentation or tests absent from source archive")
