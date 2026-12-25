@@ -23,6 +23,19 @@ def main(argv=None):
     run.add_argument("--model-config",type=Path,help="Required JSON config for built-in model adapters")
     run.add_argument("--model-artifact",type=Path,help="Optional local model file to hash for run provenance")
     run.add_argument("--near-duplicates",action="store_true",help="Find bounded perceptual cross-split candidates")
+    position=subs.add_parser("position-audit",help="Compare complete test events after controlled whole-content translations")
+    position.add_argument("--manifest",required=True,type=Path)
+    position_source=position.add_mutually_exclusive_group(required=True)
+    position_source.add_argument("--predictor",help="Trusted importable module:function returning full class probabilities")
+    position_source.add_argument("--onnx-model",type=Path,help="Trusted local ONNX file, CPU inference")
+    position_source.add_argument("--torchscript-model",type=Path,help="Trusted legacy TorchScript file (PyTorch <2.16)")
+    position_source.add_argument("--torch-export-model",type=Path,help="Trusted local torch.export .pt2 file")
+    position.add_argument("--model-config",type=Path)
+    position.add_argument("--model-artifact",type=Path)
+    position.add_argument("--canvas",required=True,nargs=2,type=int,metavar=("WIDTH","HEIGHT"))
+    position.add_argument("--shift",required=True,nargs=2,type=int,metavar=("X","Y"))
+    position.add_argument("--fill",required=True,type=int,help="Explicit grayscale padding value 0–255")
+    position.add_argument("--max-inferences",type=int,default=6000)
     scan=subs.add_parser("scan",help="Audit split integrity without a model and export a review queue")
     scan.add_argument("--manifest",required=True,type=Path)
     geometry=subs.add_parser("scan-geometry",help="Find shared local image regions across splits (optional geometry extra)")
@@ -144,7 +157,7 @@ def main(argv=None):
     mrender=subs.add_parser("render-metadata-report",help="Re-render a completed metadata audit without reopening source data")
     mrender.add_argument("--run",required=True,type=Path)
     mrender.add_argument("--output",required=True,type=Path)
-    for sub in (wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
+    for sub in (position,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,mrender):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en")
     for sub in (demo,run,render):
         sub.add_argument("--report-locale",choices=("en","pt-BR"),default="en",
@@ -159,7 +172,7 @@ def main(argv=None):
         sub.add_argument("--near-method",choices=("dhash","phash"),default="dhash")
         sub.add_argument("--near-rank-secondary",action="store_true",
                          help="Rank candidates with a second hash (does not filter primary matches)")
-    for sub in (demo,run,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
+    for sub in (demo,run,position,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
     args=p.parse_args(argv)
@@ -236,8 +249,12 @@ def main(argv=None):
         config.update({"near_threshold":args.near_threshold,
             "near_method":args.near_method,"near_rank_secondary":args.near_rank_secondary,
             "near_max_comparisons":args.near_max_comparisons,"near_max_matches":args.near_max_matches})
-    if args.command=="audit":
-        config["near_duplicates"]=args.near_duplicates
+    if args.command in ("audit","position-audit"):
+        if args.command=="audit":
+            config["near_duplicates"]=args.near_duplicates
+        else:
+            config.update({"canvas":args.canvas,"shift":args.shift,"fill":args.fill,
+                           "max_inferences":args.max_inferences,"report_locale":args.report_locale})
         if args.predictor:
             if args.model_config: p.error("--model-config is for built-in model adapters")
             module,sep,function=args.predictor.partition(":")
@@ -554,7 +571,11 @@ def main(argv=None):
             print(f"Manual review: {args.output/'review.csv'}")
             return
         else:
-            samples=load_manifest(args.manifest)
+            if args.command=="position-audit":
+                from .position_audit import audit_position,load_position_manifest
+                samples=scan_inputs(args.manifest,record,load_position_manifest)
+            else:
+                samples=load_manifest(args.manifest)
             if args.predictor:
                 predict=getattr(importlib.import_module(module),function)
                 try: source_file=inspect.getsourcefile(predict)
@@ -571,6 +592,22 @@ def main(argv=None):
                 record["model_provenance"]="Local model file and model config checksums; external weights, training history and preprocessing correctness are not established."
             if source_file and Path(source_file).is_file():
                 record["predictor_source_sha256"]=file_sha256(source_file)
+            if args.command=="position-audit":
+                result=audit_position(samples,predict,canvas_size=args.canvas,shift=args.shift,
+                                      fill=args.fill,max_inferences=args.max_inferences)
+                verify_scan_inputs(args.manifest,samples,record)
+                if args.model_artifact is not None and file_sha256(args.model_artifact)!=record["model_artifact_sha256"]:
+                    raise ValueError("Model artifact changed during position audit")
+                if args.model_config is not None and file_sha256(args.model_config)!=config["model_config_sha256"]:
+                    raise ValueError("Model config changed during position audit")
+                if record["predictor_source_sha256"] is not None and file_sha256(source_file)!=record["predictor_source_sha256"]:
+                    raise ValueError("Predictor source changed during position audit")
+                record["manifest_scope"]="Declared test events, ordered local image bytes, controlled fixed-canvas inference"
+                from .metadata_report import write_metadata_report
+                (args.output/"position_audit.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+                write_metadata_report(result,args.command,args.output,args.report_locale)
+                print(f"Position audit: {args.output/'report.html'}")
+                return
             results={"custom_model":audit(samples,predict,args.seed,
                 near_duplicates=args.near_duplicates,near_threshold=args.near_threshold,
                 near_max_comparisons=args.near_max_comparisons,near_max_matches=args.near_max_matches,

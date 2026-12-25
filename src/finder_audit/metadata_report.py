@@ -13,7 +13,8 @@ import uuid
 from .provenance import stable_digest
 from .report import CSS
 
-FORMATS = {"paired-sequence-scores": ("Paired sequence scores", "paired_sequence_scores.json"),
+FORMATS = {"position-audit": ("Controlled position audit", "position_audit.json"),
+           "paired-sequence-scores": ("Paired sequence scores", "paired_sequence_scores.json"),
            "paired-event-predictions": ("Paired event predictions", "paired_event_predictions.json"),
            "event-chronology": ("Fixed-test chronology", "event_chronology.json"),
            "candidate-support": ("Candidate event support", "candidate_support.json"),
@@ -33,6 +34,33 @@ FORMATS = {"paired-sequence-scores": ("Paired sequence scores", "paired_sequence
 
 # Fixed English / Brazilian Portuguese labels; no user-supplied headings.
 T = {
+    "position_title": ("Controlled position audit","Auditoria controlada de posição"),
+    "position_intro": ("Move identical decoded RGB content on a fixed canvas and compare complete event predictions against the centered condition.","Desloque o mesmo conteúdo RGB decodificado em uma tela fixa e compare as previsões dos eventos completos com a condição centralizada."),
+    "position_limit": ("Padding and model preprocessing can introduce artificial cues. Results describe positional sensitivity under this protocol, not proof of a shortcut or causes of errors. Event labels are not verified frame labels. Review small counts before sharing.","As bordas e o pré-processamento do modelo podem introduzir pistas artificiais. Os resultados descrevem a sensibilidade à posição neste protocolo, não comprovam atalhos nem causas de erros. Rótulos de eventos não são rótulos verificados de cada quadro. Revise contagens pequenas antes de compartilhar."),
+    "position_metrics": ("Paired event results","Resultados pareados por evento"),
+    "position_scope_note": ("Mean frame probabilities are pooled per event; each event has equal weight. Known/new groups are defined by declared training membership. Empty or unsupported scopes have no result. Differences are shifted minus centered; ties use lexical class order.","As probabilidades médias dos quadros são agregadas por evento, com o mesmo peso por evento. Grupos conhecidos/novos dependem do treino declarado. Escopos vazios ou sem suporte não têm resultado. Diferenças são deslocado menos centralizado; empates seguem a ordem lexicográfica das classes."),
+    "position_all": ("All test events","Todos os eventos de teste"),
+    "position_frames": ("Test frames","Quadros de teste"),
+    "position_groups": ("Declared groups","Grupos declarados"),
+    "position_inferences": ("Inferences (including repeated controls)","Inferências (incluindo repetição de controle)"),
+    "position_canvas_width": ("Canvas width (px)","Largura da tela (px)"),
+    "position_canvas_height": ("Canvas height (px)","Altura da tela (px)"),
+    "position_shift_x": ("Horizontal shift (px)","Deslocamento horizontal (px)"),
+    "position_shift_y": ("Vertical shift (px)","Deslocamento vertical (px)"),
+    "position_fill": ("Gray fill (0–255)","Preenchimento cinza (0–255)"),
+    "position_repeat": ("Maximum repeated-center probability difference","Diferença máxima de probabilidade na repetição central"),
+    "position_tolerance": ("Repeated-center tolerance","Tolerância da repetição central"),
+    "position_direction": ("Position","Posição"),
+    "position_center": ("Center","Centro"),
+    "position_left": ("Left","Esquerda"),
+    "position_right": ("Right","Direita"),
+    "position_up": ("Up","Acima"),
+    "position_down": ("Down","Abaixo"),
+    "position_change": ("Prediction changes","Mudanças de previsão"),
+    "position_accuracy_delta": ("Accuracy difference (pp)","Diferença de acurácia (p.p.)"),
+    "position_true_delta": ("Mean true-label score difference (pp)","Diferença média do escore da classe verdadeira (p.p.)"),
+    "position_abs_delta": ("Mean absolute true-label difference (pp)","Diferença absoluta média da classe verdadeira (p.p.)"),
+
     "paired_sequence_title": ("Paired whole-event predictions","Previsões pareadas por sequência"),
     "paired_sequence_intro": ("Pool complete frame probabilities for both models and compare identical declared test events.","Agregue probabilidades completas por quadro para os dois modelos e compare os mesmos eventos declarados de teste."),
     "paired_sequence_limit": ("Known/new groups are relative to the declared train membership. No frame ground truth, inference, independence, causal leakage or significance is established. Empty scopes have no measured accuracy.","Grupos conhecidos/novos dependem do treino declarado. Não se estabelece verdade por quadro, inferência, independência, vazamento causal ou significância. Escopos vazios não têm acurácia medida."),
@@ -649,7 +677,33 @@ def render_metadata_report(report, command, locale="en"):
         return f'<section class="model" id="{key}"><h2>{t(key)}</h2>{body}</section>'
     counts=report.get("counts",{})
     sections=[]
-    if command=="coco-camtrap":
+    if command=="position-audit":
+        from .position_audit import DIRECTIONS
+        if report["inferences"] != 6 * report["test_frames"]:
+            raise ValueError("Invalid position support")
+        values = [("position_"+key,n(report[key])) for key in ("canvas_width","canvas_height","shift_x","shift_y","fill")]
+        values += [("position_frames",n(report["test_frames"])),("test_events",n(report["test_events"])),
+                   ("position_inferences",n(report["inferences"])),
+                   ("position_repeat",small_probability(report["repeat_center_max_probability_difference"])),
+                   ("position_tolerance",small_probability(report["repeat_center_tolerance"]))]
+        sections.append(section("overview",table(("indicator","count"),[(t(key),value) for key,value in values])))
+        body=f'<p>{t("position_scope_note")}</p>'
+        for scope,key in (("all_test","position_all"),("test_known_groups","test_known_groups"),("test_new_groups","test_new_groups")):
+            body+=f'<h3>{t(key)}</h3>'
+            data=report["metrics_by_scope"][scope]
+            if data is None:
+                body+=f'<p>{t("calibration_no_events")}</p>'
+                continue
+            body+=table(("test_events","position_groups"),[(n(data["events"]),n(data["groups"]))])
+            rows=[]
+            for direction in DIRECTIONS:
+                v=data["variants"][direction]
+                rows.append((t("position_"+direction),n(v["event_accuracy"],True),signed_pp(v["accuracy_difference"]),
+                             n(v["prediction_change_rate"],True),signed_pp(v["mean_true_score_difference"]),
+                             signed_pp(v["mean_absolute_true_score_difference"],signed=False)))
+            body+=table(("position_direction","event_accuracy","position_accuracy_delta","position_change","position_true_delta","position_abs_delta"),rows)
+        sections.append(section("position_metrics",body))
+    elif command=="coco-camtrap":
         sections.append(section("overview",cards(counts,("image_records","annotation_records","locations","sequences","category_records"))))
     elif command=="microscopy-ablation":
         body=f'<p>{t("ablation_note")}</p>'+cards(counts,("well_records","checked_sites","expected_channel_count","configured_class_count","inference_calls"))
@@ -1007,7 +1061,7 @@ def render_metadata_report(report, command, locale="en"):
     # Static HTML, no external resources, untrusted arbitrary strings never rendered.
     extra="table{min-width:0;table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere}tbody th{min-width:0;max-width:none}td{font-variant-numeric:tabular-nums}meter{display:block;width:100%;min-width:55px;max-width:220px;height:13px;accent-color:#145e50}.wide-table table{min-width:920px}.wide-table th{min-width:88px}.table-wrap:not(.wide-table) th:last-child,.table-wrap:not(.wide-table) td:last-child{min-width:76px}header .brand{color:#c5e5da}@media(max-width:560px){th,td{padding:9px 7px}.table-wrap{max-width:100%}}"
     nav="<nav>"+"".join(f'<a href="#{key}">{t(key)}</a>' for key in anchors)+"</nav>"
-    prefix={"paired-sequence-scores":"paired_sequence_","paired-event-predictions":"paired_event_","event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
+    prefix={"position-audit":"position_","paired-sequence-scores":"paired_sequence_","paired-event-predictions":"paired_event_","event-chronology":"chronology_","candidate-support":"candidate_event_","event-temporal-components":"temporal_component_","event-temporal":"temporal_","sequence-scores":"sequence_","microscopy-ablation":"ablation_","microscopy-onnx":"onnx_","microscopy-tensors":"tensor_","microscopy-tiffs":"tiff_"}.get(command,"")
     return ('<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
