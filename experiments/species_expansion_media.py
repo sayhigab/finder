@@ -13,8 +13,8 @@ from species_expansion_selection import encoded
 PIN = "a479690ced7649e399057e2d883742472c106e3e02b0c3207366874d14980c83"
 
 
-def load_selection(path):
-    if digest(path) != PIN:
+def load_selection(path, pin=PIN):
+    if digest(path) != pin:
         raise ValueError("Expansion selection digest mismatch")
     return json.loads(path.read_text())
 
@@ -60,16 +60,16 @@ def contact(rows, paths, records, target):
         sheet.save(target/f"{start+1:04d}.jpg",quality=85)
 
 
-def materialize(selection, output):
-    rows = load_selection(selection)
+def materialize(selection, output, pin=PIN):
+    rows = load_selection(selection, pin)
     output.mkdir(parents=True)
     (output/"photos").mkdir()
     paths = [output/"photos"/f"{i:04d}.jpg" for i in range(1,len(rows)+1)]
     with ThreadPoolExecutor(max_workers=10) as pool:
         records = list(pool.map(retrieve, [(i,r,p) for i,(r,p) in enumerate(zip(rows,paths),1)]))
-    (output/"hashes.json").write_text(encoded({"selection_sha256":PIN,"records":records}))
+    (output/"hashes.json").write_text(encoded({"selection_sha256":pin,"records":records}))
     contact(rows, paths, records, output/"contact")
-    print(encoded({"selection_sha256":PIN,"hashes_sha256":digest(output/"hashes.json"),
+    print(encoded({"selection_sha256":pin,"hashes_sha256":digest(output/"hashes.json"),
                    "retrieved":sum(r["hash"] is not None for r in records),"selected":len(rows)}))
 
 
