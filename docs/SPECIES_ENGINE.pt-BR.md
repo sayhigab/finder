@@ -100,3 +100,22 @@ os 16 exemplos retidos como irara, inclusive espécies fora do escopo. A
 inspeção mostrou caixas recorrentes sobre o chão e o bebedouro, sem
 acompanhar o animal. Isso mostra por que não liberamos uma identificação
 automática. [Teste, falhas e próximos passos](../experiments/SPECIES_ENGINE_LOCALIZATION_COSTA_RESULTS.md).
+
+## Segunda geração do motor de localização (V2)
+
+A V2 possui um detector neural leve treinado pelo Finder com 249 fotos de
+animais em 199 locais de câmera e 19 fotos vazias de locais também
+representados por animais. A cabeça de ranking agora usa 213 fotos revisadas
+das seis classes. A base MobileNetV3 pré-treinada permanece congelada;
+os pesos do detector e das cabeças são próprios do Finder.
+
+```powershell
+.\.venv\Scripts\python.exe -m finder_audit.species_detector --detector experiments\SPECIES_ENGINE_EXPANSION_DETECTOR.json --crop-head experiments\SPECIES_ENGINE_EXPANSION_CROP_HEAD.json --backbone runs\species-model\mobilenet_v3_small-047dcff4.pth --image "C:\caminho\foto.jpg"
+```
+
+Em uma foto, a saída propõe uma área do animal e até três nomes científicos.
+Mesmo quando uma pontuação é alta, a saída continua `abstain`. A V2 ainda
+não foi avaliada em um conjunto externo. As pontuações não são probabilidades
+calibradas de existência do animal ou de identificação correta.
+
+[Resultados de treinamento e limites](../experiments/SPECIES_ENGINE_EXPANSION_RESULTS.md).
