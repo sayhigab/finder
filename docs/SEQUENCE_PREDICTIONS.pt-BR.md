@@ -154,6 +154,17 @@ peso igual a cada grupo declarado. Os resultados são descritivos:
 não comprovam significância, causalidade ou independência. Não se
 infere verdade por quadro.
 
+Acrescente `--class-support` ao comando pareado para obter revocação
+anônima por classe, acurácia balanceada (média da revocação das classes
+presentes na verdade de cada escopo), referência da classe majoritária
+e concentração de previsões. Uma previsão fora das classes verdadeiras
+do escopo conta como erro. Escopos vazios têm suporte por classe
+`null` no JSON; os números anônimos são locais a cada escopo, na ordem
+de classes compartilhada, e não representam identidades persistentes.
+Não alinhe esses números nem compare acurácia balanceada entre escopos
+com classes verdadeiras diferentes. A opção utiliza os mesmos eventos
+já agregados, sem alterar previsões nem as demais métricas.
+
 Saídas: `paired_sequence_scores.json`, `report.html`, `run.json`.
 Só são exportados agregados numéricos, números anônimos de grupos
 e hashes de origem. Revise contagens pequenas antes de compartilhar.

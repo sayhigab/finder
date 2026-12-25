@@ -146,6 +146,16 @@ both incorrect. The group-weighted mean weights each declared group
 equally. These counts are descriptive, not a significance test or proof
 of independence or causality. No frame-level truth is inferred.
 
+Add `--class-support` to the paired command for per-scope anonymous
+class recall, balanced accuracy (mean recall over classes present in that
+scope's truth), majority baseline and prediction concentration. A
+prediction outside that scope's truth counts as an error. Empty scopes
+have JSON `null` class support; class ordinals are local to each scope
+in shared class order, not persistent identities. Do not align ordinals
+or compare balanced accuracy across scopes with different truth classes.
+The option uses the already pooled fixed events and changes neither
+their predictions nor the other reported metrics.
+
 Outputs: `paired_sequence_scores.json`, `report.html`, `run.json`.
 Only aggregate numbers, anonymous group ordinals and source hashes are
 exported. Review small-cell aggregates before sharing. Re-render with
