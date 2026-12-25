@@ -103,3 +103,58 @@ python experiments/karoo_paired_sequence_check.py --directory runs/karoo --class
 The enabled aggregate SHA-256 is
 `faa518629bd9485a611c94b43c6a36a501d1b8704243d748df1e90bf833e19e5`.
 English and Portuguese reports, raw probabilities and images remain local.
+
+## Opt-in probability quality on the locked Karoo scores
+
+We verified `--calibration` on the exact same 240 JPEGs and 80 declared
+three-frame events: the complete preflight, original model result, both
+private score hashes and default paired JSON reproduced exactly. This is
+a **regression verification on an existing cohort**, not a new independent
+benchmark or a claim about the accuracy of Finder itself.
+
+| Test scope | Model | Accuracy | Mean top confidence | Brier (0–2) | Mean log loss | Top-label ECE |
+|---|---|---:|---:|---:|---:|---:|
+| All (50) | Raw | 52% | 85.09% | 0.75783 | 1.37423 | 33.09% |
+| All (50) | Frozen ResNet50 | 78% | 83.21% | 0.34558 | 0.53526 | 11.03% |
+| Known (10) | Raw | 60% | 82.91% | 0.64121 | 0.94089 | 23.84% |
+| Known (10) | Frozen ResNet50 | 90% | 89.95% | 0.23314 | 0.41392 | 16.62% |
+| New (40) | Raw | 50% | 85.63% | 0.78699 | 1.48257 | 35.63% |
+| New (40) | Frozen ResNet50 | 75% | 81.53% | 0.37369 | 0.56559 | 11.90% |
+
+In held-out groups the raw baseline's mean confidence exceeds measured
+accuracy by 35.63 percentage points, compared with 6.53 points for frozen
+ResNet50. The known-group frozen ResNet50's near-zero *overall* signed
+gap does **not** mean perfect calibration: the binned ECE is 16.62%.
+No exact zero true-label probabilities occurred here. Independent
+NumPy calculations and scikit-learn log loss agree with all three
+paired test scopes; the single-score and paired diagnostic results also
+agree. A real score file missing one frame was rejected before producing
+a result. The aggregate JSON and HTML reports in both languages were
+checked for source identifiers.
+
+These statistics use equal event weighting, ten fixed confidence bins,
+and the entire shared class order. In this small, two-class, five-held-out-group
+cohort the bins can contain few observations or dependent events. Lower
+loss and ECE are descriptive of this particular cohort; they do not
+establish general calibration, causality, or group independence. No
+calibrator was fitted or threshold tuned on the test set.
+
+To reproduce after regenerating the exact private exports as described
+above, run the original paired command into `runs/karoo/paired-sequence`
+and the following commands in a fresh output directory.
+
+```sh
+a=runs/karoo/private-score-inputs/raw_pixels
+b=runs/karoo/private-score-inputs/resnet50_frozen
+finder-audit paired-sequence-scores --metadata "$a/events.csv" --frames "$a/frames.csv" --first "$a/scores.csv" --second "$b/scores.csv" --class-order "$a/classes.json" --calibration --output runs/karoo/paired-calibration --report-locale pt-BR
+finder-audit sequence-scores --metadata "$a/events.csv" --frames "$a/frames.csv" --scores "$a/scores.csv" --class-order "$a/classes.json" --calibration --output runs/karoo/raw-calibration --report-locale pt-BR
+finder-audit sequence-scores --metadata "$b/events.csv" --frames "$b/frames.csv" --scores "$b/scores.csv" --class-order "$b/classes.json" --calibration --output runs/karoo/resnet-calibration --report-locale pt-BR
+for run in paired-calibration raw-calibration resnet-calibration; do
+    finder-audit render-metadata-report --run "runs/karoo/$run" --output "runs/karoo/$run-en"
+done
+python experiments/karoo_calibration_check.py --directory runs/karoo
+```
+
+[Aggregate verification and exact input-linked output hash](KAROO_CALIBRATION_VERIFICATION.json).
+Only aggregate results and reference code are published; images, identifiers,
+per-frame scores and generated local reports are not included.

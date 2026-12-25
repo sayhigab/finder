@@ -1,0 +1,526 @@
+{
+  "source_hashes_match_both_prior_reports": true,
+  "default_paired_report_byte_identical": true,
+  "default_paired_sha256": "06a5416077fd11279e275b284d22b7b59becb9fb26bf88e38c1ea54d4cb8b4f2",
+  "only_calibration_added_to_single_and_paired_reports": true,
+  "independent_numpy_and_sklearn_references_agree": true,
+  "single_and_paired_scope_calibration_agree": true,
+  "missing_real_frame_prediction_rejected": true,
+  "bilingual_aggregate_reports_exclude_source_identifiers": true,
+  "calibration_report_sha256": "fa3c814701ef7cc747879fba66cd20232644ed163e92f2a23eac0b292afc9d10",
+  "calibration_by_scope": {
+    "test": {
+      "first": {
+        "events": 50,
+        "mean_confidence": 0.8508917505909578,
+        "accuracy": 0.52,
+        "confidence_minus_accuracy": 0.33089175059095777,
+        "multiclass_brier": 0.7578308028584354,
+        "mean_negative_log_likelihood": 1.3742331741665454,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.3308917505909578,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 3,
+            "mean_confidence": 0.5634009591040662,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 8,
+            "mean_confidence": 0.6494579285468075,
+            "accuracy": 0.625
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 5,
+            "mean_confidence": 0.753213184567263,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 8,
+            "mean_confidence": 0.8522356807828456,
+            "accuracy": 0.625
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 26,
+            "mean_confidence": 0.9644142251831597,
+            "accuracy": 0.46153846153846156
+          }
+        ]
+      },
+      "second": {
+        "events": 50,
+        "mean_confidence": 0.8321084103904833,
+        "accuracy": 0.78,
+        "confidence_minus_accuracy": 0.052108410390483306,
+        "multiclass_brier": 0.34557828812361224,
+        "mean_negative_log_likelihood": 0.5352588619000159,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.1102926207328123,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 5,
+            "mean_confidence": 0.5393284237691038,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 7,
+            "mean_confidence": 0.659883453002146,
+            "accuracy": 0.7142857142857143
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 7,
+            "mean_confidence": 0.7470812073687476,
+            "accuracy": 0.8571428571428571
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 5,
+            "mean_confidence": 0.8461422580091336,
+            "accuracy": 0.8
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 26,
+            "mean_confidence": 0.9549736341552586,
+            "accuracy": 0.8076923076923077
+          }
+        ]
+      },
+      "second_minus_first": {
+        "multiclass_brier": -0.41225251473482316,
+        "mean_negative_log_likelihood": -0.8389743122665295,
+        "top_label_ece": -0.2205991298581455
+      }
+    },
+    "test_known_groups": {
+      "first": {
+        "events": 10,
+        "mean_confidence": 0.8291234977905481,
+        "accuracy": 0.6,
+        "confidence_minus_accuracy": 0.22912349779054808,
+        "multiclass_brier": 0.6412082906145555,
+        "mean_negative_log_likelihood": 0.9408934642408064,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.2383839122312322,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 3,
+            "mean_confidence": 0.6512326425988598,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 3,
+            "mean_confidence": 0.859357496129823,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 4,
+            "mean_confidence": 0.939866140429858,
+            "accuracy": 0.5
+          }
+        ]
+      },
+      "second": {
+        "events": 10,
+        "mean_confidence": 0.8994887186576908,
+        "accuracy": 0.9,
+        "confidence_minus_accuracy": -0.0005112813423092666,
+        "multiclass_brier": 0.23313544471893474,
+        "mean_negative_log_likelihood": 0.41392107309266446,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.16614558909187896,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 2,
+            "mean_confidence": 0.6575276849026669,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 1,
+            "mean_confidence": 0.8516602780237246,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 7,
+            "mean_confidence": 0.9754530769639782,
+            "accuracy": 0.8571428571428571
+          }
+        ]
+      },
+      "second_minus_first": {
+        "multiclass_brier": -0.40807284589562076,
+        "mean_negative_log_likelihood": -0.526972391148142,
+        "top_label_ece": -0.07223832313935324
+      }
+    },
+    "test_new_groups": {
+      "first": {
+        "events": 40,
+        "mean_confidence": 0.8563338137910602,
+        "accuracy": 0.5,
+        "confidence_minus_accuracy": 0.3563338137910602,
+        "multiclass_brier": 0.7869864309194053,
+        "mean_negative_log_likelihood": 1.4825681016479804,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.35633381379106027,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 3,
+            "mean_confidence": 0.5634009591040662,
+            "accuracy": 0.3333333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 5,
+            "mean_confidence": 0.648393100115576,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 5,
+            "mean_confidence": 0.753213184567263,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 5,
+            "mean_confidence": 0.8479625915746591,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 22,
+            "mean_confidence": 0.9688775133201236,
+            "accuracy": 0.45454545454545453
+          }
+        ]
+      },
+      "second": {
+        "events": 40,
+        "mean_confidence": 0.8152633333236814,
+        "accuracy": 0.75,
+        "confidence_minus_accuracy": 0.0652633333236814,
+        "multiclass_brier": 0.3736889989747816,
+        "mean_negative_log_likelihood": 0.5655933091018538,
+        "zero_true_probability_events": 0,
+        "top_label_ece": 0.1189528048023439,
+        "confidence_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "events": 0,
+            "mean_confidence": null,
+            "accuracy": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "events": 5,
+            "mean_confidence": 0.5393284237691038,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "events": 5,
+            "mean_confidence": 0.6608257602419376,
+            "accuracy": 0.6
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "events": 7,
+            "mean_confidence": 0.7470812073687476,
+            "accuracy": 0.8571428571428571
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "events": 4,
+            "mean_confidence": 0.8447627530054859,
+            "accuracy": 0.75
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "events": 19,
+            "mean_confidence": 0.947428576278362,
+            "accuracy": 0.7894736842105263
+          }
+        ]
+      },
+      "second_minus_first": {
+        "multiclass_brier": -0.41329743194462376,
+        "mean_negative_log_likelihood": -0.9169747925461266,
+        "top_label_ece": -0.2373810089887164
+      }
+    }
+  }
+}
