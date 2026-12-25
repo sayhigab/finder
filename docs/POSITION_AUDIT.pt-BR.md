@@ -23,3 +23,7 @@ Cada evento agrega probabilidades dos quadros pela média aritmética, com o mes
 `position_audit.json` e o HTML bilíngue offline contêm agregados, sem caminhos, identificadores ou previsões individuais. `run.json` registra hashes do manifesto, bytes de entrada ordenados e proveniência configurada. Use `--report-locale pt-BR` ou regenere com `render-metadata-report`. Revise contagens pequenas antes de compartilhar.
 
 A referência é a imagem centralizada com borda, e não a imagem original sem borda. Bordas e pré-processamento podem introduzir pistas artificiais. O diagnóstico não demonstra que uma diferença é causada pela posição do animal ou pela paisagem, que uma característica é um atalho ou que a observação generaliza. Estabilidade tampouco prova ausência de atalhos. Não há limiar de significância ou alegação de independência.
+
+## Exemplo com dados reais
+
+A [comparação de Karoo](../experiments/KAROO_RESNET_POSITION_RESULTS.md) aplica esses controles a um classificador de pixels brutos e outro com ResNet50 congelada. Nos mesmos 50 eventos, a acurácia da ResNet50 caiu de 74% para 68% nos deslocamentos para a direita e para cima, embora a composição tenha preservado todos os pixels da imagem. O recorte central posterior pode influenciar o resultado: a comparação descreve os dois fluxos completos, não a invariância intrínseca das arquiteturas.

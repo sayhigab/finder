@@ -23,3 +23,7 @@ Each event pools its declared frame probabilities by arithmetic mean; each event
 `position_audit.json` and the offline bilingual HTML report contain aggregates, not source paths, identifiers or predictions. `run.json` binds the manifest and ordered input bytes and configured model provenance. Use `--report-locale pt-BR` or re-render through `render-metadata-report`. Review small counts before sharing.
 
 A centered padded image is the reference, not the unpadded original. Padding edges and preprocessing may create artificial cues; the audit does not establish that an observed difference is caused by landscape or animal position, that a feature is a shortcut, or that results generalize. A stable prediction does not imply the absence of shortcut learning. No significance threshold or independence claim is made.
+
+## Worked example
+
+The [Karoo comparison](../experiments/KAROO_RESNET_POSITION_RESULTS.md) applies these controls to a raw-pixel classifier and a frozen ResNet50 pipeline. On the same 50 events, ResNet50's accuracy fell from 74% to 68% for right and up shifts, even though composition preserved every source pixel. Its subsequent center crop is an important confound; the comparison describes the two complete pipelines, not intrinsic architectural invariance.
