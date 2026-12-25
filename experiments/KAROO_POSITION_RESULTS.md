@@ -23,3 +23,5 @@ python experiments/karoo_position_evaluate.py --directory runs/karoo --output ru
 ```
 
 The script requires the installed Finder demo dependencies and all locked, local, previously screened files. It creates a private event manifest and returns aggregate JSON only. It refuses changed cohort hashes, invalid baseline accuracy, changed image bytes or failed reference comparisons. Review small counts and avoid publishing source identifiers or images.
+
+Follow-up: [the frozen ResNet50 position diagnostic](KAROO_RESNET_POSITION_RESULTS.md) now tests the same cohort, with its original resize-and-crop preprocessing explicitly treated as a confound.

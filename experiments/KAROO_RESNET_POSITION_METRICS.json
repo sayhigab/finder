@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "selection_sha256": "50fae7a77f02f8a0480312cced25461c449cc4fe10479dc91fc41afeaa93c554",
+  "preflight_matches_prior": true,
+  "model": "resnet50_frozen_standardized_logistic_regression_original_train_events",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "sklearn": "1.8.0"
+  },
+  "independent_numpy_reference_agrees": true,
+  "position_audit": {
+    "schema_version": 1,
+    "dataset_format": "Controlled position audit",
+    "canvas_width": 3240,
+    "canvas_height": 2500,
+    "shift_x": 324,
+    "shift_y": 250,
+    "fill": 127,
+    "test_frames": 150,
+    "test_events": 50,
+    "inferences": 900,
+    "max_inferences": 900,
+    "repeat_center_max_probability_difference": 0.0,
+    "repeat_center_tolerance": 1e-06,
+    "train_metadata_available": true,
+    "metrics_by_scope": {
+      "all_test": {
+        "events": 50,
+        "groups": 10,
+        "variants": {
+          "center": {
+            "event_accuracy": 0.74,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.0,
+            "mean_true_score_difference": 0.0,
+            "mean_absolute_true_score_difference": 0.0
+          },
+          "left": {
+            "event_accuracy": 0.74,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.08,
+            "mean_true_score_difference": 0.014005801582951324,
+            "mean_absolute_true_score_difference": 0.06230103313820452
+          },
+          "right": {
+            "event_accuracy": 0.68,
+            "accuracy_difference": -0.05999999999999994,
+            "prediction_change_rate": 0.1,
+            "mean_true_score_difference": -0.03148134785251338,
+            "mean_absolute_true_score_difference": 0.09113560909400541
+          },
+          "up": {
+            "event_accuracy": 0.68,
+            "accuracy_difference": -0.05999999999999994,
+            "prediction_change_rate": 0.06,
+            "mean_true_score_difference": -0.05880402591633613,
+            "mean_absolute_true_score_difference": 0.10024906305060151
+          },
+          "down": {
+            "event_accuracy": 0.74,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.08,
+            "mean_true_score_difference": 0.033756652611498766,
+            "mean_absolute_true_score_difference": 0.08254510332678827
+          }
+        }
+      },
+      "test_known_groups": {
+        "events": 10,
+        "groups": 5,
+        "variants": {
+          "center": {
+            "event_accuracy": 0.8,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.0,
+            "mean_true_score_difference": 0.0,
+            "mean_absolute_true_score_difference": 0.0
+          },
+          "left": {
+            "event_accuracy": 0.8,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.2,
+            "mean_true_score_difference": -0.040502736971204566,
+            "mean_absolute_true_score_difference": 0.1365573838309581
+          },
+          "right": {
+            "event_accuracy": 0.7,
+            "accuracy_difference": -0.10000000000000009,
+            "prediction_change_rate": 0.1,
+            "mean_true_score_difference": -0.03538369158621679,
+            "mean_absolute_true_score_difference": 0.10353645120285881
+          },
+          "up": {
+            "event_accuracy": 0.7,
+            "accuracy_difference": -0.10000000000000009,
+            "prediction_change_rate": 0.1,
+            "mean_true_score_difference": -0.07491291953752678,
+            "mean_absolute_true_score_difference": 0.14086145351487436
+          },
+          "down": {
+            "event_accuracy": 0.8,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.2,
+            "mean_true_score_difference": 0.08673466953036468,
+            "mean_absolute_true_score_difference": 0.13982245980174085
+          }
+        }
+      },
+      "test_new_groups": {
+        "events": 40,
+        "groups": 5,
+        "variants": {
+          "center": {
+            "event_accuracy": 0.725,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.0,
+            "mean_true_score_difference": 0.0,
+            "mean_absolute_true_score_difference": 0.0
+          },
+          "left": {
+            "event_accuracy": 0.725,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.05,
+            "mean_true_score_difference": 0.027632936221490302,
+            "mean_absolute_true_score_difference": 0.04373694546501612
+          },
+          "right": {
+            "event_accuracy": 0.675,
+            "accuracy_difference": -0.04999999999999993,
+            "prediction_change_rate": 0.1,
+            "mean_true_score_difference": -0.030505761919087528,
+            "mean_absolute_true_score_difference": 0.08803539856679204
+          },
+          "up": {
+            "event_accuracy": 0.675,
+            "accuracy_difference": -0.04999999999999993,
+            "prediction_change_rate": 0.05,
+            "mean_true_score_difference": -0.05477680251103846,
+            "mean_absolute_true_score_difference": 0.09009596543453328
+          },
+          "down": {
+            "event_accuracy": 0.725,
+            "accuracy_difference": 0.0,
+            "prediction_change_rate": 0.05,
+            "mean_true_score_difference": 0.020512148381782284,
+            "mean_absolute_true_score_difference": 0.06822576420805011
+          }
+        }
+      }
+    }
+  },
+  "prior_resnet50_event_accuracy_reproduced": {
+    "train": 1.0,
+    "seen_test": 0.9,
+    "heldout_test": 0.75
+  },
+  "prior_resnet50_confusion_counts_reproduced": true,
+  "model_provenance": {
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "weights": "ResNet50_Weights.IMAGENET1K_V2",
+    "weights_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+    "weight_url": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+    "pretraining_overlap": "unknown"
+  },
+  "preprocessing": "Original IMAGENET1K_V2 resize shorter side 232, center crop 224, normalize; may clip content after composition"
+}
