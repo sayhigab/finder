@@ -1,0 +1,189 @@
+{
+  "confusion": {
+    "cuniculus paca": {
+      "cuniculus paca": 4,
+      "dasypus novemcinctus": 2,
+      "procyon cancrivorus": 1
+    },
+    "eira barbara": {
+      "dasypus novemcinctus": 1,
+      "eira barbara": 9
+    },
+    "leopardus pardalis": {
+      "cuniculus paca": 4,
+      "dasypus novemcinctus": 2,
+      "eira barbara": 1,
+      "leopardus pardalis": 2
+    },
+    "nasua nasua": {
+      "eira barbara": 1,
+      "nasua nasua": 5,
+      "procyon cancrivorus": 1
+    }
+  },
+  "duplicate_endpoints_excluded": 4,
+  "fixed_cut_diagnostics": {
+    "0.5": {
+      "empty": {
+        "accepted": 21,
+        "correct_accepted": null,
+        "n": 21
+      },
+      "known": {
+        "accepted": 32,
+        "correct_accepted": 19,
+        "n": 33
+      },
+      "unknown": {
+        "accepted": 13,
+        "correct_accepted": null,
+        "n": 14
+      }
+    },
+    "0.8": {
+      "empty": {
+        "accepted": 12,
+        "correct_accepted": null,
+        "n": 21
+      },
+      "known": {
+        "accepted": 17,
+        "correct_accepted": 11,
+        "n": 33
+      },
+      "unknown": {
+        "accepted": 10,
+        "correct_accepted": null,
+        "n": 14
+      }
+    },
+    "0.9": {
+      "empty": {
+        "accepted": 9,
+        "correct_accepted": null,
+        "n": 21
+      },
+      "known": {
+        "accepted": 12,
+        "correct_accepted": 10,
+        "n": 33
+      },
+      "unknown": {
+        "accepted": 6,
+        "correct_accepted": null,
+        "n": 14
+      }
+    },
+    "0.95": {
+      "empty": {
+        "accepted": 7,
+        "correct_accepted": null,
+        "n": 21
+      },
+      "known": {
+        "accepted": 7,
+        "correct_accepted": 6,
+        "n": 33
+      },
+      "unknown": {
+        "accepted": 4,
+        "correct_accepted": null,
+        "n": 14
+      }
+    }
+  },
+  "gate_passed": true,
+  "head_sha256": "7cc91c0a4c3567fdcedc33c53be053a5586255df2f4c4b5dc50c62bb3bc87442",
+  "head_threshold": null,
+  "inference_seconds": 2.6940813420001177,
+  "known_balanced_top1": 0.601984126984127,
+  "known_location_count": 22,
+  "known_location_macro_top1": 0.678030303030303,
+  "known_locations": {
+    "ocelot": 6,
+    "south_american_coati": 5,
+    "spotted_paca": 7,
+    "tayra": 9
+  },
+  "known_n": 33,
+  "known_top1_accuracy": 0.6060606060606061,
+  "known_top1_correct": 20,
+  "known_top3_accuracy": 0.8787878787878788,
+  "known_top3_correct": 29,
+  "max_scores": {
+    "empty": {
+      "max": 0.996088091697378,
+      "mean": 0.8040084873586641,
+      "median": 0.8854095881594727,
+      "n": 21
+    },
+    "known": {
+      "max": 0.9999920987545557,
+      "mean": 0.8071276530814057,
+      "median": 0.812806853706606,
+      "n": 33
+    },
+    "unknown": {
+      "max": 0.9999372724346245,
+      "mean": 0.8268746696521093,
+      "median": 0.8749664786180282,
+      "n": 14
+    }
+  },
+  "per_category_counts": {
+    "black_agouti": {
+      "n": 6
+    },
+    "empty": {
+      "n": 21
+    },
+    "giant_anteater": {
+      "n": 6
+    },
+    "lowland_tapir": {
+      "n": 2
+    },
+    "ocelot": {
+      "n": 9,
+      "top1": 2,
+      "top3": 7
+    },
+    "south_american_coati": {
+      "n": 7,
+      "top1": 5,
+      "top3": 6
+    },
+    "spotted_paca": {
+      "n": 7,
+      "top1": 4,
+      "top3": 6
+    },
+    "tayra": {
+      "n": 10,
+      "top1": 9,
+      "top3": 10
+    }
+  },
+  "retained_support": {
+    "black_agouti": 6,
+    "empty": 21,
+    "giant_anteater": 6,
+    "lowland_tapir": 2,
+    "ocelot": 9,
+    "south_american_coati": 7,
+    "spotted_paca": 7,
+    "tayra": 10
+  },
+  "review_counts": {
+    "multiple_animals": 2,
+    "unclear": 84,
+    "visible_consistent_animal": 48,
+    "visibly_empty": 21
+  },
+  "review_sha256": "c01a95ddf6a40035925e890dc65cf54d44ef9834f9d2448f533ffe6395e105da",
+  "screen_sha256": "29ede68d71fbcf432fb5a8391147f0881f329e672ca93015ac706997ea87ad2e",
+  "selection_sha256": "d413a6b052db5ff42485d8598bbeab571ae775a5788b0e82c11df215ac1544fc",
+  "status": "external_ranking_evaluated_not_calibrated",
+  "uniform_random_top1": 0.16666666666666666,
+  "uniform_random_top3": 0.5
+}
