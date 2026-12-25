@@ -107,3 +107,8 @@ this run, not agreement by another reviewer.
 Data: [Orinoquía Camera Traps](https://lila.science/datasets/orinoquia-camera-traps/),
 CDLA Permissive; Vélez et al. (2023),
 [Methods in Ecology and Evolution](https://doi.org/10.1111/2041-210X.14044).
+
+Re-running the frozen evaluator against the identical screened files and
+bound review reproduced every published aggregate metric exactly except the
+elapsed inference time (2.69 versus 2.86 seconds). This establishes a repeat
+on the same CPU environment, not independent replication.
