@@ -12,6 +12,8 @@ from finder_audit.geometric_duplicates import geometric_candidates
 from species_pilot_selection import digest
 from species_pilot_media import fetch_one, inspect_image, cross_split_exact
 
+MIRROR = "https://lilawildlife.blob.core.windows.net/lila-wildlife/wcs-unzipped/"
+
 SELECTED_SHA256 = "d2ac01d243dce9d902d676b8568558d37f5026ea6c7d6021b44cb96e76b174e0"
 
 
@@ -71,6 +73,14 @@ def screen(rows, paths, hashes):
             "complete":True}
 
 
+def fetch_with_mirror(task):
+    try:
+        return fetch_one(task), "gcp_or_preverified"
+    except ValueError:
+        # LILA explicitly lists this HTTPS mirror for the identical image path.
+        return fetch_one(task,base=MIRROR), "azure"
+
+
 def materialize(selection,output):
     rows = load_selection(selection)
     output.mkdir(parents=True,exist_ok=True)
@@ -78,8 +88,9 @@ def materialize(selection,output):
     photos.mkdir(exist_ok=True)
     paths = [photos/f"{i:04d}.jpg" for i in range(1,len(rows)+1)]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        hashes = list(pool.map(fetch_one,[(i,r,p) for i,(r,p) in enumerate(zip(rows,paths),1)]))
-    data = {"selection_sha256":SELECTED_SHA256,"hashes":hashes}
+        downloaded = list(pool.map(fetch_with_mirror,[(i,r,p) for i,(r,p) in enumerate(zip(rows,paths),1)]))
+    hashes, sources = zip(*downloaded)
+    data = {"selection_sha256":SELECTED_SHA256,"hashes":hashes,"sources":sources}
     (output/"private-hashes.json").write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
     contact(rows,paths,output/"contact")
 

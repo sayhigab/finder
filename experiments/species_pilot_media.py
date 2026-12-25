@@ -34,7 +34,7 @@ def load_selection(path):
     return rows
 
 
-def fetch_one(task):
+def fetch_one(task, *, base=BASE):
     ordinal, row, target = task
     if not safe_path(row["path"]):
         raise ValueError(f"Unsafe path at ordinal {ordinal}")
@@ -42,8 +42,8 @@ def fetch_one(task):
         raise ValueError(f"Image too large at ordinal {ordinal}")
     try:
         if not target.exists():
-            with urlopen(BASE + quote(row["path"], safe="/"), timeout=40) as stream:
-                if not stream.geturl().startswith(BASE):
+            with urlopen(base + quote(row["path"], safe="/"), timeout=40) as stream:
+                if not stream.geturl().startswith(base):
                     raise ValueError("Unexpected redirect")
                 data = stream.read(MAX_BYTES + 1)
                 if not data or len(data) > MAX_BYTES:
