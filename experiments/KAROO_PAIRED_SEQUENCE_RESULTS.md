@@ -59,3 +59,47 @@ python experiments/karoo_paired_sequence_check.py --directory runs/karoo
 
 Only the aggregate and verification are published. Per-event and
 per-frame labels, scores, images, paths and identifiers remain local.
+
+## Opt-in class support on the identical cohort
+
+The `--class-support` switch exposes per-class recall, balanced accuracy
+and prediction concentration for the complete test set and for each declared
+camera-group scope. This is a verification of the diagnostic, not a new
+benchmark. We reacquired the same 240 JPEGs, verified the prior byte/pixel
+preflight and matching prior screening, and reproduced the model report,
+two source score hashes and default paired report byte for byte. Independent
+NumPy and scikit-learn calculations checked all three scoped class summaries
+and each anonymous class row. The report without the option is unchanged;
+the option adds class support only. A missing score in the real second export
+was rejected without emitting a partial class report.
+
+| Fixed scope | Truth support per class | Raw balanced accuracy | ResNet50 balanced accuracy | Raw recall (1 / 2) | ResNet50 recall (1 / 2) |
+|---|---:|---:|---:|---:|---:|
+| All test events | 25 / 25 | 52% | 78% | 44% / 60% | 80% / 76% |
+| Known groups | 5 / 5 | 60% | 90% | 40% / 80% | 80% / 100% |
+| New groups | 20 / 20 | 50% | 75% | 45% / 55% | 80% / 70% |
+
+Balanced and ordinary accuracy agree here because class support is equal.
+Neither model predicts only one class in these scopes, and the stronger
+representation improves both classes on the held-out groups. The two
+classes and five held-out groups remain limited evidence; the observed
+differences are not proof of causal shortcut learning. Ordinals are
+scope-local and must not be aligned when truth support differs.
+
+Run the first reproduction commands above with the original thread settings
+(no extra BLAS/OpenMP environment overrides). A separate trial setting
+`OMP_NUM_THREADS=2`, `OPENBLAS_NUM_THREADS=2`, and `MKL_NUM_THREADS=2`
+reproduced all paired hard-prediction metrics but **not** the exact floating
+score-file hashes. Removing these extra overrides restored the pinned
+fingerprints; byte-level score reproducibility is environment-dependent.
+
+```sh
+finder-audit paired-sequence-scores --metadata runs/karoo/private-score-inputs/raw_pixels/events.csv --frames runs/karoo/private-score-inputs/raw_pixels/frames.csv --first runs/karoo/private-score-inputs/raw_pixels/scores.csv --second runs/karoo/private-score-inputs/resnet50_frozen/scores.csv --class-order runs/karoo/private-score-inputs/raw_pixels/classes.json --output runs/karoo/paired-sequence-class --report-locale pt-BR --class-support
+finder-audit render-metadata-report --run runs/karoo/paired-sequence-class --output runs/karoo/paired-sequence-class-en
+python experiments/karoo_paired_sequence_check.py --directory runs/karoo --class-support-directory runs/karoo/paired-sequence-class
+```
+
+[Verification with anonymous class support](KAROO_PAIRED_CLASS_VERIFICATION.json).
+The enabled aggregate SHA-256 is
+`faa518629bd9485a611c94b43c6a36a501d1b8704243d748df1e90bf833e19e5`.
+English and Portuguese reports, raw probabilities and images remain local.
