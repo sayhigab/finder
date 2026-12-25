@@ -103,3 +103,43 @@ Compare the new `footer-results.json` to the published aggregate
 Raw media, source identifiers and individual predictions are not
 distributed. The publisher and licensing information are documented
 in the original selection protocol.
+
+## Standalone class-balanced verification
+
+The original 263 verified images were reacquired and the complete
+border results reproduced byte for byte. We exported all twelve
+model/arm/contrast prediction pairs locally and used
+`finder-audit paired-event-predictions --class-support` on each.
+Every prior paired event report matched exactly; NumPy counts and
+scikit-learn class recall independently confirmed the new diagnostics.
+See [the class-support aggregate](MOUNTAIN_ZEBRA_CLASS_VERIFICATION.json).
+
+| Model / arm | Original balanced accuracy | Bottom | Top | Distinct predictions after bottom |
+|---|---:|---:|---:|---:|
+| RGB / far | 54.25% | 50.00% | 56.04% | 1 |
+| RGB / near | 54.26% | 50.00% | 56.84% | 1 |
+| ResNet50 / far | 84.48% | 85.86% | 85.07% | 2 |
+| ResNet50 / near | 85.46% | 83.90% | 85.26% | 2 |
+
+The majority baseline is 127/178 (71.35%). For both RGB bottom
+variants the minority recall was exactly zero, and the CLI flagged
+a single predicted class on multi-class truth. These numbers differ
+from equal-stratum accuracy because classes and strata are distinct:
+the four strata are not equally sized even within each class.
+This verifies the diagnostic on the already evaluated cohort; it
+does not independently validate the model or prove footer reliance.
+
+To reproduce the private CSV exports and standalone installed-CLI
+verification, use fresh local output directories:
+
+```sh
+python experiments/mountain_zebra_footer_evaluate.py --directory runs/mtz/pilot --export-paired-inputs
+python experiments/mountain_zebra_class_verify.py --directory runs/mtz/pilot
+```
+
+The verifier requires the exact previous border metrics, compares
+all twelve original paired reports, and checks the class aggregates
+against sklearn and NumPy. See the [generic CLI guide](../docs/PAIRED_EVENT_PREDICTIONS.md).
+Only anonymous counts and provenance appear in the committed
+verification JSON (SHA-256
+`af381cf13b7ad580b247ce4e399c48377f2b3c23d4a25f6b6ab5e34a0ae42eaa`).
