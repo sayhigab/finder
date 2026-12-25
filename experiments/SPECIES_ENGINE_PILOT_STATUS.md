@@ -51,3 +51,5 @@ See [model artifact](SPECIES_ENGINE_TRAINING_ONLY_HEAD.json), [aggregate trainin
 ## Overlay diagnostic
 
 The preregistered [top/bottom 12% diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC_PROTOCOL.md) completed every cross-split pair. The 1,076 unmasked SIFT candidates dropped to zero with the exclusions; none survived and no new candidates appeared. But 87 of 370 annotated animal boxes intersected these regions. This is evidence that raster borders strongly influence the geometry search, not that all candidates were false positives. Do not automatically accept masked-away candidates or remove animal evidence; the dHash queue is unchanged. [Aggregate diagnostic](SPECIES_ENGINE_DUPLICATE_DIAGNOSTIC.json).
+
+An independent repeat of the same training-only command in a fresh output directory produced a byte-identical numeric head with the same SHA-256. This is implementation reproducibility on this environment, not replication across hardware or a species accuracy estimate.
