@@ -40,7 +40,60 @@ def verify_original_baseline(model, original, labels, events, published, model_n
     return previous_accuracy
 
 
-def evaluate(directory, output, model_name="raw_pixels"):
+CROPPED_COMPARATOR_SHA256 = "c9cf209e80b306a4fc8e0cdd848f68038f4be72a42cc3d9d06d1386db9aa2e86"
+
+
+def read_cropped_comparator(path):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CROPPED_COMPARATOR_SHA256:
+        raise ValueError("Cropped comparator differs from preregistered artifact")
+    return json.loads(raw)
+
+
+def whole_frame_baseline(model, extract, directory, events, labels):
+    """Evaluate the same fitted head, without fitting to alternate features."""
+    frame_probs = []
+    for i in range(len(events)):
+        for j in range(3):
+            with Image.open(local_path(directory, i, j)) as im:
+                f = extract(im.convert("RGB")).astype(np.float64)
+            if f.shape != (2048,) or not np.isfinite(f).all():
+                raise ValueError("Unexpected whole-frame features")
+            frame_probs.append(model.predict_proba(f[None])[0])
+    probabilities = np.asarray(frame_probs)
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Nonfinite whole-frame probabilities")
+    predicted = model.classes_[probabilities.reshape(len(events), 3, 2).mean(axis=1).argmax(axis=1)]
+    return {name: float(np.mean(predicted[mask] == labels[mask]))
+            for name in ("train", "seen_test", "heldout_test")
+            for mask in [np.array([e["split"] == name for e in events])]}
+
+
+def compare_scopes(result, comparator):
+    """Compare descriptive aggregates only, not unmatched individual predictions."""
+    keys = ("canvas_width", "canvas_height", "shift_x", "shift_y", "fill",
+            "test_frames", "test_events", "inferences")
+    if any(result[key] != comparator[key] for key in keys):
+        raise ValueError("Comparator geometry or counts differ")
+    if result["metrics_by_scope"].keys() != comparator["metrics_by_scope"].keys():
+        raise ValueError("Comparator scopes differ")
+    differences = {}
+    for scope, summary in result["metrics_by_scope"].items():
+        previous = comparator["metrics_by_scope"][scope]
+        if (summary["events"], summary["groups"]) != (previous["events"], previous["groups"]):
+            raise ValueError("Comparator support differs")
+        differences[scope] = {direction: {
+            metric: float(value - previous["variants"][direction][metric])
+            for metric, value in summary["variants"][direction].items()}
+            for direction in DIRECTIONS}
+    return differences
+
+
+def evaluate(directory, output, model_name="raw_pixels", *, whole_frame=False):
+    if whole_frame and model_name != "resnet50_frozen":
+        raise ValueError("Whole-frame intervention requires ResNet50")
+    cropped_comparator = (read_cropped_comparator(
+        Path(__file__).with_name("KAROO_RESNET_POSITION_METRICS.json")) if whole_frame else None)
     if model_name not in ("raw_pixels", "resnet50_frozen"):
         raise ValueError("Choose a preregistered model")
     if output.exists():
@@ -95,7 +148,14 @@ def evaluate(directory, output, model_name="raw_pixels"):
     # not used as the reference for the new position comparison.
     original = model.predict_proba(features.reshape(-1, features.shape[-1])).reshape(80,3,2).mean(axis=1)
     previous_accuracy = verify_original_baseline(model, original, labels, events, published, model_name)
-    manifest = directory / ("position-manifest.csv" if model_name == "raw_pixels" else "resnet-position-manifest.csv")
+    alternate_accuracy = None
+    if whole_frame:
+        extract, alternate_meta = frozen_feature(model_name, directory / "weights", whole_frame=True)
+        if alternate_meta != model_meta:
+            raise ValueError("Alternate model provenance differs")
+        alternate_accuracy = whole_frame_baseline(model, extract, directory, events, labels)
+    manifest = directory / ("resnet-full-frame-manifest.csv" if whole_frame else
+                            "position-manifest.csv" if model_name == "raw_pixels" else "resnet-position-manifest.csv")
     with manifest.open("x",encoding="utf-8",newline="") as f:
         writer=csv.writer(f)
         writer.writerow(("image","label","split","group","sequence"))
@@ -111,7 +171,10 @@ def evaluate(directory, output, model_name="raw_pixels"):
     def predict(im):
         # Full fixed probability vector; store only in local process memory
         # for independent aggregate verification below.
-        probs=model.predict_proba(extract(im).astype(np.float64)[None])[0]
+        features = extract(im).astype(np.float64)
+        if whole_frame and (features.shape != (2048,) or not np.isfinite(features).all()):
+            raise ValueError("Unexpected whole-frame features")
+        probs=model.predict_proba(features[None])[0]
         predictions.append(probs)
         index=int(probs.argmax())
         if len(predictions)%180==0:
@@ -159,6 +222,14 @@ def evaluate(directory, output, model_name="raw_pixels"):
         report["model"] = "resnet50_frozen_standardized_logistic_regression_original_train_events"
         report["model_provenance"] = model_meta
         report["preprocessing"] = "Original IMAGENET1K_V2 resize shorter side 232, center crop 224, normalize; may clip content after composition"
+    if whole_frame:
+        report["preprocessing"] = ("Original IMAGENET1K_V2 resize shorter side 232, normalize "
+                                   "without center crop; same original cropped-feature head")
+        report["cropped_comparator_sha256"] = CROPPED_COMPARATOR_SHA256
+        report["whole_frame_unpadded_event_accuracy"] = alternate_accuracy
+        report["whole_frame_input_size_wh"] = [300, 232]
+        report["whole_frame_minus_cropped"] = compare_scopes(
+            result, cropped_comparator["position_audit"])
     with output.open("x",encoding="utf-8") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")
@@ -170,5 +241,7 @@ if __name__=="__main__":
     parser.add_argument("--directory",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path)
     parser.add_argument("--model",choices=("raw_pixels","resnet50_frozen"),default="raw_pixels")
+    parser.add_argument("--whole-frame", action="store_true",
+                        help="Preregistered ResNet50 intervention; still fit on cropped features")
     args=parser.parse_args()
-    evaluate(args.directory,args.output,args.model)
+    evaluate(args.directory,args.output,args.model,whole_frame=args.whole_frame)

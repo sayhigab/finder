@@ -1,13 +1,18 @@
 from pathlib import Path
 import sys
 import unittest
+import tempfile
+import copy
+from PIL import Image
 from types import SimpleNamespace
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 try:
-    from karoo_position_evaluate import verify_original_baseline, evaluate
+    from karoo_position_evaluate import (verify_original_baseline, evaluate,
+        compare_scopes, read_cropped_comparator)
+    from evaluate_swg import whole_frame_transform, frozen_feature
 except ModuleNotFoundError as error:
     if error.name != "sklearn":
         raise
@@ -52,3 +57,58 @@ class KarooPositionExperimentTests(unittest.TestCase):
     def test_unregistered_model_rejected_before_read(self):
         with self.assertRaises(ValueError):
             evaluate(Path("not-a-directory"), Path("not-an-output"), "unknown")
+
+
+    def test_full_frame_only_resnet(self):
+        with self.assertRaises(ValueError):
+            evaluate(Path("missing"), Path("missing"), whole_frame=True)
+        with self.assertRaises(ValueError):
+            frozen_feature("mobilenet_frozen", Path("missing"), whole_frame=True)
+
+    def test_cropped_comparator_locked(self):
+        source = Path(__file__).resolve().parents[1] / "experiments" / "KAROO_RESNET_POSITION_METRICS.json"
+        self.assertEqual(read_cropped_comparator(source)["position_audit"]["test_events"], 50)
+        with tempfile.TemporaryDirectory() as tmp:
+            altered = Path(tmp) / "metrics.json"
+            altered.write_bytes(source.read_bytes() + b" ")
+            with self.assertRaises(ValueError):
+                read_cropped_comparator(altered)
+
+    def test_compare_scopes_metrics_and_support(self):
+        path = Path(__file__).resolve().parents[1] / "experiments" / "KAROO_RESNET_POSITION_METRICS.json"
+        original = read_cropped_comparator(path)["position_audit"]
+        modified = copy.deepcopy(original)
+        modified["metrics_by_scope"]["all_test"]["variants"]["left"]["event_accuracy"] = .84
+        diff = compare_scopes(modified, original)
+        self.assertAlmostEqual(diff["all_test"]["left"]["event_accuracy"], .10)
+        self.assertEqual(diff["all_test"]["left"]["prediction_change_rate"], 0)
+        modified["metrics_by_scope"]["all_test"]["events"] -= 1
+        with self.assertRaises(ValueError):
+            compare_scopes(modified, original)
+
+    def test_compare_scopes_geometry_rejected(self):
+        path = Path(__file__).resolve().parents[1] / "experiments" / "KAROO_RESNET_POSITION_METRICS.json"
+        original = read_cropped_comparator(path)["position_audit"]
+        modified = copy.deepcopy(original)
+        modified["fill"] = 0
+        with self.assertRaises(ValueError):
+            compare_scopes(modified, original)
+
+    def test_whole_frame_transform_preserves_edges_and_normalization(self):
+        try:
+            import torch
+            from torchvision.models import ResNet50_Weights
+            from torchvision.transforms import functional as F
+        except ImportError:
+            self.skipTest("Requires torchvision")
+        base = ResNet50_Weights.IMAGENET1K_V2.transforms()
+        pixels = np.zeros((2000, 2592, 3), dtype=np.uint8)
+        pixels[:, :300, 0] = 255
+        pixels[:, -300:, 1] = 255
+        im = Image.fromarray(pixels)
+        full = whole_frame_transform(base, im)
+        self.assertEqual(tuple(full.shape), (3, 232, 300))
+        # Center-crop the alternate output: it must be exactly the original transform.
+        torch.testing.assert_close(F.center_crop(full, base.crop_size), base(im), rtol=0, atol=0)
+        self.assertGreater(float(full[0, 116, 0]), float(full[0, 116, 150]))
+        self.assertGreater(float(full[1, 116, -1]), float(full[1, 116, 150]))

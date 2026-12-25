@@ -57,7 +57,21 @@ def verify_review(preflight, review):
             "review_method": review.get("review_method")}
 
 
-def frozen_feature(name, cache):
+def whole_frame_transform(transform, im):
+    """Preserve the original weights transform except for its center crop."""
+    import torch
+    from torchvision.transforms import functional as F
+    im = F.resize(im, transform.resize_size, interpolation=transform.interpolation,
+                  antialias=transform.antialias)
+    if not isinstance(im, torch.Tensor):
+        im = F.pil_to_tensor(im)
+    im = F.convert_image_dtype(im, torch.float)
+    return F.normalize(im, mean=transform.mean, std=transform.std)
+
+
+def frozen_feature(name, cache, *, whole_frame=False):
+    if whole_frame and name != "resnet50_frozen":
+        raise ValueError("Whole-frame intervention is registered only for ResNet50")
     import torch
     import torchvision
     from torchvision.models import (mobilenet_v3_small, MobileNet_V3_Small_Weights,
@@ -90,7 +104,7 @@ def frozen_feature(name, cache):
 
     def feature(im):
         with torch.inference_mode():
-            x = transform(im).unsqueeze(0)
+            x = (whole_frame_transform(transform, im) if whole_frame else transform(im)).unsqueeze(0)
             if name == "mobilenet_frozen":
                 return model.avgpool(model.features(x)).flatten().cpu().numpy()
             return model(x).flatten().cpu().numpy()
