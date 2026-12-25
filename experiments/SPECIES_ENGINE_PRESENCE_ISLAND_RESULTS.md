@@ -66,3 +66,9 @@ See [protocol](SPECIES_ENGINE_PRESENCE_ISLAND_PROTOCOL.md),
 No source photo, camera identifier, raw timestamp or private media manifest
 has been published. This external cohort is now development evidence: do
 not call it an untouched test for subsequent model variants.
+
+A complete repeat on the same reviewed media produced an identical private
+screen hash and identical aggregate metrics (excluding runtime: 13.52 seconds).
+The next development priority is an animal localization/crop-based species
+classifier, not adjusting these exploratory score cutoffs. Use a separate
+pre-registered held-out source for new model validation.
