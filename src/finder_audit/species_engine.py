@@ -44,6 +44,9 @@ class SpeciesHead:
         if threshold is not None and (type(threshold) not in (int, float)
                                       or not np.isfinite(threshold) or not 0.5 <= threshold <= 0.99):
             raise ValueError("Invalid validation threshold")
+        self.unvalidated = payload.get("status") == "unvalidated_training_only"
+        if self.unvalidated and threshold is not None:
+            raise ValueError("Training-only artifact must abstain")
         self.threshold = threshold
 
     def scores(self, feature):
@@ -66,7 +69,8 @@ class SpeciesHead:
                 "scientific_name": LABELS[ordering[0]] if accept else None,
                 "candidates": [{"scientific_name": LABELS[i], "score": float(p[i])} for i in ordering],
                 "threshold": self.threshold,
-                "score_note": "Closed-set score, not a calibrated probability; experimental six-species pilot."}
+                "score_note": ("Unvalidated training-only ranking; always abstains." if self.unvalidated
+                               else "Closed-set score, not a calibrated probability; experimental six-species pilot.")}
 
 
 def load_head(path):

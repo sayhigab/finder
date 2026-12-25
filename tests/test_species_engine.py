@@ -34,3 +34,11 @@ class SpeciesHeadTests(unittest.TestCase):
             SpeciesHead(fixture()).classify([0, 1])
         with self.assertRaises(ValueError):
             SpeciesHead(fixture()).classify(np.zeros(FEATURES), top_k=0)
+
+    def test_training_only_cannot_be_accepted(self):
+        payload = dict(fixture(None), status="unvalidated_training_only")
+        result = SpeciesHead(payload).classify(np.zeros(FEATURES))
+        self.assertEqual(result["status"], "abstain")
+        self.assertIn("Unvalidated", result["score_note"])
+        with self.assertRaisesRegex(ValueError, "must abstain"):
+            SpeciesHead(dict(payload, threshold=.5))
