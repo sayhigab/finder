@@ -1,0 +1,132 @@
+{
+  "animal_labels": {
+    "cat": 4,
+    "dog": 2,
+    "donkey": 2,
+    "goat": 2,
+    "pig": 5,
+    "rat": 2
+  },
+  "automatic_identifications": 0,
+  "available_images": 106,
+  "candidate_union": 486,
+  "cross_excluded_endpoints": 55,
+  "cross_pairs": 4664,
+  "dhash_candidates": 9,
+  "elapsed_seconds": 12.965026699999953,
+  "exact_cross_groups": {
+    "file_sha256": 0,
+    "pixel_sha256": 0
+  },
+  "geometry_candidates": 479,
+  "head_sha256": "fca3759491b2e29f1f5c829a092b9de200ba88f5fda691f12787afa3f83c3885",
+  "low_chroma_strata": {
+    "matched": {
+      "always_animal": {
+        "animal_recall": 1,
+        "empty_false_positive_rate": 1
+      },
+      "always_empty": {
+        "animal_recall": 0,
+        "empty_false_positive_rate": 0
+      },
+      "cutoffs": {
+        "0.5": {
+          "animal_recall": 0.7647058823529411,
+          "empty_false_positive_rate": 0.23529411764705882,
+          "false_positive": 4,
+          "fp_one_sided_95_upper": 0.4605493598898329,
+          "true_positive": 13
+        },
+        "0.8": {
+          "animal_recall": 0.7058823529411765,
+          "empty_false_positive_rate": 0.058823529411764705,
+          "false_positive": 1,
+          "fp_one_sided_95_upper": 0.2501244518664762,
+          "true_positive": 12
+        },
+        "0.9": {
+          "animal_recall": 0.7058823529411765,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.16156611126074005,
+          "true_positive": 12
+        },
+        "0.95": {
+          "animal_recall": 0.5882352941176471,
+          "empty_false_positive_rate": 0.0,
+          "false_positive": 0,
+          "fp_one_sided_95_upper": 0.16156611126074005,
+          "true_positive": 10
+        }
+      },
+      "n_pairs": 17,
+      "paired_ranking_accuracy": 0.8235294117647058,
+      "paired_ranking_correct": 14,
+      "status": "exploratory",
+      "ties": 0
+    },
+    "mismatched": {
+      "n_pairs": 0,
+      "status": "no_eligible_pairs"
+    }
+  },
+  "metrics": {
+    "always_animal": {
+      "animal_recall": 1,
+      "empty_false_positive_rate": 1
+    },
+    "always_empty": {
+      "animal_recall": 0,
+      "empty_false_positive_rate": 0
+    },
+    "cutoffs": {
+      "0.5": {
+        "animal_recall": 0.7647058823529411,
+        "empty_false_positive_rate": 0.23529411764705882,
+        "false_positive": 4,
+        "fp_one_sided_95_upper": 0.4605493598898329,
+        "true_positive": 13
+      },
+      "0.8": {
+        "animal_recall": 0.7058823529411765,
+        "empty_false_positive_rate": 0.058823529411764705,
+        "false_positive": 1,
+        "fp_one_sided_95_upper": 0.2501244518664762,
+        "true_positive": 12
+      },
+      "0.9": {
+        "animal_recall": 0.7058823529411765,
+        "empty_false_positive_rate": 0.0,
+        "false_positive": 0,
+        "fp_one_sided_95_upper": 0.16156611126074005,
+        "true_positive": 12
+      },
+      "0.95": {
+        "animal_recall": 0.5882352941176471,
+        "empty_false_positive_rate": 0.0,
+        "false_positive": 0,
+        "fp_one_sided_95_upper": 0.16156611126074005,
+        "true_positive": 10
+      }
+    },
+    "n_pairs": 17,
+    "paired_ranking_accuracy": 0.8235294117647058,
+    "paired_ranking_correct": 14,
+    "status": "exploratory",
+    "ties": 0
+  },
+  "retained_complete_pairs": 17,
+  "review_counts": {
+    "unclear_or_obscured": 18,
+    "visible_annotated_animal_no_person": 38,
+    "visible_empty_no_person": 50
+  },
+  "review_sha256": "3a50e29d9ba7fa86953279b3215b3c2a98e5ecbd255256e578c32959b222a714",
+  "reviewed_complete_pairs": 37,
+  "screen_sha256": "800dcc0fe9289985a1a3abc3b97de6e3af9d4820bb42e03a4c35c1c855816b98",
+  "selection_sha256": "9015ce55a19705592a6190668bad648a5c47a296e6f0e1e0a2352674784cd126",
+  "threshold": null,
+  "training_pairs_reconstructed": 22,
+  "within_exact_excluded_endpoints": 0
+}
