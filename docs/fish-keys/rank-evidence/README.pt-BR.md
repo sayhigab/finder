@@ -13,4 +13,9 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 
 - [KEY-1075 Pomacentridae](KEY-1075-GENERA.jsonl): 49 fatos em quatro gêneros, circunscrições históricas e modernas no [relatório](../reports/KEY-1075.pt-BR.md).
 
-Total acumulado 380 fatos em 65 rótulos genéricos distintos, 10 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-993 Triglidae](KEY-993-GENERA.jsonl): 9 fatos em 2 rótulos genéricos. [Escopo](../reports/KEY-993.pt-BR.md).
+- [KEY-958 Antennariidae](KEY-958-GENERA.jsonl): 14 fatos em 2 rótulos genéricos. [Escopo](../reports/KEY-958.pt-BR.md).
+- [KEY-960 Ogcocephalidae](KEY-960-GENERA.jsonl): 32 fatos em 5 rótulos genéricos. [Escopo](../reports/KEY-960.pt-BR.md).
+- [KEY-1057 Pomacanthidae](KEY-1057-GENERA.jsonl): 21 fatos em 3 rótulos genéricos. [Escopo](../reports/KEY-1057.pt-BR.md).
+
+Total acumulado 456 fatos em 77 rótulos genéricos distintos, 14 arquivos. Não ingressam no total binomial nem na inferência automática.
