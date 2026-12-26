@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1335 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1341 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10445,6 +10445,81 @@
       "rank": "species",
       "name": "Saurida normani",
       "parent_id": 125685
+    },
+    "125498": {
+      "rank": "family",
+      "name": "Myctophidae",
+      "parent_id": 10309
+    },
+    "395001": {
+      "rank": "subfamily",
+      "name": "Myctophinae",
+      "parent_id": 125498
+    },
+    "125817": {
+      "rank": "genus",
+      "name": "Centrobranchus",
+      "parent_id": 395001
+    },
+    "126584": {
+      "rank": "species",
+      "name": "Centrobranchus nigroocellatus",
+      "parent_id": 125817
+    },
+    "125821": {
+      "rank": "genus",
+      "name": "Electrona",
+      "parent_id": 395001
+    },
+    "126600": {
+      "rank": "species",
+      "name": "Electrona risso",
+      "parent_id": 125821
+    },
+    "125820": {
+      "rank": "genus",
+      "name": "Diogenichthys",
+      "parent_id": 395001
+    },
+    "126599": {
+      "rank": "species",
+      "name": "Diogenichthys atlanticus",
+      "parent_id": 125820
+    },
+    "125832": {
+      "rank": "genus",
+      "name": "Protomyctophum",
+      "parent_id": 395001
+    },
+    "158917": {
+      "rank": "species",
+      "name": "Protomyctophum arcticum",
+      "parent_id": 125832
+    },
+    "125822": {
+      "rank": "genus",
+      "name": "Gonichthys",
+      "parent_id": 395001
+    },
+    "126601": {
+      "rank": "species",
+      "name": "Gonichthys cocco",
+      "parent_id": 125822
+    },
+    "1860108": {
+      "rank": "subfamily",
+      "name": "Notolychninae",
+      "parent_id": 125498
+    },
+    "125830": {
+      "rank": "genus",
+      "name": "Notolychnus",
+      "parent_id": 1860108
+    },
+    "126629": {
+      "rank": "species",
+      "name": "Notolychnus valdiviae",
+      "parent_id": 125830
     }
   },
   "species_mappings": [
@@ -25476,6 +25551,66 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272117",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Centrobranchus nigroocellatus",
+      "aphia_id_in_source": 126584,
+      "accepted_name": "Centrobranchus nigroocellatus",
+      "accepted_aphia_id": 126584,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126584",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Centrobranchus+nigroocellatus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diogenichthys+atlanticus&scientificnames%5B%5D=Electrona+risso&scientificnames%5B%5D=Gonichthys+cocco&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Electrona risso",
+      "aphia_id_in_source": 126600,
+      "accepted_name": "Electrona risso",
+      "accepted_aphia_id": 126600,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126600",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Centrobranchus+nigroocellatus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diogenichthys+atlanticus&scientificnames%5B%5D=Electrona+risso&scientificnames%5B%5D=Gonichthys+cocco&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Diogenichthys atlanticus",
+      "aphia_id_in_source": 126599,
+      "accepted_name": "Diogenichthys atlanticus",
+      "accepted_aphia_id": 126599,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126599",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Centrobranchus+nigroocellatus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diogenichthys+atlanticus&scientificnames%5B%5D=Electrona+risso&scientificnames%5B%5D=Gonichthys+cocco&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Protomyctophum arcticum",
+      "aphia_id_in_source": 158917,
+      "accepted_name": "Protomyctophum arcticum",
+      "accepted_aphia_id": 158917,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158917",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Notolychnus+valdiviae&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Protomyctophum+arcticum&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Gonichthys cocco",
+      "aphia_id_in_source": 126601,
+      "accepted_name": "Gonichthys cocco",
+      "accepted_aphia_id": 126601,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126601",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Centrobranchus+nigroocellatus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diogenichthys+atlanticus&scientificnames%5B%5D=Electrona+risso&scientificnames%5B%5D=Gonichthys+cocco&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-940",
+      "name_in_source": "Notolychnus valdiviae",
+      "aphia_id_in_source": 126629,
+      "accepted_name": "Notolychnus valdiviae",
+      "accepted_aphia_id": 126629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Notolychnus+valdiviae&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Protomyctophum+arcticum&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
