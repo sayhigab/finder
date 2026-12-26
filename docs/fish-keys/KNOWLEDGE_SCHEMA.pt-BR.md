@@ -14,16 +14,20 @@
 | --- | --- |
 | schema_version | Versão do esquema, inicialmente 1.0. |
 | taxon, taxon_source | Binômio e referência taxonômica temporal; nome conforme fonte, não declaração de validade atual. |
-| character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomically distintas. |
-| unit | count, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio ou categorical. Não converter sem definição. |
+| character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomicamente distintas. |
+| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio ou categorical. Não converter sem definição. |
 | operator | equals (value), interval (min/max inclusivos), gte ou lt (value). |
-| observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime). É requisito proposto de observação, não promessa de reconhecimento automático. |
+| observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime), laboratory_larva (exame de larvas em laboratório). É requisito proposto de observação, não promessa de reconhecimento automático. |
 | scope | Fonte/amostra/estágio/sexo/condições; quando ausentes, não inferir. |
-| evidence_kind | observed_sample, descriptive_observation, published_diagnostic. Intervalo amostral não equivale a limite universal. |
-| source | DOI ou identificador, URL, página/tabela/diagnóstico, licença. |
+| evidence_kind | observed_sample, descriptive_observation, published_diagnostic, cited_sample (amostra de outra fonte relatada pela publicação), institutional_secondary (descrição institucional compilada). Intervalo amostral não equivale a limite universal. |
+| source | DOI ou identificador quando disponível, URL, página/tabela/diagnóstico, licença, atribuição quando exigida. |
 | status | literature_not_model_validated até revisão biológica e validação própria. |
 
 Não preencher características desconhecidas com zero, falso ou média; ausência de registro não é ausência do caráter. A camada de observações tem estados separados: observado, ausência confirmada por exame, não observável, indeterminado. Os perfis são referências científicas, não exemplos de treinamento independentes. Faixas em porcentagem SL/HL exigem que o denominador e os marcos sejam anotados corretamente; escalas em uma imagem oblíqua podem ser enviesadas. Para dados de uma mesma espécie em estudos diferentes, preservar conjuntos e contexto, sem fundir intervalos cegamente. Não inferir combinação conjunta que nunca foi observada por indivíduo a partir de marginais da tabela. Para consulta de agente, carregar perfis do grupo candidato e suas fontes, entregar hipótese e evidência faltante; não alucinar característica ou identificação definitiva.
+
+## Dupla verificação obrigatória
+
+Primeira leitura integral da chave e fontes diagnósticas → relatório e dados preliminares → releitura independente da mesma fonte sem consultar as notas anteriores, registrar separadamente os achados → confrontar as duas análises/relatório e corrigir ou sinalizar divergências → verificar fontes, unidades, licenças e publicar com estado explícito. Um segundo leitor deve receber apenas a fonte/escopo, não resultados iniciais. Relatórios já publicados ficam preliminares até essa verificação. Registro por chave em `reviews/`. A checagem não é validação de modelo ou prova de cobertura de espécies.
 
 ## Hipótese de arquitetura a testar após delimitação biológica
 
