@@ -44,4 +44,26 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 
 - [KEY-940 Myctophidae](KEY-940-GENERA.jsonl): 13 fatos em 6 gêneros larvais, fora da inferência adulta. [Escopo](../reports/KEY-940.pt-BR.md).
 
-Total acumulado 950 fatos em 125 rótulos de ranks superiores distintos, 27 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-384](KEY-384-GENERA.jsonl): 23 fatos em 10 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-384.pt-BR.md).
+
+- [KEY-929](KEY-929-GENERA.jsonl): 72 fatos em 7 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-929.pt-BR.md).
+
+- [KEY-930](KEY-930-GENERA.jsonl): 67 fatos em 5 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-930.pt-BR.md).
+
+- [KEY-931](KEY-931-GENERA.jsonl): 31 fatos em 3 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-931.pt-BR.md).
+
+- [KEY-932](KEY-932-GENERA.jsonl): 206 fatos em 11 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-932.pt-BR.md).
+
+- [KEY-938](KEY-938-RANKS.jsonl): 14 fatos em 2 rótulos de rank family/genus, sem inferência descendente. [Escopo](../reports/KEY-938.pt-BR.md).
+
+- [KEY-945](KEY-945-SUBFAMILIES.jsonl): 35 fatos em 4 rótulos de rank subfamily, sem inferência descendente. [Escopo](../reports/KEY-945.pt-BR.md).
+
+- [KEY-947](KEY-947-TRIBES.jsonl): 4 fatos em 2 rótulos de rank tribe, sem inferência descendente. [Escopo](../reports/KEY-947.pt-BR.md).
+
+- [KEY-948](KEY-948-GENERA.jsonl): 15 fatos em 3 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-948.pt-BR.md).
+
+Total acumulado 1394 fatos em 162 rótulos de ranks superiores distintos, 35 arquivos. Não ingressam no total binomial nem na inferência automática.
+
+## Identidade taxonômica supraespecífica
+
+[Crosswalk WoRMS](../knowledge/taxonomy-rank-identities.json): 159 rótulos mapeados, 3 pendências, 248 nós ancestrais verificados. Rank substituído (Brotulinae → Brotulidae família) não é mapeamento de mesma categoria; Lepophidiini e Ophidiini não têm correspondência tribal exata recuperada. Não substituir o conceito histórico nem propagar atributos a descendentes. [Hierarquia e abstenção](../TAXONOMIC_HIERARCHY.pt-BR.md).
