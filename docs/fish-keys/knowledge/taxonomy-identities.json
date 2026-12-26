@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (118 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (131 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -960,6 +960,131 @@
       "rank": "species",
       "name": "Acanthostracion polygonium",
       "parent_id": 126237
+    },
+    "10318": {
+      "rank": "order",
+      "name": "Atheriniformes",
+      "parent_id": 293496
+    },
+    "1902416": {
+      "rank": "suborder",
+      "name": "Atherinopsoidei",
+      "parent_id": 10318
+    },
+    "266995": {
+      "rank": "family",
+      "name": "Atherinopsidae",
+      "parent_id": 1902416
+    },
+    "267051": {
+      "rank": "subfamily",
+      "name": "Menidiinae",
+      "parent_id": 266995
+    },
+    "268430": {
+      "rank": "genus",
+      "name": "Atherinella",
+      "parent_id": 267051
+    },
+    "279797": {
+      "rank": "species",
+      "name": "Atherinella brasiliensis",
+      "parent_id": 268430
+    },
+    "1849264": {
+      "rank": "suborder",
+      "name": "Triacanthodoidei",
+      "parent_id": 10332
+    },
+    "154172": {
+      "rank": "family",
+      "name": "Triacanthodidae",
+      "parent_id": 1849264
+    },
+    "269412": {
+      "rank": "genus",
+      "name": "Hollardia",
+      "parent_id": 154172
+    },
+    "281084": {
+      "rank": "species",
+      "name": "Hollardia hollardi",
+      "parent_id": 269412
+    },
+    "281085": {
+      "rank": "species",
+      "name": "Hollardia meadi",
+      "parent_id": 269412
+    },
+    "269535": {
+      "rank": "genus",
+      "name": "Johnsonina",
+      "parent_id": 154172
+    },
+    "281203": {
+      "rank": "species",
+      "name": "Johnsonina eriomma",
+      "parent_id": 269535
+    },
+    "151850": {
+      "rank": "subfamily",
+      "name": "Atherinopsinae",
+      "parent_id": 266995
+    },
+    "270070": {
+      "rank": "genus",
+      "name": "Odontesthes",
+      "parent_id": 151850
+    },
+    "281824": {
+      "rank": "species",
+      "name": "Odontesthes argentinensis",
+      "parent_id": 270070
+    },
+    "281825": {
+      "rank": "species",
+      "name": "Odontesthes bonariensis",
+      "parent_id": 270070
+    },
+    "281827": {
+      "rank": "species",
+      "name": "Odontesthes ledae",
+      "parent_id": 270070
+    },
+    "270213": {
+      "rank": "genus",
+      "name": "Parahollardia",
+      "parent_id": 154172
+    },
+    "282046": {
+      "rank": "species",
+      "name": "Parahollardia lineata",
+      "parent_id": 270213
+    },
+    "282047": {
+      "rank": "species",
+      "name": "Parahollardia schmidti",
+      "parent_id": 270213
+    },
+    "1009801": {
+      "rank": "species",
+      "name": "Odontesthes piquava",
+      "parent_id": 270070
+    },
+    "1009802": {
+      "rank": "species",
+      "name": "Odontesthes bicudo",
+      "parent_id": 270070
+    },
+    "1014230": {
+      "rank": "species",
+      "name": "Odontesthes perugiae",
+      "parent_id": 270070
+    },
+    "1524394": {
+      "rank": "species",
+      "name": "Odontesthes yucuman",
+      "parent_id": 270070
     }
   },
   "species_mappings": [
@@ -2575,6 +2700,175 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159500",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stephanolepis%20setifer?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Atherina argentinensis",
+      "aphia_id_in_source": 299832,
+      "accepted_name": "Odontesthes argentinensis",
+      "accepted_aphia_id": 281824,
+      "authority_in_name_record": "Valenciennes, 1835",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281824",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherina%20argentinensis?like=false&marine_only=false",
+      "scope": "Nomenclatural mapping only; historical measurements and vouchers not reidentified."
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Atherina bonariensis",
+      "aphia_id_in_source": 299839,
+      "accepted_name": "Odontesthes bonariensis",
+      "accepted_aphia_id": 281825,
+      "authority_in_name_record": "Valenciennes, 1835",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281825",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherina%20bonariensis?like=false&marine_only=false",
+      "scope": "Nomenclatural mapping only; historical measurements and vouchers not reidentified."
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Atherinella brasiliensis",
+      "aphia_id_in_source": 279797,
+      "accepted_name": "Atherinella brasiliensis",
+      "accepted_aphia_id": 279797,
+      "authority_in_name_record": "(Quoy & Gaimard, 1825)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279797",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherinella%20brasiliensis?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1105",
+      "name_in_source": "Hollardia hollardi",
+      "aphia_id_in_source": 281084,
+      "accepted_name": "Hollardia hollardi",
+      "accepted_aphia_id": 281084,
+      "authority_in_name_record": "Poey, 1861",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281084",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hollardia%20hollardi?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1105",
+      "name_in_source": "Hollardia meadi",
+      "aphia_id_in_source": 281085,
+      "accepted_name": "Hollardia meadi",
+      "accepted_aphia_id": 281085,
+      "authority_in_name_record": "Tyler, 1966",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281085",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hollardia%20meadi?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1105",
+      "name_in_source": "Johnsonina eriomma",
+      "aphia_id_in_source": 281203,
+      "accepted_name": "Johnsonina eriomma",
+      "accepted_aphia_id": 281203,
+      "authority_in_name_record": "Myers, 1934",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Johnsonina%20eriomma?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes argentinensis",
+      "aphia_id_in_source": 281824,
+      "accepted_name": "Odontesthes argentinensis",
+      "accepted_aphia_id": 281824,
+      "authority_in_name_record": "(Valenciennes, 1835)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281824",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20argentinensis?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes bicudo",
+      "aphia_id_in_source": 1009802,
+      "accepted_name": "Odontesthes bicudo",
+      "accepted_aphia_id": 1009802,
+      "authority_in_name_record": "Malabarba & Dyer, 2002",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009802",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20bicudo?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes bonariensis",
+      "aphia_id_in_source": 281825,
+      "accepted_name": "Odontesthes bonariensis",
+      "accepted_aphia_id": 281825,
+      "authority_in_name_record": "(Valenciennes, 1835)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281825",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20bonariensis?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes ledae",
+      "aphia_id_in_source": 281827,
+      "accepted_name": "Odontesthes ledae",
+      "accepted_aphia_id": 281827,
+      "authority_in_name_record": "Malabarba & Dyer, 2002",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281827",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20ledae?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes perugiae",
+      "aphia_id_in_source": 1014230,
+      "accepted_name": "Odontesthes perugiae",
+      "accepted_aphia_id": 1014230,
+      "authority_in_name_record": "Evermann & Kendall, 1906",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014230",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20perugiae?like=false&marine_only=false",
+      "scope": "Comparators outside regional original endpoints; no additional independent species profile."
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes piquava",
+      "aphia_id_in_source": 1009801,
+      "accepted_name": "Odontesthes piquava",
+      "accepted_aphia_id": 1009801,
+      "authority_in_name_record": "Malabarba & Dyer, 2002",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009801",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20piquava?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1121",
+      "name_in_source": "Odontesthes yucuman",
+      "aphia_id_in_source": 1524394,
+      "accepted_name": "Odontesthes yucuman",
+      "accepted_aphia_id": 1524394,
+      "authority_in_name_record": "Wingert, Ferrer & Malabarba, 2017",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontesthes%20yucuman?like=false&marine_only=false",
+      "scope": "Comparators outside regional original endpoints; no additional independent species profile."
+    },
+    {
+      "report": "KEY-1105",
+      "name_in_source": "Parahollardia lineata",
+      "aphia_id_in_source": 282046,
+      "accepted_name": "Parahollardia lineata",
+      "accepted_aphia_id": 282046,
+      "authority_in_name_record": "(Longley, 1935)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282046",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parahollardia%20lineata?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1105",
+      "name_in_source": "Parahollardia schmidti",
+      "aphia_id_in_source": 282047,
+      "accepted_name": "Parahollardia schmidti",
+      "accepted_aphia_id": 282047,
+      "authority_in_name_record": "Woods, 1959",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282047",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parahollardia%20schmidti?like=false&marine_only=false"
     }
   ]
 }
