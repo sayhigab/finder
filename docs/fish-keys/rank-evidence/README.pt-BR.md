@@ -22,4 +22,26 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 
 - [KEY-894 Chimaeriformes](KEY-894-FAMILIES.jsonl): 15 fatos em duas famílias, FoA CC BY 3.0 AU; [escopo](../reports/KEY-894.pt-BR.md).
 
-Total acumulado 477 fatos em 81 rótulos de ranks superiores distintos, 16 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-911 Nettastomatidae](KEY-911-GENERA.jsonl): 5 fatos em 1 rótulos de gênero, escopo, estágio e restrições no [relatório](../reports/KEY-911.pt-BR.md).
+
+- [KEY-922 Microstomatidae](KEY-922-GENERA.jsonl): 3 fatos em 3 rótulos de gênero, escopo, estágio e restrições no [relatório](../reports/KEY-922.pt-BR.md).
+
+- [KEY-924 Opisthoproctidae](KEY-924-GENERA.jsonl): 11 fatos em 2 rótulos de gênero, escopo, estágio e restrições no [relatório](../reports/KEY-924.pt-BR.md).
+
+- [KEY-933 Chlorophthalmidae](KEY-933-GENERA.jsonl): 10 fatos em 1 rótulos de rank superior, sem inferência binomial. [Escopo](../reports/KEY-933.pt-BR.md).
+
+- [KEY-934 Ipnopidae](KEY-934-GENERA.jsonl): 12 fatos em 2 rótulos de rank superior, sem inferência binomial. [Escopo](../reports/KEY-934.pt-BR.md).
+
+- [KEY-936 Notosudidae](KEY-936-FAMILIES.jsonl): 10 fatos em 1 rótulos de rank superior, sem inferência binomial. [Escopo](../reports/KEY-936.pt-BR.md).
+
+- [KEY-925 Alepocephalidae](KEY-925-GENERA.jsonl): 232 fatos em 13 rótulos genéricos, sem inferência binomial. [Escopo](../reports/KEY-925.pt-BR.md).
+
+- [KEY-926 Platytroctidae](KEY-926-GENERA.jsonl): 21 fatos em 2 rótulos genéricos, sem inferência binomial. [Escopo](../reports/KEY-926.pt-BR.md).
+
+- [KEY-927 Gonostomatidae](KEY-927-GENERA.jsonl): 86 fatos em 7 rótulos genéricos, sem inferência binomial. [Escopo](../reports/KEY-927.pt-BR.md).
+
+- [KEY-928 Phosichthyidae](KEY-928-GENERA.jsonl): 70 fatos em 6 rótulos genéricos, sem inferência binomial. [Escopo](../reports/KEY-928.pt-BR.md).
+
+- [KEY-940 Myctophidae](KEY-940-GENERA.jsonl): 13 fatos em 6 gêneros larvais, fora da inferência adulta. [Escopo](../reports/KEY-940.pt-BR.md).
+
+Total acumulado 950 fatos em 125 rótulos de ranks superiores distintos, 27 arquivos. Não ingressam no total binomial nem na inferência automática.
