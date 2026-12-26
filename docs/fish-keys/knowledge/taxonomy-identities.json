@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1248 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1284 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -9675,6 +9675,366 @@
       "rank": "species",
       "name": "Venefica procera",
       "parent_id": 125643
+    },
+    "1517379": {
+      "rank": "class",
+      "name": "Chondrostei",
+      "parent_id": 843664
+    },
+    "10288": {
+      "rank": "order",
+      "name": "Acipenseriformes",
+      "parent_id": 1517379
+    },
+    "125424": {
+      "rank": "family",
+      "name": "Acipenseridae",
+      "parent_id": 10288
+    },
+    "125618": {
+      "rank": "genus",
+      "name": "Acipenser",
+      "parent_id": 125424
+    },
+    "151802": {
+      "rank": "species",
+      "name": "Acipenser oxyrinchus",
+      "parent_id": 125618
+    },
+    "151804": {
+      "rank": "order",
+      "name": "Albuliformes",
+      "parent_id": 293496
+    },
+    "151805": {
+      "rank": "family",
+      "name": "Albulidae",
+      "parent_id": 151804
+    },
+    "151806": {
+      "rank": "subfamily",
+      "name": "Albulinae",
+      "parent_id": 151805
+    },
+    "157878": {
+      "rank": "genus",
+      "name": "Albula",
+      "parent_id": 151806
+    },
+    "212256": {
+      "rank": "species",
+      "name": "Albula vulpes",
+      "parent_id": 157878
+    },
+    "1321884": {
+      "rank": "order",
+      "name": "Argentiniformes",
+      "parent_id": 293496
+    },
+    "125508": {
+      "rank": "family",
+      "name": "Argentinidae",
+      "parent_id": 1321884
+    },
+    "125885": {
+      "rank": "genus",
+      "name": "Argentina",
+      "parent_id": 125508
+    },
+    "272893": {
+      "rank": "species",
+      "name": "Argentina brucei",
+      "parent_id": 125885
+    },
+    "275409": {
+      "rank": "species",
+      "name": "Albula nemoptera",
+      "parent_id": 157878
+    },
+    "157869": {
+      "rank": "species",
+      "name": "Acipenser brevirostrum",
+      "parent_id": 125618
+    },
+    "1014668": {
+      "rank": "species",
+      "name": "Albula pacifica",
+      "parent_id": 157878
+    },
+    "125512": {
+      "rank": "family",
+      "name": "Opisthoproctidae",
+      "parent_id": 1321884
+    },
+    "712251": {
+      "rank": "genus",
+      "name": "Dolichopteroides",
+      "parent_id": 125512
+    },
+    "712448": {
+      "rank": "species",
+      "name": "Dolichopteroides binocularis",
+      "parent_id": 712251
+    },
+    "126715": {
+      "rank": "species",
+      "name": "Argentina silus",
+      "parent_id": 125885
+    },
+    "125894": {
+      "rank": "genus",
+      "name": "Bathylychnops",
+      "parent_id": 125512
+    },
+    "712446": {
+      "rank": "species",
+      "name": "Bathylychnops brachyrhynchus",
+      "parent_id": 125894
+    },
+    "125509": {
+      "rank": "family",
+      "name": "Bathylagidae",
+      "parent_id": 1321884
+    },
+    "125889": {
+      "rank": "genus",
+      "name": "Dolicholagus",
+      "parent_id": 125509
+    },
+    "126720": {
+      "rank": "species",
+      "name": "Dolicholagus longirostris",
+      "parent_id": 125889
+    },
+    "272895": {
+      "rank": "species",
+      "name": "Argentina georgei",
+      "parent_id": 125885
+    },
+    "125886": {
+      "rank": "genus",
+      "name": "Glossanodon",
+      "parent_id": 125508
+    },
+    "158719": {
+      "rank": "species",
+      "name": "Glossanodon pygmaeus",
+      "parent_id": 125886
+    },
+    "125895": {
+      "rank": "genus",
+      "name": "Dolichopteryx",
+      "parent_id": 125512
+    },
+    "126731": {
+      "rank": "species",
+      "name": "Dolichopteryx longipes",
+      "parent_id": 125895
+    },
+    "158718": {
+      "rank": "species",
+      "name": "Argentina striata",
+      "parent_id": 125885
+    },
+    "272906": {
+      "rank": "species",
+      "name": "Glossanodon polli",
+      "parent_id": 125886
+    },
+    "272898": {
+      "rank": "species",
+      "name": "Argentina stewarti",
+      "parent_id": 125885
+    },
+    "1517380": {
+      "rank": "class",
+      "name": "Holostei",
+      "parent_id": 843664
+    },
+    "154571": {
+      "rank": "order",
+      "name": "Lepisosteiformes",
+      "parent_id": 1517380
+    },
+    "154640": {
+      "rank": "family",
+      "name": "Lepisosteidae",
+      "parent_id": 154571
+    },
+    "268439": {
+      "rank": "genus",
+      "name": "Atractosteus",
+      "parent_id": 154640
+    },
+    "293650": {
+      "rank": "species",
+      "name": "Atractosteus tropicus",
+      "parent_id": 268439
+    },
+    "268508": {
+      "rank": "genus",
+      "name": "Bathylagoides",
+      "parent_id": 125509
+    },
+    "279873": {
+      "rank": "species",
+      "name": "Bathylagoides argyrogaster",
+      "parent_id": 268508
+    },
+    "125887": {
+      "rank": "genus",
+      "name": "Bathylagichthys",
+      "parent_id": 125509
+    },
+    "126718": {
+      "rank": "species",
+      "name": "Bathylagichthys greyae",
+      "parent_id": 125887
+    },
+    "125888": {
+      "rank": "genus",
+      "name": "Bathylagus",
+      "parent_id": 125509
+    },
+    "126719": {
+      "rank": "species",
+      "name": "Bathylagus euryops",
+      "parent_id": 125888
+    },
+    "279822": {
+      "rank": "species",
+      "name": "Atractosteus spatula",
+      "parent_id": 268439
+    },
+    "405353": {
+      "rank": "species",
+      "name": "Atractosteus tristoechus",
+      "parent_id": 268439
+    },
+    "125897": {
+      "rank": "genus",
+      "name": "Rhynchohyalus",
+      "parent_id": 125512
+    },
+    "126734": {
+      "rank": "species",
+      "name": "Rhynchohyalus natalensis",
+      "parent_id": 125897
+    },
+    "125890": {
+      "rank": "genus",
+      "name": "Melanolagus",
+      "parent_id": 125509
+    },
+    "126721": {
+      "rank": "species",
+      "name": "Melanolagus bericoides",
+      "parent_id": 125890
+    },
+    "297137": {
+      "rank": "genus",
+      "name": "Monacoa",
+      "parent_id": 125512
+    },
+    "319394": {
+      "rank": "species",
+      "name": "Monacoa grimaldii",
+      "parent_id": 297137
+    },
+    "271223": {
+      "rank": "genus",
+      "name": "Winteria",
+      "parent_id": 125512
+    },
+    "283164": {
+      "rank": "species",
+      "name": "Winteria telescopa",
+      "parent_id": 271223
+    },
+    "125896": {
+      "rank": "genus",
+      "name": "Opisthoproctus",
+      "parent_id": 125512
+    },
+    "126733": {
+      "rank": "species",
+      "name": "Opisthoproctus soleatus",
+      "parent_id": 125896
+    },
+    "270814": {
+      "rank": "genus",
+      "name": "Scaphirhynchus",
+      "parent_id": 125424
+    },
+    "1425016": {
+      "rank": "species",
+      "name": "Scaphirhynchus albus",
+      "parent_id": 270814
+    },
+    "157871": {
+      "rank": "genus",
+      "name": "Lepisosteus",
+      "parent_id": 154640
+    },
+    "157872": {
+      "rank": "species",
+      "name": "Lepisosteus osseus",
+      "parent_id": 157871
+    },
+    "125511": {
+      "rank": "family",
+      "name": "Microstomatidae",
+      "parent_id": 1321884
+    },
+    "271248": {
+      "rank": "genus",
+      "name": "Xenophthalmichthys",
+      "parent_id": 125511
+    },
+    "283193": {
+      "rank": "species",
+      "name": "Xenophthalmichthys danae",
+      "parent_id": 271248
+    },
+    "125892": {
+      "rank": "genus",
+      "name": "Microstoma",
+      "parent_id": 125511
+    },
+    "126724": {
+      "rank": "species",
+      "name": "Microstoma microstoma",
+      "parent_id": 125892
+    },
+    "275402": {
+      "rank": "species",
+      "name": "Lepisosteus oculatus",
+      "parent_id": 157871
+    },
+    "1017721": {
+      "rank": "species",
+      "name": "Lepisosteus platyrhincus",
+      "parent_id": 157871
+    },
+    "125893": {
+      "rank": "genus",
+      "name": "Nansenia",
+      "parent_id": 125511
+    },
+    "126727": {
+      "rank": "species",
+      "name": "Nansenia longicauda",
+      "parent_id": 125893
+    },
+    "272929": {
+      "rank": "species",
+      "name": "Nansenia megalopa",
+      "parent_id": 125893
+    },
+    "272931": {
+      "rank": "species",
+      "name": "Nansenia pelagica",
+      "parent_id": 125893
     }
   },
   "species_mappings": [
@@ -23706,6 +24066,396 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158593",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhinobatus+horkelii&scientificnames%5B%5D=Rhinobatus+lentiginosus&scientificnames%5B%5D=Saccopharynx+ampullaceus&scientificnames%5B%5D=Serrivomer+beanii&scientificnames%5B%5D=Serrivomer+lanceolatoides&scientificnames%5B%5D=Stemonidium+hypomelas&scientificnames%5B%5D=Torpedo+nobiliana&scientificnames%5B%5D=Venefica+procera&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-898",
+      "name_in_source": "Acipenser oxyrinchus",
+      "aphia_id_in_source": 151802,
+      "accepted_name": "Acipenser oxyrinchus",
+      "accepted_aphia_id": 151802,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151802",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-900",
+      "name_in_source": "Albula vulpes",
+      "aphia_id_in_source": 212256,
+      "accepted_name": "Albula vulpes",
+      "accepted_aphia_id": 212256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Argentina brucei",
+      "aphia_id_in_source": 272893,
+      "accepted_name": "Argentina brucei",
+      "accepted_aphia_id": 272893,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272893",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-900",
+      "name_in_source": "Albula nemoptera",
+      "aphia_id_in_source": 275409,
+      "accepted_name": "Albula nemoptera",
+      "accepted_aphia_id": 275409,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275409",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-898",
+      "name_in_source": "Acipenser brevirostrum",
+      "aphia_id_in_source": 157869,
+      "accepted_name": "Acipenser brevirostrum",
+      "accepted_aphia_id": 157869,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/157869",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-900",
+      "name_in_source": "Albula pacifica",
+      "aphia_id_in_source": 1014668,
+      "accepted_name": "Albula pacifica",
+      "accepted_aphia_id": 1014668,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Dolichopteroides binocularis",
+      "aphia_id_in_source": 712448,
+      "accepted_name": "Dolichopteroides binocularis",
+      "accepted_aphia_id": 712448,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Argentina silus",
+      "aphia_id_in_source": 126715,
+      "accepted_name": "Argentina silus",
+      "accepted_aphia_id": 126715,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126715",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Dolichopteryx binocularis",
+      "aphia_id_in_source": 158722,
+      "accepted_name": "Dolichopteroides binocularis",
+      "accepted_aphia_id": 712448,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Bathylychnops brachyrhynchus",
+      "aphia_id_in_source": 712446,
+      "accepted_name": "Bathylychnops brachyrhynchus",
+      "accepted_aphia_id": 712446,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Dolicholagus longirostris",
+      "aphia_id_in_source": 126720,
+      "accepted_name": "Dolicholagus longirostris",
+      "accepted_aphia_id": 126720,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126720",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Argentina georgei",
+      "aphia_id_in_source": 272895,
+      "accepted_name": "Argentina georgei",
+      "accepted_aphia_id": 272895,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272895",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acipenser+brevirostrum&scientificnames%5B%5D=Acipenser+oxyrinchus&scientificnames%5B%5D=Albula+nemoptera&scientificnames%5B%5D=Albula+pacifica&scientificnames%5B%5D=Albula+vulpes&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argentina+brucei&scientificnames%5B%5D=Argentina+georgei&scientificnames%5B%5D=Argentina+silus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Glossanodon pygmaeus",
+      "aphia_id_in_source": 158719,
+      "accepted_name": "Glossanodon pygmaeus",
+      "accepted_aphia_id": 158719,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158719",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Dolichopteryx longipes",
+      "aphia_id_in_source": 126731,
+      "accepted_name": "Dolichopteryx longipes",
+      "accepted_aphia_id": 126731,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126731",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Dolichopteryx brachyrhynchus",
+      "aphia_id_in_source": 272935,
+      "accepted_name": "Bathylychnops brachyrhynchus",
+      "accepted_aphia_id": 712446,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Argentina striata",
+      "aphia_id_in_source": 158718,
+      "accepted_name": "Argentina striata",
+      "accepted_aphia_id": 158718,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158718",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Glossanodon polli",
+      "aphia_id_in_source": 272906,
+      "accepted_name": "Glossanodon polli",
+      "accepted_aphia_id": 272906,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272906",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathylychnops+brachyrhynchus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dolicholagus+longirostris&scientificnames%5B%5D=Dolichopteroides+binocularis&scientificnames%5B%5D=Dolichopteryx+binocularis&scientificnames%5B%5D=Dolichopteryx+brachyrhynchus&scientificnames%5B%5D=Dolichopteryx+longipes&scientificnames%5B%5D=Glossanodon+polli&scientificnames%5B%5D=Glossanodon+pygmaeus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-921",
+      "name_in_source": "Argentina stewarti",
+      "aphia_id_in_source": 272898,
+      "accepted_name": "Argentina stewarti",
+      "accepted_aphia_id": 272898,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272898",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Atractosteus tropicus",
+      "aphia_id_in_source": 293650,
+      "accepted_name": "Atractosteus tropicus",
+      "accepted_aphia_id": 293650,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Bathylagoides argyrogaster",
+      "aphia_id_in_source": 279873,
+      "accepted_name": "Bathylagoides argyrogaster",
+      "accepted_aphia_id": 279873,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Bathylagichthys greyae",
+      "aphia_id_in_source": 126718,
+      "accepted_name": "Bathylagichthys greyae",
+      "accepted_aphia_id": 126718,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126718",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Bathylagus euryops",
+      "aphia_id_in_source": 126719,
+      "accepted_name": "Bathylagus euryops",
+      "accepted_aphia_id": 126719,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126719",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Atractosteus spatula",
+      "aphia_id_in_source": 279822,
+      "accepted_name": "Atractosteus spatula",
+      "accepted_aphia_id": 279822,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279822",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Atractosteus tristoechus",
+      "aphia_id_in_source": 405353,
+      "accepted_name": "Atractosteus tristoechus",
+      "accepted_aphia_id": 405353,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/405353",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Rhynchohyalus natalensis",
+      "aphia_id_in_source": 126734,
+      "accepted_name": "Rhynchohyalus natalensis",
+      "accepted_aphia_id": 126734,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126734",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Bathylagus microcephalus",
+      "aphia_id_in_source": 301821,
+      "accepted_name": "Melanolagus bericoides",
+      "accepted_aphia_id": 126721,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argentina+stewarti&scientificnames%5B%5D=Argentina+striata&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractosteus+spatula&scientificnames%5B%5D=Atractosteus+tristoechus&scientificnames%5B%5D=Atractosteus+tropicus&scientificnames%5B%5D=Bathylagichthys+greyae&scientificnames%5B%5D=Bathylagoides+argyrogaster&scientificnames%5B%5D=Bathylagus+euryops&scientificnames%5B%5D=Bathylagus+microcephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Opisthoproctus grimaldii",
+      "aphia_id_in_source": 126732,
+      "accepted_name": "Monacoa grimaldii",
+      "accepted_aphia_id": 319394,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/319394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Winteria telescopa",
+      "aphia_id_in_source": 283164,
+      "accepted_name": "Winteria telescopa",
+      "accepted_aphia_id": 283164,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Opisthoproctus soleatus",
+      "aphia_id_in_source": 126733,
+      "accepted_name": "Opisthoproctus soleatus",
+      "accepted_aphia_id": 126733,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126733",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-898",
+      "name_in_source": "Scaphirhynchus albus",
+      "aphia_id_in_source": 1425016,
+      "accepted_name": "Scaphirhynchus albus",
+      "accepted_aphia_id": 1425016,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1425016",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-924",
+      "name_in_source": "Monacoa grimaldii",
+      "aphia_id_in_source": 319394,
+      "accepted_name": "Monacoa grimaldii",
+      "accepted_aphia_id": 319394,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/319394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Lepisosteus osseus",
+      "aphia_id_in_source": 157872,
+      "accepted_name": "Lepisosteus osseus",
+      "accepted_aphia_id": 157872,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/157872",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-922",
+      "name_in_source": "Xenophthalmichthys danae",
+      "aphia_id_in_source": 283193,
+      "accepted_name": "Xenophthalmichthys danae",
+      "accepted_aphia_id": 283193,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283193",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus+grimaldii&scientificnames%5B%5D=Opisthoproctus+soleatus&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhynchohyalus+natalensis&scientificnames%5B%5D=Scaphirhynchus+albus&scientificnames%5B%5D=Winteria+telescopa&scientificnames%5B%5D=Xenophthalmichthys+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-922",
+      "name_in_source": "Microstoma microstoma",
+      "aphia_id_in_source": 126724,
+      "accepted_name": "Microstoma microstoma",
+      "accepted_aphia_id": 126724,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126724",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Lepisosteus oculatus",
+      "aphia_id_in_source": 275402,
+      "accepted_name": "Lepisosteus oculatus",
+      "accepted_aphia_id": 275402,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-899",
+      "name_in_source": "Lepisosteus platyrhincus",
+      "aphia_id_in_source": 1017721,
+      "accepted_name": "Lepisosteus platyrhincus",
+      "accepted_aphia_id": 1017721,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-922",
+      "name_in_source": "Nansenia longicauda",
+      "aphia_id_in_source": 126727,
+      "accepted_name": "Nansenia longicauda",
+      "accepted_aphia_id": 126727,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126727",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-922",
+      "name_in_source": "Nansenia megalopa",
+      "aphia_id_in_source": 272929,
+      "accepted_name": "Nansenia megalopa",
+      "accepted_aphia_id": 272929,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272929",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-922",
+      "name_in_source": "Nansenia pelagica",
+      "aphia_id_in_source": 272931,
+      "accepted_name": "Nansenia pelagica",
+      "accepted_aphia_id": 272931,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
