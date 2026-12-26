@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (512 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (596 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -4040,6 +4040,526 @@
       "rank": "species",
       "name": "Epigonus macrops",
       "parent_id": 125967
+    },
+    "274010": {
+      "rank": "species",
+      "name": "Aphanopus capricornis",
+      "parent_id": 126095
+    },
+    "219700": {
+      "rank": "species",
+      "name": "Aphanopus microphthalmus",
+      "parent_id": 126095
+    },
+    "126109": {
+      "rank": "genus",
+      "name": "Arnoglossus",
+      "parent_id": 125576
+    },
+    "274161": {
+      "rank": "species",
+      "name": "Arnoglossus brunneus",
+      "parent_id": 126109
+    },
+    "219790": {
+      "rank": "species",
+      "name": "Arnoglossus dalgleishi",
+      "parent_id": 126109
+    },
+    "274162": {
+      "rank": "species",
+      "name": "Arnoglossus debilis",
+      "parent_id": 126109
+    },
+    "274163": {
+      "rank": "species",
+      "name": "Arnoglossus elongatus",
+      "parent_id": 126109
+    },
+    "274164": {
+      "rank": "species",
+      "name": "Arnoglossus fisoni",
+      "parent_id": 126109
+    },
+    "274166": {
+      "rank": "species",
+      "name": "Arnoglossus japonicus",
+      "parent_id": 126109
+    },
+    "274167": {
+      "rank": "species",
+      "name": "Arnoglossus macrolophus",
+      "parent_id": 126109
+    },
+    "274173": {
+      "rank": "species",
+      "name": "Arnoglossus oxyrhynchus",
+      "parent_id": 126109
+    },
+    "296008": {
+      "rank": "genus",
+      "name": "Anticitharus",
+      "parent_id": 125576
+    },
+    "316317": {
+      "rank": "species",
+      "name": "Anticitharus polyspilus",
+      "parent_id": 296008
+    },
+    "1920526": {
+      "rank": "genus",
+      "name": "Scidorhombus",
+      "parent_id": 125576
+    },
+    "1920533": {
+      "rank": "species",
+      "name": "Scidorhombus tapeinosoma",
+      "parent_id": 1920526
+    },
+    "1920545": {
+      "rank": "species",
+      "name": "Scidorhombus tenuis",
+      "parent_id": 1920526
+    },
+    "1920547": {
+      "rank": "species",
+      "name": "Scidorhombus waitei",
+      "parent_id": 1920526
+    },
+    "274011": {
+      "rank": "species",
+      "name": "Benthodesmus macrophthalmus",
+      "parent_id": 126096
+    },
+    "274012": {
+      "rank": "species",
+      "name": "Benthodesmus neglectus",
+      "parent_id": 126096
+    },
+    "274014": {
+      "rank": "species",
+      "name": "Benthodesmus papua",
+      "parent_id": 126096
+    },
+    "274015": {
+      "rank": "species",
+      "name": "Benthodesmus suluensis",
+      "parent_id": 126096
+    },
+    "219703": {
+      "rank": "species",
+      "name": "Benthodesmus tuckeri",
+      "parent_id": 126096
+    },
+    "219701": {
+      "rank": "species",
+      "name": "Benthodesmus vityazi",
+      "parent_id": 126096
+    },
+    "219796": {
+      "rank": "species",
+      "name": "Bothus mancus",
+      "parent_id": 126110
+    },
+    "219794": {
+      "rank": "species",
+      "name": "Bothus myriaster",
+      "parent_id": 126110
+    },
+    "219795": {
+      "rank": "species",
+      "name": "Bothus pantherinus",
+      "parent_id": 126110
+    },
+    "269134": {
+      "rank": "genus",
+      "name": "Eupleurogrammus",
+      "parent_id": 826593
+    },
+    "280751": {
+      "rank": "species",
+      "name": "Eupleurogrammus glossodon",
+      "parent_id": 269134
+    },
+    "280752": {
+      "rank": "species",
+      "name": "Eupleurogrammus muticus",
+      "parent_id": 269134
+    },
+    "151440": {
+      "rank": "family",
+      "name": "Grammatidae",
+      "parent_id": 1517546
+    },
+    "269262": {
+      "rank": "genus",
+      "name": "Gramma",
+      "parent_id": 151440
+    },
+    "280930": {
+      "rank": "species",
+      "name": "Gramma brasiliensis",
+      "parent_id": 269262
+    },
+    "593474": {
+      "rank": "species",
+      "name": "Gramma dejongi",
+      "parent_id": 269262
+    },
+    "280931": {
+      "rank": "species",
+      "name": "Gramma linki",
+      "parent_id": 269262
+    },
+    "280932": {
+      "rank": "species",
+      "name": "Gramma loreto",
+      "parent_id": 269262
+    },
+    "280933": {
+      "rank": "species",
+      "name": "Gramma melacara",
+      "parent_id": 269262
+    },
+    "269527": {
+      "rank": "genus",
+      "name": "Japonolaeops",
+      "parent_id": 125576
+    },
+    "1803662": {
+      "rank": "species",
+      "name": "Japonolaeops gracilis",
+      "parent_id": 269527
+    },
+    "269544": {
+      "rank": "genus",
+      "name": "Kamoharaia",
+      "parent_id": 125576
+    },
+    "281207": {
+      "rank": "species",
+      "name": "Kamoharaia megastoma",
+      "parent_id": 269544
+    },
+    "269670": {
+      "rank": "genus",
+      "name": "Lepturacanthus",
+      "parent_id": 151798
+    },
+    "281334": {
+      "rank": "species",
+      "name": "Lepturacanthus savala",
+      "parent_id": 269670
+    },
+    "275937": {
+      "rank": "species",
+      "name": "Liopropoma carmabi",
+      "parent_id": 159229
+    },
+    "159230": {
+      "rank": "species",
+      "name": "Liopropoma eukrines",
+      "parent_id": 159229
+    },
+    "275951": {
+      "rank": "species",
+      "name": "Liopropoma mowbrayi",
+      "parent_id": 159229
+    },
+    "275954": {
+      "rank": "species",
+      "name": "Liopropoma rubre",
+      "parent_id": 159229
+    },
+    "269706": {
+      "rank": "genus",
+      "name": "Lipogramma",
+      "parent_id": 151440
+    },
+    "281366": {
+      "rank": "species",
+      "name": "Lipogramma anabantoides",
+      "parent_id": 269706
+    },
+    "1385427": {
+      "rank": "species",
+      "name": "Lipogramma barrettorum",
+      "parent_id": 269706
+    },
+    "281367": {
+      "rank": "species",
+      "name": "Lipogramma evides",
+      "parent_id": 269706
+    },
+    "281368": {
+      "rank": "species",
+      "name": "Lipogramma flavescens",
+      "parent_id": 269706
+    },
+    "1524527": {
+      "rank": "species",
+      "name": "Lipogramma haberorum",
+      "parent_id": 269706
+    },
+    "1321433": {
+      "rank": "species",
+      "name": "Lipogramma idabeli",
+      "parent_id": 269706
+    },
+    "281369": {
+      "rank": "species",
+      "name": "Lipogramma klayi",
+      "parent_id": 269706
+    },
+    "1376210": {
+      "rank": "species",
+      "name": "Lipogramma levinsoni",
+      "parent_id": 269706
+    },
+    "314856": {
+      "rank": "species",
+      "name": "Lipogramma regia",
+      "parent_id": 269706
+    },
+    "281371": {
+      "rank": "species",
+      "name": "Lipogramma robinsi",
+      "parent_id": 269706
+    },
+    "314857": {
+      "rank": "species",
+      "name": "Lipogramma rosea",
+      "parent_id": 269706
+    },
+    "1385428": {
+      "rank": "species",
+      "name": "Lipogramma schrieri",
+      "parent_id": 269706
+    },
+    "314858": {
+      "rank": "species",
+      "name": "Lipogramma trilineata",
+      "parent_id": 269706
+    },
+    "269733": {
+      "rank": "genus",
+      "name": "Lophonectes",
+      "parent_id": 125576
+    },
+    "281398": {
+      "rank": "species",
+      "name": "Lophonectes gallus",
+      "parent_id": 269733
+    },
+    "835198": {
+      "rank": "species",
+      "name": "Neoepinnula minetomai",
+      "parent_id": 159710
+    },
+    "159713": {
+      "rank": "species",
+      "name": "Neoepinnula orientalis",
+      "parent_id": 159710
+    },
+    "205386": {
+      "rank": "genus",
+      "name": "Neolaeops",
+      "parent_id": 125576
+    },
+    "219810": {
+      "rank": "species",
+      "name": "Neolaeops microphthalmus",
+      "parent_id": 205386
+    },
+    "203973": {
+      "rank": "genus",
+      "name": "Rexea",
+      "parent_id": 125536
+    },
+    "276888": {
+      "rank": "species",
+      "name": "Rexea antefurcata",
+      "parent_id": 203973
+    },
+    "219696": {
+      "rank": "species",
+      "name": "Rexea bengalensis",
+      "parent_id": 203973
+    },
+    "219695": {
+      "rank": "species",
+      "name": "Rexea prometheoides",
+      "parent_id": 203973
+    },
+    "276890": {
+      "rank": "species",
+      "name": "Rexea solandri",
+      "parent_id": 203973
+    },
+    "270715": {
+      "rank": "genus",
+      "name": "Rexichthys",
+      "parent_id": 125536
+    },
+    "282571": {
+      "rank": "species",
+      "name": "Rexichthys johnpaxtoni",
+      "parent_id": 270715
+    },
+    "990804": {
+      "rank": "family",
+      "name": "Grammistidae",
+      "parent_id": 1860372
+    },
+    "159234": {
+      "rank": "genus",
+      "name": "Rypticus",
+      "parent_id": 990804
+    },
+    "1830941": {
+      "rank": "species",
+      "name": "Rypticus africanus",
+      "parent_id": 159234
+    },
+    "275958": {
+      "rank": "species",
+      "name": "Rypticus bistrispinus",
+      "parent_id": 159234
+    },
+    "275959": {
+      "rank": "species",
+      "name": "Rypticus bornoi",
+      "parent_id": 159234
+    },
+    "712600": {
+      "rank": "species",
+      "name": "Rypticus carpenteri",
+      "parent_id": 159234
+    },
+    "159235": {
+      "rank": "species",
+      "name": "Rypticus maculatus",
+      "parent_id": 159234
+    },
+    "275962": {
+      "rank": "species",
+      "name": "Rypticus randalli",
+      "parent_id": 159234
+    },
+    "275963": {
+      "rank": "species",
+      "name": "Rypticus saponaceus",
+      "parent_id": 159234
+    },
+    "275964": {
+      "rank": "species",
+      "name": "Rypticus subbifrenatus",
+      "parent_id": 159234
+    },
+    "212044": {
+      "rank": "species",
+      "name": "Sphyraena acutipinnis",
+      "parent_id": 126084
+    },
+    "212051": {
+      "rank": "species",
+      "name": "Sphyraena flavicauda",
+      "parent_id": 126084
+    },
+    "212047": {
+      "rank": "species",
+      "name": "Sphyraena forsteri",
+      "parent_id": 126084
+    },
+    "212055": {
+      "rank": "species",
+      "name": "Sphyraena helleri",
+      "parent_id": 126084
+    },
+    "212045": {
+      "rank": "species",
+      "name": "Sphyraena jello",
+      "parent_id": 126084
+    },
+    "212056": {
+      "rank": "species",
+      "name": "Sphyraena obtusata",
+      "parent_id": 126084
+    },
+    "212050": {
+      "rank": "species",
+      "name": "Sphyraena putnamae",
+      "parent_id": 126084
+    },
+    "212049": {
+      "rank": "species",
+      "name": "Sphyraena qenie",
+      "parent_id": 126084
+    },
+    "1470044": {
+      "rank": "species",
+      "name": "Sphyraena stellata",
+      "parent_id": 126084
+    },
+    "206738": {
+      "rank": "genus",
+      "name": "Taeniopsetta",
+      "parent_id": 1902566
+    },
+    "219813": {
+      "rank": "species",
+      "name": "Taeniopsetta ocellata",
+      "parent_id": 206738
+    },
+    "204744": {
+      "rank": "genus",
+      "name": "Tentoriceps",
+      "parent_id": 151798
+    },
+    "219705": {
+      "rank": "species",
+      "name": "Tentoriceps cristatus",
+      "parent_id": 204744
+    },
+    "205314": {
+      "rank": "genus",
+      "name": "Thyrsitoides",
+      "parent_id": 125536
+    },
+    "219698": {
+      "rank": "species",
+      "name": "Thyrsitoides marleyi",
+      "parent_id": 205314
+    },
+    "271107": {
+      "rank": "genus",
+      "name": "Tongaichthys",
+      "parent_id": 125536
+    },
+    "283009": {
+      "rank": "species",
+      "name": "Tongaichthys robustus",
+      "parent_id": 271107
+    },
+    "219706": {
+      "rank": "species",
+      "name": "Trichiurus auriga",
+      "parent_id": 126098
+    },
+    "274021": {
+      "rank": "species",
+      "name": "Trichiurus brevis",
+      "parent_id": 126098
+    },
+    "305414": {
+      "rank": "species",
+      "name": "Trichiurus japonicus",
+      "parent_id": 126098
+    },
+    "274024": {
+      "rank": "species",
+      "name": "Trichiurus nanhaiensis",
+      "parent_id": 126098
     }
   },
   "species_mappings": [
@@ -10149,6 +10669,896 @@
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/209380",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/209380",
       "authority_note": "Brauer 1906 explicit in Plazi taxon record; excludes homonym Gilchrist & von Bonde 1924, WoRMS 1619958 → Epigonus robustus."
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Aphanopus capricornis",
+      "aphia_id_in_source": 274010,
+      "accepted_name": "Aphanopus capricornis",
+      "accepted_aphia_id": 274010,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274010",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aphanopus%20capricornis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Aphanopus microphthalmus",
+      "aphia_id_in_source": 219700,
+      "accepted_name": "Aphanopus microphthalmus",
+      "accepted_aphia_id": 219700,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219700",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aphanopus%20microphthalmus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus brunneus",
+      "aphia_id_in_source": 274161,
+      "accepted_name": "Arnoglossus brunneus",
+      "accepted_aphia_id": 274161,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20brunneus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus dalgleishi",
+      "aphia_id_in_source": 219790,
+      "accepted_name": "Arnoglossus dalgleishi",
+      "accepted_aphia_id": 219790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20dalgleishi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus debilis",
+      "aphia_id_in_source": 274162,
+      "accepted_name": "Arnoglossus debilis",
+      "accepted_aphia_id": 274162,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274162",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20debilis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus elongatus",
+      "aphia_id_in_source": 274163,
+      "accepted_name": "Arnoglossus elongatus",
+      "accepted_aphia_id": 274163,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274163",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20elongatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus fisoni",
+      "aphia_id_in_source": 274164,
+      "accepted_name": "Arnoglossus fisoni",
+      "accepted_aphia_id": 274164,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20fisoni?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus japonicus",
+      "aphia_id_in_source": 274166,
+      "accepted_name": "Arnoglossus japonicus",
+      "accepted_aphia_id": 274166,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274166",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20japonicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus macrolophus",
+      "aphia_id_in_source": 274167,
+      "accepted_name": "Arnoglossus macrolophus",
+      "accepted_aphia_id": 274167,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274167",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20macrolophus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus oxyrhynchus",
+      "aphia_id_in_source": 274173,
+      "accepted_name": "Arnoglossus oxyrhynchus",
+      "accepted_aphia_id": 274173,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274173",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20oxyrhynchus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus polyspilus",
+      "aphia_id_in_source": 274174,
+      "accepted_name": "Anticitharus polyspilus",
+      "accepted_aphia_id": 316317,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/316317",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20polyspilus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus tapeinosoma",
+      "aphia_id_in_source": 274178,
+      "accepted_name": "Scidorhombus tapeinosoma",
+      "accepted_aphia_id": 1920533,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1920533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20tapeinosoma?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus tenuis",
+      "aphia_id_in_source": 274179,
+      "accepted_name": "Scidorhombus tenuis",
+      "accepted_aphia_id": 1920545,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1920545",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20tenuis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-385",
+      "name_in_source": "Arnoglossus waitei",
+      "aphia_id_in_source": 274180,
+      "accepted_name": "Scidorhombus waitei",
+      "accepted_aphia_id": 1920547,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1920547",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arnoglossus%20waitei?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus macrophthalmus",
+      "aphia_id_in_source": 274011,
+      "accepted_name": "Benthodesmus macrophthalmus",
+      "accepted_aphia_id": 274011,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274011",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20macrophthalmus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus neglectus",
+      "aphia_id_in_source": 274012,
+      "accepted_name": "Benthodesmus neglectus",
+      "accepted_aphia_id": 274012,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274012",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20neglectus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus papua",
+      "aphia_id_in_source": 274014,
+      "accepted_name": "Benthodesmus papua",
+      "accepted_aphia_id": 274014,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274014",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20papua?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus suluensis",
+      "aphia_id_in_source": 274015,
+      "accepted_name": "Benthodesmus suluensis",
+      "accepted_aphia_id": 274015,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274015",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20suluensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus tuckeri",
+      "aphia_id_in_source": 219703,
+      "accepted_name": "Benthodesmus tuckeri",
+      "accepted_aphia_id": 219703,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219703",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20tuckeri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Benthodesmus vityazi",
+      "aphia_id_in_source": 219701,
+      "accepted_name": "Benthodesmus vityazi",
+      "accepted_aphia_id": 219701,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219701",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Benthodesmus%20vityazi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-387",
+      "name_in_source": "Bothus mancus",
+      "aphia_id_in_source": 219796,
+      "accepted_name": "Bothus mancus",
+      "accepted_aphia_id": 219796,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219796",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20mancus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-387",
+      "name_in_source": "Bothus myriaster",
+      "aphia_id_in_source": 219794,
+      "accepted_name": "Bothus myriaster",
+      "accepted_aphia_id": 219794,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219794",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20myriaster?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-387",
+      "name_in_source": "Bothus pantherinus",
+      "aphia_id_in_source": 219795,
+      "accepted_name": "Bothus pantherinus",
+      "accepted_aphia_id": 219795,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219795",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20pantherinus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Eupleurogrammus glossodon",
+      "aphia_id_in_source": 280751,
+      "accepted_name": "Eupleurogrammus glossodon",
+      "accepted_aphia_id": 280751,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280751",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eupleurogrammus%20glossodon?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Eupleurogrammus muticus",
+      "aphia_id_in_source": 280752,
+      "accepted_name": "Eupleurogrammus muticus",
+      "accepted_aphia_id": 280752,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eupleurogrammus%20muticus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Gramma brasiliensis",
+      "aphia_id_in_source": 280930,
+      "accepted_name": "Gramma brasiliensis",
+      "accepted_aphia_id": 280930,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280930",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gramma%20brasiliensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Gramma dejongi",
+      "aphia_id_in_source": 593474,
+      "accepted_name": "Gramma dejongi",
+      "accepted_aphia_id": 593474,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593474",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gramma%20dejongi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Gramma linki",
+      "aphia_id_in_source": 280931,
+      "accepted_name": "Gramma linki",
+      "accepted_aphia_id": 280931,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gramma%20linki?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Gramma loreto",
+      "aphia_id_in_source": 280932,
+      "accepted_name": "Gramma loreto",
+      "accepted_aphia_id": 280932,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280932",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gramma%20loreto?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Gramma melacara",
+      "aphia_id_in_source": 280933,
+      "accepted_name": "Gramma melacara",
+      "accepted_aphia_id": 280933,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280933",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gramma%20melacara?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-384",
+      "name_in_source": "Japonolaeops dentatus",
+      "aphia_id_in_source": 281194,
+      "accepted_name": "Japonolaeops gracilis",
+      "accepted_aphia_id": 1803662,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Japonolaeops%20dentatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-384",
+      "name_in_source": "Kamoharaia megastoma",
+      "aphia_id_in_source": 281207,
+      "accepted_name": "Kamoharaia megastoma",
+      "accepted_aphia_id": 281207,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281207",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kamoharaia%20megastoma?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Lepturacanthus savala",
+      "aphia_id_in_source": 281334,
+      "accepted_name": "Lepturacanthus savala",
+      "accepted_aphia_id": 281334,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281334",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lepturacanthus%20savala?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1010",
+      "name_in_source": "Liopropoma carmabi",
+      "aphia_id_in_source": 275937,
+      "accepted_name": "Liopropoma carmabi",
+      "accepted_aphia_id": 275937,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275937",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20carmabi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1010",
+      "name_in_source": "Liopropoma eukrines",
+      "aphia_id_in_source": 159230,
+      "accepted_name": "Liopropoma eukrines",
+      "accepted_aphia_id": 159230,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159230",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20eukrines?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1010",
+      "name_in_source": "Liopropoma mowbrayi",
+      "aphia_id_in_source": 275951,
+      "accepted_name": "Liopropoma mowbrayi",
+      "accepted_aphia_id": 275951,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275951",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20mowbrayi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1010",
+      "name_in_source": "Liopropoma rubre",
+      "aphia_id_in_source": 275954,
+      "accepted_name": "Liopropoma rubre",
+      "accepted_aphia_id": 275954,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275954",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20rubre?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma anabantoides",
+      "aphia_id_in_source": 281366,
+      "accepted_name": "Lipogramma anabantoides",
+      "accepted_aphia_id": 281366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20anabantoides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma barrettorum",
+      "aphia_id_in_source": 1385427,
+      "accepted_name": "Lipogramma barrettorum",
+      "accepted_aphia_id": 1385427,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1385427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20barrettorum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma evides",
+      "aphia_id_in_source": 281367,
+      "accepted_name": "Lipogramma evides",
+      "accepted_aphia_id": 281367,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20evides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma flavescens",
+      "aphia_id_in_source": 281368,
+      "accepted_name": "Lipogramma flavescens",
+      "accepted_aphia_id": 281368,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20flavescens?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma haberi",
+      "aphia_id_in_source": 1376211,
+      "accepted_name": "Lipogramma haberorum",
+      "accepted_aphia_id": 1524527,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524527",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20haberi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma haberorum",
+      "aphia_id_in_source": 1524527,
+      "accepted_name": "Lipogramma haberorum",
+      "accepted_aphia_id": 1524527,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524527",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20haberorum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma idabeli",
+      "aphia_id_in_source": 1321433,
+      "accepted_name": "Lipogramma idabeli",
+      "accepted_aphia_id": 1321433,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1321433",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20idabeli?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma klayi",
+      "aphia_id_in_source": 281369,
+      "accepted_name": "Lipogramma klayi",
+      "accepted_aphia_id": 281369,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281369",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20klayi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma levinsoni",
+      "aphia_id_in_source": 1376210,
+      "accepted_name": "Lipogramma levinsoni",
+      "accepted_aphia_id": 1376210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1376210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20levinsoni?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma regia",
+      "aphia_id_in_source": 314856,
+      "accepted_name": "Lipogramma regia",
+      "accepted_aphia_id": 314856,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20regia?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma regium",
+      "aphia_id_in_source": 281370,
+      "accepted_name": "Lipogramma regia",
+      "accepted_aphia_id": 314856,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20regium?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma robinsi",
+      "aphia_id_in_source": 281371,
+      "accepted_name": "Lipogramma robinsi",
+      "accepted_aphia_id": 281371,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281371",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20robinsi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma rosea",
+      "aphia_id_in_source": 314857,
+      "accepted_name": "Lipogramma rosea",
+      "accepted_aphia_id": 314857,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314857",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20rosea?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma roseum",
+      "aphia_id_in_source": 281372,
+      "accepted_name": "Lipogramma rosea",
+      "accepted_aphia_id": 314857,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314857",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20roseum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma schrieri",
+      "aphia_id_in_source": 1385428,
+      "accepted_name": "Lipogramma schrieri",
+      "accepted_aphia_id": 1385428,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1385428",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20schrieri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma trilineata",
+      "aphia_id_in_source": 314858,
+      "accepted_name": "Lipogramma trilineata",
+      "accepted_aphia_id": 314858,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20trilineata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1015",
+      "name_in_source": "Lipogramma trilineatum",
+      "aphia_id_in_source": 281373,
+      "accepted_name": "Lipogramma trilineata",
+      "accepted_aphia_id": 314858,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lipogramma%20trilineatum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-384",
+      "name_in_source": "Lophonectes gallus",
+      "aphia_id_in_source": 281398,
+      "accepted_name": "Lophonectes gallus",
+      "accepted_aphia_id": 281398,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281398",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lophonectes%20gallus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Neoepinnula minetomai",
+      "aphia_id_in_source": 835198,
+      "accepted_name": "Neoepinnula minetomai",
+      "accepted_aphia_id": 835198,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/835198",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neoepinnula%20minetomai?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Neoepinnula orientalis",
+      "aphia_id_in_source": 159713,
+      "accepted_name": "Neoepinnula orientalis",
+      "accepted_aphia_id": 159713,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159713",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neoepinnula%20orientalis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-384",
+      "name_in_source": "Neolaeops microphthalmus",
+      "aphia_id_in_source": 219810,
+      "accepted_name": "Neolaeops microphthalmus",
+      "accepted_aphia_id": 219810,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219810",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neolaeops%20microphthalmus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Rexea antefurcata",
+      "aphia_id_in_source": 276888,
+      "accepted_name": "Rexea antefurcata",
+      "accepted_aphia_id": 276888,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276888",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rexea%20antefurcata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Rexea bengalensis",
+      "aphia_id_in_source": 219696,
+      "accepted_name": "Rexea bengalensis",
+      "accepted_aphia_id": 219696,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219696",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rexea%20bengalensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Rexea prometheoides",
+      "aphia_id_in_source": 219695,
+      "accepted_name": "Rexea prometheoides",
+      "accepted_aphia_id": 219695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rexea%20prometheoides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Rexea solandri",
+      "aphia_id_in_source": 276890,
+      "accepted_name": "Rexea solandri",
+      "accepted_aphia_id": 276890,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276890",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rexea%20solandri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Rexichthys johnpaxtoni",
+      "aphia_id_in_source": 282571,
+      "accepted_name": "Rexichthys johnpaxtoni",
+      "accepted_aphia_id": 282571,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282571",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rexichthys%20johnpaxtoni?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus africanus",
+      "aphia_id_in_source": 1830941,
+      "accepted_name": "Rypticus africanus",
+      "accepted_aphia_id": 1830941,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1830941",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20africanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus bistrispinus",
+      "aphia_id_in_source": 275958,
+      "accepted_name": "Rypticus bistrispinus",
+      "accepted_aphia_id": 275958,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275958",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20bistrispinus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus bornoi",
+      "aphia_id_in_source": 275959,
+      "accepted_name": "Rypticus bornoi",
+      "accepted_aphia_id": 275959,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20bornoi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus carpenteri",
+      "aphia_id_in_source": 712600,
+      "accepted_name": "Rypticus carpenteri",
+      "accepted_aphia_id": 712600,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712600",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20carpenteri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus macrostigmus",
+      "aphia_id_in_source": 308740,
+      "accepted_name": "Rypticus bornoi",
+      "accepted_aphia_id": 275959,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20macrostigmus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus maculatus",
+      "aphia_id_in_source": 159235,
+      "accepted_name": "Rypticus maculatus",
+      "accepted_aphia_id": 159235,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159235",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20maculatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus randalli",
+      "aphia_id_in_source": 275962,
+      "accepted_name": "Rypticus randalli",
+      "accepted_aphia_id": 275962,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275962",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20randalli?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus saponaceus",
+      "aphia_id_in_source": 275963,
+      "accepted_name": "Rypticus saponaceus",
+      "accepted_aphia_id": 275963,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275963",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20saponaceus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1013",
+      "name_in_source": "Rypticus subbifrenatus",
+      "aphia_id_in_source": 275964,
+      "accepted_name": "Rypticus subbifrenatus",
+      "accepted_aphia_id": 275964,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275964",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rypticus%20subbifrenatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena acutipinnis",
+      "aphia_id_in_source": 212044,
+      "accepted_name": "Sphyraena acutipinnis",
+      "accepted_aphia_id": 212044,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212044",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20acutipinnis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena flavicauda",
+      "aphia_id_in_source": 212051,
+      "accepted_name": "Sphyraena flavicauda",
+      "accepted_aphia_id": 212051,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212051",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20flavicauda?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena forsteri",
+      "aphia_id_in_source": 212047,
+      "accepted_name": "Sphyraena forsteri",
+      "accepted_aphia_id": 212047,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212047",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20forsteri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena helleri",
+      "aphia_id_in_source": 212055,
+      "accepted_name": "Sphyraena helleri",
+      "accepted_aphia_id": 212055,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212055",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20helleri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena jello",
+      "aphia_id_in_source": 212045,
+      "accepted_name": "Sphyraena jello",
+      "accepted_aphia_id": 212045,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212045",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20jello?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena obtusata",
+      "aphia_id_in_source": 212056,
+      "accepted_name": "Sphyraena obtusata",
+      "accepted_aphia_id": 212056,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212056",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20obtusata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena putnamae",
+      "aphia_id_in_source": 212050,
+      "accepted_name": "Sphyraena putnamae",
+      "accepted_aphia_id": 212050,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212050",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20putnamae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena qenie",
+      "aphia_id_in_source": 212049,
+      "accepted_name": "Sphyraena qenie",
+      "accepted_aphia_id": 212049,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212049",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20qenie?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-373",
+      "name_in_source": "Sphyraena stellata",
+      "aphia_id_in_source": 1470044,
+      "accepted_name": "Sphyraena stellata",
+      "accepted_aphia_id": 1470044,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1470044",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20stellata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-384",
+      "name_in_source": "Taeniopsetta ocellata",
+      "aphia_id_in_source": 219813,
+      "accepted_name": "Taeniopsetta ocellata",
+      "accepted_aphia_id": 219813,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219813",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Taeniopsetta%20ocellata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Tentoriceps cristatus",
+      "aphia_id_in_source": 219705,
+      "accepted_name": "Tentoriceps cristatus",
+      "accepted_aphia_id": 219705,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219705",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tentoriceps%20cristatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Thyrsitoides marleyi",
+      "aphia_id_in_source": 219698,
+      "accepted_name": "Thyrsitoides marleyi",
+      "accepted_aphia_id": 219698,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219698",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Thyrsitoides%20marleyi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-374",
+      "name_in_source": "Tongaichthys robustus",
+      "aphia_id_in_source": 283009,
+      "accepted_name": "Tongaichthys robustus",
+      "accepted_aphia_id": 283009,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283009",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tongaichthys%20robustus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Trichiurus auriga",
+      "aphia_id_in_source": 219706,
+      "accepted_name": "Trichiurus auriga",
+      "accepted_aphia_id": 219706,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219706",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichiurus%20auriga?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Trichiurus brevis",
+      "aphia_id_in_source": 274021,
+      "accepted_name": "Trichiurus brevis",
+      "accepted_aphia_id": 274021,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274021",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichiurus%20brevis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Trichiurus japonicus",
+      "aphia_id_in_source": 305414,
+      "accepted_name": "Trichiurus japonicus",
+      "accepted_aphia_id": 305414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/305414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichiurus%20japonicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-375",
+      "name_in_source": "Trichiurus nanhaiensis",
+      "aphia_id_in_source": 274024,
+      "accepted_name": "Trichiurus nanhaiensis",
+      "accepted_aphia_id": 274024,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274024",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichiurus%20nanhaiensis?like=false&marine_only=true"
     }
   ],
   "unresolved_name_notes": [
