@@ -41,3 +41,31 @@ class CommonsSelectionTests(unittest.TestCase):
     def test_raccoon_scope(self):
         self.assertIsNone(eligible(row(1,"One","Raccoon"),"Procyon lotor"))
         self.assertIsNotNone(eligible(row(1,"One","Procyon lotor"),"Procyon lotor"))
+
+    def test_frozen_media_and_host(self):
+        from tempfile import TemporaryDirectory
+        from species_commons_media import get,load_selection
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"selection.json";p.write_text("[]")
+            with self.assertRaises(ValueError):load_selection(p)
+        for url in ("http://upload.wikimedia.org/wikipedia/commons/x",
+                    "https://upload.wikimedia.org.evil.example/wikipedia/commons/x",
+                    "https://upload.wikimedia.org/other/x"):
+            with self.assertRaises(ValueError):get(url,"upload.wikimedia.org",100)
+
+    def test_ranking_metrics_and_pairing(self):
+        from species_commons_eval import ranking_metrics,paired
+        from finder_audit.species_engine import LABELS
+        labels=[LABELS[0],LABELS[0],LABELS[2],"unknown"]
+        scores=[[.9,.02,.01,.03,.02,.02],[.03,.04,.05,.6,.2,.08],
+                [.03,.04,.8,.06,.02,.05],[.99,.002,.002,.002,.002,.002]]
+        m,w=ranking_metrics(labels,scores)
+        self.assertEqual(m["known_n"],3)
+        self.assertEqual(m["top1"],2)
+        self.assertEqual(m["top3"],2)
+        self.assertEqual(m["macro_top1"],.75)
+        self.assertEqual(m["accepted_identifications"],0)
+        self.assertIsNone(m["threshold"])
+        self.assertEqual(m["unknown_ge_095"],1)
+        self.assertEqual(w,[1,0,1,None])
+        self.assertEqual(paired(w,[1,1,0,None]),[1,1,1])
