@@ -1,0 +1,261 @@
+{
+  "adequate_exploratory_support": false,
+  "automatic_identifications": 0,
+  "available": 44,
+  "cpu_seconds_excluding_decode": {
+    "v1_crop": 1.6543229689996224,
+    "v1_full": 1.1545133470008295,
+    "v2_crop": 1.432422618000146,
+    "v2_full": 1.0671039170001677
+  },
+  "cross_dhash_pairs": 0,
+  "cross_exact_groups": {
+    "file_sha256": 0,
+    "pixel_sha256": 0
+  },
+  "cross_excluded_endpoints": 1,
+  "cross_pairs": 11792,
+  "cross_sift_pairs": 5,
+  "distinct_retained_source_groups": 32,
+  "model_pins": {
+    "SPECIES_ENGINE_EXPANSION_CROP_HEAD.json": "e4ab6e4b881d99c4ee6b00a79c721005573f98da14040a34c9654330d65528e8",
+    "SPECIES_ENGINE_EXPANSION_DETECTOR.json": "e39e22f457d3aaeb0f22bb7f0f870bd75b04286f707cae9535a96aac93e19cf0",
+    "SPECIES_ENGINE_EXPANSION_FULL_HEAD.json": "96058c1a2df34561803c91dee4ad9151f510f74e593b69a8a8ff431dcfe6e338",
+    "SPECIES_ENGINE_LOCALIZATION_CROP_HEAD.json": "dd9d1f192ffba1ea625c6ec589d5bd1c203722955d21f874ad449371b0bbd3dc",
+    "SPECIES_ENGINE_LOCALIZATION_FULL_HEAD.json": "039e0a72ab3632f3399ef16c977981246ea66d0aed7de7f3100fa21e136b1cc6",
+    "SPECIES_ENGINE_LOCALIZATION_LOCALIZER.json": "c653ea202840ad2d12ee3b03076a013000caba4152aaf0baddceffdb6d570b89"
+  },
+  "paired_top1_wins_ties_losses": {
+    "v1_crop_vs_full": [
+      3,
+      15,
+      4
+    ],
+    "v2_crop_vs_full": [
+      4,
+      9,
+      9
+    ],
+    "v2_vs_v1_crop": [
+      4,
+      15,
+      3
+    ],
+    "v2_vs_v1_full": [
+      5,
+      17,
+      0
+    ]
+  },
+  "rankings": {
+    "v1_crop": {
+      "accepted_identifications": 0,
+      "by_label": {
+        "cuniculus paca": {
+          "n": 4,
+          "top1": 1,
+          "top3": 3
+        },
+        "eira barbara": {
+          "n": 6,
+          "top1": 2,
+          "top3": 5
+        },
+        "leopardus pardalis": {
+          "n": 4,
+          "top1": 2,
+          "top3": 4
+        },
+        "nasua nasua": {
+          "n": 5,
+          "top1": 0,
+          "top3": 1
+        },
+        "procyon cancrivorus": {
+          "n": 3,
+          "top1": 2,
+          "top3": 2
+        }
+      },
+      "known_n": 22,
+      "macro_top1": 0.35,
+      "macro_top3": 0.6900000000000001,
+      "threshold": null,
+      "top1": 7,
+      "top3": 15,
+      "unknown_ge_095": 3,
+      "unknown_max_score": {
+        "maximum": 0.9973541000224925,
+        "mean": 0.8631673806549618,
+        "median": 0.8874091083594041,
+        "minimum": 0.7221117024397451,
+        "n": 10
+      }
+    },
+    "v1_full": {
+      "accepted_identifications": 0,
+      "by_label": {
+        "cuniculus paca": {
+          "n": 4,
+          "top1": 0,
+          "top3": 0
+        },
+        "eira barbara": {
+          "n": 6,
+          "top1": 3,
+          "top3": 6
+        },
+        "leopardus pardalis": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "nasua nasua": {
+          "n": 5,
+          "top1": 0,
+          "top3": 3
+        },
+        "procyon cancrivorus": {
+          "n": 3,
+          "top1": 1,
+          "top3": 3
+        }
+      },
+      "known_n": 22,
+      "macro_top1": 0.36666666666666664,
+      "macro_top3": 0.72,
+      "threshold": null,
+      "top1": 8,
+      "top3": 16,
+      "unknown_ge_095": 4,
+      "unknown_max_score": {
+        "maximum": 0.9994483382956593,
+        "mean": 0.8456892229516659,
+        "median": 0.9070087681272256,
+        "minimum": 0.5993916763956199,
+        "n": 10
+      }
+    },
+    "v2_crop": {
+      "accepted_identifications": 0,
+      "by_label": {
+        "cuniculus paca": {
+          "n": 4,
+          "top1": 3,
+          "top3": 3
+        },
+        "eira barbara": {
+          "n": 6,
+          "top1": 1,
+          "top3": 4
+        },
+        "leopardus pardalis": {
+          "n": 4,
+          "top1": 2,
+          "top3": 4
+        },
+        "nasua nasua": {
+          "n": 5,
+          "top1": 1,
+          "top3": 3
+        },
+        "procyon cancrivorus": {
+          "n": 3,
+          "top1": 1,
+          "top3": 2
+        }
+      },
+      "known_n": 22,
+      "macro_top1": 0.39,
+      "macro_top3": 0.7366666666666666,
+      "threshold": null,
+      "top1": 8,
+      "top3": 16,
+      "unknown_ge_095": 5,
+      "unknown_max_score": {
+        "maximum": 0.9999035758888971,
+        "mean": 0.8105372119884009,
+        "median": 0.9357232936162259,
+        "minimum": 0.3643619363911136,
+        "n": 10
+      }
+    },
+    "v2_full": {
+      "accepted_identifications": 0,
+      "by_label": {
+        "cuniculus paca": {
+          "n": 4,
+          "top1": 0,
+          "top3": 2
+        },
+        "eira barbara": {
+          "n": 6,
+          "top1": 6,
+          "top3": 6
+        },
+        "leopardus pardalis": {
+          "n": 4,
+          "top1": 4,
+          "top3": 4
+        },
+        "nasua nasua": {
+          "n": 5,
+          "top1": 0,
+          "top3": 4
+        },
+        "procyon cancrivorus": {
+          "n": 3,
+          "top1": 3,
+          "top3": 3
+        }
+      },
+      "known_n": 22,
+      "macro_top1": 0.6,
+      "macro_top3": 0.86,
+      "threshold": null,
+      "top1": 13,
+      "top3": 19,
+      "unknown_ge_095": 4,
+      "unknown_max_score": {
+        "maximum": 0.9998653358806645,
+        "mean": 0.8858928697336037,
+        "median": 0.9291682565446056,
+        "minimum": 0.5408725006996868,
+        "n": 10
+      }
+    }
+  },
+  "retained_by_label": {
+    "cuniculus paca": 4,
+    "dasyprocta punctata": 4,
+    "eira barbara": 6,
+    "leopardus pardalis": 4,
+    "leopardus wiedii": 3,
+    "nasua nasua": 5,
+    "procyon cancrivorus": 3,
+    "procyon lotor": 3
+  },
+  "retained_context": {
+    "captive": 7,
+    "unknown": 17,
+    "wild": 8
+  },
+  "review_counts": {
+    "multiple_animals": 4,
+    "non_live_or_specimen": 2,
+    "non_photo": 1,
+    "possible_label_mismatch": 1,
+    "unavailable": 1,
+    "unclear_or_obscured": 4,
+    "visible_label_concordant_single_animal": 32
+  },
+  "review_sha256": "adcb466c02bfd46982aceb943cf8c84c25be153a992cf96636dc943fc879b0a4",
+  "screen_sha256": "2fdaf9af811563d5e2512bb4d1448472cc94ccce88ab372ee1a46c14e2777c87",
+  "selected": 45,
+  "selection_sha256": "f9146d0cf3576188f5651df60c12adc1ea8e0362826f0ed72161ffc7ac37e9b2",
+  "threshold": null,
+  "train_subset_sha256": "a043cf7c7ac166d74d44ba4dfc141beabe8518dcc3442ac59e470c51d8358224",
+  "within_dhash_excluded": 0,
+  "within_dhash_pairs": 0,
+  "within_exact_excluded": 0
+}
