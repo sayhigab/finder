@@ -1,5 +1,5 @@
 # Evidência em ranks superiores, separada
-Registros desta pasta documentam caracteres de fontes permissivas cujo objeto explícito é um gênero (ou futuramente outro rank); não são observações de cada espécie descendente. O esquema de atributos v1.0 permanece, acrescido de rank e inference_eligible=false. Não incorporar no corpus principal de espécies, não aumentar contagem binomial e não usar em inferência automática sem validação taxonômica e de circunscrição. Os 23 registros iniciais KEY-384 referem-se a conceitos genéricos estudados em Amaoka & Ho (2019), dados CC0 Plazi; a revisão de 2026 discute mudanças de famílias e gêneros. Nenhuma validação visual.
+Registros desta pasta documentam caracteres de fontes permissivas cujo objeto explícito é um gênero, família ou outro rank superior; não são observações de cada espécie descendente. O esquema de atributos v1.0 permanece, acrescido de rank e inference_eligible=false. Não incorporar no corpus principal de espécies, não aumentar contagem binomial e não usar em inferência automática sem validação taxonômica e de circunscrição. Os 23 registros iniciais KEY-384 referem-se a conceitos genéricos estudados em Amaoka & Ho (2019), dados CC0 Plazi; a revisão de 2026 discute mudanças de famílias e gêneros. Nenhuma validação visual.
 
 - [KEY-367 Acanthuridae](KEY-367-GENERA.jsonl): 55 fatos, seis gêneros (Randall 1955 e fontes abertas), com escopo histórico e limites explícitos.
 - [KEY-396 Pleuronectidae em sentido histórico](KEY-396-GENERA.jsonl): 37 fatos de três gêneros; famílias modernas Poecilopsettidae e Samaridae. Não preencher lacunas a partir da chave restrita.
@@ -20,4 +20,6 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 
 - [KEY-1030 Lutjanidae](KEY-1030-GENERA.jsonl): 6 fatos em 2 gêneros, evidência de larvas sem inferência específica. [Escopo](../reports/KEY-1030.pt-BR.md).
 
-Total acumulado 462 fatos em 79 rótulos genéricos distintos, 15 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-894 Chimaeriformes](KEY-894-FAMILIES.jsonl): 15 fatos em duas famílias, FoA CC BY 3.0 AU; [escopo](../reports/KEY-894.pt-BR.md).
+
+Total acumulado 477 fatos em 81 rótulos de ranks superiores distintos, 16 arquivos. Não ingressam no total binomial nem na inferência automática.
