@@ -48,7 +48,10 @@ class OregonSelectionTests(unittest.TestCase):
     def test_metric_support(self):
         from species_oregon_eval import metrics
         self.assertEqual(metrics([],[],[])["n"],0)
-        result=metrics([[0,0,1,1],[0,0,.5,.5]],[[0,0,1,1],[.5,.5,1,1]],["a","b"])
+        import json
+        import numpy as np
+        result=metrics([[0,0,1,1],[0,0,.5,.5]],[np.array([0,0,1,1]),np.array([.5,.5,1,1])],["a","b"])
+        json.dumps(result,allow_nan=False)
         self.assertEqual(result["iou_gte_half"],1)
         self.assertEqual(result["true_center_inside"],1)
         self.assertEqual(result["mean"],.5)

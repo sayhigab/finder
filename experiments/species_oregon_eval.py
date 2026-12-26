@@ -54,7 +54,7 @@ def training(root):
 
 def center_inside(proposal,truth):
     x=(truth[0]+truth[2])/2; y=(truth[1]+truth[3])/2
-    return proposal[0]<=x<=proposal[2] and proposal[1]<=y<=proposal[3]
+    return bool(proposal[0]<=x<=proposal[2] and proposal[1]<=y<=proposal[3])
 
 
 def distribution(a):
