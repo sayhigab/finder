@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (364 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
-  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships.",
+  "scope": "Selected reviewed species (381 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
     "1": {
@@ -2715,6 +2715,171 @@
       "rank": "species",
       "name": "Xiphias gladius",
       "parent_id": 126101
+    },
+    "1517548": {
+      "rank": "order",
+      "name": "Acanthuriformes",
+      "parent_id": 293496
+    },
+    "125515": {
+      "rank": "family",
+      "name": "Acanthuridae",
+      "parent_id": 1517548
+    },
+    "125908": {
+      "rank": "genus",
+      "name": "Acanthurus",
+      "parent_id": 125515
+    },
+    "159578": {
+      "rank": "species",
+      "name": "Acanthurus bahianus",
+      "parent_id": 125908
+    },
+    "159581": {
+      "rank": "species",
+      "name": "Acanthurus coeruleus",
+      "parent_id": 125908
+    },
+    "159580": {
+      "rank": "species",
+      "name": "Acanthurus chirurgus",
+      "parent_id": 125908
+    },
+    "126750": {
+      "rank": "species",
+      "name": "Acanthurus monroviae",
+      "parent_id": 125908
+    },
+    "272965": {
+      "rank": "species",
+      "name": "Acanthurus randalli",
+      "parent_id": 125908
+    },
+    "301914": {
+      "rank": "species",
+      "name": "Acanthurus tractus",
+      "parent_id": 125908
+    },
+    "151748": {
+      "rank": "suborder",
+      "name": "Scombroidei",
+      "parent_id": 1517490
+    },
+    "125536": {
+      "rank": "family",
+      "name": "Gempylidae",
+      "parent_id": 151748
+    },
+    "125969": {
+      "rank": "genus",
+      "name": "Diplospinus",
+      "parent_id": 125536
+    },
+    "126861": {
+      "rank": "species",
+      "name": "Diplospinus multistriatus",
+      "parent_id": 125969
+    },
+    "269087": {
+      "rank": "genus",
+      "name": "Epinnula",
+      "parent_id": 125536
+    },
+    "280695": {
+      "rank": "species",
+      "name": "Epinnula magistralis",
+      "parent_id": 269087
+    },
+    "1772108": {
+      "rank": "species",
+      "name": "Epinnula rex",
+      "parent_id": 269087
+    },
+    "125970": {
+      "rank": "genus",
+      "name": "Gempylus",
+      "parent_id": 125536
+    },
+    "126862": {
+      "rank": "species",
+      "name": "Gempylus serpens",
+      "parent_id": 125970
+    },
+    "1902422": {
+      "rank": "family",
+      "name": "Lepidocybiidae",
+      "parent_id": 151748
+    },
+    "125971": {
+      "rank": "genus",
+      "name": "Lepidocybium",
+      "parent_id": 1902422
+    },
+    "126863": {
+      "rank": "species",
+      "name": "Lepidocybium flavobrunneum",
+      "parent_id": 125971
+    },
+    "125972": {
+      "rank": "genus",
+      "name": "Nealotus",
+      "parent_id": 125536
+    },
+    "126864": {
+      "rank": "species",
+      "name": "Nealotus tripes",
+      "parent_id": 125972
+    },
+    "159710": {
+      "rank": "genus",
+      "name": "Neoepinnula",
+      "parent_id": 125536
+    },
+    "159712": {
+      "rank": "species",
+      "name": "Neoepinnula americana",
+      "parent_id": 159710
+    },
+    "125973": {
+      "rank": "genus",
+      "name": "Nesiarchus",
+      "parent_id": 125536
+    },
+    "126865": {
+      "rank": "species",
+      "name": "Nesiarchus nasutus",
+      "parent_id": 125973
+    },
+    "125974": {
+      "rank": "genus",
+      "name": "Promethichthys",
+      "parent_id": 125536
+    },
+    "126866": {
+      "rank": "species",
+      "name": "Promethichthys prometheus",
+      "parent_id": 125974
+    },
+    "125975": {
+      "rank": "genus",
+      "name": "Ruvettus",
+      "parent_id": 125536
+    },
+    "126867": {
+      "rank": "species",
+      "name": "Ruvettus pretiosus",
+      "parent_id": 125975
+    },
+    "205264": {
+      "rank": "genus",
+      "name": "Paracanthurus",
+      "parent_id": 125515
+    },
+    "219676": {
+      "rank": "species",
+      "name": "Paracanthurus hepatus",
+      "parent_id": 205264
     }
   },
   "species_mappings": [
@@ -7009,6 +7174,200 @@
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712906",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetrapturus%20albidus?like=false&marine_only=true",
       "concept_warning": "WoRMS status superseded combination; crosswalk is nomenclatural only, not reidentification of historical white marlin (may include T. georgii)."
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus bahianus",
+      "aphia_id_in_source": 159578,
+      "accepted_name": "Acanthurus bahianus",
+      "accepted_aphia_id": 159578,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159578",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20bahianus?like=false&marine_only=true",
+      "concept_warning": "Historical concept broad; modern evidence must be separately scoped, not aggregate tractus."
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus brevis",
+      "aphia_id_in_source": 301872,
+      "accepted_name": "Acanthurus coeruleus",
+      "accepted_aphia_id": 159581,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20brevis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus chirurgus",
+      "aphia_id_in_source": 159580,
+      "accepted_name": "Acanthurus chirurgus",
+      "accepted_aphia_id": 159580,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159580",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20chirurgus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus coeruleus",
+      "aphia_id_in_source": 159581,
+      "accepted_name": "Acanthurus coeruleus",
+      "accepted_aphia_id": 159581,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20coeruleus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus monroviae",
+      "aphia_id_in_source": 126750,
+      "accepted_name": "Acanthurus monroviae",
+      "accepted_aphia_id": 126750,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126750",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20monroviae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus randalli",
+      "aphia_id_in_source": 272965,
+      "accepted_name": "Acanthurus randalli",
+      "accepted_aphia_id": 272965,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272965",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20randalli?like=false&marine_only=true",
+      "concept_warning": "WoRMS accepted; Bernal & Rocha 2011 and ITIS treat as synonym of tractus. Preserve authority divergence."
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Acanthurus tractus",
+      "aphia_id_in_source": 301914,
+      "accepted_name": "Acanthurus tractus",
+      "accepted_aphia_id": 301914,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/301914",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthurus%20tractus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Diplospinus multistriatus",
+      "aphia_id_in_source": 126861,
+      "accepted_name": "Diplospinus multistriatus",
+      "accepted_aphia_id": 126861,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126861",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Diplospinus%20multistriatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Epinnula magistralis",
+      "aphia_id_in_source": 280695,
+      "accepted_name": "Epinnula magistralis",
+      "accepted_aphia_id": 280695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epinnula%20magistralis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Epinnula rex",
+      "aphia_id_in_source": 1772108,
+      "accepted_name": "Epinnula rex",
+      "accepted_aphia_id": 1772108,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1772108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epinnula%20rex?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Gempylus serpens",
+      "aphia_id_in_source": 126862,
+      "accepted_name": "Gempylus serpens",
+      "accepted_aphia_id": 126862,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126862",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gempylus%20serpens?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Lepidocybium flavobrunneum",
+      "aphia_id_in_source": 126863,
+      "accepted_name": "Lepidocybium flavobrunneum",
+      "accepted_aphia_id": 126863,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126863",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lepidocybium%20flavobrunneum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Nealotus tripes",
+      "aphia_id_in_source": 126864,
+      "accepted_name": "Nealotus tripes",
+      "accepted_aphia_id": 126864,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nealotus%20tripes?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Neoepinnula americana",
+      "aphia_id_in_source": 159712,
+      "accepted_name": "Neoepinnula americana",
+      "accepted_aphia_id": 159712,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159712",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neoepinnula%20americana?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Nesiarchus nasutus",
+      "aphia_id_in_source": 126865,
+      "accepted_name": "Nesiarchus nasutus",
+      "accepted_aphia_id": 126865,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nesiarchus%20nasutus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Promethichthys prometheus",
+      "aphia_id_in_source": 126866,
+      "accepted_name": "Promethichthys prometheus",
+      "accepted_aphia_id": 126866,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126866",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Promethichthys%20prometheus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1093",
+      "name_in_source": "Ruvettus pretiosus",
+      "aphia_id_in_source": 126867,
+      "accepted_name": "Ruvettus pretiosus",
+      "accepted_aphia_id": 126867,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ruvettus%20pretiosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Teuthis bahianus",
+      "aphia_id_in_source": 321923,
+      "accepted_name": "Acanthurus bahianus",
+      "accepted_aphia_id": 159578,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159578",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Teuthis%20bahianus?like=false&marine_only=true",
+      "concept_warning": "Historical Atlantic material may include A. tractus; nomenclatural crosswalk only, evidence quarantined."
+    },
+    {
+      "report": "KEY-1091",
+      "name_in_source": "Teuthis hepatus",
+      "aphia_id_in_source": 321945,
+      "accepted_name": "Paracanthurus hepatus",
+      "accepted_aphia_id": 219676,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219676",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Teuthis%20hepatus?like=false&marine_only=true",
+      "concept_warning": "Nomenclatural crosswalk only; historical Atlantic doctorfish usage conflicts with modern Indo-Pacific accepted-name identity. Never transfer historical diagnostic evidence."
     }
   ],
   "unresolved_name_notes": [
