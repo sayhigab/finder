@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected six reviewed species. This is not a mirror of the WoRMS database nor an assertion of universal taxonomy. Historical names stay in diagnostic records; map ONLY taxonomic names, never re-identify a specimen by synonym.",
+  "scope": "Selected reviewed species (17 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -105,6 +105,81 @@
       "rank": "species",
       "name": "Larimus breviceps",
       "parent_id": 159319
+    },
+    "269722": {
+      "rank": "genus",
+      "name": "Lonchurus",
+      "parent_id": 125558
+    },
+    "281389": {
+      "rank": "species",
+      "name": "Lonchurus lanceolatus",
+      "parent_id": 269722
+    },
+    "281388": {
+      "rank": "species",
+      "name": "Lonchurus elegans",
+      "parent_id": 269722
+    },
+    "270546": {
+      "rank": "genus",
+      "name": "Protosciaena",
+      "parent_id": 125558
+    },
+    "315356": {
+      "rank": "species",
+      "name": "Protosciaena bathytatos",
+      "parent_id": 270546
+    },
+    "282384": {
+      "rank": "species",
+      "name": "Protosciaena trewavasae",
+      "parent_id": 270546
+    },
+    "159336": {
+      "rank": "genus",
+      "name": "Stellifer",
+      "parent_id": 125558
+    },
+    "1668000": {
+      "rank": "species",
+      "name": "Stellifer punctatissimus",
+      "parent_id": 159336
+    },
+    "1577360": {
+      "rank": "species",
+      "name": "Stellifer gomezi",
+      "parent_id": 159336
+    },
+    "1536541": {
+      "rank": "species",
+      "name": "Stellifer menezesi",
+      "parent_id": 159336
+    },
+    "126055": {
+      "rank": "genus",
+      "name": "Umbrina",
+      "parent_id": 125558
+    },
+    "273794": {
+      "rank": "species",
+      "name": "Umbrina broussonnetii",
+      "parent_id": 126055
+    },
+    "159338": {
+      "rank": "species",
+      "name": "Umbrina coroides",
+      "parent_id": 126055
+    },
+    "273800": {
+      "rank": "species",
+      "name": "Umbrina milliae",
+      "parent_id": 126055
+    },
+    "273796": {
+      "rank": "species",
+      "name": "Umbrina canosai",
+      "parent_id": 126055
     }
   },
   "species_mappings": [
@@ -167,6 +242,159 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276129",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Larimus%20breviceps?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1046",
+      "name_in_source": "Lonchurus lanceolatus",
+      "aphia_id_in_source": 281389,
+      "accepted_name": "Lonchurus lanceolatus",
+      "accepted_aphia_id": 281389,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281389",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchurus%20lanceolatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1046",
+      "name_in_source": "Perca lanceolata",
+      "aphia_id_in_source": 307323,
+      "accepted_name": "Lonchurus lanceolatus",
+      "accepted_aphia_id": 281389,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281389",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Perca%20lanceolata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1046",
+      "name_in_source": "Paralonchurus elegans",
+      "aphia_id_in_source": 315171,
+      "accepted_name": "Lonchurus elegans",
+      "accepted_aphia_id": 281388,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281388",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralonchurus%20elegans?like=false&marine_only=true",
+      "scope": "WoRMS current accepted combination; Parenti 2020 retains Paralonchurus, genus authority divergence documented."
+    },
+    {
+      "report": "KEY-1046",
+      "name_in_source": "Lonchurus elegans",
+      "aphia_id_in_source": 281388,
+      "accepted_name": "Lonchurus elegans",
+      "accepted_aphia_id": 281388,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281388",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchurus%20elegans?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1051",
+      "name_in_source": "Sciaena bathytatos",
+      "aphia_id_in_source": 273788,
+      "accepted_name": "Protosciaena bathytatos",
+      "accepted_aphia_id": 315356,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/315356",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sciaena%20bathytatos?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1051",
+      "name_in_source": "Sciaena trewavasae",
+      "aphia_id_in_source": 304393,
+      "accepted_name": "Protosciaena trewavasae",
+      "accepted_aphia_id": 282384,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sciaena%20trewavasae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1049",
+      "name_in_source": "Ophioscion panamensis",
+      "aphia_id_in_source": 281903,
+      "accepted_name": "Stellifer punctatissimus",
+      "accepted_aphia_id": 1668000,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1668000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophioscion%20panamensis?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; historical facts quarantined, do not merge vouchers or traits into modern species concept."
+    },
+    {
+      "report": "KEY-1049",
+      "name_in_source": "Ophioscion punctatissimus",
+      "aphia_id_in_source": 281904,
+      "accepted_name": "Stellifer punctatissimus",
+      "accepted_aphia_id": 1668000,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1668000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophioscion%20punctatissimus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; historical facts quarantined, do not merge vouchers or traits into modern species concept."
+    },
+    {
+      "report": "KEY-1049",
+      "name_in_source": "Stellifer punctatissimus",
+      "aphia_id_in_source": 1668000,
+      "accepted_name": "Stellifer punctatissimus",
+      "accepted_aphia_id": 1668000,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1668000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stellifer%20punctatissimus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1049",
+      "name_in_source": "Stellifer gomezi",
+      "aphia_id_in_source": 1577360,
+      "accepted_name": "Stellifer gomezi",
+      "accepted_aphia_id": 1577360,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1577360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stellifer%20gomezi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1049",
+      "name_in_source": "Stellifer menezesi",
+      "aphia_id_in_source": 1536541,
+      "accepted_name": "Stellifer menezesi",
+      "accepted_aphia_id": 1536541,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1536541",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stellifer%20menezesi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1053",
+      "name_in_source": "Umbrina broussonnetii",
+      "aphia_id_in_source": 273794,
+      "accepted_name": "Umbrina broussonnetii",
+      "accepted_aphia_id": 273794,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273794",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbrina%20broussonnetii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1053",
+      "name_in_source": "Umbrina coroides",
+      "aphia_id_in_source": 159338,
+      "accepted_name": "Umbrina coroides",
+      "accepted_aphia_id": 159338,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbrina%20coroides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1053",
+      "name_in_source": "Umbrina milliae",
+      "aphia_id_in_source": 273800,
+      "accepted_name": "Umbrina milliae",
+      "accepted_aphia_id": 273800,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbrina%20milliae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1053",
+      "name_in_source": "Umbrina canosai",
+      "aphia_id_in_source": 273796,
+      "accepted_name": "Umbrina canosai",
+      "accepted_aphia_id": 273796,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273796",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbrina%20canosai?like=false&marine_only=true"
     }
   ]
 }
