@@ -17,7 +17,7 @@ from finder_audit.species_engine import LABELS,load_backbone,load_head,open_rgb,
 from finder_audit.species_localization import load_spatial,spatial_encoder,pixel_crop
 from finder_audit.species_detector import load_detector,features14
 
-REVIEW_PIN = None
+REVIEW_PIN = "adcb466c02bfd46982aceb943cf8c84c25be153a992cf96636dc943fc879b0a4"
 PINS={**OREGON_PINS,
       "SPECIES_ENGINE_LOCALIZATION_FULL_HEAD.json":"039e0a72ab3632f3399ef16c977981246ea66d0aed7de7f3100fa21e136b1cc6",
       "SPECIES_ENGINE_EXPANSION_FULL_HEAD.json":"96058c1a2df34561803c91dee4ad9151f510f74e593b69a8a8ff431dcfe6e338"}
