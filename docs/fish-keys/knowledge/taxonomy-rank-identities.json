@@ -1031,6 +1031,56 @@
       "rank": "genus",
       "name": "Chromis",
       "parent_id": 125553
+    },
+    "125863": {
+      "rank": "genus",
+      "name": "Ophidion",
+      "parent_id": 154739
+    },
+    "154739": {
+      "rank": "subfamily",
+      "name": "Ophidiinae",
+      "parent_id": 125505
+    },
+    "125505": {
+      "rank": "family",
+      "name": "Ophidiidae",
+      "parent_id": 10314
+    },
+    "10314": {
+      "rank": "order",
+      "name": "Ophidiiformes",
+      "parent_id": 293496
+    },
+    "158770": {
+      "rank": "genus",
+      "name": "Otophidium",
+      "parent_id": 154739
+    },
+    "125864": {
+      "rank": "genus",
+      "name": "Parophidion",
+      "parent_id": 154739
+    },
+    "154738": {
+      "rank": "subfamily",
+      "name": "Brotulotaeniinae",
+      "parent_id": 125505
+    },
+    "154740": {
+      "rank": "subfamily",
+      "name": "Neobythitinae",
+      "parent_id": 125505
+    },
+    "125443": {
+      "rank": "family",
+      "name": "Evermannellidae",
+      "parent_id": 1848722
+    },
+    "125665": {
+      "rank": "genus",
+      "name": "Coccorella",
+      "parent_id": 125443
     }
   },
   "rank_mappings": [
@@ -1048,6 +1098,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaeridae&scientificnames%5B%5D=Notosudidae&scientificnames%5B%5D=Rhinochimaeridae&scientificnames%5B%5D=Abudefduf&scientificnames%5B%5D=Acanthurus&scientificnames%5B%5D=Aesopia&scientificnames%5B%5D=Alepocephalus&scientificnames%5B%5D=Aluterus&scientificnames%5B%5D=Amanses&scientificnames%5B%5D=Amblyrhynchotes&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105696",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Evermannellidae",
+      "reports": [
+        "KEY-938"
+      ],
+      "source_aphia_id": 125443,
+      "source_authority": "Fowler, 1901",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125443,
+      "accepted_name": "Evermannellidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125443",
       "inference_eligible": false
     },
     {
@@ -1579,6 +1645,22 @@
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126045",
       "inference_eligible": false,
       "disambiguation": "KEY-1075 scope Pomacentridae; Chromis Cuvier, 1814 belongs to that family, unlike junior homonym Chromis Günther, 1862 (Cichlidae / Tilapia). Concept changes retained."
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Coccorella",
+      "reports": [
+        "KEY-938"
+      ],
+      "source_aphia_id": 125665,
+      "source_authority": "Roule, 1929",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125665,
+      "accepted_name": "Coccorella",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125665",
+      "inference_eligible": false
     },
     {
       "source_rank": "genus",
@@ -2319,6 +2401,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Ophidion",
+      "reports": [
+        "KEY-948"
+      ],
+      "source_aphia_id": 125863,
+      "source_authority": "Linnaeus, 1758",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125863,
+      "accepted_name": "Ophidion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125863",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Opisthoproctus",
       "reports": [
         "KEY-924"
@@ -2347,6 +2445,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus&scientificnames%5B%5D=Ostracion&scientificnames%5B%5D=Oxymonacanthus&scientificnames%5B%5D=Parabothus&scientificnames%5B%5D=Paracanthurus&scientificnames%5B%5D=Paraluteres&scientificnames%5B%5D=Paramonacanthus&scientificnames%5B%5D=Pardachirus&scientificnames%5B%5D=Pervagor&scientificnames%5B%5D=Photostylus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206484",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Otophidium",
+      "reports": [
+        "KEY-948"
+      ],
+      "source_aphia_id": 158770,
+      "source_authority": "Gill, 1885",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158770,
+      "accepted_name": "Otophidium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158770",
       "inference_eligible": false
     },
     {
@@ -2443,6 +2557,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus&scientificnames%5B%5D=Ostracion&scientificnames%5B%5D=Oxymonacanthus&scientificnames%5B%5D=Parabothus&scientificnames%5B%5D=Paracanthurus&scientificnames%5B%5D=Paraluteres&scientificnames%5B%5D=Paramonacanthus&scientificnames%5B%5D=Pardachirus&scientificnames%5B%5D=Pervagor&scientificnames%5B%5D=Photostylus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205674",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Parophidion",
+      "reports": [
+        "KEY-948"
+      ],
+      "source_aphia_id": 125864,
+      "source_authority": "Tortonese, 1954",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125864,
+      "accepted_name": "Parophidion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125864",
       "inference_eligible": false
     },
     {
@@ -3036,7 +3166,88 @@
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Xenophthalmichthys&scientificnames%5B%5D=Yarrella&scientificnames%5B%5D=Zalieutes&scientificnames%5B%5D=Zebrasoma&scientificnames%5B%5D=Zebrias&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204665",
       "inference_eligible": false
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Brotulotaeniinae",
+      "reports": [
+        "KEY-945"
+      ],
+      "source_aphia_id": 154738,
+      "source_authority": "Cohen & Nielsen, 1978",
+      "accepted_rank": "subfamily",
+      "accepted_aphia_id": 154738,
+      "accepted_name": "Brotulotaeniinae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154738",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Neobythitinae",
+      "reports": [
+        "KEY-945"
+      ],
+      "source_aphia_id": 154740,
+      "source_authority": "Radcliffe, 1913",
+      "accepted_rank": "subfamily",
+      "accepted_aphia_id": 154740,
+      "accepted_name": "Neobythitinae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154740",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Ophidiinae",
+      "reports": [
+        "KEY-945"
+      ],
+      "source_aphia_id": 154739,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "subfamily",
+      "accepted_aphia_id": 154739,
+      "accepted_name": "Ophidiinae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154739",
+      "inference_eligible": false
     }
   ],
-  "unresolved": []
+  "unresolved": [
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Brotulinae",
+      "reports": [
+        "KEY-945"
+      ],
+      "reason": "accepted name or rank differs",
+      "candidate_aphia_ids": [
+        154737
+      ],
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1801920"
+    },
+    {
+      "source_rank": "tribe",
+      "name_in_source": "Lepophidiini",
+      "reports": [
+        "KEY-947"
+      ],
+      "reason": "no_unique_exact_fish_rank_in_current_query",
+      "candidate_aphia_ids": [],
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+    },
+    {
+      "source_rank": "tribe",
+      "name_in_source": "Ophidiini",
+      "reports": [
+        "KEY-947"
+      ],
+      "reason": "no_unique_exact_fish_rank_in_current_query",
+      "candidate_aphia_ids": [],
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+    }
+  ]
 }

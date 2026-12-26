@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1341 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1386 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10520,6 +10520,391 @@
       "rank": "species",
       "name": "Notolychnus valdiviae",
       "parent_id": 125830
+    },
+    "10314": {
+      "rank": "order",
+      "name": "Ophidiiformes",
+      "parent_id": 293496
+    },
+    "125505": {
+      "rank": "family",
+      "name": "Ophidiidae",
+      "parent_id": 10314
+    },
+    "154739": {
+      "rank": "subfamily",
+      "name": "Ophidiinae",
+      "parent_id": 125505
+    },
+    "125863": {
+      "rank": "genus",
+      "name": "Ophidion",
+      "parent_id": 154739
+    },
+    "272828": {
+      "rank": "species",
+      "name": "Ophidion lagochila",
+      "parent_id": 125863
+    },
+    "272824": {
+      "rank": "species",
+      "name": "Ophidion holbrookii",
+      "parent_id": 125863
+    },
+    "272818": {
+      "rank": "species",
+      "name": "Ophidion dromio",
+      "parent_id": 125863
+    },
+    "272823": {
+      "rank": "species",
+      "name": "Ophidion grayi",
+      "parent_id": 125863
+    },
+    "272827": {
+      "rank": "species",
+      "name": "Ophidion josephi",
+      "parent_id": 125863
+    },
+    "388413": {
+      "rank": "species",
+      "name": "Ophidion guianense",
+      "parent_id": 125863
+    },
+    "154738": {
+      "rank": "subfamily",
+      "name": "Brotulotaeniinae",
+      "parent_id": 125505
+    },
+    "125859": {
+      "rank": "genus",
+      "name": "Brotulotaenia",
+      "parent_id": 154738
+    },
+    "126668": {
+      "rank": "species",
+      "name": "Brotulotaenia brevicauda",
+      "parent_id": 125859
+    },
+    "158767": {
+      "rank": "species",
+      "name": "Ophidion marginatum",
+      "parent_id": 125863
+    },
+    "272833": {
+      "rank": "species",
+      "name": "Ophidion robinsi",
+      "parent_id": 125863
+    },
+    "388414": {
+      "rank": "species",
+      "name": "Ophidion puck",
+      "parent_id": 125863
+    },
+    "272832": {
+      "rank": "species",
+      "name": "Ophidion nocomis",
+      "parent_id": 125863
+    },
+    "1801920": {
+      "rank": "family",
+      "name": "Brotulidae",
+      "parent_id": 10314
+    },
+    "159065": {
+      "rank": "genus",
+      "name": "Brotula",
+      "parent_id": 1801920
+    },
+    "159067": {
+      "rank": "species",
+      "name": "Brotula barbata",
+      "parent_id": 159065
+    },
+    "126669": {
+      "rank": "species",
+      "name": "Brotulotaenia crassa",
+      "parent_id": 125859
+    },
+    "158761": {
+      "rank": "genus",
+      "name": "Lepophidium",
+      "parent_id": 154739
+    },
+    "275619": {
+      "rank": "species",
+      "name": "Lepophidium brevibarbe",
+      "parent_id": 158761
+    },
+    "275618": {
+      "rank": "species",
+      "name": "Lepophidium aporrhox",
+      "parent_id": 158761
+    },
+    "159138": {
+      "rank": "species",
+      "name": "Lepophidium jeannae",
+      "parent_id": 158761
+    },
+    "275620": {
+      "rank": "species",
+      "name": "Lepophidium kallion",
+      "parent_id": 158761
+    },
+    "126670": {
+      "rank": "species",
+      "name": "Brotulotaenia nigra",
+      "parent_id": 125859
+    },
+    "158768": {
+      "rank": "species",
+      "name": "Ophidion selenops",
+      "parent_id": 125863
+    },
+    "275625": {
+      "rank": "species",
+      "name": "Lepophidium pheromystax",
+      "parent_id": 158761
+    },
+    "275621": {
+      "rank": "species",
+      "name": "Lepophidium marmoratum",
+      "parent_id": 158761
+    },
+    "158762": {
+      "rank": "species",
+      "name": "Lepophidium profundorum",
+      "parent_id": 158761
+    },
+    "272815": {
+      "rank": "species",
+      "name": "Ophidion antipholus",
+      "parent_id": 125863
+    },
+    "275627": {
+      "rank": "species",
+      "name": "Lepophidium staurophor",
+      "parent_id": 158761
+    },
+    "158770": {
+      "rank": "genus",
+      "name": "Otophidium",
+      "parent_id": 154739
+    },
+    "275632": {
+      "rank": "species",
+      "name": "Otophidium dormitator",
+      "parent_id": 158770
+    },
+    "125864": {
+      "rank": "genus",
+      "name": "Parophidion",
+      "parent_id": 154739
+    },
+    "272836": {
+      "rank": "species",
+      "name": "Parophidion schmidti",
+      "parent_id": 125864
+    },
+    "275631": {
+      "rank": "species",
+      "name": "Otophidium chickcharney",
+      "parent_id": 158770
+    },
+    "158771": {
+      "rank": "species",
+      "name": "Otophidium omostigma",
+      "parent_id": 158770
+    },
+    "10311": {
+      "rank": "order",
+      "name": "Polymixiiformes",
+      "parent_id": 293496
+    },
+    "125582": {
+      "rank": "family",
+      "name": "Polymixiidae",
+      "parent_id": 10311
+    },
+    "126134": {
+      "rank": "genus",
+      "name": "Polymixia",
+      "parent_id": 125582
+    },
+    "1904392": {
+      "rank": "species",
+      "name": "Polymixia carmenae",
+      "parent_id": 126134
+    },
+    "125504": {
+      "rank": "family",
+      "name": "Carapidae",
+      "parent_id": 10314
+    },
+    "154741": {
+      "rank": "subfamily",
+      "name": "Carapinae",
+      "parent_id": 125504
+    },
+    "125853": {
+      "rank": "genus",
+      "name": "Carapus",
+      "parent_id": 154741
+    },
+    "158995": {
+      "rank": "species",
+      "name": "Carapus bermudensis",
+      "parent_id": 125853
+    },
+    "125443": {
+      "rank": "family",
+      "name": "Evermannellidae",
+      "parent_id": 1848722
+    },
+    "125665": {
+      "rank": "genus",
+      "name": "Coccorella",
+      "parent_id": 125443
+    },
+    "126337": {
+      "rank": "species",
+      "name": "Coccorella atlantica",
+      "parent_id": 125665
+    },
+    "10310": {
+      "rank": "order",
+      "name": "Lampriformes",
+      "parent_id": 293496
+    },
+    "125479": {
+      "rank": "family",
+      "name": "Lophotidae",
+      "parent_id": 10310
+    },
+    "204107": {
+      "rank": "genus",
+      "name": "Eumecichthys",
+      "parent_id": 125479
+    },
+    "217888": {
+      "rank": "species",
+      "name": "Eumecichthys fiski",
+      "parent_id": 204107
+    },
+    "125483": {
+      "rank": "family",
+      "name": "Trachipteridae",
+      "parent_id": 10310
+    },
+    "158921": {
+      "rank": "genus",
+      "name": "Desmodema",
+      "parent_id": 125483
+    },
+    "158922": {
+      "rank": "species",
+      "name": "Desmodema polystictum",
+      "parent_id": 158921
+    },
+    "125854": {
+      "rank": "genus",
+      "name": "Echiodon",
+      "parent_id": 154741
+    },
+    "158996": {
+      "rank": "species",
+      "name": "Echiodon dawsoni",
+      "parent_id": 125854
+    },
+    "127163": {
+      "rank": "species",
+      "name": "Polymixia nobilis",
+      "parent_id": 126134
+    },
+    "1536567": {
+      "rank": "species",
+      "name": "Polymixia hollisterae",
+      "parent_id": 126134
+    },
+    "154742": {
+      "rank": "subfamily",
+      "name": "Pyramodontinae",
+      "parent_id": 125504
+    },
+    "270921": {
+      "rank": "genus",
+      "name": "Snyderidia",
+      "parent_id": 154742
+    },
+    "282817": {
+      "rank": "species",
+      "name": "Snyderidia canina",
+      "parent_id": 270921
+    },
+    "125788": {
+      "rank": "genus",
+      "name": "Trachipterus",
+      "parent_id": 125483
+    },
+    "126527": {
+      "rank": "species",
+      "name": "Trachipterus arcticus",
+      "parent_id": 125788
+    },
+    "158923": {
+      "rank": "species",
+      "name": "Polymixia lowei",
+      "parent_id": 126134
+    },
+    "125666": {
+      "rank": "genus",
+      "name": "Evermannella",
+      "parent_id": 125443
+    },
+    "126338": {
+      "rank": "species",
+      "name": "Evermannella balbo",
+      "parent_id": 125666
+    },
+    "125784": {
+      "rank": "genus",
+      "name": "Lophotus",
+      "parent_id": 125479
+    },
+    "126523": {
+      "rank": "species",
+      "name": "Lophotus lacepede",
+      "parent_id": 125784
+    },
+    "125667": {
+      "rank": "genus",
+      "name": "Odontostomops",
+      "parent_id": 125443
+    },
+    "126340": {
+      "rank": "species",
+      "name": "Odontostomops normalops",
+      "parent_id": 125667
+    },
+    "125789": {
+      "rank": "genus",
+      "name": "Zu",
+      "parent_id": 125483
+    },
+    "126529": {
+      "rank": "species",
+      "name": "Zu cristatus",
+      "parent_id": 125789
+    },
+    "713109": {
+      "rank": "species",
+      "name": "Lophotus guentheri",
+      "parent_id": 125784
+    },
+    "126339": {
+      "rank": "species",
+      "name": "Evermannella indica",
+      "parent_id": 125666
     }
   },
   "species_mappings": [
@@ -25611,6 +25996,476 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126629",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Notolychnus+valdiviae&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Protomyctophum+arcticum&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion lagocheila",
+      "aphia_id_in_source": 301743,
+      "accepted_name": "Ophidion lagochila",
+      "accepted_aphia_id": 272828,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272828",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion holbrooki",
+      "aphia_id_in_source": 158766,
+      "accepted_name": "Ophidion holbrookii",
+      "accepted_aphia_id": 272824,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272824",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion dromio",
+      "aphia_id_in_source": 272818,
+      "accepted_name": "Ophidion dromio",
+      "accepted_aphia_id": 272818,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272818",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion grayi",
+      "aphia_id_in_source": 272823,
+      "accepted_name": "Ophidion grayi",
+      "accepted_aphia_id": 272823,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272823",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion josephi",
+      "aphia_id_in_source": 272827,
+      "accepted_name": "Ophidion josephi",
+      "accepted_aphia_id": 272827,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272827",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion guianense",
+      "aphia_id_in_source": 388413,
+      "accepted_name": "Ophidion guianense",
+      "accepted_aphia_id": 388413,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/388413",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-946",
+      "name_in_source": "Brotulotaenia brevicauda",
+      "aphia_id_in_source": 126668,
+      "accepted_name": "Brotulotaenia brevicauda",
+      "accepted_aphia_id": 126668,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Brotula+barbata&scientificnames%5B%5D=Brotulotaenia+brevicauda&scientificnames%5B%5D=Brotulotaenia+crassa&scientificnames%5B%5D=Brotulotaenia+nigra&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lepophidium+aporrhox&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion marginatum",
+      "aphia_id_in_source": 158767,
+      "accepted_name": "Ophidion marginatum",
+      "accepted_aphia_id": 158767,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158767",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion robinsi",
+      "aphia_id_in_source": 272833,
+      "accepted_name": "Ophidion robinsi",
+      "accepted_aphia_id": 272833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion puck",
+      "aphia_id_in_source": 388414,
+      "accepted_name": "Ophidion puck",
+      "accepted_aphia_id": 388414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/388414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion nocomis",
+      "aphia_id_in_source": 272832,
+      "accepted_name": "Ophidion nocomis",
+      "accepted_aphia_id": 272832,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+dromio&scientificnames%5B%5D=Ophidion+grayi&scientificnames%5B%5D=Ophidion+guianense&scientificnames%5B%5D=Ophidion+holbrooki&scientificnames%5B%5D=Ophidion+josephi&scientificnames%5B%5D=Ophidion+lagocheila&scientificnames%5B%5D=Ophidion+marginatum&scientificnames%5B%5D=Ophidion+nocomis&scientificnames%5B%5D=Ophidion+puck&scientificnames%5B%5D=Ophidion+robinsi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-945",
+      "name_in_source": "Brotula barbata",
+      "aphia_id_in_source": 159067,
+      "accepted_name": "Brotula barbata",
+      "accepted_aphia_id": 159067,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159067",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Brotula+barbata&scientificnames%5B%5D=Brotulotaenia+brevicauda&scientificnames%5B%5D=Brotulotaenia+crassa&scientificnames%5B%5D=Brotulotaenia+nigra&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lepophidium+aporrhox&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-946",
+      "name_in_source": "Brotulotaenia crassa",
+      "aphia_id_in_source": 126669,
+      "accepted_name": "Brotulotaenia crassa",
+      "accepted_aphia_id": 126669,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126669",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Brotula+barbata&scientificnames%5B%5D=Brotulotaenia+brevicauda&scientificnames%5B%5D=Brotulotaenia+crassa&scientificnames%5B%5D=Brotulotaenia+nigra&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lepophidium+aporrhox&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium brevibarbe",
+      "aphia_id_in_source": 275619,
+      "accepted_name": "Lepophidium brevibarbe",
+      "accepted_aphia_id": 275619,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275619",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium aporrhox",
+      "aphia_id_in_source": 275618,
+      "accepted_name": "Lepophidium aporrhox",
+      "accepted_aphia_id": 275618,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275618",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Brotula+barbata&scientificnames%5B%5D=Brotulotaenia+brevicauda&scientificnames%5B%5D=Brotulotaenia+crassa&scientificnames%5B%5D=Brotulotaenia+nigra&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lepophidium+aporrhox&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium jeannae",
+      "aphia_id_in_source": 159138,
+      "accepted_name": "Lepophidium jeannae",
+      "accepted_aphia_id": 159138,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159138",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium kallion",
+      "aphia_id_in_source": 275620,
+      "accepted_name": "Lepophidium kallion",
+      "accepted_aphia_id": 275620,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275620",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-946",
+      "name_in_source": "Brotulotaenia nigra",
+      "aphia_id_in_source": 126670,
+      "accepted_name": "Brotulotaenia nigra",
+      "accepted_aphia_id": 126670,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126670",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Brotula+barbata&scientificnames%5B%5D=Brotulotaenia+brevicauda&scientificnames%5B%5D=Brotulotaenia+crassa&scientificnames%5B%5D=Brotulotaenia+nigra&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lepophidium+aporrhox&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion selenops",
+      "aphia_id_in_source": 158768,
+      "accepted_name": "Ophidion selenops",
+      "accepted_aphia_id": 158768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+selenops&scientificnames%5B%5D=Otophidium+chickcharney&scientificnames%5B%5D=Otophidium+dormitator&scientificnames%5B%5D=Otophidium+omostigma&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parophidion+schmidti&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium pheromystax",
+      "aphia_id_in_source": 275625,
+      "accepted_name": "Lepophidium pheromystax",
+      "accepted_aphia_id": 275625,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275625",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium marmoratum",
+      "aphia_id_in_source": 275621,
+      "accepted_name": "Lepophidium marmoratum",
+      "accepted_aphia_id": 275621,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275621",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium profundorum",
+      "aphia_id_in_source": 158762,
+      "accepted_name": "Lepophidium profundorum",
+      "accepted_aphia_id": 158762,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158762",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Ophidion antipholus",
+      "aphia_id_in_source": 272815,
+      "accepted_name": "Ophidion antipholus",
+      "accepted_aphia_id": 272815,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272815",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-947",
+      "name_in_source": "Lepophidium staurophor",
+      "aphia_id_in_source": 275627,
+      "accepted_name": "Lepophidium staurophor",
+      "accepted_aphia_id": 275627,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275627",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidium+brevibarbe&scientificnames%5B%5D=Lepophidium+jeannae&scientificnames%5B%5D=Lepophidium+kallion&scientificnames%5B%5D=Lepophidium+marmoratum&scientificnames%5B%5D=Lepophidium+pheromystax&scientificnames%5B%5D=Lepophidium+profundorum&scientificnames%5B%5D=Lepophidium+staurophor&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Ophidion+antipholus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-949",
+      "name_in_source": "Otophidium dormitator",
+      "aphia_id_in_source": 275632,
+      "accepted_name": "Otophidium dormitator",
+      "accepted_aphia_id": 275632,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275632",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+selenops&scientificnames%5B%5D=Otophidium+chickcharney&scientificnames%5B%5D=Otophidium+dormitator&scientificnames%5B%5D=Otophidium+omostigma&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parophidion+schmidti&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-948",
+      "name_in_source": "Parophidion schmidti",
+      "aphia_id_in_source": 272836,
+      "accepted_name": "Parophidion schmidti",
+      "accepted_aphia_id": 272836,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272836",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+selenops&scientificnames%5B%5D=Otophidium+chickcharney&scientificnames%5B%5D=Otophidium+dormitator&scientificnames%5B%5D=Otophidium+omostigma&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parophidion+schmidti&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-949",
+      "name_in_source": "Otophidium chickcharney",
+      "aphia_id_in_source": 275631,
+      "accepted_name": "Otophidium chickcharney",
+      "accepted_aphia_id": 275631,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275631",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+selenops&scientificnames%5B%5D=Otophidium+chickcharney&scientificnames%5B%5D=Otophidium+dormitator&scientificnames%5B%5D=Otophidium+omostigma&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parophidion+schmidti&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-949",
+      "name_in_source": "Otophidium omostigma",
+      "aphia_id_in_source": 158771,
+      "accepted_name": "Otophidium omostigma",
+      "accepted_aphia_id": 158771,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158771",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion+selenops&scientificnames%5B%5D=Otophidium+chickcharney&scientificnames%5B%5D=Otophidium+dormitator&scientificnames%5B%5D=Otophidium+omostigma&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parophidion+schmidti&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-943",
+      "name_in_source": "Polymixia carmenae",
+      "aphia_id_in_source": 1904392,
+      "accepted_name": "Polymixia carmenae",
+      "accepted_aphia_id": 1904392,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1904392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-944",
+      "name_in_source": "Carapus bermudensis",
+      "aphia_id_in_source": 158995,
+      "accepted_name": "Carapus bermudensis",
+      "accepted_aphia_id": 158995,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158995",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Carapus+bermudensis&scientificnames%5B%5D=Coccorella+atlantica&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Desmodema+polystictum&scientificnames%5B%5D=Echiodon+dawsoni&scientificnames%5B%5D=Eumecichthys+fiski&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-938",
+      "name_in_source": "Coccorella atlantica",
+      "aphia_id_in_source": 126337,
+      "accepted_name": "Coccorella atlantica",
+      "accepted_aphia_id": 126337,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126337",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Carapus+bermudensis&scientificnames%5B%5D=Coccorella+atlantica&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Desmodema+polystictum&scientificnames%5B%5D=Echiodon+dawsoni&scientificnames%5B%5D=Eumecichthys+fiski&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-941",
+      "name_in_source": "Eumecichthys fiski",
+      "aphia_id_in_source": 217888,
+      "accepted_name": "Eumecichthys fiski",
+      "accepted_aphia_id": 217888,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217888",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Carapus+bermudensis&scientificnames%5B%5D=Coccorella+atlantica&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Desmodema+polystictum&scientificnames%5B%5D=Echiodon+dawsoni&scientificnames%5B%5D=Eumecichthys+fiski&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-942",
+      "name_in_source": "Desmodema polystictum",
+      "aphia_id_in_source": 158922,
+      "accepted_name": "Desmodema polystictum",
+      "accepted_aphia_id": 158922,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158922",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Carapus+bermudensis&scientificnames%5B%5D=Coccorella+atlantica&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Desmodema+polystictum&scientificnames%5B%5D=Echiodon+dawsoni&scientificnames%5B%5D=Eumecichthys+fiski&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-944",
+      "name_in_source": "Echiodon dawsoni",
+      "aphia_id_in_source": 158996,
+      "accepted_name": "Echiodon dawsoni",
+      "accepted_aphia_id": 158996,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158996",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Carapus+bermudensis&scientificnames%5B%5D=Coccorella+atlantica&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Desmodema+polystictum&scientificnames%5B%5D=Echiodon+dawsoni&scientificnames%5B%5D=Eumecichthys+fiski&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-943",
+      "name_in_source": "Polymixia nobilis",
+      "aphia_id_in_source": 127163,
+      "accepted_name": "Polymixia nobilis",
+      "accepted_aphia_id": 127163,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127163",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-943",
+      "name_in_source": "Polymixia hollisterae",
+      "aphia_id_in_source": 1536567,
+      "accepted_name": "Polymixia hollisterae",
+      "accepted_aphia_id": 1536567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1536567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-944",
+      "name_in_source": "Snyderidia canina",
+      "aphia_id_in_source": 282817,
+      "accepted_name": "Snyderidia canina",
+      "accepted_aphia_id": 282817,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282817",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-942",
+      "name_in_source": "Trachipterus arcticus",
+      "aphia_id_in_source": 126527,
+      "accepted_name": "Trachipterus arcticus",
+      "accepted_aphia_id": 126527,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126527",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-943",
+      "name_in_source": "Polymixia lowei",
+      "aphia_id_in_source": 158923,
+      "accepted_name": "Polymixia lowei",
+      "accepted_aphia_id": 158923,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Polymixia+carmenae&scientificnames%5B%5D=Polymixia+hollisterae&scientificnames%5B%5D=Polymixia+lowei&scientificnames%5B%5D=Polymixia+nobilis&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Snyderidia+canina&scientificnames%5B%5D=Trachipterus+arcticus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-938",
+      "name_in_source": "Evermannella balbo",
+      "aphia_id_in_source": 126338,
+      "accepted_name": "Evermannella balbo",
+      "accepted_aphia_id": 126338,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-949",
+      "name_in_source": "Otophidium omostigmum",
+      "aphia_id_in_source": 308533,
+      "accepted_name": "Otophidium omostigma",
+      "accepted_aphia_id": 158771,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158771",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-941",
+      "name_in_source": "Lophotus lacepede",
+      "aphia_id_in_source": 126523,
+      "accepted_name": "Lophotus lacepede",
+      "accepted_aphia_id": 126523,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126523",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-938",
+      "name_in_source": "Odontostomops normalops",
+      "aphia_id_in_source": 126340,
+      "accepted_name": "Odontostomops normalops",
+      "accepted_aphia_id": 126340,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126340",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-938",
+      "name_in_source": "Odontostomus hyalinus",
+      "aphia_id_in_source": 319721,
+      "accepted_name": "Evermannella balbo",
+      "accepted_aphia_id": 126338,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-942",
+      "name_in_source": "Zu cristatus",
+      "aphia_id_in_source": 126529,
+      "accepted_name": "Zu cristatus",
+      "accepted_aphia_id": 126529,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126529",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Zu+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-941",
+      "name_in_source": "Lophotus guentheri",
+      "aphia_id_in_source": 713109,
+      "accepted_name": "Lophotus guentheri",
+      "accepted_aphia_id": 713109,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/713109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-938",
+      "name_in_source": "Evermannella indica",
+      "aphia_id_in_source": 126339,
+      "accepted_name": "Evermannella indica",
+      "accepted_aphia_id": 126339,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126339",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
