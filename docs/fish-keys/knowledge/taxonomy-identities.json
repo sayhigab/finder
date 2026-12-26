@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1441 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1461 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -11365,6 +11365,206 @@
       "rank": "species",
       "name": "Xenomystax austrinus",
       "parent_id": 271244
+    },
+    "154157": {
+      "rank": "order",
+      "name": "Siluriformes",
+      "parent_id": 293496
+    },
+    "1909292": {
+      "rank": "suborder",
+      "name": "Siluroidei",
+      "parent_id": 154157
+    },
+    "154243": {
+      "rank": "family",
+      "name": "Aspredinidae",
+      "parent_id": 1909292
+    },
+    "154755": {
+      "rank": "subfamily",
+      "name": "Aspredininae",
+      "parent_id": 154243
+    },
+    "268406": {
+      "rank": "genus",
+      "name": "Aspredo",
+      "parent_id": 154755
+    },
+    "279760": {
+      "rank": "species",
+      "name": "Aspredo aspredo",
+      "parent_id": 268406
+    },
+    "268405": {
+      "rank": "genus",
+      "name": "Aspredinichthys",
+      "parent_id": 154755
+    },
+    "279759": {
+      "rank": "species",
+      "name": "Aspredinichthys tibicen",
+      "parent_id": 268405
+    },
+    "276875": {
+      "rank": "species",
+      "name": "Bathycongrus thysanochilus",
+      "parent_id": 203953
+    },
+    "154427": {
+      "rank": "family",
+      "name": "Pimelodidae",
+      "parent_id": 1909292
+    },
+    "268586": {
+      "rank": "genus",
+      "name": "Brachyplatystoma",
+      "parent_id": 154427
+    },
+    "1009273": {
+      "rank": "species",
+      "name": "Brachyplatystoma capapretum",
+      "parent_id": 268586
+    },
+    "279758": {
+      "rank": "species",
+      "name": "Aspredinichthys filamentosus",
+      "parent_id": 268405
+    },
+    "10297": {
+      "rank": "order",
+      "name": "Clupeiformes",
+      "parent_id": 293496
+    },
+    "1903206": {
+      "rank": "suborder",
+      "name": "Clupeoidei",
+      "parent_id": 10297
+    },
+    "267009": {
+      "rank": "family",
+      "name": "Pristigasteridae",
+      "parent_id": 1903206
+    },
+    "269489": {
+      "rank": "genus",
+      "name": "Ilisha",
+      "parent_id": 267009
+    },
+    "1014344": {
+      "rank": "species",
+      "name": "Ilisha amazonica",
+      "parent_id": 269489
+    },
+    "1021508": {
+      "rank": "species",
+      "name": "Brachyplatystoma rousseauxii",
+      "parent_id": 268586
+    },
+    "279985": {
+      "rank": "species",
+      "name": "Brachyplatystoma vaillantii",
+      "parent_id": 268586
+    },
+    "269454": {
+      "rank": "genus",
+      "name": "Hypophthalmus",
+      "parent_id": 154427
+    },
+    "281103": {
+      "rank": "species",
+      "name": "Hypophthalmus edentatus",
+      "parent_id": 269454
+    },
+    "268750": {
+      "rank": "genus",
+      "name": "Chirocentrodon",
+      "parent_id": 267009
+    },
+    "280154": {
+      "rank": "species",
+      "name": "Chirocentrodon bleekerianus",
+      "parent_id": 268750
+    },
+    "279984": {
+      "rank": "species",
+      "name": "Brachyplatystoma filamentosum",
+      "parent_id": 268586
+    },
+    "204395": {
+      "rank": "genus",
+      "name": "Pellona",
+      "parent_id": 267009
+    },
+    "277286": {
+      "rank": "species",
+      "name": "Pellona flavipinnis",
+      "parent_id": 204395
+    },
+    "277284": {
+      "rank": "species",
+      "name": "Pellona castelnaeana",
+      "parent_id": 204395
+    },
+    "270073": {
+      "rank": "genus",
+      "name": "Odontognathus",
+      "parent_id": 267009
+    },
+    "281833": {
+      "rank": "species",
+      "name": "Odontognathus mucronatus",
+      "parent_id": 270073
+    },
+    "281832": {
+      "rank": "species",
+      "name": "Odontognathus compressus",
+      "parent_id": 270073
+    },
+    "270012": {
+      "rank": "genus",
+      "name": "Neoopisthopterus",
+      "parent_id": 267009
+    },
+    "281695": {
+      "rank": "species",
+      "name": "Neoopisthopterus cubanus",
+      "parent_id": 270012
+    },
+    "277287": {
+      "rank": "species",
+      "name": "Pellona harroweri",
+      "parent_id": 204395
+    },
+    "270507": {
+      "rank": "genus",
+      "name": "Pristigaster",
+      "parent_id": 267009
+    },
+    "282351": {
+      "rank": "species",
+      "name": "Pristigaster cayana",
+      "parent_id": 270507
+    },
+    "270412": {
+      "rank": "genus",
+      "name": "Pimelodus",
+      "parent_id": 154427
+    },
+    "282263": {
+      "rank": "species",
+      "name": "Pimelodus blochii",
+      "parent_id": 270412
+    },
+    "270444": {
+      "rank": "genus",
+      "name": "Platystacus",
+      "parent_id": 154755
+    },
+    "282281": {
+      "rank": "species",
+      "name": "Platystacus cotylephorus",
+      "parent_id": 270444
     }
   },
   "species_mappings": [
@@ -27486,6 +27686,236 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283189",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-919",
+      "name_in_source": "Aspredo sicuephorus",
+      "aphia_id_in_source": 313787,
+      "accepted_name": "Aspredo aspredo",
+      "accepted_aphia_id": 279760,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279760",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-919",
+      "name_in_source": "Aspredinichthys tibicen",
+      "aphia_id_in_source": 279759,
+      "accepted_name": "Aspredinichthys tibicen",
+      "accepted_aphia_id": 279759,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279759",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-919",
+      "name_in_source": "Aspredo aspredo",
+      "aphia_id_in_source": 279760,
+      "accepted_name": "Aspredo aspredo",
+      "accepted_aphia_id": 279760,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279760",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathycongrus thysanochilus",
+      "aphia_id_in_source": 276875,
+      "accepted_name": "Bathycongrus thysanochilus",
+      "accepted_aphia_id": 276875,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276875",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Brachyplatystoma capapretum",
+      "aphia_id_in_source": 1009273,
+      "accepted_name": "Brachyplatystoma capapretum",
+      "accepted_aphia_id": 1009273,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009273",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-919",
+      "name_in_source": "Aspredinichthys filamentosus",
+      "aphia_id_in_source": 279758,
+      "accepted_name": "Aspredinichthys filamentosus",
+      "accepted_aphia_id": 279758,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279758",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Aspredinichthys+filamentosus&scientificnames%5B%5D=Aspredinichthys+tibicen&scientificnames%5B%5D=Aspredo+aspredo&scientificnames%5B%5D=Aspredo+sicuephorus&scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Brachyplatystoma+capapretum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Ilisha amazonica",
+      "aphia_id_in_source": 1014344,
+      "accepted_name": "Ilisha amazonica",
+      "accepted_aphia_id": 1014344,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014344",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Brachyplatystoma rousseauxii",
+      "aphia_id_in_source": 1021508,
+      "accepted_name": "Brachyplatystoma rousseauxii",
+      "accepted_aphia_id": 1021508,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021508",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Brachyplatystoma vaillantii",
+      "aphia_id_in_source": 279985,
+      "accepted_name": "Brachyplatystoma vaillantii",
+      "accepted_aphia_id": 279985,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279985",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Hypophthalmus edentatus",
+      "aphia_id_in_source": 281103,
+      "accepted_name": "Hypophthalmus edentatus",
+      "accepted_aphia_id": 281103,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281103",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Chirocentrodon bleekerianus",
+      "aphia_id_in_source": 280154,
+      "accepted_name": "Chirocentrodon bleekerianus",
+      "accepted_aphia_id": 280154,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280154",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-949",
+      "name_in_source": "Otophidium omostigmum",
+      "aphia_id_in_source": 308533,
+      "accepted_name": "Otophidium omostigma",
+      "accepted_aphia_id": 158771,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158771",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Brachyplatystoma filamentosum",
+      "aphia_id_in_source": 279984,
+      "accepted_name": "Brachyplatystoma filamentosum",
+      "accepted_aphia_id": 279984,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279984",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Pellona flavipinnis",
+      "aphia_id_in_source": 277286,
+      "accepted_name": "Pellona flavipinnis",
+      "accepted_aphia_id": 277286,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277286",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Ilisha apapae",
+      "aphia_id_in_source": 1529178,
+      "accepted_name": "Ilisha amazonica",
+      "accepted_aphia_id": 1014344,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014344",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachyplatystoma+filamentosum&scientificnames%5B%5D=Brachyplatystoma+rousseauxii&scientificnames%5B%5D=Brachyplatystoma+vaillantii&scientificnames%5B%5D=Chirocentrodon+bleekerianus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Hypophthalmus+edentatus&scientificnames%5B%5D=Ilisha+amazonica&scientificnames%5B%5D=Ilisha+apapae&scientificnames%5B%5D=Lophotus+cristatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Pellona castelnaeana",
+      "aphia_id_in_source": 277284,
+      "accepted_name": "Pellona castelnaeana",
+      "accepted_aphia_id": 277284,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277284",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Odontognathus mucronatus",
+      "aphia_id_in_source": 281833,
+      "accepted_name": "Odontognathus mucronatus",
+      "accepted_aphia_id": 281833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Odontognathus compressus",
+      "aphia_id_in_source": 281832,
+      "accepted_name": "Odontognathus compressus",
+      "accepted_aphia_id": 281832,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Neoopisthopterus cubanus",
+      "aphia_id_in_source": 281695,
+      "accepted_name": "Neoopisthopterus cubanus",
+      "accepted_aphia_id": 281695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Pellona harroweri",
+      "aphia_id_in_source": 277287,
+      "accepted_name": "Pellona harroweri",
+      "accepted_aphia_id": 277287,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277287",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoopisthopterus+cubanus&scientificnames%5B%5D=Odontognathus+compressus&scientificnames%5B%5D=Odontognathus+mucronatus&scientificnames%5B%5D=Otophidium+omostigmum&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pellona+castelnaeana&scientificnames%5B%5D=Pellona+flavipinnis&scientificnames%5B%5D=Pellona+harroweri&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-915",
+      "name_in_source": "Pristigaster cayana",
+      "aphia_id_in_source": 282351,
+      "accepted_name": "Pristigaster cayana",
+      "accepted_aphia_id": 282351,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282351",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pimelodus+blochii&scientificnames%5B%5D=Platystacus+cotylephorus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pristigaster+cayana&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-918",
+      "name_in_source": "Pimelodus blochii",
+      "aphia_id_in_source": 282263,
+      "accepted_name": "Pimelodus blochii",
+      "accepted_aphia_id": 282263,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282263",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pimelodus+blochii&scientificnames%5B%5D=Platystacus+cotylephorus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pristigaster+cayana&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-919",
+      "name_in_source": "Platystacus cotylephorus",
+      "aphia_id_in_source": 282281,
+      "accepted_name": "Platystacus cotylephorus",
+      "accepted_aphia_id": 282281,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282281",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pimelodus+blochii&scientificnames%5B%5D=Platystacus+cotylephorus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pristigaster+cayana&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
