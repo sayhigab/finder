@@ -2,6 +2,8 @@
 
 **Documento preliminar: nenhuma família, espécie, área ou modalidade de imagem foi escolhida definitivamente.** O passo anterior ao aprendizado de máquina é o recorte de interesse definido em conjunto com o responsável biológico. Última revisão bibliográfica: 25/12/2026.
 
+**Atualização de 26/12/2026:** o levantamento começa pelas [chaves dicotômicas taxonômicas](FISH_DICHOTOMOUS_KEYS.pt-BR.md), independentemente de região. As comparações regionais abaixo ficam preservadas como hipóteses anteriores de viabilidade, não como limites do produto nem da pesquisa. O grupo biológico continua a definir.
+
 ## 1. Fontes e função de cada uma
 
 - [Eschmeyer's Catalog of Fishes, California Academy of Sciences](https://www.calacademy.org/scientists/projects/catalog-of-fishes/): nomes válidos, autoria, sinonímia e bibliografia sistemática. Usar como referência nomenclatural com data/versão da consulta.
@@ -34,7 +36,7 @@ Estas são categorias gerais de caracteres, não uma chave diagnóstica para uma
 | Peixes de água doce de uma bacia costeira catarinense: uma família ou gênero | Delimitação biogeográfica controlável e literatura de riachos da Mata Atlântica. | Taxonomia e endemismos complexos; a foto pode não mostrar os caracteres necessários. |
 | Gênero Mugil (tainhas/paratis) | Grupo de especial interesse costeiro e literatura taxonômica específica. | Revisão integrada indica complexidade e risco de confusão com espécies próximas; não escolher só porque há poucas espécies. |
 
-A sugestão inicial é **delimitar ambiente e região, depois selecionar uma única família ou gênero com caracteres externos verificáveis**. A decisão final pertence ao responsável biológico. Não há contagem confirmada de dados treináveis por grupo neste documento.
+A orientação atual é **estudar as chaves disponíveis, sem fronteira geográfica obrigatória, e selecionar uma única família ou gênero com caracteres verificáveis**. A decisão final pertence ao responsável biológico. Não há contagem confirmada de dados treináveis por grupo neste documento.
 
 ## 4. Dados possíveis, ainda não selecionados
 
@@ -47,7 +49,7 @@ Nenhum arquivo de imagem foi baixado, nem foi feito treinamento. A existência d
 
 ## 5. Ordem das decisões e porta de entrada para ML
 
-1. Ambiente, região de ocorrência e objetivo prático (exemplares de laboratório, foto de campo em mão, subaquática etc.).
+1. Levantamento das chaves independentemente da região, cobertura taxonômica e objetivo prático (exemplares de laboratório, foto de campo em mão, subaquática etc.).
 2. Família/gênero e lista limitada de espécies-alvo plus espécies próximas que confundem a identificação. Consultar literatura diagnóstica e sinonímia; rever com estudante/especialista.
 3. Matriz de caracteres com rastreabilidade, modalidade de observação, qualidade e possibilidade de conflito. Definir claramente quando a identificação ao nível espécie é impossível por foto.
 4. Confrontar a matriz com dados realmente disponíveis e autorizados, com rótulos no nível taxonômico exato e identificação de exemplar/observação. Não coletar exemplares novos como requisito sem autorização apropriada.
