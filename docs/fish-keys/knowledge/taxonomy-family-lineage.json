@@ -4,7 +4,7 @@
   "authority": "Eschmeyer's Catalog of Fishes Classification",
   "source": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "scope": "Selected family-to-order relationships for Finder reviewed groups; factual mapping of ranks only. No copy of the catalog. Genus relationships from key literature and separately cited individual authority mappings. Individual accepted IDs for selected species are in taxonomy-identities.json; the lists are not exhaustive.",
-  "class": "Actinopterygii",
+  "class": "Actinopteri",
   "families": [
     {
       "family": "Chaetodontidae",
@@ -232,6 +232,9 @@
       "suborder": "Atherinopsoidei",
       "genus_candidates": [
         "Atherinella",
+        "Melanorhinus",
+        "Membras",
+        "Menidia",
         "Odontesthes"
       ],
       "genus_provenance": "KEY-1105/1121; individual authority mappings in taxonomy-identities.json; order/suborder verified Catalog of Fishes 26/12/2026.",
@@ -588,7 +591,12 @@
       "family": "Lutjanidae",
       "order": "Acanthuriformes",
       "genus_candidates": [
-        "Pristipomoides"
+        "Apsilus",
+        "Etelis",
+        "Lutjanus",
+        "Ocyurus",
+        "Pristipomoides",
+        "Rhomboplites"
       ],
       "genus_provenance": "Taxa revisados nos relatórios Finder; família/ordem/subordem conferidas no Catalog of Fishes em 26/12/2026; lista não exaustiva; cadeias WoRMS mantidas separadas.",
       "status": "family_order_verified"
@@ -730,9 +738,12 @@
       "order": "Perciformes",
       "suborder": "Percoidei",
       "genus_candidates": [
-        "Liopropoma",
         "Bathyanthias",
-        "Cephalopholis"
+        "Cephalopholis",
+        "Epinephelus",
+        "Hyporthodus",
+        "Liopropoma",
+        "Mycteroperca"
       ],
       "genus_provenance": "Taxa revisados nas chaves individuais; família/ordem/subordem conferidas no Catalog of Fishes em 26/12/2026; candidatos não exaustivos; cadeias WoRMS independentes.",
       "status": "family_order_verified"
@@ -909,11 +920,14 @@
       "order": "Beryciformes",
       "suborder": "Stephanoberycoidei",
       "genus_candidates": [
+        "Ataxolepis",
         "Cetomimus",
         "Cetostoma",
         "Danacetichthys",
         "Ditropichthys",
-        "Gyrinomimus"
+        "Eutaeniophorus",
+        "Gyrinomimus",
+        "Megalomycter"
       ],
       "genus_provenance": "Gêneros candidatos nos relatórios Finder e crosswalk WoRMS; ordem/família verificada no Catalog of Fishes em 26/12/2026; não lista exaustiva e não presume concordância entre autoridades.",
       "status": "family_order_verified"
@@ -1218,8 +1232,8 @@
       "suborder": "Scorpaenoidei",
       "genus_candidates": [
         "Bellator",
-        "Prionotus",
-        "Peristedion"
+        "Peristedion",
+        "Prionotus"
       ],
       "genus_provenance": "Gêneros candidatos nas chaves Finder; família/ordem verificadas no Catalog of Fishes 26/12/2026; relação espécie-gênero em crosswalk WoRMS separado, pode divergir; não lista mundial. Catalog of Fishes situa Peristediinae dentro de Triglidae, enquanto a KEY996 trata a família Peristediidae; conservar autoridades separadas.",
       "status": "family_order_verified"
@@ -1299,6 +1313,78 @@
         "Pomacanthus"
       ],
       "genus_provenance": "Gêneros candidatos nas chaves Finder; família/ordem verificadas no Catalog of Fishes 26/12/2026; relação espécie-gênero em crosswalk WoRMS separado, pode divergir; não lista mundial.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Macrouridae",
+      "order": "Gadiformes",
+      "suborder": "Macrouroidei",
+      "genus_candidates": [
+        "Cetonurus",
+        "Coelorinchus",
+        "Coryphaenoides",
+        "Hymenocephalus",
+        "Kuronezumia",
+        "Malacocephalus",
+        "Nezumia",
+        "Sphagemacrurus",
+        "Trachonurus",
+        "Ventrifossa"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Bathygadidae",
+      "order": "Gadiformes",
+      "suborder": "Macrouroidei",
+      "genus_candidates": [
+        "Bathygadus",
+        "Gadomus"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Atherinidae",
+      "order": "Atheriniformes",
+      "suborder": "Atherinoidei",
+      "genus_candidates": [
+        "Alepidomus",
+        "Atherina",
+        "Atherinomorus",
+        "Hypoatherina"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Holocentridae",
+      "order": "Beryciformes",
+      "suborder": "Holocentroidei",
+      "genus_candidates": [
+        "Corniger",
+        "Holocentrus",
+        "Myripristis",
+        "Neoniphon",
+        "Ostichthys",
+        "Plectrypops",
+        "Sargocentron"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Anthiadidae",
+      "order": "Perciformes",
+      "suborder": "Percoidei",
+      "genus_candidates": [
+        "Anthias",
+        "Baldwinella",
+        "Hemanthias",
+        "Pronotogrammus"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
       "status": "family_order_verified"
     }
   ]
