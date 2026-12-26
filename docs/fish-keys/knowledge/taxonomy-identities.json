@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (231 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
-  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence.",
+  "scope": "Selected reviewed species (364 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
     "1": {
@@ -1730,6 +1730,991 @@
       "rank": "species",
       "name": "Upeneus parvus",
       "parent_id": 126036
+    },
+    "203907": {
+      "rank": "genus",
+      "name": "Abalistes",
+      "parent_id": 125607
+    },
+    "276793": {
+      "rank": "species",
+      "name": "Abalistes filamentosus",
+      "parent_id": 203907
+    },
+    "219873": {
+      "rank": "species",
+      "name": "Abalistes stellatus",
+      "parent_id": 203907
+    },
+    "10331": {
+      "rank": "order",
+      "name": "Pleuronectiformes",
+      "parent_id": 293496
+    },
+    "1915378": {
+      "rank": "suborder",
+      "name": "Soleoidei",
+      "parent_id": 10331
+    },
+    "154171": {
+      "rank": "family",
+      "name": "Achiridae",
+      "parent_id": 1915378
+    },
+    "268211": {
+      "rank": "genus",
+      "name": "Achirus",
+      "parent_id": 154171
+    },
+    "279490": {
+      "rank": "species",
+      "name": "Achirus achirus",
+      "parent_id": 268211
+    },
+    "279491": {
+      "rank": "species",
+      "name": "Achirus declivis",
+      "parent_id": 268211
+    },
+    "279493": {
+      "rank": "species",
+      "name": "Achirus lineatus",
+      "parent_id": 268211
+    },
+    "1902565": {
+      "rank": "suborder",
+      "name": "Pleuronectoidei",
+      "parent_id": 10331
+    },
+    "154168": {
+      "rank": "family",
+      "name": "Paralichthyidae",
+      "parent_id": 1902565
+    },
+    "159272": {
+      "rank": "genus",
+      "name": "Ancylopsetta",
+      "parent_id": 154168
+    },
+    "276005": {
+      "rank": "species",
+      "name": "Ancylopsetta antillarum",
+      "parent_id": 159272
+    },
+    "276006": {
+      "rank": "species",
+      "name": "Ancylopsetta cycloidea",
+      "parent_id": 159272
+    },
+    "276008": {
+      "rank": "species",
+      "name": "Ancylopsetta dilecta",
+      "parent_id": 159272
+    },
+    "276009": {
+      "rank": "species",
+      "name": "Ancylopsetta kumperae",
+      "parent_id": 159272
+    },
+    "276010": {
+      "rank": "species",
+      "name": "Ancylopsetta microctenus",
+      "parent_id": 159272
+    },
+    "308768": {
+      "rank": "species",
+      "name": "Ancylopsetta quadrocellata",
+      "parent_id": 159272
+    },
+    "268344": {
+      "rank": "genus",
+      "name": "Apionichthys",
+      "parent_id": 154171
+    },
+    "279642": {
+      "rank": "species",
+      "name": "Apionichthys dumerili",
+      "parent_id": 268344
+    },
+    "1017570": {
+      "rank": "species",
+      "name": "Apionichthys finis",
+      "parent_id": 268344
+    },
+    "1517490": {
+      "rank": "order",
+      "name": "Scombriformes",
+      "parent_id": 293496
+    },
+    "151749": {
+      "rank": "suborder",
+      "name": "Stromateoidei",
+      "parent_id": 1517490
+    },
+    "151430": {
+      "rank": "family",
+      "name": "Ariommatidae",
+      "parent_id": 151749
+    },
+    "159591": {
+      "rank": "genus",
+      "name": "Ariomma",
+      "parent_id": 151430
+    },
+    "159592": {
+      "rank": "species",
+      "name": "Ariomma bondi",
+      "parent_id": 159591
+    },
+    "403239": {
+      "rank": "species",
+      "name": "Ariomma melana",
+      "parent_id": 159591
+    },
+    "159594": {
+      "rank": "species",
+      "name": "Ariomma regulus",
+      "parent_id": 159591
+    },
+    "204140": {
+      "rank": "genus",
+      "name": "Atrophacanthus",
+      "parent_id": 154172
+    },
+    "219866": {
+      "rank": "species",
+      "name": "Atrophacanthus japonicus",
+      "parent_id": 204140
+    },
+    "206880": {
+      "rank": "genus",
+      "name": "Balistapus",
+      "parent_id": 125607
+    },
+    "219874": {
+      "rank": "species",
+      "name": "Balistapus undulatus",
+      "parent_id": 206880
+    },
+    "205145": {
+      "rank": "genus",
+      "name": "Bathyphylax",
+      "parent_id": 154172
+    },
+    "219867": {
+      "rank": "species",
+      "name": "Bathyphylax bombifrons",
+      "parent_id": 205145
+    },
+    "277969": {
+      "rank": "species",
+      "name": "Bathyphylax omen",
+      "parent_id": 205145
+    },
+    "125576": {
+      "rank": "family",
+      "name": "Bothidae",
+      "parent_id": 1902565
+    },
+    "126110": {
+      "rank": "genus",
+      "name": "Bothus",
+      "parent_id": 125576
+    },
+    "274184": {
+      "rank": "species",
+      "name": "Bothus ellipticus",
+      "parent_id": 126110
+    },
+    "274187": {
+      "rank": "species",
+      "name": "Bothus lunatus",
+      "parent_id": 126110
+    },
+    "274188": {
+      "rank": "species",
+      "name": "Bothus maculiferus",
+      "parent_id": 126110
+    },
+    "159275": {
+      "rank": "species",
+      "name": "Bothus ocellatus",
+      "parent_id": 126110
+    },
+    "159277": {
+      "rank": "species",
+      "name": "Bothus robinsi",
+      "parent_id": 126110
+    },
+    "205496": {
+      "rank": "genus",
+      "name": "Chascanopsetta",
+      "parent_id": 125576
+    },
+    "1525321": {
+      "rank": "species",
+      "name": "Chascanopsetta danae",
+      "parent_id": 205496
+    },
+    "219797": {
+      "rank": "species",
+      "name": "Chascanopsetta lugubris",
+      "parent_id": 205496
+    },
+    "278153": {
+      "rank": "species",
+      "name": "Chascanopsetta prorigera",
+      "parent_id": 205496
+    },
+    "158786": {
+      "rank": "genus",
+      "name": "Citharichthys",
+      "parent_id": 154168
+    },
+    "275683": {
+      "rank": "species",
+      "name": "Citharichthys abbotti",
+      "parent_id": 158786
+    },
+    "275684": {
+      "rank": "species",
+      "name": "Citharichthys amblybregmatus",
+      "parent_id": 158786
+    },
+    "158791": {
+      "rank": "species",
+      "name": "Citharichthys arctifrons",
+      "parent_id": 158786
+    },
+    "275685": {
+      "rank": "species",
+      "name": "Citharichthys arenaceus",
+      "parent_id": 158786
+    },
+    "158792": {
+      "rank": "species",
+      "name": "Citharichthys cornutus",
+      "parent_id": 158786
+    },
+    "275686": {
+      "rank": "species",
+      "name": "Citharichthys dinoceros",
+      "parent_id": 158786
+    },
+    "158793": {
+      "rank": "species",
+      "name": "Citharichthys gymnorhinus",
+      "parent_id": 158786
+    },
+    "159165": {
+      "rank": "species",
+      "name": "Citharichthys macrops",
+      "parent_id": 158786
+    },
+    "159166": {
+      "rank": "species",
+      "name": "Citharichthys spilopterus",
+      "parent_id": 158786
+    },
+    "422563": {
+      "rank": "species",
+      "name": "Citharichthys uhleri",
+      "parent_id": 158786
+    },
+    "125548": {
+      "rank": "family",
+      "name": "Nomeidae",
+      "parent_id": 151749
+    },
+    "126037": {
+      "rank": "genus",
+      "name": "Cubiceps",
+      "parent_id": 125548
+    },
+    "159423": {
+      "rank": "species",
+      "name": "Cubiceps capensis",
+      "parent_id": 126037
+    },
+    "126990": {
+      "rank": "species",
+      "name": "Cubiceps gracilis",
+      "parent_id": 126037
+    },
+    "159424": {
+      "rank": "species",
+      "name": "Cubiceps pauciradiatus",
+      "parent_id": 126037
+    },
+    "158794": {
+      "rank": "genus",
+      "name": "Cyclopsetta",
+      "parent_id": 154168
+    },
+    "275700": {
+      "rank": "species",
+      "name": "Cyclopsetta chittendeni",
+      "parent_id": 158794
+    },
+    "158795": {
+      "rank": "species",
+      "name": "Cyclopsetta fimbriata",
+      "parent_id": 158794
+    },
+    "1902566": {
+      "rank": "family",
+      "name": "Taeniopsettidae",
+      "parent_id": 1902565
+    },
+    "159355": {
+      "rank": "genus",
+      "name": "Engyophrys",
+      "parent_id": 1902566
+    },
+    "159356": {
+      "rank": "species",
+      "name": "Engyophrys senta",
+      "parent_id": 159355
+    },
+    "158797": {
+      "rank": "genus",
+      "name": "Etropus",
+      "parent_id": 154168
+    },
+    "158799": {
+      "rank": "species",
+      "name": "Etropus crossotus",
+      "parent_id": 158797
+    },
+    "158800": {
+      "rank": "species",
+      "name": "Etropus cyclosquamus",
+      "parent_id": 158797
+    },
+    "293596": {
+      "rank": "species",
+      "name": "Etropus delsmani",
+      "parent_id": 158797
+    },
+    "158801": {
+      "rank": "species",
+      "name": "Etropus microstomus",
+      "parent_id": 158797
+    },
+    "158802": {
+      "rank": "species",
+      "name": "Etropus rimosus",
+      "parent_id": 158797
+    },
+    "158818": {
+      "rank": "genus",
+      "name": "Gastropsetta",
+      "parent_id": 154168
+    },
+    "158820": {
+      "rank": "species",
+      "name": "Gastropsetta frontalis",
+      "parent_id": 158818
+    },
+    "159268": {
+      "rank": "genus",
+      "name": "Gymnachirus",
+      "parent_id": 154171
+    },
+    "159269": {
+      "rank": "species",
+      "name": "Gymnachirus melas",
+      "parent_id": 159268
+    },
+    "275995": {
+      "rank": "species",
+      "name": "Gymnachirus nudus",
+      "parent_id": 159268
+    },
+    "275996": {
+      "rank": "species",
+      "name": "Gymnachirus texae",
+      "parent_id": 159268
+    },
+    "269309": {
+      "rank": "genus",
+      "name": "Halimochirurgus",
+      "parent_id": 154172
+    },
+    "280983": {
+      "rank": "species",
+      "name": "Halimochirurgus alcocki",
+      "parent_id": 269309
+    },
+    "280984": {
+      "rank": "species",
+      "name": "Halimochirurgus centriscoides",
+      "parent_id": 269309
+    },
+    "158831": {
+      "rank": "genus",
+      "name": "Hippoglossina",
+      "parent_id": 154168
+    },
+    "158833": {
+      "rank": "species",
+      "name": "Hippoglossina oblonga",
+      "parent_id": 158831
+    },
+    "125526": {
+      "rank": "family",
+      "name": "Centrolophidae",
+      "parent_id": 151749
+    },
+    "125951": {
+      "rank": "genus",
+      "name": "Hyperoglyphe",
+      "parent_id": 125526
+    },
+    "273310": {
+      "rank": "species",
+      "name": "Hyperoglyphe bythites",
+      "parent_id": 125951
+    },
+    "126832": {
+      "rank": "species",
+      "name": "Hyperoglyphe perciformis",
+      "parent_id": 125951
+    },
+    "1915412": {
+      "rank": "suborder",
+      "name": "Istiophoroidei",
+      "parent_id": 1517532
+    },
+    "125539": {
+      "rank": "family",
+      "name": "Istiophoridae",
+      "parent_id": 1915412
+    },
+    "126012": {
+      "rank": "genus",
+      "name": "Istiophorus",
+      "parent_id": 125539
+    },
+    "126949": {
+      "rank": "species",
+      "name": "Istiophorus albicans",
+      "parent_id": 126012
+    },
+    "158812": {
+      "rank": "species",
+      "name": "Istiophorus platypterus",
+      "parent_id": 126012
+    },
+    "293678": {
+      "rank": "genus",
+      "name": "Kajikia",
+      "parent_id": 125539
+    },
+    "712906": {
+      "rank": "species",
+      "name": "Kajikia albida",
+      "parent_id": 293678
+    },
+    "205509": {
+      "rank": "genus",
+      "name": "Macrorhamphosodes",
+      "parent_id": 154172
+    },
+    "278161": {
+      "rank": "species",
+      "name": "Macrorhamphosodes platycheilus",
+      "parent_id": 205509
+    },
+    "219868": {
+      "rank": "species",
+      "name": "Macrorhamphosodes uradoi",
+      "parent_id": 205509
+    },
+    "126013": {
+      "rank": "genus",
+      "name": "Makaira",
+      "parent_id": 125539
+    },
+    "126950": {
+      "rank": "species",
+      "name": "Makaira nigricans",
+      "parent_id": 126013
+    },
+    "159270": {
+      "rank": "genus",
+      "name": "Trinectes",
+      "parent_id": 154171
+    },
+    "276000": {
+      "rank": "species",
+      "name": "Trinectes inscriptus",
+      "parent_id": 159270
+    },
+    "1902567": {
+      "rank": "family",
+      "name": "Monolenidae",
+      "parent_id": 1902565
+    },
+    "159208": {
+      "rank": "genus",
+      "name": "Monolene",
+      "parent_id": 1902567
+    },
+    "159209": {
+      "rank": "species",
+      "name": "Monolene antillarum",
+      "parent_id": 159208
+    },
+    "275915": {
+      "rank": "species",
+      "name": "Monolene atrimana",
+      "parent_id": 159208
+    },
+    "275920": {
+      "rank": "species",
+      "name": "Monolene megalepis",
+      "parent_id": 159208
+    },
+    "159213": {
+      "rank": "species",
+      "name": "Monolene sessilicauda",
+      "parent_id": 159208
+    },
+    "125952": {
+      "rank": "genus",
+      "name": "Schedophilus",
+      "parent_id": 125526
+    },
+    "126834": {
+      "rank": "species",
+      "name": "Schedophilus ovalis",
+      "parent_id": 125952
+    },
+    "126038": {
+      "rank": "genus",
+      "name": "Nomeus",
+      "parent_id": 125548
+    },
+    "126991": {
+      "rank": "species",
+      "name": "Nomeus gronovii",
+      "parent_id": 126038
+    },
+    "206560": {
+      "rank": "genus",
+      "name": "Odonus",
+      "parent_id": 125607
+    },
+    "219883": {
+      "rank": "species",
+      "name": "Odonus niger",
+      "parent_id": 206560
+    },
+    "158823": {
+      "rank": "genus",
+      "name": "Paralichthys",
+      "parent_id": 154168
+    },
+    "158825": {
+      "rank": "species",
+      "name": "Paralichthys albigutta",
+      "parent_id": 158823
+    },
+    "158826": {
+      "rank": "species",
+      "name": "Paralichthys dentatus",
+      "parent_id": 158823
+    },
+    "158829": {
+      "rank": "species",
+      "name": "Paralichthys lethostigma",
+      "parent_id": 158823
+    },
+    "158827": {
+      "rank": "species",
+      "name": "Paralichthys squamilentus",
+      "parent_id": 158823
+    },
+    "275821": {
+      "rank": "species",
+      "name": "Paralichthys tropicus",
+      "parent_id": 158823
+    },
+    "203927": {
+      "rank": "genus",
+      "name": "Paratriacanthodes",
+      "parent_id": 154172
+    },
+    "219870": {
+      "rank": "species",
+      "name": "Paratriacanthodes herrei",
+      "parent_id": 203927
+    },
+    "219869": {
+      "rank": "species",
+      "name": "Paratriacanthodes retrospinis",
+      "parent_id": 203927
+    },
+    "125567": {
+      "rank": "family",
+      "name": "Stromateidae",
+      "parent_id": 151749
+    },
+    "159825": {
+      "rank": "genus",
+      "name": "Peprilus",
+      "parent_id": 125567
+    },
+    "276560": {
+      "rank": "species",
+      "name": "Peprilus burti",
+      "parent_id": 159825
+    },
+    "1042798": {
+      "rank": "species",
+      "name": "Peprilus crenulatus",
+      "parent_id": 159825
+    },
+    "159827": {
+      "rank": "species",
+      "name": "Peprilus paru",
+      "parent_id": 159825
+    },
+    "159828": {
+      "rank": "species",
+      "name": "Peprilus triacanthus",
+      "parent_id": 159825
+    },
+    "1043420": {
+      "rank": "species",
+      "name": "Peprilus xanthurus",
+      "parent_id": 159825
+    },
+    "126039": {
+      "rank": "genus",
+      "name": "Psenes",
+      "parent_id": 125548
+    },
+    "273681": {
+      "rank": "species",
+      "name": "Psenes arafurensis",
+      "parent_id": 126039
+    },
+    "159427": {
+      "rank": "species",
+      "name": "Psenes cyanophrys",
+      "parent_id": 126039
+    },
+    "126993": {
+      "rank": "species",
+      "name": "Psenes pellucidus",
+      "parent_id": 126039
+    },
+    "126833": {
+      "rank": "species",
+      "name": "Schedophilus medusophagus",
+      "parent_id": 125952
+    },
+    "273317": {
+      "rank": "species",
+      "name": "Schedophilus pemarco",
+      "parent_id": 125952
+    },
+    "1915413": {
+      "rank": "order",
+      "name": "Sphyraeniformes",
+      "parent_id": 293496
+    },
+    "151747": {
+      "rank": "suborder",
+      "name": "Sphyraenoidei",
+      "parent_id": 1915413
+    },
+    "125565": {
+      "rank": "family",
+      "name": "Sphyraenidae",
+      "parent_id": 151747
+    },
+    "126084": {
+      "rank": "genus",
+      "name": "Sphyraena",
+      "parent_id": 125565
+    },
+    "345843": {
+      "rank": "species",
+      "name": "Sphyraena barracuda",
+      "parent_id": 126084
+    },
+    "159813": {
+      "rank": "species",
+      "name": "Sphyraena borealis",
+      "parent_id": 126084
+    },
+    "159814": {
+      "rank": "species",
+      "name": "Sphyraena guachancho",
+      "parent_id": 126084
+    },
+    "273984": {
+      "rank": "species",
+      "name": "Sphyraena picudilla",
+      "parent_id": 126084
+    },
+    "127068": {
+      "rank": "species",
+      "name": "Sphyraena sphyraena",
+      "parent_id": 126084
+    },
+    "273986": {
+      "rank": "species",
+      "name": "Sphyraena tome",
+      "parent_id": 126084
+    },
+    "158875": {
+      "rank": "genus",
+      "name": "Syacium",
+      "parent_id": 154168
+    },
+    "275839": {
+      "rank": "species",
+      "name": "Syacium gunteri",
+      "parent_id": 158875
+    },
+    "158877": {
+      "rank": "species",
+      "name": "Syacium micrurum",
+      "parent_id": 158875
+    },
+    "158878": {
+      "rank": "species",
+      "name": "Syacium papillosum",
+      "parent_id": 158875
+    },
+    "125578": {
+      "rank": "family",
+      "name": "Cynoglossidae",
+      "parent_id": 1915378
+    },
+    "154689": {
+      "rank": "subfamily",
+      "name": "Symphurinae",
+      "parent_id": 125578
+    },
+    "126113": {
+      "rank": "genus",
+      "name": "Symphurus",
+      "parent_id": 154689
+    },
+    "274232": {
+      "rank": "species",
+      "name": "Symphurus arawak",
+      "parent_id": 126113
+    },
+    "159219": {
+      "rank": "species",
+      "name": "Symphurus billykrietei",
+      "parent_id": 126113
+    },
+    "274238": {
+      "rank": "species",
+      "name": "Symphurus caribbeanus",
+      "parent_id": 126113
+    },
+    "305637": {
+      "rank": "species",
+      "name": "Symphurus civitatum",
+      "parent_id": 126113
+    },
+    "159358": {
+      "rank": "species",
+      "name": "Symphurus diomedeanus",
+      "parent_id": 126113
+    },
+    "159359": {
+      "rank": "species",
+      "name": "Symphurus marginatus",
+      "parent_id": 126113
+    },
+    "159360": {
+      "rank": "species",
+      "name": "Symphurus minor",
+      "parent_id": 126113
+    },
+    "159361": {
+      "rank": "species",
+      "name": "Symphurus nebulosus",
+      "parent_id": 126113
+    },
+    "274263": {
+      "rank": "species",
+      "name": "Symphurus oculellus",
+      "parent_id": 126113
+    },
+    "274265": {
+      "rank": "species",
+      "name": "Symphurus ommaspilus",
+      "parent_id": 126113
+    },
+    "159362": {
+      "rank": "species",
+      "name": "Symphurus parvus",
+      "parent_id": 126113
+    },
+    "274267": {
+      "rank": "species",
+      "name": "Symphurus pelicanus",
+      "parent_id": 126113
+    },
+    "274268": {
+      "rank": "species",
+      "name": "Symphurus piger",
+      "parent_id": 126113
+    },
+    "159363": {
+      "rank": "species",
+      "name": "Symphurus plagiusa",
+      "parent_id": 126113
+    },
+    "274269": {
+      "rank": "species",
+      "name": "Symphurus plagusia",
+      "parent_id": 126113
+    },
+    "159364": {
+      "rank": "species",
+      "name": "Symphurus pusillus",
+      "parent_id": 126113
+    },
+    "274272": {
+      "rank": "species",
+      "name": "Symphurus rhytisma",
+      "parent_id": 126113
+    },
+    "274275": {
+      "rank": "species",
+      "name": "Symphurus stigmosus",
+      "parent_id": 126113
+    },
+    "274276": {
+      "rank": "species",
+      "name": "Symphurus tessellatus",
+      "parent_id": 126113
+    },
+    "274281": {
+      "rank": "species",
+      "name": "Symphurus urospilus",
+      "parent_id": 126113
+    },
+    "126014": {
+      "rank": "genus",
+      "name": "Tetrapturus",
+      "parent_id": 125539
+    },
+    "126953": {
+      "rank": "species",
+      "name": "Tetrapturus georgii",
+      "parent_id": 126014
+    },
+    "126954": {
+      "rank": "species",
+      "name": "Tetrapturus pfluegeri",
+      "parent_id": 126014
+    },
+    "204087": {
+      "rank": "genus",
+      "name": "Triacanthodes",
+      "parent_id": 154172
+    },
+    "277024": {
+      "rank": "species",
+      "name": "Triacanthodes anomalus",
+      "parent_id": 204087
+    },
+    "219871": {
+      "rank": "species",
+      "name": "Triacanthodes ethiops",
+      "parent_id": 204087
+    },
+    "277026": {
+      "rank": "species",
+      "name": "Triacanthodes intermedius",
+      "parent_id": 204087
+    },
+    "159214": {
+      "rank": "genus",
+      "name": "Trichopsetta",
+      "parent_id": 1902566
+    },
+    "275924": {
+      "rank": "species",
+      "name": "Trichopsetta caribbaea",
+      "parent_id": 159214
+    },
+    "275925": {
+      "rank": "species",
+      "name": "Trichopsetta melasma",
+      "parent_id": 159214
+    },
+    "159215": {
+      "rank": "species",
+      "name": "Trichopsetta orbisulcus",
+      "parent_id": 159214
+    },
+    "159217": {
+      "rank": "species",
+      "name": "Trichopsetta ventralis",
+      "parent_id": 159214
+    },
+    "159271": {
+      "rank": "species",
+      "name": "Trinectes maculatus",
+      "parent_id": 159270
+    },
+    "276001": {
+      "rank": "species",
+      "name": "Trinectes microphthalmus",
+      "parent_id": 159270
+    },
+    "276003": {
+      "rank": "species",
+      "name": "Trinectes paulistanus",
+      "parent_id": 159270
+    },
+    "206200": {
+      "rank": "genus",
+      "name": "Tydemania",
+      "parent_id": 154172
+    },
+    "221469": {
+      "rank": "species",
+      "name": "Tydemania navigatoris",
+      "parent_id": 206200
+    },
+    "204568": {
+      "rank": "genus",
+      "name": "Xenobalistes",
+      "parent_id": 125607
+    },
+    "277539": {
+      "rank": "species",
+      "name": "Xenobalistes tumidipectoris",
+      "parent_id": 204568
+    },
+    "125574": {
+      "rank": "family",
+      "name": "Xiphiidae",
+      "parent_id": 1915412
+    },
+    "126101": {
+      "rank": "genus",
+      "name": "Xiphias",
+      "parent_id": 125574
+    },
+    "127094": {
+      "rank": "species",
+      "name": "Xiphias gladius",
+      "parent_id": 126101
     }
   },
   "species_mappings": [
@@ -4525,6 +5510,1532 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159422",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Upeneus%20parvus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Abalistes filamentosus",
+      "aphia_id_in_source": 276793,
+      "accepted_name": "Abalistes filamentosus",
+      "accepted_aphia_id": 276793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Abalistes%20filamentosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Abalistes stellaris",
+      "aphia_id_in_source": 219872,
+      "accepted_name": "Abalistes stellatus",
+      "accepted_aphia_id": 219873,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Abalistes%20stellaris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Abalistes stellatus",
+      "aphia_id_in_source": 219873,
+      "accepted_name": "Abalistes stellatus",
+      "accepted_aphia_id": 219873,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Abalistes%20stellatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Achirus achirus",
+      "aphia_id_in_source": 279490,
+      "accepted_name": "Achirus achirus",
+      "accepted_aphia_id": 279490,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Achirus%20achirus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Achirus declivis",
+      "aphia_id_in_source": 279491,
+      "accepted_name": "Achirus declivis",
+      "accepted_aphia_id": 279491,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279491",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Achirus%20declivis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Achirus lineatus",
+      "aphia_id_in_source": 279493,
+      "accepted_name": "Achirus lineatus",
+      "accepted_aphia_id": 279493,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279493",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Achirus%20lineatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta antillarum",
+      "aphia_id_in_source": 276005,
+      "accepted_name": "Ancylopsetta antillarum",
+      "accepted_aphia_id": 276005,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276005",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20antillarum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta cycloidea",
+      "aphia_id_in_source": 276006,
+      "accepted_name": "Ancylopsetta cycloidea",
+      "accepted_aphia_id": 276006,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20cycloidea?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta dilecta",
+      "aphia_id_in_source": 276008,
+      "accepted_name": "Ancylopsetta dilecta",
+      "accepted_aphia_id": 276008,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276008",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20dilecta?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta kumperae",
+      "aphia_id_in_source": 276009,
+      "accepted_name": "Ancylopsetta kumperae",
+      "accepted_aphia_id": 276009,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276009",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20kumperae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta microctenus",
+      "aphia_id_in_source": 276010,
+      "accepted_name": "Ancylopsetta microctenus",
+      "accepted_aphia_id": 276010,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276010",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20microctenus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Ancylopsetta quadrocellata",
+      "aphia_id_in_source": 308768,
+      "accepted_name": "Ancylopsetta quadrocellata",
+      "accepted_aphia_id": 308768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/308768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ancylopsetta%20quadrocellata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Apionichthys dumerili",
+      "aphia_id_in_source": 279642,
+      "accepted_name": "Apionichthys dumerili",
+      "accepted_aphia_id": 279642,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279642",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Apionichthys%20dumerili?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Apionichthys finis",
+      "aphia_id_in_source": 1017570,
+      "accepted_name": "Apionichthys finis",
+      "accepted_aphia_id": 1017570,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017570",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Apionichthys%20finis?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Apionichthys unicolor",
+      "aphia_id_in_source": 313688,
+      "accepted_name": "Apionichthys dumerili",
+      "accepted_aphia_id": 279642,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279642",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Apionichthys%20unicolor?like=false&marine_only=true",
+      "concept_warning": "Historical material of Eigenmann remains in quarantine; nomenclatural crosswalk does not verify specimen or lateral anatomy."
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Ariomma bondi",
+      "aphia_id_in_source": 159592,
+      "accepted_name": "Ariomma bondi",
+      "accepted_aphia_id": 159592,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159592",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ariomma%20bondi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Ariomma melana",
+      "aphia_id_in_source": 403239,
+      "accepted_name": "Ariomma melana",
+      "accepted_aphia_id": 403239,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/403239",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ariomma%20melana?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Ariomma melanum",
+      "aphia_id_in_source": 159593,
+      "accepted_name": "Ariomma melana",
+      "accepted_aphia_id": 403239,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/403239",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ariomma%20melanum?like=false&marine_only=true",
+      "concept_warning": "ITIS and historical FAO retain melanum, WoRMS melana; source name retained."
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Ariomma regulus",
+      "aphia_id_in_source": 159594,
+      "accepted_name": "Ariomma regulus",
+      "accepted_aphia_id": 159594,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159594",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ariomma%20regulus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Atrophacanthus japonicus",
+      "aphia_id_in_source": 219866,
+      "accepted_name": "Atrophacanthus japonicus",
+      "accepted_aphia_id": 219866,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219866",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atrophacanthus%20japonicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Balistapus undulatus",
+      "aphia_id_in_source": 219874,
+      "accepted_name": "Balistapus undulatus",
+      "accepted_aphia_id": 219874,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219874",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistapus%20undulatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Bathyphylax bombifrons",
+      "aphia_id_in_source": 219867,
+      "accepted_name": "Bathyphylax bombifrons",
+      "accepted_aphia_id": 219867,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bathyphylax%20bombifrons?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Bathyphylax omen",
+      "aphia_id_in_source": 277969,
+      "accepted_name": "Bathyphylax omen",
+      "accepted_aphia_id": 277969,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277969",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bathyphylax%20omen?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Bothus ellipticus",
+      "aphia_id_in_source": 274184,
+      "accepted_name": "Bothus ellipticus",
+      "accepted_aphia_id": 274184,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274184",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20ellipticus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Bothus lunatus",
+      "aphia_id_in_source": 274187,
+      "accepted_name": "Bothus lunatus",
+      "accepted_aphia_id": 274187,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274187",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20lunatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Bothus maculiferus",
+      "aphia_id_in_source": 274188,
+      "accepted_name": "Bothus maculiferus",
+      "accepted_aphia_id": 274188,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274188",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20maculiferus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Bothus ocellatus",
+      "aphia_id_in_source": 159275,
+      "accepted_name": "Bothus ocellatus",
+      "accepted_aphia_id": 159275,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159275",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20ocellatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Bothus robinsi",
+      "aphia_id_in_source": 159277,
+      "accepted_name": "Bothus robinsi",
+      "accepted_aphia_id": 159277,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159277",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bothus%20robinsi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Chascanopsetta danae",
+      "aphia_id_in_source": 1525321,
+      "accepted_name": "Chascanopsetta danae",
+      "accepted_aphia_id": 1525321,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525321",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chascanopsetta%20danae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Chascanopsetta lugubris",
+      "aphia_id_in_source": 219797,
+      "accepted_name": "Chascanopsetta lugubris",
+      "accepted_aphia_id": 219797,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219797",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chascanopsetta%20lugubris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Chascanopsetta prorigera",
+      "aphia_id_in_source": 278153,
+      "accepted_name": "Chascanopsetta prorigera",
+      "accepted_aphia_id": 278153,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278153",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chascanopsetta%20prorigera?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys abbotti",
+      "aphia_id_in_source": 275683,
+      "accepted_name": "Citharichthys abbotti",
+      "accepted_aphia_id": 275683,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275683",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20abbotti?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys amblybregmatus",
+      "aphia_id_in_source": 275684,
+      "accepted_name": "Citharichthys amblybregmatus",
+      "accepted_aphia_id": 275684,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275684",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20amblybregmatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys arctifrons",
+      "aphia_id_in_source": 158791,
+      "accepted_name": "Citharichthys arctifrons",
+      "accepted_aphia_id": 158791,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158791",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20arctifrons?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys arenaceus",
+      "aphia_id_in_source": 275685,
+      "accepted_name": "Citharichthys arenaceus",
+      "accepted_aphia_id": 275685,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275685",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20arenaceus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys cornutus",
+      "aphia_id_in_source": 158792,
+      "accepted_name": "Citharichthys cornutus",
+      "accepted_aphia_id": 158792,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158792",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20cornutus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys dinoceros",
+      "aphia_id_in_source": 275686,
+      "accepted_name": "Citharichthys dinoceros",
+      "accepted_aphia_id": 275686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20dinoceros?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys gymnorhinus",
+      "aphia_id_in_source": 158793,
+      "accepted_name": "Citharichthys gymnorhinus",
+      "accepted_aphia_id": 158793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20gymnorhinus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys macrops",
+      "aphia_id_in_source": 159165,
+      "accepted_name": "Citharichthys macrops",
+      "accepted_aphia_id": 159165,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159165",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20macrops?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys spilopterus",
+      "aphia_id_in_source": 159166,
+      "accepted_name": "Citharichthys spilopterus",
+      "accepted_aphia_id": 159166,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159166",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20spilopterus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Citharichthys uhleri",
+      "aphia_id_in_source": 422563,
+      "accepted_name": "Citharichthys uhleri",
+      "accepted_aphia_id": 422563,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/422563",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Citharichthys%20uhleri?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Cubiceps capensis",
+      "aphia_id_in_source": 159423,
+      "accepted_name": "Cubiceps capensis",
+      "accepted_aphia_id": 159423,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159423",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cubiceps%20capensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Cubiceps gracilis",
+      "aphia_id_in_source": 126990,
+      "accepted_name": "Cubiceps gracilis",
+      "accepted_aphia_id": 126990,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126990",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cubiceps%20gracilis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Cubiceps melanus",
+      "aphia_id_in_source": 304048,
+      "accepted_name": "Ariomma melana",
+      "accepted_aphia_id": 403239,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/403239",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cubiceps%20melanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Cubiceps nigriargenteus",
+      "aphia_id_in_source": 304053,
+      "accepted_name": "Ariomma bondi",
+      "accepted_aphia_id": 159592,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159592",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cubiceps%20nigriargenteus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Cubiceps pauciradiatus",
+      "aphia_id_in_source": 159424,
+      "accepted_name": "Cubiceps pauciradiatus",
+      "accepted_aphia_id": 159424,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159424",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cubiceps%20pauciradiatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Cyclopsetta chittendeni",
+      "aphia_id_in_source": 275700,
+      "accepted_name": "Cyclopsetta chittendeni",
+      "accepted_aphia_id": 275700,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275700",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cyclopsetta%20chittendeni?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Cyclopsetta fimbriata",
+      "aphia_id_in_source": 158795,
+      "accepted_name": "Cyclopsetta fimbriata",
+      "accepted_aphia_id": 158795,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158795",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cyclopsetta%20fimbriata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Engyophrys senta",
+      "aphia_id_in_source": 159356,
+      "accepted_name": "Engyophrys senta",
+      "accepted_aphia_id": 159356,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159356",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Engyophrys%20senta?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus crossotus",
+      "aphia_id_in_source": 158799,
+      "accepted_name": "Etropus crossotus",
+      "accepted_aphia_id": 158799,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158799",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20crossotus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus cyclosquamus",
+      "aphia_id_in_source": 158800,
+      "accepted_name": "Etropus cyclosquamus",
+      "accepted_aphia_id": 158800,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20cyclosquamus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus delsmani",
+      "aphia_id_in_source": 293596,
+      "accepted_name": "Etropus delsmani",
+      "accepted_aphia_id": 293596,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293596",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20delsmani?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus intermedius",
+      "aphia_id_in_source": 275707,
+      "accepted_name": "Etropus crossotus",
+      "accepted_aphia_id": 158799,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158799",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20intermedius?like=false&marine_only=true",
+      "concept_warning": "WoRMS nomenclatural synonym of E. crossotus; CAS places E. intermedius under E. delsmani. Gutherz 1967 historical profile not reidentified."
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus microstomus",
+      "aphia_id_in_source": 158801,
+      "accepted_name": "Etropus microstomus",
+      "accepted_aphia_id": 158801,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158801",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20microstomus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Etropus rimosus",
+      "aphia_id_in_source": 158802,
+      "accepted_name": "Etropus rimosus",
+      "accepted_aphia_id": 158802,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158802",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etropus%20rimosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Gastropsetta frontalis",
+      "aphia_id_in_source": 158820,
+      "accepted_name": "Gastropsetta frontalis",
+      "accepted_aphia_id": 158820,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158820",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gastropsetta%20frontalis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Gymnachirus melas",
+      "aphia_id_in_source": 159269,
+      "accepted_name": "Gymnachirus melas",
+      "accepted_aphia_id": 159269,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159269",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnachirus%20melas?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Gymnachirus nudus",
+      "aphia_id_in_source": 275995,
+      "accepted_name": "Gymnachirus nudus",
+      "accepted_aphia_id": 275995,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275995",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnachirus%20nudus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Gymnachirus texae",
+      "aphia_id_in_source": 275996,
+      "accepted_name": "Gymnachirus texae",
+      "accepted_aphia_id": 275996,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275996",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnachirus%20texae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Halimochirurgus alcocki",
+      "aphia_id_in_source": 280983,
+      "accepted_name": "Halimochirurgus alcocki",
+      "accepted_aphia_id": 280983,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280983",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halimochirurgus%20alcocki?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Halimochirurgus centriscoides",
+      "aphia_id_in_source": 280984,
+      "accepted_name": "Halimochirurgus centriscoides",
+      "accepted_aphia_id": 280984,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280984",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halimochirurgus%20centriscoides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Hippoglossina oblonga",
+      "aphia_id_in_source": 158833,
+      "accepted_name": "Hippoglossina oblonga",
+      "accepted_aphia_id": 158833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hippoglossina%20oblonga?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Hyperoglyphe bythites",
+      "aphia_id_in_source": 273310,
+      "accepted_name": "Hyperoglyphe bythites",
+      "accepted_aphia_id": 273310,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273310",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperoglyphe%20bythites?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Hyperoglyphe perciformis",
+      "aphia_id_in_source": 126832,
+      "accepted_name": "Hyperoglyphe perciformis",
+      "accepted_aphia_id": 126832,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperoglyphe%20perciformis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Istiophorus albicans",
+      "aphia_id_in_source": 126949,
+      "accepted_name": "Istiophorus albicans",
+      "accepted_aphia_id": 126949,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Istiophorus%20albicans?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Istiophorus platypterus",
+      "aphia_id_in_source": 158812,
+      "accepted_name": "Istiophorus platypterus",
+      "accepted_aphia_id": 158812,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158812",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Istiophorus%20platypterus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Kajikia albida",
+      "aphia_id_in_source": 712906,
+      "accepted_name": "Kajikia albida",
+      "accepted_aphia_id": 712906,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712906",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kajikia%20albida?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Macrorhamphosodes platycheilus",
+      "aphia_id_in_source": 278161,
+      "accepted_name": "Macrorhamphosodes platycheilus",
+      "accepted_aphia_id": 278161,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Macrorhamphosodes%20platycheilus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Macrorhamphosodes uradoi",
+      "aphia_id_in_source": 219868,
+      "accepted_name": "Macrorhamphosodes uradoi",
+      "accepted_aphia_id": 219868,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219868",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Macrorhamphosodes%20uradoi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Makaira nigricans",
+      "aphia_id_in_source": 126950,
+      "accepted_name": "Makaira nigricans",
+      "accepted_aphia_id": 126950,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126950",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Makaira%20nigricans?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Monochirus inscriptus",
+      "aphia_id_in_source": 305807,
+      "accepted_name": "Trinectes inscriptus",
+      "accepted_aphia_id": 276000,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monochirus%20inscriptus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Monolene antillarum",
+      "aphia_id_in_source": 159209,
+      "accepted_name": "Monolene antillarum",
+      "accepted_aphia_id": 159209,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159209",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monolene%20antillarum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Monolene atrimana",
+      "aphia_id_in_source": 275915,
+      "accepted_name": "Monolene atrimana",
+      "accepted_aphia_id": 275915,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275915",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monolene%20atrimana?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Monolene megalepis",
+      "aphia_id_in_source": 275920,
+      "accepted_name": "Monolene megalepis",
+      "accepted_aphia_id": 275920,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monolene%20megalepis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Monolene sessilicauda",
+      "aphia_id_in_source": 159213,
+      "accepted_name": "Monolene sessilicauda",
+      "accepted_aphia_id": 159213,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159213",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monolene%20sessilicauda?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Mupus ovalis",
+      "aphia_id_in_source": 319453,
+      "accepted_name": "Schedophilus ovalis",
+      "accepted_aphia_id": 126834,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126834",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mupus%20ovalis?like=false&marine_only=true",
+      "concept_warning": "Ginsburg 1954 specimen labeled Mupus ovalis, not re-examined type; mapping is nomenclatural only."
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Nomeus gronovii",
+      "aphia_id_in_source": 126991,
+      "accepted_name": "Nomeus gronovii",
+      "accepted_aphia_id": 126991,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126991",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nomeus%20gronovii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Odonus niger",
+      "aphia_id_in_source": 219883,
+      "accepted_name": "Odonus niger",
+      "accepted_aphia_id": 219883,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219883",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odonus%20niger?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Palinurichthys bythites",
+      "aphia_id_in_source": 319972,
+      "accepted_name": "Hyperoglyphe bythites",
+      "accepted_aphia_id": 273310,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273310",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Palinurichthys%20bythites?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Palinurichthys perciformis",
+      "aphia_id_in_source": 319977,
+      "accepted_name": "Hyperoglyphe perciformis",
+      "accepted_aphia_id": 126832,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Palinurichthys%20perciformis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys albigutta",
+      "aphia_id_in_source": 158825,
+      "accepted_name": "Paralichthys albigutta",
+      "accepted_aphia_id": 158825,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158825",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20albigutta?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys dentatus",
+      "aphia_id_in_source": 158826,
+      "accepted_name": "Paralichthys dentatus",
+      "accepted_aphia_id": 158826,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158826",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20dentatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys lethostigma",
+      "aphia_id_in_source": 158829,
+      "accepted_name": "Paralichthys lethostigma",
+      "accepted_aphia_id": 158829,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158829",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20lethostigma?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys oblongus",
+      "aphia_id_in_source": 308639,
+      "accepted_name": "Hippoglossina oblonga",
+      "accepted_aphia_id": 158833,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20oblongus?like=false&marine_only=true",
+      "concept_warning": "CAS accepts Paralichthys oblongus; WoRMS uses Hippoglossina oblonga. Do not replace either authority parent chain."
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys squamilentus",
+      "aphia_id_in_source": 158827,
+      "accepted_name": "Paralichthys squamilentus",
+      "accepted_aphia_id": 158827,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158827",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20squamilentus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Paralichthys tropicus",
+      "aphia_id_in_source": 275821,
+      "accepted_name": "Paralichthys tropicus",
+      "accepted_aphia_id": 275821,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275821",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paralichthys%20tropicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Paratriacanthodes herrei",
+      "aphia_id_in_source": 219870,
+      "accepted_name": "Paratriacanthodes herrei",
+      "accepted_aphia_id": 219870,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219870",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paratriacanthodes%20herrei?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Paratriacanthodes retrospinis",
+      "aphia_id_in_source": 219869,
+      "accepted_name": "Paratriacanthodes retrospinis",
+      "accepted_aphia_id": 219869,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219869",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paratriacanthodes%20retrospinis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1100",
+      "name_in_source": "Peprilus burti",
+      "aphia_id_in_source": 276560,
+      "accepted_name": "Peprilus burti",
+      "accepted_aphia_id": 276560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peprilus%20burti?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1100",
+      "name_in_source": "Peprilus crenulatus",
+      "aphia_id_in_source": 1042798,
+      "accepted_name": "Peprilus crenulatus",
+      "accepted_aphia_id": 1042798,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042798",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peprilus%20crenulatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1100",
+      "name_in_source": "Peprilus paru",
+      "aphia_id_in_source": 159827,
+      "accepted_name": "Peprilus paru",
+      "accepted_aphia_id": 159827,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159827",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peprilus%20paru?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1100",
+      "name_in_source": "Peprilus triacanthus",
+      "aphia_id_in_source": 159828,
+      "accepted_name": "Peprilus triacanthus",
+      "accepted_aphia_id": 159828,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159828",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peprilus%20triacanthus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1100",
+      "name_in_source": "Peprilus xanthurus",
+      "aphia_id_in_source": 1043420,
+      "accepted_name": "Peprilus xanthurus",
+      "accepted_aphia_id": 1043420,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peprilus%20xanthurus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Psenes arafurensis",
+      "aphia_id_in_source": 273681,
+      "accepted_name": "Psenes arafurensis",
+      "accepted_aphia_id": 273681,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273681",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psenes%20arafurensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Psenes chapmani",
+      "aphia_id_in_source": 304065,
+      "accepted_name": "Psenes cyanophrys",
+      "accepted_aphia_id": 159427,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psenes%20chapmani?like=false&marine_only=true",
+      "concept_warning": "WoRMS synonym of P. cyanophrys; the historical FAO possible species complex not resolved by this crosswalk."
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Psenes cyanophrys",
+      "aphia_id_in_source": 159427,
+      "accepted_name": "Psenes cyanophrys",
+      "accepted_aphia_id": 159427,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psenes%20cyanophrys?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1098",
+      "name_in_source": "Psenes pellucidus",
+      "aphia_id_in_source": 126993,
+      "accepted_name": "Psenes pellucidus",
+      "accepted_aphia_id": 126993,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126993",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psenes%20pellucidus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1099",
+      "name_in_source": "Psenes regulus",
+      "aphia_id_in_source": 304077,
+      "accepted_name": "Ariomma regulus",
+      "accepted_aphia_id": 159594,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159594",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psenes%20regulus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Schedophilus medusophagus",
+      "aphia_id_in_source": 126833,
+      "accepted_name": "Schedophilus medusophagus",
+      "accepted_aphia_id": 126833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schedophilus%20medusophagus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Schedophilus ovalis",
+      "aphia_id_in_source": 126834,
+      "accepted_name": "Schedophilus ovalis",
+      "accepted_aphia_id": 126834,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126834",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schedophilus%20ovalis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1097",
+      "name_in_source": "Schedophilus pemarco",
+      "aphia_id_in_source": 273317,
+      "accepted_name": "Schedophilus pemarco",
+      "accepted_aphia_id": 273317,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273317",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schedophilus%20pemarco?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Soleonasus finis",
+      "aphia_id_in_source": 1532687,
+      "accepted_name": "Apionichthys finis",
+      "accepted_aphia_id": 1017570,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017570",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Soleonasus%20finis?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena barracuda",
+      "aphia_id_in_source": 345843,
+      "accepted_name": "Sphyraena barracuda",
+      "accepted_aphia_id": 345843,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/345843",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20barracuda?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena borealis",
+      "aphia_id_in_source": 159813,
+      "accepted_name": "Sphyraena borealis",
+      "accepted_aphia_id": 159813,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159813",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20borealis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena guachancho",
+      "aphia_id_in_source": 159814,
+      "accepted_name": "Sphyraena guachancho",
+      "accepted_aphia_id": 159814,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159814",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20guachancho?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena picuda",
+      "aphia_id_in_source": 212053,
+      "accepted_name": "Sphyraena barracuda",
+      "accepted_aphia_id": 345843,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/345843",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20picuda?like=false&marine_only=true",
+      "concept_warning": "Poey 1860 described picuda and barracuda as separate concepts. Crosswalk not evidence of identity of historical material."
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena picudilla",
+      "aphia_id_in_source": 273984,
+      "accepted_name": "Sphyraena picudilla",
+      "accepted_aphia_id": 273984,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273984",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20picudilla?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena sphyraena",
+      "aphia_id_in_source": 127068,
+      "accepted_name": "Sphyraena sphyraena",
+      "accepted_aphia_id": 127068,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127068",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20sphyraena?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1092",
+      "name_in_source": "Sphyraena tome",
+      "aphia_id_in_source": 273986,
+      "accepted_name": "Sphyraena tome",
+      "accepted_aphia_id": 273986,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273986",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraena%20tome?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Syacium gunteri",
+      "aphia_id_in_source": 275839,
+      "accepted_name": "Syacium gunteri",
+      "accepted_aphia_id": 275839,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275839",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Syacium%20gunteri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Syacium micrurum",
+      "aphia_id_in_source": 158877,
+      "accepted_name": "Syacium micrurum",
+      "accepted_aphia_id": 158877,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158877",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Syacium%20micrurum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1102",
+      "name_in_source": "Syacium papillosum",
+      "aphia_id_in_source": 158878,
+      "accepted_name": "Syacium papillosum",
+      "accepted_aphia_id": 158878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Syacium%20papillosum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus arawak",
+      "aphia_id_in_source": 274232,
+      "accepted_name": "Symphurus arawak",
+      "accepted_aphia_id": 274232,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274232",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20arawak?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus billykrietei",
+      "aphia_id_in_source": 159219,
+      "accepted_name": "Symphurus billykrietei",
+      "accepted_aphia_id": 159219,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159219",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20billykrietei?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus caribbeanus",
+      "aphia_id_in_source": 274238,
+      "accepted_name": "Symphurus caribbeanus",
+      "accepted_aphia_id": 274238,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274238",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20caribbeanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus civitatium",
+      "aphia_id_in_source": 159357,
+      "accepted_name": "Symphurus civitatum",
+      "accepted_aphia_id": 305637,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/305637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20civitatium?like=false&marine_only=true",
+      "concept_warning": "WoRMS name spelling civitatum; Munroe 1998 source spelling retained. Do not alter source label."
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus diomedeanus",
+      "aphia_id_in_source": 159358,
+      "accepted_name": "Symphurus diomedeanus",
+      "accepted_aphia_id": 159358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20diomedeanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus marginatus",
+      "aphia_id_in_source": 159359,
+      "accepted_name": "Symphurus marginatus",
+      "accepted_aphia_id": 159359,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159359",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20marginatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus minor",
+      "aphia_id_in_source": 159360,
+      "accepted_name": "Symphurus minor",
+      "accepted_aphia_id": 159360,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20minor?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus nebulosus",
+      "aphia_id_in_source": 159361,
+      "accepted_name": "Symphurus nebulosus",
+      "accepted_aphia_id": 159361,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20nebulosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus oculellus",
+      "aphia_id_in_source": 274263,
+      "accepted_name": "Symphurus oculellus",
+      "accepted_aphia_id": 274263,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274263",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20oculellus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus ommaspilus",
+      "aphia_id_in_source": 274265,
+      "accepted_name": "Symphurus ommaspilus",
+      "accepted_aphia_id": 274265,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274265",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20ommaspilus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus parvus",
+      "aphia_id_in_source": 159362,
+      "accepted_name": "Symphurus parvus",
+      "accepted_aphia_id": 159362,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159362",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20parvus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus pelicanus",
+      "aphia_id_in_source": 274267,
+      "accepted_name": "Symphurus pelicanus",
+      "accepted_aphia_id": 274267,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274267",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20pelicanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus piger",
+      "aphia_id_in_source": 274268,
+      "accepted_name": "Symphurus piger",
+      "accepted_aphia_id": 274268,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274268",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20piger?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus plagiusa",
+      "aphia_id_in_source": 159363,
+      "accepted_name": "Symphurus plagiusa",
+      "accepted_aphia_id": 159363,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159363",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20plagiusa?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus plagusia",
+      "aphia_id_in_source": 274269,
+      "accepted_name": "Symphurus plagusia",
+      "accepted_aphia_id": 274269,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274269",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20plagusia?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus pusillus",
+      "aphia_id_in_source": 159364,
+      "accepted_name": "Symphurus pusillus",
+      "accepted_aphia_id": 159364,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159364",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20pusillus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus rhytisma",
+      "aphia_id_in_source": 274272,
+      "accepted_name": "Symphurus rhytisma",
+      "accepted_aphia_id": 274272,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274272",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20rhytisma?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus stigmosus",
+      "aphia_id_in_source": 274275,
+      "accepted_name": "Symphurus stigmosus",
+      "accepted_aphia_id": 274275,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274275",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20stigmosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus tessellatus",
+      "aphia_id_in_source": 274276,
+      "accepted_name": "Symphurus tessellatus",
+      "accepted_aphia_id": 274276,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274276",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20tessellatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1104",
+      "name_in_source": "Symphurus urospilus",
+      "aphia_id_in_source": 274281,
+      "accepted_name": "Symphurus urospilus",
+      "accepted_aphia_id": 274281,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274281",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphurus%20urospilus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Tetrapturus georgii",
+      "aphia_id_in_source": 126953,
+      "accepted_name": "Tetrapturus georgii",
+      "accepted_aphia_id": 126953,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126953",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetrapturus%20georgii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Tetrapturus pfluegeri",
+      "aphia_id_in_source": 126954,
+      "accepted_name": "Tetrapturus pfluegeri",
+      "accepted_aphia_id": 126954,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126954",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetrapturus%20pfluegeri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Triacanthodes anomalus",
+      "aphia_id_in_source": 277024,
+      "accepted_name": "Triacanthodes anomalus",
+      "accepted_aphia_id": 277024,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277024",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triacanthodes%20anomalus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Triacanthodes ethiops",
+      "aphia_id_in_source": 219871,
+      "accepted_name": "Triacanthodes ethiops",
+      "accepted_aphia_id": 219871,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219871",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triacanthodes%20ethiops?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Triacanthodes intermedius",
+      "aphia_id_in_source": 277026,
+      "accepted_name": "Triacanthodes intermedius",
+      "accepted_aphia_id": 277026,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277026",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triacanthodes%20intermedius?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Trichopsetta caribbaea",
+      "aphia_id_in_source": 275924,
+      "accepted_name": "Trichopsetta caribbaea",
+      "accepted_aphia_id": 275924,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275924",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichopsetta%20caribbaea?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Trichopsetta melasma",
+      "aphia_id_in_source": 275925,
+      "accepted_name": "Trichopsetta melasma",
+      "accepted_aphia_id": 275925,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichopsetta%20melasma?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Trichopsetta orbisulcus",
+      "aphia_id_in_source": 159215,
+      "accepted_name": "Trichopsetta orbisulcus",
+      "accepted_aphia_id": 159215,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159215",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichopsetta%20orbisulcus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1101",
+      "name_in_source": "Trichopsetta ventralis",
+      "aphia_id_in_source": 159217,
+      "accepted_name": "Trichopsetta ventralis",
+      "accepted_aphia_id": 159217,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159217",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichopsetta%20ventralis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Trinectes inscriptus",
+      "aphia_id_in_source": 276000,
+      "accepted_name": "Trinectes inscriptus",
+      "accepted_aphia_id": 276000,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trinectes%20inscriptus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Trinectes maculatus",
+      "aphia_id_in_source": 159271,
+      "accepted_name": "Trinectes maculatus",
+      "accepted_aphia_id": 159271,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159271",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trinectes%20maculatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Trinectes microphthalmus",
+      "aphia_id_in_source": 276001,
+      "accepted_name": "Trinectes microphthalmus",
+      "accepted_aphia_id": 276001,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276001",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trinectes%20microphthalmus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Trinectes paulistanus",
+      "aphia_id_in_source": 276003,
+      "accepted_name": "Trinectes paulistanus",
+      "accepted_aphia_id": 276003,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276003",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trinectes%20paulistanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-403",
+      "name_in_source": "Tydemania navigatoris",
+      "aphia_id_in_source": 221469,
+      "accepted_name": "Tydemania navigatoris",
+      "accepted_aphia_id": 221469,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221469",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tydemania%20navigatoris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-405",
+      "name_in_source": "Xenobalistes tumidipectoris",
+      "aphia_id_in_source": 277539,
+      "accepted_name": "Xenobalistes tumidipectoris",
+      "accepted_aphia_id": 277539,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277539",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xenobalistes%20tumidipectoris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Xiphias gladius",
+      "aphia_id_in_source": 127094,
+      "accepted_name": "Xiphias gladius",
+      "accepted_aphia_id": 127094,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127094",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xiphias%20gladius?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1096",
+      "name_in_source": "Tetrapturus albidus",
+      "aphia_id_in_source": 126951,
+      "accepted_name": "Kajikia albida",
+      "accepted_aphia_id": 712906,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712906",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetrapturus%20albidus?like=false&marine_only=true",
+      "concept_warning": "WoRMS status superseded combination; crosswalk is nomenclatural only, not reidentification of historical white marlin (may include T. georgii)."
+    }
+  ],
+  "unresolved_name_notes": [
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Alutera heudelotii",
+      "reason": "Historical spelling; exact WoRMS name not found. Aluterus heudelotii candidate, verify explicit synonym or source orthography; no automatic remapping."
+    },
+    {
+      "report": "KEY-204",
+      "name_in_source": "Dactyloptera orientalis",
+      "reason": "Historical source spelling; exact WoRMS name not found. Dactyloptena orientalis candidate, verify source combination; no automatic remapping."
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus gracilis",
+      "reason": "CAS recognizes species, WoRMS exact record unavailable; preserve modern diagnosis and authority difference."
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus aff. aurifrons",
+      "reason": "Explicit provisional affinity, not a verified binomial identification; abstain at species."
+    },
+    {
+      "report": "KEY-1103",
+      "name_in_source": "Achirus inscriptus",
+      "reason": "Historical spelling not returned by exact WoRMS search; source historical evidence remains segregated."
     }
   ]
 }
