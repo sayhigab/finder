@@ -6,7 +6,7 @@
 
 - Relatório individual em `reports/KEY-ID.pt-BR.md`: perfis por espécie, combinação de caracteres, confrontação com congêneres, quantitativos e condições, método de observação, referência exata; a crítica fica em seção secundária. Uma espécie não estudada fica explicitamente pendente.
 - Dados em `knowledge/<source-id>.jsonl` (um fato por linha, não um registro falso de imagem). Cada item tem identidade, caráter normalizado, valor, unidade, modalidade observacional, escopo empírico e fonte por observação. Uma chave pode remeter a fontes complementares com licenças claras. Não duplicar a mesma evidência nem contar uma revisão complementar como leitura do original.
-- Síntese em [README.pt-BR.md](README.pt-BR.md): diferenciar chaves lidas, perfis disponíveis, escopo dos perfis, pendências e validação. Dados/fatos de fontes abertas têm licença e atribuição próprias; não são automaticamente MIT. Não redistribuir chaves restritas, suas ilustrações ou compilações protegidas. 
+- Síntese em [README.pt-BR.md](README.pt-BR.md): diferenciar chaves lidas, perfis disponíveis, escopo dos perfis, pendências e validação. Dados/fatos de fontes abertas têm licença e atribuição próprias; não são automaticamente MIT. Não redistribuir chaves restritas, suas ilustrações ou compilações protegidas.
 
 ## Formato v1.0 (JSON Lines UTF-8)
 
@@ -22,6 +22,8 @@
 | evidence_kind | observed_sample, descriptive_observation, published_diagnostic, cited_sample (amostra de outra fonte relatada pela publicação), institutional_secondary (descrição institucional compilada). Intervalo amostral não equivale a limite universal. |
 | source | DOI ou identificador quando disponível, URL, página/tabela/diagnóstico, licença, atribuição quando exigida. |
 | status | literature_not_model_validated até revisão biológica e validação própria. |
+
+Fatos de conceitos taxonômicos antigos que incluem espécies hoje separadas ficam em `historical/`, **fora de knowledge/** e excluídos de inferência moderna por padrão. Não juntar por binômio antigo; o contexto e a versão de circunscrição são parte da identidade. `taxonomy-identities.json` mapeia nome conforme fonte a identidade de autoridade, ID, rank e parent ID verificados; nunca reidentifica vouchers antigos. Classificações de autoridades divergentes permanecem separadas.
 
 Não preencher características desconhecidas com zero, falso ou média; ausência de registro não é ausência do caráter. A camada de observações tem estados separados: observado, ausência confirmada por exame, não observável, indeterminado. Os perfis são referências científicas, não exemplos de treinamento independentes. Faixas em porcentagem SL/HL exigem que o denominador e os marcos sejam anotados corretamente; escalas em uma imagem oblíqua podem ser enviesadas. Para dados de uma mesma espécie em estudos diferentes, preservar conjuntos e contexto, sem fundir intervalos cegamente. Não inferir combinação conjunta que nunca foi observada por indivíduo a partir de marginais da tabela. Para consulta de agente, carregar perfis do grupo candidato e suas fontes, entregar hipótese e evidência faltante; não alucinar característica ou identificação definitiva.
 
