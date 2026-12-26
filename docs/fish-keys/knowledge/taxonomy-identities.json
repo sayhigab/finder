@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1294 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1319 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10095,6 +10095,221 @@
       "rank": "species",
       "name": "Saccopharynx harrisoni",
       "parent_id": 126138
+    },
+    "10308": {
+      "rank": "order",
+      "name": "Aulopiformes",
+      "parent_id": 293496
+    },
+    "1848722": {
+      "rank": "suborder",
+      "name": "Alepisauroidei",
+      "parent_id": 10308
+    },
+    "125444": {
+      "rank": "family",
+      "name": "Ipnopidae",
+      "parent_id": 1848722
+    },
+    "125669": {
+      "rank": "genus",
+      "name": "Bathypterois",
+      "parent_id": 125444
+    },
+    "126345": {
+      "rank": "species",
+      "name": "Bathypterois phenax",
+      "parent_id": 125669
+    },
+    "126343": {
+      "rank": "species",
+      "name": "Bathypterois grallator",
+      "parent_id": 125669
+    },
+    "126344": {
+      "rank": "species",
+      "name": "Bathypterois longipes",
+      "parent_id": 125669
+    },
+    "125668": {
+      "rank": "genus",
+      "name": "Bathymicrops",
+      "parent_id": 125444
+    },
+    "126341": {
+      "rank": "species",
+      "name": "Bathymicrops regis",
+      "parent_id": 125668
+    },
+    "272070": {
+      "rank": "species",
+      "name": "Bathypterois bigelowi",
+      "parent_id": 125669
+    },
+    "125445": {
+      "rank": "family",
+      "name": "Notosudidae",
+      "parent_id": 1848722
+    },
+    "125671": {
+      "rank": "genus",
+      "name": "Ahliesaurus",
+      "parent_id": 125445
+    },
+    "126347": {
+      "rank": "species",
+      "name": "Ahliesaurus berryi",
+      "parent_id": 125671
+    },
+    "158862": {
+      "rank": "species",
+      "name": "Bathypterois quadrifilis",
+      "parent_id": 125669
+    },
+    "158865": {
+      "rank": "genus",
+      "name": "Ipnops",
+      "parent_id": 125444
+    },
+    "158866": {
+      "rank": "species",
+      "name": "Ipnops murrayi",
+      "parent_id": 158865
+    },
+    "125442": {
+      "rank": "family",
+      "name": "Chlorophthalmidae",
+      "parent_id": 1848722
+    },
+    "158867": {
+      "rank": "genus",
+      "name": "Parasudis",
+      "parent_id": 125442
+    },
+    "158868": {
+      "rank": "species",
+      "name": "Parasudis truculenta",
+      "parent_id": 158867
+    },
+    "272077": {
+      "rank": "species",
+      "name": "Bathypterois viridensis",
+      "parent_id": 125669
+    },
+    "125448": {
+      "rank": "family",
+      "name": "Scopelarchidae",
+      "parent_id": 1848722
+    },
+    "158754": {
+      "rank": "genus",
+      "name": "Scopelarchoides",
+      "parent_id": 125448
+    },
+    "158755": {
+      "rank": "species",
+      "name": "Scopelarchoides danae",
+      "parent_id": 158754
+    },
+    "125682": {
+      "rank": "genus",
+      "name": "Rosenblattichthys",
+      "parent_id": 125448
+    },
+    "126366": {
+      "rank": "species",
+      "name": "Rosenblattichthys hubbsi",
+      "parent_id": 125682
+    },
+    "125664": {
+      "rank": "genus",
+      "name": "Chlorophthalmus",
+      "parent_id": 125442
+    },
+    "126336": {
+      "rank": "species",
+      "name": "Chlorophthalmus agassizi",
+      "parent_id": 125664
+    },
+    "125670": {
+      "rank": "genus",
+      "name": "Bathytyphlops",
+      "parent_id": 125444
+    },
+    "158864": {
+      "rank": "species",
+      "name": "Bathytyphlops marionae",
+      "parent_id": 125670
+    },
+    "125681": {
+      "rank": "genus",
+      "name": "Benthalbella",
+      "parent_id": 125448
+    },
+    "126365": {
+      "rank": "species",
+      "name": "Benthalbella infans",
+      "parent_id": 125681
+    },
+    "126346": {
+      "rank": "species",
+      "name": "Bathytyphlops sewelli",
+      "parent_id": 125670
+    },
+    "272054": {
+      "rank": "species",
+      "name": "Chlorophthalmus brasiliensis",
+      "parent_id": 125664
+    },
+    "125672": {
+      "rank": "genus",
+      "name": "Scopelosaurus",
+      "parent_id": 125445
+    },
+    "126348": {
+      "rank": "species",
+      "name": "Scopelosaurus argenteus",
+      "parent_id": 125672
+    },
+    "125683": {
+      "rank": "genus",
+      "name": "Scopelarchus",
+      "parent_id": 125448
+    },
+    "126367": {
+      "rank": "species",
+      "name": "Scopelarchus analis",
+      "parent_id": 125683
+    },
+    "126349": {
+      "rank": "species",
+      "name": "Scopelosaurus lepidus",
+      "parent_id": 125672
+    },
+    "126368": {
+      "rank": "species",
+      "name": "Scopelarchus michaelsarsi",
+      "parent_id": 125683
+    },
+    "275616": {
+      "rank": "species",
+      "name": "Scopelarchoides kreffti",
+      "parent_id": 158754
+    },
+    "217724": {
+      "rank": "species",
+      "name": "Scopelarchus guentheri",
+      "parent_id": 125683
+    },
+    "158869": {
+      "rank": "species",
+      "name": "Scopelosaurus mauli",
+      "parent_id": 125672
+    },
+    "126350": {
+      "rank": "species",
+      "name": "Scopelosaurus smithii",
+      "parent_id": 125672
     }
   },
   "species_mappings": [
@@ -24686,6 +24901,286 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127172",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois phenax",
+      "aphia_id_in_source": 126345,
+      "accepted_name": "Bathypterois phenax",
+      "accepted_aphia_id": 126345,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126345",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois grallator",
+      "aphia_id_in_source": 126343,
+      "accepted_name": "Bathypterois grallator",
+      "accepted_aphia_id": 126343,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126343",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois longipes",
+      "aphia_id_in_source": 126344,
+      "accepted_name": "Bathypterois longipes",
+      "accepted_aphia_id": 126344,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126344",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathymicrops regis",
+      "aphia_id_in_source": 126341,
+      "accepted_name": "Bathymicrops regis",
+      "accepted_aphia_id": 126341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois bigelowi",
+      "aphia_id_in_source": 272070,
+      "accepted_name": "Bathypterois bigelowi",
+      "accepted_aphia_id": 272070,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272070",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-936",
+      "name_in_source": "Ahliesaurus berryi",
+      "aphia_id_in_source": 126347,
+      "accepted_name": "Ahliesaurus berryi",
+      "accepted_aphia_id": 126347,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126347",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois quadrifilis",
+      "aphia_id_in_source": 158862,
+      "accepted_name": "Bathypterois quadrifilis",
+      "accepted_aphia_id": 158862,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158862",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Ahliesaurus+berryi&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathymicrops+regis&scientificnames%5B%5D=Bathypterois+bigelowi&scientificnames%5B%5D=Bathypterois+grallator&scientificnames%5B%5D=Bathypterois+longipes&scientificnames%5B%5D=Bathypterois+phenax&scientificnames%5B%5D=Bathypterois+quadrifilis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Ipnops murrayi",
+      "aphia_id_in_source": 158866,
+      "accepted_name": "Ipnops murrayi",
+      "accepted_aphia_id": 158866,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158866",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Ipnops+murrayi&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parasudis+truculenta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rosenblattichthys+hubbsi&scientificnames%5B%5D=Scopelarchoides+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-933",
+      "name_in_source": "Parasudis truculenta",
+      "aphia_id_in_source": 158868,
+      "accepted_name": "Parasudis truculenta",
+      "accepted_aphia_id": 158868,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158868",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Ipnops+murrayi&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parasudis+truculenta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rosenblattichthys+hubbsi&scientificnames%5B%5D=Scopelarchoides+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathypterois viridensis",
+      "aphia_id_in_source": 272077,
+      "accepted_name": "Bathypterois viridensis",
+      "accepted_aphia_id": 272077,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272077",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Benthosaurus grallator",
+      "aphia_id_in_source": 316627,
+      "accepted_name": "Bathypterois grallator",
+      "accepted_aphia_id": 126343,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126343",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Scopelarchoides danae",
+      "aphia_id_in_source": 158755,
+      "accepted_name": "Scopelarchoides danae",
+      "accepted_aphia_id": 158755,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158755",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Ipnops+murrayi&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parasudis+truculenta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rosenblattichthys+hubbsi&scientificnames%5B%5D=Scopelarchoides+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Rosenblattichthys hubbsi",
+      "aphia_id_in_source": 126366,
+      "accepted_name": "Rosenblattichthys hubbsi",
+      "accepted_aphia_id": 126366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Ipnops+murrayi&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parasudis+truculenta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rosenblattichthys+hubbsi&scientificnames%5B%5D=Scopelarchoides+danae&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-933",
+      "name_in_source": "Chlorophthalmus agassizi",
+      "aphia_id_in_source": 126336,
+      "accepted_name": "Chlorophthalmus agassizi",
+      "accepted_aphia_id": 126336,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126336",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-933",
+      "name_in_source": "Chlorophthalmus truculentus",
+      "aphia_id_in_source": 299934,
+      "accepted_name": "Parasudis truculenta",
+      "accepted_aphia_id": 158868,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158868",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathytyphlops marionae",
+      "aphia_id_in_source": 158864,
+      "accepted_name": "Bathytyphlops marionae",
+      "accepted_aphia_id": 158864,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Benthalbella infans",
+      "aphia_id_in_source": 126365,
+      "accepted_name": "Benthalbella infans",
+      "accepted_aphia_id": 126365,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-934",
+      "name_in_source": "Bathytyphlops sewelli",
+      "aphia_id_in_source": 126346,
+      "accepted_name": "Bathytyphlops sewelli",
+      "accepted_aphia_id": 126346,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126346",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-933",
+      "name_in_source": "Chlorophthalmus brasiliensis",
+      "aphia_id_in_source": 272054,
+      "accepted_name": "Chlorophthalmus brasiliensis",
+      "accepted_aphia_id": 272054,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272054",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-933",
+      "name_in_source": "Chlorophthalmus agassizii",
+      "aphia_id_in_source": 400342,
+      "accepted_name": "Chlorophthalmus agassizi",
+      "accepted_aphia_id": 126336,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126336",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+viridensis&scientificnames%5B%5D=Bathytyphlops+marionae&scientificnames%5B%5D=Bathytyphlops+sewelli&scientificnames%5B%5D=Benthalbella+infans&scientificnames%5B%5D=Benthosaurus+grallator&scientificnames%5B%5D=Chlorophthalmus+agassizi&scientificnames%5B%5D=Chlorophthalmus+agassizii&scientificnames%5B%5D=Chlorophthalmus+brasiliensis&scientificnames%5B%5D=Chlorophthalmus+truculentus&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-936",
+      "name_in_source": "Scopelosaurus argenteus",
+      "aphia_id_in_source": 126348,
+      "accepted_name": "Scopelosaurus argenteus",
+      "accepted_aphia_id": 126348,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126348",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Scopelarchus analis",
+      "aphia_id_in_source": 126367,
+      "accepted_name": "Scopelarchus analis",
+      "accepted_aphia_id": 126367,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-936",
+      "name_in_source": "Scopelosaurus lepidus",
+      "aphia_id_in_source": 126349,
+      "accepted_name": "Scopelosaurus lepidus",
+      "accepted_aphia_id": 126349,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126349",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Scopelarchus michaelsarsi",
+      "aphia_id_in_source": 126368,
+      "accepted_name": "Scopelarchus michaelsarsi",
+      "accepted_aphia_id": 126368,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Scopelarchoides kreffti",
+      "aphia_id_in_source": 275616,
+      "accepted_name": "Scopelarchoides kreffti",
+      "accepted_aphia_id": 275616,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275616",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-935",
+      "name_in_source": "Scopelarchus guentheri",
+      "aphia_id_in_source": 217724,
+      "accepted_name": "Scopelarchus guentheri",
+      "accepted_aphia_id": 217724,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217724",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-936",
+      "name_in_source": "Scopelosaurus mauli",
+      "aphia_id_in_source": 158869,
+      "accepted_name": "Scopelosaurus mauli",
+      "accepted_aphia_id": 158869,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158869",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-936",
+      "name_in_source": "Scopelosaurus smithii",
+      "aphia_id_in_source": 126350,
+      "accepted_name": "Scopelosaurus smithii",
+      "accepted_aphia_id": 126350,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126350",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
