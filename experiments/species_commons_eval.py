@@ -23,7 +23,7 @@ PINS={**OREGON_PINS,
       "SPECIES_ENGINE_EXPANSION_FULL_HEAD.json":"96058c1a2df34561803c91dee4ad9151f510f74e593b69a8a8ff431dcfe6e338"}
 VISIBLE="visible_label_concordant_single_animal"
 DECISIONS={VISIBLE,"unclear_or_obscured","multiple_animals","possible_label_mismatch",
-           "person_or_privacy_concern","non_photo","unavailable"}
+           "person_or_privacy_concern","non_photo","non_live_or_specimen","unavailable"}
 CONTEXTS={"wild","captive","unknown"}
 
 
