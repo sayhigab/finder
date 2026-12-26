@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (85 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (118 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -705,6 +705,261 @@
       "rank": "species",
       "name": "Strongylura forsythia",
       "parent_id": 159253
+    },
+    "1849266": {
+      "rank": "suborder",
+      "name": "Tetraodontoidei",
+      "parent_id": 10332
+    },
+    "125608": {
+      "rank": "family",
+      "name": "Diodontidae",
+      "parent_id": 1849266
+    },
+    "126231": {
+      "rank": "genus",
+      "name": "Diodon",
+      "parent_id": 125608
+    },
+    "127401": {
+      "rank": "species",
+      "name": "Diodon eydouxii",
+      "parent_id": 126231
+    },
+    "127402": {
+      "rank": "species",
+      "name": "Diodon holocanthus",
+      "parent_id": 126231
+    },
+    "127403": {
+      "rank": "species",
+      "name": "Diodon hystrix",
+      "parent_id": 126231
+    },
+    "125609": {
+      "rank": "family",
+      "name": "Molidae",
+      "parent_id": 1849266
+    },
+    "126232": {
+      "rank": "genus",
+      "name": "Masturus",
+      "parent_id": 125609
+    },
+    "127404": {
+      "rank": "species",
+      "name": "Masturus lanceolatus",
+      "parent_id": 126232
+    },
+    "126233": {
+      "rank": "genus",
+      "name": "Mola",
+      "parent_id": 125609
+    },
+    "127405": {
+      "rank": "species",
+      "name": "Mola mola",
+      "parent_id": 126233
+    },
+    "126234": {
+      "rank": "genus",
+      "name": "Ranzania",
+      "parent_id": 125609
+    },
+    "127406": {
+      "rank": "species",
+      "name": "Ranzania laevis",
+      "parent_id": 126234
+    },
+    "125610": {
+      "rank": "family",
+      "name": "Monacanthidae",
+      "parent_id": 1849267
+    },
+    "126235": {
+      "rank": "genus",
+      "name": "Aluterus",
+      "parent_id": 125610
+    },
+    "127407": {
+      "rank": "species",
+      "name": "Aluterus monoceros",
+      "parent_id": 126235
+    },
+    "1915899": {
+      "rank": "suborder",
+      "name": "Ostracioidei",
+      "parent_id": 10332
+    },
+    "125611": {
+      "rank": "family",
+      "name": "Ostraciidae",
+      "parent_id": 1915899
+    },
+    "126237": {
+      "rank": "genus",
+      "name": "Acanthostracion",
+      "parent_id": 125611
+    },
+    "158920": {
+      "rank": "species",
+      "name": "Acanthostracion quadricornis",
+      "parent_id": 126237
+    },
+    "158929": {
+      "rank": "genus",
+      "name": "Lactophrys",
+      "parent_id": 125611
+    },
+    "158931": {
+      "rank": "species",
+      "name": "Lactophrys trigonus",
+      "parent_id": 158929
+    },
+    "158932": {
+      "rank": "species",
+      "name": "Lactophrys triqueter",
+      "parent_id": 158929
+    },
+    "126230": {
+      "rank": "genus",
+      "name": "Chilomycterus",
+      "parent_id": 125608
+    },
+    "159488": {
+      "rank": "species",
+      "name": "Chilomycterus schoepfii",
+      "parent_id": 126230
+    },
+    "159489": {
+      "rank": "species",
+      "name": "Aluterus heudelotii",
+      "parent_id": 126235
+    },
+    "159490": {
+      "rank": "species",
+      "name": "Aluterus schoepfii",
+      "parent_id": 126235
+    },
+    "159491": {
+      "rank": "species",
+      "name": "Aluterus scriptus",
+      "parent_id": 126235
+    },
+    "159492": {
+      "rank": "genus",
+      "name": "Cantherhines",
+      "parent_id": 125610
+    },
+    "159493": {
+      "rank": "species",
+      "name": "Cantherhines pullus",
+      "parent_id": 159492
+    },
+    "159496": {
+      "rank": "genus",
+      "name": "Monacanthus",
+      "parent_id": 125610
+    },
+    "159497": {
+      "rank": "species",
+      "name": "Monacanthus ciliatus",
+      "parent_id": 159496
+    },
+    "159499": {
+      "rank": "species",
+      "name": "Monacanthus tuckeri",
+      "parent_id": 159496
+    },
+    "126236": {
+      "rank": "genus",
+      "name": "Stephanolepis",
+      "parent_id": 125610
+    },
+    "159500": {
+      "rank": "species",
+      "name": "Stephanolepis setifer",
+      "parent_id": 126236
+    },
+    "205845": {
+      "rank": "genus",
+      "name": "Atrobucca",
+      "parent_id": 125558
+    },
+    "218637": {
+      "rank": "species",
+      "name": "Atrobucca nibe",
+      "parent_id": 205845
+    },
+    "219964": {
+      "rank": "species",
+      "name": "Chilomycterus reticulatus",
+      "parent_id": 126230
+    },
+    "275239": {
+      "rank": "species",
+      "name": "Chilomycterus antennatus",
+      "parent_id": 126230
+    },
+    "275240": {
+      "rank": "species",
+      "name": "Chilomycterus antillarum",
+      "parent_id": 126230
+    },
+    "275874": {
+      "rank": "species",
+      "name": "Lactophrys bicaudalis",
+      "parent_id": 158929
+    },
+    "276250": {
+      "rank": "species",
+      "name": "Cantherhines macrocerus",
+      "parent_id": 159492
+    },
+    "278537": {
+      "rank": "species",
+      "name": "Atrobucca adusta",
+      "parent_id": 205845
+    },
+    "278541": {
+      "rank": "species",
+      "name": "Atrobucca brevis",
+      "parent_id": 205845
+    },
+    "278542": {
+      "rank": "species",
+      "name": "Atrobucca kyushini",
+      "parent_id": 205845
+    },
+    "293565": {
+      "rank": "species",
+      "name": "Chilomycterus spinosus",
+      "parent_id": 126230
+    },
+    "307126": {
+      "rank": "species",
+      "name": "Stephanolepis hispida",
+      "parent_id": 126236
+    },
+    "1042750": {
+      "rank": "species",
+      "name": "Mola tecta",
+      "parent_id": 126233
+    },
+    "1329867": {
+      "rank": "species",
+      "name": "Mola alexandrini",
+      "parent_id": 126233
+    },
+    "1524912": {
+      "rank": "species",
+      "name": "Chilomycterus mauretanicus",
+      "parent_id": 126230
+    },
+    "1577312": {
+      "rank": "species",
+      "name": "Acanthostracion polygonium",
+      "parent_id": 126237
     }
   },
   "species_mappings": [
@@ -1808,6 +2063,518 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276247",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20mento?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Acanthostracion polygonium",
+      "aphia_id_in_source": 1577312,
+      "accepted_name": "Acanthostracion polygonium",
+      "accepted_aphia_id": 1577312,
+      "authority_in_name_record": "Poey, 1876",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1577312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthostracion%20polygonium?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Acanthostracion polygonius",
+      "aphia_id_in_source": 158919,
+      "accepted_name": "Acanthostracion polygonium",
+      "accepted_aphia_id": 1577312,
+      "authority_in_name_record": "Poey, 1876",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1577312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthostracion%20polygonius?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Acanthostracion quadricornis",
+      "aphia_id_in_source": 158920,
+      "accepted_name": "Acanthostracion quadricornis",
+      "accepted_aphia_id": 158920,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthostracion%20quadricornis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Alutera monoceros",
+      "aphia_id_in_source": 403414,
+      "accepted_name": "Aluterus monoceros",
+      "accepted_aphia_id": 127407,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127407",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alutera%20monoceros?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Alutera schoepfii",
+      "aphia_id_in_source": 316169,
+      "accepted_name": "Aluterus schoepfii",
+      "accepted_aphia_id": 159490,
+      "authority_in_name_record": "(Walbaum, 1792)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alutera%20schoepfii?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Alutera scripta",
+      "aphia_id_in_source": 316170,
+      "accepted_name": "Aluterus scriptus",
+      "accepted_aphia_id": 159491,
+      "authority_in_name_record": "(Osbeck, 1765)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159491",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alutera%20scripta?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Aluterus heudelotii",
+      "aphia_id_in_source": 159489,
+      "accepted_name": "Aluterus heudelotii",
+      "accepted_aphia_id": 159489,
+      "authority_in_name_record": "Hollard, 1855",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159489",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aluterus%20heudelotii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Aluterus monoceros",
+      "aphia_id_in_source": 127407,
+      "accepted_name": "Aluterus monoceros",
+      "accepted_aphia_id": 127407,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127407",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aluterus%20monoceros?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Aluterus schoepfii",
+      "aphia_id_in_source": 159490,
+      "accepted_name": "Aluterus schoepfii",
+      "accepted_aphia_id": 159490,
+      "authority_in_name_record": "(Walbaum, 1792)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aluterus%20schoepfii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Aluterus scriptus",
+      "aphia_id_in_source": 159491,
+      "accepted_name": "Aluterus scriptus",
+      "accepted_aphia_id": 159491,
+      "authority_in_name_record": "(Osbeck, 1765)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159491",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aluterus%20scriptus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1112",
+      "name_in_source": "Atrobucca adusta",
+      "aphia_id_in_source": 278537,
+      "accepted_name": "Atrobucca adusta",
+      "accepted_aphia_id": 278537,
+      "authority_in_name_record": "Sasaki & Kailola, 1988",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278537",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atrobucca%20adusta?like=false&marine_only=true",
+      "scope": "Accepted taxon, structured diagnostic corpus not yet available for this profile."
+    },
+    {
+      "report": "KEY-1112",
+      "name_in_source": "Atrobucca brevis",
+      "aphia_id_in_source": 278541,
+      "accepted_name": "Atrobucca brevis",
+      "accepted_aphia_id": 278541,
+      "authority_in_name_record": "Sasaki & Kailola, 1988",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278541",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atrobucca%20brevis?like=false&marine_only=true",
+      "scope": "Accepted taxon, structured diagnostic corpus not yet available for this profile."
+    },
+    {
+      "report": "KEY-1112",
+      "name_in_source": "Atrobucca kyushini",
+      "aphia_id_in_source": 278542,
+      "accepted_name": "Atrobucca kyushini",
+      "accepted_aphia_id": 278542,
+      "authority_in_name_record": "Sasaki & Kailola, 1988",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278542",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atrobucca%20kyushini?like=false&marine_only=true",
+      "scope": "Accepted taxon, structured diagnostic corpus not yet available for this profile."
+    },
+    {
+      "report": "KEY-1112",
+      "name_in_source": "Atrobucca nibe",
+      "aphia_id_in_source": 218637,
+      "accepted_name": "Atrobucca nibe",
+      "accepted_aphia_id": 218637,
+      "authority_in_name_record": "(Jordan & Thompson, 1911)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atrobucca%20nibe?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Cantherhines macrocerus",
+      "aphia_id_in_source": 276250,
+      "accepted_name": "Cantherhines macrocerus",
+      "accepted_aphia_id": 276250,
+      "authority_in_name_record": "(Hollard, 1853)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276250",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cantherhines%20macrocerus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Cantherhines pullus",
+      "aphia_id_in_source": 159493,
+      "accepted_name": "Cantherhines pullus",
+      "accepted_aphia_id": 159493,
+      "authority_in_name_record": "(Ranzani, 1842)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159493",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cantherhines%20pullus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus antennatus",
+      "aphia_id_in_source": 275239,
+      "accepted_name": "Chilomycterus antennatus",
+      "accepted_aphia_id": 275239,
+      "authority_in_name_record": "(Cuvier, 1816)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275239",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20antennatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus antillarum",
+      "aphia_id_in_source": 275240,
+      "accepted_name": "Chilomycterus antillarum",
+      "accepted_aphia_id": 275240,
+      "authority_in_name_record": "Jordan & Rutter, 1897",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275240",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20antillarum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus mauretanicus",
+      "aphia_id_in_source": 1524912,
+      "accepted_name": "Chilomycterus mauretanicus",
+      "accepted_aphia_id": 1524912,
+      "authority_in_name_record": "(Le Danois, 1954)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524912",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20mauretanicus?like=false&marine_only=true",
+      "scope": "Accepted taxon, structured diagnostic corpus not yet available for this profile."
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus reticulatus",
+      "aphia_id_in_source": 219964,
+      "accepted_name": "Chilomycterus reticulatus",
+      "accepted_aphia_id": 219964,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219964",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20reticulatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus schoepfii",
+      "aphia_id_in_source": 159488,
+      "accepted_name": "Chilomycterus schoepfii",
+      "accepted_aphia_id": 159488,
+      "authority_in_name_record": "(Walbaum, 1792)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159488",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20schoepfii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus spinosus",
+      "aphia_id_in_source": 293565,
+      "accepted_name": "Chilomycterus spinosus",
+      "accepted_aphia_id": 293565,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293565",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20spinosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Chilomycterus spinosus spinosus",
+      "aphia_id_in_source": 275242,
+      "accepted_name": "Chilomycterus spinosus",
+      "accepted_aphia_id": 293565,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293565",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chilomycterus%20spinosus%20spinosus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Diodon eydouxii",
+      "aphia_id_in_source": 127401,
+      "accepted_name": "Diodon eydouxii",
+      "accepted_aphia_id": 127401,
+      "authority_in_name_record": "Brisout de Barneville, 1846",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127401",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Diodon%20eydouxii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Diodon holocanthus",
+      "aphia_id_in_source": 127402,
+      "accepted_name": "Diodon holocanthus",
+      "accepted_aphia_id": 127402,
+      "authority_in_name_record": "Linnaeus, 1758",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Diodon%20holocanthus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1110",
+      "name_in_source": "Diodon hystrix",
+      "aphia_id_in_source": 127403,
+      "accepted_name": "Diodon hystrix",
+      "accepted_aphia_id": 127403,
+      "authority_in_name_record": "Linnaeus, 1758",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127403",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Diodon%20hystrix?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Lactophrys bicaudalis",
+      "aphia_id_in_source": 275874,
+      "accepted_name": "Lactophrys bicaudalis",
+      "accepted_aphia_id": 275874,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275874",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lactophrys%20bicaudalis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Lactophrys trigonus",
+      "aphia_id_in_source": 158931,
+      "accepted_name": "Lactophrys trigonus",
+      "accepted_aphia_id": 158931,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lactophrys%20trigonus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Lactophrys triqueter",
+      "aphia_id_in_source": 158932,
+      "accepted_name": "Lactophrys triqueter",
+      "accepted_aphia_id": 158932,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158932",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lactophrys%20triqueter?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Masturus lanceolatus",
+      "aphia_id_in_source": 127404,
+      "accepted_name": "Masturus lanceolatus",
+      "accepted_aphia_id": 127404,
+      "authority_in_name_record": "(Liénard, 1840)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127404",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Masturus%20lanceolatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Mola alexandrini",
+      "aphia_id_in_source": 1329867,
+      "accepted_name": "Mola alexandrini",
+      "accepted_aphia_id": 1329867,
+      "authority_in_name_record": "(Ranzani, 1839)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1329867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mola%20alexandrini?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Mola mola",
+      "aphia_id_in_source": 127405,
+      "accepted_name": "Mola mola",
+      "accepted_aphia_id": 127405,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127405",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mola%20mola?like=false&marine_only=true",
+      "scope": "Contemporary accepted nominal ID only; pre-revision 2003 Mola mola concept in historical/ cannot be merged by name."
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Mola ramsayi",
+      "aphia_id_in_source": 219976,
+      "accepted_name": "Mola alexandrini",
+      "accepted_aphia_id": 1329867,
+      "authority_in_name_record": "(Giglioli, 1883)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1329867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mola%20ramsayi?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Mola tecta",
+      "aphia_id_in_source": 1042750,
+      "accepted_name": "Mola tecta",
+      "accepted_aphia_id": 1042750,
+      "authority_in_name_record": "Nyegaard, Sawai, Gemmell, Gillum, Loneragan, Yamanoue & Stewart, 2017",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042750",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mola%20tecta?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Monacanthus ciliatus",
+      "aphia_id_in_source": 159497,
+      "accepted_name": "Monacanthus ciliatus",
+      "accepted_aphia_id": 159497,
+      "authority_in_name_record": "(Mitchill, 1818)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159497",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monacanthus%20ciliatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Monacanthus macrocerus",
+      "aphia_id_in_source": 309344,
+      "accepted_name": "Cantherhines macrocerus",
+      "accepted_aphia_id": 276250,
+      "authority_in_name_record": "Hollard, 1853",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276250",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monacanthus%20macrocerus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Monacanthus pullus",
+      "aphia_id_in_source": 309366,
+      "accepted_name": "Cantherhines pullus",
+      "accepted_aphia_id": 159493,
+      "authority_in_name_record": "Ranzani, 1842",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159493",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monacanthus%20pullus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Monacanthus tuckeri",
+      "aphia_id_in_source": 159499,
+      "accepted_name": "Monacanthus tuckeri",
+      "accepted_aphia_id": 159499,
+      "authority_in_name_record": "Bean, 1906",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159499",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Monacanthus%20tuckeri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1111",
+      "name_in_source": "Ranzania laevis",
+      "aphia_id_in_source": 127406,
+      "accepted_name": "Ranzania laevis",
+      "accepted_aphia_id": 127406,
+      "authority_in_name_record": "(Pennant, 1776)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127406",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ranzania%20laevis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Rhinesomus bicaudalis",
+      "aphia_id_in_source": 320985,
+      "accepted_name": "Lactophrys bicaudalis",
+      "accepted_aphia_id": 275874,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275874",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinesomus%20bicaudalis?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1108",
+      "name_in_source": "Rhinesomus triqueter",
+      "aphia_id_in_source": 320988,
+      "accepted_name": "Lactophrys triqueter",
+      "accepted_aphia_id": 158932,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158932",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinesomus%20triqueter?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1112",
+      "name_in_source": "Sciaena nibe",
+      "aphia_id_in_source": 304360,
+      "accepted_name": "Atrobucca nibe",
+      "accepted_aphia_id": 218637,
+      "authority_in_name_record": "Jordan & Thompson, 1911",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sciaena%20nibe?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Stephanolepis hispida",
+      "aphia_id_in_source": 307126,
+      "accepted_name": "Stephanolepis hispida",
+      "accepted_aphia_id": 307126,
+      "authority_in_name_record": "(Linnaeus, 1766)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/307126",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stephanolepis%20hispida?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Stephanolepis hispidus",
+      "aphia_id_in_source": 127409,
+      "accepted_name": "Stephanolepis hispida",
+      "accepted_aphia_id": 307126,
+      "authority_in_name_record": "(Linnaeus, 1766)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/307126",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stephanolepis%20hispidus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; never reidentify vouchers or merge traits of old circumscription."
+    },
+    {
+      "report": "KEY-1107",
+      "name_in_source": "Stephanolepis setifer",
+      "aphia_id_in_source": 159500,
+      "accepted_name": "Stephanolepis setifer",
+      "accepted_aphia_id": 159500,
+      "authority_in_name_record": "(Bennett, 1831)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159500",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stephanolepis%20setifer?like=false&marine_only=true"
     }
   ]
 }
