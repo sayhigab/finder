@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1284 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1294 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10035,6 +10035,66 @@
       "rank": "species",
       "name": "Nansenia pelagica",
       "parent_id": 125893
+    },
+    "268991": {
+      "rank": "genus",
+      "name": "Diplobatis",
+      "parent_id": 148816
+    },
+    "280549": {
+      "rank": "species",
+      "name": "Diplobatis colombiensis",
+      "parent_id": 268991
+    },
+    "280550": {
+      "rank": "species",
+      "name": "Diplobatis guamachensis",
+      "parent_id": 268991
+    },
+    "1043607": {
+      "rank": "species",
+      "name": "Pseudobatos percellens",
+      "parent_id": 1043464
+    },
+    "399668": {
+      "rank": "species",
+      "name": "Diplobatis picta",
+      "parent_id": 268991
+    },
+    "158590": {
+      "rank": "species",
+      "name": "Hoplunnis similis",
+      "parent_id": 158589
+    },
+    "275445": {
+      "rank": "species",
+      "name": "Hoplunnis megista",
+      "parent_id": 158589
+    },
+    "127176": {
+      "rank": "species",
+      "name": "Saccopharynx thalassa",
+      "parent_id": 126138
+    },
+    "271913": {
+      "rank": "species",
+      "name": "Nettastoma syntresis",
+      "parent_id": 125641
+    },
+    "826639": {
+      "rank": "genus",
+      "name": "Torpedo",
+      "parent_id": 105718
+    },
+    "271678": {
+      "rank": "species",
+      "name": "Torpedo andersoni",
+      "parent_id": 826639
+    },
+    "127172": {
+      "rank": "species",
+      "name": "Saccopharynx harrisoni",
+      "parent_id": 126138
     }
   },
   "species_mappings": [
@@ -24456,6 +24516,176 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272931",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepisosteus+oculatus&scientificnames%5B%5D=Lepisosteus+osseus&scientificnames%5B%5D=Lepisosteus+platyrhincus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Microstoma+microstoma&scientificnames%5B%5D=Monacoa+grimaldii&scientificnames%5B%5D=Nansenia+longicauda&scientificnames%5B%5D=Nansenia+megalopa&scientificnames%5B%5D=Nansenia+pelagica&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Rhinobatos horkelii",
+      "aphia_id_in_source": 271597,
+      "accepted_name": "Pseudobatos horkelii",
+      "accepted_aphia_id": 1043490,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Rhinobatos lentiginosus",
+      "aphia_id_in_source": 157864,
+      "accepted_name": "Pseudobatos lentiginosus",
+      "accepted_aphia_id": 1043479,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043479",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-884",
+      "name_in_source": "Diplobatis colombiensis",
+      "aphia_id_in_source": 280549,
+      "accepted_name": "Diplobatis colombiensis",
+      "accepted_aphia_id": 280549,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280549",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diplobatis+colombiensis&scientificnames%5B%5D=Diplobatis+guamachensis&scientificnames%5B%5D=Diplobatis+pictus&scientificnames%5B%5D=Hoplunnis+megista&scientificnames%5B%5D=Hoplunnis+similis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-884",
+      "name_in_source": "Diplobatis guamachensis",
+      "aphia_id_in_source": 280550,
+      "accepted_name": "Diplobatis guamachensis",
+      "accepted_aphia_id": 280550,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280550",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diplobatis+colombiensis&scientificnames%5B%5D=Diplobatis+guamachensis&scientificnames%5B%5D=Diplobatis+pictus&scientificnames%5B%5D=Hoplunnis+megista&scientificnames%5B%5D=Hoplunnis+similis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Rhinobatos percellens",
+      "aphia_id_in_source": 271605,
+      "accepted_name": "Pseudobatos percellens",
+      "accepted_aphia_id": 1043607,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043607",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-883",
+      "name_in_source": "Tetronarce nobiliana",
+      "aphia_id_in_source": 321911,
+      "accepted_name": "Tetronarce nobiliana",
+      "accepted_aphia_id": 321911,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/321911",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-884",
+      "name_in_source": "Diplobatis pictus",
+      "aphia_id_in_source": 280552,
+      "accepted_name": "Diplobatis picta",
+      "accepted_aphia_id": 399668,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/399668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diplobatis+colombiensis&scientificnames%5B%5D=Diplobatis+guamachensis&scientificnames%5B%5D=Diplobatis+pictus&scientificnames%5B%5D=Hoplunnis+megista&scientificnames%5B%5D=Hoplunnis+similis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-923",
+      "name_in_source": "Melanolagus bericoides",
+      "aphia_id_in_source": 126721,
+      "accepted_name": "Melanolagus bericoides",
+      "accepted_aphia_id": 126721,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Melanolagus+bericoides&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nettastoma+syntresis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pseudobatos+horkelii&scientificnames%5B%5D=Pseudobatos+lentiginosus&scientificnames%5B%5D=Pseudobatos+percellens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-911",
+      "name_in_source": "Hoplunnis similis",
+      "aphia_id_in_source": 158590,
+      "accepted_name": "Hoplunnis similis",
+      "accepted_aphia_id": 158590,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158590",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diplobatis+colombiensis&scientificnames%5B%5D=Diplobatis+guamachensis&scientificnames%5B%5D=Diplobatis+pictus&scientificnames%5B%5D=Hoplunnis+megista&scientificnames%5B%5D=Hoplunnis+similis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Pseudobatos horkelii",
+      "aphia_id_in_source": 1043490,
+      "accepted_name": "Pseudobatos horkelii",
+      "accepted_aphia_id": 1043490,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Melanolagus+bericoides&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nettastoma+syntresis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pseudobatos+horkelii&scientificnames%5B%5D=Pseudobatos+lentiginosus&scientificnames%5B%5D=Pseudobatos+percellens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Pseudobatos lentiginosus",
+      "aphia_id_in_source": 1043479,
+      "accepted_name": "Pseudobatos lentiginosus",
+      "accepted_aphia_id": 1043479,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043479",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Melanolagus+bericoides&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nettastoma+syntresis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pseudobatos+horkelii&scientificnames%5B%5D=Pseudobatos+lentiginosus&scientificnames%5B%5D=Pseudobatos+percellens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-886",
+      "name_in_source": "Pseudobatos percellens",
+      "aphia_id_in_source": 1043607,
+      "accepted_name": "Pseudobatos percellens",
+      "accepted_aphia_id": 1043607,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043607",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Melanolagus+bericoides&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nettastoma+syntresis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pseudobatos+horkelii&scientificnames%5B%5D=Pseudobatos+lentiginosus&scientificnames%5B%5D=Pseudobatos+percellens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-911",
+      "name_in_source": "Hoplunnis megista",
+      "aphia_id_in_source": 275445,
+      "accepted_name": "Hoplunnis megista",
+      "accepted_aphia_id": 275445,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275445",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Diplobatis+colombiensis&scientificnames%5B%5D=Diplobatis+guamachensis&scientificnames%5B%5D=Diplobatis+pictus&scientificnames%5B%5D=Hoplunnis+megista&scientificnames%5B%5D=Hoplunnis+similis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-913",
+      "name_in_source": "Saccopharynx thalassa",
+      "aphia_id_in_source": 127176,
+      "accepted_name": "Saccopharynx thalassa",
+      "accepted_aphia_id": 127176,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127176",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-911",
+      "name_in_source": "Nettastoma syntresis",
+      "aphia_id_in_source": 271913,
+      "accepted_name": "Nettastoma syntresis",
+      "accepted_aphia_id": 271913,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271913",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Melanolagus+bericoides&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nettastoma+syntresis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Pseudobatos+horkelii&scientificnames%5B%5D=Pseudobatos+lentiginosus&scientificnames%5B%5D=Pseudobatos+percellens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-883",
+      "name_in_source": "Torpedo andersoni",
+      "aphia_id_in_source": 271678,
+      "accepted_name": "Torpedo andersoni",
+      "accepted_aphia_id": 271678,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271678",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-913",
+      "name_in_source": "Saccopharynx harrisoni",
+      "aphia_id_in_source": 127172,
+      "accepted_name": "Saccopharynx harrisoni",
+      "accepted_aphia_id": 127172,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127172",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinobatos+horkelii&scientificnames%5B%5D=Rhinobatos+lentiginosus&scientificnames%5B%5D=Rhinobatos+percellens&scientificnames%5B%5D=Saccopharynx+harrisoni&scientificnames%5B%5D=Saccopharynx+thalassa&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Tetronarce+nobiliana&scientificnames%5B%5D=Torpedo+andersoni&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
