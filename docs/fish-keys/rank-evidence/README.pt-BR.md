@@ -11,4 +11,6 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 - [KEY-414 Tetraodontidae](KEY-414-GENERA.jsonl): 29 fatos de 9 rótulos, escopos e limitações em [relatório](../reports/KEY-414.pt-BR.md).
 - [KEY-970 Poeciliidae](KEY-970-GENERA.jsonl): 37 fatos de 6 rótulos, escopos e limitações em [relatório](../reports/KEY-970.pt-BR.md).
 
-Total acumulado 331 fatos em 61 rótulos genéricos distintos, 9 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-1075 Pomacentridae](KEY-1075-GENERA.jsonl): 49 fatos em quatro gêneros, circunscrições históricas e modernas no [relatório](../reports/KEY-1075.pt-BR.md).
+
+Total acumulado 380 fatos em 65 rótulos genéricos distintos, 10 arquivos. Não ingressam no total binomial nem na inferência automática.
