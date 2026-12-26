@@ -63,3 +63,11 @@ Sources: [Commons reuse guidance](https://commons.wikimedia.org/wiki/Commons:Reu
 [Categorymembers API](https://www.mediawiki.org/wiki/API:Categorymembers),
 [Imageinfo API](https://www.mediawiki.org/wiki/API:Imageinfo).
 Frozen V1/V2 artifacts are those in the expansion/independent Oregon reports.
+
+Metadata-only clarification before media: the large P. lotor direct category
+is restricted to explicitly binomial-labeled own-work files (in description).
+This makes its negative cohort auditable without using loosely labeled photos.
+Use valid canonical Creative Commons license URLs and retain attribution.
+Review candidates conservatively using metadata, with explicit eligible
+allow-list; unreviewed or ambiguous entries remain excluded. Source groups
+are transitive across creator and documented common project/venue.
