@@ -68,8 +68,10 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 
 - [KEY-906](KEY-906-RANKS.jsonl): 13 fatos em 2 rótulos de rank subfamily, sem inferência descendente. [Escopo](../reports/KEY-906.pt-BR.md).
 
-Total acumulado 1452 fatos em 174 rótulos de ranks superiores distintos, 38 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-917](KEY-917-GENERA.jsonl): 7 fatos em 2 rótulos de rank genus, sem inferência descendente. [Escopo](../reports/KEY-917.pt-BR.md).
+
+Total acumulado 1459 fatos em 176 rótulos de ranks superiores distintos, 39 arquivos. Não ingressam no total binomial nem na inferência automática.
 
 ## Identidade taxonômica supraespecífica
 
-[Crosswalk WoRMS](../knowledge/taxonomy-rank-identities.json): 170 rótulos de origem mapeados, 4 pendências, 269 nós ancestrais verificados. Brotulinae → Brotulidae família não é mapeamento de mesma categoria; Lepophidiini, Ophidiini e Dysomminae histórico não têm correspondência exata inequívoca recuperada. Xenocongridae → Chlopsidae é equivalência nominal de família. Não substituir conceitos históricos nem propagar atributos a descendentes. [Hierarquia e abstenção](../TAXONOMIC_HIERARCHY.pt-BR.md).
+[Crosswalk WoRMS](../knowledge/taxonomy-rank-identities.json): 172 rótulos de origem mapeados, 4 pendências, 275 nós ancestrais verificados. Brotulinae → Brotulidae família não é mapeamento de mesma categoria; Lepophidiini, Ophidiini e Dysomminae histórico não têm correspondência exata inequívoca recuperada. Xenocongridae → Chlopsidae é equivalência nominal de família. Não substituir conceitos históricos nem propagar atributos a descendentes. [Hierarquia e abstenção](../TAXONOMIC_HIERARCHY.pt-BR.md).
