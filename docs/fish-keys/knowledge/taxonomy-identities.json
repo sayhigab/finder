@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (17 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
-  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json.",
+  "scope": "Selected reviewed species (41 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
     "1": {
@@ -180,6 +180,216 @@
       "rank": "species",
       "name": "Umbrina canosai",
       "parent_id": 126055
+    },
+    "1517495": {
+      "rank": "order",
+      "name": "Dactylopteriformes",
+      "parent_id": 293496
+    },
+    "125591": {
+      "rank": "family",
+      "name": "Dactylopteridae",
+      "parent_id": 1517495
+    },
+    "205762": {
+      "rank": "genus",
+      "name": "Dactyloptena",
+      "parent_id": 125591
+    },
+    "218159": {
+      "rank": "species",
+      "name": "Dactyloptena gilberti",
+      "parent_id": 205762
+    },
+    "218158": {
+      "rank": "species",
+      "name": "Dactyloptena orientalis",
+      "parent_id": 205762
+    },
+    "218160": {
+      "rank": "species",
+      "name": "Dactyloptena peterseni",
+      "parent_id": 205762
+    },
+    "10332": {
+      "rank": "order",
+      "name": "Tetraodontiformes",
+      "parent_id": 293496
+    },
+    "1849267": {
+      "rank": "suborder",
+      "name": "Balistoidei",
+      "parent_id": 10332
+    },
+    "125607": {
+      "rank": "family",
+      "name": "Balistidae",
+      "parent_id": 1849267
+    },
+    "205889": {
+      "rank": "genus",
+      "name": "Balistoides",
+      "parent_id": 125607
+    },
+    "219876": {
+      "rank": "species",
+      "name": "Balistoides conspicillum",
+      "parent_id": 205889
+    },
+    "219875": {
+      "rank": "species",
+      "name": "Balistoides viridescens",
+      "parent_id": 205889
+    },
+    "1517532": {
+      "rank": "order",
+      "name": "Carangiformes",
+      "parent_id": 293496
+    },
+    "1915411": {
+      "rank": "suborder",
+      "name": "Carangoidei",
+      "parent_id": 1517532
+    },
+    "125533": {
+      "rank": "family",
+      "name": "Echeneidae",
+      "parent_id": 1915411
+    },
+    "125962": {
+      "rank": "genus",
+      "name": "Echeneis",
+      "parent_id": 125533
+    },
+    "126848": {
+      "rank": "species",
+      "name": "Echeneis naucrates",
+      "parent_id": 125962
+    },
+    "125963": {
+      "rank": "genus",
+      "name": "Phtheirichthys",
+      "parent_id": 125533
+    },
+    "126849": {
+      "rank": "species",
+      "name": "Phtheirichthys lineatus",
+      "parent_id": 125963
+    },
+    "125964": {
+      "rank": "genus",
+      "name": "Remora",
+      "parent_id": 125533
+    },
+    "126850": {
+      "rank": "species",
+      "name": "Remora australis",
+      "parent_id": 125964
+    },
+    "126851": {
+      "rank": "species",
+      "name": "Remora brachyptera",
+      "parent_id": 125964
+    },
+    "126852": {
+      "rank": "species",
+      "name": "Remora osteochir",
+      "parent_id": 125964
+    },
+    "126853": {
+      "rank": "species",
+      "name": "Remora remora",
+      "parent_id": 125964
+    },
+    "302877": {
+      "rank": "species",
+      "name": "Remora albescens",
+      "parent_id": 125964
+    },
+    "397228": {
+      "rank": "order",
+      "name": "Mugiliformes",
+      "parent_id": 293496
+    },
+    "125546": {
+      "rank": "family",
+      "name": "Mugilidae",
+      "parent_id": 397228
+    },
+    "296472": {
+      "rank": "genus",
+      "name": "Dajaus",
+      "parent_id": 125546
+    },
+    "1042835": {
+      "rank": "species",
+      "name": "Dajaus monticola",
+      "parent_id": 296472
+    },
+    "269537": {
+      "rank": "genus",
+      "name": "Joturus",
+      "parent_id": 125546
+    },
+    "281205": {
+      "rank": "species",
+      "name": "Joturus pichardi",
+      "parent_id": 269537
+    },
+    "126032": {
+      "rank": "genus",
+      "name": "Mugil",
+      "parent_id": 125546
+    },
+    "126983": {
+      "rank": "species",
+      "name": "Mugil cephalus",
+      "parent_id": 126032
+    },
+    "273655": {
+      "rank": "species",
+      "name": "Mugil liza",
+      "parent_id": 126032
+    },
+    "159416": {
+      "rank": "species",
+      "name": "Mugil curema",
+      "parent_id": 126032
+    },
+    "273653": {
+      "rank": "species",
+      "name": "Mugil hospes",
+      "parent_id": 126032
+    },
+    "273649": {
+      "rank": "species",
+      "name": "Mugil curvidens",
+      "parent_id": 126032
+    },
+    "273660": {
+      "rank": "species",
+      "name": "Mugil trichodon",
+      "parent_id": 126032
+    },
+    "273654": {
+      "rank": "species",
+      "name": "Mugil incilis",
+      "parent_id": 126032
+    },
+    "1017161": {
+      "rank": "species",
+      "name": "Mugil brevirostris",
+      "parent_id": 126032
+    },
+    "1006883": {
+      "rank": "species",
+      "name": "Mugil margaritae",
+      "parent_id": 126032
+    },
+    "273658": {
+      "rank": "species",
+      "name": "Mugil rubrioculus",
+      "parent_id": 126032
     }
   },
   "species_mappings": [
@@ -395,6 +605,330 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273796",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbrina%20canosai?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-204",
+      "name_in_source": "Dactyloptena gilberti",
+      "aphia_id_in_source": 218159,
+      "accepted_name": "Dactyloptena gilberti",
+      "accepted_aphia_id": 218159,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218159",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dactyloptena%20gilberti?like=false&marine_only=true",
+      "authority_in_name_record": "Snyder, 1909"
+    },
+    {
+      "report": "KEY-204",
+      "name_in_source": "Dactyloptena orientalis",
+      "aphia_id_in_source": 218158,
+      "accepted_name": "Dactyloptena orientalis",
+      "accepted_aphia_id": 218158,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218158",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dactyloptena%20orientalis?like=false&marine_only=true",
+      "authority_in_name_record": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-204",
+      "name_in_source": "Dactyloptena peterseni",
+      "aphia_id_in_source": 218160,
+      "accepted_name": "Dactyloptena peterseni",
+      "accepted_aphia_id": 218160,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218160",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dactyloptena%20peterseni?like=false&marine_only=true",
+      "authority_in_name_record": "(Nyström, 1887)"
+    },
+    {
+      "report": "KEY-204",
+      "name_in_source": "Daicocus peterseni",
+      "aphia_id_in_source": 317630,
+      "accepted_name": "Dactyloptena peterseni",
+      "accepted_aphia_id": 218160,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218160",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Daicocus%20peterseni?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Nyström, 1887)"
+    },
+    {
+      "report": "KEY-406",
+      "name_in_source": "Balistoides conspicillum",
+      "aphia_id_in_source": 219876,
+      "accepted_name": "Balistoides conspicillum",
+      "accepted_aphia_id": 219876,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219876",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistoides%20conspicillum?like=false&marine_only=true",
+      "authority_in_name_record": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-406",
+      "name_in_source": "Balistoides viridescens",
+      "aphia_id_in_source": 219875,
+      "accepted_name": "Balistoides viridescens",
+      "accepted_aphia_id": 219875,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219875",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistoides%20viridescens?like=false&marine_only=true",
+      "authority_in_name_record": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-406",
+      "name_in_source": "Pseudobalistes viridescens",
+      "aphia_id_in_source": 313097,
+      "accepted_name": "Balistoides viridescens",
+      "accepted_aphia_id": 219875,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219875",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobalistes%20viridescens?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Echeneis naucrates",
+      "aphia_id_in_source": 126848,
+      "accepted_name": "Echeneis naucrates",
+      "accepted_aphia_id": 126848,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126848",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Echeneis%20naucrates?like=false&marine_only=true",
+      "authority_in_name_record": "Linnaeus, 1758"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Phtheirichthys lineatus",
+      "aphia_id_in_source": 126849,
+      "accepted_name": "Phtheirichthys lineatus",
+      "accepted_aphia_id": 126849,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126849",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phtheirichthys%20lineatus?like=false&marine_only=true",
+      "authority_in_name_record": "(Menzies, 1791)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remora australis",
+      "aphia_id_in_source": 126850,
+      "accepted_name": "Remora australis",
+      "accepted_aphia_id": 126850,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126850",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remora%20australis?like=false&marine_only=true",
+      "authority_in_name_record": "(Bennett, 1840)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remora brachyptera",
+      "aphia_id_in_source": 126851,
+      "accepted_name": "Remora brachyptera",
+      "accepted_aphia_id": 126851,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remora%20brachyptera?like=false&marine_only=true",
+      "authority_in_name_record": "(Lowe, 1839)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remora osteochir",
+      "aphia_id_in_source": 126852,
+      "accepted_name": "Remora osteochir",
+      "accepted_aphia_id": 126852,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126852",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remora%20osteochir?like=false&marine_only=true",
+      "authority_in_name_record": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remora remora",
+      "aphia_id_in_source": 126853,
+      "accepted_name": "Remora remora",
+      "accepted_aphia_id": 126853,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126853",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remora%20remora?like=false&marine_only=true",
+      "authority_in_name_record": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remora albescens",
+      "aphia_id_in_source": 302877,
+      "accepted_name": "Remora albescens",
+      "accepted_aphia_id": 302877,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/302877",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remora%20albescens?like=false&marine_only=true",
+      "authority_in_name_record": "(Temminck & Schlegel, 1850)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remorina albescens",
+      "aphia_id_in_source": 126854,
+      "accepted_name": "Remora albescens",
+      "accepted_aphia_id": 302877,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/302877",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remorina%20albescens?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Temminck & Schlegel, 1850)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Rhombochirus osteochir",
+      "aphia_id_in_source": 321048,
+      "accepted_name": "Remora osteochir",
+      "accepted_aphia_id": 126852,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126852",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhombochirus%20osteochir?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-253",
+      "name_in_source": "Remilegia australis",
+      "aphia_id_in_source": 320970,
+      "accepted_name": "Remora australis",
+      "accepted_aphia_id": 126850,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126850",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Remilegia%20australis?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Bennett, 1840)"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Agonostomus monticola",
+      "aphia_id_in_source": 159413,
+      "accepted_name": "Dajaus monticola",
+      "accepted_aphia_id": 1042835,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042835",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Agonostomus%20monticola?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; do not merge vouchers or traits into modern species concept.",
+      "authority_in_name_record": "(Bancroft, 1834)"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Dajaus monticola",
+      "aphia_id_in_source": 1042835,
+      "accepted_name": "Dajaus monticola",
+      "accepted_aphia_id": 1042835,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042835",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dajaus%20monticola?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Joturus pichardi",
+      "aphia_id_in_source": 281205,
+      "accepted_name": "Joturus pichardi",
+      "accepted_aphia_id": 281205,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281205",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Joturus%20pichardi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil cephalus",
+      "aphia_id_in_source": 126983,
+      "accepted_name": "Mugil cephalus",
+      "accepted_aphia_id": 126983,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126983",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20cephalus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil liza",
+      "aphia_id_in_source": 273655,
+      "accepted_name": "Mugil liza",
+      "accepted_aphia_id": 273655,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273655",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20liza?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil curema",
+      "aphia_id_in_source": 159416,
+      "accepted_name": "Mugil curema",
+      "accepted_aphia_id": 159416,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159416",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20curema?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil hospes",
+      "aphia_id_in_source": 273653,
+      "accepted_name": "Mugil hospes",
+      "accepted_aphia_id": 273653,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273653",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20hospes?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil curvidens",
+      "aphia_id_in_source": 273649,
+      "accepted_name": "Mugil curvidens",
+      "accepted_aphia_id": 273649,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273649",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20curvidens?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil trichodon",
+      "aphia_id_in_source": 273660,
+      "accepted_name": "Mugil trichodon",
+      "accepted_aphia_id": 273660,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273660",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20trichodon?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil incilis",
+      "aphia_id_in_source": 273654,
+      "accepted_name": "Mugil incilis",
+      "accepted_aphia_id": 273654,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273654",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20incilis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil brevirostris",
+      "aphia_id_in_source": 1017161,
+      "accepted_name": "Mugil brevirostris",
+      "accepted_aphia_id": 1017161,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20brevirostris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil margaritae",
+      "aphia_id_in_source": 1006883,
+      "accepted_name": "Mugil margaritae",
+      "accepted_aphia_id": 1006883,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1006883",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20margaritae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-961",
+      "name_in_source": "Mugil rubrioculus",
+      "aphia_id_in_source": 273658,
+      "accepted_name": "Mugil rubrioculus",
+      "accepted_aphia_id": 273658,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273658",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20rubrioculus?like=false&marine_only=true"
     }
   ]
 }
