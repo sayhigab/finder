@@ -1,0 +1,3 @@
+# Evidência suplementar CC BY-SA 4.0
+
+Os JSONL deste diretório são distribuídos sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), separadamente do corpus principal. Fonte Norman JR (1931), Treubia 13(3–4):421–427, DOI 10.14203/treubia.v13i3-4.1957, [edição digital](https://ejournal.brin.go.id/treubia/article/view/9550), com atribuição em cada registro. Adaptações factuais e tradução portuguesa; nenhuma árvore, imagem, artigo integral ou treinamento. Preserve atribuição, indicação das adaptações e compartilhamento pela mesma licença. Estes 41 registros não integram a contagem do corpus principal e não herdam MIT.
