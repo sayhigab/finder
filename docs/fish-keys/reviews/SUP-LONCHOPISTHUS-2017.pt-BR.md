@@ -1,0 +1,9 @@
+# Segunda leitura independente — SUP-LONCHOPISTHUS-2017 e KEY-1016
+
+26/12/2026, duas leituras separadas. Primeiro leitor consultou texto completo da revisão Smith-Vaniz & Walsh 2017 e Tabela 1; segundo leitor recebeu apenas link da fonte e chave FAO, consultou integralmente o texto autoral das 38 páginas e confirmou Tabela 1, fichas e chave sem abrir relatório/JSONL ou anotações. Após retorno, confronto dos cinco perfis confirmou os 75 valores da Tabela 1; fonte CC BY4.0 verificada no frontispício e política editorial. 
+
+Divergências mantidas: ancistrus pélvica do holótipo 79,5% SL acima do intervalo de parátipos, raios dorsais 11–13 resumo vs 12–13 diagnóstico, ramificados caudais excepcionalmente 5; lemur excepcionalmente 8 caudais, maxila danificada; micrognathus A14–18 vs 15–18 e pélvica22,1–35,2 vs21–33; higmani escamas47–56 ficha vs48–61 tabela, caudais0–6 vs0–10, maxila descrita como gancho mas diagnóstico/figura entalhado; sinuscalifornicus caudal0–11 vs2–11, pélvica26,3–34,3 vs26,8–34,3. Não fundir os intervalos, o JSONL representa Tabela 1 e o relatório as discrepâncias. Não interpretar 0 ramificações como ausência de caudal; não confundir frequência bilateral de peitorais da Tabela 2 com contagem unilateral. 
+
+Conferência independente FAO KEY-1016: quatro terminais Lonchopisthus (um n.sp. corresponde a ancistrus), 13 Opistognathus (um provisório); remissão p1376 1b→15 deixa par14 desconectado, verificado na primeira e segunda leitura; não emendar sem errata. Revisão 2017 não abrange os Opistognathus. O comparador sinuscalifornicus não faz parte da chave regional original. A fonte FAO não tem licença livre de cópia confirmada. 
+
+Resultado: revisão independente e comparação das duas análises concluída para o suplemento e para o escopo da chave histórica disponível; 13 terminais Opistognathus ainda precisam de perfis. [Relatório](../reports/SUP-LONCHOPISTHUS-2017.pt-BR.md) · [Dados](../knowledge/SUP-LONCHOPISTHUS-2017.jsonl).
