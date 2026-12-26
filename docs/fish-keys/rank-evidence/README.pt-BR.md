@@ -18,4 +18,6 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 - [KEY-960 Ogcocephalidae](KEY-960-GENERA.jsonl): 32 fatos em 5 rótulos genéricos. [Escopo](../reports/KEY-960.pt-BR.md).
 - [KEY-1057 Pomacanthidae](KEY-1057-GENERA.jsonl): 21 fatos em 3 rótulos genéricos. [Escopo](../reports/KEY-1057.pt-BR.md).
 
-Total acumulado 456 fatos em 77 rótulos genéricos distintos, 14 arquivos. Não ingressam no total binomial nem na inferência automática.
+- [KEY-1030 Lutjanidae](KEY-1030-GENERA.jsonl): 6 fatos em 2 gêneros, evidência de larvas sem inferência específica. [Escopo](../reports/KEY-1030.pt-BR.md).
+
+Total acumulado 462 fatos em 79 rótulos genéricos distintos, 15 arquivos. Não ingressam no total binomial nem na inferência automática.
