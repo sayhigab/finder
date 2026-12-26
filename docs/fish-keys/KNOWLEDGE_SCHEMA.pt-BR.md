@@ -1,0 +1,35 @@
+# Finder — base de conhecimento taxonômico para modelos
+
+**Reorientação de 26/12/2026 (Gabriel):** aprender as características que distinguem as espécies, e não apenas auditar a literatura. A investigação anterior das chaves permanece como controle de qualidade. O corpus de conhecimento é separado dos dados de treino visual. Nenhum modelo foi treinado ou validado nesta etapa.
+
+## Entregáveis de cada chave
+
+- Relatório individual em `reports/KEY-ID.pt-BR.md`: perfis por espécie, combinação de caracteres, confrontação com congêneres, quantitativos e condições, método de observação, referência exata; a crítica fica em seção secundária. Uma espécie não estudada fica explicitamente pendente.
+- Dados em `knowledge/<source-id>.jsonl` (um fato por linha, não um registro falso de imagem). Cada item tem identidade, caráter normalizado, valor, unidade, modalidade observacional, escopo empírico e fonte por observação. Uma chave pode remeter a fontes complementares com licenças claras. Não duplicar a mesma evidência nem contar uma revisão complementar como leitura do original.
+- Síntese em [README.pt-BR.md](README.pt-BR.md): diferenciar chaves lidas, perfis disponíveis, escopo dos perfis, pendências e validação. Dados/fatos de fontes abertas têm licença e atribuição próprias; não são automaticamente MIT. Não redistribuir chaves restritas, suas ilustrações ou compilações protegidas. 
+
+## Formato v1.0 (JSON Lines UTF-8)
+
+| Campo | Significado |
+| --- | --- |
+| schema_version | Versão do esquema, inicialmente 1.0. |
+| taxon, taxon_source | Binômio e referência taxonômica temporal; nome conforme fonte, não declaração de validade atual. |
+| character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomically distintas. |
+| unit | count, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio ou categorical. Não converter sem definição. |
+| operator | equals (value), interval (min/max inclusivos), gte ou lt (value). |
+| observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime). É requisito proposto de observação, não promessa de reconhecimento automático. |
+| scope | Fonte/amostra/estágio/sexo/condições; quando ausentes, não inferir. |
+| evidence_kind | observed_sample, descriptive_observation, published_diagnostic. Intervalo amostral não equivale a limite universal. |
+| source | DOI ou identificador, URL, página/tabela/diagnóstico, licença. |
+| status | literature_not_model_validated até revisão biológica e validação própria. |
+
+Não preencher características desconhecidas com zero, falso ou média; ausência de registro não é ausência do caráter. A camada de observações tem estados separados: observado, ausência confirmada por exame, não observável, indeterminado. Os perfis são referências científicas, não exemplos de treinamento independentes. Faixas em porcentagem SL/HL exigem que o denominador e os marcos sejam anotados corretamente; escalas em uma imagem oblíqua podem ser enviesadas. Para dados de uma mesma espécie em estudos diferentes, preservar conjuntos e contexto, sem fundir intervalos cegamente. Não inferir combinação conjunta que nunca foi observada por indivíduo a partir de marginais da tabela. Para consulta de agente, carregar perfis do grupo candidato e suas fontes, entregar hipótese e evidência faltante; não alucinar característica ou identificação definitiva.
+
+## Hipótese de arquitetura a testar após delimitação biológica
+
+1. Detector/segmentador do peixe e landmarks (cabeça, linha lateral, nadadeiras, pedúnculo); controle de qualidade da imagem e visibilidade. Classificador visual de referência para comparação.
+2. Modelo supervisionado de atributos e contagens (incluindo incerteza/abstenção por caráter); cada exemplo de treino exige anotação de imagem, identidade e verificação. Fotos sem atributo visível não recebem rótulo negativo inventado. Não se aprende percepção visual apenas tokenizando este texto.
+3. Motor que compara evidências observadas com perfis: considerar compatibilidade e discriminação entre espécies, exceções, variação de amostra, candidatos desconhecidos. A saída inclui candidatos, caracteres a favor/contra e observações faltantes; não transforma uma chave regional em filtro universal.
+4. Validar em conjuntos independentes por indivíduo/evento/fonte/observador com espécies próximas e desconhecidas; métricas por caráter (contagem, erro de medida, visibilidade, categoria), classificação top-1, cobertura, falsa aceitação e qualidade da abstenção. Critério mínimo prévio de 80% top-1 independente para validar identificação, não top-3 ou treino. A meta não está atingida.
+
+Primeiro exemplo: [Roa, relatório](reports/SUP-ROA-LEE-2022.pt-BR.md) e [dados](knowledge/SUP-ROA-LEE-2022.jsonl). O artigo de Lee, Chiu & Chen 2022 é CC BY 4.0; os perfis derivados conservam esta atribuição. A informação ainda não equivale a revisão monográfica de todas as espécies.
