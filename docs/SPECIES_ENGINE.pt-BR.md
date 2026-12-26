@@ -119,3 +119,12 @@ não foi avaliada em um conjunto externo. As pontuações não são probabilidad
 calibradas de existência do animal ou de identificação correta.
 
 [Resultados de treinamento e limites](../experiments/SPECIES_ENGINE_EXPANSION_RESULTS.md).
+
+### Teste independente da localização (Oregon)
+
+O detector V2 foi comparado ao V1 em 43 fotos de mamíferos de espécies
+fora das seis classes de treinamento. O número de localizações com IoU
+de pelo menos 0,5 subiu de 4/43 para 10/43; ainda é insuficiente, e duas
+fotos vazias receberam escores elevados no V2. Isso não mede a taxa de
+identificação de espécies. A abstenção continua obrigatória.
+[Protocolo e resultados completos](../experiments/SPECIES_ENGINE_OREGON_RESULTS.md).

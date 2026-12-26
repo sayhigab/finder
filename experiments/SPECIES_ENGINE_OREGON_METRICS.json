@@ -1,0 +1,292 @@
+{
+  "adequate_exploratory_support": true,
+  "automatic_identifications": 0,
+  "available": 73,
+  "blank_scores_v1": {
+    "maximum": 0.12020843510592964,
+    "mean": 0.08742922107788494,
+    "median": 0.08742922107788494,
+    "minimum": 0.05465000704984023,
+    "n": 2
+  },
+  "blank_scores_v2": {
+    "maximum": 0.980749785900116,
+    "mean": 0.8155620396137238,
+    "median": 0.8155620396137238,
+    "minimum": 0.6503742933273315,
+    "n": 2
+  },
+  "cross_dhash_pairs": 0,
+  "cross_exact_groups": {
+    "file_sha256": 0,
+    "pixel_sha256": 0
+  },
+  "cross_excluded_endpoints": 12,
+  "cross_pairs": 19564,
+  "cross_sift_pairs": 226,
+  "cross_union": 226,
+  "distinct_retained_locations": 45,
+  "matched_blank_test": false,
+  "model_pins": {
+    "SPECIES_ENGINE_EXPANSION_CROP_HEAD.json": "e4ab6e4b881d99c4ee6b00a79c721005573f98da14040a34c9654330d65528e8",
+    "SPECIES_ENGINE_EXPANSION_DETECTOR.json": "e39e22f457d3aaeb0f22bb7f0f870bd75b04286f707cae9535a96aac93e19cf0",
+    "SPECIES_ENGINE_LOCALIZATION_CROP_HEAD.json": "dd9d1f192ffba1ea625c6ec589d5bd1c203722955d21f874ad449371b0bbd3dc",
+    "SPECIES_ENGINE_LOCALIZATION_LOCALIZER.json": "c653ea202840ad2d12ee3b03076a013000caba4152aaf0baddceffdb6d570b89"
+  },
+  "paired_v2_iou_wins_ties_losses": [
+    23,
+    3,
+    17
+  ],
+  "positive_scores_v1": {
+    "maximum": 1.0,
+    "mean": 0.8223859514828775,
+    "median": 0.9999970725513716,
+    "minimum": 0.011029298403667655,
+    "n": 43
+  },
+  "positive_scores_v2": {
+    "maximum": 0.9999668598175049,
+    "mean": 0.7661633813797042,
+    "median": 0.9410434365272522,
+    "minimum": 0.048811256885528564,
+    "n": 43
+  },
+  "retained_by_label": {
+    "black bear": 2,
+    "black-tailed deer": 5,
+    "bobcat": 5,
+    "douglas squirrel": 4,
+    "empty": 2,
+    "gray fox": 4,
+    "humboldt's flying squirrel": 4,
+    "mountain beaver": 1,
+    "northern raccoon": 2,
+    "roosevelt elk": 6,
+    "townsend's chipmunk": 3,
+    "virginia opossum": 4,
+    "western spotted skunk": 3
+  },
+  "review_counts": {
+    "unclear_or_obscured": 18,
+    "visible_annotated_animal_no_person": 52,
+    "visible_empty_no_person": 3
+  },
+  "review_sha256": "865eb283c90775e1292a264a2abb21f4a960936f8c1738ffe62975b9f1dc2044",
+  "reviewed_by_label": {
+    "black bear": 3,
+    "black-tailed deer": 6,
+    "bobcat": 5,
+    "douglas squirrel": 4,
+    "empty": 3,
+    "gray fox": 5,
+    "humboldt's flying squirrel": 5,
+    "mountain beaver": 2,
+    "northern raccoon": 3,
+    "roosevelt elk": 6,
+    "townsend's chipmunk": 4,
+    "virginia opossum": 4,
+    "western spotted skunk": 5
+  },
+  "screen_sha256": "c6096da20457f2495e8ba77bf0f85d224ccfd5ed69bb59e2772c6ebd2edc5ae0",
+  "selected": 73,
+  "selection_sha256": "fe106a352d1ba4380db732ccfca200a7b89a6295301f2dd78c0aaf020d30c725",
+  "threshold": null,
+  "train_subset_sha256": "a043cf7c7ac166d74d44ba4dfc141beabe8518dcc3442ac59e470c51d8358224",
+  "unknown_or_blank_rank_max_v1": {
+    "maximum": 0.9959270970507885,
+    "mean": 0.765279736680683,
+    "median": 0.8266348576875993,
+    "minimum": 0.2809007182710658,
+    "n": 45
+  },
+  "unknown_or_blank_rank_max_v2": {
+    "maximum": 0.997157846722707,
+    "mean": 0.7092243583659036,
+    "median": 0.6962586360982764,
+    "minimum": 0.3588109130330667,
+    "n": 45
+  },
+  "v1": {
+    "by_category": {
+      "black bear": {
+        "iou_gte_half": 1,
+        "n": 2
+      },
+      "black-tailed deer": {
+        "iou_gte_half": 1,
+        "n": 5
+      },
+      "bobcat": {
+        "iou_gte_half": 1,
+        "n": 5
+      },
+      "douglas squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "gray fox": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "humboldt's flying squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "mountain beaver": {
+        "iou_gte_half": 0,
+        "n": 1
+      },
+      "northern raccoon": {
+        "iou_gte_half": 0,
+        "n": 2
+      },
+      "roosevelt elk": {
+        "iou_gte_half": 1,
+        "n": 6
+      },
+      "townsend's chipmunk": {
+        "iou_gte_half": 0,
+        "n": 3
+      },
+      "virginia opossum": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "western spotted skunk": {
+        "iou_gte_half": 0,
+        "n": 3
+      }
+    },
+    "iou_gte_half": 4,
+    "maximum": 0.5858362682366975,
+    "mean": 0.18494031041653172,
+    "median": 0.1312134111996013,
+    "minimum": 0.0,
+    "n": 43,
+    "true_center_inside": 19
+  },
+  "v1_localization_cpu_seconds": 1.2892324279998775,
+  "v2": {
+    "by_category": {
+      "black bear": {
+        "iou_gte_half": 0,
+        "n": 2
+      },
+      "black-tailed deer": {
+        "iou_gte_half": 2,
+        "n": 5
+      },
+      "bobcat": {
+        "iou_gte_half": 3,
+        "n": 5
+      },
+      "douglas squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "gray fox": {
+        "iou_gte_half": 1,
+        "n": 4
+      },
+      "humboldt's flying squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "mountain beaver": {
+        "iou_gte_half": 0,
+        "n": 1
+      },
+      "northern raccoon": {
+        "iou_gte_half": 0,
+        "n": 2
+      },
+      "roosevelt elk": {
+        "iou_gte_half": 2,
+        "n": 6
+      },
+      "townsend's chipmunk": {
+        "iou_gte_half": 0,
+        "n": 3
+      },
+      "virginia opossum": {
+        "iou_gte_half": 1,
+        "n": 4
+      },
+      "western spotted skunk": {
+        "iou_gte_half": 1,
+        "n": 3
+      }
+    },
+    "iou_gte_half": 10,
+    "maximum": 0.7969429188085433,
+    "mean": 0.23733075451351549,
+    "median": 0.14435044736716918,
+    "minimum": 0.0,
+    "n": 43,
+    "true_center_inside": 18
+  },
+  "v2_localization_cpu_seconds": 1.3094469799999615,
+  "whole_frame": {
+    "by_category": {
+      "black bear": {
+        "iou_gte_half": 0,
+        "n": 2
+      },
+      "black-tailed deer": {
+        "iou_gte_half": 0,
+        "n": 5
+      },
+      "bobcat": {
+        "iou_gte_half": 0,
+        "n": 5
+      },
+      "douglas squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "gray fox": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "humboldt's flying squirrel": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "mountain beaver": {
+        "iou_gte_half": 0,
+        "n": 1
+      },
+      "northern raccoon": {
+        "iou_gte_half": 1,
+        "n": 2
+      },
+      "roosevelt elk": {
+        "iou_gte_half": 0,
+        "n": 6
+      },
+      "townsend's chipmunk": {
+        "iou_gte_half": 0,
+        "n": 3
+      },
+      "virginia opossum": {
+        "iou_gte_half": 0,
+        "n": 4
+      },
+      "western spotted skunk": {
+        "iou_gte_half": 0,
+        "n": 3
+      }
+    },
+    "iou_gte_half": 1,
+    "maximum": 0.6009255591576599,
+    "mean": 0.16740310215899026,
+    "median": 0.12527404298706502,
+    "minimum": 0.00863904301295502,
+    "n": 43,
+    "true_center_inside": 43
+  },
+  "within_dhash_excluded": 2,
+  "within_dhash_pairs": 1,
+  "within_exact_excluded": 0
+}
