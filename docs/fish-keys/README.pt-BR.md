@@ -2,6 +2,19 @@
 
 **Última atualização:** 26/12/2026. **Progresso: 8 de 1.687 entradas lidas integralmente (0,47%), sendo 6 na fonte original e 2 na versão digital FishBase com conferência do original pendente; 1.679 ainda não estudadas.** Uma chave suplementar original foi estudada separadamente. Este é o índice e resumo cumulativo de todos os relatórios individuais, não um substituto por um relatório único.
 
+## Nova finalidade: base de conhecimento diagnóstica
+
+A partir de 26/12/2026, a prioridade é gerar perfis por espécie, suficientes para contextualizar agentes/modelos e orientar reconhecimento de caracteres, **não apenas auditar chaves**. A estrutura de dados está definida em [KNOWLEDGE_SCHEMA.pt-BR.md](KNOWLEDGE_SCHEMA.pt-BR.md), com [inferência hierárquica e abstenção](TAXONOMIC_HIERARCHY.pt-BR.md). Os documentos históricos abaixo ficam como apoio. A confirmação da leitura integral da chave é diferente da conclusão da base de conhecimento, que requer perfis, revisão independente e confronto.
+
+| Relatório individual | Conhecimento publicado | Dupla leitura e estado |
+|---|---|---|
+| [KEY-771](reports/KEY-771.pt-BR.md) | [114 registros, 36 espécies](knowledge/KEY-771-FOA.jsonl); 78 numéricos, 36 descrições externas, CC BY 3.0 AU; fonte institucional secundária | [Chave + 36 fichas conferidas independentemente](reviews/KEY-771.pt-BR.md); 13 terminais pendentes; relatório parcial. |
+| [SUP-ROA-LEE-2022](reports/SUP-ROA-LEE-2022.pt-BR.md) | [105 afirmações, 8 espécies](knowledge/SUP-ROA-LEE-2022.jsonl) sob CC BY 4.0; três espécies com dados quantitativos comparativos | [Releitura e confronto concluídos](reviews/SUP-ROA-LEE-2022.pt-BR.md), revisão especialista e listas de características adicionais ainda possíveis. |
+| [KEY-1734](reports/KEY-1734.pt-BR.md) | 8 perfis de referência em fonte complementar, **os mesmos 105 registros acima, não duplicados** | Original fechado; versão FishBase digital lida; segunda leitura dessa chave pendente. |
+| KEY-1016, KEY-1027, KEY-1056, KEY-1109, KEY-265, KEY-1480 | Perfis por espécie em ampliação; relatórios anteriores auditam fontes, não contam como conhecimento concluído | Dupla checagem e atualização pendentes. |
+
+**Total de base estruturada publicada: 219 registros em 44 espécies distintas, todos com fonte, unidade e escopo, ainda sem validação de classificação visual.** Apenas o suplemento Roa possui perfis iniciais para todos os terminais e releitura independente da fonte; nenhum código FishBase está concluído no novo critério completo, embora oito tenham sido lidos integralmente. Não contabilizar uma compilação parcial como chave finalizada. O restante da fila continua aberto e o progresso será atualizado conforme as duplas verificações. 
+
 ## Escopo e método de inventário
 
 Fonte de descoberta: [FishBase, lista de chaves](https://www.fishbase.se/keys/AllKeys.php). O HTML consultado em 26/12/2026 declarou 1.687 entradas; foram contadas 1.687 linhas com código numérico e 1.687 identificadores distintos (menor 1, maior 1744; existem lacunas, portanto não percorrer simplesmente os inteiros). SHA-256 da consulta: `50f4ae1477229d72101cad49ff7fbff0e01c4ff81397d3b638c42fb15dfdda60`. A pesquisa não está restrita geograficamente. Marinhos costeiros têm prioridade inicial, não exclusividade. A lista contém também peixes continentais, larvas, adultos, níveis de espécie/família e recortes taxonômicos/regionais diferentes.
@@ -40,8 +53,8 @@ O índice é uma ferramenta bibliográfica, não uma base de conhecimento automa
 
 ## Como interpretar e ampliar a biblioteca
 
-Cada relatório terá: identificação bibliográfica, edição/páginas, estado de leitura (integral, parcial, inacessível), estrutura e terminais verificados quando possível, crítica de caracteres e modalidade de observação, fontes modernas e status nomenclatural, limitações, riscos de confusão, proposta de teste, direitos e conclusão. Quando a fonte não cobre o grupo inteiro, explicitar essa lacuna. Distinção entre: (a) leitura completa da chave; (b) revisão completa de cada espécie; (c) validação experimental. A primeira não garante as demais.
+Cada relatório (incluindo partes históricas preservadas abaixo) terá: identificação bibliográfica, edição/páginas, estado de leitura (integral, parcial, inacessível), estrutura e terminais verificados quando possível, crítica de caracteres e modalidade de observação, fontes modernas e status nomenclatural, limitações, riscos de confusão, proposta de teste, direitos e conclusão. Quando a fonte não cobre o grupo inteiro, explicitar essa lacuna. Distinção entre: (a) leitura completa da chave; (b) revisão completa de cada espécie; (c) validação experimental. A primeira não garante as demais.
 
-Próximas chaves candidatas: KEY-1052 (*Stellifer* Atlântico Centro-Ocidental), KEY-1043 (*Cynoscion* Atlântico Centro-Ocidental), KEY-1002 (garoupas e afins Atlântico Centro-Ocidental), KEY-1054 (Mullidae Atlântico Centro-Ocidental). Revisitar os originais de KEY-1480 e KEY-1734 quando houver acesso legítimo, sem parar a fila. Consultar também a revisão indo-pacífica de *Trachinotus* de 2019, com relatório suplementar separado se a chave integral estiver disponível. Conferir cada código e fonte antes de declarar leitura.
+Primeiro concluir ampliação dos relatórios existentes com os novos critérios. Depois, próximas chaves candidatas: KEY-1052 (*Stellifer* Atlântico Centro-Ocidental), KEY-1043 (*Cynoscion* Atlântico Centro-Ocidental), KEY-1002 (garoupas e afins Atlântico Centro-Ocidental), KEY-1054 (Mullidae Atlântico Centro-Ocidental). Revisitar os originais de KEY-1480 e KEY-1734 quando houver acesso legítimo, sem parar a fila. Consultar também a revisão indo-pacífica de *Trachinotus* de 2019, com relatório suplementar separado se a chave integral estiver disponível. Conferir cada código e fonte antes de declarar leitura.
 
 Relatórios e síntese mantidos somente nesta branch científica. [Estratégia geral](../FISH_DICHOTOMOUS_KEYS.pt-BR.md) e [fundamentação do projeto](../FISH_RESEARCH_SCOPE.pt-BR.md). A licença do Finder não se estende automaticamente às fontes, bases e ilustrações de terceiros.
