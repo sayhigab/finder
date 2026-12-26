@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (49 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (85 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -445,6 +445,266 @@
       "rank": "species",
       "name": "Sufflamen fraenatum",
       "parent_id": 203929
+    },
+    "126228": {
+      "rank": "genus",
+      "name": "Balistes",
+      "parent_id": 125607
+    },
+    "127397": {
+      "rank": "species",
+      "name": "Balistes vetula",
+      "parent_id": 126228
+    },
+    "126229": {
+      "rank": "genus",
+      "name": "Canthidermis",
+      "parent_id": 125607
+    },
+    "127398": {
+      "rank": "species",
+      "name": "Canthidermis maculata",
+      "parent_id": 126229
+    },
+    "127399": {
+      "rank": "species",
+      "name": "Canthidermis sufflamen",
+      "parent_id": 126229
+    },
+    "154721": {
+      "rank": "species",
+      "name": "Balistes capriscus",
+      "parent_id": 126228
+    },
+    "159485": {
+      "rank": "genus",
+      "name": "Xanthichthys",
+      "parent_id": 125607
+    },
+    "159486": {
+      "rank": "species",
+      "name": "Xanthichthys ringens",
+      "parent_id": 159485
+    },
+    "204275": {
+      "rank": "genus",
+      "name": "Rhinecanthus",
+      "parent_id": 125607
+    },
+    "219886": {
+      "rank": "species",
+      "name": "Rhinecanthus rectangulus",
+      "parent_id": 204275
+    },
+    "219887": {
+      "rank": "species",
+      "name": "Rhinecanthus assasi",
+      "parent_id": 204275
+    },
+    "219888": {
+      "rank": "species",
+      "name": "Rhinecanthus verrucosus",
+      "parent_id": 204275
+    },
+    "219889": {
+      "rank": "species",
+      "name": "Rhinecanthus cinereus",
+      "parent_id": 204275
+    },
+    "219890": {
+      "rank": "species",
+      "name": "Rhinecanthus aculeatus",
+      "parent_id": 204275
+    },
+    "275237": {
+      "rank": "species",
+      "name": "Canthidermis macrolepis",
+      "parent_id": 126229
+    },
+    "277181": {
+      "rank": "species",
+      "name": "Rhinecanthus abyssus",
+      "parent_id": 204275
+    },
+    "277182": {
+      "rank": "species",
+      "name": "Rhinecanthus lunula",
+      "parent_id": 204275
+    },
+    "10320": {
+      "rank": "order",
+      "name": "Beloniformes",
+      "parent_id": 293496
+    },
+    "125451": {
+      "rank": "family",
+      "name": "Belonidae",
+      "parent_id": 10320
+    },
+    "125689": {
+      "rank": "genus",
+      "name": "Platybelone",
+      "parent_id": 125451
+    },
+    "126377": {
+      "rank": "species",
+      "name": "Platybelone argalus",
+      "parent_id": 125689
+    },
+    "125690": {
+      "rank": "genus",
+      "name": "Tylosurus",
+      "parent_id": 125451
+    },
+    "126378": {
+      "rank": "species",
+      "name": "Tylosurus acus",
+      "parent_id": 125690
+    },
+    "159244": {
+      "rank": "genus",
+      "name": "Ablennes",
+      "parent_id": 125451
+    },
+    "159246": {
+      "rank": "species",
+      "name": "Ablennes hians",
+      "parent_id": 159244
+    },
+    "159253": {
+      "rank": "genus",
+      "name": "Strongylura",
+      "parent_id": 125451
+    },
+    "159256": {
+      "rank": "species",
+      "name": "Strongylura marina",
+      "parent_id": 159253
+    },
+    "159259": {
+      "rank": "species",
+      "name": "Tylosurus crocodilus",
+      "parent_id": 125690
+    },
+    "125453": {
+      "rank": "family",
+      "name": "Hemiramphidae",
+      "parent_id": 10320
+    },
+    "159274": {
+      "rank": "genus",
+      "name": "Euleptorhamphus",
+      "parent_id": 125453
+    },
+    "159276": {
+      "rank": "species",
+      "name": "Euleptorhamphus velox",
+      "parent_id": 159274
+    },
+    "125695": {
+      "rank": "genus",
+      "name": "Hemiramphus",
+      "parent_id": 125453
+    },
+    "159278": {
+      "rank": "species",
+      "name": "Hemiramphus balao",
+      "parent_id": 125695
+    },
+    "159279": {
+      "rank": "species",
+      "name": "Hemiramphus brasiliensis",
+      "parent_id": 125695
+    },
+    "125696": {
+      "rank": "genus",
+      "name": "Hyporhamphus",
+      "parent_id": 125453
+    },
+    "159280": {
+      "rank": "species",
+      "name": "Hyporhamphus meeki",
+      "parent_id": 125696
+    },
+    "159281": {
+      "rank": "species",
+      "name": "Hyporhamphus unifasciatus",
+      "parent_id": 125696
+    },
+    "219896": {
+      "rank": "species",
+      "name": "Xanthichthys lineopunctatus",
+      "parent_id": 159485
+    },
+    "219897": {
+      "rank": "species",
+      "name": "Xanthichthys auromarginatus",
+      "parent_id": 159485
+    },
+    "219898": {
+      "rank": "species",
+      "name": "Xanthichthys caeruleolineatus",
+      "parent_id": 159485
+    },
+    "272175": {
+      "rank": "species",
+      "name": "Hemiramphus bermudensis",
+      "parent_id": 125695
+    },
+    "275987": {
+      "rank": "species",
+      "name": "Strongylura timucu",
+      "parent_id": 159253
+    },
+    "276247": {
+      "rank": "species",
+      "name": "Xanthichthys mento",
+      "parent_id": 159485
+    },
+    "268759": {
+      "rank": "genus",
+      "name": "Chriodorus",
+      "parent_id": 125453
+    },
+    "280164": {
+      "rank": "species",
+      "name": "Chriodorus atherinoides",
+      "parent_id": 268759
+    },
+    "293617": {
+      "rank": "species",
+      "name": "Hyporhamphus roberti",
+      "parent_id": 125696
+    },
+    "293747": {
+      "rank": "species",
+      "name": "Strongylura notata",
+      "parent_id": 159253
+    },
+    "597712": {
+      "rank": "species",
+      "name": "Hyporhamphus collettei",
+      "parent_id": 125696
+    },
+    "204081": {
+      "rank": "genus",
+      "name": "Oxyporhamphus",
+      "parent_id": 125453
+    },
+    "713180": {
+      "rank": "species",
+      "name": "Oxyporhamphus similis",
+      "parent_id": 204081
+    },
+    "835147": {
+      "rank": "species",
+      "name": "Xanthichthys greenei",
+      "parent_id": 159485
+    },
+    "1525442": {
+      "rank": "species",
+      "name": "Strongylura forsythia",
+      "parent_id": 159253
     }
   },
   "species_mappings": [
@@ -1109,6 +1369,445 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276852",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20fraenatum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Balistes capriscus",
+      "aphia_id_in_source": 154721,
+      "accepted_name": "Balistes capriscus",
+      "accepted_aphia_id": 154721,
+      "authority_in_name_record": "Gmelin, 1789",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistes%20capriscus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Balistes vetula",
+      "aphia_id_in_source": 127397,
+      "accepted_name": "Balistes vetula",
+      "accepted_aphia_id": 127397,
+      "authority_in_name_record": "Linnaeus, 1758",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127397",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistes%20vetula?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Canthidermis maculata",
+      "aphia_id_in_source": 127398,
+      "accepted_name": "Canthidermis maculata",
+      "accepted_aphia_id": 127398,
+      "authority_in_name_record": "(Bloch, 1786)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127398",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Canthidermis%20maculata?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Canthidermis maculatus",
+      "aphia_id_in_source": 158910,
+      "accepted_name": "Canthidermis maculata",
+      "accepted_aphia_id": 127398,
+      "authority_in_name_record": "(Bloch, 1786)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127398",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Canthidermis%20maculatus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Canthidermis sufflamen",
+      "aphia_id_in_source": 127399,
+      "accepted_name": "Canthidermis sufflamen",
+      "accepted_aphia_id": 127399,
+      "authority_in_name_record": "(Mitchill, 1815)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127399",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Canthidermis%20sufflamen?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Canthidermis macrolepis",
+      "aphia_id_in_source": 275237,
+      "accepted_name": "Canthidermis macrolepis",
+      "accepted_aphia_id": 275237,
+      "authority_in_name_record": "(Boulenger, 1888)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275237",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Canthidermis%20macrolepis?like=false&marine_only=true",
+      "scope": "Accepted species outside the regional key, comparator; no separate corpus profile yet."
+    },
+    {
+      "report": "KEY-1106",
+      "name_in_source": "Xanthichthys ringens",
+      "aphia_id_in_source": 159486,
+      "accepted_name": "Xanthichthys ringens",
+      "accepted_aphia_id": 159486,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159486",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20ringens?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus abyssus",
+      "aphia_id_in_source": 277181,
+      "accepted_name": "Rhinecanthus abyssus",
+      "accepted_aphia_id": 277181,
+      "authority_in_name_record": "Matsuura & Shiobara, 1989",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277181",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20abyssus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus aculeatus",
+      "aphia_id_in_source": 219890,
+      "accepted_name": "Rhinecanthus aculeatus",
+      "accepted_aphia_id": 219890,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219890",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20aculeatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus rectangulus",
+      "aphia_id_in_source": 219886,
+      "accepted_name": "Rhinecanthus rectangulus",
+      "accepted_aphia_id": 219886,
+      "authority_in_name_record": "(Bloch & Schneider, 1801)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219886",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20rectangulus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus verrucosus",
+      "aphia_id_in_source": 219888,
+      "accepted_name": "Rhinecanthus verrucosus",
+      "accepted_aphia_id": 219888,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219888",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20verrucosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus lunula",
+      "aphia_id_in_source": 277182,
+      "accepted_name": "Rhinecanthus lunula",
+      "accepted_aphia_id": 277182,
+      "authority_in_name_record": "Randall & Steene, 1983",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20lunula?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus assasi",
+      "aphia_id_in_source": 219887,
+      "accepted_name": "Rhinecanthus assasi",
+      "accepted_aphia_id": 219887,
+      "authority_in_name_record": "(Forsskål, 1775)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219887",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20assasi?like=false&marine_only=true",
+      "scope": "Accepted species outside the regional key, comparator; no separate corpus profile yet."
+    },
+    {
+      "report": "KEY-409",
+      "name_in_source": "Rhinecanthus cinereus",
+      "aphia_id_in_source": 219889,
+      "accepted_name": "Rhinecanthus cinereus",
+      "accepted_aphia_id": 219889,
+      "authority_in_name_record": "(Bonnaterre, 1788)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219889",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhinecanthus%20cinereus?like=false&marine_only=true",
+      "scope": "Accepted species outside the regional key, comparator; no separate corpus profile yet."
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Ablennes hians",
+      "aphia_id_in_source": 159246,
+      "accepted_name": "Ablennes hians",
+      "accepted_aphia_id": 159246,
+      "authority_in_name_record": "(Valenciennes, 1846)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159246",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ablennes%20hians?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Chriodorus atherinoides",
+      "aphia_id_in_source": 280164,
+      "accepted_name": "Chriodorus atherinoides",
+      "accepted_aphia_id": 280164,
+      "authority_in_name_record": "Goode & Bean, 1882",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chriodorus%20atherinoides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Euleptorhamphus velox",
+      "aphia_id_in_source": 159276,
+      "accepted_name": "Euleptorhamphus velox",
+      "accepted_aphia_id": 159276,
+      "authority_in_name_record": "Poey, 1868",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159276",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Euleptorhamphus%20velox?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hemiramphus balao",
+      "aphia_id_in_source": 159278,
+      "accepted_name": "Hemiramphus balao",
+      "accepted_aphia_id": 159278,
+      "authority_in_name_record": "Lesueur, 1821",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159278",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemiramphus%20balao?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hemiramphus bermudensis",
+      "aphia_id_in_source": 272175,
+      "accepted_name": "Hemiramphus bermudensis",
+      "accepted_aphia_id": 272175,
+      "authority_in_name_record": "Collette, 1962",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272175",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemiramphus%20bermudensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hemiramphus brasiliensis",
+      "aphia_id_in_source": 159279,
+      "accepted_name": "Hemiramphus brasiliensis",
+      "accepted_aphia_id": 159279,
+      "authority_in_name_record": "(Linnaeus, 1758)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemiramphus%20brasiliensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hyporhamphus collettei",
+      "aphia_id_in_source": 597712,
+      "accepted_name": "Hyporhamphus collettei",
+      "accepted_aphia_id": 597712,
+      "authority_in_name_record": "Banford, 2010",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/597712",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyporhamphus%20collettei?like=false&marine_only=true",
+      "scope": "Accepted species outside the regional key, comparator; no separate corpus profile yet."
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hyporhamphus meeki",
+      "aphia_id_in_source": 159280,
+      "accepted_name": "Hyporhamphus meeki",
+      "accepted_aphia_id": 159280,
+      "authority_in_name_record": "Banford & Collette, 1993",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159280",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyporhamphus%20meeki?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hyporhamphus roberti",
+      "aphia_id_in_source": 293617,
+      "accepted_name": "Hyporhamphus roberti",
+      "accepted_aphia_id": 293617,
+      "authority_in_name_record": "(Valenciennes, 1847)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293617",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyporhamphus%20roberti?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Hyporhamphus unifasciatus",
+      "aphia_id_in_source": 159281,
+      "accepted_name": "Hyporhamphus unifasciatus",
+      "accepted_aphia_id": 159281,
+      "authority_in_name_record": "(Ranzani, 1841)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159281",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyporhamphus%20unifasciatus?like=false&marine_only=true",
+      "scope": "Contemporary accepted nominal ID only; older species concept in historical/ cannot be merged with modern species by name."
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Oxyporhamphus micropterus similis",
+      "aphia_id_in_source": 293699,
+      "accepted_name": "Oxyporhamphus similis",
+      "accepted_aphia_id": 713180,
+      "authority_in_name_record": "Bruun, 1935",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/713180",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Oxyporhamphus%20micropterus%20similis?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-966",
+      "name_in_source": "Oxyporhamphus similis",
+      "aphia_id_in_source": 713180,
+      "accepted_name": "Oxyporhamphus similis",
+      "accepted_aphia_id": 713180,
+      "authority_in_name_record": "Bruun, 1935",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/713180",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Oxyporhamphus%20similis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Platybelone argalus",
+      "aphia_id_in_source": 126377,
+      "accepted_name": "Platybelone argalus",
+      "accepted_aphia_id": 126377,
+      "authority_in_name_record": "(Lesueur, 1821)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126377",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Platybelone%20argalus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Strongylura forsythia",
+      "aphia_id_in_source": 1525442,
+      "accepted_name": "Strongylura forsythia",
+      "accepted_aphia_id": 1525442,
+      "authority_in_name_record": "Breder, 1932",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525442",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Strongylura%20forsythia?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Strongylura marina",
+      "aphia_id_in_source": 159256,
+      "accepted_name": "Strongylura marina",
+      "accepted_aphia_id": 159256,
+      "authority_in_name_record": "(Walbaum, 1792)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Strongylura%20marina?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Strongylura notata",
+      "aphia_id_in_source": 293747,
+      "accepted_name": "Strongylura notata",
+      "accepted_aphia_id": 293747,
+      "authority_in_name_record": "(Poey, 1860)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293747",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Strongylura%20notata?like=false&marine_only=true",
+      "scope": "Contemporary accepted nominal ID only; older species concept in historical/ cannot be merged with modern species by name."
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Strongylura notata forsythia",
+      "aphia_id_in_source": 293748,
+      "accepted_name": "Strongylura forsythia",
+      "accepted_aphia_id": 1525442,
+      "authority_in_name_record": "Breder, 1932",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525442",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Strongylura%20notata%20forsythia?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Strongylura timucu",
+      "aphia_id_in_source": 275987,
+      "accepted_name": "Strongylura timucu",
+      "accepted_aphia_id": 275987,
+      "authority_in_name_record": "(Walbaum, 1792)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275987",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Strongylura%20timucu?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Tylosurus acus",
+      "aphia_id_in_source": 126378,
+      "accepted_name": "Tylosurus acus",
+      "accepted_aphia_id": 126378,
+      "authority_in_name_record": "(Lacepède, 1803)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126378",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tylosurus%20acus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-964",
+      "name_in_source": "Tylosurus crocodilus",
+      "aphia_id_in_source": 159259,
+      "accepted_name": "Tylosurus crocodilus",
+      "accepted_aphia_id": 159259,
+      "authority_in_name_record": "(Péron & Lesueur, 1821)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159259",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tylosurus%20crocodilus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-411",
+      "name_in_source": "Xanthichthys auromarginatus",
+      "aphia_id_in_source": 219897,
+      "accepted_name": "Xanthichthys auromarginatus",
+      "accepted_aphia_id": 219897,
+      "authority_in_name_record": "(Bennett, 1832)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219897",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20auromarginatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-411",
+      "name_in_source": "Xanthichthys caeruleolineatus",
+      "aphia_id_in_source": 219898,
+      "accepted_name": "Xanthichthys caeruleolineatus",
+      "accepted_aphia_id": 219898,
+      "authority_in_name_record": "Randall, Matsuura & Zama, 1978",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219898",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20caeruleolineatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-411",
+      "name_in_source": "Xanthichthys greenei",
+      "aphia_id_in_source": 835147,
+      "accepted_name": "Xanthichthys greenei",
+      "accepted_aphia_id": 835147,
+      "authority_in_name_record": "Pyle & Earle, 2013",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/835147",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20greenei?like=false&marine_only=true",
+      "scope": "Accepted species outside the regional key, comparator; no separate corpus profile yet."
+    },
+    {
+      "report": "KEY-411",
+      "name_in_source": "Xanthichthys lineopunctatus",
+      "aphia_id_in_source": 219896,
+      "accepted_name": "Xanthichthys lineopunctatus",
+      "accepted_aphia_id": 219896,
+      "authority_in_name_record": "(Hollard, 1854)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219896",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20lineopunctatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-411",
+      "name_in_source": "Xanthichthys mento",
+      "aphia_id_in_source": 276247,
+      "accepted_name": "Xanthichthys mento",
+      "accepted_aphia_id": 276247,
+      "authority_in_name_record": "(Jordan & Gilbert, 1882)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276247",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xanthichthys%20mento?like=false&marine_only=true"
     }
   ]
 }

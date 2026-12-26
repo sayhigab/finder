@@ -3,7 +3,7 @@
   "retrieved_on": "2026-12-26",
   "authority": "Eschmeyer's Catalog of Fishes Classification",
   "source": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
-  "scope": "Selected family-to-order relationships for Finder reviewed groups; factual mapping of ranks only. No copy of the catalog. Genus relationships from separately cited literature; individual accepted species IDs and synonyms not yet resolved. Mugilidae is illustrative only.",
+  "scope": "Selected family-to-order relationships for Finder reviewed groups; factual mapping of ranks only. No copy of the catalog. Genus relationships from key literature and separately cited individual authority mappings. Individual accepted IDs for selected species are in taxonomy-identities.json; the lists are not exhaustive.",
   "class": "Actinopterygii",
   "families": [
     {
@@ -129,9 +129,41 @@
       "family": "Balistidae",
       "order": "Tetraodontiformes",
       "genus_candidates": [
-        "Balistoides"
+        "Balistes",
+        "Balistoides",
+        "Canthidermis",
+        "Melichthys",
+        "Pseudobalistes",
+        "Rhinecanthus",
+        "Sufflamen",
+        "Xanthichthys"
       ],
-      "genus_provenance": "KEY-406 e Fishes of Australia; posição genérica conforme autoridades atuais e fontes históricas; revisão filogenética não altera automaticamente binômio.",
+      "genus_provenance": "KEY-406 to KEY-411 and KEY-1106; individual WoRMS mappings in taxonomy-identities.json; order as Catalog of Fishes.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Belonidae",
+      "order": "Beloniformes",
+      "genus_candidates": [
+        "Ablennes",
+        "Platybelone",
+        "Strongylura",
+        "Tylosurus"
+      ],
+      "genus_provenance": "KEY-964 / KEY-966; related species authority mappings in taxonomy-identities.json; order verified Catalog of Fishes 26/12/2026.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Hemiramphidae",
+      "order": "Beloniformes",
+      "genus_candidates": [
+        "Chriodorus",
+        "Euleptorhamphus",
+        "Hemiramphus",
+        "Hyporhamphus",
+        "Oxyporhamphus"
+      ],
+      "genus_provenance": "KEY-964 / KEY-966; related species authority mappings in taxonomy-identities.json; order verified Catalog of Fishes 26/12/2026.",
       "status": "family_order_verified"
     }
   ]
