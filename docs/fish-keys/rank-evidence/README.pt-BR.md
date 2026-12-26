@@ -4,4 +4,11 @@ Registros desta pasta documentam caracteres de fontes permissivas cujo objeto ex
 - [KEY-367 Acanthuridae](KEY-367-GENERA.jsonl): 55 fatos, seis gêneros (Randall 1955 e fontes abertas), com escopo histórico e limites explícitos.
 - [KEY-396 Pleuronectidae em sentido histórico](KEY-396-GENERA.jsonl): 37 fatos de três gêneros; famílias modernas Poecilopsettidae e Samaridae. Não preencher lacunas a partir da chave restrita.
 
-Total acumulado 115 fatos em 19 rótulos genéricos incluindo KEY-384. Não ingressam no total binomial nem na inferência automática.
+- [KEY-1087 Eleotridae](KEY-1087-GENERA.jsonl): 14 fatos de 2 rótulos, escopos e limitações em [relatório](../reports/KEY-1087.pt-BR.md).
+- [KEY-401 Soleidae](KEY-401-GENERA.jsonl): 78 fatos de 9 rótulos, escopos e limitações em [relatório](../reports/KEY-401.pt-BR.md).
+- [KEY-412 Monacanthidae](KEY-412-GENERA.jsonl): 34 fatos de 13 rótulos, escopos e limitações em [relatório](../reports/KEY-412.pt-BR.md).
+- [KEY-413 Ostraciidae](KEY-413-GENERA.jsonl): 24 fatos de 3 rótulos, escopos e limitações em [relatório](../reports/KEY-413.pt-BR.md).
+- [KEY-414 Tetraodontidae](KEY-414-GENERA.jsonl): 29 fatos de 9 rótulos, escopos e limitações em [relatório](../reports/KEY-414.pt-BR.md).
+- [KEY-970 Poeciliidae](KEY-970-GENERA.jsonl): 37 fatos de 6 rótulos, escopos e limitações em [relatório](../reports/KEY-970.pt-BR.md).
+
+Total acumulado 331 fatos em 61 rótulos genéricos distintos, 9 arquivos. Não ingressam no total binomial nem na inferência automática.
