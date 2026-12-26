@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (131 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
-  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
+  "scope": "Selected reviewed species (231 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
     "1": {
@@ -1085,6 +1085,651 @@
       "rank": "species",
       "name": "Odontesthes yucuman",
       "parent_id": 270070
+    },
+    "159302": {
+      "rank": "genus",
+      "name": "Bairdiella",
+      "parent_id": 125558
+    },
+    "159303": {
+      "rank": "species",
+      "name": "Bairdiella chrysoura",
+      "parent_id": 159302
+    },
+    "276072": {
+      "rank": "species",
+      "name": "Bairdiella ronchus",
+      "parent_id": 159302
+    },
+    "125523": {
+      "rank": "family",
+      "name": "Carangidae",
+      "parent_id": 1915411
+    },
+    "125936": {
+      "rank": "genus",
+      "name": "Caranx",
+      "parent_id": 125523
+    },
+    "273272": {
+      "rank": "species",
+      "name": "Caranx caninus",
+      "parent_id": 125936
+    },
+    "273273": {
+      "rank": "species",
+      "name": "Caranx fischeri",
+      "parent_id": 125936
+    },
+    "126803": {
+      "rank": "species",
+      "name": "Caranx hippos",
+      "parent_id": 125936
+    },
+    "1916094": {
+      "rank": "order",
+      "name": "Chaetodontiformes",
+      "parent_id": 293496
+    },
+    "125528": {
+      "rank": "family",
+      "name": "Chaetodontidae",
+      "parent_id": 1916094
+    },
+    "125954": {
+      "rank": "genus",
+      "name": "Chaetodon",
+      "parent_id": 125528
+    },
+    "273322": {
+      "rank": "species",
+      "name": "Chaetodon adiergastos",
+      "parent_id": 125954
+    },
+    "273326": {
+      "rank": "species",
+      "name": "Chaetodon aureofasciatus",
+      "parent_id": 125954
+    },
+    "218730": {
+      "rank": "species",
+      "name": "Chaetodon auriga",
+      "parent_id": 125954
+    },
+    "273328": {
+      "rank": "species",
+      "name": "Chaetodon baronessa",
+      "parent_id": 125954
+    },
+    "218735": {
+      "rank": "species",
+      "name": "Chaetodon bennetti",
+      "parent_id": 125954
+    },
+    "273329": {
+      "rank": "species",
+      "name": "Chaetodon burgessi",
+      "parent_id": 125954
+    },
+    "218744": {
+      "rank": "species",
+      "name": "Chaetodon citrinellus",
+      "parent_id": 125954
+    },
+    "273330": {
+      "rank": "species",
+      "name": "Chaetodon collare",
+      "parent_id": 125954
+    },
+    "273333": {
+      "rank": "species",
+      "name": "Chaetodon decussatus",
+      "parent_id": 125954
+    },
+    "273335": {
+      "rank": "species",
+      "name": "Chaetodon ephippium",
+      "parent_id": 125954
+    },
+    "273337": {
+      "rank": "species",
+      "name": "Chaetodon flavirostris",
+      "parent_id": 125954
+    },
+    "273341": {
+      "rank": "species",
+      "name": "Chaetodon guentheri",
+      "parent_id": 125954
+    },
+    "218722": {
+      "rank": "species",
+      "name": "Chaetodon guttatissimus",
+      "parent_id": 125954
+    },
+    "218738": {
+      "rank": "species",
+      "name": "Chaetodon kleinii",
+      "parent_id": 125954
+    },
+    "218734": {
+      "rank": "species",
+      "name": "Chaetodon lineolatus",
+      "parent_id": 125954
+    },
+    "218733": {
+      "rank": "species",
+      "name": "Chaetodon lunula",
+      "parent_id": 125954
+    },
+    "218743": {
+      "rank": "species",
+      "name": "Chaetodon melannotus",
+      "parent_id": 125954
+    },
+    "273347": {
+      "rank": "species",
+      "name": "Chaetodon mertensii",
+      "parent_id": 125954
+    },
+    "218752": {
+      "rank": "species",
+      "name": "Chaetodon meyeri",
+      "parent_id": 125954
+    },
+    "218756": {
+      "rank": "species",
+      "name": "Chaetodon ocellicaudus",
+      "parent_id": 125954
+    },
+    "218746": {
+      "rank": "species",
+      "name": "Chaetodon octofasciatus",
+      "parent_id": 125954
+    },
+    "273352": {
+      "rank": "species",
+      "name": "Chaetodon ornatissimus",
+      "parent_id": 125954
+    },
+    "218725": {
+      "rank": "species",
+      "name": "Chaetodon oxycephalus",
+      "parent_id": 125954
+    },
+    "273353": {
+      "rank": "species",
+      "name": "Chaetodon pelewensis",
+      "parent_id": 125954
+    },
+    "273354": {
+      "rank": "species",
+      "name": "Chaetodon plebeius",
+      "parent_id": 125954
+    },
+    "273355": {
+      "rank": "species",
+      "name": "Chaetodon punctatofasciatus",
+      "parent_id": 125954
+    },
+    "273357": {
+      "rank": "species",
+      "name": "Chaetodon rafflesii",
+      "parent_id": 125954
+    },
+    "273358": {
+      "rank": "species",
+      "name": "Chaetodon rainfordi",
+      "parent_id": 125954
+    },
+    "273359": {
+      "rank": "species",
+      "name": "Chaetodon reticulatus",
+      "parent_id": 125954
+    },
+    "273361": {
+      "rank": "species",
+      "name": "Chaetodon semeion",
+      "parent_id": 125954
+    },
+    "218740": {
+      "rank": "species",
+      "name": "Chaetodon speculum",
+      "parent_id": 125954
+    },
+    "218719": {
+      "rank": "species",
+      "name": "Chaetodon trifascialis",
+      "parent_id": 125954
+    },
+    "218741": {
+      "rank": "species",
+      "name": "Chaetodon trifasciatus",
+      "parent_id": 125954
+    },
+    "218717": {
+      "rank": "species",
+      "name": "Chaetodon ulietensis",
+      "parent_id": 125954
+    },
+    "218753": {
+      "rank": "species",
+      "name": "Chaetodon unimaculatus",
+      "parent_id": 125954
+    },
+    "218754": {
+      "rank": "species",
+      "name": "Chaetodon vagabundus",
+      "parent_id": 125954
+    },
+    "268852": {
+      "rank": "genus",
+      "name": "Corvula",
+      "parent_id": 125558
+    },
+    "314211": {
+      "rank": "species",
+      "name": "Corvula batabana",
+      "parent_id": 268852
+    },
+    "314213": {
+      "rank": "species",
+      "name": "Corvula sanctaeluciae",
+      "parent_id": 268852
+    },
+    "159304": {
+      "rank": "genus",
+      "name": "Cynoscion",
+      "parent_id": 125558
+    },
+    "276074": {
+      "rank": "species",
+      "name": "Cynoscion acoupa",
+      "parent_id": 159304
+    },
+    "276077": {
+      "rank": "species",
+      "name": "Cynoscion arenarius",
+      "parent_id": 159304
+    },
+    "276078": {
+      "rank": "species",
+      "name": "Cynoscion guatucupa",
+      "parent_id": 159304
+    },
+    "276079": {
+      "rank": "species",
+      "name": "Cynoscion jamaicensis",
+      "parent_id": 159304
+    },
+    "276080": {
+      "rank": "species",
+      "name": "Cynoscion leiarchus",
+      "parent_id": 159304
+    },
+    "276081": {
+      "rank": "species",
+      "name": "Cynoscion microlepidotus",
+      "parent_id": 159304
+    },
+    "159312": {
+      "rank": "species",
+      "name": "Cynoscion nebulosus",
+      "parent_id": 159304
+    },
+    "159305": {
+      "rank": "species",
+      "name": "Cynoscion nothus",
+      "parent_id": 159304
+    },
+    "159313": {
+      "rank": "species",
+      "name": "Cynoscion regalis",
+      "parent_id": 159304
+    },
+    "276089": {
+      "rank": "species",
+      "name": "Cynoscion similis",
+      "parent_id": 159304
+    },
+    "276091": {
+      "rank": "species",
+      "name": "Cynoscion steindachneri",
+      "parent_id": 159304
+    },
+    "276094": {
+      "rank": "species",
+      "name": "Cynoscion virescens",
+      "parent_id": 159304
+    },
+    "159678": {
+      "rank": "species",
+      "name": "Echeneis neucratoides",
+      "parent_id": 125962
+    },
+    "125612": {
+      "rank": "family",
+      "name": "Tetraodontidae",
+      "parent_id": 1849266
+    },
+    "126240": {
+      "rank": "genus",
+      "name": "Lagocephalus",
+      "parent_id": 125612
+    },
+    "127414": {
+      "rank": "species",
+      "name": "Lagocephalus lagocephalus",
+      "parent_id": 126240
+    },
+    "11014": {
+      "rank": "order",
+      "name": "Perciformes",
+      "parent_id": 293496
+    },
+    "1860372": {
+      "rank": "suborder",
+      "name": "Epinepheloidei",
+      "parent_id": 11014
+    },
+    "1776907": {
+      "rank": "family",
+      "name": "Epinephelidae",
+      "parent_id": 1860372
+    },
+    "159229": {
+      "rank": "genus",
+      "name": "Liopropoma",
+      "parent_id": 1776907
+    },
+    "275934": {
+      "rank": "species",
+      "name": "Liopropoma aberrans",
+      "parent_id": 159229
+    },
+    "1007134": {
+      "rank": "species",
+      "name": "Liopropoma olneyi",
+      "parent_id": 159229
+    },
+    "1007133": {
+      "rank": "species",
+      "name": "Liopropoma santi",
+      "parent_id": 159229
+    },
+    "1517546": {
+      "rank": "order",
+      "name": "Ovalentaria incertae sedis",
+      "parent_id": 293496
+    },
+    "151443": {
+      "rank": "family",
+      "name": "Opistognathidae",
+      "parent_id": 1517546
+    },
+    "269721": {
+      "rank": "genus",
+      "name": "Lonchopisthus",
+      "parent_id": 151443
+    },
+    "1385285": {
+      "rank": "species",
+      "name": "Lonchopisthus ancistrus",
+      "parent_id": 269721
+    },
+    "281383": {
+      "rank": "species",
+      "name": "Lonchopisthus higmani",
+      "parent_id": 269721
+    },
+    "281384": {
+      "rank": "species",
+      "name": "Lonchopisthus lemur",
+      "parent_id": 269721
+    },
+    "281386": {
+      "rank": "species",
+      "name": "Lonchopisthus micrognathus",
+      "parent_id": 269721
+    },
+    "281387": {
+      "rank": "species",
+      "name": "Lonchopisthus sinuscalifornicus",
+      "parent_id": 269721
+    },
+    "159324": {
+      "rank": "genus",
+      "name": "Menticirrhus",
+      "parent_id": 125558
+    },
+    "159326": {
+      "rank": "species",
+      "name": "Menticirrhus americanus",
+      "parent_id": 159324
+    },
+    "1493809": {
+      "rank": "species",
+      "name": "Menticirrhus cuiaranensis",
+      "parent_id": 159324
+    },
+    "159327": {
+      "rank": "species",
+      "name": "Menticirrhus littoralis",
+      "parent_id": 159324
+    },
+    "159329": {
+      "rank": "species",
+      "name": "Menticirrhus saxatilis",
+      "parent_id": 159324
+    },
+    "1517498": {
+      "rank": "order",
+      "name": "Mulliformes",
+      "parent_id": 293496
+    },
+    "125547": {
+      "rank": "family",
+      "name": "Mullidae",
+      "parent_id": 1517498
+    },
+    "205210": {
+      "rank": "genus",
+      "name": "Mulloidichthys",
+      "parent_id": 125547
+    },
+    "277991": {
+      "rank": "species",
+      "name": "Mulloidichthys martinicus",
+      "parent_id": 205210
+    },
+    "126034": {
+      "rank": "genus",
+      "name": "Mullus",
+      "parent_id": 125547
+    },
+    "159418": {
+      "rank": "species",
+      "name": "Mullus auratus",
+      "parent_id": 126034
+    },
+    "159746": {
+      "rank": "genus",
+      "name": "Opistognathus",
+      "parent_id": 151443
+    },
+    "276443": {
+      "rank": "species",
+      "name": "Opistognathus brasiliensis",
+      "parent_id": 159746
+    },
+    "276445": {
+      "rank": "species",
+      "name": "Opistognathus cuvierii",
+      "parent_id": 159746
+    },
+    "276462": {
+      "rank": "species",
+      "name": "Opistognathus lonchurus",
+      "parent_id": 159746
+    },
+    "1493904": {
+      "rank": "species",
+      "name": "Opistognathus thionyi",
+      "parent_id": 159746
+    },
+    "1493905": {
+      "rank": "species",
+      "name": "Opistognathus vicinus",
+      "parent_id": 159746
+    },
+    "270286": {
+      "rank": "genus",
+      "name": "Pareques",
+      "parent_id": 125558
+    },
+    "282139": {
+      "rank": "species",
+      "name": "Pareques acuminatus",
+      "parent_id": 270286
+    },
+    "315192": {
+      "rank": "species",
+      "name": "Pareques iwamotoi",
+      "parent_id": 270286
+    },
+    "1667999": {
+      "rank": "species",
+      "name": "Pareques lineatus",
+      "parent_id": 270286
+    },
+    "282143": {
+      "rank": "species",
+      "name": "Pareques umbrosus",
+      "parent_id": 270286
+    },
+    "126035": {
+      "rank": "genus",
+      "name": "Pseudupeneus",
+      "parent_id": 125547
+    },
+    "159421": {
+      "rank": "species",
+      "name": "Pseudupeneus maculatus",
+      "parent_id": 126035
+    },
+    "297702": {
+      "rank": "genus",
+      "name": "Roa",
+      "parent_id": 125528
+    },
+    "388869": {
+      "rank": "species",
+      "name": "Roa australis",
+      "parent_id": 297702
+    },
+    "321097": {
+      "rank": "species",
+      "name": "Roa excelsa",
+      "parent_id": 297702
+    },
+    "1421692": {
+      "rank": "species",
+      "name": "Roa haraguchiae",
+      "parent_id": 297702
+    },
+    "475056": {
+      "rank": "species",
+      "name": "Roa jayakari",
+      "parent_id": 297702
+    },
+    "475052": {
+      "rank": "species",
+      "name": "Roa modesta",
+      "parent_id": 297702
+    },
+    "1041576": {
+      "rank": "species",
+      "name": "Roa rumsfeldi",
+      "parent_id": 297702
+    },
+    "1591230": {
+      "rank": "species",
+      "name": "Roa semilunaris",
+      "parent_id": 297702
+    },
+    "1591232": {
+      "rank": "species",
+      "name": "Roa uejoi",
+      "parent_id": 297702
+    },
+    "126241": {
+      "rank": "genus",
+      "name": "Sphoeroides",
+      "parent_id": 125612
+    },
+    "127417": {
+      "rank": "species",
+      "name": "Sphoeroides pachygaster",
+      "parent_id": 126241
+    },
+    "276151": {
+      "rank": "species",
+      "name": "Stellifer brasiliensis",
+      "parent_id": 159336
+    },
+    "125945": {
+      "rank": "genus",
+      "name": "Trachinotus",
+      "parent_id": 125523
+    },
+    "218439": {
+      "rank": "species",
+      "name": "Trachinotus africanus",
+      "parent_id": 125945
+    },
+    "273288": {
+      "rank": "species",
+      "name": "Trachinotus anak",
+      "parent_id": 125945
+    },
+    "218440": {
+      "rank": "species",
+      "name": "Trachinotus baillonii",
+      "parent_id": 125945
+    },
+    "151169": {
+      "rank": "species",
+      "name": "Trachinotus blochii",
+      "parent_id": 125945
+    },
+    "218442": {
+      "rank": "species",
+      "name": "Trachinotus botla",
+      "parent_id": 125945
+    },
+    "273290": {
+      "rank": "species",
+      "name": "Trachinotus coppingeri",
+      "parent_id": 125945
+    },
+    "1370200": {
+      "rank": "species",
+      "name": "Trachinotus macrospilus",
+      "parent_id": 125945
+    },
+    "273295": {
+      "rank": "species",
+      "name": "Trachinotus mookalee",
+      "parent_id": 125945
+    },
+    "126036": {
+      "rank": "genus",
+      "name": "Upeneus",
+      "parent_id": 125547
+    },
+    "159422": {
+      "rank": "species",
+      "name": "Upeneus parvus",
+      "parent_id": 126036
     }
   },
   "species_mappings": [
@@ -2869,6 +3514,1017 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282047",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parahollardia%20schmidti?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1041",
+      "name_in_source": "Bairdiella chrysoura",
+      "aphia_id_in_source": 159303,
+      "accepted_name": "Bairdiella chrysoura",
+      "accepted_aphia_id": 159303,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159303",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bairdiella%20chrysoura?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1041",
+      "name_in_source": "Bairdiella ronchus",
+      "aphia_id_in_source": 276072,
+      "accepted_name": "Bairdiella ronchus",
+      "accepted_aphia_id": 276072,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276072",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bairdiella%20ronchus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1027",
+      "name_in_source": "Caranx caninus",
+      "aphia_id_in_source": 273272,
+      "accepted_name": "Caranx caninus",
+      "accepted_aphia_id": 273272,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273272",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Caranx%20caninus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1027",
+      "name_in_source": "Caranx fischeri",
+      "aphia_id_in_source": 273273,
+      "accepted_name": "Caranx fischeri",
+      "accepted_aphia_id": 273273,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273273",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Caranx%20fischeri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1027",
+      "name_in_source": "Caranx hippos",
+      "aphia_id_in_source": 126803,
+      "accepted_name": "Caranx hippos",
+      "accepted_aphia_id": 126803,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126803",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Caranx%20hippos?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon adiergastos",
+      "aphia_id_in_source": 273322,
+      "accepted_name": "Chaetodon adiergastos",
+      "accepted_aphia_id": 273322,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273322",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20adiergastos?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon aureofasciatus",
+      "aphia_id_in_source": 273326,
+      "accepted_name": "Chaetodon aureofasciatus",
+      "accepted_aphia_id": 273326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20aureofasciatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon auriga",
+      "aphia_id_in_source": 218730,
+      "accepted_name": "Chaetodon auriga",
+      "accepted_aphia_id": 218730,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218730",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20auriga?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon baronessa",
+      "aphia_id_in_source": 273328,
+      "accepted_name": "Chaetodon baronessa",
+      "accepted_aphia_id": 273328,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20baronessa?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon bennetti",
+      "aphia_id_in_source": 218735,
+      "accepted_name": "Chaetodon bennetti",
+      "accepted_aphia_id": 218735,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218735",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20bennetti?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon burgessi",
+      "aphia_id_in_source": 273329,
+      "accepted_name": "Chaetodon burgessi",
+      "accepted_aphia_id": 273329,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273329",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20burgessi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon citrinellus",
+      "aphia_id_in_source": 218744,
+      "accepted_name": "Chaetodon citrinellus",
+      "accepted_aphia_id": 218744,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218744",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20citrinellus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon collare",
+      "aphia_id_in_source": 273330,
+      "accepted_name": "Chaetodon collare",
+      "accepted_aphia_id": 273330,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273330",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20collare?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon decussatus",
+      "aphia_id_in_source": 273333,
+      "accepted_name": "Chaetodon decussatus",
+      "accepted_aphia_id": 273333,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273333",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20decussatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon ephippium",
+      "aphia_id_in_source": 273335,
+      "accepted_name": "Chaetodon ephippium",
+      "accepted_aphia_id": 273335,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273335",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20ephippium?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon flavirostris",
+      "aphia_id_in_source": 273337,
+      "accepted_name": "Chaetodon flavirostris",
+      "accepted_aphia_id": 273337,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273337",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20flavirostris?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon guentheri",
+      "aphia_id_in_source": 273341,
+      "accepted_name": "Chaetodon guentheri",
+      "accepted_aphia_id": 273341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20guentheri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon guttatissimus",
+      "aphia_id_in_source": 218722,
+      "accepted_name": "Chaetodon guttatissimus",
+      "accepted_aphia_id": 218722,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218722",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20guttatissimus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon kleinii",
+      "aphia_id_in_source": 218738,
+      "accepted_name": "Chaetodon kleinii",
+      "accepted_aphia_id": 218738,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218738",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20kleinii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon lineolatus",
+      "aphia_id_in_source": 218734,
+      "accepted_name": "Chaetodon lineolatus",
+      "accepted_aphia_id": 218734,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218734",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20lineolatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon lunula",
+      "aphia_id_in_source": 218733,
+      "accepted_name": "Chaetodon lunula",
+      "accepted_aphia_id": 218733,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218733",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20lunula?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon melannotus",
+      "aphia_id_in_source": 218743,
+      "accepted_name": "Chaetodon melannotus",
+      "accepted_aphia_id": 218743,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218743",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20melannotus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon mertensii",
+      "aphia_id_in_source": 273347,
+      "accepted_name": "Chaetodon mertensii",
+      "accepted_aphia_id": 273347,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273347",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20mertensii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon meyeri",
+      "aphia_id_in_source": 218752,
+      "accepted_name": "Chaetodon meyeri",
+      "accepted_aphia_id": 218752,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20meyeri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon ocellicaudus",
+      "aphia_id_in_source": 218756,
+      "accepted_name": "Chaetodon ocellicaudus",
+      "accepted_aphia_id": 218756,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218756",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20ocellicaudus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon octofasciatus",
+      "aphia_id_in_source": 218746,
+      "accepted_name": "Chaetodon octofasciatus",
+      "accepted_aphia_id": 218746,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218746",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20octofasciatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon ornatissimus",
+      "aphia_id_in_source": 273352,
+      "accepted_name": "Chaetodon ornatissimus",
+      "accepted_aphia_id": 273352,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273352",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20ornatissimus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon oxycephalus",
+      "aphia_id_in_source": 218725,
+      "accepted_name": "Chaetodon oxycephalus",
+      "accepted_aphia_id": 218725,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20oxycephalus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon pelewensis",
+      "aphia_id_in_source": 273353,
+      "accepted_name": "Chaetodon pelewensis",
+      "accepted_aphia_id": 273353,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273353",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20pelewensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon plebeius",
+      "aphia_id_in_source": 273354,
+      "accepted_name": "Chaetodon plebeius",
+      "accepted_aphia_id": 273354,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273354",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20plebeius?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon punctatofasciatus",
+      "aphia_id_in_source": 273355,
+      "accepted_name": "Chaetodon punctatofasciatus",
+      "accepted_aphia_id": 273355,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273355",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20punctatofasciatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon rafflesii",
+      "aphia_id_in_source": 273357,
+      "accepted_name": "Chaetodon rafflesii",
+      "accepted_aphia_id": 273357,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273357",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20rafflesii?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon rainfordi",
+      "aphia_id_in_source": 273358,
+      "accepted_name": "Chaetodon rainfordi",
+      "accepted_aphia_id": 273358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20rainfordi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon reticulatus",
+      "aphia_id_in_source": 273359,
+      "accepted_name": "Chaetodon reticulatus",
+      "accepted_aphia_id": 273359,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273359",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20reticulatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon semeion",
+      "aphia_id_in_source": 273361,
+      "accepted_name": "Chaetodon semeion",
+      "accepted_aphia_id": 273361,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20semeion?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon speculum",
+      "aphia_id_in_source": 218740,
+      "accepted_name": "Chaetodon speculum",
+      "accepted_aphia_id": 218740,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218740",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20speculum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon trifascialis",
+      "aphia_id_in_source": 218719,
+      "accepted_name": "Chaetodon trifascialis",
+      "accepted_aphia_id": 218719,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218719",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20trifascialis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon trifasciatus",
+      "aphia_id_in_source": 218741,
+      "accepted_name": "Chaetodon trifasciatus",
+      "accepted_aphia_id": 218741,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218741",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20trifasciatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon ulietensis",
+      "aphia_id_in_source": 218717,
+      "accepted_name": "Chaetodon ulietensis",
+      "accepted_aphia_id": 218717,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218717",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20ulietensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon unimaculatus",
+      "aphia_id_in_source": 218753,
+      "accepted_name": "Chaetodon unimaculatus",
+      "accepted_aphia_id": 218753,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218753",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20unimaculatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-771",
+      "name_in_source": "Chaetodon vagabundus",
+      "aphia_id_in_source": 218754,
+      "accepted_name": "Chaetodon vagabundus",
+      "accepted_aphia_id": 218754,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218754",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaetodon%20vagabundus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1042",
+      "name_in_source": "Corvula batabana",
+      "aphia_id_in_source": 314211,
+      "accepted_name": "Corvula batabana",
+      "accepted_aphia_id": 314211,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314211",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Corvula%20batabana?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1042",
+      "name_in_source": "Corvula sanctaeluciae",
+      "aphia_id_in_source": 314213,
+      "accepted_name": "Corvula sanctaeluciae",
+      "accepted_aphia_id": 314213,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314213",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Corvula%20sanctaeluciae?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion acoupa",
+      "aphia_id_in_source": 276074,
+      "accepted_name": "Cynoscion acoupa",
+      "accepted_aphia_id": 276074,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276074",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20acoupa?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion arenarius",
+      "aphia_id_in_source": 276077,
+      "accepted_name": "Cynoscion arenarius",
+      "accepted_aphia_id": 276077,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276077",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20arenarius?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion guatucupa",
+      "aphia_id_in_source": 276078,
+      "accepted_name": "Cynoscion guatucupa",
+      "accepted_aphia_id": 276078,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276078",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20guatucupa?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion jamaicensis",
+      "aphia_id_in_source": 276079,
+      "accepted_name": "Cynoscion jamaicensis",
+      "accepted_aphia_id": 276079,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276079",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20jamaicensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion leiarchus",
+      "aphia_id_in_source": 276080,
+      "accepted_name": "Cynoscion leiarchus",
+      "accepted_aphia_id": 276080,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276080",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20leiarchus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion microlepidotus",
+      "aphia_id_in_source": 276081,
+      "accepted_name": "Cynoscion microlepidotus",
+      "accepted_aphia_id": 276081,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276081",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20microlepidotus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion nebulosus",
+      "aphia_id_in_source": 159312,
+      "accepted_name": "Cynoscion nebulosus",
+      "accepted_aphia_id": 159312,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20nebulosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion nothus",
+      "aphia_id_in_source": 159305,
+      "accepted_name": "Cynoscion nothus",
+      "accepted_aphia_id": 159305,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159305",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20nothus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion regalis",
+      "aphia_id_in_source": 159313,
+      "accepted_name": "Cynoscion regalis",
+      "accepted_aphia_id": 159313,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159313",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20regalis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion similis",
+      "aphia_id_in_source": 276089,
+      "accepted_name": "Cynoscion similis",
+      "accepted_aphia_id": 276089,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20similis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion steindachneri",
+      "aphia_id_in_source": 276091,
+      "accepted_name": "Cynoscion steindachneri",
+      "accepted_aphia_id": 276091,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276091",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20steindachneri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1043",
+      "name_in_source": "Cynoscion virescens",
+      "aphia_id_in_source": 276094,
+      "accepted_name": "Cynoscion virescens",
+      "accepted_aphia_id": 276094,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276094",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoscion%20virescens?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1025",
+      "name_in_source": "Echeneis neucratoides",
+      "aphia_id_in_source": 159678,
+      "accepted_name": "Echeneis neucratoides",
+      "accepted_aphia_id": 159678,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159678",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Echeneis%20neucratoides?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1109",
+      "name_in_source": "Lagocephalus lagocephalus",
+      "aphia_id_in_source": 127414,
+      "accepted_name": "Lagocephalus lagocephalus",
+      "accepted_aphia_id": 127414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lagocephalus%20lagocephalus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1002",
+      "name_in_source": "Liopropoma aberrans",
+      "aphia_id_in_source": 275934,
+      "accepted_name": "Liopropoma aberrans",
+      "accepted_aphia_id": 275934,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275934",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20aberrans?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1002",
+      "name_in_source": "Liopropoma olneyi",
+      "aphia_id_in_source": 1007134,
+      "accepted_name": "Liopropoma olneyi",
+      "accepted_aphia_id": 1007134,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007134",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20olneyi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1002",
+      "name_in_source": "Liopropoma santi",
+      "aphia_id_in_source": 1007133,
+      "accepted_name": "Liopropoma santi",
+      "accepted_aphia_id": 1007133,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007133",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20santi?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-LONCHOPISTHUS-2017",
+      "name_in_source": "Lonchopisthus ancistrus",
+      "aphia_id_in_source": 1385285,
+      "accepted_name": "Lonchopisthus ancistrus",
+      "accepted_aphia_id": 1385285,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1385285",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchopisthus%20ancistrus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-LONCHOPISTHUS-2017",
+      "name_in_source": "Lonchopisthus higmani",
+      "aphia_id_in_source": 281383,
+      "accepted_name": "Lonchopisthus higmani",
+      "accepted_aphia_id": 281383,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281383",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchopisthus%20higmani?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-LONCHOPISTHUS-2017",
+      "name_in_source": "Lonchopisthus lemur",
+      "aphia_id_in_source": 281384,
+      "accepted_name": "Lonchopisthus lemur",
+      "accepted_aphia_id": 281384,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchopisthus%20lemur?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-LONCHOPISTHUS-2017",
+      "name_in_source": "Lonchopisthus micrognathus",
+      "aphia_id_in_source": 281386,
+      "accepted_name": "Lonchopisthus micrognathus",
+      "accepted_aphia_id": 281386,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281386",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchopisthus%20micrognathus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-LONCHOPISTHUS-2017",
+      "name_in_source": "Lonchopisthus sinuscalifornicus",
+      "aphia_id_in_source": 281387,
+      "accepted_name": "Lonchopisthus sinuscalifornicus",
+      "accepted_aphia_id": 281387,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281387",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lonchopisthus%20sinuscalifornicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus americanus",
+      "aphia_id_in_source": 159326,
+      "accepted_name": "Menticirrhus americanus",
+      "accepted_aphia_id": 159326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus%20americanus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus cuiaranensis",
+      "aphia_id_in_source": 1493809,
+      "accepted_name": "Menticirrhus cuiaranensis",
+      "accepted_aphia_id": 1493809,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1493809",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus%20cuiaranensis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus littoralis",
+      "aphia_id_in_source": 159327,
+      "accepted_name": "Menticirrhus littoralis",
+      "accepted_aphia_id": 159327,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159327",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus%20littoralis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus martinicensis",
+      "aphia_id_in_source": 309093,
+      "accepted_name": "Menticirrhus americanus",
+      "accepted_aphia_id": 159326,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus%20martinicensis?like=false&marine_only=true",
+      "concept_warning": "Authority conflict with modern primary revision; preserve the M. martinicensis diagnostic concept and do not treat its facts as M. americanus."
+    },
+    {
+      "report": "KEY-1047",
+      "name_in_source": "Menticirrhus saxatilis",
+      "aphia_id_in_source": 159329,
+      "accepted_name": "Menticirrhus saxatilis",
+      "accepted_aphia_id": 159329,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159329",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus%20saxatilis?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1054",
+      "name_in_source": "Mulloidichthys martinicus",
+      "aphia_id_in_source": 277991,
+      "accepted_name": "Mulloidichthys martinicus",
+      "accepted_aphia_id": 277991,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277991",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mulloidichthys%20martinicus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1054",
+      "name_in_source": "Mullus auratus",
+      "aphia_id_in_source": 159418,
+      "accepted_name": "Mullus auratus",
+      "accepted_aphia_id": 159418,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159418",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mullus%20auratus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus brasiliensis",
+      "aphia_id_in_source": 276443,
+      "accepted_name": "Opistognathus brasiliensis",
+      "accepted_aphia_id": 276443,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276443",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus%20brasiliensis?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus cuvierii",
+      "aphia_id_in_source": 276445,
+      "accepted_name": "Opistognathus cuvierii",
+      "accepted_aphia_id": 276445,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276445",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus%20cuvierii?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus lonchurus",
+      "aphia_id_in_source": 276462,
+      "accepted_name": "Opistognathus lonchurus",
+      "accepted_aphia_id": 276462,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276462",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus%20lonchurus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus thionyi",
+      "aphia_id_in_source": 1493904,
+      "accepted_name": "Opistognathus thionyi",
+      "accepted_aphia_id": 1493904,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1493904",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus%20thionyi?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-OPIS-BRAZIL-2018",
+      "name_in_source": "Opistognathus vicinus",
+      "aphia_id_in_source": 1493905,
+      "accepted_name": "Opistognathus vicinus",
+      "accepted_aphia_id": 1493905,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1493905",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus%20vicinus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1050",
+      "name_in_source": "Pareques acuminatus",
+      "aphia_id_in_source": 282139,
+      "accepted_name": "Pareques acuminatus",
+      "accepted_aphia_id": 282139,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282139",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pareques%20acuminatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1050",
+      "name_in_source": "Pareques iwamotoi",
+      "aphia_id_in_source": 315192,
+      "accepted_name": "Pareques iwamotoi",
+      "accepted_aphia_id": 315192,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/315192",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pareques%20iwamotoi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1050",
+      "name_in_source": "Pareques lineatus",
+      "aphia_id_in_source": 1667999,
+      "accepted_name": "Pareques lineatus",
+      "accepted_aphia_id": 1667999,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1667999",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pareques%20lineatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1050",
+      "name_in_source": "Pareques umbrosus",
+      "aphia_id_in_source": 282143,
+      "accepted_name": "Pareques umbrosus",
+      "accepted_aphia_id": 282143,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282143",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pareques%20umbrosus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1054",
+      "name_in_source": "Pseudupeneus maculatus",
+      "aphia_id_in_source": 159421,
+      "accepted_name": "Pseudupeneus maculatus",
+      "accepted_aphia_id": 159421,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159421",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudupeneus%20maculatus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa australis",
+      "aphia_id_in_source": 388869,
+      "accepted_name": "Roa australis",
+      "accepted_aphia_id": 388869,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/388869",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20australis?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa excelsa",
+      "aphia_id_in_source": 321097,
+      "accepted_name": "Roa excelsa",
+      "accepted_aphia_id": 321097,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/321097",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20excelsa?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa haraguchiae",
+      "aphia_id_in_source": 1421692,
+      "accepted_name": "Roa haraguchiae",
+      "accepted_aphia_id": 1421692,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1421692",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20haraguchiae?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa jayakari",
+      "aphia_id_in_source": 475056,
+      "accepted_name": "Roa jayakari",
+      "accepted_aphia_id": 475056,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/475056",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20jayakari?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa modesta",
+      "aphia_id_in_source": 475052,
+      "accepted_name": "Roa modesta",
+      "accepted_aphia_id": 475052,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/475052",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20modesta?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa rumsfeldi",
+      "aphia_id_in_source": 1041576,
+      "accepted_name": "Roa rumsfeldi",
+      "accepted_aphia_id": 1041576,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1041576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20rumsfeldi?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa semilunaris",
+      "aphia_id_in_source": 1591230,
+      "accepted_name": "Roa semilunaris",
+      "accepted_aphia_id": 1591230,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1591230",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20semilunaris?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-ROA-LEE-2022",
+      "name_in_source": "Roa uejoi",
+      "aphia_id_in_source": 1591232,
+      "accepted_name": "Roa uejoi",
+      "accepted_aphia_id": 1591232,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1591232",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Roa%20uejoi?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1109",
+      "name_in_source": "Sphoeroides pachygaster",
+      "aphia_id_in_source": 127417,
+      "accepted_name": "Sphoeroides pachygaster",
+      "accepted_aphia_id": 127417,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127417",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphoeroides%20pachygaster?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1052",
+      "name_in_source": "Stellifer brasiliensis",
+      "aphia_id_in_source": 276151,
+      "accepted_name": "Stellifer brasiliensis",
+      "accepted_aphia_id": 276151,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276151",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stellifer%20brasiliensis?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus africanus",
+      "aphia_id_in_source": 218439,
+      "accepted_name": "Trachinotus africanus",
+      "accepted_aphia_id": 218439,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218439",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20africanus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus anak",
+      "aphia_id_in_source": 273288,
+      "accepted_name": "Trachinotus anak",
+      "accepted_aphia_id": 273288,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273288",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20anak?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus baillonii",
+      "aphia_id_in_source": 218440,
+      "accepted_name": "Trachinotus baillonii",
+      "accepted_aphia_id": 218440,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20baillonii?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus blochii",
+      "aphia_id_in_source": 151169,
+      "accepted_name": "Trachinotus blochii",
+      "accepted_aphia_id": 151169,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151169",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20blochii?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus botla",
+      "aphia_id_in_source": 218442,
+      "accepted_name": "Trachinotus botla",
+      "accepted_aphia_id": 218442,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218442",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20botla?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus coppingeri",
+      "aphia_id_in_source": 273290,
+      "accepted_name": "Trachinotus coppingeri",
+      "accepted_aphia_id": 273290,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273290",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20coppingeri?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus macrospilus",
+      "aphia_id_in_source": 1370200,
+      "accepted_name": "Trachinotus macrospilus",
+      "accepted_aphia_id": 1370200,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1370200",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20macrospilus?like=false&marine_only=true"
+    },
+    {
+      "report": "SUP-TRACHINOTUS-2019",
+      "name_in_source": "Trachinotus mookalee",
+      "aphia_id_in_source": 273295,
+      "accepted_name": "Trachinotus mookalee",
+      "accepted_aphia_id": 273295,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachinotus%20mookalee?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1054",
+      "name_in_source": "Upeneus parvus",
+      "aphia_id_in_source": 159422,
+      "accepted_name": "Upeneus parvus",
+      "accepted_aphia_id": 159422,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159422",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Upeneus%20parvus?like=false&marine_only=true"
     }
   ]
 }
