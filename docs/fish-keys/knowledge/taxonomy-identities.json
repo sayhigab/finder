@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-12-26",
+  "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
+  "scope": "Selected six reviewed species. This is not a mirror of the WoRMS database nor an assertion of universal taxonomy. Historical names stay in diagnostic records; map ONLY taxonomic names, never re-identify a specimen by synonym.",
+  "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json.",
+  "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
+  "nodes_by_aphia_id": {
+    "1": {
+      "rank": "superdomain",
+      "name": "Biota",
+      "parent_id": null
+    },
+    "2": {
+      "rank": "kingdom",
+      "name": "Animalia",
+      "parent_id": 1
+    },
+    "1821": {
+      "rank": "phylum",
+      "name": "Chordata",
+      "parent_id": 2
+    },
+    "146419": {
+      "rank": "subphylum",
+      "name": "Vertebrata",
+      "parent_id": 1821
+    },
+    "1828": {
+      "rank": "infraphylum",
+      "name": "Gnathostomata",
+      "parent_id": 146419
+    },
+    "152352": {
+      "rank": "parvphylum",
+      "name": "Osteichthyes",
+      "parent_id": 1828
+    },
+    "10194": {
+      "rank": "gigaclass",
+      "name": "Actinopterygii",
+      "parent_id": 152352
+    },
+    "843664": {
+      "rank": "superclass",
+      "name": "Actinopteri",
+      "parent_id": 10194
+    },
+    "293496": {
+      "rank": "class",
+      "name": "Teleostei",
+      "parent_id": 843664
+    },
+    "1517577": {
+      "rank": "order",
+      "name": "Eupercaria incertae sedis1",
+      "parent_id": 293496
+    },
+    "125558": {
+      "rank": "family",
+      "name": "Sciaenidae",
+      "parent_id": 1517577
+    },
+    "296581": {
+      "rank": "genus",
+      "name": "Eques",
+      "parent_id": 125558
+    },
+    "1389965": {
+      "rank": "species",
+      "name": "Eques lanceolatus",
+      "parent_id": 296581
+    },
+    "317872": {
+      "rank": "species",
+      "name": "Eques punctatus",
+      "parent_id": 296581
+    },
+    "151157": {
+      "rank": "genus",
+      "name": "Micropogonias",
+      "parent_id": 125558
+    },
+    "275307": {
+      "rank": "species",
+      "name": "Micropogonias furnieri",
+      "parent_id": 151157
+    },
+    "151158": {
+      "rank": "species",
+      "name": "Micropogonias undulatus",
+      "parent_id": 151157
+    },
+    "159319": {
+      "rank": "genus",
+      "name": "Larimus",
+      "parent_id": 125558
+    },
+    "159320": {
+      "rank": "species",
+      "name": "Larimus fasciatus",
+      "parent_id": 159319
+    },
+    "276129": {
+      "rank": "species",
+      "name": "Larimus breviceps",
+      "parent_id": 159319
+    }
+  },
+  "species_mappings": [
+    {
+      "report": "KEY-1044",
+      "name_in_source": "Equetus lanceolatus",
+      "aphia_id_in_source": 159315,
+      "accepted_name": "Eques lanceolatus",
+      "accepted_aphia_id": 1389965,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1389965",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Equetus%20lanceolatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1044",
+      "name_in_source": "Equetus punctatus",
+      "aphia_id_in_source": 276097,
+      "accepted_name": "Eques punctatus",
+      "accepted_aphia_id": 317872,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/317872",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Equetus%20punctatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1048",
+      "name_in_source": "Micropogonias furnieri",
+      "aphia_id_in_source": 275307,
+      "accepted_name": "Micropogonias furnieri",
+      "accepted_aphia_id": 275307,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Micropogonias%20furnieri?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1048",
+      "name_in_source": "Micropogonias undulatus",
+      "aphia_id_in_source": 151158,
+      "accepted_name": "Micropogonias undulatus",
+      "accepted_aphia_id": 151158,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151158",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Micropogonias%20undulatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1045",
+      "name_in_source": "Larimus fasciatus",
+      "aphia_id_in_source": 159320,
+      "accepted_name": "Larimus fasciatus",
+      "accepted_aphia_id": 159320,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159320",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Larimus%20fasciatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-1045",
+      "name_in_source": "Larimus breviceps",
+      "aphia_id_in_source": 276129,
+      "accepted_name": "Larimus breviceps",
+      "accepted_aphia_id": 276129,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276129",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Larimus%20breviceps?like=false&marine_only=true"
+    }
+  ]
+}
