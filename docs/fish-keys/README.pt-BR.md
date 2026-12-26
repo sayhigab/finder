@@ -1,6 +1,6 @@
 # Finder — biblioteca de estudos individuais de chaves ictiológicas
 
-**Última atualização:** 26/12/2026. **Progresso: 8 de 1.687 entradas lidas integralmente (0,47%), sendo 6 na fonte original e 2 na versão digital FishBase com conferência do original pendente; 1.679 ainda não estudadas.** Uma chave suplementar original foi estudada separadamente. Este é o índice e resumo cumulativo de todos os relatórios individuais, não um substituto por um relatório único.
+**Última atualização:** 26/12/2026. **Progresso: 8 de 1.687 entradas lidas integralmente (0,47%), sendo 6 na fonte original e 2 na versão digital FishBase com conferência do original pendente; 1.679 ainda não estudadas.** Três chaves suplementares originais foram estudadas separadamente. Este é o índice e resumo cumulativo de todos os relatórios individuais, não um substituto por um relatório único.
 
 ## Nova finalidade: base de conhecimento diagnóstica
 
@@ -8,12 +8,19 @@ A partir de 26/12/2026, a prioridade é gerar perfis por espécie, suficientes p
 
 | Relatório individual | Conhecimento publicado | Dupla leitura e estado |
 |---|---|---|
-| [KEY-771](reports/KEY-771.pt-BR.md) | [114 registros, 36 espécies](knowledge/KEY-771-FOA.jsonl); 78 numéricos, 36 descrições externas, CC BY 3.0 AU; fonte institucional secundária | [Chave + 36 fichas conferidas independentemente](reviews/KEY-771.pt-BR.md); 13 terminais pendentes; relatório parcial. |
-| [SUP-ROA-LEE-2022](reports/SUP-ROA-LEE-2022.pt-BR.md) | [105 afirmações, 8 espécies](knowledge/SUP-ROA-LEE-2022.jsonl) sob CC BY 4.0; três espécies com dados quantitativos comparativos | [Releitura e confronto concluídos](reviews/SUP-ROA-LEE-2022.pt-BR.md), revisão especialista e listas de características adicionais ainda possíveis. |
-| [KEY-1734](reports/KEY-1734.pt-BR.md) | 8 perfis de referência em fonte complementar, **os mesmos 105 registros acima, não duplicados** | Original fechado; versão FishBase digital lida; segunda leitura dessa chave pendente. |
-| KEY-1016, KEY-1027, KEY-1056, KEY-1109, KEY-265, KEY-1480 | Perfis por espécie em ampliação; relatórios anteriores auditam fontes, não contam como conhecimento concluído | Dupla checagem e atualização pendentes. |
+| [KEY-771](reports/KEY-771.pt-BR.md) | [114 registros, 36 espécies](knowledge/KEY-771-FOA.jsonl); 78 numéricos, 36 descrições externas, CC BY 3.0 AU; fonte secundária | [Chave + 36 fichas conferidas independentemente](reviews/KEY-771.pt-BR.md); 13 terminais pendentes. |
+| [SUP-ROA-LEE-2022](reports/SUP-ROA-LEE-2022.pt-BR.md) | [105 afirmações, 8 espécies](knowledge/SUP-ROA-LEE-2022.jsonl), CC BY 4.0 | [Dupla releitura e confronto](reviews/SUP-ROA-LEE-2022.pt-BR.md); cobertura inicial de todos os oito terminais. |
+| [KEY-1734](reports/KEY-1734.pt-BR.md) | 8 perfis de fonte complementar, os mesmos 105 registros acima | [Dupla leitura digital concluída](reviews/KEY-1734.pt-BR.md), original fechado; fonte original ainda pendente. |
+| [KEY-1109](reports/KEY-1109.pt-BR.md) | [22 registros em 2 espécies](knowledge/KEY-1109-OPEN.jsonl), literatura CC BY/CC0; notas de outras espécies e comparador moderno | [Dupla revisão](reviews/KEY-1109.pt-BR.md); três terminais com dados primários, cinco secundários; sete sem perfil. |
+| [KEY-1027](reports/KEY-1027.pt-BR.md) | [24 registros, 3 espécies do complexo Caranx hippos](knowledge/KEY-1027-CARANX-2007.jsonl), domínio público, duas comparadoras externas | [Dupla releitura de fonte e subconjunto](reviews/KEY-1027.pt-BR.md); completar outros terminais. |
+| [SUP-LONCHOPISTHUS-2017](reports/SUP-LONCHOPISTHUS-2017.pt-BR.md) | [75 registros, 5 espécies](knowledge/SUP-LONCHOPISTHUS-2017.jsonl), CC BY 4.0 | [Dupla leitura](reviews/SUP-LONCHOPISTHUS-2017.pt-BR.md); cinco perfis de referência. |
+| [KEY-1016](reports/KEY-1016.pt-BR.md) | quatro terminais Lonchopisthus com perfis do suplemento, sem duplicação | Chave relida independentemente; 13 terminais Opistognathus pendentes. |
+| [SUP-TRACHINOTUS-2019](reports/SUP-TRACHINOTUS-2019.pt-BR.md) | [85 registros, 8 espécies](knowledge/SUP-TRACHINOTUS-2019.jsonl), CC BY 3.0 e CC BY 3.0 AU | [Dupla leitura e confronto](reviews/SUP-TRACHINOTUS-2019.pt-BR.md); cobertura inicial dos oito terminais. |
+| [KEY-265](reports/KEY-265.pt-BR.md) | sete perfis históricos e comparação moderna compartilhada no suplemento (sem duplicação) | Chave e sete fichas verificadas duas vezes; cobertura inicial dos sete terminais concluída. |
+| [KEY-1056](reports/KEY-1056.pt-BR.md) | sete perfis diagnósticos factuais com páginas, sem corpus de fonte restrita | [Dupla leitura](reviews/KEY-1056.pt-BR.md), licença de corpus e espécie sem terminal P. brasiliensis pendentes. |
+| [KEY-1480](reports/KEY-1480.pt-BR.md) | fonte digital; perfis ainda em preparação | Segunda leitura em andamento; original não recuperado. |
 
-**Total de base estruturada publicada: 219 registros em 44 espécies distintas, todos com fonte, unidade e escopo, ainda sem validação de classificação visual.** Apenas o suplemento Roa possui perfis iniciais para todos os terminais e releitura independente da fonte; nenhum código FishBase está concluído no novo critério completo, embora oito tenham sido lidos integralmente. Não contabilizar uma compilação parcial como chave finalizada. O restante da fila continua aberto e o progresso será atualizado conforme as duplas verificações. 
+**Total de base estruturada publicada: 425 registros em 62 espécies distintas, em seis arquivos JSONL.** Cada registro tem fonte, unidade e escopo; não são exemplos de treino visual. **1 de 1.687 códigos com cobertura diagnóstica inicial completa e duas leituras (KEY-265); outros sete já lidos integralmente, seis deles com revisão dupla e conhecimento parcial, um aguardando segunda verificação.** Suplementos de Roa, Lonchopisthus e Trachinotus fora da contagem do catálogo. Nenhum relatório representa identificação validada; cobertura inicial não impede revisões/expansão futuras. 
 
 ## Escopo e método de inventário
 
@@ -36,9 +43,11 @@ O índice é uma ferramenta bibliográfica, não uma base de conhecimento automa
 
 **Totais de leitura:** 131 pares, 262 alternativas e 140 posições terminais nas versões lidas, incluindo terminais repetidos/provisórios. Não são 140 espécies válidas nem identificações verificadas. 8/8 chaves lidas na íntegra (6 originais e 2 digitais); 0/8 autorizadas para execução automática. Os dois textos originais ainda não conferidos estão explicitamente pendentes. Taxonomia contemporânea e observabilidade ainda não foram validadas integralmente. Nenhuma imagem, treinamento ou acurácia produzida neste levantamento.
 
-## Estudo suplementar (não computado no índice FishBase)
+## Estudos suplementares (não computados no índice FishBase)
 
 [SUP-ROA-LEE-2022](reports/SUP-ROA-LEE-2022.pt-BR.md): chave original de [Lee, Chiu & Chen 2022, pp. 147–148](https://doi.org/10.3897/aiep.52.82342), licença CC BY 4.0, sete pares e oito terminais. A própria tabela merística contém valores além do intervalo de uma alternativa. Esse estudo também oferece morfologia e CO1 de vouchers, sem autorização para inferir equivalência entre DNA e classificação fotográfica.
+
+[SUP-LONCHOPISTHUS-2017](reports/SUP-LONCHOPISTHUS-2017.pt-BR.md) e [SUP-TRACHINOTUS-2019](reports/SUP-TRACHINOTUS-2019.pt-BR.md): diagnósticos comparativos, revisão independente e fonte aberta com variáveis por espécie; consulte a tabela de conhecimento acima.
 
 ## Síntese integrada e implicações para o projeto
 
