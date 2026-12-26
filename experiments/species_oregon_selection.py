@@ -14,7 +14,7 @@ CATEGORIES = ("douglas squirrel", "black-tailed deer", "townsend's chipmunk",
               "humboldt's flying squirrel", "roosevelt elk", "virginia opossum",
               "black bear", "western spotted skunk", "mountain beaver", "bobcat",
               "gray fox", "northern raccoon", "empty")
-PIN = None
+PIN = "fe106a352d1ba4380db732ccfca200a7b89a6295301f2dd78c0aaf020d30c725"
 
 
 def digest(path):
