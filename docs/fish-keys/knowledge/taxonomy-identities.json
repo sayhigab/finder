@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (41 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (49 accepted AphiaIDs); historical combinations and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopterygii used at class level. Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -390,6 +390,61 @@
       "rank": "species",
       "name": "Mugil rubrioculus",
       "parent_id": 126032
+    },
+    "205415": {
+      "rank": "genus",
+      "name": "Melichthys",
+      "parent_id": 125607
+    },
+    "219879": {
+      "rank": "species",
+      "name": "Melichthys vidua",
+      "parent_id": 205415
+    },
+    "219881": {
+      "rank": "species",
+      "name": "Melichthys niger",
+      "parent_id": 205415
+    },
+    "219882": {
+      "rank": "species",
+      "name": "Melichthys indicus",
+      "parent_id": 205415
+    },
+    "206762": {
+      "rank": "genus",
+      "name": "Pseudobalistes",
+      "parent_id": 125607
+    },
+    "219884": {
+      "rank": "species",
+      "name": "Pseudobalistes flavimarginatus",
+      "parent_id": 206762
+    },
+    "219885": {
+      "rank": "species",
+      "name": "Pseudobalistes fuscus",
+      "parent_id": 206762
+    },
+    "203929": {
+      "rank": "genus",
+      "name": "Sufflamen",
+      "parent_id": 125607
+    },
+    "219894": {
+      "rank": "species",
+      "name": "Sufflamen bursa",
+      "parent_id": 203929
+    },
+    "276851": {
+      "rank": "species",
+      "name": "Sufflamen chrysopterum",
+      "parent_id": 203929
+    },
+    "276852": {
+      "rank": "species",
+      "name": "Sufflamen fraenatum",
+      "parent_id": 203929
     }
   },
   "species_mappings": [
@@ -929,6 +984,131 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273658",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20rubrioculus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-407",
+      "name_in_source": "Melichthys niger",
+      "aphia_id_in_source": 219881,
+      "accepted_name": "Melichthys niger",
+      "accepted_aphia_id": 219881,
+      "authority_in_name_record": "(Bloch, 1786)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219881",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Melichthys%20niger?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-407",
+      "name_in_source": "Melichthys vidua",
+      "aphia_id_in_source": 219879,
+      "accepted_name": "Melichthys vidua",
+      "accepted_aphia_id": 219879,
+      "authority_in_name_record": "(Richardson, 1845)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219879",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Melichthys%20vidua?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-407",
+      "name_in_source": "Melichthys indicus",
+      "aphia_id_in_source": 219882,
+      "accepted_name": "Melichthys indicus",
+      "accepted_aphia_id": 219882,
+      "authority_in_name_record": "Randall & Klausewitz, 1973",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219882",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Melichthys%20indicus?like=false&marine_only=true",
+      "scope": "Accepted comparator outside the WCP key, no structured diagnostic profile yet."
+    },
+    {
+      "report": "KEY-408",
+      "name_in_source": "Pseudobalistes flavimarginatus",
+      "aphia_id_in_source": 219884,
+      "accepted_name": "Pseudobalistes flavimarginatus",
+      "accepted_aphia_id": 219884,
+      "authority_in_name_record": "(Rüppell, 1829)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219884",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobalistes%20flavimarginatus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-408",
+      "name_in_source": "Pseudobalistes fuscus",
+      "aphia_id_in_source": 219885,
+      "accepted_name": "Pseudobalistes fuscus",
+      "accepted_aphia_id": 219885,
+      "authority_in_name_record": "(Bloch & Schneider, 1801)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219885",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobalistes%20fuscus?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-408",
+      "name_in_source": "Balistes flavimarginatus",
+      "aphia_id_in_source": 306987,
+      "accepted_name": "Pseudobalistes flavimarginatus",
+      "accepted_aphia_id": 219884,
+      "authority_in_name_record": "Rüppell, 1829",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219884",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Balistes%20flavimarginatus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-410",
+      "name_in_source": "Sufflamen bursa",
+      "aphia_id_in_source": 219894,
+      "accepted_name": "Sufflamen bursa",
+      "accepted_aphia_id": 219894,
+      "authority_in_name_record": "(Bloch & Schneider, 1801)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219894",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20bursa?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-410",
+      "name_in_source": "Sufflamen capistratus",
+      "aphia_id_in_source": 219893,
+      "accepted_name": "Sufflamen fraenatum",
+      "accepted_aphia_id": 276852,
+      "authority_in_name_record": "(Shaw, 1804)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276852",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20capistratus?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-410",
+      "name_in_source": "Sufflamen chrysoptera",
+      "aphia_id_in_source": 403407,
+      "accepted_name": "Sufflamen chrysopterum",
+      "accepted_aphia_id": 276851,
+      "authority_in_name_record": "(Bloch & Schneider, 1801)",
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20chrysoptera?like=false&marine_only=true",
+      "scope": "Nomenclatural mapping only; no reidentification of vouchers or automatic merging of traits."
+    },
+    {
+      "report": "KEY-410",
+      "name_in_source": "Sufflamen chrysopterum",
+      "aphia_id_in_source": 276851,
+      "accepted_name": "Sufflamen chrysopterum",
+      "accepted_aphia_id": 276851,
+      "authority_in_name_record": "(Bloch & Schneider, 1801)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20chrysopterum?like=false&marine_only=true"
+    },
+    {
+      "report": "KEY-410",
+      "name_in_source": "Sufflamen fraenatum",
+      "aphia_id_in_source": 276852,
+      "accepted_name": "Sufflamen fraenatum",
+      "accepted_aphia_id": 276852,
+      "authority_in_name_record": "(Latreille, 1804)",
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276852",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sufflamen%20fraenatum?like=false&marine_only=true"
     }
   ]
 }
