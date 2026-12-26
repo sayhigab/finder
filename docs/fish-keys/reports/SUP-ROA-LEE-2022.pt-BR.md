@@ -1,6 +1,6 @@
 # SUP-ROA-LEE-2022 — perfis diagnósticos de oito espécies de Roa
 
-**Base de conhecimento v1.0:** 87 afirmações com referência e escopo para oito espécies; três têm contagens/morfometria de amostras na Tabela 2 (uma delas de exemplar comparativo citado), cinco têm perfis iniciais de diagnóstico, ainda sem revisão completa de suas descrições originais. Não são 87 imagens ou exemplos independentes de treino. [JSONL](../knowledge/SUP-ROA-LEE-2022.jsonl) · [Esquema](../KNOWLEDGE_SCHEMA.pt-BR.md) · [Hierarquia](../TAXONOMIC_HIERARCHY.pt-BR.md).
+**Base de conhecimento v1.0:** 105 afirmações com referência e escopo para oito espécies; três têm contagens/morfometria de amostras na Tabela 2 (uma delas de exemplar comparativo citado), cinco têm perfis iniciais de diagnóstico, ainda sem revisão completa de suas descrições originais. Não são 105 imagens ou exemplos independentes de treino. **Dupla leitura concluída:** [confronto independente e divergências](../reviews/SUP-ROA-LEE-2022.pt-BR.md). [JSONL](../knowledge/SUP-ROA-LEE-2022.jsonl) · [Esquema](../KNOWLEDGE_SCHEMA.pt-BR.md) · [Hierarquia](../TAXONOMIC_HIERARCHY.pt-BR.md).
 
 **Fonte e atribuição:** Lee, S.-L., Chiu, Y.-C. & Chen, H.-M. (2022), *First record of butterflyfish, Roa haraguchiae (Actinopterygii: Perciformes: Chaetodontidae), from northeast Taiwan*, Acta Ichthyologica et Piscatoria 52:141–148, [DOI 10.3897/aiep.52.82342](https://doi.org/10.3897/aiep.52.82342). Dados/perfis adaptados da publicação sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), não relicenciados como MIT. Valores numéricos são fatos de espécimes ou diagnóstico publicado; organização por espécie, tradução e exigências de observabilidade são do Finder. Não reproduzimos fotografias ou sequência da chave.
 
@@ -150,6 +150,10 @@ Membranas dorsais claras e terceiro espinho dorsal mais longo se sobrepõem ao p
 | pigmentação das membranas dos dois primeiros espinhos dorsais | claras (brancas/amareladas) | categorical | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
 | posição do espinho dorsal mais longo | 3 | count | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
 | razão do comprimento do terceiro pelo segundo espinho dorsal | < 2 | ratio | calibrated_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+## Amostra comparativa adicional de *Roa haraguchiae*
+
+A Tabela 2 reproduz dados de Uejo et al. 2020 (n=7, SL 63,2–92,8 mm). Dezoito registros adicionais estão separados como `cited_sample` no JSONL, mantendo fonte secundária; destaques: escamas porosas 38–42, fileiras abaixo da linha lateral 22–28, focinho 33,2–38,7% HL; segundo espinho anal 26,8–30,1% SL; base dorsal mole 29,4–34,8% SL. Amostras não foram combinadas. Verificação independente sinalizou divergências entre diagnóstico e tabela, além de variação nos vouchers, documentadas no [registro de revisão](../reviews/SUP-ROA-LEE-2022.pt-BR.md).
 
 ## Aplicação ao modelo
 
