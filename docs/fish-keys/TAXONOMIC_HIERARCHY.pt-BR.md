@@ -1,0 +1,34 @@
+# Identificação hierárquica e abstenção — Finder
+
+Requisito de Gabriel em 26/12/2026: o sistema deve informar a identificação mais específica defensável, e não obrigatoriamente uma espécie. Exemplo conceitual: se uma imagem de peixe sustenta uma família, mas não distingue espécies, retornar essa família e justificar o limite. A tainha é apenas um exemplo de comportamento, não o grupo escolhido para treino.
+
+## 1. Representação de taxonomia
+
+Espécie ⊂ gênero ⊂ família ⊂ ordem ⊂ classe ⊂ filo ⊂ reino (com subfamílias, subordens, clados intermediários quando a fonte os declara). Essa cadeia é uma hierarquia parcial; não assume número fixo de níveis. Um nome popular pode referir-se a várias espécies ou até famílias, portanto não serve de identificador taxonômico. Usar identificadores de táxon estáveis da fonte escolhida, nome aceito, autor, rank, ancestral e referência versionada/data; manter nome/combinação original da publicação, sinonímia e mudança de classificação separados. A mesma espécie não deve tornar-se duas classes devido a um sinônimo ou grafia. Conferir fontes contemporâneas como [Catalog of Fishes](https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp) e [WoRMS](https://www.marinespecies.org/about.php), respeitando licença e sem espelhar base restrita. Registrar divergência entre autoridades, nunca decidir pela contagem de fontes. Não presumir Perciformes histórico como ordem atual. Para o piloto Roa, a fonte de 2022 identifica gênero Roa e família Chaetodontidae; a ordem contemporânea será verificada antes do uso no motor.
+
+## 2. Inferência do nível mais específico
+
+1. O componente visual localiza o indivíduo, classifica ou estima caracteres observáveis com incerteza; qualidade e visibilidade são entradas. A ausência de observação NÃO significa ausência da estrutura.
+2. A identificação baseada em conhecimento compara cada candidato com evidência compatível/incompatível e não disponível. Intervalos amostrais de literatura não são restrições absolutas. Estágio, sexo, condição e método de observação são preservados. Incorporar desconhecidos fora do catálogo; não escolher automaticamente um dos taxa estudados.
+3. Agregar evidências de candidatos por ancestrais usando uma classificação versionada. Exemplo: se as espécies candidatas A e B forem do mesmo gênero, e houver suporte independente para esse gênero, retornar gênero; se forem gêneros diferentes com evidência para uma família comum, retornar família. Se há candidatos plausíveis de famílias diferentes de uma ordem, só informar ordem se sustentada. Encontrar o ancestral comum mais específico é uma heurística de reconciliação, não prova taxonômica nem confiança por si só; classes omitidas do catálogo podem invalidar a conclusão.
+4. Calibrar separadamente confiança em espécie, gênero, família, ordem e rejeição do desconhecido em dados independentes. Predições devem ser consistentes com a hierarquia. Evitar somar escores não probabilísticos e chamá-los de probabilidades. Fallback não é um erro oculto: registrar rank final, candidatos, razões, observações faltantes, fonte e se uma imagem adicional ajudaria. Se não houver evidência suficiente nem para ordem, abster-se explicitamente.
+
+## 3. Contrato de saída proposto (não implementado)
+
+| Campo | Descrição |
+| --- | --- |
+| taxon | Nome aceito, ID da autoridade, rank, linhagem, versão/data da referência ou null. |
+| identification_status | supported_rank, tentative_rank ou abstain; nível e status são separados. |
+| alternatives | Candidatos plausíveis e respectivos ranks e evidências, sem probabilidades não calibradas. |
+| supporting_observations / conflicting_observations | Caráter, valor observado, modalidade, referência do perfil; não confundir com valores esperados. |
+| missing_observations | Caracteres não visíveis/indeterminados ou foto necessária; motivo. |
+| calibrated_confidence | null até calibração; quando disponível, confiança no rank específico, não em todos os ancestrais indistintamente. |
+| limitations | Escopo das chaves e cobertura dos dados; tratamento de desconhecidos. |
+
+**Exemplo hipotético de resposta, sem foto analisada:** “Os caracteres visíveis são compatíveis com a família Mugilidae. A espécie ainda não pode ser determinada com segurança pela imagem. A identificação precisaria de caracteres adicionais.” Só apresentar nome comum se fonte e contexto o sustentarem. Explicar características que realmente foram observadas, não apenas copiar o diagnóstico da família.
+
+## 4. Plano de validação
+
+Separar treino/calibração/teste por indivíduos e origem, registrar taxonomia usada nos rótulos, reservar espécies e gêneros não vistos na formação e grupos visualmente parecidos. Avaliar top-1 por rank, macro-F1 por rank, profundidade média da identificação, taxa de abstenção correta, resposta incompatível com ancestral verdadeiro, falsa aceitação de desconhecidos e curva risco–cobertura. Medir também desempenho quando oculta região discriminante ou quando a fonte descreve divergência real. Acerto de família não conta como acerto de espécie. A meta de ≥80% top-1 de espécie em avaliação independente continua distinta de qualquer sucesso de identificação parcial. Comparar classificador visual direto com modelo de caracteres + motor hierárquico; sem treinar ou alegar métricas até delimitação e dados adequados.
+
+Este documento complementa [esquema de conhecimento](KNOWLEDGE_SCHEMA.pt-BR.md). A necessidade é científica e funcional, não apenas uma frase diferente na interface.
