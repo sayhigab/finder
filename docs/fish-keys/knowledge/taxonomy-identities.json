@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1319 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1335 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10310,6 +10310,141 @@
       "rank": "species",
       "name": "Scopelosaurus smithii",
       "parent_id": 125672
+    },
+    "10309": {
+      "rank": "order",
+      "name": "Myctophiformes",
+      "parent_id": 293496
+    },
+    "125499": {
+      "rank": "family",
+      "name": "Neoscopelidae",
+      "parent_id": 10309
+    },
+    "125835": {
+      "rank": "genus",
+      "name": "Neoscopelus",
+      "parent_id": 125499
+    },
+    "126634": {
+      "rank": "species",
+      "name": "Neoscopelus macrolepidotus",
+      "parent_id": 125835
+    },
+    "1901802": {
+      "rank": "suborder",
+      "name": "Synodontoidei",
+      "parent_id": 10308
+    },
+    "125449": {
+      "rank": "family",
+      "name": "Synodontidae",
+      "parent_id": 1901802
+    },
+    "125686": {
+      "rank": "genus",
+      "name": "Synodus",
+      "parent_id": 125449
+    },
+    "158759": {
+      "rank": "species",
+      "name": "Synodus intermedius",
+      "parent_id": 125686
+    },
+    "158758": {
+      "rank": "species",
+      "name": "Synodus foetens",
+      "parent_id": 125686
+    },
+    "835034": {
+      "rank": "species",
+      "name": "Synodus macrostigmus",
+      "parent_id": 125686
+    },
+    "1860106": {
+      "rank": "species",
+      "name": "Neoscopelus serranoi",
+      "parent_id": 125835
+    },
+    "126635": {
+      "rank": "species",
+      "name": "Neoscopelus microchir",
+      "parent_id": 125835
+    },
+    "126373": {
+      "rank": "species",
+      "name": "Synodus synodus",
+      "parent_id": 125686
+    },
+    "1848715": {
+      "rank": "suborder",
+      "name": "Aulopoidei",
+      "parent_id": 10308
+    },
+    "1901803": {
+      "rank": "family",
+      "name": "Harpadontidae",
+      "parent_id": 1848715
+    },
+    "125685": {
+      "rank": "genus",
+      "name": "Saurida",
+      "parent_id": 1901803
+    },
+    "158756": {
+      "rank": "species",
+      "name": "Saurida brasiliensis",
+      "parent_id": 125685
+    },
+    "126372": {
+      "rank": "species",
+      "name": "Synodus saurus",
+      "parent_id": 125686
+    },
+    "158883": {
+      "rank": "genus",
+      "name": "Trachinocephalus",
+      "parent_id": 125449
+    },
+    "158884": {
+      "rank": "species",
+      "name": "Trachinocephalus myops",
+      "parent_id": 158883
+    },
+    "158760": {
+      "rank": "species",
+      "name": "Synodus poeyi",
+      "parent_id": 125686
+    },
+    "158757": {
+      "rank": "species",
+      "name": "Saurida caribbaea",
+      "parent_id": 125685
+    },
+    "272119": {
+      "rank": "species",
+      "name": "Saurida suspicio",
+      "parent_id": 125685
+    },
+    "125836": {
+      "rank": "genus",
+      "name": "Scopelengys",
+      "parent_id": 125499
+    },
+    "126636": {
+      "rank": "species",
+      "name": "Scopelengys tristis",
+      "parent_id": 125836
+    },
+    "1014889": {
+      "rank": "species",
+      "name": "Synodus bondi",
+      "parent_id": 125686
+    },
+    "272117": {
+      "rank": "species",
+      "name": "Saurida normani",
+      "parent_id": 125685
     }
   },
   "species_mappings": [
@@ -25181,6 +25316,166 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126350",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scopelarchoides+kreffti&scientificnames%5B%5D=Scopelarchus+analis&scientificnames%5B%5D=Scopelarchus+guentheri&scientificnames%5B%5D=Scopelarchus+michaelsarsi&scientificnames%5B%5D=Scopelosaurus+argenteus&scientificnames%5B%5D=Scopelosaurus+lepidus&scientificnames%5B%5D=Scopelosaurus+mauli&scientificnames%5B%5D=Scopelosaurus+smithii&scientificnames%5B%5D=Serrivomer+hypomelas&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-939",
+      "name_in_source": "Neoscopelus macrolepidotus",
+      "aphia_id_in_source": 126634,
+      "accepted_name": "Neoscopelus macrolepidotus",
+      "accepted_aphia_id": 126634,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoscopelus+macrolepidotus&scientificnames%5B%5D=Neoscopelus+microchir&scientificnames%5B%5D=Neoscopelus+serranoi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus intermedius",
+      "aphia_id_in_source": 158759,
+      "accepted_name": "Synodus intermedius",
+      "accepted_aphia_id": 158759,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158759",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus foetens",
+      "aphia_id_in_source": 158758,
+      "accepted_name": "Synodus foetens",
+      "accepted_aphia_id": 158758,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158758",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus macrostigmus",
+      "aphia_id_in_source": 835034,
+      "accepted_name": "Synodus macrostigmus",
+      "accepted_aphia_id": 835034,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/835034",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-939",
+      "name_in_source": "Neoscopelus serranoi",
+      "aphia_id_in_source": 1860106,
+      "accepted_name": "Neoscopelus serranoi",
+      "accepted_aphia_id": 1860106,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1860106",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoscopelus+macrolepidotus&scientificnames%5B%5D=Neoscopelus+microchir&scientificnames%5B%5D=Neoscopelus+serranoi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-939",
+      "name_in_source": "Neoscopelus microchir",
+      "aphia_id_in_source": 126635,
+      "accepted_name": "Neoscopelus microchir",
+      "accepted_aphia_id": 126635,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126635",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Neoscopelus+macrolepidotus&scientificnames%5B%5D=Neoscopelus+microchir&scientificnames%5B%5D=Neoscopelus+serranoi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus synodus",
+      "aphia_id_in_source": 126373,
+      "accepted_name": "Synodus synodus",
+      "accepted_aphia_id": 126373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Saurida brasiliensis",
+      "aphia_id_in_source": 158756,
+      "accepted_name": "Saurida brasiliensis",
+      "accepted_aphia_id": 158756,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158756",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus saurus",
+      "aphia_id_in_source": 126372,
+      "accepted_name": "Synodus saurus",
+      "accepted_aphia_id": 126372,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126372",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Trachinocephalus myops",
+      "aphia_id_in_source": 158884,
+      "accepted_name": "Trachinocephalus myops",
+      "accepted_aphia_id": 158884,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158884",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus poeyi",
+      "aphia_id_in_source": 158760,
+      "accepted_name": "Synodus poeyi",
+      "accepted_aphia_id": 158760,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158760",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+foetens&scientificnames%5B%5D=Synodus+intermedius&scientificnames%5B%5D=Synodus+macrostigmus&scientificnames%5B%5D=Synodus+poeyi&scientificnames%5B%5D=Synodus+saurus&scientificnames%5B%5D=Synodus+synodus&scientificnames%5B%5D=Trachinocephalus+myops&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Saurida caribbaea",
+      "aphia_id_in_source": 158757,
+      "accepted_name": "Saurida caribbaea",
+      "accepted_aphia_id": 158757,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158757",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Saurida suspicio",
+      "aphia_id_in_source": 272119,
+      "accepted_name": "Saurida suspicio",
+      "accepted_aphia_id": 272119,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272119",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-939",
+      "name_in_source": "Scopelengys tristis",
+      "aphia_id_in_source": 126636,
+      "accepted_name": "Scopelengys tristis",
+      "accepted_aphia_id": 126636,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126636",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Synodus bondi",
+      "aphia_id_in_source": 1014889,
+      "accepted_name": "Synodus bondi",
+      "accepted_aphia_id": 1014889,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014889",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-937",
+      "name_in_source": "Saurida normani",
+      "aphia_id_in_source": 272117,
+      "accepted_name": "Saurida normani",
+      "accepted_aphia_id": 272117,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272117",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Saurida+brasiliensis&scientificnames%5B%5D=Saurida+caribbaea&scientificnames%5B%5D=Saurida+normani&scientificnames%5B%5D=Saurida+suspicio&scientificnames%5B%5D=Scopelengys+tristis&scientificnames%5B%5D=Serrivomer+hypomelas&scientificnames%5B%5D=Synodus+bondi&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
