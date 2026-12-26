@@ -95,8 +95,12 @@
     {
       "family": "Mugilidae",
       "order": "Mugiliformes",
-      "genus_candidates": [],
-      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual IDs pending authority verification.",
+      "genus_candidates": [
+        "Dajaus",
+        "Joturus",
+        "Mugil"
+      ],
+      "genus_provenance": "KEY-961: Dajaus de Agonostomus histórico; nomes/conceitos conforme revisão. Não reatribuir registros históricos sem revisar vouchers.",
       "status": "family_order_verified"
     },
     {
@@ -109,6 +113,25 @@
         "Remora"
       ],
       "genus_provenance": "Collette FAO original e CAS Catálogo por família https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?family=Echeneidae&tbl=genus; Remorina histórica em sinonímia conforme relatório KEY-1025.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Dactylopteridae",
+      "order": "Syngnathiformes",
+      "suborder": "Dactylopteroidei",
+      "genus_candidates": [
+        "Dactyloptena"
+      ],
+      "genus_provenance": "KEY-204 e Catalog of Fishes; nomes históricos Daicocus/Dactyloptera, ver relatório. Dactylopterus atlântico não é terminal da chave 204.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Balistidae",
+      "order": "Tetraodontiformes",
+      "genus_candidates": [
+        "Balistoides"
+      ],
+      "genus_provenance": "KEY-406 e Fishes of Australia; posição genérica conforme autoridades atuais e fontes históricas; revisão filogenética não altera automaticamente binômio.",
       "status": "family_order_verified"
     }
   ]
