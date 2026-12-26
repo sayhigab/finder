@@ -1,4 +1,162 @@
-# SUP-ROA-LEE-2022 — chave complementar e revisão de Roa haraguchiae
+# SUP-ROA-LEE-2022 — perfis diagnósticos de oito espécies de Roa
+
+**Base de conhecimento v1.0:** 87 afirmações com referência e escopo para oito espécies; três têm contagens/morfometria de amostras na Tabela 2 (uma delas de exemplar comparativo citado), cinco têm perfis iniciais de diagnóstico, ainda sem revisão completa de suas descrições originais. Não são 87 imagens ou exemplos independentes de treino. [JSONL](../knowledge/SUP-ROA-LEE-2022.jsonl) · [Esquema](../KNOWLEDGE_SCHEMA.pt-BR.md) · [Hierarquia](../TAXONOMIC_HIERARCHY.pt-BR.md).
+
+**Fonte e atribuição:** Lee, S.-L., Chiu, Y.-C. & Chen, H.-M. (2022), *First record of butterflyfish, Roa haraguchiae (Actinopterygii: Perciformes: Chaetodontidae), from northeast Taiwan*, Acta Ichthyologica et Piscatoria 52:141–148, [DOI 10.3897/aiep.52.82342](https://doi.org/10.3897/aiep.52.82342). Dados/perfis adaptados da publicação sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), não relicenciados como MIT. Valores numéricos são fatos de espécimes ou diagnóstico publicado; organização por espécie, tradução e exigências de observabilidade são do Finder. Não reproduzimos fotografias ou sequência da chave.
+
+## Diagnóstico por espécie
+
+Gênero **Roa**, família **Chaetodontidae**, segundo o artigo. No gênero, o padrão de três faixas em flanco e faixa ocular fornece evidência visual inicial, não é suficiente para confirmar família/gênero sem confronto com desconhecidos. SL = comprimento padrão; HL = comprimento da cabeça. Proporções expressas em porcentagem no conjunto de dados (não confundir com número de vezes em SL/HL); medida exige marcos anatômicos e imagem adequada. Contagens de raios e espinhos são distintas. Fonte em p. 142 descreve método.
+
+### *Roa australis*
+
+Uma segunda faixa estreita, sem alcançar a base da peitoral, diferencia o perfil publicado de vários congêneres. O diagnóstico independente da população e amplitude de variação requer revisão da descrição original.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| largura da segunda faixa corporal | aproximadamente diâmetro ocular | categorical | lateral | Chave p. 147 e discussão p. 146; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| segunda faixa em relação à base peitoral | borda anterior não alcança a base peitoral | categorical | lateral | Chave p. 147 e discussão p. 146; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+### *Roa excelsa*
+
+Membranas dorsais claras, terceiro espinho dorsal mais longo e relação comprimento III/II ≥2 distinguem a hipótese de R. uejoi na chave publicada; exigem nadadeira aberta e medida confiável.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| pigmentação das membranas dos dois primeiros espinhos dorsais | claras (brancas/amareladas) | categorical | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| posição do espinho dorsal mais longo | 3 | count | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| razão do comprimento do terceiro pelo segundo espinho dorsal | ≥ 2 | ratio | calibrated_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+### *Roa haraguchiae*
+
+No material taiwanês, combinação de primeiro raio pélvico claro e demais escuros, segundo espinho anal relativamente comprido, base dorsal mole relativamente curta e focinho proporcionalmente longo ajuda a separar de R. modesta; cor e largura da faixa ocular variam. Quatro exemplares tiveram CO1 sequenciado. Não trate a largura da faixa como condição necessária: um voucher apresenta exceção.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| espinhos dorsais | 11 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| raios moles dorsais | 20–21 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| espinhos anais | 3 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| raios moles anais | 16–17 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| raios peitorais | 14 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| espinhos pélvicos | 1 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| raios moles pélvicos | 5 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| escamas porosas da linha lateral | 39–42 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| escamas não porosas da linha lateral | 4–6 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| fileiras acima da linha lateral | 11–13 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| fileiras abaixo da linha lateral | 20–23 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| rastros branquiais superiores | 3–4 | count | specimen_exam | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| rastros branquiais inferiores | 11–12 | count | specimen_exam | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| altura do corpo | 60.1–66.9 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| comprimento do focinho | 33.4–36.3 | percent_HL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| altura do pedúnculo caudal | 10–11.4 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| comprimento da base dorsal mole | 34.7–36.4 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| comprimento do segundo espinho anal | 25.2–27.1 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=6, SL 72.2–108.6 mm; estágio/sexo não especificados |
+| largura da primeira faixa sob o olho | aproximadamente igual ao diâmetro ocular na maioria; exemplar TOU-AE8355 mais estreito | categorical | lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| cor e borda das faixas | castanhas sem borda escura distinta; tom variável | categorical | lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| cor do primeiro raio mole pélvico | esbranquiçado | categorical | extended_lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| cor dos demais raios moles pélvicos | escuros/castanhos | categorical | extended_lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| pigmentação das membranas dos dois primeiros espinhos dorsais | escurecidas; segunda membrana variável (distal ou completa) | categorical | extended_lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| margem anterior da segunda faixa em relação à abertura branquial | atinge abertura branquial | categorical | lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| margem anterior da segunda faixa em relação à base do espinho pélvico | não atinge margem anteroventral da base | categorical | lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| posição do espinho dorsal mais longo | 4 | count | extended_lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+| intervalo de espinhos dorsais na origem da segunda faixa | base dos espinhos II–VII | categorical | extended_lateral | Descrição p. 144, discussão p. 146; Exemplares frescos taiwaneses; cor e largura variáveis |
+
+### *Roa jayakari*
+
+Na hipótese de faixa ocular relativamente estreita, o conjunto faixa corporal larga e apenas 3–5 escamas porosas no espaço claro subsequente separa de R. semilunaris. Macro ou exame é necessário para contagem confiável.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| largura da primeira faixa sob o olho | mais estreita que diâmetro ocular | categorical | lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| largura da segunda faixa corporal | larga | categorical | lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| escamas porosas na faixa clara entre segunda e terceira faixas, ao nível da linha lateral | 3–5 | count | macro_lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+### *Roa modesta*
+
+Faixas amareladas margeadas de escuro e raios pélvicos amarelos favorecem a hipótese frente a R. haraguchiae. A faixa operacional de 39–42 escamas porosas de R. haraguchiae sobrepõe 40–44 nesta amostra; a contagem isolada não resolve. O comprimento relativo do segundo espinho anal e da base dorsal mole é mais discriminativo na amostra publicada, sem garantia universal.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| espinhos dorsais | 11 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| raios moles dorsais | 21–23 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| espinhos anais | 3 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| raios moles anais | 16–18 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| raios peitorais | 14–15 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| espinhos pélvicos | 1 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| raios moles pélvicos | 5 | count | extended_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| escamas porosas da linha lateral | 40–44 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| escamas não porosas da linha lateral | 3–5 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| fileiras acima da linha lateral | 12–13 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| fileiras abaixo da linha lateral | 24–25 | count | macro_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| rastros branquiais superiores | 3–4 | count | specimen_exam | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| rastros branquiais inferiores | 9–10 | count | specimen_exam | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| altura do corpo | 64.1–70.6 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| comprimento do focinho | 25.3–33.4 | percent_HL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| altura do pedúnculo caudal | 11.1–13.9 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| comprimento da base dorsal mole | 36.8–40.1 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| comprimento do segundo espinho anal | 17.9–23.7 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Taiwan, n=26, SL 43.9–98.7 mm; estágio/sexo não especificados |
+| largura da primeira faixa sob o olho | mais estreita que diâmetro ocular | categorical | lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+| cor e borda das faixas | amareladas com margens escuras | categorical | lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+| cor do primeiro raio mole pélvico | amarelo | categorical | extended_lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+| cor dos demais raios moles pélvicos | amarelos | categorical | extended_lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+| margem anterior da segunda faixa em relação à abertura branquial | não atinge abertura branquial; passa pela quinta escama da linha lateral | categorical | lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+| intervalo de espinhos dorsais na origem da segunda faixa | base dos espinhos IV–VIII | categorical | extended_lateral | Discussão p. 146, Fig. 4; Comparação de exemplares taiwaneses; coloração como descrita |
+
+### *Roa rumsfeldi*
+
+Comparativamente à amostra de R. haraguchiae, menos escamas porosas e posição da segunda faixa em relação à pélvica dão evidências úteis. O valor de 32 escamas porosas na Tabela 2 refere-se a um único exemplar comparativo; o intervalo diagnóstico 26–32 vem da chave aberta. Não fundir as duas origens como novos indivíduos.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| espinhos dorsais | 11 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| raios moles dorsais | 20 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| espinhos anais | 3 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| raios moles anais | 17 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| raios peitorais | 15 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| espinhos pélvicos | 1 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| raios moles pélvicos | 5 | count | extended_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| escamas porosas da linha lateral | 32 | count | macro_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| escamas não porosas da linha lateral | 13 | count | macro_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| fileiras acima da linha lateral | 8 | count | macro_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| fileiras abaixo da linha lateral | 19 | count | macro_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| rastros branquiais superiores | 3 | count | specimen_exam | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| rastros branquiais inferiores | 9 | count | specimen_exam | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| altura do corpo | 60.2 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| comprimento do focinho | 32.3 | percent_HL | calibrated_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| altura do pedúnculo caudal | 10 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| comprimento da base dorsal mole | 28.5 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| comprimento do segundo espinho anal | 25.4 | percent_SL | calibrated_lateral | Tabela 2, p. 145; Exemplar comparativo ASIZP 68098, SL 51.2 mm; dados Uejo et al. (2020) como citados por Lee et al. |
+| escamas porosas da linha lateral | 26–32 | count | macro_lateral | Chave p. 147 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| cor do espinho pélvico | castanho | categorical | extended_lateral | Chave p. 147 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| margem anterior da segunda faixa em relação à base do espinho pélvico | atinge base anteroventral | categorical | lateral | Chave p. 147 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+### *Roa semilunaris*
+
+Faixa corporal mais estreita e espaço claro com 9–10 escamas porosas são evidências opostas ao perfil de R. jayakari; posição de início da faixa nos espinhos III–VI é outra referência publicada.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| largura da primeira faixa sob o olho | mais estreita que diâmetro ocular | categorical | lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| largura da segunda faixa corporal | estreita | categorical | lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| escamas porosas na faixa clara entre segunda e terceira faixas, ao nível da linha lateral | 9–10 | count | macro_lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| intervalo de espinhos dorsais na origem da segunda faixa | base dos espinhos III–VI | categorical | extended_lateral | Chave p. 148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+### *Roa uejoi*
+
+Membranas dorsais claras e terceiro espinho dorsal mais longo se sobrepõem ao perfil de R. excelsa; razão inferior a dois é o critério discriminante publicado. Foto sem essa evidência não resolve o par.
+
+| Caráter | Estado/intervalo | Unidade | Requisito de observação | Fonte / escopo |
+|---|---|---|---|---|
+| pigmentação das membranas dos dois primeiros espinhos dorsais | claras (brancas/amareladas) | categorical | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| posição do espinho dorsal mais longo | 3 | count | extended_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+| razão do comprimento do terceiro pelo segundo espinho dorsal | < 2 | ratio | calibrated_lateral | Chave pp. 147–148 e discussão p. 147; Diagnóstico comparativo da chave aberta de Lee et al.; sem revisão independente dos espécimes para este perfil; limites dependem do conjunto de congêneres |
+
+## Aplicação ao modelo
+
+Uma observação de três faixas e pélvica com raio inicial claro pode favorecer uma hipótese, mas o motor deve confrontar candidatos com outras evidências. Se distinguir apenas o gênero Roa, retornar esse rank com justificativa. Os intervalos da tabela são marginais, não um conjunto de dados por indivíduo; não fabricar vetores sintéticos de espécimes. O arquivo JSONL mantém estados de fonte, não rótulos de fotos. Nenhum atributo foi medido automaticamente em imagem.
+
+## Auditoria complementar e limitações originais
+
 
 **Estado:** chave original integralmente estudada, 7 pares e 8 terminais, em 26/12/2026. Este relatório é suplementar à [KEY-1734](KEY-1734.pt-BR.md), com fonte diferente, e não incrementa a contagem dos 1.687 códigos FishBase sem identificação de código próprio.
 
