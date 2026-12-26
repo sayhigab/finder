@@ -1351,6 +1351,36 @@
       "rank": "suborder",
       "name": "Synaphobranchoidei",
       "parent_id": 10295
+    },
+    "154157": {
+      "rank": "order",
+      "name": "Siluriformes",
+      "parent_id": 293496
+    },
+    "1909292": {
+      "rank": "suborder",
+      "name": "Siluroidei",
+      "parent_id": 154157
+    },
+    "154659": {
+      "rank": "family",
+      "name": "Ariidae",
+      "parent_id": 1909292
+    },
+    "826633": {
+      "rank": "subfamily",
+      "name": "Ariinae",
+      "parent_id": 154659
+    },
+    "268667": {
+      "rank": "genus",
+      "name": "Cathorops",
+      "parent_id": 826633
+    },
+    "270491": {
+      "rank": "genus",
+      "name": "Potamarius",
+      "parent_id": 826633
     }
   },
   "rank_mappings": [
@@ -2057,6 +2087,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Belonesox&scientificnames%5B%5D=Benthosema&scientificnames%5B%5D=Bonapartia&scientificnames%5B%5D=Bothus&scientificnames%5B%5D=Brachaluteres&scientificnames%5B%5D=Brachirus&scientificnames%5B%5D=Brachyrhaphis&scientificnames%5B%5D=Cantherhines&scientificnames%5B%5D=Canthigaster&scientificnames%5B%5D=Centropyge&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126238",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Cathorops",
+      "reports": [
+        "KEY-917"
+      ],
+      "source_aphia_id": 268667,
+      "source_authority": "Jordan & Gilbert, 1883",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268667,
+      "accepted_name": "Cathorops",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268667",
       "inference_eligible": false
     },
     {
@@ -3471,6 +3517,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Potamarius",
+      "reports": [
+        "KEY-917"
+      ],
+      "source_aphia_id": 270491,
+      "source_authority": "Hubbs & Miller, 1960",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270491,
+      "accepted_name": "Potamarius",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270491",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Prionotus",
       "reports": [
         "KEY-993"
@@ -4105,7 +4167,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -4115,7 +4177,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -4125,7 +4187,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }
