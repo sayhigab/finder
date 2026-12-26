@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1386 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1441 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -10905,6 +10905,466 @@
       "rank": "species",
       "name": "Evermannella indica",
       "parent_id": 125666
+    },
+    "10306": {
+      "rank": "order",
+      "name": "Stomiiformes",
+      "parent_id": 293496
+    },
+    "125603": {
+      "rank": "family",
+      "name": "Sternoptychidae",
+      "parent_id": 10306
+    },
+    "154224": {
+      "rank": "subfamily",
+      "name": "Maurolicinae",
+      "parent_id": 125603
+    },
+    "126195": {
+      "rank": "genus",
+      "name": "Argyripnus",
+      "parent_id": 154224
+    },
+    "127305": {
+      "rank": "species",
+      "name": "Argyripnus atlanticus",
+      "parent_id": 126195
+    },
+    "125427": {
+      "rank": "family",
+      "name": "Congridae",
+      "parent_id": 1912897
+    },
+    "151822": {
+      "rank": "subfamily",
+      "name": "Congrinae",
+      "parent_id": 125427
+    },
+    "158563": {
+      "rank": "genus",
+      "name": "Acromycter",
+      "parent_id": 151822
+    },
+    "158564": {
+      "rank": "species",
+      "name": "Acromycter perturbator",
+      "parent_id": 158563
+    },
+    "154225": {
+      "rank": "subfamily",
+      "name": "Sternoptychinae",
+      "parent_id": 125603
+    },
+    "126196": {
+      "rank": "genus",
+      "name": "Argyropelecus",
+      "parent_id": 154225
+    },
+    "127306": {
+      "rank": "species",
+      "name": "Argyropelecus aculeatus",
+      "parent_id": 126196
+    },
+    "275421": {
+      "rank": "species",
+      "name": "Acromycter atlanticus",
+      "parent_id": 158563
+    },
+    "127308": {
+      "rank": "species",
+      "name": "Argyropelecus gigas",
+      "parent_id": 126196
+    },
+    "127307": {
+      "rank": "species",
+      "name": "Argyropelecus affinis",
+      "parent_id": 126196
+    },
+    "125623": {
+      "rank": "genus",
+      "name": "Bathyuroconger",
+      "parent_id": 151822
+    },
+    "126284": {
+      "rank": "species",
+      "name": "Bathyuroconger vicinus",
+      "parent_id": 125623
+    },
+    "151820": {
+      "rank": "subfamily",
+      "name": "Bathymyrinae",
+      "parent_id": 125427
+    },
+    "125622": {
+      "rank": "genus",
+      "name": "Ariosoma",
+      "parent_id": 151820
+    },
+    "158565": {
+      "rank": "species",
+      "name": "Ariosoma anale",
+      "parent_id": 125622
+    },
+    "203953": {
+      "rank": "genus",
+      "name": "Bathycongrus",
+      "parent_id": 151822
+    },
+    "276878": {
+      "rank": "species",
+      "name": "Bathycongrus vicinalis",
+      "parent_id": 203953
+    },
+    "127309": {
+      "rank": "species",
+      "name": "Argyropelecus hemigymnus",
+      "parent_id": 126196
+    },
+    "158837": {
+      "rank": "species",
+      "name": "Argyropelecus sladeni",
+      "parent_id": 126196
+    },
+    "125624": {
+      "rank": "genus",
+      "name": "Conger",
+      "parent_id": 151822
+    },
+    "158566": {
+      "rank": "species",
+      "name": "Conger oceanicus",
+      "parent_id": 125624
+    },
+    "271749": {
+      "rank": "species",
+      "name": "Conger triporiceps",
+      "parent_id": 125624
+    },
+    "126283": {
+      "rank": "species",
+      "name": "Ariosoma balearicum",
+      "parent_id": 125622
+    },
+    "271721": {
+      "rank": "species",
+      "name": "Ariosoma coquettei",
+      "parent_id": 125622
+    },
+    "271742": {
+      "rank": "species",
+      "name": "Conger esculentus",
+      "parent_id": 125624
+    },
+    "276866": {
+      "rank": "species",
+      "name": "Bathycongrus bullisi",
+      "parent_id": 203953
+    },
+    "271736": {
+      "rank": "species",
+      "name": "Ariosoma selenops",
+      "parent_id": 125622
+    },
+    "125604": {
+      "rank": "family",
+      "name": "Stomiidae",
+      "parent_id": 10306
+    },
+    "154693": {
+      "rank": "subfamily",
+      "name": "Malacosteinae",
+      "parent_id": 125604
+    },
+    "126201": {
+      "rank": "genus",
+      "name": "Aristostomias",
+      "parent_id": 154693
+    },
+    "127319": {
+      "rank": "species",
+      "name": "Aristostomias tittmanni",
+      "parent_id": 126201
+    },
+    "127317": {
+      "rank": "species",
+      "name": "Aristostomias grimaldii",
+      "parent_id": 126201
+    },
+    "276867": {
+      "rank": "species",
+      "name": "Bathycongrus dubius",
+      "parent_id": 203953
+    },
+    "276873": {
+      "rank": "species",
+      "name": "Bathycongrus polyporus",
+      "parent_id": 203953
+    },
+    "158570": {
+      "rank": "genus",
+      "name": "Rhynchoconger",
+      "parent_id": 151822
+    },
+    "158571": {
+      "rank": "species",
+      "name": "Rhynchoconger flavus",
+      "parent_id": 158570
+    },
+    "154228": {
+      "rank": "subfamily",
+      "name": "Astronesthinae",
+      "parent_id": 125604
+    },
+    "126219": {
+      "rank": "genus",
+      "name": "Rhadinesthes",
+      "parent_id": 154228
+    },
+    "127373": {
+      "rank": "species",
+      "name": "Rhadinesthes decimus",
+      "parent_id": 126219
+    },
+    "126198": {
+      "rank": "genus",
+      "name": "Polyipnus",
+      "parent_id": 154225
+    },
+    "158839": {
+      "rank": "species",
+      "name": "Polyipnus asteroides",
+      "parent_id": 126198
+    },
+    "125628": {
+      "rank": "genus",
+      "name": "Pseudophichthys",
+      "parent_id": 151822
+    },
+    "126290": {
+      "rank": "species",
+      "name": "Pseudophichthys splendens",
+      "parent_id": 125628
+    },
+    "158840": {
+      "rank": "species",
+      "name": "Polyipnus clarus",
+      "parent_id": 126198
+    },
+    "274986": {
+      "rank": "species",
+      "name": "Polyipnus laternatus",
+      "parent_id": 126198
+    },
+    "151819": {
+      "rank": "subfamily",
+      "name": "Heterocongrinae",
+      "parent_id": 125427
+    },
+    "125626": {
+      "rank": "genus",
+      "name": "Heteroconger",
+      "parent_id": 151819
+    },
+    "158568": {
+      "rank": "species",
+      "name": "Heteroconger luteolus",
+      "parent_id": 125626
+    },
+    "126288": {
+      "rank": "species",
+      "name": "Heteroconger longissimus",
+      "parent_id": 125626
+    },
+    "125625": {
+      "rank": "genus",
+      "name": "Gnathophis",
+      "parent_id": 151822
+    },
+    "271770": {
+      "rank": "species",
+      "name": "Gnathophis tritos",
+      "parent_id": 125625
+    },
+    "158567": {
+      "rank": "species",
+      "name": "Gnathophis bathytopos",
+      "parent_id": 125625
+    },
+    "158572": {
+      "rank": "species",
+      "name": "Rhynchoconger gracilior",
+      "parent_id": 158570
+    },
+    "271753": {
+      "rank": "species",
+      "name": "Gnathophis bracheatopos",
+      "parent_id": 125625
+    },
+    "126197": {
+      "rank": "genus",
+      "name": "Maurolicus",
+      "parent_id": 154224
+    },
+    "158838": {
+      "rank": "species",
+      "name": "Maurolicus weitzmani",
+      "parent_id": 126197
+    },
+    "158732": {
+      "rank": "genus",
+      "name": "Heterophotus",
+      "parent_id": 154228
+    },
+    "158733": {
+      "rank": "species",
+      "name": "Heterophotus ophistoma",
+      "parent_id": 158732
+    },
+    "270183": {
+      "rank": "genus",
+      "name": "Parabathymyrus",
+      "parent_id": 151820
+    },
+    "281998": {
+      "rank": "species",
+      "name": "Parabathymyrus oregoni",
+      "parent_id": 270183
+    },
+    "126213": {
+      "rank": "genus",
+      "name": "Malacosteus",
+      "parent_id": 154693
+    },
+    "127358": {
+      "rank": "species",
+      "name": "Malacosteus niger",
+      "parent_id": 126213
+    },
+    "127312": {
+      "rank": "species",
+      "name": "Maurolicus muelleri",
+      "parent_id": 126197
+    },
+    "269526": {
+      "rank": "genus",
+      "name": "Japonoconger",
+      "parent_id": 151822
+    },
+    "281192": {
+      "rank": "species",
+      "name": "Japonoconger caribbeus",
+      "parent_id": 269526
+    },
+    "126218": {
+      "rank": "genus",
+      "name": "Photostomias",
+      "parent_id": 154693
+    },
+    "389385": {
+      "rank": "species",
+      "name": "Photostomias goodyeari",
+      "parent_id": 126218
+    },
+    "271244": {
+      "rank": "genus",
+      "name": "Xenomystax",
+      "parent_id": 151822
+    },
+    "283191": {
+      "rank": "species",
+      "name": "Xenomystax congroides",
+      "parent_id": 271244
+    },
+    "275425": {
+      "rank": "species",
+      "name": "Rhynchoconger guppyi",
+      "parent_id": 158570
+    },
+    "125627": {
+      "rank": "genus",
+      "name": "Paraconger",
+      "parent_id": 151820
+    },
+    "271790": {
+      "rank": "species",
+      "name": "Paraconger guianensis",
+      "parent_id": 125627
+    },
+    "398365": {
+      "rank": "species",
+      "name": "Photostomias atrox",
+      "parent_id": 126218
+    },
+    "158569": {
+      "rank": "species",
+      "name": "Paraconger caudilimbatus",
+      "parent_id": 125627
+    },
+    "126199": {
+      "rank": "genus",
+      "name": "Sternoptyx",
+      "parent_id": 154225
+    },
+    "127315": {
+      "rank": "species",
+      "name": "Sternoptyx pseudobscura",
+      "parent_id": 126199
+    },
+    "270930": {
+      "rank": "genus",
+      "name": "Sonoda",
+      "parent_id": 154224
+    },
+    "282831": {
+      "rank": "species",
+      "name": "Sonoda paucilampa",
+      "parent_id": 270930
+    },
+    "282830": {
+      "rank": "species",
+      "name": "Sonoda megalophthalma",
+      "parent_id": 270930
+    },
+    "127314": {
+      "rank": "species",
+      "name": "Sternoptyx diaphana",
+      "parent_id": 126199
+    },
+    "158573": {
+      "rank": "genus",
+      "name": "Uroconger",
+      "parent_id": 151822
+    },
+    "158574": {
+      "rank": "species",
+      "name": "Uroconger syringinus",
+      "parent_id": 158573
+    },
+    "275005": {
+      "rank": "species",
+      "name": "Sternoptyx pseudodiaphana",
+      "parent_id": 126199
+    },
+    "126200": {
+      "rank": "genus",
+      "name": "Valenciennellus",
+      "parent_id": 154224
+    },
+    "127316": {
+      "rank": "species",
+      "name": "Valenciennellus tripunctulatus",
+      "parent_id": 126200
+    },
+    "283190": {
+      "rank": "species",
+      "name": "Xenomystax bidentatus",
+      "parent_id": 271244
+    },
+    "283189": {
+      "rank": "species",
+      "name": "Xenomystax austrinus",
+      "parent_id": 271244
     }
   },
   "species_mappings": [
@@ -26398,16 +26858,6 @@
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
     },
     {
-      "report": "KEY-949",
-      "name_in_source": "Otophidium omostigmum",
-      "aphia_id_in_source": 308533,
-      "accepted_name": "Otophidium omostigma",
-      "accepted_aphia_id": 158771,
-      "status": "historical_subjective_synonym",
-      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158771",
-      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
-    },
-    {
       "report": "KEY-941",
       "name_in_source": "Lophotus lacepede",
       "aphia_id_in_source": 126523,
@@ -26466,6 +26916,576 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126339",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannella+balbo&scientificnames%5B%5D=Evermannella+indica&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lophotus+guentheri&scientificnames%5B%5D=Lophotus+lacepede&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Odontostomops+normalops&scientificnames%5B%5D=Odontostomus+hyalinus&scientificnames%5B%5D=Otophidium+omostigmum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyripnus atlanticus",
+      "aphia_id_in_source": 127305,
+      "accepted_name": "Argyripnus atlanticus",
+      "accepted_aphia_id": 127305,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127305",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Acromycter perturbator",
+      "aphia_id_in_source": 158564,
+      "accepted_name": "Acromycter perturbator",
+      "accepted_aphia_id": 158564,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158564",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyropelecus aculeatus",
+      "aphia_id_in_source": 127306,
+      "accepted_name": "Argyropelecus aculeatus",
+      "accepted_aphia_id": 127306,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127306",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Acromycter atlanticus",
+      "aphia_id_in_source": 275421,
+      "accepted_name": "Acromycter atlanticus",
+      "accepted_aphia_id": 275421,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275421",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyropelecus gigas",
+      "aphia_id_in_source": 127308,
+      "accepted_name": "Argyropelecus gigas",
+      "accepted_aphia_id": 127308,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127308",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyropelecus affinis",
+      "aphia_id_in_source": 127307,
+      "accepted_name": "Argyropelecus affinis",
+      "accepted_aphia_id": 127307,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathyuroconger vicinus",
+      "aphia_id_in_source": 126284,
+      "accepted_name": "Bathyuroconger vicinus",
+      "accepted_aphia_id": 126284,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126284",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Conger analis",
+      "aphia_id_in_source": 299438,
+      "accepted_name": "Ariosoma anale",
+      "accepted_aphia_id": 158565,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158565",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathycongrus vicinalis",
+      "aphia_id_in_source": 276878,
+      "accepted_name": "Bathycongrus vicinalis",
+      "accepted_aphia_id": 276878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyropelecus hemigymnus",
+      "aphia_id_in_source": 127309,
+      "accepted_name": "Argyropelecus hemigymnus",
+      "accepted_aphia_id": 127309,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127309",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Ariosoma anale",
+      "aphia_id_in_source": 158565,
+      "accepted_name": "Ariosoma anale",
+      "accepted_aphia_id": 158565,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158565",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Argyropelecus sladeni",
+      "aphia_id_in_source": 158837,
+      "accepted_name": "Argyropelecus sladeni",
+      "accepted_aphia_id": 158837,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158837",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Acromycter+atlanticus&scientificnames%5B%5D=Acromycter+perturbator&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Argyripnus+atlanticus&scientificnames%5B%5D=Argyropelecus+aculeatus&scientificnames%5B%5D=Argyropelecus+affinis&scientificnames%5B%5D=Argyropelecus+gigas&scientificnames%5B%5D=Argyropelecus+hemigymnus&scientificnames%5B%5D=Argyropelecus+sladeni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Conger oceanicus",
+      "aphia_id_in_source": 158566,
+      "accepted_name": "Conger oceanicus",
+      "accepted_aphia_id": 158566,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158566",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Conger triporiceps",
+      "aphia_id_in_source": 271749,
+      "accepted_name": "Conger triporiceps",
+      "accepted_aphia_id": 271749,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271749",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Conger impressus",
+      "aphia_id_in_source": 299447,
+      "accepted_name": "Ariosoma balearicum",
+      "accepted_aphia_id": 126283,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126283",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Ariosoma balearicum",
+      "aphia_id_in_source": 126283,
+      "accepted_name": "Ariosoma balearicum",
+      "accepted_aphia_id": 126283,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126283",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Ariosoma coquettei",
+      "aphia_id_in_source": 271721,
+      "accepted_name": "Ariosoma coquettei",
+      "accepted_aphia_id": 271721,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Conger esculentus",
+      "aphia_id_in_source": 271742,
+      "accepted_name": "Conger esculentus",
+      "accepted_aphia_id": 271742,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271742",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathycongrus+thysanochila&scientificnames%5B%5D=Bathycongrus+thysanochilus&scientificnames%5B%5D=Bathycongrus+vicinalis&scientificnames%5B%5D=Bathyuroconger+vicinus&scientificnames%5B%5D=Conger+analis&scientificnames%5B%5D=Conger+esculentus&scientificnames%5B%5D=Conger+impressus&scientificnames%5B%5D=Conger+oceanicus&scientificnames%5B%5D=Conger+triporiceps&scientificnames%5B%5D=Cypsilurus+bahiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathycongrus bullisi",
+      "aphia_id_in_source": 276866,
+      "accepted_name": "Bathycongrus bullisi",
+      "accepted_aphia_id": 276866,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276866",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Ariosoma selenops",
+      "aphia_id_in_source": 271736,
+      "accepted_name": "Ariosoma selenops",
+      "accepted_aphia_id": 271736,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271736",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-931",
+      "name_in_source": "Aristostomias tittmanni",
+      "aphia_id_in_source": 127319,
+      "accepted_name": "Aristostomias tittmanni",
+      "accepted_aphia_id": 127319,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127319",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-931",
+      "name_in_source": "Aristostomias grimaldii",
+      "aphia_id_in_source": 127317,
+      "accepted_name": "Aristostomias grimaldii",
+      "accepted_aphia_id": 127317,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127317",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathycongrus dubius",
+      "aphia_id_in_source": 276867,
+      "accepted_name": "Bathycongrus dubius",
+      "accepted_aphia_id": 276867,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Bathycongrus polyporus",
+      "aphia_id_in_source": 276873,
+      "accepted_name": "Bathycongrus polyporus",
+      "accepted_aphia_id": 276873,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ariosoma+anale&scientificnames%5B%5D=Ariosoma+balearicum&scientificnames%5B%5D=Ariosoma+coquettei&scientificnames%5B%5D=Ariosoma+selenops&scientificnames%5B%5D=Aristostomias+grimaldii&scientificnames%5B%5D=Aristostomias+tittmanni&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Bathycongrus+bullisi&scientificnames%5B%5D=Bathycongrus+dubius&scientificnames%5B%5D=Bathycongrus+polyporus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Rhynchoconger flavus",
+      "aphia_id_in_source": 158571,
+      "accepted_name": "Rhynchoconger flavus",
+      "accepted_aphia_id": 158571,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158571",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-930",
+      "name_in_source": "Rhadinesthes decimus",
+      "aphia_id_in_source": 127373,
+      "accepted_name": "Rhadinesthes decimus",
+      "accepted_aphia_id": 127373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Polyipnus asteroides",
+      "aphia_id_in_source": 158839,
+      "accepted_name": "Polyipnus asteroides",
+      "accepted_aphia_id": 158839,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158839",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Pseudophichthys splendens",
+      "aphia_id_in_source": 126290,
+      "accepted_name": "Pseudophichthys splendens",
+      "accepted_aphia_id": 126290,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126290",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Polyipnus clarus",
+      "aphia_id_in_source": 158840,
+      "accepted_name": "Polyipnus clarus",
+      "accepted_aphia_id": 158840,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158840",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Polyipnus laternatus",
+      "aphia_id_in_source": 274986,
+      "accepted_name": "Polyipnus laternatus",
+      "accepted_aphia_id": 274986,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274986",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Heteroconger luteolus",
+      "aphia_id_in_source": 158568,
+      "accepted_name": "Heteroconger luteolus",
+      "accepted_aphia_id": 158568,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158568",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Heteroconger longissimus",
+      "aphia_id_in_source": 126288,
+      "accepted_name": "Heteroconger longissimus",
+      "accepted_aphia_id": 126288,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126288",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Gnathophis tritos",
+      "aphia_id_in_source": 271770,
+      "accepted_name": "Gnathophis tritos",
+      "accepted_aphia_id": 271770,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271770",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Gnathophis bathytopos",
+      "aphia_id_in_source": 158567,
+      "accepted_name": "Gnathophis bathytopos",
+      "accepted_aphia_id": 158567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Rhynchoconger gracilior",
+      "aphia_id_in_source": 158572,
+      "accepted_name": "Rhynchoconger gracilior",
+      "accepted_aphia_id": 158572,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158572",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus+asteroides&scientificnames%5B%5D=Polyipnus+clarus&scientificnames%5B%5D=Polyipnus+laternatus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pseudophichthys+splendens&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhadinesthes+decimus&scientificnames%5B%5D=Rhynchoconger+flavus&scientificnames%5B%5D=Rhynchoconger+gracilior&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Gnathophis bracheatopos",
+      "aphia_id_in_source": 271753,
+      "accepted_name": "Gnathophis bracheatopos",
+      "accepted_aphia_id": 271753,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271753",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Maurolicus weitzmani",
+      "aphia_id_in_source": 158838,
+      "accepted_name": "Maurolicus weitzmani",
+      "accepted_aphia_id": 158838,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158838",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-930",
+      "name_in_source": "Heterophotus ophistoma",
+      "aphia_id_in_source": 158733,
+      "accepted_name": "Heterophotus ophistoma",
+      "accepted_aphia_id": 158733,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158733",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Parabathymyrus oregoni",
+      "aphia_id_in_source": 281998,
+      "accepted_name": "Parabathymyrus oregoni",
+      "accepted_aphia_id": 281998,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281998",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-931",
+      "name_in_source": "Malacosteus niger",
+      "aphia_id_in_source": 127358,
+      "accepted_name": "Malacosteus niger",
+      "accepted_aphia_id": 127358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Maurolicus muelleri",
+      "aphia_id_in_source": 127312,
+      "accepted_name": "Maurolicus muelleri",
+      "accepted_aphia_id": 127312,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Japonoconger caribbeus",
+      "aphia_id_in_source": 281192,
+      "accepted_name": "Japonoconger caribbeus",
+      "accepted_aphia_id": 281192,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281192",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Gnathophis+bathytopos&scientificnames%5B%5D=Gnathophis+bracheatopos&scientificnames%5B%5D=Gnathophis+tritos&scientificnames%5B%5D=Heteroconger+longissimus&scientificnames%5B%5D=Heteroconger+luteolus&scientificnames%5B%5D=Heterophotus+ophistoma&scientificnames%5B%5D=Japonoconger+caribbeus&scientificnames%5B%5D=Lophotus+cristatus&scientificnames%5B%5D=Lutjanus+aya&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-931",
+      "name_in_source": "Photostomias goodyeari",
+      "aphia_id_in_source": 389385,
+      "accepted_name": "Photostomias goodyeari",
+      "accepted_aphia_id": 389385,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/389385",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Xenomystax congroides",
+      "aphia_id_in_source": 283191,
+      "accepted_name": "Xenomystax congroides",
+      "accepted_aphia_id": 283191,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283191",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Xenomystax+congroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Rhynchoconger guppyi",
+      "aphia_id_in_source": 275425,
+      "accepted_name": "Rhynchoconger guppyi",
+      "accepted_aphia_id": 275425,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275425",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Paraconger guianensis",
+      "aphia_id_in_source": 271790,
+      "accepted_name": "Paraconger guianensis",
+      "accepted_aphia_id": 271790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-931",
+      "name_in_source": "Photostomias atrox",
+      "aphia_id_in_source": 398365,
+      "accepted_name": "Photostomias atrox",
+      "accepted_aphia_id": 398365,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Paraconger caudilimbatus",
+      "aphia_id_in_source": 158569,
+      "accepted_name": "Paraconger caudilimbatus",
+      "accepted_aphia_id": 158569,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Malacosteus+niger&scientificnames%5B%5D=Maurolicus+muelleri&scientificnames%5B%5D=Maurolicus+weitzmani&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parabathymyrus+oregoni&scientificnames%5B%5D=Paraconger+caudilimbatus&scientificnames%5B%5D=Paraconger+guianensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Photostomias+atrox&scientificnames%5B%5D=Photostomias+goodyeari&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Sternoptyx pseudobscura",
+      "aphia_id_in_source": 127315,
+      "accepted_name": "Sternoptyx pseudobscura",
+      "accepted_aphia_id": 127315,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127315",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Sonoda paucilampa",
+      "aphia_id_in_source": 282831,
+      "accepted_name": "Sonoda paucilampa",
+      "accepted_aphia_id": 282831,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282831",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Sonoda megalophthalma",
+      "aphia_id_in_source": 282830,
+      "accepted_name": "Sonoda megalophthalma",
+      "accepted_aphia_id": 282830,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282830",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Sternoptyx diaphana",
+      "aphia_id_in_source": 127314,
+      "accepted_name": "Sternoptyx diaphana",
+      "accepted_aphia_id": 127314,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127314",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Uroconger syringinus",
+      "aphia_id_in_source": 158574,
+      "accepted_name": "Uroconger syringinus",
+      "accepted_aphia_id": 158574,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158574",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Sternoptyx pseudodiaphana",
+      "aphia_id_in_source": 275005,
+      "accepted_name": "Sternoptyx pseudodiaphana",
+      "accepted_aphia_id": 275005,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275005",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-929",
+      "name_in_source": "Valenciennellus tripunctulatus",
+      "aphia_id_in_source": 127316,
+      "accepted_name": "Valenciennellus tripunctulatus",
+      "accepted_aphia_id": 127316,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127316",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Xenomystax bidentatus",
+      "aphia_id_in_source": 283190,
+      "accepted_name": "Xenomystax bidentatus",
+      "accepted_aphia_id": 283190,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283190",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-910",
+      "name_in_source": "Xenomystax austrinus",
+      "aphia_id_in_source": 283189,
+      "accepted_name": "Xenomystax austrinus",
+      "accepted_aphia_id": 283189,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283189",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhynchoconger+guppyi&scientificnames%5B%5D=Sonoda+megalophthalma&scientificnames%5B%5D=Sonoda+paucilampa&scientificnames%5B%5D=Sternoptyx+diaphana&scientificnames%5B%5D=Sternoptyx+pseudobscura&scientificnames%5B%5D=Sternoptyx+pseudodiaphana&scientificnames%5B%5D=Uroconger+syringinus&scientificnames%5B%5D=Valenciennellus+tripunctulatus&scientificnames%5B%5D=Xenomystax+austrinus&scientificnames%5B%5D=Xenomystax+bidentatus&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
