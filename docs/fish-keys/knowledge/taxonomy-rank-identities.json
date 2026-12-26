@@ -1246,6 +1246,111 @@
       "rank": "genus",
       "name": "Valenciennellus",
       "parent_id": 154224
+    },
+    "105708": {
+      "rank": "family",
+      "name": "Dasyatidae",
+      "parent_id": 196069
+    },
+    "196069": {
+      "rank": "order",
+      "name": "Myliobatiformes",
+      "parent_id": 368409
+    },
+    "368409": {
+      "rank": "infraclass",
+      "name": "Batoidea",
+      "parent_id": 368407
+    },
+    "368407": {
+      "rank": "subclass",
+      "name": "Neoselachii",
+      "parent_id": 10193
+    },
+    "10193": {
+      "rank": "class",
+      "name": "Elasmobranchii",
+      "parent_id": 1517375
+    },
+    "196070": {
+      "rank": "family",
+      "name": "Mobulidae",
+      "parent_id": 196069
+    },
+    "105710": {
+      "rank": "family",
+      "name": "Myliobatidae",
+      "parent_id": 196069
+    },
+    "105707": {
+      "rank": "family",
+      "name": "Pristidae",
+      "parent_id": 1042840
+    },
+    "1042840": {
+      "rank": "order",
+      "name": "Rhinopristiformes",
+      "parent_id": 368409
+    },
+    "105711": {
+      "rank": "family",
+      "name": "Rajidae",
+      "parent_id": 10216
+    },
+    "10216": {
+      "rank": "order",
+      "name": "Rajiformes",
+      "parent_id": 368409
+    },
+    "105712": {
+      "rank": "family",
+      "name": "Rhinobatidae",
+      "parent_id": 1042840
+    },
+    "105718": {
+      "rank": "family",
+      "name": "Torpedinidae",
+      "parent_id": 10215
+    },
+    "10215": {
+      "rank": "order",
+      "name": "Torpediniformes",
+      "parent_id": 368409
+    },
+    "125426": {
+      "rank": "family",
+      "name": "Chlopsidae",
+      "parent_id": 1912898
+    },
+    "1912898": {
+      "rank": "suborder",
+      "name": "Chlopsoidei",
+      "parent_id": 10295
+    },
+    "268747": {
+      "rank": "genus",
+      "name": "Chilorhinus",
+      "parent_id": 125426
+    },
+    "125621": {
+      "rank": "genus",
+      "name": "Chlopsis",
+      "parent_id": 125426
+    },
+    "151825": {
+      "rank": "subfamily",
+      "name": "Synaphobranchinae",
+      "parent_id": 125436
+    },
+    "125436": {
+      "rank": "family",
+      "name": "Synaphobranchidae",
+      "parent_id": 1912894
+    },
+    "1912894": {
+      "rank": "suborder",
+      "name": "Synaphobranchoidei",
+      "parent_id": 10295
     }
   },
   "rank_mappings": [
@@ -1267,6 +1372,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Dasyatidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105708,
+      "source_authority": "Jordan & Gilbert, 1879",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105708,
+      "accepted_name": "Dasyatidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105708",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Evermannellidae",
       "reports": [
         "KEY-938"
@@ -1279,6 +1400,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125443",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Mobulidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 196070,
+      "source_authority": "Gill, 1893",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 196070,
+      "accepted_name": "Mobulidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/196070",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Myliobatidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105710,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105710,
+      "accepted_name": "Myliobatidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105710",
       "inference_eligible": false
     },
     {
@@ -1299,6 +1452,54 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Pristidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105707,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105707,
+      "accepted_name": "Pristidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105707",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Rajidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105711,
+      "source_authority": "de Blainville, 1816",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105711,
+      "accepted_name": "Rajidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105711",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Rhinobatidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105712,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105712,
+      "accepted_name": "Rhinobatidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105712",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Rhinochimaeridae",
       "reports": [
         "KEY-894"
@@ -1311,6 +1512,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaeridae&scientificnames%5B%5D=Notosudidae&scientificnames%5B%5D=Rhinochimaeridae&scientificnames%5B%5D=Abudefduf&scientificnames%5B%5D=Acanthurus&scientificnames%5B%5D=Aesopia&scientificnames%5B%5D=Alepocephalus&scientificnames%5B%5D=Aluterus&scientificnames%5B%5D=Amanses&scientificnames%5B%5D=Amblyrhynchotes&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105697",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Torpedinidae",
+      "reports": [
+        "KEY-882"
+      ],
+      "source_aphia_id": 105718,
+      "source_authority": "Henle, 1834",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105718,
+      "accepted_name": "Torpedinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105718",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Xenocongridae",
+      "reports": [
+        "KEY-904"
+      ],
+      "source_aphia_id": 151814,
+      "source_authority": "Regan, 1912",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125426,
+      "accepted_name": "Chlopsidae",
+      "nomenclatural_status": "junior subjective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125426",
       "inference_eligible": false
     },
     {
@@ -1876,6 +2109,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Chilorhinus",
+      "reports": [
+        "KEY-904"
+      ],
+      "source_aphia_id": 268747,
+      "source_authority": "Lütken, 1852",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268747,
+      "accepted_name": "Chilorhinus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268747",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Chirostomias",
       "reports": [
         "KEY-932"
@@ -1888,6 +2137,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyripnus&scientificnames%5B%5D=Argyropelecus&scientificnames%5B%5D=Aristostomias&scientificnames%5B%5D=Astronesthes&scientificnames%5B%5D=Bathophilus&scientificnames%5B%5D=Borostomias&scientificnames%5B%5D=Chirostomias&scientificnames%5B%5D=Echiostoma&scientificnames%5B%5D=Eustomias&scientificnames%5B%5D=Flagellostomias&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126206",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Chlopsis",
+      "reports": [
+        "KEY-904"
+      ],
+      "source_aphia_id": 125621,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125621,
+      "accepted_name": "Chlopsis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125621",
       "inference_eligible": false
     },
     {
@@ -3795,6 +4060,22 @@
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154739",
       "inference_eligible": false
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Synaphobranchinae",
+      "reports": [
+        "KEY-906"
+      ],
+      "source_aphia_id": 151825,
+      "source_authority": "Johnson, 1862",
+      "accepted_rank": "subfamily",
+      "accepted_aphia_id": 151825,
+      "accepted_name": "Synaphobranchinae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151825",
+      "inference_eligible": false
     }
   ],
   "unresolved": [
@@ -3817,6 +4098,16 @@
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1801920"
     },
     {
+      "source_rank": "subfamily",
+      "name_in_source": "Dysomminae",
+      "reports": [
+        "KEY-906"
+      ],
+      "reason": "no_unique_exact_fish_rank_in_current_query",
+      "candidate_aphia_ids": [],
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+    },
+    {
       "source_rank": "tribe",
       "name_in_source": "Lepophidiini",
       "reports": [
@@ -3824,7 +4115,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus&scientificnames%5B%5D=Rhadinesthes&scientificnames%5B%5D=Sonoda&scientificnames%5B%5D=Sternoptyx&scientificnames%5B%5D=Thysanactis&scientificnames%5B%5D=Valenciennellus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -3834,7 +4125,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polyipnus&scientificnames%5B%5D=Rhadinesthes&scientificnames%5B%5D=Sonoda&scientificnames%5B%5D=Sternoptyx&scientificnames%5B%5D=Thysanactis&scientificnames%5B%5D=Valenciennellus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Synaphobranchinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }

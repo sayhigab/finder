@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1461 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1605 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -11565,6 +11565,1181 @@
       "rank": "species",
       "name": "Platystacus cotylephorus",
       "parent_id": 270444
+    },
+    "10216": {
+      "rank": "order",
+      "name": "Rajiformes",
+      "parent_id": 368409
+    },
+    "105711": {
+      "rank": "family",
+      "name": "Rajidae",
+      "parent_id": 10216
+    },
+    "158545": {
+      "rank": "genus",
+      "name": "Breviraja",
+      "parent_id": 105711
+    },
+    "105708": {
+      "rank": "family",
+      "name": "Dasyatidae",
+      "parent_id": 196069
+    },
+    "296132": {
+      "rank": "genus",
+      "name": "Bathytoshia",
+      "parent_id": 105708
+    },
+    "1017389": {
+      "rank": "species",
+      "name": "Bathytoshia centroura",
+      "parent_id": 296132
+    },
+    "826579": {
+      "rank": "family",
+      "name": "Pentanchidae",
+      "parent_id": 10210
+    },
+    "105727": {
+      "rank": "genus",
+      "name": "Apristurus",
+      "parent_id": 826579
+    },
+    "158514": {
+      "rank": "species",
+      "name": "Apristurus riveri",
+      "parent_id": 105727
+    },
+    "275410": {
+      "rank": "species",
+      "name": "Breviraja claramaculata",
+      "parent_id": 158545
+    },
+    "1912894": {
+      "rank": "suborder",
+      "name": "Synaphobranchoidei",
+      "parent_id": 10295
+    },
+    "125436": {
+      "rank": "family",
+      "name": "Synaphobranchidae",
+      "parent_id": 1912894
+    },
+    "151826": {
+      "rank": "subfamily",
+      "name": "Ilyophinae",
+      "parent_id": 125436
+    },
+    "268438": {
+      "rank": "genus",
+      "name": "Atractodenchelys",
+      "parent_id": 151826
+    },
+    "279820": {
+      "rank": "species",
+      "name": "Atractodenchelys phrix",
+      "parent_id": 268438
+    },
+    "148828": {
+      "rank": "family",
+      "name": "Anacanthobatidae",
+      "parent_id": 10216
+    },
+    "1486840": {
+      "rank": "genus",
+      "name": "Schroederobatis",
+      "parent_id": 148828
+    },
+    "1486841": {
+      "rank": "species",
+      "name": "Schroederobatis americana",
+      "parent_id": 1486840
+    },
+    "105760": {
+      "rank": "genus",
+      "name": "Amblyraja",
+      "parent_id": 105711
+    },
+    "105865": {
+      "rank": "species",
+      "name": "Amblyraja radiata",
+      "parent_id": 105760
+    },
+    "105689": {
+      "rank": "family",
+      "name": "Carcharhinidae",
+      "parent_id": 10210
+    },
+    "105719": {
+      "rank": "genus",
+      "name": "Carcharhinus",
+      "parent_id": 105689
+    },
+    "158508": {
+      "rank": "species",
+      "name": "Carcharhinus acronotus",
+      "parent_id": 105719
+    },
+    "271347": {
+      "rank": "species",
+      "name": "Apristurus parvipinnis",
+      "parent_id": 105727
+    },
+    "158513": {
+      "rank": "species",
+      "name": "Apristurus profundorum",
+      "parent_id": 105727
+    },
+    "105807": {
+      "rank": "species",
+      "name": "Apristurus laurussonii",
+      "parent_id": 105727
+    },
+    "271334": {
+      "rank": "species",
+      "name": "Apristurus canutus",
+      "parent_id": 105727
+    },
+    "105787": {
+      "rank": "species",
+      "name": "Carcharhinus altimus",
+      "parent_id": 105719
+    },
+    "105789": {
+      "rank": "species",
+      "name": "Carcharhinus falciformis",
+      "parent_id": 105719
+    },
+    "105790": {
+      "rank": "species",
+      "name": "Carcharhinus galapagensis",
+      "parent_id": 105719
+    },
+    "105791": {
+      "rank": "species",
+      "name": "Carcharhinus isodon",
+      "parent_id": 105719
+    },
+    "217341": {
+      "rank": "species",
+      "name": "Carcharhinus brachyurus",
+      "parent_id": 105719
+    },
+    "105788": {
+      "rank": "species",
+      "name": "Carcharhinus brevipinna",
+      "parent_id": 105719
+    },
+    "105792": {
+      "rank": "species",
+      "name": "Carcharhinus leucas",
+      "parent_id": 105719
+    },
+    "105793": {
+      "rank": "species",
+      "name": "Carcharhinus limbatus",
+      "parent_id": 105719
+    },
+    "1517436": {
+      "rank": "family",
+      "name": "Gurgesiellidae",
+      "parent_id": 10216
+    },
+    "204404": {
+      "rank": "genus",
+      "name": "Cruriraja",
+      "parent_id": 1517436
+    },
+    "105794": {
+      "rank": "species",
+      "name": "Carcharhinus longimanus",
+      "parent_id": 105719
+    },
+    "277288": {
+      "rank": "species",
+      "name": "Cruriraja atlantis",
+      "parent_id": 204404
+    },
+    "105796": {
+      "rank": "species",
+      "name": "Carcharhinus obscurus",
+      "parent_id": 105719
+    },
+    "268938": {
+      "rank": "genus",
+      "name": "Dactylobatus",
+      "parent_id": 105711
+    },
+    "280474": {
+      "rank": "species",
+      "name": "Dactylobatus armatus",
+      "parent_id": 268938
+    },
+    "368412": {
+      "rank": "superorder",
+      "name": "Squalomorphi",
+      "parent_id": 368408
+    },
+    "10211": {
+      "rank": "order",
+      "name": "Squaliformes",
+      "parent_id": 368412
+    },
+    "105713": {
+      "rank": "family",
+      "name": "Centrophoridae",
+      "parent_id": 10211
+    },
+    "105770": {
+      "rank": "genus",
+      "name": "Centrophorus",
+      "parent_id": 105713
+    },
+    "105714": {
+      "rank": "family",
+      "name": "Dalatiidae",
+      "parent_id": 10211
+    },
+    "105774": {
+      "rank": "genus",
+      "name": "Dalatias",
+      "parent_id": 105714
+    },
+    "105910": {
+      "rank": "species",
+      "name": "Dalatias licha",
+      "parent_id": 105774
+    },
+    "1042855": {
+      "rank": "genus",
+      "name": "Hypanus",
+      "parent_id": 105708
+    },
+    "1042856": {
+      "rank": "species",
+      "name": "Hypanus americanus",
+      "parent_id": 1042855
+    },
+    "267045": {
+      "rank": "family",
+      "name": "Etmopteridae",
+      "parent_id": 10211
+    },
+    "105772": {
+      "rank": "genus",
+      "name": "Centroscyllium",
+      "parent_id": 267045
+    },
+    "105906": {
+      "rank": "species",
+      "name": "Centroscyllium fabricii",
+      "parent_id": 105772
+    },
+    "105902": {
+      "rank": "species",
+      "name": "Centrophorus uyato",
+      "parent_id": 105770
+    },
+    "1912898": {
+      "rank": "suborder",
+      "name": "Chlopsoidei",
+      "parent_id": 10295
+    },
+    "125426": {
+      "rank": "family",
+      "name": "Chlopsidae",
+      "parent_id": 1912898
+    },
+    "268747": {
+      "rank": "genus",
+      "name": "Chilorhinus",
+      "parent_id": 125426
+    },
+    "280152": {
+      "rank": "species",
+      "name": "Chilorhinus suensonii",
+      "parent_id": 268747
+    },
+    "267047": {
+      "rank": "family",
+      "name": "Somniosidae",
+      "parent_id": 10211
+    },
+    "105773": {
+      "rank": "genus",
+      "name": "Centroscymnus",
+      "parent_id": 267047
+    },
+    "105907": {
+      "rank": "species",
+      "name": "Centroscymnus coelolepis",
+      "parent_id": 105773
+    },
+    "299089": {
+      "rank": "species",
+      "name": "Centroscymnus owstonii",
+      "parent_id": 105773
+    },
+    "105716": {
+      "rank": "family",
+      "name": "Squalidae",
+      "parent_id": 10211
+    },
+    "206741": {
+      "rank": "genus",
+      "name": "Cirrhigaleus",
+      "parent_id": 105716
+    },
+    "217366": {
+      "rank": "species",
+      "name": "Cirrhigaleus asper",
+      "parent_id": 206741
+    },
+    "105797": {
+      "rank": "species",
+      "name": "Carcharhinus plumbeus",
+      "parent_id": 105719
+    },
+    "271324": {
+      "rank": "species",
+      "name": "Carcharhinus perezii",
+      "parent_id": 105719
+    },
+    "125621": {
+      "rank": "genus",
+      "name": "Chlopsis",
+      "parent_id": 125426
+    },
+    "221382": {
+      "rank": "species",
+      "name": "Chlopsis dentatus",
+      "parent_id": 125621
+    },
+    "126282": {
+      "rank": "species",
+      "name": "Chlopsis bicolor",
+      "parent_id": 125621
+    },
+    "105899": {
+      "rank": "species",
+      "name": "Centrophorus granulosus",
+      "parent_id": 105770
+    },
+    "268666": {
+      "rank": "genus",
+      "name": "Catesbya",
+      "parent_id": 125426
+    },
+    "280041": {
+      "rank": "species",
+      "name": "Catesbya pseudomuraena",
+      "parent_id": 268666
+    },
+    "105798": {
+      "rank": "species",
+      "name": "Carcharhinus signatus",
+      "parent_id": 105719
+    },
+    "217342": {
+      "rank": "species",
+      "name": "Carcharhinus porosus",
+      "parent_id": 105719
+    },
+    "105775": {
+      "rank": "genus",
+      "name": "Etmopterus",
+      "parent_id": 267045
+    },
+    "271647": {
+      "rank": "species",
+      "name": "Etmopterus virens",
+      "parent_id": 105775
+    },
+    "271637": {
+      "rank": "species",
+      "name": "Etmopterus perryi",
+      "parent_id": 105775
+    },
+    "271642": {
+      "rank": "species",
+      "name": "Etmopterus schultzi",
+      "parent_id": 105775
+    },
+    "105901": {
+      "rank": "species",
+      "name": "Centrophorus squamosus",
+      "parent_id": 105770
+    },
+    "271641": {
+      "rank": "species",
+      "name": "Etmopterus robinsi",
+      "parent_id": 105775
+    },
+    "158522": {
+      "rank": "species",
+      "name": "Etmopterus hillianus",
+      "parent_id": 105775
+    },
+    "158549": {
+      "rank": "genus",
+      "name": "Fenestraja",
+      "parent_id": 1517436
+    },
+    "158550": {
+      "rank": "species",
+      "name": "Fenestraja plutonia",
+      "parent_id": 158549
+    },
+    "275414": {
+      "rank": "species",
+      "name": "Fenestraja atripinna",
+      "parent_id": 158549
+    },
+    "1042820": {
+      "rank": "genus",
+      "name": "Fontitrygon",
+      "parent_id": 105708
+    },
+    "1042837": {
+      "rank": "species",
+      "name": "Fontitrygon geijskesi",
+      "parent_id": 1042820
+    },
+    "1042864": {
+      "rank": "species",
+      "name": "Hypanus sabinus",
+      "parent_id": 1042855
+    },
+    "105771": {
+      "rank": "genus",
+      "name": "Deania",
+      "parent_id": 105713
+    },
+    "105905": {
+      "rank": "species",
+      "name": "Deania profundorum",
+      "parent_id": 105771
+    },
+    "1042858": {
+      "rank": "species",
+      "name": "Hypanus guttatus",
+      "parent_id": 1042855
+    },
+    "1042865": {
+      "rank": "species",
+      "name": "Hypanus say",
+      "parent_id": 1042855
+    },
+    "151825": {
+      "rank": "subfamily",
+      "name": "Synaphobranchinae",
+      "parent_id": 125436
+    },
+    "158655": {
+      "rank": "genus",
+      "name": "Diastobranchus",
+      "parent_id": 151825
+    },
+    "158656": {
+      "rank": "species",
+      "name": "Diastobranchus capensis",
+      "parent_id": 158655
+    },
+    "105762": {
+      "rank": "genus",
+      "name": "Dipturus",
+      "parent_id": 105711
+    },
+    "271541": {
+      "rank": "species",
+      "name": "Dipturus bullisi",
+      "parent_id": 105762
+    },
+    "125651": {
+      "rank": "genus",
+      "name": "Dysomma",
+      "parent_id": 151826
+    },
+    "221386": {
+      "rank": "species",
+      "name": "Dysomma anguillare",
+      "parent_id": 125651
+    },
+    "126321": {
+      "rank": "species",
+      "name": "Dysomma brevirostre",
+      "parent_id": 125651
+    },
+    "271629": {
+      "rank": "species",
+      "name": "Etmopterus carteri",
+      "parent_id": 105775
+    },
+    "158521": {
+      "rank": "species",
+      "name": "Etmopterus bullisi",
+      "parent_id": 105775
+    },
+    "158523": {
+      "rank": "species",
+      "name": "Etmopterus gracilispinis",
+      "parent_id": 105775
+    },
+    "215605": {
+      "rank": "species",
+      "name": "Etmopterus bigelowi",
+      "parent_id": 105775
+    },
+    "272015": {
+      "rank": "species",
+      "name": "Dysomma tridens",
+      "parent_id": 125651
+    },
+    "158662": {
+      "rank": "genus",
+      "name": "Dysommina",
+      "parent_id": 151826
+    },
+    "275497": {
+      "rank": "species",
+      "name": "Dysommina rugosa",
+      "parent_id": 158662
+    },
+    "105728": {
+      "rank": "genus",
+      "name": "Galeus",
+      "parent_id": 826579
+    },
+    "271357": {
+      "rank": "species",
+      "name": "Galeus cadenati",
+      "parent_id": 105728
+    },
+    "269276": {
+      "rank": "genus",
+      "name": "Gurgesiella",
+      "parent_id": 1517436
+    },
+    "280949": {
+      "rank": "species",
+      "name": "Gurgesiella atlantica",
+      "parent_id": 269276
+    },
+    "271354": {
+      "rank": "species",
+      "name": "Galeus antillensis",
+      "parent_id": 105728
+    },
+    "1715918": {
+      "rank": "family",
+      "name": "Galeocerdonidae",
+      "parent_id": 10210
+    },
+    "105720": {
+      "rank": "genus",
+      "name": "Galeocerdo",
+      "parent_id": 1715918
+    },
+    "105799": {
+      "rank": "species",
+      "name": "Galeocerdo cuvier",
+      "parent_id": 105720
+    },
+    "271355": {
+      "rank": "species",
+      "name": "Galeus arae",
+      "parent_id": 105728
+    },
+    "271367": {
+      "rank": "species",
+      "name": "Galeus springeri",
+      "parent_id": 105728
+    },
+    "158575": {
+      "rank": "genus",
+      "name": "Kaupichthys",
+      "parent_id": 125426
+    },
+    "275432": {
+      "rank": "species",
+      "name": "Kaupichthys nuchalis",
+      "parent_id": 158575
+    },
+    "125652": {
+      "rank": "genus",
+      "name": "Haptenchelys",
+      "parent_id": 151825
+    },
+    "126322": {
+      "rank": "species",
+      "name": "Haptenchelys texis",
+      "parent_id": 125652
+    },
+    "105763": {
+      "rank": "genus",
+      "name": "Leucoraja",
+      "parent_id": 105711
+    },
+    "158552": {
+      "rank": "species",
+      "name": "Leucoraja garmani",
+      "parent_id": 105763
+    },
+    "148834": {
+      "rank": "family",
+      "name": "Potamotrygonidae",
+      "parent_id": 196069
+    },
+    "1297573": {
+      "rank": "subfamily",
+      "name": "Styracurinae",
+      "parent_id": 148834
+    },
+    "1297574": {
+      "rank": "genus",
+      "name": "Styracura",
+      "parent_id": 1297573
+    },
+    "1297575": {
+      "rank": "species",
+      "name": "Styracura schmardae",
+      "parent_id": 1297574
+    },
+    "125653": {
+      "rank": "genus",
+      "name": "Histiobranchus",
+      "parent_id": 151825
+    },
+    "126323": {
+      "rank": "species",
+      "name": "Histiobranchus bathybius",
+      "parent_id": 125653
+    },
+    "269698": {
+      "rank": "genus",
+      "name": "Linkenchelys",
+      "parent_id": 151826
+    },
+    "281359": {
+      "rank": "species",
+      "name": "Linkenchelys multipora",
+      "parent_id": 269698
+    },
+    "105695": {
+      "rank": "family",
+      "name": "Triakidae",
+      "parent_id": 10210
+    },
+    "267059": {
+      "rank": "subfamily",
+      "name": "Triakinae",
+      "parent_id": 105695
+    },
+    "105732": {
+      "rank": "genus",
+      "name": "Mustelus",
+      "parent_id": 267059
+    },
+    "158518": {
+      "rank": "species",
+      "name": "Mustelus canis",
+      "parent_id": 105732
+    },
+    "271387": {
+      "rank": "species",
+      "name": "Mustelus higmani",
+      "parent_id": 105732
+    },
+    "105764": {
+      "rank": "genus",
+      "name": "Malacoraja",
+      "parent_id": 105711
+    },
+    "158554": {
+      "rank": "species",
+      "name": "Malacoraja senta",
+      "parent_id": 105764
+    },
+    "204850": {
+      "rank": "genus",
+      "name": "Isistius",
+      "parent_id": 105714
+    },
+    "277768": {
+      "rank": "species",
+      "name": "Isistius plutodus",
+      "parent_id": 204850
+    },
+    "125654": {
+      "rank": "genus",
+      "name": "Ilyophis",
+      "parent_id": 151826
+    },
+    "126326": {
+      "rank": "species",
+      "name": "Ilyophis brunneus",
+      "parent_id": 125654
+    },
+    "298437": {
+      "rank": "species",
+      "name": "Carcharhinus oxyrhynchus",
+      "parent_id": 105719
+    },
+    "215612": {
+      "rank": "species",
+      "name": "Isistius brasiliensis",
+      "parent_id": 204850
+    },
+    "105768": {
+      "rank": "genus",
+      "name": "Rostroraja",
+      "parent_id": 105711
+    },
+    "1670923": {
+      "rank": "species",
+      "name": "Rostroraja ackleyi",
+      "parent_id": 105768
+    },
+    "158576": {
+      "rank": "species",
+      "name": "Kaupichthys hyoproroides",
+      "parent_id": 158575
+    },
+    "1670925": {
+      "rank": "species",
+      "name": "Rostroraja texana",
+      "parent_id": 105768
+    },
+    "105767": {
+      "rank": "genus",
+      "name": "Rajella",
+      "parent_id": 105711
+    },
+    "271589": {
+      "rank": "species",
+      "name": "Rajella fuliginea",
+      "parent_id": 105767
+    },
+    "1460141": {
+      "rank": "species",
+      "name": "Rostroraja eglanteria",
+      "parent_id": 105768
+    },
+    "105721": {
+      "rank": "genus",
+      "name": "Negaprion",
+      "parent_id": 105689
+    },
+    "105800": {
+      "rank": "species",
+      "name": "Negaprion brevirostris",
+      "parent_id": 105721
+    },
+    "271394": {
+      "rank": "species",
+      "name": "Mustelus sinusmexicanus",
+      "parent_id": 105732
+    },
+    "271391": {
+      "rank": "species",
+      "name": "Mustelus minicanis",
+      "parent_id": 105732
+    },
+    "105765": {
+      "rank": "genus",
+      "name": "Neoraja",
+      "parent_id": 105711
+    },
+    "271569": {
+      "rank": "species",
+      "name": "Neoraja carolinensis",
+      "parent_id": 105765
+    },
+    "105723": {
+      "rank": "genus",
+      "name": "Rhizoprionodon",
+      "parent_id": 105689
+    },
+    "271326": {
+      "rank": "species",
+      "name": "Rhizoprionodon lalandii",
+      "parent_id": 105723
+    },
+    "271392": {
+      "rank": "species",
+      "name": "Mustelus norrisi",
+      "parent_id": 105732
+    },
+    "105722": {
+      "rank": "genus",
+      "name": "Prionace",
+      "parent_id": 105689
+    },
+    "105801": {
+      "rank": "species",
+      "name": "Prionace glauca",
+      "parent_id": 105722
+    },
+    "158539": {
+      "rank": "genus",
+      "name": "Pteroplatytrygon",
+      "parent_id": 105708
+    },
+    "158540": {
+      "rank": "species",
+      "name": "Pteroplatytrygon violacea",
+      "parent_id": 158539
+    },
+    "714639": {
+      "rank": "family",
+      "name": "Arhynchobatidae",
+      "parent_id": 10216
+    },
+    "270614": {
+      "rank": "genus",
+      "name": "Pseudoraja",
+      "parent_id": 714639
+    },
+    "282471": {
+      "rank": "species",
+      "name": "Pseudoraja fischeri",
+      "parent_id": 270614
+    },
+    "158510": {
+      "rank": "species",
+      "name": "Rhizoprionodon terraenovae",
+      "parent_id": 105723
+    },
+    "270301": {
+      "rank": "genus",
+      "name": "Parmaturus",
+      "parent_id": 826579
+    },
+    "282162": {
+      "rank": "species",
+      "name": "Parmaturus campechiensis",
+      "parent_id": 270301
+    },
+    "271328": {
+      "rank": "species",
+      "name": "Rhizoprionodon porosus",
+      "parent_id": 105723
+    },
+    "1915723": {
+      "rank": "suborder",
+      "name": "Carcharhinoidei",
+      "parent_id": 10210
+    },
+    "1915724": {
+      "rank": "family",
+      "name": "Atelomycteridae",
+      "parent_id": 1915723
+    },
+    "270831": {
+      "rank": "genus",
+      "name": "Schroederichthys",
+      "parent_id": 1915724
+    },
+    "282688": {
+      "rank": "species",
+      "name": "Schroederichthys tenuis",
+      "parent_id": 270831
+    },
+    "1915725": {
+      "rank": "suborder",
+      "name": "Scyliorhinoidei",
+      "parent_id": 10210
+    },
+    "105693": {
+      "rank": "family",
+      "name": "Scyliorhinidae",
+      "parent_id": 1915725
+    },
+    "105729": {
+      "rank": "genus",
+      "name": "Scyliorhinus",
+      "parent_id": 105693
+    },
+    "271369": {
+      "rank": "species",
+      "name": "Scyliorhinus boa",
+      "parent_id": 105729
+    },
+    "271372": {
+      "rank": "species",
+      "name": "Scyliorhinus haeckelii",
+      "parent_id": 105729
+    },
+    "271373": {
+      "rank": "species",
+      "name": "Scyliorhinus hesperius",
+      "parent_id": 105729
+    },
+    "282686": {
+      "rank": "species",
+      "name": "Schroederichthys maculatus",
+      "parent_id": 270831
+    },
+    "270767": {
+      "rank": "genus",
+      "name": "Robinsia",
+      "parent_id": 125426
+    },
+    "282626": {
+      "rank": "species",
+      "name": "Robinsia catherinae",
+      "parent_id": 270767
+    },
+    "271376": {
+      "rank": "species",
+      "name": "Scyliorhinus torrei",
+      "parent_id": 105729
+    },
+    "105780": {
+      "rank": "genus",
+      "name": "Squaliolus",
+      "parent_id": 105714
+    },
+    "105921": {
+      "rank": "species",
+      "name": "Squaliolus laticaudus",
+      "parent_id": 105780
+    },
+    "267050": {
+      "rank": "subfamily",
+      "name": "Simenchelyinae",
+      "parent_id": 125436
+    },
+    "125655": {
+      "rank": "genus",
+      "name": "Simenchelys",
+      "parent_id": 267050
+    },
+    "126327": {
+      "rank": "species",
+      "name": "Simenchelys parasitica",
+      "parent_id": 125655
+    },
+    "158515": {
+      "rank": "species",
+      "name": "Scyliorhinus meadi",
+      "parent_id": 105729
+    },
+    "158516": {
+      "rank": "species",
+      "name": "Scyliorhinus retifer",
+      "parent_id": 105729
+    },
+    "105782": {
+      "rank": "genus",
+      "name": "Squalus",
+      "parent_id": 105716
+    },
+    "105923": {
+      "rank": "species",
+      "name": "Squalus acanthias",
+      "parent_id": 105782
+    },
+    "158524": {
+      "rank": "species",
+      "name": "Squalus cubensis",
+      "parent_id": 105782
+    },
+    "125656": {
+      "rank": "genus",
+      "name": "Synaphobranchus",
+      "parent_id": 151825
+    },
+    "158665": {
+      "rank": "species",
+      "name": "Synaphobranchus affinis",
+      "parent_id": 125656
+    },
+    "1287298": {
+      "rank": "species",
+      "name": "Squalus clarkae",
+      "parent_id": 105782
+    },
+    "221388": {
+      "rank": "species",
+      "name": "Synaphobranchus brevidorsalis",
+      "parent_id": 125656
+    },
+    "217371": {
+      "rank": "species",
+      "name": "Squalus mitsukurii",
+      "parent_id": 105782
+    },
+    "397229": {
+      "rank": "family",
+      "name": "Urotrygonidae",
+      "parent_id": 196069
+    },
+    "271196": {
+      "rank": "genus",
+      "name": "Urotrygon",
+      "parent_id": 397229
+    },
+    "283125": {
+      "rank": "species",
+      "name": "Urotrygon venezuelae",
+      "parent_id": 271196
+    },
+    "271193": {
+      "rank": "genus",
+      "name": "Urobatis",
+      "parent_id": 397229
+    },
+    "283086": {
+      "rank": "species",
+      "name": "Urobatis jamaicensis",
+      "parent_id": 271193
+    },
+    "126328": {
+      "rank": "species",
+      "name": "Synaphobranchus kaupii",
+      "parent_id": 125656
+    },
+    "283117": {
+      "rank": "species",
+      "name": "Urotrygon microphthalmum",
+      "parent_id": 271196
+    },
+    "271272": {
+      "rank": "genus",
+      "name": "Zameus",
+      "parent_id": 267047
+    },
+    "283206": {
+      "rank": "species",
+      "name": "Zameus squamulosus",
+      "parent_id": 271272
+    },
+    "275412": {
+      "rank": "species",
+      "name": "Breviraja mouldi",
+      "parent_id": 158545
+    },
+    "275411": {
+      "rank": "species",
+      "name": "Breviraja colesi",
+      "parent_id": 158545
+    },
+    "297848": {
+      "rank": "genus",
+      "name": "Springeria",
+      "parent_id": 148828
+    },
+    "321650": {
+      "rank": "species",
+      "name": "Springeria folirostris",
+      "parent_id": 297848
+    },
+    "275413": {
+      "rank": "species",
+      "name": "Breviraja nigriventralis",
+      "parent_id": 158545
+    },
+    "158547": {
+      "rank": "species",
+      "name": "Breviraja spinosa",
+      "parent_id": 158545
+    },
+    "1486867": {
+      "rank": "species",
+      "name": "Springeria longirostris",
+      "parent_id": 297848
+    },
+    "280475": {
+      "rank": "species",
+      "name": "Dactylobatus clarkii",
+      "parent_id": 268938
+    },
+    "277291": {
+      "rank": "species",
+      "name": "Cruriraja rugosa",
+      "parent_id": 204404
+    },
+    "271556": {
+      "rank": "species",
+      "name": "Dipturus olseni",
+      "parent_id": 105762
+    },
+    "277290": {
+      "rank": "species",
+      "name": "Cruriraja poeyi",
+      "parent_id": 204404
+    },
+    "271546": {
+      "rank": "species",
+      "name": "Dipturus garricki",
+      "parent_id": 105762
+    },
+    "277289": {
+      "rank": "species",
+      "name": "Cruriraja cadenati",
+      "parent_id": 204404
+    },
+    "271557": {
+      "rank": "species",
+      "name": "Dipturus oregoni",
+      "parent_id": 105762
+    },
+    "275415": {
+      "rank": "species",
+      "name": "Fenestraja cubensis",
+      "parent_id": 158549
+    },
+    "271560": {
+      "rank": "species",
+      "name": "Dipturus teevani",
+      "parent_id": 105762
+    },
+    "275416": {
+      "rank": "species",
+      "name": "Fenestraja ishiyamai",
+      "parent_id": 158549
+    },
+    "280950": {
+      "rank": "species",
+      "name": "Gurgesiella dorsalifera",
+      "parent_id": 269276
+    },
+    "275419": {
+      "rank": "species",
+      "name": "Fenestraja sinusmexicanus",
+      "parent_id": 158549
+    },
+    "271564": {
+      "rank": "species",
+      "name": "Leucoraja lentiginosa",
+      "parent_id": 105763
+    },
+    "271567": {
+      "rank": "species",
+      "name": "Leucoraja yucatanensis",
+      "parent_id": 105763
+    },
+    "1909031": {
+      "rank": "species",
+      "name": "Rostroraja bahamensis",
+      "parent_id": 105768
+    },
+    "271591": {
+      "rank": "species",
+      "name": "Rajella purpuriventralis",
+      "parent_id": 105767
+    },
+    "1667997": {
+      "rank": "species",
+      "name": "Rostroraja cervigoni",
+      "parent_id": 105768
+    },
+    "272022": {
+      "rank": "species",
+      "name": "Synaphobranchus oregoni",
+      "parent_id": 125656
     }
   },
   "species_mappings": [
@@ -27916,6 +29091,1596 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282281",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pimelodus+blochii&scientificnames%5B%5D=Platystacus+cotylephorus&scientificnames%5B%5D=Polymixia+virginica&scientificnames%5B%5D=Pristigaster+cayana&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Bathytoshia centroura",
+      "aphia_id_in_source": 1017389,
+      "accepted_name": "Bathytoshia centroura",
+      "accepted_aphia_id": 1017389,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017389",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+riveri&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractodenchelys+phrix&scientificnames%5B%5D=Bathytoshia+centroura&scientificnames%5B%5D=Breviraja+claramaculata&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+acronotus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Apristurus riveri",
+      "aphia_id_in_source": 158514,
+      "accepted_name": "Apristurus riveri",
+      "accepted_aphia_id": 158514,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158514",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+riveri&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractodenchelys+phrix&scientificnames%5B%5D=Bathytoshia+centroura&scientificnames%5B%5D=Breviraja+claramaculata&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+acronotus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Breviraja claramaculata",
+      "aphia_id_in_source": 275410,
+      "accepted_name": "Breviraja claramaculata",
+      "accepted_aphia_id": 275410,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275410",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+riveri&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractodenchelys+phrix&scientificnames%5B%5D=Bathytoshia+centroura&scientificnames%5B%5D=Breviraja+claramaculata&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+acronotus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Atractodenchelys phrix",
+      "aphia_id_in_source": 279820,
+      "accepted_name": "Atractodenchelys phrix",
+      "accepted_aphia_id": 279820,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279820",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+riveri&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractodenchelys+phrix&scientificnames%5B%5D=Bathytoshia+centroura&scientificnames%5B%5D=Breviraja+claramaculata&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+acronotus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Anacanthobatis americanus",
+      "aphia_id_in_source": 277938,
+      "accepted_name": "Schroederobatis americana",
+      "accepted_aphia_id": 1486841,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1486841",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Amblyraja radiata",
+      "aphia_id_in_source": 105865,
+      "accepted_name": "Amblyraja radiata",
+      "accepted_aphia_id": 105865,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus acronotus",
+      "aphia_id_in_source": 158508,
+      "accepted_name": "Carcharhinus acronotus",
+      "accepted_aphia_id": 158508,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158508",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+riveri&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Atractodenchelys+phrix&scientificnames%5B%5D=Bathytoshia+centroura&scientificnames%5B%5D=Breviraja+claramaculata&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+acronotus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Apristurus parvipinnis",
+      "aphia_id_in_source": 271347,
+      "accepted_name": "Apristurus parvipinnis",
+      "accepted_aphia_id": 271347,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271347",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Apristurus profundorum",
+      "aphia_id_in_source": 158513,
+      "accepted_name": "Apristurus profundorum",
+      "accepted_aphia_id": 158513,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158513",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Apristurus laurussonii",
+      "aphia_id_in_source": 105807,
+      "accepted_name": "Apristurus laurussonii",
+      "accepted_aphia_id": 105807,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105807",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Apristurus canutus",
+      "aphia_id_in_source": 271334,
+      "accepted_name": "Apristurus canutus",
+      "accepted_aphia_id": 271334,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271334",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Amblyraja+radiata&scientificnames%5B%5D=Anacanthobatis+americanus&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Apristurus+canutus&scientificnames%5B%5D=Apristurus+laurussonii&scientificnames%5B%5D=Apristurus+parvipinnis&scientificnames%5B%5D=Apristurus+profundorum&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus altimus",
+      "aphia_id_in_source": 105787,
+      "accepted_name": "Carcharhinus altimus",
+      "accepted_aphia_id": 105787,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105787",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus falciformis",
+      "aphia_id_in_source": 105789,
+      "accepted_name": "Carcharhinus falciformis",
+      "accepted_aphia_id": 105789,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105789",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus galapagensis",
+      "aphia_id_in_source": 105790,
+      "accepted_name": "Carcharhinus galapagensis",
+      "accepted_aphia_id": 105790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus isodon",
+      "aphia_id_in_source": 105791,
+      "accepted_name": "Carcharhinus isodon",
+      "accepted_aphia_id": 105791,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105791",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus brachyurus",
+      "aphia_id_in_source": 217341,
+      "accepted_name": "Carcharhinus brachyurus",
+      "accepted_aphia_id": 217341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus brevipinna",
+      "aphia_id_in_source": 105788,
+      "accepted_name": "Carcharhinus brevipinna",
+      "accepted_aphia_id": 105788,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105788",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus leucas",
+      "aphia_id_in_source": 105792,
+      "accepted_name": "Carcharhinus leucas",
+      "accepted_aphia_id": 105792,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105792",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus limbatus",
+      "aphia_id_in_source": 105793,
+      "accepted_name": "Carcharhinus limbatus",
+      "accepted_aphia_id": 105793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus longimanus",
+      "aphia_id_in_source": 105794,
+      "accepted_name": "Carcharhinus longimanus",
+      "accepted_aphia_id": 105794,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105794",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Cruriraja atlantis",
+      "aphia_id_in_source": 277288,
+      "accepted_name": "Cruriraja atlantis",
+      "accepted_aphia_id": 277288,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277288",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cruriraja+atlantis&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+armatus&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dalatias+licha&scientificnames%5B%5D=Dasyatis+americana&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus obscurus",
+      "aphia_id_in_source": 105796,
+      "accepted_name": "Carcharhinus obscurus",
+      "accepted_aphia_id": 105796,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105796",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+altimus&scientificnames%5B%5D=Carcharhinus+brachyurus&scientificnames%5B%5D=Carcharhinus+brevipinna&scientificnames%5B%5D=Carcharhinus+falciformis&scientificnames%5B%5D=Carcharhinus+galapagensis&scientificnames%5B%5D=Carcharhinus+isodon&scientificnames%5B%5D=Carcharhinus+leucas&scientificnames%5B%5D=Carcharhinus+limbatus&scientificnames%5B%5D=Carcharhinus+longimanus&scientificnames%5B%5D=Carcharhinus+obscurus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dactylobatus armatus",
+      "aphia_id_in_source": 280474,
+      "accepted_name": "Dactylobatus armatus",
+      "accepted_aphia_id": 280474,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280474",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cruriraja+atlantis&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+armatus&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dalatias+licha&scientificnames%5B%5D=Dasyatis+americana&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-874",
+      "name_in_source": "Dalatias licha",
+      "aphia_id_in_source": 105910,
+      "accepted_name": "Dalatias licha",
+      "accepted_aphia_id": 105910,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105910",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cruriraja+atlantis&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+armatus&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dalatias+licha&scientificnames%5B%5D=Dasyatis+americana&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis americana",
+      "aphia_id_in_source": 158526,
+      "accepted_name": "Hypanus americanus",
+      "accepted_aphia_id": 1042856,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cruriraja+atlantis&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+armatus&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dalatias+licha&scientificnames%5B%5D=Dasyatis+americana&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Centroscyllium fabricii",
+      "aphia_id_in_source": 105906,
+      "accepted_name": "Centroscyllium fabricii",
+      "accepted_aphia_id": 105906,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105906",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Centrophorus uyato",
+      "aphia_id_in_source": 105902,
+      "accepted_name": "Centrophorus uyato",
+      "accepted_aphia_id": 105902,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105902",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Chilorhinus suensonii",
+      "aphia_id_in_source": 280152,
+      "accepted_name": "Chilorhinus suensonii",
+      "accepted_aphia_id": 280152,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280152",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-873",
+      "name_in_source": "Centroscymnus coelolepis",
+      "aphia_id_in_source": 105907,
+      "accepted_name": "Centroscymnus coelolepis",
+      "accepted_aphia_id": 105907,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105907",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-873",
+      "name_in_source": "Centroscymnus owstonii",
+      "aphia_id_in_source": 299089,
+      "accepted_name": "Centroscymnus owstonii",
+      "accepted_aphia_id": 299089,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/299089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-870",
+      "name_in_source": "Cirrhigaleus asper",
+      "aphia_id_in_source": 217366,
+      "accepted_name": "Cirrhigaleus asper",
+      "accepted_aphia_id": 217366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus plumbeus",
+      "aphia_id_in_source": 105797,
+      "accepted_name": "Carcharhinus plumbeus",
+      "accepted_aphia_id": 105797,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105797",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus perezi",
+      "aphia_id_in_source": 298438,
+      "accepted_name": "Carcharhinus perezii",
+      "accepted_aphia_id": 271324,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271324",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Chlopsis dentatus",
+      "aphia_id_in_source": 221382,
+      "accepted_name": "Chlopsis dentatus",
+      "accepted_aphia_id": 221382,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221382",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Chlopsis bicolor",
+      "aphia_id_in_source": 126282,
+      "accepted_name": "Chlopsis bicolor",
+      "accepted_aphia_id": 126282,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126282",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+tessellatus&scientificnames%5B%5D=Centrophorus+uyato&scientificnames%5B%5D=Centroscyllium+fabricii&scientificnames%5B%5D=Centroscymnus+coelolepis&scientificnames%5B%5D=Centroscymnus+owstonii&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Chilorhinus+suensonii&scientificnames%5B%5D=Chlopsis+bicolor&scientificnames%5B%5D=Chlopsis+dentatus&scientificnames%5B%5D=Cirrhigaleus+asper&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Centrophorus niaukang",
+      "aphia_id_in_source": 215599,
+      "accepted_name": "Centrophorus granulosus",
+      "accepted_aphia_id": 105899,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Catesbya pseudomuraena",
+      "aphia_id_in_source": 280041,
+      "accepted_name": "Catesbya pseudomuraena",
+      "accepted_aphia_id": 280041,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280041",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Centrophorus granulosus",
+      "aphia_id_in_source": 105899,
+      "accepted_name": "Centrophorus granulosus",
+      "accepted_aphia_id": 105899,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus signatus",
+      "aphia_id_in_source": 105798,
+      "accepted_name": "Carcharhinus signatus",
+      "accepted_aphia_id": 105798,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105798",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus porosus",
+      "aphia_id_in_source": 217342,
+      "accepted_name": "Carcharhinus porosus",
+      "accepted_aphia_id": 217342,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217342",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus virens",
+      "aphia_id_in_source": 271647,
+      "accepted_name": "Etmopterus virens",
+      "accepted_aphia_id": 271647,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271647",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus perryi",
+      "aphia_id_in_source": 271637,
+      "accepted_name": "Etmopterus perryi",
+      "accepted_aphia_id": 271637,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus schultzi",
+      "aphia_id_in_source": 271642,
+      "accepted_name": "Etmopterus schultzi",
+      "accepted_aphia_id": 271642,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271642",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Centrophorus squamosus",
+      "aphia_id_in_source": 105901,
+      "accepted_name": "Centrophorus squamosus",
+      "accepted_aphia_id": 105901,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105901",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carcharhinus+perezi&scientificnames%5B%5D=Carcharhinus+perezii&scientificnames%5B%5D=Carcharhinus+plumbeus&scientificnames%5B%5D=Carcharhinus+porosus&scientificnames%5B%5D=Carcharhinus+signatus&scientificnames%5B%5D=Catesbya+pseudomuraena&scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Centrophorus+granulosus&scientificnames%5B%5D=Centrophorus+niaukang&scientificnames%5B%5D=Centrophorus+squamosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus robinsi",
+      "aphia_id_in_source": 271641,
+      "accepted_name": "Etmopterus robinsi",
+      "accepted_aphia_id": 271641,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271641",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus hillianus",
+      "aphia_id_in_source": 158522,
+      "accepted_name": "Etmopterus hillianus",
+      "accepted_aphia_id": 158522,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158522",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Fenestraja plutonia",
+      "aphia_id_in_source": 158550,
+      "accepted_name": "Fenestraja plutonia",
+      "accepted_aphia_id": 158550,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158550",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Fenestraja atripinna",
+      "aphia_id_in_source": 275414,
+      "accepted_name": "Fenestraja atripinna",
+      "accepted_aphia_id": 275414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+hillianus&scientificnames%5B%5D=Etmopterus+perryi&scientificnames%5B%5D=Etmopterus+robinsi&scientificnames%5B%5D=Etmopterus+schultzi&scientificnames%5B%5D=Etmopterus+virens&scientificnames%5B%5D=Fenestraja+atripinna&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+plutonia&scientificnames%5B%5D=Fenestraja+sinusmexicanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis geijskesi",
+      "aphia_id_in_source": 271432,
+      "accepted_name": "Fontitrygon geijskesi",
+      "accepted_aphia_id": 1042837,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042837",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis sabina",
+      "aphia_id_in_source": 158527,
+      "accepted_name": "Hypanus sabinus",
+      "accepted_aphia_id": 1042864,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Deania profundorum",
+      "aphia_id_in_source": 105905,
+      "accepted_name": "Deania profundorum",
+      "accepted_aphia_id": 105905,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105905",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis say",
+      "aphia_id_in_source": 271451,
+      "accepted_name": "Hypanus say",
+      "accepted_aphia_id": 1042865,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Diastobranchus capensis",
+      "aphia_id_in_source": 158656,
+      "accepted_name": "Diastobranchus capensis",
+      "accepted_aphia_id": 158656,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158656",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dipturus bullisi",
+      "aphia_id_in_source": 271541,
+      "accepted_name": "Dipturus bullisi",
+      "accepted_aphia_id": 271541,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271541",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+geijskesi&scientificnames%5B%5D=Dasyatis+guttata&scientificnames%5B%5D=Dasyatis+sabina&scientificnames%5B%5D=Dasyatis+say&scientificnames%5B%5D=Deania+profundorum&scientificnames%5B%5D=Diastobranchus+capensis&scientificnames%5B%5D=Dipturus+bullisi&scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Dysomma anguillare",
+      "aphia_id_in_source": 221386,
+      "accepted_name": "Dysomma anguillare",
+      "accepted_aphia_id": 221386,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221386",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Dysomma brevirostre",
+      "aphia_id_in_source": 126321,
+      "accepted_name": "Dysomma brevirostre",
+      "accepted_aphia_id": 126321,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126321",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus carteri",
+      "aphia_id_in_source": 271629,
+      "accepted_name": "Etmopterus carteri",
+      "accepted_aphia_id": 271629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus bullisi",
+      "aphia_id_in_source": 158521,
+      "accepted_name": "Etmopterus bullisi",
+      "accepted_aphia_id": 158521,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158521",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus gracilispinis",
+      "aphia_id_in_source": 158523,
+      "accepted_name": "Etmopterus gracilispinis",
+      "accepted_aphia_id": 158523,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158523",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-872",
+      "name_in_source": "Etmopterus bigelowi",
+      "aphia_id_in_source": 215605,
+      "accepted_name": "Etmopterus bigelowi",
+      "accepted_aphia_id": 215605,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215605",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Dysomma tridens",
+      "aphia_id_in_source": 272015,
+      "accepted_name": "Dysomma tridens",
+      "accepted_aphia_id": 272015,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272015",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Dysommina rugosa",
+      "aphia_id_in_source": 275497,
+      "accepted_name": "Dysommina rugosa",
+      "accepted_aphia_id": 275497,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275497",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Dysomma+anguillare&scientificnames%5B%5D=Dysomma+brevirostre&scientificnames%5B%5D=Dysomma+tridens&scientificnames%5B%5D=Dysommina+rugosa&scientificnames%5B%5D=Etmopterus+bigelowi&scientificnames%5B%5D=Etmopterus+bullisi&scientificnames%5B%5D=Etmopterus+carteri&scientificnames%5B%5D=Etmopterus+gracilispinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Galeus cadenati",
+      "aphia_id_in_source": 271357,
+      "accepted_name": "Galeus cadenati",
+      "accepted_aphia_id": 271357,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271357",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Gurgesiella atlantica",
+      "aphia_id_in_source": 280949,
+      "accepted_name": "Gurgesiella atlantica",
+      "accepted_aphia_id": 280949,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Galeus antillensis",
+      "aphia_id_in_source": 271354,
+      "accepted_name": "Galeus antillensis",
+      "accepted_aphia_id": 271354,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271354",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Galeocerdo cuvier",
+      "aphia_id_in_source": 105799,
+      "accepted_name": "Galeocerdo cuvier",
+      "accepted_aphia_id": 105799,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105799",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Galeus arae",
+      "aphia_id_in_source": 271355,
+      "accepted_name": "Galeus arae",
+      "accepted_aphia_id": 271355,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271355",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Galeus springeri",
+      "aphia_id_in_source": 271367,
+      "accepted_name": "Galeus springeri",
+      "accepted_aphia_id": 271367,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Kaupichthys nuchalis",
+      "aphia_id_in_source": 275432,
+      "accepted_name": "Kaupichthys nuchalis",
+      "accepted_aphia_id": 275432,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275432",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Haptenchelys texis",
+      "aphia_id_in_source": 126322,
+      "accepted_name": "Haptenchelys texis",
+      "accepted_aphia_id": 126322,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126322",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Leucoraja garmani",
+      "aphia_id_in_source": 158552,
+      "accepted_name": "Leucoraja garmani",
+      "accepted_aphia_id": 158552,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158552",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Himantura schmardae",
+      "aphia_id_in_source": 271468,
+      "accepted_name": "Styracura schmardae",
+      "accepted_aphia_id": 1297575,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1297575",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Histiobranchus bathybius",
+      "aphia_id_in_source": 126323,
+      "accepted_name": "Histiobranchus bathybius",
+      "accepted_aphia_id": 126323,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126323",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeocerdo+cuvier&scientificnames%5B%5D=Galeus+antillensis&scientificnames%5B%5D=Galeus+arae&scientificnames%5B%5D=Galeus+cadenati&scientificnames%5B%5D=Galeus+springeri&scientificnames%5B%5D=Gurgesiella+atlantica&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Haptenchelys+texis&scientificnames%5B%5D=Himantura+schmardae&scientificnames%5B%5D=Histiobranchus+bathybius&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Linkenchelys multipora",
+      "aphia_id_in_source": 281359,
+      "accepted_name": "Linkenchelys multipora",
+      "accepted_aphia_id": 281359,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281359",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Hypanus americanus",
+      "aphia_id_in_source": 1042856,
+      "accepted_name": "Hypanus americanus",
+      "accepted_aphia_id": 1042856,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Hypanus guttatus",
+      "aphia_id_in_source": 1042858,
+      "accepted_name": "Hypanus guttatus",
+      "accepted_aphia_id": 1042858,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Hypanus sabinus",
+      "aphia_id_in_source": 1042864,
+      "accepted_name": "Hypanus sabinus",
+      "accepted_aphia_id": 1042864,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Hypanus say",
+      "aphia_id_in_source": 1042865,
+      "accepted_name": "Hypanus say",
+      "accepted_aphia_id": 1042865,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-879",
+      "name_in_source": "Mustelus canis",
+      "aphia_id_in_source": 158518,
+      "accepted_name": "Mustelus canis",
+      "accepted_aphia_id": 158518,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158518",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-879",
+      "name_in_source": "Mustelus higmani",
+      "aphia_id_in_source": 271387,
+      "accepted_name": "Mustelus higmani",
+      "accepted_aphia_id": 271387,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271387",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Malacoraja senta",
+      "aphia_id_in_source": 158554,
+      "accepted_name": "Malacoraja senta",
+      "accepted_aphia_id": 158554,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158554",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kaupichthys+nuchalis&scientificnames%5B%5D=Leucoraja+garmani&scientificnames%5B%5D=Leucoraja+lentiginosa&scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Linkenchelys+multipora&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Malacoraja+senta&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Mustelus+canis&scientificnames%5B%5D=Mustelus+higmani&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-874",
+      "name_in_source": "Isistius plutodus",
+      "aphia_id_in_source": 277768,
+      "accepted_name": "Isistius plutodus",
+      "accepted_aphia_id": 277768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Ilyophis brunneus",
+      "aphia_id_in_source": 126326,
+      "accepted_name": "Ilyophis brunneus",
+      "accepted_aphia_id": 126326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Isogomphodon oxyrhynchus",
+      "aphia_id_in_source": 281186,
+      "accepted_name": "Carcharhinus oxyrhynchus",
+      "accepted_aphia_id": 298437,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/298437",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-874",
+      "name_in_source": "Isistius brasiliensis",
+      "aphia_id_in_source": 215612,
+      "accepted_name": "Isistius brasiliensis",
+      "accepted_aphia_id": 215612,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215612",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Raja ackleyi",
+      "aphia_id_in_source": 271570,
+      "accepted_name": "Rostroraja ackleyi",
+      "accepted_aphia_id": 1670923,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1670923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Raja+ackleyi&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Raja+eglanteria&scientificnames%5B%5D=Raja+texana&scientificnames%5B%5D=Rajella+fuliginea&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhizoprionodon+lalandii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Kaupichthys hyoproroides",
+      "aphia_id_in_source": 158576,
+      "accepted_name": "Kaupichthys hyoproroides",
+      "accepted_aphia_id": 158576,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypanus+americanus&scientificnames%5B%5D=Hypanus+geijskesi&scientificnames%5B%5D=Hypanus+guttatus&scientificnames%5B%5D=Hypanus+sabinus&scientificnames%5B%5D=Hypanus+say&scientificnames%5B%5D=Ilyophis+brunneus&scientificnames%5B%5D=Isistius+brasiliensis&scientificnames%5B%5D=Isistius+plutodus&scientificnames%5B%5D=Isogomphodon+oxyrhynchus&scientificnames%5B%5D=Kaupichthys+hyoproroides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Raja texana",
+      "aphia_id_in_source": 271584,
+      "accepted_name": "Rostroraja texana",
+      "accepted_aphia_id": 1670925,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1670925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Raja+ackleyi&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Raja+eglanteria&scientificnames%5B%5D=Raja+texana&scientificnames%5B%5D=Rajella+fuliginea&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhizoprionodon+lalandii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Rajella fuliginea",
+      "aphia_id_in_source": 271589,
+      "accepted_name": "Rajella fuliginea",
+      "accepted_aphia_id": 271589,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271589",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Raja+ackleyi&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Raja+eglanteria&scientificnames%5B%5D=Raja+texana&scientificnames%5B%5D=Rajella+fuliginea&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhizoprionodon+lalandii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Raja eglanteria",
+      "aphia_id_in_source": 158556,
+      "accepted_name": "Rostroraja eglanteria",
+      "accepted_aphia_id": 1460141,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1460141",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Raja+ackleyi&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Raja+eglanteria&scientificnames%5B%5D=Raja+texana&scientificnames%5B%5D=Rajella+fuliginea&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhizoprionodon+lalandii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Negaprion brevirostris",
+      "aphia_id_in_source": 105800,
+      "accepted_name": "Negaprion brevirostris",
+      "accepted_aphia_id": 105800,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-879",
+      "name_in_source": "Mustelus sinusmexicanus",
+      "aphia_id_in_source": 271394,
+      "accepted_name": "Mustelus sinusmexicanus",
+      "accepted_aphia_id": 271394,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-879",
+      "name_in_source": "Mustelus minicanis",
+      "aphia_id_in_source": 271391,
+      "accepted_name": "Mustelus minicanis",
+      "accepted_aphia_id": 271391,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271391",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Neoraja carolinensis",
+      "aphia_id_in_source": 271569,
+      "accepted_name": "Neoraja carolinensis",
+      "accepted_aphia_id": 271569,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Rhizoprionodon lalandii",
+      "aphia_id_in_source": 271326,
+      "accepted_name": "Rhizoprionodon lalandii",
+      "accepted_aphia_id": 271326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Raja+ackleyi&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Raja+eglanteria&scientificnames%5B%5D=Raja+texana&scientificnames%5B%5D=Rajella+fuliginea&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Rhizoprionodon+lalandii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-879",
+      "name_in_source": "Mustelus norrisi",
+      "aphia_id_in_source": 271392,
+      "accepted_name": "Mustelus norrisi",
+      "accepted_aphia_id": 271392,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Prionace glauca",
+      "aphia_id_in_source": 105801,
+      "accepted_name": "Prionace glauca",
+      "accepted_aphia_id": 105801,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105801",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Pteroplatytrygon violacea",
+      "aphia_id_in_source": 158540,
+      "accepted_name": "Pteroplatytrygon violacea",
+      "accepted_aphia_id": 158540,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158540",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Pseudoraja fischeri",
+      "aphia_id_in_source": 282471,
+      "accepted_name": "Pseudoraja fischeri",
+      "accepted_aphia_id": 282471,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282471",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Rhizoprionodon terraenovae",
+      "aphia_id_in_source": 158510,
+      "accepted_name": "Rhizoprionodon terraenovae",
+      "accepted_aphia_id": 158510,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158510",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Parmaturus campechiensis",
+      "aphia_id_in_source": 282162,
+      "accepted_name": "Parmaturus campechiensis",
+      "accepted_aphia_id": 282162,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282162",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mustelus+minicanis&scientificnames%5B%5D=Mustelus+norrisi&scientificnames%5B%5D=Mustelus+sinusmexicanus&scientificnames%5B%5D=Negaprion+brevirostris&scientificnames%5B%5D=Neoraja+carolinensis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Parmaturus+campechiensis&scientificnames%5B%5D=Prionace+glauca&scientificnames%5B%5D=Pseudoraja+fischeri&scientificnames%5B%5D=Pteroplatytrygon+violacea&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Rhizoprionodon porosus",
+      "aphia_id_in_source": 271328,
+      "accepted_name": "Rhizoprionodon porosus",
+      "accepted_aphia_id": 271328,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Schroederichthys tenuis",
+      "aphia_id_in_source": 282688,
+      "accepted_name": "Schroederichthys tenuis",
+      "accepted_aphia_id": 282688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus boa",
+      "aphia_id_in_source": 271369,
+      "accepted_name": "Scyliorhinus boa",
+      "accepted_aphia_id": 271369,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271369",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus haeckelii",
+      "aphia_id_in_source": 271372,
+      "accepted_name": "Scyliorhinus haeckelii",
+      "accepted_aphia_id": 271372,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271372",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus hesperius",
+      "aphia_id_in_source": 271373,
+      "accepted_name": "Scyliorhinus hesperius",
+      "accepted_aphia_id": 271373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Schroederichthys maculatus",
+      "aphia_id_in_source": 282686,
+      "accepted_name": "Schroederichthys maculatus",
+      "accepted_aphia_id": 282686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Robinsia catherinae",
+      "aphia_id_in_source": 282626,
+      "accepted_name": "Robinsia catherinae",
+      "accepted_aphia_id": 282626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus torrei",
+      "aphia_id_in_source": 271376,
+      "accepted_name": "Scyliorhinus torrei",
+      "accepted_aphia_id": 271376,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271376",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-874",
+      "name_in_source": "Squaliolus laticaudus",
+      "aphia_id_in_source": 105921,
+      "accepted_name": "Squaliolus laticaudus",
+      "accepted_aphia_id": 105921,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105921",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Simenchelys parasitica",
+      "aphia_id_in_source": 126327,
+      "accepted_name": "Simenchelys parasitica",
+      "accepted_aphia_id": 126327,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126327",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus meadi",
+      "aphia_id_in_source": 158515,
+      "accepted_name": "Scyliorhinus meadi",
+      "accepted_aphia_id": 158515,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158515",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-878",
+      "name_in_source": "Scyliorhinus retifer",
+      "aphia_id_in_source": 158516,
+      "accepted_name": "Scyliorhinus retifer",
+      "accepted_aphia_id": 158516,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158516",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhizoprionodon+porosus&scientificnames%5B%5D=Rhizoprionodon+terraenovae&scientificnames%5B%5D=Robinsia+catherinae&scientificnames%5B%5D=Schroederichthys+maculatus&scientificnames%5B%5D=Schroederichthys+tenuis&scientificnames%5B%5D=Scyliorhinus+boa&scientificnames%5B%5D=Scyliorhinus+haeckelii&scientificnames%5B%5D=Scyliorhinus+hesperius&scientificnames%5B%5D=Scyliorhinus+meadi&scientificnames%5B%5D=Scyliorhinus+retifer&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Styracura schmardae",
+      "aphia_id_in_source": 1297575,
+      "accepted_name": "Styracura schmardae",
+      "accepted_aphia_id": 1297575,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1297575",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Simenchelys parasiticus",
+      "aphia_id_in_source": 299822,
+      "accepted_name": "Simenchelys parasitica",
+      "accepted_aphia_id": 126327,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126327",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus bathybius",
+      "aphia_id_in_source": 299824,
+      "accepted_name": "Histiobranchus bathybius",
+      "accepted_aphia_id": 126323,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126323",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-870",
+      "name_in_source": "Squalus acanthias",
+      "aphia_id_in_source": 105923,
+      "accepted_name": "Squalus acanthias",
+      "accepted_aphia_id": 105923,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus capensis",
+      "aphia_id_in_source": 299827,
+      "accepted_name": "Diastobranchus capensis",
+      "accepted_aphia_id": 158656,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158656",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-870",
+      "name_in_source": "Squalus cubensis",
+      "aphia_id_in_source": 158524,
+      "accepted_name": "Squalus cubensis",
+      "accepted_aphia_id": 158524,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158524",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus affinis",
+      "aphia_id_in_source": 158665,
+      "accepted_name": "Synaphobranchus affinis",
+      "accepted_aphia_id": 158665,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158665",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-870",
+      "name_in_source": "Squalus clarkae",
+      "aphia_id_in_source": 1287298,
+      "accepted_name": "Squalus clarkae",
+      "accepted_aphia_id": 1287298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1287298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus brevidorsalis",
+      "aphia_id_in_source": 221388,
+      "accepted_name": "Synaphobranchus brevidorsalis",
+      "accepted_aphia_id": 221388,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221388",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-870",
+      "name_in_source": "Squalus mitsukurii",
+      "aphia_id_in_source": 217371,
+      "accepted_name": "Squalus mitsukurii",
+      "accepted_aphia_id": 217371,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217371",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scyliorhinus+torrei&scientificnames%5B%5D=Simenchelys+parasitica&scientificnames%5B%5D=Simenchelys+parasiticus&scientificnames%5B%5D=Squaliolus+laticaudus&scientificnames%5B%5D=Squalus+acanthias&scientificnames%5B%5D=Squalus+clarkae&scientificnames%5B%5D=Squalus+cubensis&scientificnames%5B%5D=Squalus+mitsukurii&scientificnames%5B%5D=Styracura+schmardae&scientificnames%5B%5D=Synaphobranchus+affinis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-889",
+      "name_in_source": "Urotrygon venezuelae",
+      "aphia_id_in_source": 283125,
+      "accepted_name": "Urotrygon venezuelae",
+      "accepted_aphia_id": 283125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-889",
+      "name_in_source": "Urobatis jamaicensis",
+      "aphia_id_in_source": 283086,
+      "accepted_name": "Urobatis jamaicensis",
+      "accepted_aphia_id": 283086,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283086",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus kaupii",
+      "aphia_id_in_source": 126328,
+      "accepted_name": "Synaphobranchus kaupii",
+      "accepted_aphia_id": 126328,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-889",
+      "name_in_source": "Urotrygon microphthalmum",
+      "aphia_id_in_source": 283117,
+      "accepted_name": "Urotrygon microphthalmum",
+      "accepted_aphia_id": 283117,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283117",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus kaupi",
+      "aphia_id_in_source": 158666,
+      "accepted_name": "Synaphobranchus kaupii",
+      "accepted_aphia_id": 126328,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-873",
+      "name_in_source": "Zameus squamulosus",
+      "aphia_id_in_source": 283206,
+      "accepted_name": "Zameus squamulosus",
+      "accepted_aphia_id": 283206,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283206",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synaphobranchus+bathybius&scientificnames%5B%5D=Synaphobranchus+brevidorsalis&scientificnames%5B%5D=Synaphobranchus+capensis&scientificnames%5B%5D=Synaphobranchus+kaupi&scientificnames%5B%5D=Synaphobranchus+kaupii&scientificnames%5B%5D=Synaphobranchus+oregoni&scientificnames%5B%5D=Urobatis+jamaicensis&scientificnames%5B%5D=Urotrygon+microphthalmum&scientificnames%5B%5D=Urotrygon+venezuelae&scientificnames%5B%5D=Zameus+squamulosus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Breviraja mouldi",
+      "aphia_id_in_source": 275412,
+      "accepted_name": "Breviraja mouldi",
+      "accepted_aphia_id": 275412,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275412",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-880",
+      "name_in_source": "Carcharhinus perezii",
+      "aphia_id_in_source": 271324,
+      "accepted_name": "Carcharhinus perezii",
+      "accepted_aphia_id": 271324,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271324",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-871",
+      "name_in_source": "Centrophorus acus",
+      "aphia_id_in_source": 271615,
+      "accepted_name": "Centrophorus granulosus",
+      "accepted_aphia_id": 105899,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-904",
+      "name_in_source": "Chilorhinus suensoni",
+      "aphia_id_in_source": 399847,
+      "accepted_name": "Chilorhinus suensonii",
+      "accepted_aphia_id": 280152,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280152",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Breviraja colesi",
+      "aphia_id_in_source": 275411,
+      "accepted_name": "Breviraja colesi",
+      "accepted_aphia_id": 275411,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275411",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Anacanthobatis folirostris",
+      "aphia_id_in_source": 277941,
+      "accepted_name": "Springeria folirostris",
+      "accepted_aphia_id": 321650,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/321650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Breviraja nigriventralis",
+      "aphia_id_in_source": 275413,
+      "accepted_name": "Breviraja nigriventralis",
+      "accepted_aphia_id": 275413,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275413",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Breviraja spinosa",
+      "aphia_id_in_source": 158547,
+      "accepted_name": "Breviraja spinosa",
+      "accepted_aphia_id": 158547,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158547",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis centroura",
+      "aphia_id_in_source": 105850,
+      "accepted_name": "Bathytoshia centroura",
+      "accepted_aphia_id": 1017389,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017389",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Dasyatis guttata",
+      "aphia_id_in_source": 271434,
+      "accepted_name": "Hypanus guttatus",
+      "accepted_aphia_id": 1042858,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Anacanthobatis longirostris",
+      "aphia_id_in_source": 277942,
+      "accepted_name": "Springeria longirostris",
+      "accepted_aphia_id": 1486867,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1486867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Achirus+inscriptus&scientificnames%5B%5D=Alutera+heudelotii&scientificnames%5B%5D=Anacanthobatis+folirostris&scientificnames%5B%5D=Anacanthobatis+longirostris&scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Breviraja+colesi&scientificnames%5B%5D=Breviraja+mouldi&scientificnames%5B%5D=Breviraja+nigriventralis&scientificnames%5B%5D=Breviraja+spinosa&scientificnames%5B%5D=Carcharhinus+perezii&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dactylobatus clarkii",
+      "aphia_id_in_source": 280475,
+      "accepted_name": "Dactylobatus clarkii",
+      "accepted_aphia_id": 280475,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280475",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Cruriraja rugosa",
+      "aphia_id_in_source": 277291,
+      "accepted_name": "Cruriraja rugosa",
+      "accepted_aphia_id": 277291,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277291",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dipturus olseni",
+      "aphia_id_in_source": 271556,
+      "accepted_name": "Dipturus olseni",
+      "accepted_aphia_id": 271556,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271556",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Cruriraja poeyi",
+      "aphia_id_in_source": 277290,
+      "accepted_name": "Cruriraja poeyi",
+      "accepted_aphia_id": 277290,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277290",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dipturus garricki",
+      "aphia_id_in_source": 271546,
+      "accepted_name": "Dipturus garricki",
+      "accepted_aphia_id": 271546,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271546",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Cruriraja cadenati",
+      "aphia_id_in_source": 277289,
+      "accepted_name": "Cruriraja cadenati",
+      "accepted_aphia_id": 277289,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277289",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+acus&scientificnames%5B%5D=Chilorhinus+suensoni&scientificnames%5B%5D=Cruriraja+cadenati&scientificnames%5B%5D=Cruriraja+poeyi&scientificnames%5B%5D=Cruriraja+rugosa&scientificnames%5B%5D=Cypsilurus+bahiensis&scientificnames%5B%5D=Dactylobatus+clarkii&scientificnames%5B%5D=Dactyloptera+orientalis&scientificnames%5B%5D=Dasyatis+centroura&scientificnames%5B%5D=Dasyatis+guttata&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-888",
+      "name_in_source": "Fontitrygon geijskesi",
+      "aphia_id_in_source": 1042837,
+      "accepted_name": "Fontitrygon geijskesi",
+      "accepted_aphia_id": 1042837,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042837",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dipturus oregoni",
+      "aphia_id_in_source": 271557,
+      "accepted_name": "Dipturus oregoni",
+      "accepted_aphia_id": 271557,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271557",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Fenestraja cubensis",
+      "aphia_id_in_source": 275415,
+      "accepted_name": "Fenestraja cubensis",
+      "accepted_aphia_id": 275415,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275415",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Dipturus teevani",
+      "aphia_id_in_source": 271560,
+      "accepted_name": "Dipturus teevani",
+      "accepted_aphia_id": 271560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Fenestraja ishiyamai",
+      "aphia_id_in_source": 275416,
+      "accepted_name": "Fenestraja ishiyamai",
+      "accepted_aphia_id": 275416,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275416",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Gurgesiella dorsalifera",
+      "aphia_id_in_source": 280950,
+      "accepted_name": "Gurgesiella dorsalifera",
+      "accepted_aphia_id": 280950,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280950",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Fenestraja sinusmexicanus",
+      "aphia_id_in_source": 275419,
+      "accepted_name": "Fenestraja sinusmexicanus",
+      "accepted_aphia_id": 275419,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275419",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Leucoraja lentiginosa",
+      "aphia_id_in_source": 271564,
+      "accepted_name": "Leucoraja lentiginosa",
+      "accepted_aphia_id": 271564,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271564",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dipturus+garricki&scientificnames%5B%5D=Dipturus+olseni&scientificnames%5B%5D=Dipturus+oregoni&scientificnames%5B%5D=Dipturus+teevani&scientificnames%5B%5D=Fenestraja+cubensis&scientificnames%5B%5D=Fenestraja+ishiyamai&scientificnames%5B%5D=Fenestraja+sinusmexicanus&scientificnames%5B%5D=Fontitrygon+geijskesi&scientificnames%5B%5D=Gurgesiella+dorsalifera&scientificnames%5B%5D=Leucoraja+lentiginosa&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Leucoraja yucatanensis",
+      "aphia_id_in_source": 271567,
+      "accepted_name": "Leucoraja yucatanensis",
+      "accepted_aphia_id": 271567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Synaphobranchus+oregoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Raja bahamensis",
+      "aphia_id_in_source": 271571,
+      "accepted_name": "Rostroraja bahamensis",
+      "accepted_aphia_id": 1909031,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1909031",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Synaphobranchus+oregoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Rajella purpuriventralis",
+      "aphia_id_in_source": 271591,
+      "accepted_name": "Rajella purpuriventralis",
+      "accepted_aphia_id": 271591,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271591",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Synaphobranchus+oregoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-887",
+      "name_in_source": "Raja cervigoni",
+      "aphia_id_in_source": 271573,
+      "accepted_name": "Rostroraja cervigoni",
+      "accepted_aphia_id": 1667997,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1667997",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Synaphobranchus+oregoni&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-906",
+      "name_in_source": "Synaphobranchus oregoni",
+      "aphia_id_in_source": 272022,
+      "accepted_name": "Synaphobranchus oregoni",
+      "accepted_aphia_id": 272022,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272022",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leucoraja+yucatanensis&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Raja+bahamensis&scientificnames%5B%5D=Raja+cervigoni&scientificnames%5B%5D=Rajella+purpuriventralis&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Synaphobranchus+oregoni&like=false&marine_only=false"
     }
   ],
   "unresolved_name_notes": [
