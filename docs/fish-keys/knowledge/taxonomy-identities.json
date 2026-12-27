@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2301 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2371 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -17665,6 +17665,506 @@
       "rank": "species",
       "name": "Pareiorhaphis stephanus",
       "parent_id": 270284
+    },
+    "154690": {
+      "rank": "subfamily",
+      "name": "Cynoglossinae",
+      "parent_id": 125578
+    },
+    "126112": {
+      "rank": "genus",
+      "name": "Cynoglossus",
+      "parent_id": 154690
+    },
+    "274192": {
+      "rank": "species",
+      "name": "Cynoglossus abbreviatus",
+      "parent_id": 126112
+    },
+    "219846": {
+      "rank": "species",
+      "name": "Cynoglossus bilineatus",
+      "parent_id": 126112
+    },
+    "10208": {
+      "rank": "order",
+      "name": "Orectolobiformes",
+      "parent_id": 368410
+    },
+    "148833": {
+      "rank": "family",
+      "name": "Parascylliidae",
+      "parent_id": 10208
+    },
+    "268776": {
+      "rank": "genus",
+      "name": "Cirrhoscyllium",
+      "parent_id": 148833
+    },
+    "280194": {
+      "rank": "species",
+      "name": "Cirrhoscyllium formosanum",
+      "parent_id": 268776
+    },
+    "280193": {
+      "rank": "species",
+      "name": "Cirrhoscyllium expolitum",
+      "parent_id": 268776
+    },
+    "274193": {
+      "rank": "species",
+      "name": "Cynoglossus arel",
+      "parent_id": 126112
+    },
+    "280195": {
+      "rank": "species",
+      "name": "Cirrhoscyllium japonicum",
+      "parent_id": 268776
+    },
+    "274198": {
+      "rank": "species",
+      "name": "Cynoglossus cynoglossus",
+      "parent_id": 126112
+    },
+    "274231": {
+      "rank": "species",
+      "name": "Cynoglossus trulla",
+      "parent_id": 126112
+    },
+    "1018496": {
+      "rank": "species",
+      "name": "Cynoglossus kapuasensis",
+      "parent_id": 126112
+    },
+    "274202": {
+      "rank": "species",
+      "name": "Cynoglossus gracilis",
+      "parent_id": 126112
+    },
+    "1017814": {
+      "rank": "species",
+      "name": "Cynoglossus heterolepis",
+      "parent_id": 126112
+    },
+    "1026886": {
+      "rank": "species",
+      "name": "Cynoglossus feldmanni",
+      "parent_id": 126112
+    },
+    "274210": {
+      "rank": "species",
+      "name": "Cynoglossus macrophthalmus",
+      "parent_id": 126112
+    },
+    "219856": {
+      "rank": "species",
+      "name": "Cynoglossus kopsii",
+      "parent_id": 126112
+    },
+    "154722": {
+      "rank": "species",
+      "name": "Cynoglossus lingua",
+      "parent_id": 126112
+    },
+    "274212": {
+      "rank": "species",
+      "name": "Cynoglossus maculipinnis",
+      "parent_id": 126112
+    },
+    "274208": {
+      "rank": "species",
+      "name": "Cynoglossus maccullochi",
+      "parent_id": 126112
+    },
+    "219857": {
+      "rank": "species",
+      "name": "Cynoglossus lida",
+      "parent_id": 126112
+    },
+    "1860260": {
+      "rank": "suborder",
+      "name": "Acanthistioidei",
+      "parent_id": 11014
+    },
+    "1902423": {
+      "rank": "family",
+      "name": "Acanthistiidae",
+      "parent_id": 1860260
+    },
+    "206247": {
+      "rank": "genus",
+      "name": "Acanthistius",
+      "parent_id": 1902423
+    },
+    "278727": {
+      "rank": "species",
+      "name": "Acanthistius pictus",
+      "parent_id": 206247
+    },
+    "127031": {
+      "rank": "species",
+      "name": "Anthias anthias",
+      "parent_id": 126067
+    },
+    "268309": {
+      "rank": "genus",
+      "name": "Anatolanthias",
+      "parent_id": 1758484
+    },
+    "279606": {
+      "rank": "species",
+      "name": "Anatolanthias apiomycter",
+      "parent_id": 268309
+    },
+    "278722": {
+      "rank": "species",
+      "name": "Acanthistius fuscus",
+      "parent_id": 206247
+    },
+    "1020152": {
+      "rank": "species",
+      "name": "Cynoglossus microlepis",
+      "parent_id": 126112
+    },
+    "273826": {
+      "rank": "species",
+      "name": "Anthias helenensis",
+      "parent_id": 126067
+    },
+    "268648": {
+      "rank": "genus",
+      "name": "Caprodon",
+      "parent_id": 1758484
+    },
+    "280030": {
+      "rank": "species",
+      "name": "Caprodon longimanus",
+      "parent_id": 268648
+    },
+    "273825": {
+      "rank": "species",
+      "name": "Anthias cyprinoides",
+      "parent_id": 126067
+    },
+    "148831": {
+      "rank": "family",
+      "name": "Hemiscylliidae",
+      "parent_id": 10208
+    },
+    "204917": {
+      "rank": "genus",
+      "name": "Chiloscyllium",
+      "parent_id": 148831
+    },
+    "277833": {
+      "rank": "species",
+      "name": "Chiloscyllium punctatum",
+      "parent_id": 204917
+    },
+    "273828": {
+      "rank": "species",
+      "name": "Anthias noeli",
+      "parent_id": 126067
+    },
+    "273827": {
+      "rank": "species",
+      "name": "Anthias menezesi",
+      "parent_id": 126067
+    },
+    "274220": {
+      "rank": "species",
+      "name": "Cynoglossus puncticeps",
+      "parent_id": 126112
+    },
+    "1021637": {
+      "rank": "species",
+      "name": "Cynoglossus waandersii",
+      "parent_id": 126112
+    },
+    "274229": {
+      "rank": "species",
+      "name": "Cynoglossus suyeni",
+      "parent_id": 126112
+    },
+    "274217": {
+      "rank": "species",
+      "name": "Cynoglossus ogilbyi",
+      "parent_id": 126112
+    },
+    "274215": {
+      "rank": "species",
+      "name": "Cynoglossus monopus",
+      "parent_id": 126112
+    },
+    "305630": {
+      "rank": "species",
+      "name": "Cynoglossus quadrilineatus",
+      "parent_id": 126112
+    },
+    "105705": {
+      "rank": "family",
+      "name": "Ginglymostomatidae",
+      "parent_id": 10208
+    },
+    "206415": {
+      "rank": "genus",
+      "name": "Pseudoginglymostoma",
+      "parent_id": 105705
+    },
+    "220031": {
+      "rank": "species",
+      "name": "Pseudoginglymostoma brevicaudatum",
+      "parent_id": 206415
+    },
+    "275931": {
+      "rank": "species",
+      "name": "Hemanthias signifer",
+      "parent_id": 159223
+    },
+    "148801": {
+      "rank": "order",
+      "name": "Heterodontiformes",
+      "parent_id": 368410
+    },
+    "148802": {
+      "rank": "family",
+      "name": "Heterodontidae",
+      "parent_id": 148801
+    },
+    "203832": {
+      "rank": "genus",
+      "name": "Heterodontus",
+      "parent_id": 148802
+    },
+    "276700": {
+      "rank": "species",
+      "name": "Heterodontus quoyi",
+      "parent_id": 203832
+    },
+    "276699": {
+      "rank": "species",
+      "name": "Heterodontus portusjacksoni",
+      "parent_id": 203832
+    },
+    "276698": {
+      "rank": "species",
+      "name": "Heterodontus omanensis",
+      "parent_id": 203832
+    },
+    "275930": {
+      "rank": "species",
+      "name": "Hemanthias peruanus",
+      "parent_id": 159223
+    },
+    "217626": {
+      "rank": "species",
+      "name": "Heterodontus ramalheira",
+      "parent_id": 203832
+    },
+    "276701": {
+      "rank": "species",
+      "name": "Heterodontus zebra",
+      "parent_id": 203832
+    },
+    "269455": {
+      "rank": "genus",
+      "name": "Hypoplectrodes",
+      "parent_id": 1758484
+    },
+    "281110": {
+      "rank": "species",
+      "name": "Hypoplectrodes semicinctum",
+      "parent_id": 269455
+    },
+    "204604": {
+      "rank": "genus",
+      "name": "Nebrius",
+      "parent_id": 105705
+    },
+    "220030": {
+      "rank": "species",
+      "name": "Nebrius ferrugineus",
+      "parent_id": 204604
+    },
+    "206077": {
+      "rank": "genus",
+      "name": "Paraplagusia",
+      "parent_id": 154690
+    },
+    "219858": {
+      "rank": "species",
+      "name": "Paraplagusia bilineata",
+      "parent_id": 206077
+    },
+    "148806": {
+      "rank": "family",
+      "name": "Orectolobidae",
+      "parent_id": 10208
+    },
+    "270115": {
+      "rank": "genus",
+      "name": "Orectolobus",
+      "parent_id": 148806
+    },
+    "281931": {
+      "rank": "species",
+      "name": "Orectolobus maculatus",
+      "parent_id": 270115
+    },
+    "269363": {
+      "rank": "genus",
+      "name": "Hemiscyllium",
+      "parent_id": 148831
+    },
+    "281039": {
+      "rank": "species",
+      "name": "Hemiscyllium trispeculare",
+      "parent_id": 269363
+    },
+    "281036": {
+      "rank": "species",
+      "name": "Hemiscyllium hallstromi",
+      "parent_id": 269363
+    },
+    "276694": {
+      "rank": "species",
+      "name": "Heterodontus francisci",
+      "parent_id": 203832
+    },
+    "281038": {
+      "rank": "species",
+      "name": "Hemiscyllium strahani",
+      "parent_id": 269363
+    },
+    "281037": {
+      "rank": "species",
+      "name": "Hemiscyllium ocellatum",
+      "parent_id": 269363
+    },
+    "281035": {
+      "rank": "species",
+      "name": "Hemiscyllium freycineti",
+      "parent_id": 269363
+    },
+    "271012": {
+      "rank": "genus",
+      "name": "Sutorectus",
+      "parent_id": 148806
+    },
+    "282913": {
+      "rank": "species",
+      "name": "Sutorectus tentaculatus",
+      "parent_id": 271012
+    },
+    "276696": {
+      "rank": "species",
+      "name": "Heterodontus japonicus",
+      "parent_id": 203832
+    },
+    "276697": {
+      "rank": "species",
+      "name": "Heterodontus mexicanus",
+      "parent_id": 203832
+    },
+    "270526": {
+      "rank": "genus",
+      "name": "Pronotogrammus",
+      "parent_id": 1758484
+    },
+    "282366": {
+      "rank": "species",
+      "name": "Pronotogrammus multifasciatus",
+      "parent_id": 270526
+    },
+    "276695": {
+      "rank": "species",
+      "name": "Heterodontus galeatus",
+      "parent_id": 203832
+    },
+    "1818790": {
+      "rank": "species",
+      "name": "Heterodontus marshallae",
+      "parent_id": 203832
+    },
+    "298100": {
+      "rank": "genus",
+      "name": "Zalanthias",
+      "parent_id": 1758484
+    },
+    "1846851": {
+      "rank": "species",
+      "name": "Zalanthias parini",
+      "parent_id": 298100
+    },
+    "1846847": {
+      "rank": "species",
+      "name": "Zalanthias exsul",
+      "parent_id": 298100
+    },
+    "278662": {
+      "rank": "species",
+      "name": "Paraplagusia sinerama",
+      "parent_id": 206077
+    },
+    "278661": {
+      "rank": "species",
+      "name": "Paraplagusia longirostris",
+      "parent_id": 206077
+    },
+    "1803655": {
+      "rank": "species",
+      "name": "Paraplagusia bleekeri",
+      "parent_id": 206077
+    },
+    "151751": {
+      "rank": "suborder",
+      "name": "Percoidei",
+      "parent_id": 11014
+    },
+    "1902421": {
+      "rank": "family",
+      "name": "Trachypomatidae",
+      "parent_id": 151751
+    },
+    "271128": {
+      "rank": "genus",
+      "name": "Trachypoma",
+      "parent_id": 1902421
+    },
+    "283033": {
+      "rank": "species",
+      "name": "Trachypoma macracanthus",
+      "parent_id": 271128
+    },
+    "270257": {
+      "rank": "genus",
+      "name": "Parascyllium",
+      "parent_id": 148833
+    },
+    "282110": {
+      "rank": "species",
+      "name": "Parascyllium sparsimaculatum",
+      "parent_id": 270257
+    },
+    "282109": {
+      "rank": "species",
+      "name": "Parascyllium ferrugineum",
+      "parent_id": 270257
+    },
+    "1803737": {
+      "rank": "species",
+      "name": "Baldwinella eos",
+      "parent_id": 826819
+    },
+    "282108": {
+      "rank": "species",
+      "name": "Parascyllium collare",
+      "parent_id": 270257
+    },
+    "282111": {
+      "rank": "species",
+      "name": "Parascyllium variolatum",
+      "parent_id": 270257
     }
   },
   "species_mappings": [
@@ -44393,6 +44893,896 @@
       "authority_disambiguation": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=5016 specifies feminine adjective bahiana when combined with Pareiorhaphis; WoRMS currently accepts Pareiorhaphis bahianus, Aphia1014356. Identical nominal type/name origin; preserve both authority-specific spellings, not separate species and not reidentification.",
       "other_authority_name": "Pareiorhaphis bahiana",
       "other_authority_source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=5016"
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus abbreviatus",
+      "aphia_id_in_source": 274192,
+      "accepted_name": "Cynoglossus abbreviatus",
+      "accepted_aphia_id": 274192,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274192",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus bilineatus",
+      "aphia_id_in_source": 219846,
+      "accepted_name": "Cynoglossus bilineatus",
+      "accepted_aphia_id": 219846,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219846",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-426",
+      "name_in_source": "Cirrhoscyllium formosanum",
+      "aphia_id_in_source": 280194,
+      "accepted_name": "Cirrhoscyllium formosanum",
+      "accepted_aphia_id": 280194,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280194",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-426",
+      "name_in_source": "Cirrhoscyllium expolitum",
+      "aphia_id_in_source": 280193,
+      "accepted_name": "Cirrhoscyllium expolitum",
+      "accepted_aphia_id": 280193,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280193",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus arel",
+      "aphia_id_in_source": 274193,
+      "accepted_name": "Cynoglossus arel",
+      "accepted_aphia_id": 274193,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274193",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-426",
+      "name_in_source": "Cirrhoscyllium japonicum",
+      "aphia_id_in_source": 280195,
+      "accepted_name": "Cirrhoscyllium japonicum",
+      "accepted_aphia_id": 280195,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280195",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus cynoglossus",
+      "aphia_id_in_source": 274198,
+      "accepted_name": "Cynoglossus cynoglossus",
+      "accepted_aphia_id": 274198,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274198",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus borneensis",
+      "aphia_id_in_source": 305603,
+      "accepted_name": "Cynoglossus trulla",
+      "accepted_aphia_id": 274231,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274231",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "identity_note": "WoRMS nominal crosswalk to Cynoglossus trulla; not a specimen reidentification; digital FishBase replaced the terminal name."
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus kapuasensis",
+      "aphia_id_in_source": 1018496,
+      "accepted_name": "Cynoglossus kapuasensis",
+      "accepted_aphia_id": 1018496,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018496",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus gracilis",
+      "aphia_id_in_source": 274202,
+      "accepted_name": "Cynoglossus gracilis",
+      "accepted_aphia_id": 274202,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274202",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus heterolepis",
+      "aphia_id_in_source": 1017814,
+      "accepted_name": "Cynoglossus heterolepis",
+      "accepted_aphia_id": 1017814,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017814",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus feldmanni",
+      "aphia_id_in_source": 1026886,
+      "accepted_name": "Cynoglossus feldmanni",
+      "accepted_aphia_id": 1026886,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026886",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhoscyllium+expolitum&scientificnames%5B%5D=Cirrhoscyllium+formosanum&scientificnames%5B%5D=Cirrhoscyllium+japonicum&scientificnames%5B%5D=Cynoglossus+abbreviatus&scientificnames%5B%5D=Cynoglossus+arel&scientificnames%5B%5D=Cynoglossus+bilineatus&scientificnames%5B%5D=Cynoglossus+borneensis&scientificnames%5B%5D=Cynoglossus+cynoglossus&scientificnames%5B%5D=Cynoglossus+feldmanni&scientificnames%5B%5D=Cynoglossus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus macrophthalmus",
+      "aphia_id_in_source": 274210,
+      "accepted_name": "Cynoglossus macrophthalmus",
+      "accepted_aphia_id": 274210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus kopsi",
+      "aphia_id_in_source": 298208,
+      "accepted_name": "Cynoglossus kopsii",
+      "accepted_aphia_id": 219856,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus lingua",
+      "aphia_id_in_source": 154722,
+      "accepted_name": "Cynoglossus lingua",
+      "accepted_aphia_id": 154722,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154722",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus maculipinnis",
+      "aphia_id_in_source": 274212,
+      "accepted_name": "Cynoglossus maculipinnis",
+      "accepted_aphia_id": 274212,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274212",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus maccullochi",
+      "aphia_id_in_source": 274208,
+      "accepted_name": "Cynoglossus maccullochi",
+      "accepted_aphia_id": 274208,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274208",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus lida",
+      "aphia_id_in_source": 219857,
+      "accepted_name": "Cynoglossus lida",
+      "accepted_aphia_id": 219857,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219857",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Acanthistius pictus",
+      "aphia_id_in_source": 278727,
+      "accepted_name": "Acanthistius pictus",
+      "accepted_aphia_id": 278727,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278727",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-434",
+      "name_in_source": "Anthias anthias",
+      "aphia_id_in_source": 127031,
+      "accepted_name": "Anthias anthias",
+      "accepted_aphia_id": 127031,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127031",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus mccullochi",
+      "aphia_id_in_source": 403363,
+      "accepted_name": "Cynoglossus maccullochi",
+      "accepted_aphia_id": 274208,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274208",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Anatolanthias apiomycter",
+      "aphia_id_in_source": 279606,
+      "accepted_name": "Anatolanthias apiomycter",
+      "accepted_aphia_id": 279606,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279606",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Acanthistius fuscus",
+      "aphia_id_in_source": 278722,
+      "accepted_name": "Acanthistius fuscus",
+      "accepted_aphia_id": 278722,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278722",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus microlepis",
+      "aphia_id_in_source": 1020152,
+      "accepted_name": "Cynoglossus microlepis",
+      "accepted_aphia_id": 1020152,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020152",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+heterolepis&scientificnames%5B%5D=Cynoglossus+kapuasensis&scientificnames%5B%5D=Cynoglossus+kopsi&scientificnames%5B%5D=Cynoglossus+lida&scientificnames%5B%5D=Cynoglossus+lingua&scientificnames%5B%5D=Cynoglossus+maccullochi&scientificnames%5B%5D=Cynoglossus+macrophthalmus&scientificnames%5B%5D=Cynoglossus+maculipinnis&scientificnames%5B%5D=Cynoglossus+mccullochi&scientificnames%5B%5D=Cynoglossus+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-434",
+      "name_in_source": "Anthias helenensis",
+      "aphia_id_in_source": 273826,
+      "accepted_name": "Anthias helenensis",
+      "accepted_aphia_id": 273826,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273826",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Caprodon longimanus",
+      "aphia_id_in_source": 280030,
+      "accepted_name": "Caprodon longimanus",
+      "accepted_aphia_id": 280030,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280030",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-434",
+      "name_in_source": "Anthias cyprinoides",
+      "aphia_id_in_source": 273825,
+      "accepted_name": "Anthias cyprinoides",
+      "accepted_aphia_id": 273825,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273825",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-430",
+      "name_in_source": "Chiloscyllium punctatum",
+      "aphia_id_in_source": 277833,
+      "accepted_name": "Chiloscyllium punctatum",
+      "accepted_aphia_id": 277833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-434",
+      "name_in_source": "Anthias noeli",
+      "aphia_id_in_source": 273828,
+      "accepted_name": "Anthias noeli",
+      "accepted_aphia_id": 273828,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273828",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Anthias noeli",
+      "aphia_id_in_source": 273828,
+      "accepted_name": "Anthias noeli",
+      "accepted_aphia_id": 273828,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273828",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-434",
+      "name_in_source": "Anthias menezesi",
+      "aphia_id_in_source": 273827,
+      "accepted_name": "Anthias menezesi",
+      "accepted_aphia_id": 273827,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273827",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthistius+fuscus&scientificnames%5B%5D=Acanthistius+pictus&scientificnames%5B%5D=Anatolanthias+apiomycter&scientificnames%5B%5D=Anthias+anthias&scientificnames%5B%5D=Anthias+cyprinoides&scientificnames%5B%5D=Anthias+helenensis&scientificnames%5B%5D=Anthias+menezesi&scientificnames%5B%5D=Anthias+noeli&scientificnames%5B%5D=Caprodon+longimanus&scientificnames%5B%5D=Chiloscyllium+punctatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus puncticeps",
+      "aphia_id_in_source": 274220,
+      "accepted_name": "Cynoglossus puncticeps",
+      "accepted_aphia_id": 274220,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274220",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus waandersi",
+      "aphia_id_in_source": 1620860,
+      "accepted_name": "Cynoglossus waandersii",
+      "accepted_aphia_id": 1021637,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus suyeni",
+      "aphia_id_in_source": 274229,
+      "accepted_name": "Cynoglossus suyeni",
+      "accepted_aphia_id": 274229,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274229",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus ogilbyi",
+      "aphia_id_in_source": 274217,
+      "accepted_name": "Cynoglossus ogilbyi",
+      "accepted_aphia_id": 274217,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274217",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus monopus",
+      "aphia_id_in_source": 274215,
+      "accepted_name": "Cynoglossus monopus",
+      "accepted_aphia_id": 274215,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274215",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Cynoglossus quadrilineatus",
+      "aphia_id_in_source": 305630,
+      "accepted_name": "Cynoglossus quadrilineatus",
+      "accepted_aphia_id": 305630,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/305630",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-432",
+      "name_in_source": "Ginglymostoma brevicaudatum",
+      "aphia_id_in_source": 220028,
+      "accepted_name": "Pseudoginglymostoma brevicaudatum",
+      "accepted_aphia_id": 220031,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220031",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Hemanthias signifer",
+      "aphia_id_in_source": 275931,
+      "accepted_name": "Hemanthias signifer",
+      "accepted_aphia_id": 275931,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus quoyi",
+      "aphia_id_in_source": 276700,
+      "accepted_name": "Heterodontus quoyi",
+      "accepted_aphia_id": 276700,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276700",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus portusjacksoni",
+      "aphia_id_in_source": 276699,
+      "accepted_name": "Heterodontus portusjacksoni",
+      "accepted_aphia_id": 276699,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276699",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus omanensis",
+      "aphia_id_in_source": 276698,
+      "accepted_name": "Heterodontus omanensis",
+      "accepted_aphia_id": 276698,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276698",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Hemanthias peruanus",
+      "aphia_id_in_source": 275930,
+      "accepted_name": "Hemanthias peruanus",
+      "accepted_aphia_id": 275930,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275930",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cynoglossus+monopus&scientificnames%5B%5D=Cynoglossus+ogilbyi&scientificnames%5B%5D=Cynoglossus+puncticeps&scientificnames%5B%5D=Cynoglossus+quadrilineatus&scientificnames%5B%5D=Cynoglossus+suyeni&scientificnames%5B%5D=Cynoglossus+trulla&scientificnames%5B%5D=Cynoglossus+waandersi&scientificnames%5B%5D=Ginglymostoma+brevicaudatum&scientificnames%5B%5D=Hemanthias+peruanus&scientificnames%5B%5D=Hemanthias+signifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus ramalheira",
+      "aphia_id_in_source": 217626,
+      "accepted_name": "Heterodontus ramalheira",
+      "accepted_aphia_id": 217626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus zebra",
+      "aphia_id_in_source": 276701,
+      "accepted_name": "Heterodontus zebra",
+      "accepted_aphia_id": 276701,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276701",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Hypoplectrodes semicinctum",
+      "aphia_id_in_source": 281110,
+      "accepted_name": "Hypoplectrodes semicinctum",
+      "accepted_aphia_id": 281110,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281110",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-432",
+      "name_in_source": "Nebrius ferrugineus",
+      "aphia_id_in_source": 220030,
+      "accepted_name": "Nebrius ferrugineus",
+      "accepted_aphia_id": 220030,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220030",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Paraplagusia bilineata",
+      "aphia_id_in_source": 219858,
+      "accepted_name": "Paraplagusia bilineata",
+      "accepted_aphia_id": 219858,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-429",
+      "name_in_source": "Orectolobus maculatus",
+      "aphia_id_in_source": 281931,
+      "accepted_name": "Orectolobus maculatus",
+      "accepted_aphia_id": 281931,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterodontus+omanensis&scientificnames%5B%5D=Heterodontus+portusjacksoni&scientificnames%5B%5D=Heterodontus+quoyi&scientificnames%5B%5D=Heterodontus+ramalheira&scientificnames%5B%5D=Heterodontus+zebra&scientificnames%5B%5D=Hypoplectrodes+semicinctum&scientificnames%5B%5D=Nebrius+ferrugineus&scientificnames%5B%5D=Orectolobus+maculatus&scientificnames%5B%5D=Paraplagusia+bilineata&scientificnames%5B%5D=Paraplagusia+bleekeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-431",
+      "name_in_source": "Hemiscyllium trispeculare",
+      "aphia_id_in_source": 281039,
+      "accepted_name": "Hemiscyllium trispeculare",
+      "accepted_aphia_id": 281039,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281039",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-431",
+      "name_in_source": "Hemiscyllium hallstromi",
+      "aphia_id_in_source": 281036,
+      "accepted_name": "Hemiscyllium hallstromi",
+      "accepted_aphia_id": 281036,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281036",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus francisci",
+      "aphia_id_in_source": 276694,
+      "accepted_name": "Heterodontus francisci",
+      "accepted_aphia_id": 276694,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276694",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-431",
+      "name_in_source": "Hemiscyllium strahani",
+      "aphia_id_in_source": 281038,
+      "accepted_name": "Hemiscyllium strahani",
+      "accepted_aphia_id": 281038,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281038",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-431",
+      "name_in_source": "Hemiscyllium ocellatum",
+      "aphia_id_in_source": 281037,
+      "accepted_name": "Hemiscyllium ocellatum",
+      "accepted_aphia_id": 281037,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281037",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-431",
+      "name_in_source": "Hemiscyllium freycineti",
+      "aphia_id_in_source": 281035,
+      "accepted_name": "Hemiscyllium freycineti",
+      "accepted_aphia_id": 281035,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281035",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-429",
+      "name_in_source": "Sutorectus tentaculatus",
+      "aphia_id_in_source": 282913,
+      "accepted_name": "Sutorectus tentaculatus",
+      "accepted_aphia_id": 282913,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282913",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pronotogrammus+multifasciatus&scientificnames%5B%5D=Pseudoginglymostoma+brevicaudatum&scientificnames%5B%5D=Sutorectus+tentaculatus&scientificnames%5B%5D=Trachypoma+macracanthus&scientificnames%5B%5D=Zalanthias+exsul&scientificnames%5B%5D=Zalanthias+parini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus japonicus",
+      "aphia_id_in_source": 276696,
+      "accepted_name": "Heterodontus japonicus",
+      "accepted_aphia_id": 276696,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276696",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus mexicanus",
+      "aphia_id_in_source": 276697,
+      "accepted_name": "Heterodontus mexicanus",
+      "accepted_aphia_id": 276697,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276697",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Pronotogrammus multifasciatus",
+      "aphia_id_in_source": 282366,
+      "accepted_name": "Pronotogrammus multifasciatus",
+      "accepted_aphia_id": 282366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pronotogrammus+multifasciatus&scientificnames%5B%5D=Pseudoginglymostoma+brevicaudatum&scientificnames%5B%5D=Sutorectus+tentaculatus&scientificnames%5B%5D=Trachypoma+macracanthus&scientificnames%5B%5D=Zalanthias+exsul&scientificnames%5B%5D=Zalanthias+parini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus galeatus",
+      "aphia_id_in_source": 276695,
+      "accepted_name": "Heterodontus galeatus",
+      "accepted_aphia_id": 276695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-417",
+      "name_in_source": "Heterodontus marshallae",
+      "aphia_id_in_source": 1818790,
+      "accepted_name": "Heterodontus marshallae",
+      "accepted_aphia_id": 1818790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1818790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium+freycineti&scientificnames%5B%5D=Hemiscyllium+hallstromi&scientificnames%5B%5D=Hemiscyllium+ocellatum&scientificnames%5B%5D=Hemiscyllium+strahani&scientificnames%5B%5D=Hemiscyllium+trispeculare&scientificnames%5B%5D=Heterodontus+francisci&scientificnames%5B%5D=Heterodontus+galeatus&scientificnames%5B%5D=Heterodontus+japonicus&scientificnames%5B%5D=Heterodontus+marshallae&scientificnames%5B%5D=Heterodontus+mexicanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Zalanthias parini",
+      "aphia_id_in_source": 1846851,
+      "accepted_name": "Zalanthias parini",
+      "accepted_aphia_id": 1846851,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pronotogrammus+multifasciatus&scientificnames%5B%5D=Pseudoginglymostoma+brevicaudatum&scientificnames%5B%5D=Sutorectus+tentaculatus&scientificnames%5B%5D=Trachypoma+macracanthus&scientificnames%5B%5D=Zalanthias+exsul&scientificnames%5B%5D=Zalanthias+parini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Zalanthias exsul",
+      "aphia_id_in_source": 1846847,
+      "accepted_name": "Zalanthias exsul",
+      "accepted_aphia_id": 1846847,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846847",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pronotogrammus+multifasciatus&scientificnames%5B%5D=Pseudoginglymostoma+brevicaudatum&scientificnames%5B%5D=Sutorectus+tentaculatus&scientificnames%5B%5D=Trachypoma+macracanthus&scientificnames%5B%5D=Zalanthias+exsul&scientificnames%5B%5D=Zalanthias+parini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Paraplagusia sinerama",
+      "aphia_id_in_source": 278662,
+      "accepted_name": "Paraplagusia sinerama",
+      "accepted_aphia_id": 278662,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Paraplagusia longirostris",
+      "aphia_id_in_source": 278661,
+      "accepted_name": "Paraplagusia longirostris",
+      "accepted_aphia_id": 278661,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-402",
+      "name_in_source": "Paraplagusia blochii",
+      "aphia_id_in_source": 278658,
+      "accepted_name": "Paraplagusia bleekeri",
+      "accepted_aphia_id": 1803655,
+      "status": "historical_replacement_name",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803655",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "unneeded replacement name",
+      "identity_note": "WoRMS marks this nominal name unaccepted as unneeded replacement name, linked to P. bleekeri. Kottelat 2013 and CAS differ on lectotype; no inference of historical terminal specimens. See KEY-402."
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Plectranthias exsul",
+      "aphia_id_in_source": 279001,
+      "accepted_name": "Zalanthias exsul",
+      "accepted_aphia_id": 1846847,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846847",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Plectranthias parini",
+      "aphia_id_in_source": 279020,
+      "accepted_name": "Zalanthias parini",
+      "accepted_aphia_id": 1846851,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Trachypoma macracanthus",
+      "aphia_id_in_source": 283033,
+      "accepted_name": "Trachypoma macracanthus",
+      "accepted_aphia_id": 283033,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283033",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pronotogrammus+multifasciatus&scientificnames%5B%5D=Pseudoginglymostoma+brevicaudatum&scientificnames%5B%5D=Sutorectus+tentaculatus&scientificnames%5B%5D=Trachypoma+macracanthus&scientificnames%5B%5D=Zalanthias+exsul&scientificnames%5B%5D=Zalanthias+parini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-427",
+      "name_in_source": "Parascyllium sparsimaculatum",
+      "aphia_id_in_source": 282110,
+      "accepted_name": "Parascyllium sparsimaculatum",
+      "accepted_aphia_id": 282110,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282110",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-427",
+      "name_in_source": "Parascyllium ferrugineum",
+      "aphia_id_in_source": 282109,
+      "accepted_name": "Parascyllium ferrugineum",
+      "accepted_aphia_id": 282109,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-435",
+      "name_in_source": "Pronotogrammus eos",
+      "aphia_id_in_source": 282364,
+      "accepted_name": "Baldwinella eos",
+      "accepted_aphia_id": 1803737,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803737",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-427",
+      "name_in_source": "Parascyllium collare",
+      "aphia_id_in_source": 282108,
+      "accepted_name": "Parascyllium collare",
+      "accepted_aphia_id": 282108,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-427",
+      "name_in_source": "Parascyllium variolatum",
+      "aphia_id_in_source": 282111,
+      "accepted_name": "Parascyllium variolatum",
+      "accepted_aphia_id": 282111,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282111",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
     }
   ],
   "unresolved_name_notes": [
