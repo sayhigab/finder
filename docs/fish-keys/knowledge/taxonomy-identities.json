@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2235 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2301 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -17185,6 +17185,486 @@
       "rank": "species",
       "name": "Parapercis tetracantha",
       "parent_id": 204083
+    },
+    "154179": {
+      "rank": "family",
+      "name": "Catostomidae",
+      "parent_id": 154156
+    },
+    "267070": {
+      "rank": "subfamily",
+      "name": "Catostominae",
+      "parent_id": 154179
+    },
+    "1848422": {
+      "rank": "tribe",
+      "name": "Catostomini",
+      "parent_id": 267070
+    },
+    "158705": {
+      "rank": "genus",
+      "name": "Catostomus",
+      "parent_id": 1848422
+    },
+    "158707": {
+      "rank": "species",
+      "name": "Catostomus commersonii",
+      "parent_id": 158705
+    },
+    "158706": {
+      "rank": "species",
+      "name": "Catostomus catostomus",
+      "parent_id": 158705
+    },
+    "567548": {
+      "rank": "species",
+      "name": "Salvelinus namaycush",
+      "parent_id": 126142
+    },
+    "1914357": {
+      "rank": "suborder",
+      "name": "Centrarchoidei",
+      "parent_id": 1517557
+    },
+    "151288": {
+      "rank": "family",
+      "name": "Centrarchidae",
+      "parent_id": 1914357
+    },
+    "1914367": {
+      "rank": "subfamily",
+      "name": "Centrarchinae",
+      "parent_id": 151288
+    },
+    "151292": {
+      "rank": "genus",
+      "name": "Ambloplites",
+      "parent_id": 1914367
+    },
+    "151293": {
+      "rank": "species",
+      "name": "Ambloplites rupestris",
+      "parent_id": 151292
+    },
+    "267072": {
+      "rank": "subfamily",
+      "name": "Ictiobinae",
+      "parent_id": 154179
+    },
+    "268662": {
+      "rank": "genus",
+      "name": "Carpiodes",
+      "parent_id": 267072
+    },
+    "1022879": {
+      "rank": "species",
+      "name": "Carpiodes cyprinus",
+      "parent_id": 268662
+    },
+    "267150": {
+      "rank": "subfamily",
+      "name": "Neoplecostominae",
+      "parent_id": 154623
+    },
+    "270284": {
+      "rank": "genus",
+      "name": "Pareiorhaphis",
+      "parent_id": 267150
+    },
+    "1017743": {
+      "rank": "species",
+      "name": "Pareiorhaphis garbei",
+      "parent_id": 270284
+    },
+    "267154": {
+      "rank": "subfamily",
+      "name": "Delturinae",
+      "parent_id": 154623
+    },
+    "269360": {
+      "rank": "genus",
+      "name": "Hemipsilichthys",
+      "parent_id": 267154
+    },
+    "1384174": {
+      "rank": "species",
+      "name": "Hemipsilichthys papillatus",
+      "parent_id": 269360
+    },
+    "1848427": {
+      "rank": "tribe",
+      "name": "Thoburniini",
+      "parent_id": 267070
+    },
+    "269443": {
+      "rank": "genus",
+      "name": "Hypentelium",
+      "parent_id": 1848427
+    },
+    "1022874": {
+      "rank": "species",
+      "name": "Hypentelium nigricans",
+      "parent_id": 269443
+    },
+    "1020406": {
+      "rank": "species",
+      "name": "Hemipsilichthys gobio",
+      "parent_id": 269360
+    },
+    "1848423": {
+      "rank": "tribe",
+      "name": "Erimyzonini",
+      "parent_id": 267070
+    },
+    "159990": {
+      "rank": "genus",
+      "name": "Erimyzon",
+      "parent_id": 1848423
+    },
+    "1022902": {
+      "rank": "species",
+      "name": "Erimyzon oblongus",
+      "parent_id": 159990
+    },
+    "159991": {
+      "rank": "species",
+      "name": "Erimyzon sucetta",
+      "parent_id": 159990
+    },
+    "271421": {
+      "rank": "species",
+      "name": "Lamna ditropis",
+      "parent_id": 105744
+    },
+    "269482": {
+      "rank": "genus",
+      "name": "Ictiobus",
+      "parent_id": 267072
+    },
+    "1022850": {
+      "rank": "species",
+      "name": "Ictiobus niger",
+      "parent_id": 269482
+    },
+    "1517509": {
+      "rank": "order",
+      "name": "Anabantiformes",
+      "parent_id": 293496
+    },
+    "151750": {
+      "rank": "suborder",
+      "name": "Anabantoidei",
+      "parent_id": 1517509
+    },
+    "151378": {
+      "rank": "family",
+      "name": "Osphronemidae",
+      "parent_id": 151750
+    },
+    "267116": {
+      "rank": "subfamily",
+      "name": "Macropodusinae",
+      "parent_id": 151378
+    },
+    "269771": {
+      "rank": "genus",
+      "name": "Macropodus",
+      "parent_id": 267116
+    },
+    "1022028": {
+      "rank": "species",
+      "name": "Macropodus ocellatus",
+      "parent_id": 269771
+    },
+    "1016961": {
+      "rank": "species",
+      "name": "Macropodus opercularis",
+      "parent_id": 269771
+    },
+    "1009854": {
+      "rank": "species",
+      "name": "Macropodus erythropterus",
+      "parent_id": 269771
+    },
+    "1009853": {
+      "rank": "species",
+      "name": "Macropodus hongkongensis",
+      "parent_id": 269771
+    },
+    "127182": {
+      "rank": "species",
+      "name": "Oncorhynchus gorbuscha",
+      "parent_id": 126140
+    },
+    "1525366": {
+      "rank": "species",
+      "name": "Macropodus spechti",
+      "parent_id": 269771
+    },
+    "127184": {
+      "rank": "species",
+      "name": "Oncorhynchus kisutch",
+      "parent_id": 126140
+    },
+    "1848425": {
+      "rank": "tribe",
+      "name": "Moxostomatini",
+      "parent_id": 267070
+    },
+    "269917": {
+      "rank": "genus",
+      "name": "Moxostoma",
+      "parent_id": 1848425
+    },
+    "1022856": {
+      "rank": "species",
+      "name": "Moxostoma erythrurum",
+      "parent_id": 269917
+    },
+    "593217": {
+      "rank": "species",
+      "name": "Moxostoma macrolepidotum",
+      "parent_id": 269917
+    },
+    "269889": {
+      "rank": "genus",
+      "name": "Minytrema",
+      "parent_id": 1848423
+    },
+    "1022836": {
+      "rank": "species",
+      "name": "Minytrema melanops",
+      "parent_id": 269889
+    },
+    "154417": {
+      "rank": "suborder",
+      "name": "Cottoidei",
+      "parent_id": 11014
+    },
+    "234519": {
+      "rank": "family",
+      "name": "Liparidae",
+      "parent_id": 154417
+    },
+    "126161": {
+      "rank": "genus",
+      "name": "Paraliparis",
+      "parent_id": 234519
+    },
+    "274605": {
+      "rank": "species",
+      "name": "Paraliparis piceus",
+      "parent_id": 126161
+    },
+    "274606": {
+      "rank": "species",
+      "name": "Paraliparis plagiostomus",
+      "parent_id": 126161
+    },
+    "158075": {
+      "rank": "species",
+      "name": "Oncorhynchus tshawytscha",
+      "parent_id": 126140
+    },
+    "274551": {
+      "rank": "species",
+      "name": "Paraliparis ater",
+      "parent_id": 126161
+    },
+    "254569": {
+      "rank": "species",
+      "name": "Oncorhynchus nerka",
+      "parent_id": 126140
+    },
+    "274549": {
+      "rank": "species",
+      "name": "Paraliparis anthracinus",
+      "parent_id": 126161
+    },
+    "1014182": {
+      "rank": "species",
+      "name": "Pareiorhaphis cerosus",
+      "parent_id": 270284
+    },
+    "274610": {
+      "rank": "species",
+      "name": "Paraliparis tasmaniensis",
+      "parent_id": 126161
+    },
+    "274607": {
+      "rank": "species",
+      "name": "Paraliparis retrodorsalis",
+      "parent_id": 126161
+    },
+    "1014356": {
+      "rank": "species",
+      "name": "Pareiorhaphis bahianus",
+      "parent_id": 270284
+    },
+    "1009880": {
+      "rank": "species",
+      "name": "Pareiorhaphis azygolechis",
+      "parent_id": 270284
+    },
+    "1526125": {
+      "rank": "species",
+      "name": "Pareiorhaphis cameroni",
+      "parent_id": 270284
+    },
+    "274572": {
+      "rank": "species",
+      "name": "Paraliparis delphis",
+      "parent_id": 126161
+    },
+    "274582": {
+      "rank": "species",
+      "name": "Paraliparis hobarti",
+      "parent_id": 126161
+    },
+    "274573": {
+      "rank": "species",
+      "name": "Paraliparis dewitti",
+      "parent_id": 126161
+    },
+    "1009878": {
+      "rank": "species",
+      "name": "Pareiorhaphis eurycephalus",
+      "parent_id": 270284
+    },
+    "274575": {
+      "rank": "species",
+      "name": "Paraliparis eastmani",
+      "parent_id": 126161
+    },
+    "274580": {
+      "rank": "species",
+      "name": "Paraliparis gomoni",
+      "parent_id": 126161
+    },
+    "274590": {
+      "rank": "species",
+      "name": "Paraliparis lasti",
+      "parent_id": 126161
+    },
+    "274586": {
+      "rank": "species",
+      "name": "Paraliparis impariporus",
+      "parent_id": 126161
+    },
+    "274587": {
+      "rank": "species",
+      "name": "Paraliparis infeliciter",
+      "parent_id": 126161
+    },
+    "274553": {
+      "rank": "species",
+      "name": "Paraliparis atrolabiatus",
+      "parent_id": 126161
+    },
+    "274602": {
+      "rank": "species",
+      "name": "Paraliparis obtusirostris",
+      "parent_id": 126161
+    },
+    "274589": {
+      "rank": "species",
+      "name": "Paraliparis labiatus",
+      "parent_id": 126161
+    },
+    "274559": {
+      "rank": "species",
+      "name": "Paraliparis brunneocaudatus",
+      "parent_id": 126161
+    },
+    "274560": {
+      "rank": "species",
+      "name": "Paraliparis brunneus",
+      "parent_id": 126161
+    },
+    "274558": {
+      "rank": "species",
+      "name": "Paraliparis badius",
+      "parent_id": 126161
+    },
+    "274556": {
+      "rank": "species",
+      "name": "Paraliparis australiensis",
+      "parent_id": 126161
+    },
+    "274555": {
+      "rank": "species",
+      "name": "Paraliparis auriculatus",
+      "parent_id": 126161
+    },
+    "274557": {
+      "rank": "species",
+      "name": "Paraliparis avellaneus",
+      "parent_id": 126161
+    },
+    "274564": {
+      "rank": "species",
+      "name": "Paraliparis coracinus",
+      "parent_id": 126161
+    },
+    "1009879": {
+      "rank": "species",
+      "name": "Pareiorhaphis stomias",
+      "parent_id": 270284
+    },
+    "1011176": {
+      "rank": "species",
+      "name": "Pareiorhaphis vestigipinnis",
+      "parent_id": 270284
+    },
+    "274565": {
+      "rank": "species",
+      "name": "Paraliparis costatus",
+      "parent_id": 126161
+    },
+    "274566": {
+      "rank": "species",
+      "name": "Paraliparis csiroi",
+      "parent_id": 126161
+    },
+    "1525413": {
+      "rank": "species",
+      "name": "Pareiorhaphis hypselurus",
+      "parent_id": 270284
+    },
+    "1015187": {
+      "rank": "species",
+      "name": "Pareiorhaphis regani",
+      "parent_id": 270284
+    },
+    "1010870": {
+      "rank": "species",
+      "name": "Pareiorhaphis splendens",
+      "parent_id": 270284
+    },
+    "1017038": {
+      "rank": "species",
+      "name": "Pareiorhaphis steindachneri",
+      "parent_id": 270284
+    },
+    "1010367": {
+      "rank": "species",
+      "name": "Pareiorhaphis nudulus",
+      "parent_id": 270284
+    },
+    "1010368": {
+      "rank": "species",
+      "name": "Pareiorhaphis mutuca",
+      "parent_id": 270284
+    },
+    "1009877": {
+      "rank": "species",
+      "name": "Pareiorhaphis hystrix",
+      "parent_id": 270284
+    },
+    "1010366": {
+      "rank": "species",
+      "name": "Pareiorhaphis stephanus",
+      "parent_id": 270284
     }
   },
   "species_mappings": [
@@ -42909,6 +43389,1010 @@
       "authority_status": "accepted",
       "authority_unacceptreason": null,
       "authority_disambiguation": "FAO nominal terminal P. tetracantha (Lacepède 1801); direct current WoRMS accepted 367286 distinct from 1802 homonym 277019→P. clathrata."
+    },
+    {
+      "report": "KEY-344",
+      "name_in_source": "Coregonus artedii",
+      "aphia_id_in_source": 400234,
+      "accepted_name": "Coregonus artedi",
+      "accepted_aphia_id": 158725,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Catostomus commersonii",
+      "aphia_id_in_source": 158707,
+      "accepted_name": "Catostomus commersonii",
+      "accepted_aphia_id": 158707,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158707",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Catostomus catostomus",
+      "aphia_id_in_source": 158706,
+      "accepted_name": "Catostomus catostomus",
+      "accepted_aphia_id": 158706,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158706",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-345",
+      "name_in_source": "Cristivomer namaycush",
+      "aphia_id_in_source": 576203,
+      "accepted_name": "Salvelinus namaycush",
+      "accepted_aphia_id": 567548,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-346",
+      "name_in_source": "Cristivomer namaycush",
+      "aphia_id_in_source": 576203,
+      "accepted_name": "Salvelinus namaycush",
+      "accepted_aphia_id": 567548,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-349",
+      "name_in_source": "Ambloplites rupestris",
+      "aphia_id_in_source": 151293,
+      "accepted_name": "Ambloplites rupestris",
+      "accepted_aphia_id": 151293,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151293",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Carpiodes cyprinus",
+      "aphia_id_in_source": 1022879,
+      "accepted_name": "Carpiodes cyprinus",
+      "accepted_aphia_id": 1022879,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022879",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Catostomus commersoni",
+      "aphia_id_in_source": 1620171,
+      "accepted_name": "Catostomus commersonii",
+      "accepted_aphia_id": 158707,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158707",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Hemipsilichthys garbei",
+      "aphia_id_in_source": 1532468,
+      "accepted_name": "Pareiorhaphis garbei",
+      "accepted_aphia_id": 1017743,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017743",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Hemipsilichthys papillatus",
+      "aphia_id_in_source": 1384174,
+      "accepted_name": "Hemipsilichthys papillatus",
+      "accepted_aphia_id": 1384174,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384174",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-422",
+      "name_in_source": "Isurus alatus",
+      "aphia_id_in_source": 298590,
+      "accepted_name": "Isurus paucus",
+      "accepted_aphia_id": 105840,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105840",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Hypentelium nigricans",
+      "aphia_id_in_source": 1022874,
+      "accepted_name": "Hypentelium nigricans",
+      "accepted_aphia_id": 1022874,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022874",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Hemipsilichthys gobio",
+      "aphia_id_in_source": 1020406,
+      "accepted_name": "Hemipsilichthys gobio",
+      "accepted_aphia_id": 1020406,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020406",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Erimyzon oblongus",
+      "aphia_id_in_source": 1022902,
+      "accepted_name": "Erimyzon oblongus",
+      "accepted_aphia_id": 1022902,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022902",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Erimyzon sucetta",
+      "aphia_id_in_source": 159991,
+      "accepted_name": "Erimyzon sucetta",
+      "accepted_aphia_id": 159991,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159991",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambloplites+rupestris&scientificnames%5B%5D=Carpiodes+cyprinus&scientificnames%5B%5D=Catostomus+catostomus&scientificnames%5B%5D=Catostomus+commersoni&scientificnames%5B%5D=Catostomus+commersonii&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Cristivomer+namaycush&scientificnames%5B%5D=Erimyzon+oblongus&scientificnames%5B%5D=Erimyzon+sucetta&scientificnames%5B%5D=Hemipsilichthys+garbei&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-423",
+      "name_in_source": "Lamna ditropis",
+      "aphia_id_in_source": 271421,
+      "accepted_name": "Lamna ditropis",
+      "accepted_aphia_id": 271421,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271421",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Ictiobus niger",
+      "aphia_id_in_source": 1022850,
+      "accepted_name": "Ictiobus niger",
+      "accepted_aphia_id": 1022850,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022850",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-361",
+      "name_in_source": "Macropodus ocellatus",
+      "aphia_id_in_source": 1022028,
+      "accepted_name": "Macropodus ocellatus",
+      "accepted_aphia_id": 1022028,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022028",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-361",
+      "name_in_source": "Macropodus opercularis",
+      "aphia_id_in_source": 1016961,
+      "accepted_name": "Macropodus opercularis",
+      "accepted_aphia_id": 1016961,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016961",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-361",
+      "name_in_source": "Macropodus erythropterus",
+      "aphia_id_in_source": 1009854,
+      "accepted_name": "Macropodus erythropterus",
+      "accepted_aphia_id": 1009854,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009854",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-361",
+      "name_in_source": "Macropodus hongkongensis",
+      "aphia_id_in_source": 1009853,
+      "accepted_name": "Macropodus hongkongensis",
+      "accepted_aphia_id": 1009853,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009853",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemipsilichthys+gobio&scientificnames%5B%5D=Hemipsilichthys+papillatus&scientificnames%5B%5D=Hypentelium+nigricans&scientificnames%5B%5D=Ictiobus+niger&scientificnames%5B%5D=Isurus+alatus&scientificnames%5B%5D=Lamna+ditropis&scientificnames%5B%5D=Macropodus+erythropterus&scientificnames%5B%5D=Macropodus+hongkongensis&scientificnames%5B%5D=Macropodus+ocellatus&scientificnames%5B%5D=Macropodus+opercularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Oncorhynchus gorbuscha",
+      "aphia_id_in_source": 127182,
+      "accepted_name": "Oncorhynchus gorbuscha",
+      "accepted_aphia_id": 127182,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-361",
+      "name_in_source": "Macropodus spechti",
+      "aphia_id_in_source": 1525366,
+      "accepted_name": "Macropodus spechti",
+      "accepted_aphia_id": 1525366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-345",
+      "name_in_source": "Oncorhynchus kisutch",
+      "aphia_id_in_source": 127184,
+      "accepted_name": "Oncorhynchus kisutch",
+      "accepted_aphia_id": 127184,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127184",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-346",
+      "name_in_source": "Oncorhynchus kisutch",
+      "aphia_id_in_source": 127184,
+      "accepted_name": "Oncorhynchus kisutch",
+      "accepted_aphia_id": 127184,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127184",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Oncorhynchus kisutch",
+      "aphia_id_in_source": 127184,
+      "accepted_name": "Oncorhynchus kisutch",
+      "accepted_aphia_id": 127184,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127184",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Moxostoma erythrurum",
+      "aphia_id_in_source": 1022856,
+      "accepted_name": "Moxostoma erythrurum",
+      "accepted_aphia_id": 1022856,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022856",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Moxostoma macrolepidotum",
+      "aphia_id_in_source": 593217,
+      "accepted_name": "Moxostoma macrolepidotum",
+      "accepted_aphia_id": 593217,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593217",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-348",
+      "name_in_source": "Minytrema melanops",
+      "aphia_id_in_source": 1022836,
+      "accepted_name": "Minytrema melanops",
+      "accepted_aphia_id": 1022836,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022836",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis piceus",
+      "aphia_id_in_source": 274605,
+      "accepted_name": "Paraliparis piceus",
+      "accepted_aphia_id": 274605,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274605",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis plagiostomus",
+      "aphia_id_in_source": 274606,
+      "accepted_name": "Paraliparis plagiostomus",
+      "accepted_aphia_id": 274606,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274606",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-345",
+      "name_in_source": "Oncorhynchus tshawytscha",
+      "aphia_id_in_source": 158075,
+      "accepted_name": "Oncorhynchus tshawytscha",
+      "accepted_aphia_id": 158075,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158075",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-346",
+      "name_in_source": "Oncorhynchus tshawytscha",
+      "aphia_id_in_source": 158075,
+      "accepted_name": "Oncorhynchus tshawytscha",
+      "accepted_aphia_id": 158075,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158075",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Oncorhynchus tshawytscha",
+      "aphia_id_in_source": 158075,
+      "accepted_name": "Oncorhynchus tshawytscha",
+      "accepted_aphia_id": 158075,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158075",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis ater",
+      "aphia_id_in_source": 274551,
+      "accepted_name": "Paraliparis ater",
+      "accepted_aphia_id": 274551,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274551",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Oncorhynchus nerka",
+      "aphia_id_in_source": 254569,
+      "accepted_name": "Oncorhynchus nerka",
+      "accepted_aphia_id": 254569,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/254569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis anthracinus",
+      "aphia_id_in_source": 274549,
+      "accepted_name": "Paraliparis anthracinus",
+      "accepted_aphia_id": 274549,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274549",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Macropodus+spechti&scientificnames%5B%5D=Minytrema+melanops&scientificnames%5B%5D=Moxostoma+erythrurum&scientificnames%5B%5D=Moxostoma+macrolepidotum&scientificnames%5B%5D=Oncorhynchus+gorbuscha&scientificnames%5B%5D=Oncorhynchus+kisutch&scientificnames%5B%5D=Oncorhynchus+nerka&scientificnames%5B%5D=Oncorhynchus+tshawytscha&scientificnames%5B%5D=Paraliparis+anthracinus&scientificnames%5B%5D=Paraliparis+ater&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis cerosus",
+      "aphia_id_in_source": 1014182,
+      "accepted_name": "Pareiorhaphis cerosus",
+      "accepted_aphia_id": 1014182,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis tasmaniensis",
+      "aphia_id_in_source": 274610,
+      "accepted_name": "Paraliparis tasmaniensis",
+      "accepted_aphia_id": 274610,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274610",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis retrodorsalis",
+      "aphia_id_in_source": 274607,
+      "accepted_name": "Paraliparis retrodorsalis",
+      "accepted_aphia_id": 274607,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274607",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis bahianus",
+      "aphia_id_in_source": 1014356,
+      "accepted_name": "Pareiorhaphis bahianus",
+      "accepted_aphia_id": 1014356,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014356",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis azygolechis",
+      "aphia_id_in_source": 1009880,
+      "accepted_name": "Pareiorhaphis azygolechis",
+      "accepted_aphia_id": 1009880,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009880",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis cameroni",
+      "aphia_id_in_source": 1526125,
+      "accepted_name": "Pareiorhaphis cameroni",
+      "accepted_aphia_id": 1526125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis delphis",
+      "aphia_id_in_source": 274572,
+      "accepted_name": "Paraliparis delphis",
+      "accepted_aphia_id": 274572,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274572",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis hobarti",
+      "aphia_id_in_source": 274582,
+      "accepted_name": "Paraliparis hobarti",
+      "accepted_aphia_id": 274582,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis dewitti",
+      "aphia_id_in_source": 274573,
+      "accepted_name": "Paraliparis dewitti",
+      "accepted_aphia_id": 274573,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274573",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis eurycephalus",
+      "aphia_id_in_source": 1009878,
+      "accepted_name": "Pareiorhaphis eurycephalus",
+      "accepted_aphia_id": 1009878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis eastmani",
+      "aphia_id_in_source": 274575,
+      "accepted_name": "Paraliparis eastmani",
+      "accepted_aphia_id": 274575,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274575",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis gomoni",
+      "aphia_id_in_source": 274580,
+      "accepted_name": "Paraliparis gomoni",
+      "accepted_aphia_id": 274580,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274580",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis lasti",
+      "aphia_id_in_source": 274590,
+      "accepted_name": "Paraliparis lasti",
+      "accepted_aphia_id": 274590,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274590",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis impariporus",
+      "aphia_id_in_source": 274586,
+      "accepted_name": "Paraliparis impariporus",
+      "accepted_aphia_id": 274586,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274586",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis infeliciter",
+      "aphia_id_in_source": 274587,
+      "accepted_name": "Paraliparis infeliciter",
+      "accepted_aphia_id": 274587,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274587",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis atrolabiatus",
+      "aphia_id_in_source": 274553,
+      "accepted_name": "Paraliparis atrolabiatus",
+      "accepted_aphia_id": 274553,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274553",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis obtusirostris",
+      "aphia_id_in_source": 274602,
+      "accepted_name": "Paraliparis obtusirostris",
+      "accepted_aphia_id": 274602,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274602",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis labiatus",
+      "aphia_id_in_source": 274589,
+      "accepted_name": "Paraliparis labiatus",
+      "accepted_aphia_id": 274589,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274589",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+delphis&scientificnames%5B%5D=Paraliparis+dewitti&scientificnames%5B%5D=Paraliparis+eastmani&scientificnames%5B%5D=Paraliparis+gomoni&scientificnames%5B%5D=Paraliparis+hobarti&scientificnames%5B%5D=Paraliparis+impariporus&scientificnames%5B%5D=Paraliparis+infeliciter&scientificnames%5B%5D=Paraliparis+labiatus&scientificnames%5B%5D=Paraliparis+lasti&scientificnames%5B%5D=Paraliparis+obtusirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis brunneocaudatus",
+      "aphia_id_in_source": 274559,
+      "accepted_name": "Paraliparis brunneocaudatus",
+      "accepted_aphia_id": 274559,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274559",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis brunneus",
+      "aphia_id_in_source": 274560,
+      "accepted_name": "Paraliparis brunneus",
+      "accepted_aphia_id": 274560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis badius",
+      "aphia_id_in_source": 274558,
+      "accepted_name": "Paraliparis badius",
+      "accepted_aphia_id": 274558,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274558",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis australiensis",
+      "aphia_id_in_source": 274556,
+      "accepted_name": "Paraliparis australiensis",
+      "accepted_aphia_id": 274556,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274556",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis auriculatus",
+      "aphia_id_in_source": 274555,
+      "accepted_name": "Paraliparis auriculatus",
+      "accepted_aphia_id": 274555,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274555",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis avellaneus",
+      "aphia_id_in_source": 274557,
+      "accepted_name": "Paraliparis avellaneus",
+      "accepted_aphia_id": 274557,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274557",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-345",
+      "name_in_source": "Salmo gairdneri",
+      "aphia_id_in_source": 154239,
+      "accepted_name": "Oncorhynchus mykiss",
+      "accepted_aphia_id": 127185,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127185",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "junior subjective synonym",
+      "authority_unacceptreason": "also misspelling"
+    },
+    {
+      "report": "KEY-346",
+      "name_in_source": "Salmo gairdneri",
+      "aphia_id_in_source": 154239,
+      "accepted_name": "Oncorhynchus mykiss",
+      "accepted_aphia_id": 127185,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127185",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "junior subjective synonym",
+      "authority_unacceptreason": "also misspelling"
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Salmo gairdneri",
+      "aphia_id_in_source": 154239,
+      "accepted_name": "Oncorhynchus mykiss",
+      "accepted_aphia_id": 127185,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127185",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "junior subjective synonym",
+      "authority_unacceptreason": "also misspelling"
+    },
+    {
+      "report": "KEY-345",
+      "name_in_source": "Salvelinus namaycush",
+      "aphia_id_in_source": 567548,
+      "accepted_name": "Salvelinus namaycush",
+      "accepted_aphia_id": 567548,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-346",
+      "name_in_source": "Salvelinus namaycush",
+      "aphia_id_in_source": 567548,
+      "accepted_name": "Salvelinus namaycush",
+      "accepted_aphia_id": 567548,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-347",
+      "name_in_source": "Salvelinus namaycush",
+      "aphia_id_in_source": 567548,
+      "accepted_name": "Salvelinus namaycush",
+      "accepted_aphia_id": 567548,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis garbei",
+      "aphia_id_in_source": 1017743,
+      "accepted_name": "Pareiorhaphis garbei",
+      "accepted_aphia_id": 1017743,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017743",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis coracinus",
+      "aphia_id_in_source": 274564,
+      "accepted_name": "Paraliparis coracinus",
+      "accepted_aphia_id": 274564,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274564",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis stomias",
+      "aphia_id_in_source": 1009879,
+      "accepted_name": "Pareiorhaphis stomias",
+      "accepted_aphia_id": 1009879,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009879",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis vestigipinnis",
+      "aphia_id_in_source": 1011176,
+      "accepted_name": "Pareiorhaphis vestigipinnis",
+      "accepted_aphia_id": 1011176,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011176",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+stomias&scientificnames%5B%5D=Pareiorhaphis+vestigipinnis&scientificnames%5B%5D=Salmo+gairdneri&scientificnames%5B%5D=Salvelinus+namaycush&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis costatus",
+      "aphia_id_in_source": 274565,
+      "accepted_name": "Paraliparis costatus",
+      "accepted_aphia_id": 274565,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274565",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-362",
+      "name_in_source": "Paraliparis csiroi",
+      "aphia_id_in_source": 274566,
+      "accepted_name": "Paraliparis csiroi",
+      "accepted_aphia_id": 274566,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274566",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+atrolabiatus&scientificnames%5B%5D=Paraliparis+auriculatus&scientificnames%5B%5D=Paraliparis+australiensis&scientificnames%5B%5D=Paraliparis+avellaneus&scientificnames%5B%5D=Paraliparis+badius&scientificnames%5B%5D=Paraliparis+brunneocaudatus&scientificnames%5B%5D=Paraliparis+brunneus&scientificnames%5B%5D=Paraliparis+coracinus&scientificnames%5B%5D=Paraliparis+costatus&scientificnames%5B%5D=Paraliparis+csiroi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis hypselurus",
+      "aphia_id_in_source": 1525413,
+      "accepted_name": "Pareiorhaphis hypselurus",
+      "accepted_aphia_id": 1525413,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525413",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis regani",
+      "aphia_id_in_source": 1015187,
+      "accepted_name": "Pareiorhaphis regani",
+      "accepted_aphia_id": 1015187,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015187",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis splendens",
+      "aphia_id_in_source": 1010870,
+      "accepted_name": "Pareiorhaphis splendens",
+      "accepted_aphia_id": 1010870,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010870",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis steindachneri",
+      "aphia_id_in_source": 1017038,
+      "accepted_name": "Pareiorhaphis steindachneri",
+      "accepted_aphia_id": 1017038,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017038",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis nudulus",
+      "aphia_id_in_source": 1010367,
+      "accepted_name": "Pareiorhaphis nudulus",
+      "accepted_aphia_id": 1010367,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis mutuca",
+      "aphia_id_in_source": 1010368,
+      "accepted_name": "Pareiorhaphis mutuca",
+      "accepted_aphia_id": 1010368,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis hystrix",
+      "aphia_id_in_source": 1009877,
+      "accepted_name": "Pareiorhaphis hystrix",
+      "accepted_aphia_id": 1009877,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009877",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis stephanus",
+      "aphia_id_in_source": 1010366,
+      "accepted_name": "Pareiorhaphis stephanus",
+      "accepted_aphia_id": 1010366,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010366",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis nudula",
+      "aphia_id_in_source": 1010367,
+      "accepted_name": "Pareiorhaphis nudulus",
+      "accepted_aphia_id": 1010367,
+      "status": "authority_spelling_variant",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareiorhaphis+garbei&scientificnames%5B%5D=Pareiorhaphis+hypselurus&scientificnames%5B%5D=Pareiorhaphis+hystrix&scientificnames%5B%5D=Pareiorhaphis+mutuca&scientificnames%5B%5D=Pareiorhaphis+nudula&scientificnames%5B%5D=Pareiorhaphis+nudulus&scientificnames%5B%5D=Pareiorhaphis+regani&scientificnames%5B%5D=Pareiorhaphis+splendens&scientificnames%5B%5D=Pareiorhaphis+steindachneri&scientificnames%5B%5D=Pareiorhaphis+stephanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Accepted WoRMS spelling Pareiorhaphis nudulus (not a literal lookup of Pareiorhaphis nudula); original combination and type match Catalog of Fishes: Hemipsilichthys nudulus Reis & Pereira 1999; holotype MCP 20278.",
+      "authority_disambiguation": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=65144 specifies feminine adjective nudula when combined with Pareiorhaphis; WoRMS currently accepts Pareiorhaphis nudulus, Aphia1010367. Identical nominal type/name origin; preserve both authority-specific spellings, not separate species and not reidentification.",
+      "other_authority_name": "Pareiorhaphis nudula",
+      "other_authority_source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=65144"
+    },
+    {
+      "report": "KEY-360",
+      "name_in_source": "Pareiorhaphis bahiana",
+      "aphia_id_in_source": 1014356,
+      "accepted_name": "Pareiorhaphis bahianus",
+      "accepted_aphia_id": 1014356,
+      "status": "authority_spelling_variant",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014356",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraliparis+piceus&scientificnames%5B%5D=Paraliparis+plagiostomus&scientificnames%5B%5D=Paraliparis+retrodorsalis&scientificnames%5B%5D=Paraliparis+tasmaniensis&scientificnames%5B%5D=Pareiorhaphis+azygolechis&scientificnames%5B%5D=Pareiorhaphis+bahiana&scientificnames%5B%5D=Pareiorhaphis+bahianus&scientificnames%5B%5D=Pareiorhaphis+cameroni&scientificnames%5B%5D=Pareiorhaphis+cerosus&scientificnames%5B%5D=Pareiorhaphis+eurycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Accepted WoRMS spelling Pareiorhaphis bahianus (not a literal lookup of Pareiorhaphis bahiana); original combination and type match Catalog of Fishes: Corymbophanes bahianus Gosline 1947; holotype MNRJ 4243.",
+      "authority_disambiguation": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=5016 specifies feminine adjective bahiana when combined with Pareiorhaphis; WoRMS currently accepts Pareiorhaphis bahianus, Aphia1014356. Identical nominal type/name origin; preserve both authority-specific spellings, not separate species and not reidentification.",
+      "other_authority_name": "Pareiorhaphis bahiana",
+      "other_authority_source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=5016"
     }
   ],
   "unresolved_name_notes": [
