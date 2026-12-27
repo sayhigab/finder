@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3360 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3398 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -24395,6 +24395,281 @@
       "rank": "species",
       "name": "Xiurenbagrus xiurenensis",
       "parent_id": 271259
+    },
+    "205113": {
+      "rank": "genus",
+      "name": "Anacanthobatis",
+      "parent_id": 148828
+    },
+    "277940": {
+      "rank": "species",
+      "name": "Anacanthobatis donghaiensis",
+      "parent_id": 205113
+    },
+    "274182": {
+      "rank": "species",
+      "name": "Bothus assimilis",
+      "parent_id": 126110
+    },
+    "277944": {
+      "rank": "species",
+      "name": "Anacanthobatis nanhaiensis",
+      "parent_id": 205113
+    },
+    "296269": {
+      "rank": "genus",
+      "name": "Caulopsetta",
+      "parent_id": 125576
+    },
+    "1550111": {
+      "rank": "species",
+      "name": "Caulopsetta scapha",
+      "parent_id": 296269
+    },
+    "215598": {
+      "rank": "species",
+      "name": "Centrophorus moluccensis",
+      "parent_id": 105770
+    },
+    "278307": {
+      "rank": "species",
+      "name": "Crossorhombus kanekonis",
+      "parent_id": 205615
+    },
+    "105900": {
+      "rank": "species",
+      "name": "Centrophorus lusitanicus",
+      "parent_id": 105770
+    },
+    "277396": {
+      "rank": "species",
+      "name": "Engyprosopon longipelvis",
+      "parent_id": 204480
+    },
+    "277392": {
+      "rank": "species",
+      "name": "Engyprosopon filipennis",
+      "parent_id": 204480
+    },
+    "277401": {
+      "rank": "species",
+      "name": "Engyprosopon multisquama",
+      "parent_id": 204480
+    },
+    "215604": {
+      "rank": "species",
+      "name": "Etmopterus lucifer",
+      "parent_id": 105775
+    },
+    "282001": {
+      "rank": "species",
+      "name": "Parabothus chlorospilus",
+      "parent_id": 270184
+    },
+    "215603": {
+      "rank": "species",
+      "name": "Etmopterus molleri",
+      "parent_id": 105775
+    },
+    "125579": {
+      "rank": "family",
+      "name": "Pleuronectidae",
+      "parent_id": 1902565
+    },
+    "154687": {
+      "rank": "subfamily",
+      "name": "Pleuronectinae",
+      "parent_id": 125579
+    },
+    "154701": {
+      "rank": "genus",
+      "name": "Pseudopleuronectes",
+      "parent_id": 154687
+    },
+    "275360": {
+      "rank": "species",
+      "name": "Pseudopleuronectes yokohamae",
+      "parent_id": 154701
+    },
+    "1517434": {
+      "rank": "family",
+      "name": "Platyrhinidae",
+      "parent_id": 10215
+    },
+    "270440": {
+      "rank": "genus",
+      "name": "Platyrhina",
+      "parent_id": 1517434
+    },
+    "282279": {
+      "rank": "species",
+      "name": "Platyrhina sinensis",
+      "parent_id": 270440
+    },
+    "105912": {
+      "rank": "species",
+      "name": "Etmopterus pusillus",
+      "parent_id": 105775
+    },
+    "148836": {
+      "rank": "family",
+      "name": "Hexatrygonidae",
+      "parent_id": 196069
+    },
+    "205135": {
+      "rank": "genus",
+      "name": "Hexatrygon",
+      "parent_id": 148836
+    },
+    "221455": {
+      "rank": "species",
+      "name": "Hexatrygon bickelli",
+      "parent_id": 205135
+    },
+    "271643": {
+      "rank": "species",
+      "name": "Etmopterus splendidus",
+      "parent_id": 105775
+    },
+    "398116": {
+      "rank": "genus",
+      "name": "Sinobatis",
+      "parent_id": 148828
+    },
+    "398320": {
+      "rank": "species",
+      "name": "Sinobatis borneensis",
+      "parent_id": 398116
+    },
+    "277081": {
+      "rank": "species",
+      "name": "Pseudorhombus levisquamis",
+      "parent_id": 204142
+    },
+    "148829": {
+      "rank": "family",
+      "name": "Plesiobatidae",
+      "parent_id": 196069
+    },
+    "204412": {
+      "rank": "genus",
+      "name": "Plesiobatis",
+      "parent_id": 148829
+    },
+    "220089": {
+      "rank": "species",
+      "name": "Plesiobatis daviesi",
+      "parent_id": 204412
+    },
+    "712387": {
+      "rank": "species",
+      "name": "Platyrhina tangi",
+      "parent_id": 270440
+    },
+    "1012270": {
+      "rank": "species",
+      "name": "Sinobatis stenosoma",
+      "parent_id": 398116
+    },
+    "105924": {
+      "rank": "species",
+      "name": "Squalus blainville",
+      "parent_id": 105782
+    },
+    "271661": {
+      "rank": "species",
+      "name": "Squalus japonicus",
+      "parent_id": 105782
+    },
+    "398324": {
+      "rank": "species",
+      "name": "Sinobatis melanosoma",
+      "parent_id": 398116
+    },
+    "10213": {
+      "rank": "order",
+      "name": "Squatiniformes",
+      "parent_id": 368412
+    },
+    "105717": {
+      "rank": "family",
+      "name": "Squatinidae",
+      "parent_id": 10213
+    },
+    "105783": {
+      "rank": "genus",
+      "name": "Squatina",
+      "parent_id": 105717
+    },
+    "271668": {
+      "rank": "species",
+      "name": "Squatina formosa",
+      "parent_id": 105783
+    },
+    "271670": {
+      "rank": "species",
+      "name": "Squatina japonica",
+      "parent_id": 105783
+    },
+    "278136": {
+      "rank": "species",
+      "name": "Psettina filimana",
+      "parent_id": 205466
+    },
+    "105925": {
+      "rank": "species",
+      "name": "Squalus megalops",
+      "parent_id": 105782
+    },
+    "1915406": {
+      "rank": "subfamily",
+      "name": "Hippoglossinae",
+      "parent_id": 125579
+    },
+    "271210": {
+      "rank": "genus",
+      "name": "Verasper",
+      "parent_id": 1915406
+    },
+    "283142": {
+      "rank": "species",
+      "name": "Verasper variegatus",
+      "parent_id": 271210
+    },
+    "278138": {
+      "rank": "species",
+      "name": "Psettina hainanensis",
+      "parent_id": 205466
+    },
+    "277076": {
+      "rank": "species",
+      "name": "Pseudorhombus ctenosquamis",
+      "parent_id": 204142
+    },
+    "275357": {
+      "rank": "species",
+      "name": "Pseudopleuronectes herzensteini",
+      "parent_id": 154701
+    },
+    "283141": {
+      "rank": "species",
+      "name": "Verasper moseri",
+      "parent_id": 271210
+    },
+    "271675": {
+      "rank": "species",
+      "name": "Squatina tergocellatoides",
+      "parent_id": 105783
+    },
+    "283118": {
+      "rank": "species",
+      "name": "Urotrygon munda",
+      "parent_id": 271196
+    },
+    "271671": {
+      "rank": "species",
+      "name": "Squatina nebulosa",
+      "parent_id": 105783
     }
   },
   "species_mappings": [
@@ -65372,6 +65647,594 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012347",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+vachellii&scientificnames%5B%5D=Tachysurus+virgatus&scientificnames%5B%5D=Xiurenbagrus+xiurenensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-701",
+      "name_in_source": "Anacanthobatis donghaiensis",
+      "aphia_id_in_source": 277940,
+      "accepted_name": "Anacanthobatis donghaiensis",
+      "accepted_aphia_id": 277940,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277940",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anacanthobatis+donghaiensis&scientificnames%5B%5D=Anacanthobatis+nanhaiensis&scientificnames%5B%5D=Arnoglossus+scapha&scientificnames%5B%5D=Bothus+assimilis&scientificnames%5B%5D=Caulopsetta+scapha&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-715",
+      "name_in_source": "Bothus assimilis",
+      "aphia_id_in_source": 274182,
+      "accepted_name": "Bothus assimilis",
+      "accepted_aphia_id": 274182,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anacanthobatis+donghaiensis&scientificnames%5B%5D=Anacanthobatis+nanhaiensis&scientificnames%5B%5D=Arnoglossus+scapha&scientificnames%5B%5D=Bothus+assimilis&scientificnames%5B%5D=Caulopsetta+scapha&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-690",
+      "name_in_source": "Centrophorus ferrugineus",
+      "aphia_id_in_source": 299062,
+      "accepted_name": "Centrophorus squamosus",
+      "accepted_aphia_id": 105901,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105901",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+ferrugineus&scientificnames%5B%5D=Centrophorus+lusitanicus&scientificnames%5B%5D=Centrophorus+moluccensis&scientificnames%5B%5D=Centrophorus+robustus&scientificnames%5B%5D=Centrophorus+squamulosus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-701",
+      "name_in_source": "Anacanthobatis nanhaiensis",
+      "aphia_id_in_source": 277944,
+      "accepted_name": "Anacanthobatis nanhaiensis",
+      "accepted_aphia_id": 277944,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277944",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anacanthobatis+donghaiensis&scientificnames%5B%5D=Anacanthobatis+nanhaiensis&scientificnames%5B%5D=Arnoglossus+scapha&scientificnames%5B%5D=Bothus+assimilis&scientificnames%5B%5D=Caulopsetta+scapha&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-710",
+      "name_in_source": "Arnoglossus scapha",
+      "aphia_id_in_source": 274176,
+      "accepted_name": "Caulopsetta scapha",
+      "accepted_aphia_id": 1550111,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1550111",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anacanthobatis+donghaiensis&scientificnames%5B%5D=Anacanthobatis+nanhaiensis&scientificnames%5B%5D=Arnoglossus+scapha&scientificnames%5B%5D=Bothus+assimilis&scientificnames%5B%5D=Caulopsetta+scapha&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-690",
+      "name_in_source": "Centrophorus robustus",
+      "aphia_id_in_source": 398264,
+      "accepted_name": "Centrophorus granulosus",
+      "accepted_aphia_id": 105899,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+ferrugineus&scientificnames%5B%5D=Centrophorus+lusitanicus&scientificnames%5B%5D=Centrophorus+moluccensis&scientificnames%5B%5D=Centrophorus+robustus&scientificnames%5B%5D=Centrophorus+squamulosus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-694",
+      "name_in_source": "Centrophorus squamulosus",
+      "aphia_id_in_source": 299071,
+      "accepted_name": "Zameus squamulosus",
+      "accepted_aphia_id": 283206,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283206",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+ferrugineus&scientificnames%5B%5D=Centrophorus+lusitanicus&scientificnames%5B%5D=Centrophorus+moluccensis&scientificnames%5B%5D=Centrophorus+robustus&scientificnames%5B%5D=Centrophorus+squamulosus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-690",
+      "name_in_source": "Centrophorus moluccensis",
+      "aphia_id_in_source": 215598,
+      "accepted_name": "Centrophorus moluccensis",
+      "accepted_aphia_id": 215598,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215598",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+ferrugineus&scientificnames%5B%5D=Centrophorus+lusitanicus&scientificnames%5B%5D=Centrophorus+moluccensis&scientificnames%5B%5D=Centrophorus+robustus&scientificnames%5B%5D=Centrophorus+squamulosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-713",
+      "name_in_source": "Crossorhombus kanekonis",
+      "aphia_id_in_source": 278307,
+      "accepted_name": "Crossorhombus kanekonis",
+      "accepted_aphia_id": 278307,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Crossorhombus+kanekonis&scientificnames%5B%5D=Engyprosopon+filipennis&scientificnames%5B%5D=Engyprosopon+longipelvis&scientificnames%5B%5D=Engyprosopon+multisquama&scientificnames%5B%5D=Etmopterus+lucifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-690",
+      "name_in_source": "Centrophorus lusitanicus",
+      "aphia_id_in_source": 105900,
+      "accepted_name": "Centrophorus lusitanicus",
+      "accepted_aphia_id": 105900,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105900",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrophorus+ferrugineus&scientificnames%5B%5D=Centrophorus+lusitanicus&scientificnames%5B%5D=Centrophorus+moluccensis&scientificnames%5B%5D=Centrophorus+robustus&scientificnames%5B%5D=Centrophorus+squamulosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-710",
+      "name_in_source": "Caulopsetta scapha",
+      "aphia_id_in_source": 1550111,
+      "accepted_name": "Caulopsetta scapha",
+      "accepted_aphia_id": 1550111,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1550111",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anacanthobatis+donghaiensis&scientificnames%5B%5D=Anacanthobatis+nanhaiensis&scientificnames%5B%5D=Arnoglossus+scapha&scientificnames%5B%5D=Bothus+assimilis&scientificnames%5B%5D=Caulopsetta+scapha&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-714",
+      "name_in_source": "Engyprosopon longipelvis",
+      "aphia_id_in_source": 277396,
+      "accepted_name": "Engyprosopon longipelvis",
+      "accepted_aphia_id": 277396,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277396",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Crossorhombus+kanekonis&scientificnames%5B%5D=Engyprosopon+filipennis&scientificnames%5B%5D=Engyprosopon+longipelvis&scientificnames%5B%5D=Engyprosopon+multisquama&scientificnames%5B%5D=Etmopterus+lucifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-714",
+      "name_in_source": "Engyprosopon filipennis",
+      "aphia_id_in_source": 277392,
+      "accepted_name": "Engyprosopon filipennis",
+      "accepted_aphia_id": 277392,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Crossorhombus+kanekonis&scientificnames%5B%5D=Engyprosopon+filipennis&scientificnames%5B%5D=Engyprosopon+longipelvis&scientificnames%5B%5D=Engyprosopon+multisquama&scientificnames%5B%5D=Etmopterus+lucifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-704",
+      "name_in_source": "Mobula formosana",
+      "aphia_id_in_source": 298801,
+      "accepted_name": "Mobula tarapacana",
+      "accepted_aphia_id": 105859,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105859",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Limanda+yokohamae&scientificnames%5B%5D=Mobula+formosana&scientificnames%5B%5D=Parabothus+chlorospilus&scientificnames%5B%5D=Platophrys+chlorospilus&scientificnames%5B%5D=Platophrys+myriaster&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-714",
+      "name_in_source": "Engyprosopon multisquama",
+      "aphia_id_in_source": 277401,
+      "accepted_name": "Engyprosopon multisquama",
+      "accepted_aphia_id": 277401,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277401",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Crossorhombus+kanekonis&scientificnames%5B%5D=Engyprosopon+filipennis&scientificnames%5B%5D=Engyprosopon+longipelvis&scientificnames%5B%5D=Engyprosopon+multisquama&scientificnames%5B%5D=Etmopterus+lucifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-692",
+      "name_in_source": "Etmopterus lucifer",
+      "aphia_id_in_source": 215604,
+      "accepted_name": "Etmopterus lucifer",
+      "accepted_aphia_id": 215604,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215604",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Crossorhombus+kanekonis&scientificnames%5B%5D=Engyprosopon+filipennis&scientificnames%5B%5D=Engyprosopon+longipelvis&scientificnames%5B%5D=Engyprosopon+multisquama&scientificnames%5B%5D=Etmopterus+lucifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-712",
+      "name_in_source": "Platophrys chlorospilus",
+      "aphia_id_in_source": 320351,
+      "accepted_name": "Parabothus chlorospilus",
+      "accepted_aphia_id": 282001,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282001",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Limanda+yokohamae&scientificnames%5B%5D=Mobula+formosana&scientificnames%5B%5D=Parabothus+chlorospilus&scientificnames%5B%5D=Platophrys+chlorospilus&scientificnames%5B%5D=Platophrys+myriaster&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-712",
+      "name_in_source": "Parabothus chlorospilus",
+      "aphia_id_in_source": 282001,
+      "accepted_name": "Parabothus chlorospilus",
+      "accepted_aphia_id": 282001,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282001",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Limanda+yokohamae&scientificnames%5B%5D=Mobula+formosana&scientificnames%5B%5D=Parabothus+chlorospilus&scientificnames%5B%5D=Platophrys+chlorospilus&scientificnames%5B%5D=Platophrys+myriaster&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-692",
+      "name_in_source": "Etmopterus molleri",
+      "aphia_id_in_source": 215603,
+      "accepted_name": "Etmopterus molleri",
+      "accepted_aphia_id": 215603,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215603",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+molleri&scientificnames%5B%5D=Etmopterus+pusillus&scientificnames%5B%5D=Etmopterus+splendidus&scientificnames%5B%5D=Hexatrygon+bickelli&scientificnames%5B%5D=Hexatrygon+brevirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-718",
+      "name_in_source": "Limanda yokohamae",
+      "aphia_id_in_source": 305683,
+      "accepted_name": "Pseudopleuronectes yokohamae",
+      "accepted_aphia_id": 275360,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Limanda+yokohamae&scientificnames%5B%5D=Mobula+formosana&scientificnames%5B%5D=Parabothus+chlorospilus&scientificnames%5B%5D=Platophrys+chlorospilus&scientificnames%5B%5D=Platophrys+myriaster&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-710",
+      "name_in_source": "Platophrys tapeinosoma",
+      "aphia_id_in_source": 320374,
+      "accepted_name": "Scidorhombus tapeinosoma",
+      "accepted_aphia_id": 1920533,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1920533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platophrys+tapeinosoma&scientificnames%5B%5D=Platyrhina+sinensis&scientificnames%5B%5D=Platyrhina+tangi&scientificnames%5B%5D=Plesiobatis+daviesi&scientificnames%5B%5D=Pleuronectes+yokohamae&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-699",
+      "name_in_source": "Platyrhina sinensis",
+      "aphia_id_in_source": 282279,
+      "accepted_name": "Platyrhina sinensis",
+      "accepted_aphia_id": 282279,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platophrys+tapeinosoma&scientificnames%5B%5D=Platyrhina+sinensis&scientificnames%5B%5D=Platyrhina+tangi&scientificnames%5B%5D=Plesiobatis+daviesi&scientificnames%5B%5D=Pleuronectes+yokohamae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-692",
+      "name_in_source": "Etmopterus pusillus",
+      "aphia_id_in_source": 105912,
+      "accepted_name": "Etmopterus pusillus",
+      "accepted_aphia_id": 105912,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105912",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+molleri&scientificnames%5B%5D=Etmopterus+pusillus&scientificnames%5B%5D=Etmopterus+splendidus&scientificnames%5B%5D=Hexatrygon+bickelli&scientificnames%5B%5D=Hexatrygon+brevirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-702",
+      "name_in_source": "Hexatrygon bickelli",
+      "aphia_id_in_source": 221455,
+      "accepted_name": "Hexatrygon bickelli",
+      "accepted_aphia_id": 221455,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221455",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+molleri&scientificnames%5B%5D=Etmopterus+pusillus&scientificnames%5B%5D=Etmopterus+splendidus&scientificnames%5B%5D=Hexatrygon+bickelli&scientificnames%5B%5D=Hexatrygon+brevirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-718",
+      "name_in_source": "Pleuronectes yokohamae",
+      "aphia_id_in_source": 305793,
+      "accepted_name": "Pseudopleuronectes yokohamae",
+      "accepted_aphia_id": 275360,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platophrys+tapeinosoma&scientificnames%5B%5D=Platyrhina+sinensis&scientificnames%5B%5D=Platyrhina+tangi&scientificnames%5B%5D=Plesiobatis+daviesi&scientificnames%5B%5D=Pleuronectes+yokohamae&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-692",
+      "name_in_source": "Etmopterus splendidus",
+      "aphia_id_in_source": 271643,
+      "accepted_name": "Etmopterus splendidus",
+      "accepted_aphia_id": 271643,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271643",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Etmopterus+molleri&scientificnames%5B%5D=Etmopterus+pusillus&scientificnames%5B%5D=Etmopterus+splendidus&scientificnames%5B%5D=Hexatrygon+bickelli&scientificnames%5B%5D=Hexatrygon+brevirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-694",
+      "name_in_source": "Scymnodon niger",
+      "aphia_id_in_source": 299102,
+      "accepted_name": "Zameus squamulosus",
+      "accepted_aphia_id": 283206,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283206",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudorhombus+levisquamis&scientificnames%5B%5D=Scymnodon+niger&scientificnames%5B%5D=Sinobatis+borneensis&scientificnames%5B%5D=Sinobatis+melanosoma&scientificnames%5B%5D=Sinobatis+stenosoma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-701",
+      "name_in_source": "Sinobatis borneensis",
+      "aphia_id_in_source": 398320,
+      "accepted_name": "Sinobatis borneensis",
+      "accepted_aphia_id": 398320,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398320",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudorhombus+levisquamis&scientificnames%5B%5D=Scymnodon+niger&scientificnames%5B%5D=Sinobatis+borneensis&scientificnames%5B%5D=Sinobatis+melanosoma&scientificnames%5B%5D=Sinobatis+stenosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-708",
+      "name_in_source": "Pseudorhombus levisquamis",
+      "aphia_id_in_source": 277081,
+      "accepted_name": "Pseudorhombus levisquamis",
+      "accepted_aphia_id": 277081,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277081",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudorhombus+levisquamis&scientificnames%5B%5D=Scymnodon+niger&scientificnames%5B%5D=Sinobatis+borneensis&scientificnames%5B%5D=Sinobatis+melanosoma&scientificnames%5B%5D=Sinobatis+stenosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-703",
+      "name_in_source": "Plesiobatis daviesi",
+      "aphia_id_in_source": 220089,
+      "accepted_name": "Plesiobatis daviesi",
+      "accepted_aphia_id": 220089,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platophrys+tapeinosoma&scientificnames%5B%5D=Platyrhina+sinensis&scientificnames%5B%5D=Platyrhina+tangi&scientificnames%5B%5D=Plesiobatis+daviesi&scientificnames%5B%5D=Pleuronectes+yokohamae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-699",
+      "name_in_source": "Platyrhina tangi",
+      "aphia_id_in_source": 712387,
+      "accepted_name": "Platyrhina tangi",
+      "accepted_aphia_id": 712387,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712387",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platophrys+tapeinosoma&scientificnames%5B%5D=Platyrhina+sinensis&scientificnames%5B%5D=Platyrhina+tangi&scientificnames%5B%5D=Plesiobatis+daviesi&scientificnames%5B%5D=Pleuronectes+yokohamae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-701",
+      "name_in_source": "Sinobatis stenosoma",
+      "aphia_id_in_source": 1012270,
+      "accepted_name": "Sinobatis stenosoma",
+      "accepted_aphia_id": 1012270,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012270",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudorhombus+levisquamis&scientificnames%5B%5D=Scymnodon+niger&scientificnames%5B%5D=Sinobatis+borneensis&scientificnames%5B%5D=Sinobatis+melanosoma&scientificnames%5B%5D=Sinobatis+stenosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-695",
+      "name_in_source": "Squalus blainville",
+      "aphia_id_in_source": 105924,
+      "accepted_name": "Squalus blainville",
+      "accepted_aphia_id": 105924,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105924",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squalus+blainville&scientificnames%5B%5D=Squalus+japonicus&scientificnames%5B%5D=Squalus+megalops&scientificnames%5B%5D=Squatina+formosa&scientificnames%5B%5D=Squatina+japonica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-695",
+      "name_in_source": "Squalus japonicus",
+      "aphia_id_in_source": 271661,
+      "accepted_name": "Squalus japonicus",
+      "accepted_aphia_id": 271661,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squalus+blainville&scientificnames%5B%5D=Squalus+japonicus&scientificnames%5B%5D=Squalus+megalops&scientificnames%5B%5D=Squatina+formosa&scientificnames%5B%5D=Squatina+japonica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-701",
+      "name_in_source": "Sinobatis melanosoma",
+      "aphia_id_in_source": 398324,
+      "accepted_name": "Sinobatis melanosoma",
+      "accepted_aphia_id": 398324,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398324",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudorhombus+levisquamis&scientificnames%5B%5D=Scymnodon+niger&scientificnames%5B%5D=Sinobatis+borneensis&scientificnames%5B%5D=Sinobatis+melanosoma&scientificnames%5B%5D=Sinobatis+stenosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-696",
+      "name_in_source": "Squatina formosa",
+      "aphia_id_in_source": 271668,
+      "accepted_name": "Squatina formosa",
+      "accepted_aphia_id": 271668,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squalus+blainville&scientificnames%5B%5D=Squalus+japonicus&scientificnames%5B%5D=Squalus+megalops&scientificnames%5B%5D=Squatina+formosa&scientificnames%5B%5D=Squatina+japonica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-696",
+      "name_in_source": "Squatina japonica",
+      "aphia_id_in_source": 271670,
+      "accepted_name": "Squatina japonica",
+      "accepted_aphia_id": 271670,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271670",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squalus+blainville&scientificnames%5B%5D=Squalus+japonicus&scientificnames%5B%5D=Squalus+megalops&scientificnames%5B%5D=Squatina+formosa&scientificnames%5B%5D=Squatina+japonica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-711",
+      "name_in_source": "Psettina filimana",
+      "aphia_id_in_source": 278136,
+      "accepted_name": "Psettina filimana",
+      "accepted_aphia_id": 278136,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278136",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psettina+filimana&scientificnames%5B%5D=Psettina+hainanensis&scientificnames%5B%5D=Pseudopleuronectes+herzensteini&scientificnames%5B%5D=Pseudopleuronectes+yokohamae&scientificnames%5B%5D=Pseudorhombus+ctenosquamis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-718",
+      "name_in_source": "Pseudopleuronectes yokohamae",
+      "aphia_id_in_source": 275360,
+      "accepted_name": "Pseudopleuronectes yokohamae",
+      "accepted_aphia_id": 275360,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psettina+filimana&scientificnames%5B%5D=Psettina+hainanensis&scientificnames%5B%5D=Pseudopleuronectes+herzensteini&scientificnames%5B%5D=Pseudopleuronectes+yokohamae&scientificnames%5B%5D=Pseudorhombus+ctenosquamis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-695",
+      "name_in_source": "Squalus megalops",
+      "aphia_id_in_source": 105925,
+      "accepted_name": "Squalus megalops",
+      "accepted_aphia_id": 105925,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squalus+blainville&scientificnames%5B%5D=Squalus+japonicus&scientificnames%5B%5D=Squalus+megalops&scientificnames%5B%5D=Squatina+formosa&scientificnames%5B%5D=Squatina+japonica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-717",
+      "name_in_source": "Verasper variegatus",
+      "aphia_id_in_source": 283142,
+      "accepted_name": "Verasper variegatus",
+      "accepted_aphia_id": 283142,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283142",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Verasper+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-711",
+      "name_in_source": "Psettina hainanensis",
+      "aphia_id_in_source": 278138,
+      "accepted_name": "Psettina hainanensis",
+      "accepted_aphia_id": 278138,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278138",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psettina+filimana&scientificnames%5B%5D=Psettina+hainanensis&scientificnames%5B%5D=Pseudopleuronectes+herzensteini&scientificnames%5B%5D=Pseudopleuronectes+yokohamae&scientificnames%5B%5D=Pseudorhombus+ctenosquamis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-708",
+      "name_in_source": "Pseudorhombus ctenosquamis",
+      "aphia_id_in_source": 277076,
+      "accepted_name": "Pseudorhombus ctenosquamis",
+      "accepted_aphia_id": 277076,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277076",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psettina+filimana&scientificnames%5B%5D=Psettina+hainanensis&scientificnames%5B%5D=Pseudopleuronectes+herzensteini&scientificnames%5B%5D=Pseudopleuronectes+yokohamae&scientificnames%5B%5D=Pseudorhombus+ctenosquamis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-703",
+      "name_in_source": "Urotrygon daviesi",
+      "aphia_id_in_source": 315910,
+      "accepted_name": "Plesiobatis daviesi",
+      "accepted_aphia_id": 220089,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squatina+nebulosa&scientificnames%5B%5D=Squatina+tergocellatoides&scientificnames%5B%5D=Urotrygon+daviesi&scientificnames%5B%5D=Urotrygon+munda&scientificnames%5B%5D=Verasper+moseri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-718",
+      "name_in_source": "Pseudopleuronectes herzensteini",
+      "aphia_id_in_source": 275357,
+      "accepted_name": "Pseudopleuronectes herzensteini",
+      "accepted_aphia_id": 275357,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275357",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psettina+filimana&scientificnames%5B%5D=Psettina+hainanensis&scientificnames%5B%5D=Pseudopleuronectes+herzensteini&scientificnames%5B%5D=Pseudopleuronectes+yokohamae&scientificnames%5B%5D=Pseudorhombus+ctenosquamis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-717",
+      "name_in_source": "Verasper moseri",
+      "aphia_id_in_source": 283141,
+      "accepted_name": "Verasper moseri",
+      "accepted_aphia_id": 283141,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283141",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squatina+nebulosa&scientificnames%5B%5D=Squatina+tergocellatoides&scientificnames%5B%5D=Urotrygon+daviesi&scientificnames%5B%5D=Urotrygon+munda&scientificnames%5B%5D=Verasper+moseri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-696",
+      "name_in_source": "Squatina tergocellatoides",
+      "aphia_id_in_source": 271675,
+      "accepted_name": "Squatina tergocellatoides",
+      "accepted_aphia_id": 271675,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squatina+nebulosa&scientificnames%5B%5D=Squatina+tergocellatoides&scientificnames%5B%5D=Urotrygon+daviesi&scientificnames%5B%5D=Urotrygon+munda&scientificnames%5B%5D=Verasper+moseri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-703",
+      "name_in_source": "Urotrygon munda",
+      "aphia_id_in_source": 283118,
+      "accepted_name": "Urotrygon munda",
+      "accepted_aphia_id": 283118,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283118",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squatina+nebulosa&scientificnames%5B%5D=Squatina+tergocellatoides&scientificnames%5B%5D=Urotrygon+daviesi&scientificnames%5B%5D=Urotrygon+munda&scientificnames%5B%5D=Verasper+moseri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-696",
+      "name_in_source": "Squatina nebulosa",
+      "aphia_id_in_source": 271671,
+      "accepted_name": "Squatina nebulosa",
+      "accepted_aphia_id": 271671,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271671",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Squatina+nebulosa&scientificnames%5B%5D=Squatina+tergocellatoides&scientificnames%5B%5D=Urotrygon+daviesi&scientificnames%5B%5D=Urotrygon+munda&scientificnames%5B%5D=Verasper+moseri&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
