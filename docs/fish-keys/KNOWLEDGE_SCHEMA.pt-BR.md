@@ -15,7 +15,7 @@
 | schema_version | Versão do esquema, inicialmente 1.0. |
 | taxon, taxon_source | Binômio e referência taxonômica temporal; nome conforme fonte, não declaração de validade atual. |
 | character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomicamente distintas. |
-| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio ou categorical. Não converter sem definição. |
+| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio, scale_rows (fileiras de escamas na convenção de contagem da fonte, inteiros ou incrementos de 0,5) ou categorical. Não converter sem definição. |
 | operator | equals (value), interval (min/max inclusivos), gte ou lt (value). |
 | observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime), laboratory_larva (exame de larvas em laboratório). É requisito proposto de observação, não promessa de reconhecimento automático. |
 | scope | Fonte/amostra/estágio/sexo/condições; quando ausentes, não inferir. |
@@ -45,3 +45,5 @@ Os registros supraespecíficos (gênero, tribo, subfamília, família ou outro r
 O status de identidade `authority_spelling_variant` denota grafia corrigida/variável entre autoridades do mesmo nome nominal confirmado por nome original, autoria/ano e, quando disponíveis, tipo. `source_id_basis` explicita quando o ID associado não corresponde à busca literal da grafia da fonte; `other_authority_name/source` preserva a autoridade alternativa. Não é sinonímia biológica nem reidentificação de exemplar.
 
 O status `historical_replacement_name` preserva o vínculo nomenclatural que a autoridade registra para um nome substitutivo desnecessário; não o interpreta como sinonímia subjetiva por semelhança morfológica. Em KEY-402, a proposta Kottelat2013, a interpretação de lectótipo do Catalog of Fishes e os registros WoRMS de Paraplagusia/Cynoglossus são preservados separadamente, sem unir caracteres dos terminais históricos.
+
+A unidade scale_rows conserva explicitamente valores fracionários de fileiras transversais (p.ex. 7,5 em Nakayama2020). Não são contagens inteiras de escamas individuais, não arredondar e não fundir com outras contagens sem comprovar marcos e protocolo idênticos. Inteiros e meios incrementos na mesma modalidade são admitidos; não converter em unidades convencionais de comprimento.
