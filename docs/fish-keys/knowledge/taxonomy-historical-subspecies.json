@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497–562. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–625. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -242,6 +242,41 @@
       "name": "Mustelus canis",
       "rank": "species",
       "parent_id": 105732
+    },
+    "1517455": {
+      "name": "Danionidae",
+      "rank": "family",
+      "parent_id": 154156
+    },
+    "1918014": {
+      "name": "Rasborinae",
+      "rank": "subfamily",
+      "parent_id": 1517455
+    },
+    "270697": {
+      "name": "Rasbora",
+      "rank": "genus",
+      "parent_id": 1918014
+    },
+    "1525519": {
+      "name": "Rasbora steineri",
+      "rank": "species",
+      "parent_id": 270697
+    },
+    "714645": {
+      "name": "Leuciscinae",
+      "rank": "subfamily",
+      "parent_id": 154163
+    },
+    "154325": {
+      "name": "Phoxinus",
+      "rank": "genus",
+      "parent_id": 714645
+    },
+    "1019041": {
+      "name": "Phoxinus ujmonensis",
+      "rank": "species",
+      "parent_id": 154325
     }
   },
   "subspecies_mappings": [
@@ -1059,6 +1094,163 @@
         "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/323163",
         "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158518",
         "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-606",
+      "name_in_source": "Rasbora cephalotaenia steineri",
+      "rank_in_source": "subspecies",
+      "source": "https://archive.org/download/bulletin-american-museum-natural-history-54-321-394/bulletin-american-museum-natural-history-54-321-394_djvu.txt",
+      "source_scope": "Original Nichols & Pope1927 pp364–365 historical nominal subspecies, holotype; no specimen reassignment.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Rasbora cephalotaenia steineri",
+        "source_id": 1626277,
+        "source_rank": "Subspecies",
+        "authority": "Nichols & Pope, 1927",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1525519,
+        "accepted_name": "Rasbora steineri",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rasbora%20cephalotaenia%20steineri?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1626277",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525519",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-610",
+      "name_in_source": "Leuciscus walechii tumensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=610",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Leuciscus%20walechii%20tumensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-612",
+      "name_in_source": "Phoxinus phoxinus tumensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=612",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phoxinus%20phoxinus%20tumensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-612",
+      "name_in_source": "Phoxinus phoxinus ujmonensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=612",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Phoxinus phoxinus ujmonensis",
+        "source_id": 1626868,
+        "source_rank": "Subspecies",
+        "authority": "Kaschenko, 1899",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1019041,
+        "accepted_name": "Phoxinus ujmonensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phoxinus%20phoxinus%20ujmonensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1626868",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019041",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-621",
+      "name_in_source": "Hemiculter lucidus lucidus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=621",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemiculter%20lucidus%20lucidus?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-621",
+      "name_in_source": "Hemiculter lucidus warpachowskii",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=621",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemiculter%20lucidus%20warpachowskii?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-625",
+      "name_in_source": "Culter mongolicus qianghaiensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=625",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "source_spelling_note": "Digital literal qianghaiensis; Chen2025 uses qionghaiensis; no automatic substitution.",
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Culter%20mongolicus%20qianghaiensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-625",
+      "name_in_source": "Culter mongolicus mongolicus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=625",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Culter%20mongolicus%20mongolicus?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-625",
+      "name_in_source": "Culter mongolicus elongatus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=625",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Culter%20mongolicus%20elongatus?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-625",
+      "name_in_source": "Culter dabryi shinkainensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=625",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Culter%20dabryi%20shinkainensis?like=false&marine_only=false"
       }
     }
   ]
