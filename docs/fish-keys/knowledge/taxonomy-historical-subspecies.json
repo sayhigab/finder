@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497–524. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–527. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -152,6 +152,21 @@
       "name": "Ptychobarbus chungtienensis",
       "rank": "species",
       "parent_id": 270657
+    },
+    "826615": {
+      "name": "Cyprininae",
+      "rank": "subfamily",
+      "parent_id": 154163
+    },
+    "269288": {
+      "name": "Gymnocypris",
+      "rank": "genus",
+      "parent_id": 826615
+    },
+    "1524120": {
+      "name": "Gymnocypris firmispinatus",
+      "rank": "species",
+      "parent_id": 269288
     }
   },
   "subspecies_mappings": [
@@ -684,6 +699,154 @@
         "authority_note": "Independent CAS status, not reidentification."
       },
       "source_spelling_note": "Digital gezanensis; CAS original Diptychus chungtienensis gezaensis Huang & Chen 1986, spid57264. WoRMS exact searches of both spellings returned no record."
+    },
+    {
+      "report": "KEY-526",
+      "name_in_source": "Gymnocypris potanini firmispinatus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=526",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Gymnocypris potanini firmispinatus",
+        "source_id": 1526481,
+        "source_rank": "Subspecies",
+        "authority": "Wu & Wu, 1988",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1524120,
+        "accepted_name": "Gymnocypris firmispinatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnocypris%20potanini%20firmispinatus?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1526481",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524120",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-526",
+      "name_in_source": "Gymnocypris eckloni scoliostomus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=526",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnocypris%20eckloni%20scoliostomus?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-526",
+      "name_in_source": "Gymnocypris eckloni chilienensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=526",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnocypris%20eckloni%20chilienensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-526",
+      "name_in_source": "Gymnocypris przewalskii ganzihonensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=526",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnocypris%20przewalskii%20ganzihonensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis stoliczkae bangongensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=527",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20stoliczkae%20bangongensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis stoliczkae maphamyumensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=527",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20stoliczkae%20maphamyumensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis malacanthus chengi",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=527",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20malacanthus%20chengi?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis younghusbandi wui",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=527",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20younghusbandi%20wui?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis younghusbandi himalayensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=527",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20younghusbandi%20himalayensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-527",
+      "name_in_source": "Schizopygopsis chengi chengi",
+      "rank_in_source": "subspecies",
+      "source": "https://tb.plazi.org/GgServer/dwca/137BFF89FFF9FFD60830E240FFB3FFA3.zip",
+      "source_scope": "Tian et al. 2025 CC0 archive nominotypical treatment; segregated rank source, not a reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20chengi%20chengi?like=false&marine_only=false"
+      }
     }
   ]
 }
