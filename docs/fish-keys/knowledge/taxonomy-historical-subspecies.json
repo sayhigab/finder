@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497–527. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–550. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -167,6 +167,31 @@
       "name": "Gymnocypris firmispinatus",
       "rank": "species",
       "parent_id": 269288
+    },
+    "154177": {
+      "name": "Balitoridae",
+      "rank": "family",
+      "parent_id": 154156
+    },
+    "270585": {
+      "name": "Pseudogastromyzon",
+      "rank": "genus",
+      "parent_id": 154177
+    },
+    "1020106": {
+      "name": "Pseudogastromyzon fasciatus",
+      "rank": "species",
+      "parent_id": 270585
+    },
+    "268517": {
+      "name": "Beaufortia",
+      "rank": "genus",
+      "parent_id": 154177
+    },
+    "1525454": {
+      "name": "Beaufortia kweichowensis",
+      "rank": "species",
+      "parent_id": 268517
     }
   },
   "subspecies_mappings": [
@@ -846,6 +871,100 @@
         "source_id": null,
         "accepted_id": null,
         "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizopygopsis%20chengi%20chengi?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-540",
+      "name_in_source": "Pseudogastromyzon fasciatus fasciatus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=540",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Pseudogastromyzon fasciatus fasciatus",
+        "source_id": 1627518,
+        "source_rank": "Subspecies",
+        "authority": "(Sauvage, 1878)",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1020106,
+        "accepted_name": "Pseudogastromyzon fasciatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudogastromyzon%20fasciatus%20fasciatus?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627518",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020106",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-540",
+      "name_in_source": "Pseudogastromyzon fasciatus jiulongjiangensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=540",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Pseudogastromyzon fasciatus jiulongjiangensis",
+        "source_id": 1594489,
+        "source_rank": "Subspecies",
+        "authority": "Chen, 1980",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1020106,
+        "accepted_name": "Pseudogastromyzon fasciatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudogastromyzon%20fasciatus%20jiulongjiangensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1594489",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020106",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-542",
+      "name_in_source": "Beaufortia kweichowensis gracilicauda",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=542",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Beaufortia kweichowensis gracilicauda",
+        "source_id": 1594485,
+        "source_rank": "Subspecies",
+        "authority": "Chen & Zheng, 1980",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1525454,
+        "accepted_name": "Beaufortia kweichowensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Beaufortia%20kweichowensis%20gracilicauda?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1594485",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525454",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-550",
+      "name_in_source": "Metahomaloptera omeiensis omeiensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=550",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Metahomaloptera%20omeiensis%20omeiensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-550",
+      "name_in_source": "Metahomaloptera omeiensis hangshuiensis",
+      "rank_in_source": "subspecies",
+      "source": "https://treatment.plazi.org/GgServer/dwca/0871FFA08046FFB4042D8C0F576CFFE6.zip",
+      "source_scope": "Historical subspecies explicitly in Yang2007 CC0 archive; digital terminal duplicates omeiensis and is not a valid literal four-part name. No specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Metahomaloptera%20omeiensis%20hangshuiensis?like=false&marine_only=false"
       }
     }
   ]
