@@ -15,7 +15,7 @@
 | schema_version | Versão do esquema, inicialmente 1.0. |
 | taxon, taxon_source | Binômio e referência taxonômica temporal; nome conforme fonte, não declaração de validade atual. |
 | character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomicamente distintas. |
-| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), ratio, scale_rows (fileiras de escamas na convenção de contagem da fonte, inteiros ou incrementos de 0,5) ou categorical. Não converter sem definição. |
+| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), percent_BL (comprimento corporal segundo o protocolo e o estágio explicitados pela fonte larval; não presumir SL), ratio, scale_rows (fileiras de escamas na convenção de contagem da fonte, inteiros ou incrementos de 0,5) ou categorical. Não converter sem definição. |
 | operator | equals (value), interval (min/max inclusivos), gte ou lt (value). |
 | observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime), laboratory_larva (exame de larvas em laboratório). É requisito proposto de observação, não promessa de reconhecimento automático. |
 | scope | Fonte/amostra/estágio/sexo/condições; quando ausentes, não inferir. |
@@ -51,3 +51,5 @@ A unidade scale_rows conserva explicitamente valores fracionários de fileiras t
 O status `authority_combination_variant` representa a correspondência nominal de uma combinação aceita por uma autoridade a outra combinação/grafia aceita por outra autoridade, demonstrada pelo nome original, autoria e respectivos identificadores: por exemplo Altigena lippa em CAS versus Bangana lippus em WoRMS, ambas ligadas a Labeo lippus Fowler1936. `source_id_basis` distingue um ID do nome original de uma busca literal do rótulo moderno. O mapeamento não reidentifica espécimes nem garante equivalência de circunscrição.
 
 Rank subgenérico histórico: `rank: subgenus` distingue o conceito explicitamente descrito no nível de subgênero (por exemplo KEY-521) do gênero homônimo. A resolução nominal supõe correspondência exata do rank, não a promoção a gênero ou outra circunscrição; ausência de registro ou rank divergente permanece pendente e `inference_eligible: false`.
+
+A unidade `percent_BL` preserva proporções larvais publicadas como porcentagem de comprimento corporal (BL). O denominador pode ser comprimento notocordal ou padrão conforme o estágio e protocolo da publicação. Não converter em `percent_SL` ou misturar pré-flexão, flexão e pós-flexão, mesmo que uma fonte use uma faixa combinada. O estágio e a ausência de n por caráter permanecem no registro; fatos de conceitos históricos continuam não elegíveis para inferência.
