@@ -3156,6 +3156,101 @@
       "rank": "order",
       "name": "Squaliformes",
       "parent_id": 368412
+    },
+    "342462": {
+      "rank": "family",
+      "name": "Rhinidae",
+      "parent_id": 1042840
+    },
+    "105772": {
+      "rank": "genus",
+      "name": "Centroscyllium",
+      "parent_id": 267045
+    },
+    "267045": {
+      "rank": "family",
+      "name": "Etmopteridae",
+      "parent_id": 10211
+    },
+    "205496": {
+      "rank": "genus",
+      "name": "Chascanopsetta",
+      "parent_id": 125576
+    },
+    "105774": {
+      "rank": "genus",
+      "name": "Dalatias",
+      "parent_id": 105714
+    },
+    "105714": {
+      "rank": "family",
+      "name": "Dalatiidae",
+      "parent_id": 10211
+    },
+    "105771": {
+      "rank": "genus",
+      "name": "Deania",
+      "parent_id": 105713
+    },
+    "105713": {
+      "rank": "family",
+      "name": "Centrophoridae",
+      "parent_id": 10211
+    },
+    "105775": {
+      "rank": "genus",
+      "name": "Etmopterus",
+      "parent_id": 267045
+    },
+    "269527": {
+      "rank": "genus",
+      "name": "Japonolaeops",
+      "parent_id": 125576
+    },
+    "269544": {
+      "rank": "genus",
+      "name": "Kamoharaia",
+      "parent_id": 125576
+    },
+    "205386": {
+      "rank": "genus",
+      "name": "Neolaeops",
+      "parent_id": 125576
+    },
+    "158823": {
+      "rank": "genus",
+      "name": "Paralichthys",
+      "parent_id": 154168
+    },
+    "154168": {
+      "rank": "family",
+      "name": "Paralichthyidae",
+      "parent_id": 1902565
+    },
+    "204142": {
+      "rank": "genus",
+      "name": "Pseudorhombus",
+      "parent_id": 154168
+    },
+    "271041": {
+      "rank": "genus",
+      "name": "Tarphops",
+      "parent_id": 154168
+    },
+    "271058": {
+      "rank": "genus",
+      "name": "Tephrinectes",
+      "parent_id": 154168
+    },
+    "105782": {
+      "rank": "genus",
+      "name": "Squalus",
+      "parent_id": 105716
+    },
+    "105716": {
+      "rank": "family",
+      "name": "Squalidae",
+      "parent_id": 10211
     }
   },
   "rank_mappings": [
@@ -3844,8 +3939,25 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Rhinidae",
+      "reports": [
+        "KEY-698"
+      ],
+      "source_aphia_id": 342462,
+      "source_authority": "Müller & Henle, 1841",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 342462,
+      "accepted_name": "Rhinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/342462",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Rhinobatidae",
       "reports": [
+        "KEY-698",
         "KEY-882"
       ],
       "source_aphia_id": 105712,
@@ -5174,6 +5286,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Centroscyllium",
+      "reports": [
+        "KEY-689"
+      ],
+      "source_aphia_id": 105772,
+      "source_authority": "Müller & Henle, 1841",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105772,
+      "accepted_name": "Centroscyllium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105772",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Chaetodermis",
       "reports": [
         "KEY-412"
@@ -5186,6 +5314,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodermis&scientificnames%5B%5D=Chelonodon&scientificnames%5B%5D=Chlorophthalmus&scientificnames%5B%5D=Chromis&scientificnames%5B%5D=Conocara&scientificnames%5B%5D=Crossorhombus&scientificnames%5B%5D=Ctenochaetus&scientificnames%5B%5D=Cyclothone&scientificnames%5B%5D=Diaphus&scientificnames%5B%5D=Dibranchus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268705",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Chascanopsetta",
+      "reports": [
+        "KEY-709"
+      ],
+      "source_aphia_id": 205496,
+      "source_authority": "Alcock, 1894",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205496,
+      "accepted_name": "Chascanopsetta",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205496",
       "inference_eligible": false
     },
     {
@@ -5639,6 +5783,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Dalatias",
+      "reports": [
+        "KEY-689"
+      ],
+      "source_aphia_id": 105774,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105774,
+      "accepted_name": "Dalatias",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105774",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Danio",
       "reports": [
         "KEY-603"
@@ -5651,6 +5811,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Anabarilius&scientificnames%5B%5D=Aspidoparia&scientificnames%5B%5D=Ateleopus&scientificnames%5B%5D=Barilius&scientificnames%5B%5D=Candidia&scientificnames%5B%5D=Danio&scientificnames%5B%5D=Hemiculterella&scientificnames%5B%5D=Ijimaia&scientificnames%5B%5D=Leuciscus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268949",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Deania",
+      "reports": [
+        "KEY-689"
+      ],
+      "source_aphia_id": 105771,
+      "source_authority": "Jordan & Snyder, 1902",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105771,
+      "accepted_name": "Deania",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105771",
       "inference_eligible": false
     },
     {
@@ -5908,6 +6084,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Balitora&scientificnames%5B%5D=Balitoropsis&scientificnames%5B%5D=Etelis&scientificnames%5B%5D=Paracaesio&scientificnames%5B%5D=Sinohomaloptera&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159788",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Etmopterus",
+      "reports": [
+        "KEY-689"
+      ],
+      "source_aphia_id": 105775,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105775,
+      "accepted_name": "Etmopterus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105775",
       "inference_eligible": false
     },
     {
@@ -6763,6 +6955,38 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Japonolaeops",
+      "reports": [
+        "KEY-709"
+      ],
+      "source_aphia_id": 269527,
+      "source_authority": "Amaoka, 1969",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269527,
+      "accepted_name": "Japonolaeops",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269527",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Kamoharaia",
+      "reports": [
+        "KEY-709"
+      ],
+      "source_aphia_id": 269544,
+      "source_authority": "Kuronuma, 1940",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269544,
+      "accepted_name": "Kamoharaia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269544",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Kryptopterus",
       "reports": [
         "KEY-664"
@@ -7611,6 +7835,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Neolaeops",
+      "reports": [
+        "KEY-709"
+      ],
+      "source_aphia_id": 205386,
+      "source_authority": "Amaoka, 1969",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205386,
+      "accepted_name": "Neolaeops",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205386",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Neonesthes",
       "reports": [
         "KEY-930"
@@ -8151,6 +8391,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parabramis&scientificnames%5B%5D=Paralaubuca&scientificnames%5B%5D=Phoxinus&scientificnames%5B%5D=Pseudaspius&scientificnames%5B%5D=Rasbora&scientificnames%5B%5D=Xenocypris&scientificnames%5B%5D=Zacco&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270222",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Paralichthys",
+      "reports": [
+        "KEY-707"
+      ],
+      "source_aphia_id": 158823,
+      "source_authority": "Girard, 1858",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158823,
+      "accepted_name": "Paralichthys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158823",
       "inference_eligible": false
     },
     {
@@ -8876,6 +9132,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Pseudorhombus",
+      "reports": [
+        "KEY-707"
+      ],
+      "source_aphia_id": 204142,
+      "source_authority": "Bleeker, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204142,
+      "accepted_name": "Pseudorhombus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204142",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Pseudotrypauchen",
       "reports": [
         "KEY-355"
@@ -9407,6 +9679,23 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Squalus",
+      "reports": [
+        "KEY-689"
+      ],
+      "source_aphia_id": 105782,
+      "source_authority": "Linnaeus, 1758",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105782,
+      "accepted_name": "Squalus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Squalus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105782",
+      "inference_eligible": false,
+      "disambiguation": "Jordan & Fowler1903 pp629–630 explicitly identify Squalus Linnaeus 1758, shark genus; Aphia1777346 Bonaparte1837 is freshwater misspelling Squalius, not the source name. Nominal mapping only, no transfer of historical diagnosis."
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Stanulus",
       "reports": [
         "KEY-330"
@@ -9611,6 +9900,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synclidopus&scientificnames%5B%5D=Takifugu&scientificnames%5B%5D=Talismania&scientificnames%5B%5D=Tetrosomus&scientificnames%5B%5D=Torquigener&scientificnames%5B%5D=Tosarhombus&scientificnames%5B%5D=Triplophos&scientificnames%5B%5D=Vinciguerria&scientificnames%5B%5D=Woodsia&scientificnames%5B%5D=Xenodermichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125883",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Tarphops",
+      "reports": [
+        "KEY-707"
+      ],
+      "source_aphia_id": 271041,
+      "source_authority": "Jordan & Thompson, 1914",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 271041,
+      "accepted_name": "Tarphops",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271041",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Tephrinectes",
+      "reports": [
+        "KEY-707"
+      ],
+      "source_aphia_id": 271058,
+      "source_authority": "Günther, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 271058,
+      "accepted_name": "Tephrinectes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271058",
       "inference_eligible": false
     },
     {
@@ -10142,6 +10463,22 @@
       "inference_eligible": false
     },
     {
+      "source_rank": "order",
+      "name_in_source": "Torpediniformes",
+      "reports": [
+        "KEY-697"
+      ],
+      "source_aphia_id": 10215,
+      "source_authority": null,
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10215,
+      "accepted_name": "Torpediniformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10215",
+      "inference_eligible": false
+    },
+    {
       "source_rank": "subfamily",
       "name_in_source": "Amblyopinae",
       "reports": [
@@ -10347,7 +10684,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10357,7 +10694,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10367,7 +10704,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -10377,7 +10714,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "tribe",
@@ -10387,7 +10724,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     }
   ]
 }
