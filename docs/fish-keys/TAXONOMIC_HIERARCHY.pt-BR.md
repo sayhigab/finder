@@ -12,6 +12,10 @@ A [fila de correspondências pendentes](knowledge/taxonomy-pending.json) é uma 
 
 Uma leitura integral da versão publicada também pode revelar uma remissão sem destino, uma terminação composta ou grafia divergente. Esses casos são preservados no relatório, sem inventar o ramo faltante ou fundir nomes; podem sustentar perfis contextuais independentes, não uma árvore executável. Uma sinonímia ou mudança de combinação entre autoridades não autoriza transferir um caráter para um descendente, nem um nome histórico para material novo.
 
+### 1.2. Subfamílias atuais dos ciprinídeos
+
+O [crosswalk independente de gêneros CAS](knowledge/taxonomy-cas-genus-ranks.json) documenta nomes aceitos e identificadores de gênero (genid), subfamília, família, subordem, ordem e classe conforme o Catalog of Fishes. A classificação histórica Barbinae nas chaves chinesas de 2000 abrange gêneros hoje distribuídos entre subfamílias distintas; o vínculo nomenclatural atual não permite transferir o diagnóstico histórico à circunscrição moderna. Os nomes e ranks de pais são registrados como a autoridade os declara, sem inventar identificadores quando não disponíveis. WoRMS continua uma cadeia separada. Todas as relações são documentais, sem inferência de caráter.
+
 ## 2. Inferência do nível mais específico
 
 1. O componente visual localiza o indivíduo, classifica ou estima caracteres observáveis com incerteza; qualidade e visibilidade são entradas. A ausência de observação NÃO significa ausência da estrutura.
