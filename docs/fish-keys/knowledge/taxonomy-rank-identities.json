@@ -2876,6 +2876,36 @@
       "rank": "genus",
       "name": "Trachinocephalus",
       "parent_id": 125449
+    },
+    "125447": {
+      "rank": "family",
+      "name": "Paralepididae",
+      "parent_id": 1848722
+    },
+    "125448": {
+      "rank": "family",
+      "name": "Scopelarchidae",
+      "parent_id": 1848722
+    },
+    "125681": {
+      "rank": "genus",
+      "name": "Benthalbella",
+      "parent_id": 125448
+    },
+    "158870": {
+      "rank": "genus",
+      "name": "Lestidium",
+      "parent_id": 125447
+    },
+    "158872": {
+      "rank": "genus",
+      "name": "Lestrolepis",
+      "parent_id": 125447
+    },
+    "125683": {
+      "rank": "genus",
+      "name": "Scopelarchus",
+      "parent_id": 125448
     }
   },
   "rank_mappings": [
@@ -3097,6 +3127,7 @@
       "source_rank": "family",
       "name_in_source": "Evermannellidae",
       "reports": [
+        "KEY-593",
         "KEY-938"
       ],
       "source_aphia_id": 125443,
@@ -3400,6 +3431,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Paralepididae",
+      "reports": [
+        "KEY-593"
+      ],
+      "source_aphia_id": 125447,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125447,
+      "accepted_name": "Paralepididae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125447",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Parascylliidae",
       "reports": [
         "KEY-424"
@@ -3575,6 +3622,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Percidae&scientificnames%5B%5D=Percopsidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Sciaenidae&scientificnames%5B%5D=Melanostigma&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125558",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Scopelarchidae",
+      "reports": [
+        "KEY-593"
+      ],
+      "source_aphia_id": 125448,
+      "source_authority": "Alcock, 1896",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125448,
+      "accepted_name": "Scopelarchidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125448",
       "inference_eligible": false
     },
     {
@@ -4312,6 +4375,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Belonesox&scientificnames%5B%5D=Benthosema&scientificnames%5B%5D=Bonapartia&scientificnames%5B%5D=Bothus&scientificnames%5B%5D=Brachaluteres&scientificnames%5B%5D=Brachirus&scientificnames%5B%5D=Brachyrhaphis&scientificnames%5B%5D=Cantherhines&scientificnames%5B%5D=Canthigaster&scientificnames%5B%5D=Centropyge&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268525",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Benthalbella",
+      "reports": [
+        "KEY-594"
+      ],
+      "source_aphia_id": 125681,
+      "source_authority": "Zugmayer, 1911",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125681,
+      "accepted_name": "Benthalbella",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125681",
       "inference_eligible": false
     },
     {
@@ -6383,6 +6462,38 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Lestidium",
+      "reports": [
+        "KEY-598"
+      ],
+      "source_aphia_id": 158870,
+      "source_authority": "Gilbert, 1905",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158870,
+      "accepted_name": "Lestidium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158870",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Lestrolepis",
+      "reports": [
+        "KEY-598"
+      ],
+      "source_aphia_id": 158872,
+      "source_authority": "Harry, 1953",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158872,
+      "accepted_name": "Lestrolepis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158872",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Limia",
       "reports": [
         "KEY-970"
@@ -8386,6 +8497,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Scopelarchus",
+      "reports": [
+        "KEY-594"
+      ],
+      "source_aphia_id": 125683,
+      "source_authority": "Alcock, 1896",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125683,
+      "accepted_name": "Scopelarchus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125683",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Scopelengys",
       "reports": [
         "KEY-580"
@@ -9407,7 +9534,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -9417,7 +9544,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralepididae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Scopelarchidae&scientificnames%5B%5D=Benthalbella&scientificnames%5B%5D=Lestidium&scientificnames%5B%5D=Lestrolepis&scientificnames%5B%5D=Scopelarchus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -9427,7 +9554,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -9437,7 +9564,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -9447,7 +9574,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }
