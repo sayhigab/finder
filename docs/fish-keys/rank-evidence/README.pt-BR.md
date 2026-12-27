@@ -75,3 +75,5 @@ Total acumulado 1459 fatos em 176 rótulos de ranks superiores distintos, 39 arq
 ## Identidade taxonômica supraespecífica
 
 [Crosswalk WoRMS](../knowledge/taxonomy-rank-identities.json): 172 rótulos de origem mapeados, 4 pendências, 275 nós ancestrais verificados. Brotulinae → Brotulidae família não é mapeamento de mesma categoria; Lepophidiini, Ophidiini e Dysomminae histórico não têm correspondência exata inequívoca recuperada. Xenocongridae → Chlopsidae é equivalência nominal de família. Não substituir conceitos históricos nem propagar atributos a descendentes. [Hierarquia e abstenção](../TAXONOMIC_HIERARCHY.pt-BR.md).
+
+- [KEY-1078 Scaridae histórica](KEY-1078-FAMILY.jsonl): 7 fatos de merística compilada de rank familiar (NOAA Richards 1984 T16), sem transferência para espécies, nem para Labridae/Scarinae atual. [Relatório](../reports/KEY-1078.pt-BR.md); consulta de correspondência exata de mesmo rank pendente no [ledger](../knowledge/taxonomy-rank-identities.json).
