@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-26",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (1842 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (1864 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -14575,6 +14575,201 @@
       "rank": "species",
       "name": "Gordiichthys irretitus",
       "parent_id": 158618
+    },
+    "1915902": {
+      "rank": "order",
+      "name": "Labriformes",
+      "parent_id": 293496
+    },
+    "125541": {
+      "rank": "family",
+      "name": "Labridae",
+      "parent_id": 1915902
+    },
+    "151787": {
+      "rank": "subfamily",
+      "name": "Scarinae",
+      "parent_id": 125541
+    },
+    "1844755": {
+      "rank": "tribe",
+      "name": "Scarini",
+      "parent_id": 151787
+    },
+    "159299": {
+      "rank": "genus",
+      "name": "Scarus",
+      "parent_id": 1844755
+    },
+    "159300": {
+      "rank": "species",
+      "name": "Scarus coeruleus",
+      "parent_id": 159299
+    },
+    "1843798": {
+      "rank": "subfamily",
+      "name": "Julidinae",
+      "parent_id": 125541
+    },
+    "158813": {
+      "rank": "genus",
+      "name": "Halichoeres",
+      "parent_id": 1843798
+    },
+    "275793": {
+      "rank": "species",
+      "name": "Halichoeres radiatus",
+      "parent_id": 158813
+    },
+    "1844756": {
+      "rank": "tribe",
+      "name": "Sparisomatini",
+      "parent_id": 151787
+    },
+    "159297": {
+      "rank": "genus",
+      "name": "Nicholsina",
+      "parent_id": 1844756
+    },
+    "159298": {
+      "rank": "species",
+      "name": "Nicholsina usta",
+      "parent_id": 159297
+    },
+    "1841861": {
+      "rank": "subfamily",
+      "name": "Hypsigenyinae",
+      "parent_id": 125541
+    },
+    "1843779": {
+      "rank": "tribe",
+      "name": "Lachnolaimini*",
+      "parent_id": 1841861
+    },
+    "158821": {
+      "rank": "genus",
+      "name": "Lachnolaimus",
+      "parent_id": 1843779
+    },
+    "158822": {
+      "rank": "species",
+      "name": "Lachnolaimus maximus",
+      "parent_id": 158821
+    },
+    "276052": {
+      "rank": "species",
+      "name": "Scarus iseri",
+      "parent_id": 159299
+    },
+    "126051": {
+      "rank": "genus",
+      "name": "Sparisoma",
+      "parent_id": 1844756
+    },
+    "273771": {
+      "rank": "species",
+      "name": "Sparisoma atomarium",
+      "parent_id": 126051
+    },
+    "276042": {
+      "rank": "species",
+      "name": "Scarus coelestinus",
+      "parent_id": 159299
+    },
+    "273772": {
+      "rank": "species",
+      "name": "Sparisoma aurofrenatum",
+      "parent_id": 126051
+    },
+    "273774": {
+      "rank": "species",
+      "name": "Sparisoma chrysopterum",
+      "parent_id": 126051
+    },
+    "159301": {
+      "rank": "species",
+      "name": "Sparisoma rubripinne",
+      "parent_id": 126051
+    },
+    "1843780": {
+      "rank": "tribe",
+      "name": "Clepticini",
+      "parent_id": 1841861
+    },
+    "203883": {
+      "rank": "genus",
+      "name": "Decodon",
+      "parent_id": 1843780
+    },
+    "276747": {
+      "rank": "species",
+      "name": "Decodon puellaris",
+      "parent_id": 203883
+    },
+    "273777": {
+      "rank": "species",
+      "name": "Sparisoma radians",
+      "parent_id": 126051
+    },
+    "158815": {
+      "rank": "species",
+      "name": "Halichoeres bivittatus",
+      "parent_id": 158813
+    },
+    "158814": {
+      "rank": "species",
+      "name": "Halichoeres bathyphilus",
+      "parent_id": 158813
+    },
+    "275772": {
+      "rank": "species",
+      "name": "Halichoeres maculipinna",
+      "parent_id": 158813
+    },
+    "273780": {
+      "rank": "species",
+      "name": "Sparisoma viride",
+      "parent_id": 126051
+    },
+    "275790": {
+      "rank": "species",
+      "name": "Halichoeres poeyi",
+      "parent_id": 158813
+    },
+    "1843756": {
+      "rank": "subfamily",
+      "name": "Pseudolabrinae",
+      "parent_id": 125541
+    },
+    "269019": {
+      "rank": "genus",
+      "name": "Doratonotus",
+      "parent_id": 1843756
+    },
+    "280576": {
+      "rank": "species",
+      "name": "Doratonotus megalepis",
+      "parent_id": 269019
+    },
+    "158816": {
+      "rank": "species",
+      "name": "Halichoeres caudalis",
+      "parent_id": 158813
+    },
+    "275764": {
+      "rank": "species",
+      "name": "Halichoeres garnoti",
+      "parent_id": 158813
+    },
+    "275788": {
+      "rank": "species",
+      "name": "Halichoeres pictus",
+      "parent_id": 158813
+    },
+    "275760": {
+      "rank": "species",
+      "name": "Halichoeres cyanocephalus",
+      "parent_id": 158813
     }
   },
   "species_mappings": [
@@ -35144,6 +35339,270 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275479",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogonichthys+alutus&scientificnames%5B%5D=Bascanichthys+bascanium&scientificnames%5B%5D=Bathystoma+rimator&scientificnames%5B%5D=Bathystoma+striatum&scientificnames%5B%5D=Callechelys+bilinearis&scientificnames%5B%5D=Callechelys+guineensis&scientificnames%5B%5D=Etrumeus+teres&scientificnames%5B%5D=Gordiichthys+ergodes&scientificnames%5B%5D=Gordiichthys+irretitus&scientificnames%5B%5D=Gordiichthys+leibyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Scarus coeruleus",
+      "aphia_id_in_source": 159300,
+      "accepted_name": "Scarus coeruleus",
+      "accepted_aphia_id": 159300,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159300",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Halichoeres+radiatus&scientificnames%5B%5D=Lachnolaimus+maximus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nicholsina+usta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Scarus+coelestinus&scientificnames%5B%5D=Scarus+coeruleus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres radiatus",
+      "aphia_id_in_source": 275793,
+      "accepted_name": "Halichoeres radiatus",
+      "accepted_aphia_id": 275793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Halichoeres+radiatus&scientificnames%5B%5D=Lachnolaimus+maximus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nicholsina+usta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Scarus+coelestinus&scientificnames%5B%5D=Scarus+coeruleus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Nicholsina usta",
+      "aphia_id_in_source": 159298,
+      "accepted_name": "Nicholsina usta",
+      "accepted_aphia_id": 159298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Halichoeres+radiatus&scientificnames%5B%5D=Lachnolaimus+maximus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nicholsina+usta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Scarus+coelestinus&scientificnames%5B%5D=Scarus+coeruleus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Lachnolaimus maximus",
+      "aphia_id_in_source": 158822,
+      "accepted_name": "Lachnolaimus maximus",
+      "accepted_aphia_id": 158822,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158822",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Halichoeres+radiatus&scientificnames%5B%5D=Lachnolaimus+maximus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nicholsina+usta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Scarus+coelestinus&scientificnames%5B%5D=Scarus+coeruleus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Scarus iseri",
+      "aphia_id_in_source": 276052,
+      "accepted_name": "Scarus iseri",
+      "accepted_aphia_id": 276052,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276052",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma atomarium",
+      "aphia_id_in_source": 273771,
+      "accepted_name": "Sparisoma atomarium",
+      "accepted_aphia_id": 273771,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273771",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Scarus coelestinus",
+      "aphia_id_in_source": 276042,
+      "accepted_name": "Scarus coelestinus",
+      "accepted_aphia_id": 276042,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276042",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Halichoeres+radiatus&scientificnames%5B%5D=Lachnolaimus+maximus&scientificnames%5B%5D=Lutjanus+aya&scientificnames%5B%5D=Menticirrhus+gracilis&scientificnames%5B%5D=Nicholsina+usta&scientificnames%5B%5D=Parexocoetus+mesogaster&scientificnames%5B%5D=Remoropsis+brachypterus&scientificnames%5B%5D=Remoropsis+pallidus&scientificnames%5B%5D=Scarus+coelestinus&scientificnames%5B%5D=Scarus+coeruleus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma aurofrenatum",
+      "aphia_id_in_source": 273772,
+      "accepted_name": "Sparisoma aurofrenatum",
+      "accepted_aphia_id": 273772,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273772",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma chrysopterum",
+      "aphia_id_in_source": 273774,
+      "accepted_name": "Sparisoma chrysopterum",
+      "accepted_aphia_id": 273774,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273774",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma rubripinne",
+      "aphia_id_in_source": 159301,
+      "accepted_name": "Sparisoma rubripinne",
+      "accepted_aphia_id": 159301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Decodon puellaris",
+      "aphia_id_in_source": 276747,
+      "accepted_name": "Decodon puellaris",
+      "accepted_aphia_id": 276747,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276747",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma radians",
+      "aphia_id_in_source": 273777,
+      "accepted_name": "Sparisoma radians",
+      "accepted_aphia_id": 273777,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273777",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres bivittatus",
+      "aphia_id_in_source": 158815,
+      "accepted_name": "Halichoeres bivittatus",
+      "accepted_aphia_id": 158815,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158815",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres bathyphilus",
+      "aphia_id_in_source": 158814,
+      "accepted_name": "Halichoeres bathyphilus",
+      "accepted_aphia_id": 158814,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158814",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres maculipinna",
+      "aphia_id_in_source": 275772,
+      "accepted_name": "Halichoeres maculipinna",
+      "accepted_aphia_id": 275772,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275772",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1078",
+      "name_in_source": "Sparisoma viride",
+      "aphia_id_in_source": 273780,
+      "accepted_name": "Sparisoma viride",
+      "accepted_aphia_id": 273780,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273780",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scarus+guacamaia&scientificnames%5B%5D=Scarus+iseri&scientificnames%5B%5D=Scarus+taeniopterus&scientificnames%5B%5D=Scarus+vetula&scientificnames%5B%5D=Sparisoma+atomarium&scientificnames%5B%5D=Sparisoma+aurofrenatum&scientificnames%5B%5D=Sparisoma+chrysopterum&scientificnames%5B%5D=Sparisoma+radians&scientificnames%5B%5D=Sparisoma+rubripinne&scientificnames%5B%5D=Sparisoma+viride&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres poeyi",
+      "aphia_id_in_source": 275790,
+      "accepted_name": "Halichoeres poeyi",
+      "accepted_aphia_id": 275790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Doratonotus megalepis",
+      "aphia_id_in_source": 280576,
+      "accepted_name": "Doratonotus megalepis",
+      "accepted_aphia_id": 280576,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres caudalis",
+      "aphia_id_in_source": 158816,
+      "accepted_name": "Halichoeres caudalis",
+      "accepted_aphia_id": 158816,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158816",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres garnoti",
+      "aphia_id_in_source": 275764,
+      "accepted_name": "Halichoeres garnoti",
+      "accepted_aphia_id": 275764,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275764",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres pictus",
+      "aphia_id_in_source": 275788,
+      "accepted_name": "Halichoeres pictus",
+      "accepted_aphia_id": 275788,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275788",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-1076",
+      "name_in_source": "Halichoeres cyanocephalus",
+      "aphia_id_in_source": 275760,
+      "accepted_name": "Halichoeres cyanocephalus",
+      "accepted_aphia_id": 275760,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275760",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decodon+puellaris&scientificnames%5B%5D=Doratonotus+megalepis&scientificnames%5B%5D=Halichoeres+bathyphilus&scientificnames%5B%5D=Halichoeres+bivittatus&scientificnames%5B%5D=Halichoeres+caudalis&scientificnames%5B%5D=Halichoeres+cyanocephalus&scientificnames%5B%5D=Halichoeres+garnoti&scientificnames%5B%5D=Halichoeres+maculipinna&scientificnames%5B%5D=Halichoeres+pictus&scientificnames%5B%5D=Halichoeres+poeyi&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
