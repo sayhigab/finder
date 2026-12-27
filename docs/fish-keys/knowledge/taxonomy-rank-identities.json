@@ -2231,6 +2231,176 @@
       "rank": "genus",
       "name": "Xenisthmus",
       "parent_id": 151424
+    },
+    "105700": {
+      "rank": "family",
+      "name": "Alopiidae",
+      "parent_id": 10209
+    },
+    "10209": {
+      "rank": "order",
+      "name": "Lamniformes",
+      "parent_id": 368410
+    },
+    "368410": {
+      "rank": "superorder",
+      "name": "Galeomorphi",
+      "parent_id": 368408
+    },
+    "368408": {
+      "rank": "infraclass",
+      "name": "Selachii",
+      "parent_id": 368407
+    },
+    "105701": {
+      "rank": "family",
+      "name": "Cetorhinidae",
+      "parent_id": 10209
+    },
+    "105705": {
+      "rank": "family",
+      "name": "Ginglymostomatidae",
+      "parent_id": 10208
+    },
+    "10208": {
+      "rank": "order",
+      "name": "Orectolobiformes",
+      "parent_id": 368410
+    },
+    "148831": {
+      "rank": "family",
+      "name": "Hemiscylliidae",
+      "parent_id": 10208
+    },
+    "105702": {
+      "rank": "family",
+      "name": "Lamnidae",
+      "parent_id": 10209
+    },
+    "267044": {
+      "rank": "family",
+      "name": "Megachasmidae",
+      "parent_id": 10209
+    },
+    "105703": {
+      "rank": "family",
+      "name": "Mitsukurinidae",
+      "parent_id": 10209
+    },
+    "105704": {
+      "rank": "family",
+      "name": "Odontaspididae",
+      "parent_id": 10209
+    },
+    "148806": {
+      "rank": "family",
+      "name": "Orectolobidae",
+      "parent_id": 10208
+    },
+    "148833": {
+      "rank": "family",
+      "name": "Parascylliidae",
+      "parent_id": 10208
+    },
+    "148835": {
+      "rank": "family",
+      "name": "Pseudocarchariidae",
+      "parent_id": 10209
+    },
+    "105706": {
+      "rank": "family",
+      "name": "Rhincodontidae",
+      "parent_id": 10208
+    },
+    "148807": {
+      "rank": "family",
+      "name": "Brachaeluridae",
+      "parent_id": 10208
+    },
+    "268571": {
+      "rank": "genus",
+      "name": "Brachaelurus",
+      "parent_id": 148807
+    },
+    "105746": {
+      "rank": "genus",
+      "name": "Carcharias",
+      "parent_id": 105704
+    },
+    "105742": {
+      "rank": "genus",
+      "name": "Carcharodon",
+      "parent_id": 105702
+    },
+    "204917": {
+      "rank": "genus",
+      "name": "Chiloscyllium",
+      "parent_id": 148831
+    },
+    "268776": {
+      "rank": "genus",
+      "name": "Cirrhoscyllium",
+      "parent_id": 148833
+    },
+    "296603": {
+      "rank": "genus",
+      "name": "Eucrossorhinus",
+      "parent_id": 148806
+    },
+    "105748": {
+      "rank": "genus",
+      "name": "Ginglymostoma",
+      "parent_id": 105705
+    },
+    "269363": {
+      "rank": "genus",
+      "name": "Hemiscyllium",
+      "parent_id": 148831
+    },
+    "105743": {
+      "rank": "genus",
+      "name": "Isurus",
+      "parent_id": 105702
+    },
+    "105744": {
+      "rank": "genus",
+      "name": "Lamna",
+      "parent_id": 105702
+    },
+    "204604": {
+      "rank": "genus",
+      "name": "Nebrius",
+      "parent_id": 105705
+    },
+    "105747": {
+      "rank": "genus",
+      "name": "Odontaspis",
+      "parent_id": 105704
+    },
+    "270115": {
+      "rank": "genus",
+      "name": "Orectolobus",
+      "parent_id": 148806
+    },
+    "270257": {
+      "rank": "genus",
+      "name": "Parascyllium",
+      "parent_id": 148833
+    },
+    "126113": {
+      "rank": "genus",
+      "name": "Symphurus",
+      "parent_id": 154689
+    },
+    "154689": {
+      "rank": "subfamily",
+      "name": "Symphurinae",
+      "parent_id": 125578
+    },
+    "125578": {
+      "rank": "family",
+      "name": "Cynoglossidae",
+      "parent_id": 1915378
     }
   },
   "rank_mappings": [
@@ -2249,6 +2419,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125424",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Alopiidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 105700,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105700,
+      "accepted_name": "Alopiidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105700",
       "inference_eligible": false
     },
     {
@@ -2317,6 +2503,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151288",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Cetorhinidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 105701,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105701,
+      "accepted_name": "Cetorhinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105701",
       "inference_eligible": false
     },
     {
@@ -2402,6 +2604,38 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Ginglymostomatidae",
+      "reports": [
+        "KEY-424"
+      ],
+      "source_aphia_id": 105705,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105705,
+      "accepted_name": "Ginglymostomatidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105705",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Hemiscylliidae",
+      "reports": [
+        "KEY-424"
+      ],
+      "source_aphia_id": 148831,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 148831,
+      "accepted_name": "Hemiscylliidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148831",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Hiodontidae",
       "reports": [
         "KEY-332",
@@ -2435,6 +2669,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Lamnidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 105702,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105702,
+      "accepted_name": "Lamnidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105702",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Lepisosteidae",
       "reports": [
         "KEY-333"
@@ -2447,6 +2697,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154640",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Megachasmidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 267044,
+      "source_authority": "Taylor, Compagno & Struhsaker, 1983",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267044,
+      "accepted_name": "Megachasmidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267044",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Mitsukurinidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 105703,
+      "source_authority": "Jordan, 1898",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105703,
+      "accepted_name": "Mitsukurinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105703",
       "inference_eligible": false
     },
     {
@@ -2495,6 +2777,54 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaeridae&scientificnames%5B%5D=Notosudidae&scientificnames%5B%5D=Rhinochimaeridae&scientificnames%5B%5D=Abudefduf&scientificnames%5B%5D=Acanthurus&scientificnames%5B%5D=Aesopia&scientificnames%5B%5D=Alepocephalus&scientificnames%5B%5D=Aluterus&scientificnames%5B%5D=Amanses&scientificnames%5B%5D=Amblyrhynchotes&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125445",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Odontaspididae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 105704,
+      "source_authority": "Müller & Henle, 1839",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105704,
+      "accepted_name": "Odontaspididae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105704",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Orectolobidae",
+      "reports": [
+        "KEY-424"
+      ],
+      "source_aphia_id": 148806,
+      "source_authority": "Gill, 1896",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 148806,
+      "accepted_name": "Orectolobidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148806",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Parascylliidae",
+      "reports": [
+        "KEY-424"
+      ],
+      "source_aphia_id": 148833,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 148833,
+      "accepted_name": "Parascylliidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148833",
       "inference_eligible": false
     },
     {
@@ -2549,6 +2879,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Pseudocarchariidae",
+      "reports": [
+        "KEY-418"
+      ],
+      "source_aphia_id": 148835,
+      "source_authority": "Taylor, Compagno & Struhsaker, 1983",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 148835,
+      "accepted_name": "Pseudocarchariidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148835",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Rajidae",
       "reports": [
         "KEY-882"
@@ -2561,6 +2907,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105711",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Rhincodontidae",
+      "reports": [
+        "KEY-424"
+      ],
+      "source_aphia_id": 105706,
+      "source_authority": "Müller & Henle, 1841",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105706,
+      "accepted_name": "Rhincodontidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105706",
       "inference_eligible": false
     },
     {
@@ -3351,6 +3713,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Brachaelurus",
+      "reports": [
+        "KEY-428"
+      ],
+      "source_aphia_id": 268571,
+      "source_authority": "Ogilby, 1907",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268571,
+      "accepted_name": "Brachaelurus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268571",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Brachaluteres",
       "reports": [
         "KEY-412"
@@ -3511,6 +3889,38 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Carcharias",
+      "reports": [
+        "KEY-419"
+      ],
+      "source_aphia_id": 105746,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105746,
+      "accepted_name": "Carcharias",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105746",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Carcharodon",
+      "reports": [
+        "KEY-421"
+      ],
+      "source_aphia_id": 105742,
+      "source_authority": "Smith, 1838",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105742,
+      "accepted_name": "Carcharodon",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105742",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Cathorops",
       "reports": [
         "KEY-917"
@@ -3607,6 +4017,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Chiloscyllium",
+      "reports": [
+        "KEY-430"
+      ],
+      "source_aphia_id": 204917,
+      "source_authority": "Müller & Henle, 1837",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204917,
+      "accepted_name": "Chiloscyllium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204917",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Chirostomias",
       "reports": [
         "KEY-932"
@@ -3684,6 +4110,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Boleophthalmus&scientificnames%5B%5D=Callogobius&scientificnames%5B%5D=Cheilio&scientificnames%5B%5D=Cirrhilabrus&scientificnames%5B%5D=Coris&scientificnames%5B%5D=Cristatogobius&scientificnames%5B%5D=Cryptocentrus&scientificnames%5B%5D=Eugnathogobius&scientificnames%5B%5D=Eviota&scientificnames%5B%5D=Glossogobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204972",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Cirrhoscyllium",
+      "reports": [
+        "KEY-425"
+      ],
+      "source_aphia_id": 268776,
+      "source_authority": "Smith & Radcliffe, 1913",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268776,
+      "accepted_name": "Cirrhoscyllium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268776",
       "inference_eligible": false
     },
     {
@@ -4073,6 +4515,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Eucrossorhinus",
+      "reports": [
+        "KEY-429"
+      ],
+      "source_aphia_id": 296603,
+      "source_authority": "Regan, 1908",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 296603,
+      "accepted_name": "Eucrossorhinus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/296603",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Eugnathogobius",
       "reports": [
         "KEY-357"
@@ -4181,6 +4639,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diplophos&scientificnames%5B%5D=Dormitator&scientificnames%5B%5D=Einara&scientificnames%5B%5D=Eleotris&scientificnames%5B%5D=Engyprosopon&scientificnames%5B%5D=Facciolella&scientificnames%5B%5D=Gambusia&scientificnames%5B%5D=Gonostoma&scientificnames%5B%5D=Grammatobothus&scientificnames%5B%5D=Halieutichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159323",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Ginglymostoma",
+      "reports": [
+        "KEY-432"
+      ],
+      "source_aphia_id": 105748,
+      "source_authority": "Müller & Henle, 1837",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105748,
+      "accepted_name": "Ginglymostoma",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105748",
       "inference_eligible": false
     },
     {
@@ -4426,6 +4900,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Hemiscyllium",
+      "reports": [
+        "KEY-430"
+      ],
+      "source_aphia_id": 269363,
+      "source_authority": "Müller & Henle, 1838",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269363,
+      "accepted_name": "Hemiscyllium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269363",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Heterandria",
       "reports": [
         "KEY-970"
@@ -4486,6 +4976,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammatostomias&scientificnames%5B%5D=Heterophotus&scientificnames%5B%5D=Leptostomias&scientificnames%5B%5D=Malacosteus&scientificnames%5B%5D=Maurolicus&scientificnames%5B%5D=Melanostomias&scientificnames%5B%5D=Neonesthes&scientificnames%5B%5D=Pachystomias&scientificnames%5B%5D=Photonectes&scientificnames%5B%5D=Photostomias&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158732",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Heteroscyllium",
+      "reports": [
+        "KEY-428"
+      ],
+      "source_aphia_id": 269399,
+      "source_authority": "Regan, 1908",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268571,
+      "accepted_name": "Brachaelurus",
+      "nomenclatural_status": "unaccepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268571",
       "inference_eligible": false
     },
     {
@@ -4602,6 +5108,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Isurus",
+      "reports": [
+        "KEY-421"
+      ],
+      "source_aphia_id": 105743,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105743,
+      "accepted_name": "Isurus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105743",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Lactoria",
       "reports": [
         "KEY-413"
@@ -4662,6 +5184,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entomacrodus&scientificnames%5B%5D=Exallias&scientificnames%5B%5D=Glyptoparus&scientificnames%5B%5D=Haptogenys&scientificnames%5B%5D=Helcogramma&scientificnames%5B%5D=Heteroclinus&scientificnames%5B%5D=Istiblennius&scientificnames%5B%5D=Laiphognathus&scientificnames%5B%5D=Lepidoblennius&scientificnames%5B%5D=Litobranchus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205628",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Lamna",
+      "reports": [
+        "KEY-421"
+      ],
+      "source_aphia_id": 105744,
+      "source_authority": "Cuvier, 1816",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105744,
+      "accepted_name": "Lamna",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105744",
       "inference_eligible": false
     },
     {
@@ -5178,6 +5716,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Nebrodes",
+      "reports": [
+        "KEY-432"
+      ],
+      "source_aphia_id": 297194,
+      "source_authority": "Garman, 1913",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204604,
+      "accepted_name": "Nebrius",
+      "nomenclatural_status": "junior subjective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204604",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nematops",
       "reports": [
         "KEY-396"
@@ -5238,6 +5792,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypseleotris&scientificnames%5B%5D=Lentipes&scientificnames%5B%5D=Odontamblyopus&scientificnames%5B%5D=Ophiocara&scientificnames%5B%5D=Oxyeleotris&scientificnames%5B%5D=Prionobutis&scientificnames%5B%5D=Pseudotrypauchen&scientificnames%5B%5D=Sicyopterus&scientificnames%5B%5D=Sicyopus&scientificnames%5B%5D=Stiphodon&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270068",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Odontaspis",
+      "reports": [
+        "KEY-419"
+      ],
+      "source_aphia_id": 105747,
+      "source_authority": "Agassiz, 1838",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 105747,
+      "accepted_name": "Odontaspis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105747",
       "inference_eligible": false
     },
     {
@@ -5350,6 +5920,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnatholepis&scientificnames%5B%5D=Gobiodon&scientificnames%5B%5D=Gomphosus&scientificnames%5B%5D=Halichoeres&scientificnames%5B%5D=Hemigymnus&scientificnames%5B%5D=Hemipsilichthys&scientificnames%5B%5D=Lepomis&scientificnames%5B%5D=Micropterus&scientificnames%5B%5D=Oplopomus&scientificnames%5B%5D=Oxuderces&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204820",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Orectolobus",
+      "reports": [
+        "KEY-429"
+      ],
+      "source_aphia_id": 270115,
+      "source_authority": "Bonaparte, 1834",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270115,
+      "accepted_name": "Orectolobus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270115",
       "inference_eligible": false
     },
     {
@@ -5590,6 +6176,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oxyurichthys&scientificnames%5B%5D=Pandaka&scientificnames%5B%5D=Parachaeturichthys&scientificnames%5B%5D=Paragobiodon&scientificnames%5B%5D=Parapocryptes&scientificnames%5B%5D=Paraxenisthmus&scientificnames%5B%5D=Pareiorhaphis&scientificnames%5B%5D=Periophthalmodon&scientificnames%5B%5D=Periophthalmus&scientificnames%5B%5D=Pomoxis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270245",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Parascyllium",
+      "reports": [
+        "KEY-425"
+      ],
+      "source_aphia_id": 270257,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270257,
+      "accepted_name": "Parascyllium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270257",
       "inference_eligible": false
     },
     {
@@ -6458,6 +7060,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Symphurus",
+      "reports": [
+        "KEY-402"
+      ],
+      "source_aphia_id": 126113,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126113,
+      "accepted_name": "Symphurus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126113",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Synclidopus",
       "reports": [
         "KEY-401"
@@ -6998,7 +7616,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tyson&scientificnames%5B%5D=Valenciennea&scientificnames%5B%5D=Xenisthmus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "tribe",
@@ -7008,7 +7626,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tyson&scientificnames%5B%5D=Valenciennea&scientificnames%5B%5D=Xenisthmus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "tribe",
@@ -7018,7 +7636,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tyson&scientificnames%5B%5D=Valenciennea&scientificnames%5B%5D=Xenisthmus&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     }
   ]
 }
