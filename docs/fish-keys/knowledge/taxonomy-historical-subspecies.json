@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497, 498, 503, 504 and 506. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, CAS species statuses and unresolved labels. Not an inference model; no transfer of characters, no automatic synonym collapse.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–524. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -117,6 +117,41 @@
       "name": "Folifer brevifilis",
       "rank": "species",
       "parent_id": 269164
+    },
+    "826617": {
+      "name": "Labeoninae",
+      "rank": "subfamily",
+      "parent_id": 154163
+    },
+    "269185": {
+      "name": "Garra",
+      "rank": "genus",
+      "parent_id": 826617
+    },
+    "1524169": {
+      "name": "Garra hainanensis",
+      "rank": "species",
+      "parent_id": 269185
+    },
+    "270830": {
+      "name": "Schizothorax",
+      "rank": "genus",
+      "parent_id": 826614
+    },
+    "1016604": {
+      "name": "Schizothorax yunnanensis",
+      "rank": "species",
+      "parent_id": 270830
+    },
+    "270657": {
+      "name": "Ptychobarbus",
+      "rank": "genus",
+      "parent_id": 154163
+    },
+    "1013559": {
+      "name": "Ptychobarbus chungtienensis",
+      "rank": "species",
+      "parent_id": 270657
     }
   },
   "subspecies_mappings": [
@@ -474,6 +509,181 @@
         "rank": "species",
         "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
       }
+    },
+    {
+      "report": "KEY-516",
+      "name_in_source": "Garra pingi hainanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=516",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Garra pingi hainanensis",
+        "source_id": 1526644,
+        "source_rank": "Subspecies",
+        "authority": "Chen & Zheng, 1983",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1524169,
+        "accepted_name": "Garra hainanensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Garra%20pingi%20hainanensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1526644",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524169",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 64950,
+        "name_at_current_status": "Ageneiogarra imberba",
+        "status": "synonym",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=64950",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      }
+    },
+    {
+      "report": "KEY-523",
+      "name_in_source": "Schizothorax yunnanensis weiningensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=523",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Schizothorax yunnanensis weiningensis",
+        "source_id": 1592785,
+        "source_rank": "Subspecies",
+        "authority": "Chen, 1998",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1016604,
+        "accepted_name": "Schizothorax yunnanensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schizothorax%20yunnanensis%20weiningensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1592785",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016604",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 64844,
+        "name_at_current_status": "Schizothorax yunnanensis",
+        "status": "synonym",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=64844",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      }
+    },
+    {
+      "report": "KEY-523",
+      "name_in_source": "Racoma yunnanensis yunnanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=523",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Schizothorax yunnanensis yunnanensis",
+        "source_id": 1627515,
+        "source_rank": "Subspecies",
+        "authority": "Norman, 1923",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1016604,
+        "accepted_name": "Schizothorax yunnanensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Racoma%20yunnanensis%20yunnanensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627515",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016604",
+        "accepted_rank": "species",
+        "source_id_basis": "Alternative generic combination in exact WoRMS record; literal Racoma trinomen returns no record. CAS nomenclatural source confirms original authorship and separate accepted names; no biological equivalence inferred."
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 52787,
+        "name_at_current_status": "Schizothorax yunnanensis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=52787",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      }
+    },
+    {
+      "report": "KEY-523",
+      "name_in_source": "Racoma yunnanensis paoshanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=523",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Schizothorax yunnanensis paoshanensis",
+        "source_id": 1528109,
+        "source_rank": "Subspecies",
+        "authority": "Tsao, 1964",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1016604,
+        "accepted_name": "Schizothorax yunnanensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Racoma%20yunnanensis%20paoshanensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1528109",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016604",
+        "accepted_rank": "species",
+        "source_id_basis": "Alternative generic combination in exact WoRMS record; literal Racoma trinomen returns no record. CAS nomenclatural source confirms original authorship and separate accepted names; no biological equivalence inferred."
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 24395,
+        "name_at_current_status": "Schizothorax paoshanensis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=24395",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      }
+    },
+    {
+      "report": "KEY-524",
+      "name_in_source": "Ptychobarbus chungtienensis chungtienensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=524",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Ptychobarbus chungtienensis chungtienensis",
+        "source_id": 1627601,
+        "source_rank": "Subspecies",
+        "authority": "(Tsao, 1964)",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1013559,
+        "accepted_name": "Ptychobarbus chungtienensis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptychobarbus%20chungtienensis%20chungtienensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627601",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013559",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 63593,
+        "name_at_current_status": "Ptychobarbus chungtienensis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=63593",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      }
+    },
+    {
+      "report": "KEY-524",
+      "name_in_source": "Ptychobarbus chungtienensis gezanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=524",
+      "source_scope": "Historical terminal in the complete digital key. Original printed monograph pending. Nominal mapping only, not specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptychobarbus%20chungtienensis%20gezanensis?like=false&marine_only=false"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 57264,
+        "name_at_current_status": "Ptychobarbus chungtienensis",
+        "status": "synonym",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=57264",
+        "rank": "species",
+        "authority_note": "Independent CAS status, not reidentification."
+      },
+      "source_spelling_note": "Digital gezanensis; CAS original Diptychus chungtienensis gezaensis Huang & Chen 1986, spid57264. WoRMS exact searches of both spellings returned no record."
     }
   ]
 }
