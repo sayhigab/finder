@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "retrieved_on": "2026-12-26",
+  "retrieved_on": "2026-12-27",
   "authority": "Eschmeyer's Catalog of Fishes Classification",
   "source": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "scope": "Selected family-to-order relationships for Finder reviewed groups; factual mapping of ranks only. No copy of the catalog. Genus relationships from key literature and separately cited individual authority mappings. Individual accepted IDs for selected species are in taxonomy-identities.json; the lists are not exhaustive.",
@@ -420,10 +420,10 @@
       "genus_candidates": [
         "Acanthurus",
         "Ctenochaetus",
-        "Prionurus",
-        "Zebrasoma",
+        "Naso",
         "Paracanthurus",
-        "Naso"
+        "Prionurus",
+        "Zebrasoma"
       ],
       "genus_provenance": "Taxa reviewed in Finder; family/order/suborder verified in Catalog of Fishes 26/12/2026, genus candidates from reviewed literature; not exhaustive.",
       "status": "family_order_verified"
@@ -840,7 +840,11 @@
       "order": "Blenniiformes",
       "suborder": "Blennioidei",
       "genus_candidates": [
-        "Enneanectes"
+        "Enneanectes",
+        "Enneapterygius",
+        "Helcogramma",
+        "Lepidoblennius",
+        "Norfolkia"
       ],
       "genus_provenance": "Gêneros candidatos nos relatórios Finder e crosswalk WoRMS; ordem/família verificada no Catalog of Fishes em 26/12/2026; não lista exaustiva e não presume concordância entre autoridades.",
       "status": "family_order_verified"
@@ -2024,6 +2028,7 @@
         "Pontinus",
         "Scorpaena",
         "Scorpaenodes",
+        "Scorpaenopsis",
         "Setarches",
         "Trachyscorpia"
       ],
@@ -2072,6 +2077,7 @@
         "Apterichtus",
         "Asarcenchelys",
         "Bascanichthys",
+        "Brachysomophis",
         "Callechelys",
         "Caralophia",
         "Echiophis",
@@ -2333,6 +2339,130 @@
       "suborder": "Uranoscopoidei",
       "genus_candidates": [
         "Bleekeria"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Zoarcidae",
+      "order": "Perciformes",
+      "suborder": "Zoarcoidei",
+      "genus_candidates": [
+        "Dieidolycus",
+        "Melanostigma"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Amiidae",
+      "order": "Amiiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Aphredoderidae",
+      "order": "Percopsiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Catostomidae",
+      "order": "Cypriniformes",
+      "suborder": "Catostomoidei",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Centrarchidae",
+      "order": "Centrarchiformes",
+      "suborder": "Centrarchoidei",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Esocidae",
+      "order": "Salmoniformes",
+      "suborder": "Esocoidei",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Hiodontidae",
+      "order": "Hiodontiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Ictaluridae",
+      "order": "Siluriformes",
+      "suborder": "Siluroidei",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Percidae",
+      "order": "Perciformes",
+      "suborder": "Percoidei",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Percopsidae",
+      "order": "Percopsiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Blenniidae",
+      "order": "Blenniiformes",
+      "suborder": "Blennioidei",
+      "genus_candidates": [
+        "Alticus",
+        "Andamia",
+        "Atrosalarias",
+        "Cirripectes",
+        "Crossosalarias",
+        "Ecsenius",
+        "Enchelyurus",
+        "Entomacrodus",
+        "Exallias",
+        "Glyptoparus",
+        "Haptogenys",
+        "Istiblennius",
+        "Laiphognathus",
+        "Litobranchus",
+        "Medusablennius",
+        "Meiacanthus",
+        "Mimoblennius",
+        "Nannosalarias",
+        "Omobranchus",
+        "Omox",
+        "Parenchelyurus",
+        "Praealticus",
+        "Rhabdoblennius",
+        "Salarias",
+        "Stanulus"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Clinidae",
+      "order": "Blenniiformes",
+      "suborder": "Blennioidei",
+      "genus_candidates": [
+        "Cristiceps",
+        "Heteroclinus"
       ],
       "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
       "status": "family_order_verified"
