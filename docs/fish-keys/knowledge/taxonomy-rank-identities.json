@@ -3251,6 +3251,71 @@
       "rank": "family",
       "name": "Squalidae",
       "parent_id": 10211
+    },
+    "1865950": {
+      "rank": "suborder",
+      "name": "Bregmacerotoidei",
+      "parent_id": 10313
+    },
+    "125468": {
+      "rank": "family",
+      "name": "Bregmacerotidae",
+      "parent_id": 1865950
+    },
+    "267012": {
+      "rank": "family",
+      "name": "Euclichthyidae",
+      "parent_id": 1865954
+    },
+    "125472": {
+      "rank": "family",
+      "name": "Melanonidae",
+      "parent_id": 1865954
+    },
+    "125473": {
+      "rank": "family",
+      "name": "Merlucciidae",
+      "parent_id": 1865953
+    },
+    "1865953": {
+      "rank": "suborder",
+      "name": "Merluccioidei",
+      "parent_id": 10313
+    },
+    "125474": {
+      "rank": "family",
+      "name": "Moridae",
+      "parent_id": 1865954
+    },
+    "269685": {
+      "rank": "genus",
+      "name": "Liachirus",
+      "parent_id": 125581
+    },
+    "126130": {
+      "rank": "genus",
+      "name": "Monochirus",
+      "parent_id": 125581
+    },
+    "204334": {
+      "rank": "genus",
+      "name": "Samaris",
+      "parent_id": 154170
+    },
+    "1916089": {
+      "rank": "order",
+      "name": "Spariformes",
+      "parent_id": 293496
+    },
+    "151459": {
+      "rank": "family",
+      "name": "Nemipteridae",
+      "parent_id": 1916089
+    },
+    "203906": {
+      "rank": "genus",
+      "name": "Scolopsis",
+      "parent_id": 151459
     }
   },
   "rank_mappings": [
@@ -3336,6 +3401,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154629",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Bregmacerotidae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 125468,
+      "source_authority": "Gill, 1872",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125468,
+      "accepted_name": "Bregmacerotidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125468",
       "inference_eligible": false
     },
     {
@@ -3467,6 +3548,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154207",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Euclichthyidae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 267012,
+      "source_authority": "Cohen, 1984",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267012,
+      "accepted_name": "Euclichthyidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267012",
       "inference_eligible": false
     },
     {
@@ -3633,6 +3730,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Macrouridae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 125471,
+      "source_authority": "Bonaparte, 1831",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125471,
+      "accepted_name": "Macrouridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125471",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Megachasmidae",
       "reports": [
         "KEY-418"
@@ -3645,6 +3758,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267044",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Melanonidae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 125472,
+      "source_authority": "Goode & Bean, 1896",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125472,
+      "accepted_name": "Melanonidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125472",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Merlucciidae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 125473,
+      "source_authority": "Rafinesque, 1815",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125473,
+      "accepted_name": "Merlucciidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125473",
       "inference_eligible": false
     },
     {
@@ -3677,6 +3822,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/196070",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Moridae",
+      "reports": [
+        "KEY-732"
+      ],
+      "source_aphia_id": 125474,
+      "source_authority": "Moreau, 1881",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125474,
+      "accepted_name": "Moridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125474",
       "inference_eligible": false
     },
     {
@@ -7275,6 +7436,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Liachirus",
+      "reports": [
+        "KEY-723"
+      ],
+      "source_aphia_id": 269685,
+      "source_authority": "Günther, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269685,
+      "accepted_name": "Liachirus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269685",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Limia",
       "reports": [
         "KEY-970"
@@ -7703,6 +7880,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microspathodon&scientificnames%5B%5D=Microstoma&scientificnames%5B%5D=Mirognathus&scientificnames%5B%5D=Monacanthus&scientificnames%5B%5D=Monacoa&scientificnames%5B%5D=Nansenia&scientificnames%5B%5D=Narcetes&scientificnames%5B%5D=Naso&scientificnames%5B%5D=Nematops&scientificnames%5B%5D=Ogcocephalus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/297137",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Monochirus",
+      "reports": [
+        "KEY-723"
+      ],
+      "source_aphia_id": 126130,
+      "source_authority": "Rafinesque, 1814",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126130,
+      "accepted_name": "Monochirus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126130",
       "inference_eligible": false
     },
     {
@@ -9390,9 +9583,26 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Samaris",
+      "reports": [
+        "KEY-720"
+      ],
+      "source_aphia_id": 204334,
+      "source_authority": "Gray, 1831",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204334,
+      "accepted_name": "Samaris",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204334",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Samariscus",
       "reports": [
-        "KEY-396"
+        "KEY-396",
+        "KEY-720"
       ],
       "source_aphia_id": 206731,
       "source_authority": "Gilbert, 1905",
@@ -9466,6 +9676,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Diptychus&scientificnames%5B%5D=Gymnodiptychus&scientificnames%5B%5D=Oxygymnocypris&scientificnames%5B%5D=Ptychobarbus&scientificnames%5B%5D=Schizopygopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270829",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Scolopsis",
+      "reports": [
+        "KEY-739"
+      ],
+      "source_aphia_id": 203906,
+      "source_authority": "Cuvier, 1814",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 203906,
+      "accepted_name": "Scolopsis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/203906",
       "inference_eligible": false
     },
     {
@@ -10684,7 +10910,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10694,7 +10920,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10704,7 +10930,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -10714,7 +10940,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -10724,7 +10950,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }
