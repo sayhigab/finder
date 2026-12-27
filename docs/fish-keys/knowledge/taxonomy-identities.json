@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2371 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2455 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -18165,6 +18165,556 @@
       "rank": "species",
       "name": "Parascyllium variolatum",
       "parent_id": 270257
+    },
+    "280242": {
+      "rank": "species",
+      "name": "Coelorinchus acanthiger",
+      "parent_id": 268809
+    },
+    "280246": {
+      "rank": "species",
+      "name": "Coelorinchus amydrozosterus",
+      "parent_id": 268809
+    },
+    "217747": {
+      "rank": "species",
+      "name": "Bathygadus spongiceps",
+      "parent_id": 125745
+    },
+    "268694": {
+      "rank": "genus",
+      "name": "Cetonurichthys",
+      "parent_id": 125471
+    },
+    "280094": {
+      "rank": "species",
+      "name": "Cetonurichthys subinflatus",
+      "parent_id": 268694
+    },
+    "280245": {
+      "rank": "species",
+      "name": "Coelorinchus acutirostris",
+      "parent_id": 268809
+    },
+    "268416": {
+      "rank": "genus",
+      "name": "Asthenomacrurus",
+      "parent_id": 125471
+    },
+    "279768": {
+      "rank": "species",
+      "name": "Asthenomacrurus victoris",
+      "parent_id": 268416
+    },
+    "280250": {
+      "rank": "species",
+      "name": "Coelorinchus argentatus",
+      "parent_id": 268809
+    },
+    "280266": {
+      "rank": "species",
+      "name": "Coelorinchus charius",
+      "parent_id": 268809
+    },
+    "280348": {
+      "rank": "species",
+      "name": "Coelorinchus thurla",
+      "parent_id": 268809
+    },
+    "280280": {
+      "rank": "species",
+      "name": "Coelorinchus gaesorhynchus",
+      "parent_id": 268809
+    },
+    "280284": {
+      "rank": "species",
+      "name": "Coelorinchus goobala",
+      "parent_id": 268809
+    },
+    "280341": {
+      "rank": "species",
+      "name": "Coelorinchus smithi",
+      "parent_id": 268809
+    },
+    "280350": {
+      "rank": "species",
+      "name": "Coelorinchus trachycarus",
+      "parent_id": 268809
+    },
+    "205649": {
+      "rank": "genus",
+      "name": "Haplomacrourus",
+      "parent_id": 125471
+    },
+    "217769": {
+      "rank": "species",
+      "name": "Haplomacrourus nudirostris",
+      "parent_id": 205649
+    },
+    "272367": {
+      "rank": "species",
+      "name": "Gadomus pepperi",
+      "parent_id": 125750
+    },
+    "217763": {
+      "rank": "species",
+      "name": "Coryphaenoides striaturus",
+      "parent_id": 125748
+    },
+    "267042": {
+      "rank": "family",
+      "name": "Cyttidae",
+      "parent_id": 10919
+    },
+    "205201": {
+      "rank": "genus",
+      "name": "Cyttus",
+      "parent_id": 267042
+    },
+    "217957": {
+      "rank": "species",
+      "name": "Cyttus traversi",
+      "parent_id": 205201
+    },
+    "272352": {
+      "rank": "species",
+      "name": "Coryphaenoides serrulatus",
+      "parent_id": 125748
+    },
+    "280300": {
+      "rank": "species",
+      "name": "Coelorinchus lasti",
+      "parent_id": 268809
+    },
+    "280307": {
+      "rank": "species",
+      "name": "Coelorinchus maculatus",
+      "parent_id": 268809
+    },
+    "280306": {
+      "rank": "species",
+      "name": "Coelorinchus macrorhynchus",
+      "parent_id": 268809
+    },
+    "280309": {
+      "rank": "species",
+      "name": "Coelorinchus matamua",
+      "parent_id": 268809
+    },
+    "280291": {
+      "rank": "species",
+      "name": "Coelorinchus innotabilis",
+      "parent_id": 268809
+    },
+    "280311": {
+      "rank": "species",
+      "name": "Coelorinchus maurofasciatus",
+      "parent_id": 268809
+    },
+    "10189": {
+      "rank": "class",
+      "name": "Myxini",
+      "parent_id": 1517371
+    },
+    "10197": {
+      "rank": "order",
+      "name": "Myxiniformes",
+      "parent_id": 10189
+    },
+    "101162": {
+      "rank": "family",
+      "name": "Myxinidae",
+      "parent_id": 10197
+    },
+    "101164": {
+      "rank": "subfamily",
+      "name": "Myxininae",
+      "parent_id": 101162
+    },
+    "101166": {
+      "rank": "genus",
+      "name": "Myxine",
+      "parent_id": 101164
+    },
+    "271301": {
+      "rank": "species",
+      "name": "Myxine fernholmi",
+      "parent_id": 101166
+    },
+    "101170": {
+      "rank": "species",
+      "name": "Myxine glutinosa",
+      "parent_id": 101166
+    },
+    "280312": {
+      "rank": "species",
+      "name": "Coelorinchus mayiae",
+      "parent_id": 268809
+    },
+    "280316": {
+      "rank": "species",
+      "name": "Coelorinchus mirus",
+      "parent_id": 268809
+    },
+    "280327": {
+      "rank": "species",
+      "name": "Coelorinchus parvifasciatus",
+      "parent_id": 268809
+    },
+    "280326": {
+      "rank": "species",
+      "name": "Coelorinchus pardus",
+      "parent_id": 268809
+    },
+    "271309": {
+      "rank": "species",
+      "name": "Myxine limosa",
+      "parent_id": 101166
+    },
+    "271305": {
+      "rank": "species",
+      "name": "Myxine hubbsoides",
+      "parent_id": 101166
+    },
+    "271304": {
+      "rank": "species",
+      "name": "Myxine hubbsi",
+      "parent_id": 101166
+    },
+    "271307": {
+      "rank": "species",
+      "name": "Myxine knappi",
+      "parent_id": 101166
+    },
+    "271310": {
+      "rank": "species",
+      "name": "Myxine mccoskeri",
+      "parent_id": 101166
+    },
+    "271311": {
+      "rank": "species",
+      "name": "Myxine mcmillanae",
+      "parent_id": 101166
+    },
+    "204288": {
+      "rank": "genus",
+      "name": "Mataeocephalus",
+      "parent_id": 125471
+    },
+    "277195": {
+      "rank": "species",
+      "name": "Mataeocephalus acipenserinus",
+      "parent_id": 204288
+    },
+    "271313": {
+      "rank": "species",
+      "name": "Myxine pequenoi",
+      "parent_id": 101166
+    },
+    "1310251": {
+      "rank": "genus",
+      "name": "Mesovagus",
+      "parent_id": 125471
+    },
+    "1524320": {
+      "rank": "species",
+      "name": "Mesovagus berryi",
+      "parent_id": 1310251
+    },
+    "1524323": {
+      "rank": "species",
+      "name": "Mesovagus antipodum",
+      "parent_id": 1310251
+    },
+    "271314": {
+      "rank": "species",
+      "name": "Myxine robinsorum",
+      "parent_id": 101166
+    },
+    "398384": {
+      "rank": "species",
+      "name": "Hymenocephalus aeger",
+      "parent_id": 125751
+    },
+    "234629": {
+      "rank": "species",
+      "name": "Myxine australis",
+      "parent_id": 101166
+    },
+    "271298": {
+      "rank": "species",
+      "name": "Myxine circifrons",
+      "parent_id": 101166
+    },
+    "271297": {
+      "rank": "species",
+      "name": "Myxine affinis",
+      "parent_id": 101166
+    },
+    "271299": {
+      "rank": "species",
+      "name": "Myxine debueni",
+      "parent_id": 101166
+    },
+    "1517481": {
+      "rank": "family",
+      "name": "Trachyrincidae",
+      "parent_id": 1865954
+    },
+    "269484": {
+      "rank": "genus",
+      "name": "Idiolophorhynchus",
+      "parent_id": 1517481
+    },
+    "281156": {
+      "rank": "species",
+      "name": "Idiolophorhynchus andriashevi",
+      "parent_id": 269484
+    },
+    "278473": {
+      "rank": "species",
+      "name": "Kuronezumia pallida",
+      "parent_id": 205768
+    },
+    "217771": {
+      "rank": "species",
+      "name": "Kuronezumia leonis",
+      "parent_id": 205768
+    },
+    "269640": {
+      "rank": "genus",
+      "name": "Lepidorhynchus",
+      "parent_id": 125471
+    },
+    "281308": {
+      "rank": "species",
+      "name": "Lepidorhynchus denticulatus",
+      "parent_id": 269640
+    },
+    "272378": {
+      "rank": "species",
+      "name": "Hymenocephalus longibarbis",
+      "parent_id": 125751
+    },
+    "272382": {
+      "rank": "species",
+      "name": "Hymenocephalus nascens",
+      "parent_id": 125751
+    },
+    "272443": {
+      "rank": "species",
+      "name": "Trachonurus yiwardaus",
+      "parent_id": 125758
+    },
+    "269773": {
+      "rank": "genus",
+      "name": "Macrosmia",
+      "parent_id": 125471
+    },
+    "281483": {
+      "rank": "species",
+      "name": "Macrosmia phalacra",
+      "parent_id": 269773
+    },
+    "269742": {
+      "rank": "genus",
+      "name": "Lucigadus",
+      "parent_id": 125471
+    },
+    "281420": {
+      "rank": "species",
+      "name": "Lucigadus ori",
+      "parent_id": 269742
+    },
+    "275594": {
+      "rank": "species",
+      "name": "Ventrifossa gomoni",
+      "parent_id": 158746
+    },
+    "275595": {
+      "rank": "species",
+      "name": "Ventrifossa johnboborum",
+      "parent_id": 158746
+    },
+    "269776": {
+      "rank": "genus",
+      "name": "Macrouroides",
+      "parent_id": 1517481
+    },
+    "281486": {
+      "rank": "species",
+      "name": "Macrouroides inflaticeps",
+      "parent_id": 269776
+    },
+    "126247": {
+      "rank": "genus",
+      "name": "Neocyttus",
+      "parent_id": 267160
+    },
+    "217960": {
+      "rank": "species",
+      "name": "Neocyttus acanthorhynchus",
+      "parent_id": 126247
+    },
+    "275607": {
+      "rank": "species",
+      "name": "Ventrifossa sazonovi",
+      "parent_id": 158746
+    },
+    "275603": {
+      "rank": "species",
+      "name": "Ventrifossa paxtoni",
+      "parent_id": 158746
+    },
+    "275601": {
+      "rank": "species",
+      "name": "Ventrifossa nigrodorsalis",
+      "parent_id": 158746
+    },
+    "126251": {
+      "rank": "genus",
+      "name": "Zeus",
+      "parent_id": 125617
+    },
+    "127427": {
+      "rank": "species",
+      "name": "Zeus faber",
+      "parent_id": 126251
+    },
+    "217958": {
+      "rank": "species",
+      "name": "Zeus capensis",
+      "parent_id": 126251
+    },
+    "272420": {
+      "rank": "species",
+      "name": "Nezumia namatahi",
+      "parent_id": 125754
+    },
+    "272415": {
+      "rank": "species",
+      "name": "Nezumia leucoura",
+      "parent_id": 125754
+    },
+    "217959": {
+      "rank": "species",
+      "name": "Neocyttus rhomboidalis",
+      "parent_id": 126247
+    },
+    "272412": {
+      "rank": "species",
+      "name": "Nezumia kapala",
+      "parent_id": 125754
+    },
+    "272402": {
+      "rank": "species",
+      "name": "Nezumia coheni",
+      "parent_id": 125754
+    },
+    "272418": {
+      "rank": "species",
+      "name": "Nezumia merretti",
+      "parent_id": 125754
+    },
+    "272427": {
+      "rank": "species",
+      "name": "Nezumia soela",
+      "parent_id": 125754
+    },
+    "217776": {
+      "rank": "species",
+      "name": "Nezumia spinosa",
+      "parent_id": 125754
+    },
+    "272433": {
+      "rank": "species",
+      "name": "Nezumia wularnia",
+      "parent_id": 125754
+    },
+    "125755": {
+      "rank": "genus",
+      "name": "Odontomacrurus",
+      "parent_id": 125471
+    },
+    "126476": {
+      "rank": "species",
+      "name": "Odontomacrurus murrayi",
+      "parent_id": 125755
+    },
+    "217778": {
+      "rank": "species",
+      "name": "Nezumia propinqua",
+      "parent_id": 125754
+    },
+    "204974": {
+      "rank": "genus",
+      "name": "Oreosoma",
+      "parent_id": 267160
+    },
+    "217961": {
+      "rank": "species",
+      "name": "Oreosoma atlanticum",
+      "parent_id": 204974
+    },
+    "221513": {
+      "rank": "genus",
+      "name": "Squalogadus",
+      "parent_id": 1517481
+    },
+    "221514": {
+      "rank": "species",
+      "name": "Squalogadus modificatus",
+      "parent_id": 221513
+    },
+    "272442": {
+      "rank": "species",
+      "name": "Trachonurus sentipellis",
+      "parent_id": 125758
+    },
+    "125756": {
+      "rank": "genus",
+      "name": "Pseudonezumia",
+      "parent_id": 125471
+    },
+    "272437": {
+      "rank": "species",
+      "name": "Pseudonezumia pusilla",
+      "parent_id": 125756
+    },
+    "712262": {
+      "rank": "genus",
+      "name": "Spicomacrurus",
+      "parent_id": 125471
+    },
+    "712471": {
+      "rank": "species",
+      "name": "Spicomacrurus adelscotti",
+      "parent_id": 712262
+    },
+    "272440": {
+      "rank": "species",
+      "name": "Trachonurus gagates",
+      "parent_id": 125758
+    },
+    "217785": {
+      "rank": "species",
+      "name": "Sphagemacrurus pumiliceps",
+      "parent_id": 125757
+    },
+    "269514": {
+      "rank": "genus",
+      "name": "Isbrueckerichthys",
+      "parent_id": 267150
+    },
+    "1014357": {
+      "rank": "species",
+      "name": "Isbrueckerichthys alipionis",
+      "parent_id": 269514
+    },
+    "1018329": {
+      "rank": "species",
+      "name": "Isbrueckerichthys duseni",
+      "parent_id": 269514
     }
   },
   "species_mappings": [
@@ -45781,6 +46331,1098 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282111",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paraplagusia+blochii&scientificnames%5B%5D=Paraplagusia+longirostris&scientificnames%5B%5D=Paraplagusia+sinerama&scientificnames%5B%5D=Parascyllium+collare&scientificnames%5B%5D=Parascyllium+ferrugineum&scientificnames%5B%5D=Parascyllium+sparsimaculatum&scientificnames%5B%5D=Parascyllium+variolatum&scientificnames%5B%5D=Plectranthias+exsul&scientificnames%5B%5D=Plectranthias+parini&scientificnames%5B%5D=Pronotogrammus+eos&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus acanthiger",
+      "aphia_id_in_source": 280242,
+      "accepted_name": "Coelorinchus acanthiger",
+      "accepted_aphia_id": 280242,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280242",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus amydrozosterus",
+      "aphia_id_in_source": 280246,
+      "accepted_name": "Coelorinchus amydrozosterus",
+      "accepted_aphia_id": 280246,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280246",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Bathygadus spongiceps",
+      "aphia_id_in_source": 217747,
+      "accepted_name": "Bathygadus spongiceps",
+      "accepted_aphia_id": 217747,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217747",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Cetonurichthys subinflatus",
+      "aphia_id_in_source": 280094,
+      "accepted_name": "Cetonurichthys subinflatus",
+      "accepted_aphia_id": 280094,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280094",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus acutirostris",
+      "aphia_id_in_source": 280245,
+      "accepted_name": "Coelorinchus acutirostris",
+      "accepted_aphia_id": 280245,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280245",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Asthenomacrurus victoris",
+      "aphia_id_in_source": 279768,
+      "accepted_name": "Asthenomacrurus victoris",
+      "accepted_aphia_id": 279768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus argentatus",
+      "aphia_id_in_source": 280250,
+      "accepted_name": "Coelorinchus argentatus",
+      "accepted_aphia_id": 280250,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280250",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus charius",
+      "aphia_id_in_source": 280266,
+      "accepted_name": "Coelorinchus charius",
+      "accepted_aphia_id": 280266,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280266",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus thurla",
+      "aphia_id_in_source": 280348,
+      "accepted_name": "Coelorinchus thurla",
+      "accepted_aphia_id": 280348,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280348",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus gaesorhynchus",
+      "aphia_id_in_source": 280280,
+      "accepted_name": "Coelorinchus gaesorhynchus",
+      "accepted_aphia_id": 280280,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280280",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus goobala",
+      "aphia_id_in_source": 280284,
+      "accepted_name": "Coelorinchus goobala",
+      "accepted_aphia_id": 280284,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280284",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Asthenomacrurus+victoris&scientificnames%5B%5D=Bathygadus+spongiceps&scientificnames%5B%5D=Cetonurichthys+subinflatus&scientificnames%5B%5D=Coelorinchus+acanthiger&scientificnames%5B%5D=Coelorinchus+acutirostris&scientificnames%5B%5D=Coelorinchus+amydrozosterus&scientificnames%5B%5D=Coelorinchus+argentatus&scientificnames%5B%5D=Coelorinchus+charius&scientificnames%5B%5D=Coelorinchus+gaesorhynchus&scientificnames%5B%5D=Coelorinchus+goobala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-458",
+      "name_in_source": "Daramattus armatus",
+      "aphia_id_in_source": 317645,
+      "accepted_name": "Grammicolepis brachiusculus",
+      "accepted_aphia_id": 127420,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-458",
+      "name_in_source": "Daramattus barnardi",
+      "aphia_id_in_source": 317646,
+      "accepted_name": "Grammicolepis brachiusculus",
+      "accepted_aphia_id": 127420,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus smithi",
+      "aphia_id_in_source": 280341,
+      "accepted_name": "Coelorinchus smithi",
+      "accepted_aphia_id": 280341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus trachycarus",
+      "aphia_id_in_source": 280350,
+      "accepted_name": "Coelorinchus trachycarus",
+      "accepted_aphia_id": 280350,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280350",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Haplomacrourus nudirostris",
+      "aphia_id_in_source": 217769,
+      "accepted_name": "Haplomacrourus nudirostris",
+      "accepted_aphia_id": 217769,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217769",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-469",
+      "name_in_source": "Gadomus pepperi",
+      "aphia_id_in_source": 272367,
+      "accepted_name": "Gadomus pepperi",
+      "accepted_aphia_id": 272367,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272367",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-463",
+      "name_in_source": "Coryphaenoides striaturus",
+      "aphia_id_in_source": 217763,
+      "accepted_name": "Coryphaenoides striaturus",
+      "accepted_aphia_id": 217763,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217763",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-460",
+      "name_in_source": "Cyttus traversi",
+      "aphia_id_in_source": 217957,
+      "accepted_name": "Cyttus traversi",
+      "accepted_aphia_id": 217957,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217957",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-463",
+      "name_in_source": "Coryphaenoides serrulatus",
+      "aphia_id_in_source": 272352,
+      "accepted_name": "Coryphaenoides serrulatus",
+      "accepted_aphia_id": 272352,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272352",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+smithi&scientificnames%5B%5D=Coelorinchus+thurla&scientificnames%5B%5D=Coelorinchus+trachycarus&scientificnames%5B%5D=Coryphaenoides+serrulatus&scientificnames%5B%5D=Coryphaenoides+striaturus&scientificnames%5B%5D=Cyttus+traversi&scientificnames%5B%5D=Daramattus+armatus&scientificnames%5B%5D=Daramattus+barnardi&scientificnames%5B%5D=Gadomus+pepperi&scientificnames%5B%5D=Haplomacrourus+nudirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus lasti",
+      "aphia_id_in_source": 280300,
+      "accepted_name": "Coelorinchus lasti",
+      "accepted_aphia_id": 280300,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280300",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus maculatus",
+      "aphia_id_in_source": 280307,
+      "accepted_name": "Coelorinchus maculatus",
+      "accepted_aphia_id": 280307,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus macrorhynchus",
+      "aphia_id_in_source": 280306,
+      "accepted_name": "Coelorinchus macrorhynchus",
+      "accepted_aphia_id": 280306,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280306",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus matamua",
+      "aphia_id_in_source": 280309,
+      "accepted_name": "Coelorinchus matamua",
+      "accepted_aphia_id": 280309,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280309",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus innotabilis",
+      "aphia_id_in_source": 280291,
+      "accepted_name": "Coelorinchus innotabilis",
+      "accepted_aphia_id": 280291,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280291",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus maurofasciatus",
+      "aphia_id_in_source": 280311,
+      "accepted_name": "Coelorinchus maurofasciatus",
+      "accepted_aphia_id": 280311,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280311",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine fernholmi",
+      "aphia_id_in_source": 271301,
+      "accepted_name": "Myxine fernholmi",
+      "accepted_aphia_id": 271301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine glutinosa",
+      "aphia_id_in_source": 101170,
+      "accepted_name": "Myxine glutinosa",
+      "accepted_aphia_id": 101170,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/101170",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus mayiae",
+      "aphia_id_in_source": 280312,
+      "accepted_name": "Coelorinchus mayiae",
+      "accepted_aphia_id": 280312,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus mirus",
+      "aphia_id_in_source": 280316,
+      "accepted_name": "Coelorinchus mirus",
+      "accepted_aphia_id": 280316,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280316",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus parvifasciatus",
+      "aphia_id_in_source": 280327,
+      "accepted_name": "Coelorinchus parvifasciatus",
+      "accepted_aphia_id": 280327,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280327",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-462",
+      "name_in_source": "Coelorinchus pardus",
+      "aphia_id_in_source": 280326,
+      "accepted_name": "Coelorinchus pardus",
+      "accepted_aphia_id": 280326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+innotabilis&scientificnames%5B%5D=Coelorinchus+lasti&scientificnames%5B%5D=Coelorinchus+macrorhynchus&scientificnames%5B%5D=Coelorinchus+maculatus&scientificnames%5B%5D=Coelorinchus+matamua&scientificnames%5B%5D=Coelorinchus+maurofasciatus&scientificnames%5B%5D=Coelorinchus+mayiae&scientificnames%5B%5D=Coelorinchus+mirus&scientificnames%5B%5D=Coelorinchus+pardus&scientificnames%5B%5D=Coelorinchus+parvifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine limosa",
+      "aphia_id_in_source": 271309,
+      "accepted_name": "Myxine limosa",
+      "accepted_aphia_id": 271309,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271309",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine hubbsoides",
+      "aphia_id_in_source": 271305,
+      "accepted_name": "Myxine hubbsoides",
+      "accepted_aphia_id": 271305,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271305",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine hubbsi",
+      "aphia_id_in_source": 271304,
+      "accepted_name": "Myxine hubbsi",
+      "accepted_aphia_id": 271304,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271304",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine knappi",
+      "aphia_id_in_source": 271307,
+      "accepted_name": "Myxine knappi",
+      "accepted_aphia_id": 271307,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine mccoskeri",
+      "aphia_id_in_source": 271310,
+      "accepted_name": "Myxine mccoskeri",
+      "accepted_aphia_id": 271310,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271310",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine mcmillanae",
+      "aphia_id_in_source": 271311,
+      "accepted_name": "Myxine mcmillanae",
+      "accepted_aphia_id": 271311,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271311",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Mataeocephalus acipenserinus",
+      "aphia_id_in_source": 277195,
+      "accepted_name": "Mataeocephalus acipenserinus",
+      "accepted_aphia_id": 277195,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277195",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-466",
+      "name_in_source": "Mataeocephalus acipenserinus",
+      "aphia_id_in_source": 277195,
+      "accepted_name": "Mataeocephalus acipenserinus",
+      "accepted_aphia_id": 277195,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277195",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine pequenoi",
+      "aphia_id_in_source": 271313,
+      "accepted_name": "Myxine pequenoi",
+      "accepted_aphia_id": 271313,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271313",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-467",
+      "name_in_source": "Mesobius antipodum",
+      "aphia_id_in_source": 217775,
+      "accepted_name": "Mesovagus antipodum",
+      "accepted_aphia_id": 1524323,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524323",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-467",
+      "name_in_source": "Mesovagus antipodum",
+      "aphia_id_in_source": 1524323,
+      "accepted_name": "Mesovagus antipodum",
+      "accepted_aphia_id": 1524323,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524323",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine robinsi",
+      "aphia_id_in_source": 298370,
+      "accepted_name": "Myxine robinsorum",
+      "accepted_aphia_id": 271314,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271314",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+fernholmi&scientificnames%5B%5D=Myxine+glutinosa&scientificnames%5B%5D=Myxine+hubbsi&scientificnames%5B%5D=Myxine+hubbsoides&scientificnames%5B%5D=Myxine+knappi&scientificnames%5B%5D=Myxine+limosa&scientificnames%5B%5D=Myxine+mccoskeri&scientificnames%5B%5D=Myxine+mcmillanae&scientificnames%5B%5D=Myxine+pequenoi&scientificnames%5B%5D=Myxine+robinsi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine dorsum",
+      "aphia_id_in_source": 271300,
+      "accepted_name": "Myxine knappi",
+      "accepted_aphia_id": 271307,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271307",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "junior subjective synonym",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-467",
+      "name_in_source": "Mesovagus berryi",
+      "aphia_id_in_source": 1524320,
+      "accepted_name": "Mesovagus berryi",
+      "accepted_aphia_id": 1524320,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524320",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-464",
+      "name_in_source": "Hymenocephalus aeger",
+      "aphia_id_in_source": 398384,
+      "accepted_name": "Hymenocephalus aeger",
+      "accepted_aphia_id": 398384,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine australis",
+      "aphia_id_in_source": 234629,
+      "accepted_name": "Myxine australis",
+      "accepted_aphia_id": 234629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/234629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine circifrons",
+      "aphia_id_in_source": 271298,
+      "accepted_name": "Myxine circifrons",
+      "accepted_aphia_id": 271298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine affinis",
+      "aphia_id_in_source": 271297,
+      "accepted_name": "Myxine affinis",
+      "accepted_aphia_id": 271297,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271297",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine debueni",
+      "aphia_id_in_source": 271299,
+      "accepted_name": "Myxine debueni",
+      "accepted_aphia_id": 271299,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271299",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mataeocephalus+acipenserinus&scientificnames%5B%5D=Mesobius+antipodum&scientificnames%5B%5D=Mesobius+berryi&scientificnames%5B%5D=Mesovagus+antipodum&scientificnames%5B%5D=Mesovagus+berryi&scientificnames%5B%5D=Myxine+affinis&scientificnames%5B%5D=Myxine+australis&scientificnames%5B%5D=Myxine+circifrons&scientificnames%5B%5D=Myxine+debueni&scientificnames%5B%5D=Myxine+dorsum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Idiolophorhynchus andriashevi",
+      "aphia_id_in_source": 281156,
+      "accepted_name": "Idiolophorhynchus andriashevi",
+      "accepted_aphia_id": 281156,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281156",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-465",
+      "name_in_source": "Kuronezumia pallida",
+      "aphia_id_in_source": 278473,
+      "accepted_name": "Kuronezumia pallida",
+      "accepted_aphia_id": 278473,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278473",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-465",
+      "name_in_source": "Kuronezumia leonis",
+      "aphia_id_in_source": 217771,
+      "accepted_name": "Kuronezumia leonis",
+      "accepted_aphia_id": 217771,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217771",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Lepidorhynchus denticulatus",
+      "aphia_id_in_source": 281308,
+      "accepted_name": "Lepidorhynchus denticulatus",
+      "accepted_aphia_id": 281308,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281308",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-464",
+      "name_in_source": "Hymenocephalus longibarbis",
+      "aphia_id_in_source": 272378,
+      "accepted_name": "Hymenocephalus longibarbis",
+      "accepted_aphia_id": 272378,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272378",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-464",
+      "name_in_source": "Hymenocephalus nascens",
+      "aphia_id_in_source": 272382,
+      "accepted_name": "Hymenocephalus nascens",
+      "accepted_aphia_id": 272382,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272382",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-470",
+      "name_in_source": "Trachonurus yiwardaus",
+      "aphia_id_in_source": 272443,
+      "accepted_name": "Trachonurus yiwardaus",
+      "accepted_aphia_id": 272443,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272443",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Macrosmia phalacra",
+      "aphia_id_in_source": 281483,
+      "accepted_name": "Macrosmia phalacra",
+      "accepted_aphia_id": 281483,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281483",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Lucigadus ori",
+      "aphia_id_in_source": 281420,
+      "accepted_name": "Lucigadus ori",
+      "accepted_aphia_id": 281420,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-471",
+      "name_in_source": "Ventrifossa gomoni",
+      "aphia_id_in_source": 275594,
+      "accepted_name": "Ventrifossa gomoni",
+      "accepted_aphia_id": 275594,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275594",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-471",
+      "name_in_source": "Ventrifossa johnboborum",
+      "aphia_id_in_source": 275595,
+      "accepted_name": "Ventrifossa johnboborum",
+      "accepted_aphia_id": 275595,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275595",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Macrouroides inflaticeps",
+      "aphia_id_in_source": 281486,
+      "accepted_name": "Macrouroides inflaticeps",
+      "accepted_aphia_id": 281486,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281486",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hymenocephalus+aeger&scientificnames%5B%5D=Hymenocephalus+longibarbis&scientificnames%5B%5D=Hymenocephalus+nascens&scientificnames%5B%5D=Idiolophorhynchus+andriashevi&scientificnames%5B%5D=Kuronezumia+leonis&scientificnames%5B%5D=Kuronezumia+pallida&scientificnames%5B%5D=Lepidorhynchus+denticulatus&scientificnames%5B%5D=Lucigadus+ori&scientificnames%5B%5D=Macrosmia+phalacra&scientificnames%5B%5D=Macrouroides+inflaticeps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-491",
+      "name_in_source": "Myxine robinsorum",
+      "aphia_id_in_source": 271314,
+      "accepted_name": "Myxine robinsorum",
+      "accepted_aphia_id": 271314,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271314",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-459",
+      "name_in_source": "Neocyttus acanthorhynchus",
+      "aphia_id_in_source": 217960,
+      "accepted_name": "Neocyttus acanthorhynchus",
+      "accepted_aphia_id": 217960,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217960",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-471",
+      "name_in_source": "Ventrifossa sazonovi",
+      "aphia_id_in_source": 275607,
+      "accepted_name": "Ventrifossa sazonovi",
+      "accepted_aphia_id": 275607,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275607",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-471",
+      "name_in_source": "Ventrifossa paxtoni",
+      "aphia_id_in_source": 275603,
+      "accepted_name": "Ventrifossa paxtoni",
+      "accepted_aphia_id": 275603,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275603",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-471",
+      "name_in_source": "Ventrifossa nigrodorsalis",
+      "aphia_id_in_source": 275601,
+      "accepted_name": "Ventrifossa nigrodorsalis",
+      "accepted_aphia_id": 275601,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275601",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-460",
+      "name_in_source": "Zeus faber",
+      "aphia_id_in_source": 127427,
+      "accepted_name": "Zeus faber",
+      "accepted_aphia_id": 127427,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-460",
+      "name_in_source": "Zeus capensis",
+      "aphia_id_in_source": 217958,
+      "accepted_name": "Zeus capensis",
+      "accepted_aphia_id": 217958,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217958",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trachonurus+yiwardaus&scientificnames%5B%5D=Ventrifossa+gomoni&scientificnames%5B%5D=Ventrifossa+johnboborum&scientificnames%5B%5D=Ventrifossa+nigrodorsalis&scientificnames%5B%5D=Ventrifossa+paxtoni&scientificnames%5B%5D=Ventrifossa+sazonovi&scientificnames%5B%5D=Zeus+capensis&scientificnames%5B%5D=Zeus+faber&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia namatahi",
+      "aphia_id_in_source": 272420,
+      "accepted_name": "Nezumia namatahi",
+      "accepted_aphia_id": 272420,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia leucoura",
+      "aphia_id_in_source": 272415,
+      "accepted_name": "Nezumia leucoura",
+      "accepted_aphia_id": 272415,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272415",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-459",
+      "name_in_source": "Neocyttus rhomboidalis",
+      "aphia_id_in_source": 217959,
+      "accepted_name": "Neocyttus rhomboidalis",
+      "accepted_aphia_id": 217959,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia kapala",
+      "aphia_id_in_source": 272412,
+      "accepted_name": "Nezumia kapala",
+      "accepted_aphia_id": 272412,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272412",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia coheni",
+      "aphia_id_in_source": 272402,
+      "accepted_name": "Nezumia coheni",
+      "accepted_aphia_id": 272402,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia merretti",
+      "aphia_id_in_source": 272418,
+      "accepted_name": "Nezumia merretti",
+      "accepted_aphia_id": 272418,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272418",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia soela",
+      "aphia_id_in_source": 272427,
+      "accepted_name": "Nezumia soela",
+      "accepted_aphia_id": 272427,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia spinosa",
+      "aphia_id_in_source": 217776,
+      "accepted_name": "Nezumia spinosa",
+      "accepted_aphia_id": 217776,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217776",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia wularnia",
+      "aphia_id_in_source": 272433,
+      "accepted_name": "Nezumia wularnia",
+      "accepted_aphia_id": 272433,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272433",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Odontomacrurus murrayi",
+      "aphia_id_in_source": 126476,
+      "accepted_name": "Odontomacrurus murrayi",
+      "accepted_aphia_id": 126476,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126476",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-468",
+      "name_in_source": "Nezumia propinqua",
+      "aphia_id_in_source": 217778,
+      "accepted_name": "Nezumia propinqua",
+      "accepted_aphia_id": 217778,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217778",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myxine+robinsorum&scientificnames%5B%5D=Neocyttus+acanthorhynchus&scientificnames%5B%5D=Neocyttus+rhomboidalis&scientificnames%5B%5D=Nezumia+coheni&scientificnames%5B%5D=Nezumia+kapala&scientificnames%5B%5D=Nezumia+leucoura&scientificnames%5B%5D=Nezumia+merretti&scientificnames%5B%5D=Nezumia+namatahi&scientificnames%5B%5D=Nezumia+propinqua&scientificnames%5B%5D=Nezumia+soela&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-459",
+      "name_in_source": "Oreosoma atlanticum",
+      "aphia_id_in_source": 217961,
+      "accepted_name": "Oreosoma atlanticum",
+      "accepted_aphia_id": 217961,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217961",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Squalogadus modificatus",
+      "aphia_id_in_source": 221514,
+      "accepted_name": "Squalogadus modificatus",
+      "accepted_aphia_id": 221514,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221514",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-470",
+      "name_in_source": "Trachonurus sentipellis",
+      "aphia_id_in_source": 272442,
+      "accepted_name": "Trachonurus sentipellis",
+      "accepted_aphia_id": 272442,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272442",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Pseudonezumia pusilla",
+      "aphia_id_in_source": 272437,
+      "accepted_name": "Pseudonezumia pusilla",
+      "accepted_aphia_id": 272437,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272437",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-464",
+      "name_in_source": "Spicomacrurus adelscotti",
+      "aphia_id_in_source": 712471,
+      "accepted_name": "Spicomacrurus adelscotti",
+      "accepted_aphia_id": 712471,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712471",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-470",
+      "name_in_source": "Trachonurus gagates",
+      "aphia_id_in_source": 272440,
+      "accepted_name": "Trachonurus gagates",
+      "accepted_aphia_id": 272440,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-461",
+      "name_in_source": "Sphagemacrurus pumiliceps",
+      "aphia_id_in_source": 217785,
+      "accepted_name": "Sphagemacrurus pumiliceps",
+      "accepted_aphia_id": 217785,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217785",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nezumia+spinosa&scientificnames%5B%5D=Nezumia+wularnia&scientificnames%5B%5D=Odontomacrurus+murrayi&scientificnames%5B%5D=Oreosoma+atlanticum&scientificnames%5B%5D=Pseudonezumia+pusilla&scientificnames%5B%5D=Sphagemacrurus+pumiliceps&scientificnames%5B%5D=Spicomacrurus+adelscotti&scientificnames%5B%5D=Squalogadus+modificatus&scientificnames%5B%5D=Trachonurus+gagates&scientificnames%5B%5D=Trachonurus+sentipellis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-467",
+      "name_in_source": "Mesobius berryi",
+      "aphia_id_in_source": 277603,
+      "accepted_name": "Mesovagus berryi",
+      "accepted_aphia_id": 1524320,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524320",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Isbrueckerichthys+alipionis&scientificnames%5B%5D=Isbrueckerichthys+duseni&scientificnames%5B%5D=Mesobius+berryi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-476",
+      "name_in_source": "Isbrueckerichthys alipionis",
+      "aphia_id_in_source": 1014357,
+      "accepted_name": "Isbrueckerichthys alipionis",
+      "accepted_aphia_id": 1014357,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014357",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Isbrueckerichthys+alipionis&scientificnames%5B%5D=Isbrueckerichthys+duseni&scientificnames%5B%5D=Mesobius+berryi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-476",
+      "name_in_source": "Isbrueckerichthys duseni",
+      "aphia_id_in_source": 1018329,
+      "accepted_name": "Isbrueckerichthys duseni",
+      "accepted_aphia_id": 1018329,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018329",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Isbrueckerichthys+alipionis&scientificnames%5B%5D=Isbrueckerichthys+duseni&scientificnames%5B%5D=Mesobius+berryi&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
