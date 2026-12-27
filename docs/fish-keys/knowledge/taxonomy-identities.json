@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2069 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2110 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -16095,6 +16095,301 @@
       "rank": "species",
       "name": "Champsodon sagittus",
       "parent_id": 206066
+    },
+    "1829": {
+      "rank": "infraphylum",
+      "name": "Agnatha",
+      "parent_id": 146419
+    },
+    "1517371": {
+      "rank": "superclass",
+      "name": "Cyclostomi",
+      "parent_id": 1829
+    },
+    "843662": {
+      "rank": "class",
+      "name": "Petromyzonti",
+      "parent_id": 1517371
+    },
+    "10201": {
+      "rank": "order",
+      "name": "Petromyzontiformes",
+      "parent_id": 843662
+    },
+    "101163": {
+      "rank": "family",
+      "name": "Petromyzontidae",
+      "parent_id": 10201
+    },
+    "101165": {
+      "rank": "subfamily",
+      "name": "Petromyzontinae",
+      "parent_id": 101163
+    },
+    "158537": {
+      "rank": "genus",
+      "name": "Ichthyomyzon",
+      "parent_id": 101165
+    },
+    "158538": {
+      "rank": "species",
+      "name": "Ichthyomyzon unicuspis",
+      "parent_id": 158537
+    },
+    "714651": {
+      "rank": "subfamily",
+      "name": "Lampetrinae",
+      "parent_id": 101163
+    },
+    "101168": {
+      "rank": "genus",
+      "name": "Lethenteron",
+      "parent_id": 714651
+    },
+    "845581": {
+      "rank": "species",
+      "name": "Lethenteron appendix",
+      "parent_id": 101168
+    },
+    "151739": {
+      "rank": "suborder",
+      "name": "Zoarcoidei",
+      "parent_id": 11014
+    },
+    "125575": {
+      "rank": "family",
+      "name": "Zoarcidae",
+      "parent_id": 151739
+    },
+    "267126": {
+      "rank": "subfamily",
+      "name": "Gymnelinae",
+      "parent_id": 125575
+    },
+    "126106": {
+      "rank": "genus",
+      "name": "Melanostigma",
+      "parent_id": 267126
+    },
+    "221433": {
+      "rank": "species",
+      "name": "Melanostigma gelatinosum",
+      "parent_id": 126106
+    },
+    "590493": {
+      "rank": "species",
+      "name": "Ichthyomyzon fossor",
+      "parent_id": 158537
+    },
+    "274132": {
+      "rank": "species",
+      "name": "Melanostigma inexpectatum",
+      "parent_id": 126106
+    },
+    "204563": {
+      "rank": "genus",
+      "name": "Scorpaenopsis",
+      "parent_id": 154409
+    },
+    "277518": {
+      "rank": "species",
+      "name": "Scorpaenopsis altirostris",
+      "parent_id": 204563
+    },
+    "206715": {
+      "rank": "genus",
+      "name": "Brachysomophis",
+      "parent_id": 151821
+    },
+    "279125": {
+      "rank": "species",
+      "name": "Brachysomophis cirrocheilos",
+      "parent_id": 206715
+    },
+    "218109": {
+      "rank": "species",
+      "name": "Scorpaenopsis barbata",
+      "parent_id": 204563
+    },
+    "101169": {
+      "rank": "genus",
+      "name": "Petromyzon",
+      "parent_id": 101165
+    },
+    "101174": {
+      "rank": "species",
+      "name": "Petromyzon marinus",
+      "parent_id": 101169
+    },
+    "279124": {
+      "rank": "species",
+      "name": "Brachysomophis atlanticus",
+      "parent_id": 206715
+    },
+    "234680": {
+      "rank": "species",
+      "name": "Melanostigma vitiazi",
+      "parent_id": 126106
+    },
+    "279128": {
+      "rank": "species",
+      "name": "Brachysomophis porphyreus",
+      "parent_id": 206715
+    },
+    "217560": {
+      "rank": "species",
+      "name": "Brachysomophis crocodilinus",
+      "parent_id": 206715
+    },
+    "279126": {
+      "rank": "species",
+      "name": "Brachysomophis henshawi",
+      "parent_id": 206715
+    },
+    "277560": {
+      "rank": "species",
+      "name": "Ctenochaetus flavicauda",
+      "parent_id": 204635
+    },
+    "279127": {
+      "rank": "species",
+      "name": "Brachysomophis longipinnis",
+      "parent_id": 206715
+    },
+    "279129": {
+      "rank": "species",
+      "name": "Brachysomophis umbonis",
+      "parent_id": 206715
+    },
+    "277519": {
+      "rank": "species",
+      "name": "Scorpaenopsis cacopsis",
+      "parent_id": 204563
+    },
+    "1021311": {
+      "rank": "species",
+      "name": "Ichthyomyzon castaneus",
+      "parent_id": 158537
+    },
+    "267127": {
+      "rank": "subfamily",
+      "name": "Lycodinae",
+      "parent_id": 125575
+    },
+    "234564": {
+      "rank": "genus",
+      "name": "Dieidolycus",
+      "parent_id": 267127
+    },
+    "279370": {
+      "rank": "species",
+      "name": "Dieidolycus adocetus",
+      "parent_id": 234564
+    },
+    "277520": {
+      "rank": "species",
+      "name": "Scorpaenopsis cirrosa",
+      "parent_id": 204563
+    },
+    "218107": {
+      "rank": "species",
+      "name": "Scorpaenopsis brevifrons",
+      "parent_id": 204563
+    },
+    "277521": {
+      "rank": "species",
+      "name": "Scorpaenopsis cotticeps",
+      "parent_id": 204563
+    },
+    "218103": {
+      "rank": "species",
+      "name": "Scorpaenopsis gilchristi",
+      "parent_id": 204563
+    },
+    "277526": {
+      "rank": "species",
+      "name": "Scorpaenopsis longispina",
+      "parent_id": 204563
+    },
+    "277525": {
+      "rank": "species",
+      "name": "Scorpaenopsis lactomaculata",
+      "parent_id": 204563
+    },
+    "218110": {
+      "rank": "species",
+      "name": "Scorpaenopsis diabolus",
+      "parent_id": 204563
+    },
+    "277523": {
+      "rank": "species",
+      "name": "Scorpaenopsis furneauxi",
+      "parent_id": 204563
+    },
+    "218102": {
+      "rank": "species",
+      "name": "Scorpaenopsis gibbosa",
+      "parent_id": 204563
+    },
+    "277530": {
+      "rank": "species",
+      "name": "Scorpaenopsis orientalis",
+      "parent_id": 204563
+    },
+    "277529": {
+      "rank": "species",
+      "name": "Scorpaenopsis obtusa",
+      "parent_id": 204563
+    },
+    "277527": {
+      "rank": "species",
+      "name": "Scorpaenopsis macrochir",
+      "parent_id": 204563
+    },
+    "218106": {
+      "rank": "species",
+      "name": "Scorpaenopsis venosa",
+      "parent_id": 204563
+    },
+    "277528": {
+      "rank": "species",
+      "name": "Scorpaenopsis neglecta",
+      "parent_id": 204563
+    },
+    "277538": {
+      "rank": "species",
+      "name": "Scorpaenopsis vittapinna",
+      "parent_id": 204563
+    },
+    "277536": {
+      "rank": "species",
+      "name": "Scorpaenopsis pusilla",
+      "parent_id": 204563
+    },
+    "277537": {
+      "rank": "species",
+      "name": "Scorpaenopsis ramaraoi",
+      "parent_id": 204563
+    },
+    "277533": {
+      "rank": "species",
+      "name": "Scorpaenopsis papuensis",
+      "parent_id": 204563
+    },
+    "277534": {
+      "rank": "species",
+      "name": "Scorpaenopsis pluralis",
+      "parent_id": 204563
+    },
+    "277535": {
+      "rank": "species",
+      "name": "Scorpaenopsis possi",
+      "parent_id": 204563
+    },
+    "277531": {
+      "rank": "species",
+      "name": "Scorpaenopsis oxycephala",
+      "parent_id": 204563
     }
   },
   "species_mappings": [
@@ -39595,6 +39890,558 @@
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arnoglossus+aspilus&scientificnames%5B%5D=Champsodon+longipinnis&scientificnames%5B%5D=Champsodon+machaeratus&scientificnames%5B%5D=Champsodon+sagittus&scientificnames%5B%5D=Choerodon+zamboange&scientificnames%5B%5D=Pseudojuloides+mesosigma&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Ichthyomyzon unicuspis",
+      "aphia_id_in_source": 158538,
+      "accepted_name": "Ichthyomyzon unicuspis",
+      "accepted_aphia_id": 158538,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158538",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-334",
+      "name_in_source": "Lampetra appendix",
+      "aphia_id_in_source": 158507,
+      "accepted_name": "Lethenteron appendix",
+      "accepted_aphia_id": 845581,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/845581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Lampetra appendix",
+      "aphia_id_in_source": 158507,
+      "accepted_name": "Lethenteron appendix",
+      "accepted_aphia_id": 845581,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/845581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-319",
+      "name_in_source": "Melanostigma gelatinosum",
+      "aphia_id_in_source": 221433,
+      "accepted_name": "Melanostigma gelatinosum",
+      "accepted_aphia_id": 221433,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221433",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Ichthyomyzon fossor",
+      "aphia_id_in_source": 590493,
+      "accepted_name": "Ichthyomyzon fossor",
+      "accepted_aphia_id": 590493,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/590493",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-319",
+      "name_in_source": "Melanostigma inexpectatum",
+      "aphia_id_in_source": 274132,
+      "accepted_name": "Melanostigma inexpectatum",
+      "accepted_aphia_id": 274132,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274132",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-334",
+      "name_in_source": "Lethenteron appendix",
+      "aphia_id_in_source": 845581,
+      "accepted_name": "Lethenteron appendix",
+      "accepted_aphia_id": 845581,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/845581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Lethenteron appendix",
+      "aphia_id_in_source": 845581,
+      "accepted_name": "Lethenteron appendix",
+      "accepted_aphia_id": 845581,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/845581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis altirostris",
+      "aphia_id_in_source": 277518,
+      "accepted_name": "Scorpaenopsis altirostris",
+      "accepted_aphia_id": 277518,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277518",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis cirrocheilos",
+      "aphia_id_in_source": 279125,
+      "accepted_name": "Brachysomophis cirrocheilos",
+      "accepted_aphia_id": 279125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis barbata",
+      "aphia_id_in_source": 218109,
+      "accepted_name": "Scorpaenopsis barbata",
+      "accepted_aphia_id": 218109,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-334",
+      "name_in_source": "Petromyzon marinus",
+      "aphia_id_in_source": 101174,
+      "accepted_name": "Petromyzon marinus",
+      "accepted_aphia_id": 101174,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/101174",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Petromyzon marinus",
+      "aphia_id_in_source": 101174,
+      "accepted_name": "Petromyzon marinus",
+      "accepted_aphia_id": 101174,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/101174",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis atlanticus",
+      "aphia_id_in_source": 279124,
+      "accepted_name": "Brachysomophis atlanticus",
+      "accepted_aphia_id": 279124,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279124",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-319",
+      "name_in_source": "Melanostigma vitiazi",
+      "aphia_id_in_source": 234680,
+      "accepted_name": "Melanostigma vitiazi",
+      "accepted_aphia_id": 234680,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/234680",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ichthyomyzon+fossor&scientificnames%5B%5D=Ichthyomyzon+unicuspis&scientificnames%5B%5D=Lampetra+appendix&scientificnames%5B%5D=Lethenteron+appendix&scientificnames%5B%5D=Melanostigma+gelatinosum&scientificnames%5B%5D=Melanostigma+inexpectatum&scientificnames%5B%5D=Melanostigma+vitiazi&scientificnames%5B%5D=Petromyzon+marinus&scientificnames%5B%5D=Scorpaenopsis+altirostris&scientificnames%5B%5D=Scorpaenopsis+barbata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis porphyreus",
+      "aphia_id_in_source": 279128,
+      "accepted_name": "Brachysomophis porphyreus",
+      "accepted_aphia_id": 279128,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279128",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis crocodilinus",
+      "aphia_id_in_source": 217560,
+      "accepted_name": "Brachysomophis crocodilinus",
+      "accepted_aphia_id": 217560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis henshawi",
+      "aphia_id_in_source": 279126,
+      "accepted_name": "Brachysomophis henshawi",
+      "accepted_aphia_id": 279126,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279126",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-318",
+      "name_in_source": "Ctenochaetus flavicauda",
+      "aphia_id_in_source": 277560,
+      "accepted_name": "Ctenochaetus flavicauda",
+      "accepted_aphia_id": 277560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis longipinnis",
+      "aphia_id_in_source": 279127,
+      "accepted_name": "Brachysomophis longipinnis",
+      "accepted_aphia_id": 279127,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279127",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-317",
+      "name_in_source": "Brachysomophis umbonis",
+      "aphia_id_in_source": 279129,
+      "accepted_name": "Brachysomophis umbonis",
+      "accepted_aphia_id": 279129,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279129",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis cacopsis",
+      "aphia_id_in_source": 277519,
+      "accepted_name": "Scorpaenopsis cacopsis",
+      "accepted_aphia_id": 277519,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277519",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Ichthyomyzon castaneus",
+      "aphia_id_in_source": 1021311,
+      "accepted_name": "Ichthyomyzon castaneus",
+      "accepted_aphia_id": 1021311,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021311",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-319",
+      "name_in_source": "Dieidolycus adocetus",
+      "aphia_id_in_source": 279370,
+      "accepted_name": "Dieidolycus adocetus",
+      "accepted_aphia_id": 279370,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279370",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Brachysomophis+atlanticus&scientificnames%5B%5D=Brachysomophis+cirrocheilos&scientificnames%5B%5D=Brachysomophis+crocodilinus&scientificnames%5B%5D=Brachysomophis+henshawi&scientificnames%5B%5D=Brachysomophis+longipinnis&scientificnames%5B%5D=Brachysomophis+porphyreus&scientificnames%5B%5D=Brachysomophis+umbonis&scientificnames%5B%5D=Ctenochaetus+flavicauda&scientificnames%5B%5D=Dieidolycus+adocetus&scientificnames%5B%5D=Ichthyomyzon+castaneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis cirrosa",
+      "aphia_id_in_source": 277520,
+      "accepted_name": "Scorpaenopsis cirrosa",
+      "accepted_aphia_id": 277520,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277520",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis brevifrons",
+      "aphia_id_in_source": 218107,
+      "accepted_name": "Scorpaenopsis brevifrons",
+      "accepted_aphia_id": 218107,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218107",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis cotticeps",
+      "aphia_id_in_source": 277521,
+      "accepted_name": "Scorpaenopsis cotticeps",
+      "accepted_aphia_id": 277521,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277521",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis gilchristi",
+      "aphia_id_in_source": 218103,
+      "accepted_name": "Scorpaenopsis gilchristi",
+      "accepted_aphia_id": 218103,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218103",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis longispina",
+      "aphia_id_in_source": 277526,
+      "accepted_name": "Scorpaenopsis longispina",
+      "accepted_aphia_id": 277526,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277526",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis lactomaculata",
+      "aphia_id_in_source": 277525,
+      "accepted_name": "Scorpaenopsis lactomaculata",
+      "accepted_aphia_id": 277525,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277525",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis diabolus",
+      "aphia_id_in_source": 218110,
+      "accepted_name": "Scorpaenopsis diabolus",
+      "accepted_aphia_id": 218110,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218110",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis furneauxi",
+      "aphia_id_in_source": 277523,
+      "accepted_name": "Scorpaenopsis furneauxi",
+      "accepted_aphia_id": 277523,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277523",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis gibbosa",
+      "aphia_id_in_source": 218102,
+      "accepted_name": "Scorpaenopsis gibbosa",
+      "accepted_aphia_id": 218102,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218102",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+brevifrons&scientificnames%5B%5D=Scorpaenopsis+cacopsis&scientificnames%5B%5D=Scorpaenopsis+cirrosa&scientificnames%5B%5D=Scorpaenopsis+cotticeps&scientificnames%5B%5D=Scorpaenopsis+diabolus&scientificnames%5B%5D=Scorpaenopsis+furneauxi&scientificnames%5B%5D=Scorpaenopsis+gibbosa&scientificnames%5B%5D=Scorpaenopsis+gilchristi&scientificnames%5B%5D=Scorpaenopsis+lactomaculata&scientificnames%5B%5D=Scorpaenopsis+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis orientalis",
+      "aphia_id_in_source": 277530,
+      "accepted_name": "Scorpaenopsis orientalis",
+      "accepted_aphia_id": 277530,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277530",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis obtusa",
+      "aphia_id_in_source": 277529,
+      "accepted_name": "Scorpaenopsis obtusa",
+      "accepted_aphia_id": 277529,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277529",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis macrochir",
+      "aphia_id_in_source": 277527,
+      "accepted_name": "Scorpaenopsis macrochir",
+      "accepted_aphia_id": 277527,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277527",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis venosa",
+      "aphia_id_in_source": 218106,
+      "accepted_name": "Scorpaenopsis venosa",
+      "accepted_aphia_id": 218106,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218106",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+venosa&scientificnames%5B%5D=Scorpaenopsis+vittapinna&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis neglecta",
+      "aphia_id_in_source": 277528,
+      "accepted_name": "Scorpaenopsis neglecta",
+      "accepted_aphia_id": 277528,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277528",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis vittapinna",
+      "aphia_id_in_source": 277538,
+      "accepted_name": "Scorpaenopsis vittapinna",
+      "accepted_aphia_id": 277538,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277538",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+venosa&scientificnames%5B%5D=Scorpaenopsis+vittapinna&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis pusilla",
+      "aphia_id_in_source": 277536,
+      "accepted_name": "Scorpaenopsis pusilla",
+      "accepted_aphia_id": 277536,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277536",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis ramaraoi",
+      "aphia_id_in_source": 277537,
+      "accepted_name": "Scorpaenopsis ramaraoi",
+      "accepted_aphia_id": 277537,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277537",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis papuensis",
+      "aphia_id_in_source": 277533,
+      "accepted_name": "Scorpaenopsis papuensis",
+      "accepted_aphia_id": 277533,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis pluralis",
+      "aphia_id_in_source": 277534,
+      "accepted_name": "Scorpaenopsis pluralis",
+      "accepted_aphia_id": 277534,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277534",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis possi",
+      "aphia_id_in_source": 277535,
+      "accepted_name": "Scorpaenopsis possi",
+      "accepted_aphia_id": 277535,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277535",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-316",
+      "name_in_source": "Scorpaenopsis oxycephala",
+      "aphia_id_in_source": 277531,
+      "accepted_name": "Scorpaenopsis oxycephala",
+      "accepted_aphia_id": 277531,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277531",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scorpaenopsis+macrochir&scientificnames%5B%5D=Scorpaenopsis+neglecta&scientificnames%5B%5D=Scorpaenopsis+obtusa&scientificnames%5B%5D=Scorpaenopsis+orientalis&scientificnames%5B%5D=Scorpaenopsis+oxycephala&scientificnames%5B%5D=Scorpaenopsis+papuensis&scientificnames%5B%5D=Scorpaenopsis+pluralis&scientificnames%5B%5D=Scorpaenopsis+possi&scientificnames%5B%5D=Scorpaenopsis+pusilla&scientificnames%5B%5D=Scorpaenopsis+ramaraoi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-335",
+      "name_in_source": "Lampetra lamottei",
+      "aphia_id_in_source": 1620140,
+      "accepted_name": "Lethenteron appendix",
+      "accepted_aphia_id": 845581,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/845581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lampetra+lamottei&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "possibly a synonym and misspelling"
     }
   ],
   "unresolved_name_notes": [
