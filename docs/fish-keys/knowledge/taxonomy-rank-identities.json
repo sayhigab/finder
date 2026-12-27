@@ -2826,6 +2826,56 @@
       "rank": "genus",
       "name": "Pseudopercis",
       "parent_id": 151413
+    },
+    "125499": {
+      "rank": "family",
+      "name": "Neoscopelidae",
+      "parent_id": 10309
+    },
+    "125449": {
+      "rank": "family",
+      "name": "Synodontidae",
+      "parent_id": 1901802
+    },
+    "1901802": {
+      "rank": "suborder",
+      "name": "Synodontoidei",
+      "parent_id": 10308
+    },
+    "125835": {
+      "rank": "genus",
+      "name": "Neoscopelus",
+      "parent_id": 125499
+    },
+    "125685": {
+      "rank": "genus",
+      "name": "Saurida",
+      "parent_id": 1901803
+    },
+    "1901803": {
+      "rank": "family",
+      "name": "Harpadontidae",
+      "parent_id": 1848715
+    },
+    "1848715": {
+      "rank": "suborder",
+      "name": "Aulopoidei",
+      "parent_id": 10308
+    },
+    "125836": {
+      "rank": "genus",
+      "name": "Scopelengys",
+      "parent_id": 125499
+    },
+    "125686": {
+      "rank": "genus",
+      "name": "Synodus",
+      "parent_id": 125449
+    },
+    "158883": {
+      "rank": "genus",
+      "name": "Trachinocephalus",
+      "parent_id": 125449
     }
   },
   "rank_mappings": [
@@ -3254,6 +3304,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Myctophidae",
+      "reports": [
+        "KEY-573"
+      ],
+      "source_aphia_id": 125498,
+      "source_authority": "Gill, 1893",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125498,
+      "accepted_name": "Myctophidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125498",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Myliobatidae",
       "reports": [
         "KEY-882"
@@ -3266,6 +3332,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105710",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Neoscopelidae",
+      "reports": [
+        "KEY-573"
+      ],
+      "source_aphia_id": 125499,
+      "source_authority": "Jordan, 1901",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125499,
+      "accepted_name": "Neoscopelidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125499",
       "inference_eligible": false
     },
     {
@@ -3493,6 +3575,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Percidae&scientificnames%5B%5D=Percopsidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Sciaenidae&scientificnames%5B%5D=Melanostigma&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125558",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Synodontidae",
+      "reports": [
+        "KEY-573"
+      ],
+      "source_aphia_id": 125449,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125449,
+      "accepted_name": "Synodontidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125449",
       "inference_eligible": false
     },
     {
@@ -6861,6 +6959,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Neoscopelus",
+      "reports": [
+        "KEY-580"
+      ],
+      "source_aphia_id": 125835,
+      "source_authority": "Johnson, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125835,
+      "accepted_name": "Neoscopelus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125835",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nezumia",
       "reports": [
         "KEY-461"
@@ -8208,6 +8322,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Saurida",
+      "reports": [
+        "KEY-574"
+      ],
+      "source_aphia_id": 125685,
+      "source_authority": "Valenciennes, 1850",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125685,
+      "accepted_name": "Saurida",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125685",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Scartelaos",
       "reports": [
         "KEY-358"
@@ -8252,6 +8382,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Diptychus&scientificnames%5B%5D=Gymnodiptychus&scientificnames%5B%5D=Oxygymnocypris&scientificnames%5B%5D=Ptychobarbus&scientificnames%5B%5D=Schizopygopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270829",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Scopelengys",
+      "reports": [
+        "KEY-580"
+      ],
+      "source_aphia_id": 125836,
+      "source_authority": "Alcock, 1890",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125836,
+      "accepted_name": "Scopelengys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125836",
       "inference_eligible": false
     },
     {
@@ -8577,6 +8723,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Synodus",
+      "reports": [
+        "KEY-574"
+      ],
+      "source_aphia_id": 125686,
+      "source_authority": "Scopoli, 1777",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125686,
+      "accepted_name": "Synodus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125686",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Taenioides",
       "reports": [
         "KEY-355"
@@ -8733,6 +8895,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synclidopus&scientificnames%5B%5D=Takifugu&scientificnames%5B%5D=Talismania&scientificnames%5B%5D=Tetrosomus&scientificnames%5B%5D=Torquigener&scientificnames%5B%5D=Tosarhombus&scientificnames%5B%5D=Triplophos&scientificnames%5B%5D=Vinciguerria&scientificnames%5B%5D=Woodsia&scientificnames%5B%5D=Xenodermichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271112",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Trachinocephalus",
+      "reports": [
+        "KEY-574"
+      ],
+      "source_aphia_id": 158883,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158883,
+      "accepted_name": "Trachinocephalus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158883",
       "inference_eligible": false
     },
     {
@@ -9229,7 +9407,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Balitora&scientificnames%5B%5D=Balitoropsis&scientificnames%5B%5D=Etelis&scientificnames%5B%5D=Paracaesio&scientificnames%5B%5D=Sinohomaloptera&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "subgenus",
@@ -9239,7 +9417,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Balitora&scientificnames%5B%5D=Balitoropsis&scientificnames%5B%5D=Etelis&scientificnames%5B%5D=Paracaesio&scientificnames%5B%5D=Sinohomaloptera&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "subgenus",
@@ -9249,7 +9427,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Balitora&scientificnames%5B%5D=Balitoropsis&scientificnames%5B%5D=Etelis&scientificnames%5B%5D=Paracaesio&scientificnames%5B%5D=Sinohomaloptera&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "tribe",
@@ -9259,7 +9437,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     },
     {
       "source_rank": "tribe",
@@ -9269,7 +9447,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false#request_failed"
     }
   ]
 }
