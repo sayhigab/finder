@@ -176,6 +176,24 @@
         "family": "Gobionidae",
         "nominal_only": true
       }
+    },
+    {
+      "name_in_source": "Tachysurus pratti",
+      "reports": [
+        "KEY-662"
+      ],
+      "accepted_aphia_id": null,
+      "inference_eligible": false,
+      "reason": "WoRMS exact name query returned HTTP204 / zero records. Catalog of Fishes lists Tachysurus pratti (Günther 1892) as valid species, family Bagridae; nominal only, no inferred AphiaID.",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tachysurus%20pratti?like=false&marine_only=false",
+      "other_authority_source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=54601",
+      "Catalog_of_Fishes": {
+        "catalog_spid": 54601,
+        "current_status": "valid_species",
+        "accepted_name": "Tachysurus pratti",
+        "family": "Bagridae",
+        "nominal_only": true
+      }
     }
   ]
 }
