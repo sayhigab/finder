@@ -15,7 +15,7 @@
 | schema_version | Versão do esquema, inicialmente 1.0. |
 | taxon, taxon_source | Binômio e referência taxonômica temporal; nome conforme fonte, não declaração de validade atual. |
 | character_id, label_pt | Identificador estável e rótulo em português; não combinar características anatomicamente distintas. |
-| unit | count, mm, percent_SL (comprimento padrão), percent_HL (comprimento da cabeça), percent_BL (comprimento corporal segundo o protocolo e o estágio explicitados pela fonte larval; não presumir SL), ratio, scale_rows (fileiras de escamas na convenção de contagem da fonte, inteiros ou incrementos de 0,5) ou categorical. Não converter sem definição. |
+| unit | count, mm, percent_SL (comprimento padrão), percent_TL (comprimento total explicitamente definido pela fonte), percent_HL (comprimento da cabeça), percent_BL (comprimento corporal segundo o protocolo e o estágio explicitados pela fonte larval; não presumir SL), ratio, scale_rows (fileiras de escamas na convenção de contagem da fonte, inteiros ou incrementos de 0,5) ou categorical. Não converter sem definição. |
 | operator | equals (value), interval (min/max inclusivos), gte ou lt (value). |
 | observation | lateral (perfil), extended_lateral (nadadeira estendida), calibrated_lateral (landmarks e geometria confiáveis), macro_lateral (alta resolução), specimen_exam (exame de espécime), laboratory_larva (exame de larvas em laboratório). É requisito proposto de observação, não promessa de reconhecimento automático. |
 | scope | Fonte/amostra/estágio/sexo/condições; quando ausentes, não inferir. |
@@ -53,3 +53,5 @@ O status `authority_combination_variant` representa a correspondência nominal d
 Rank subgenérico histórico: `rank: subgenus` distingue o conceito explicitamente descrito no nível de subgênero (por exemplo KEY-521) do gênero homônimo. A resolução nominal supõe correspondência exata do rank, não a promoção a gênero ou outra circunscrição; ausência de registro ou rank divergente permanece pendente e `inference_eligible: false`.
 
 A unidade `percent_BL` preserva proporções larvais publicadas como porcentagem de comprimento corporal (BL). O denominador pode ser comprimento notocordal ou padrão conforme o estágio e protocolo da publicação. Não converter em `percent_SL` ou misturar pré-flexão, flexão e pós-flexão, mesmo que uma fonte use uma faixa combinada. O estágio e a ausência de n por caráter permanecem no registro; fatos de conceitos históricos continuam não elegíveis para inferência.
+
+`percent_TL` conserva medidas explicitamente denominadas pelo comprimento total na fonte. Não converter em `percent_SL`, `percent_BL` ou `percent_HL` sem geometria e protocolo comprovados. Na conversão exata de cm ou polegada para mm, os campos opcionais `source_unit`, `source_value`, `source_min` e `source_max` preservam a medida tal como publicada; conversão dimensional não define o eixo corporal.
