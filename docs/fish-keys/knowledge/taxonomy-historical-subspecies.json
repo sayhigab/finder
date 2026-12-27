@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0",
+  "retrieved_on": "2026-12-27",
+  "scope": "Selected historical subspecies labels in Chinese keys 497, 498, 503, 504 and 506. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, CAS species statuses and unresolved labels. Not an inference model; no transfer of characters, no automatic synonym collapse.",
+  "nodes_by_aphia_id": {
+    "1": {
+      "name": "Biota",
+      "rank": "superdomain",
+      "parent_id": null
+    },
+    "2": {
+      "name": "Animalia",
+      "rank": "kingdom",
+      "parent_id": 1
+    },
+    "1821": {
+      "name": "Chordata",
+      "rank": "phylum",
+      "parent_id": 2
+    },
+    "146419": {
+      "name": "Vertebrata",
+      "rank": "subphylum",
+      "parent_id": 1821
+    },
+    "1828": {
+      "name": "Gnathostomata",
+      "rank": "infraphylum",
+      "parent_id": 146419
+    },
+    "152352": {
+      "name": "Osteichthyes",
+      "rank": "parvphylum",
+      "parent_id": 1828
+    },
+    "10194": {
+      "name": "Actinopterygii",
+      "rank": "gigaclass",
+      "parent_id": 152352
+    },
+    "843664": {
+      "name": "Actinopteri",
+      "rank": "superclass",
+      "parent_id": 10194
+    },
+    "293496": {
+      "name": "Teleostei",
+      "rank": "class",
+      "parent_id": 843664
+    },
+    "154156": {
+      "name": "Cypriniformes",
+      "rank": "order",
+      "parent_id": 293496
+    },
+    "154163": {
+      "name": "Cyprinidae",
+      "rank": "family",
+      "parent_id": 154156
+    },
+    "270947": {
+      "name": "Spinibarbus",
+      "rank": "genus",
+      "parent_id": 154163
+    },
+    "1016276": {
+      "name": "Spinibarbus denticulatus",
+      "rank": "species",
+      "parent_id": 270947
+    },
+    "270339": {
+      "name": "Percocypris",
+      "rank": "genus",
+      "parent_id": 154163
+    },
+    "1015890": {
+      "name": "Percocypris pingi",
+      "rank": "species",
+      "parent_id": 270339
+    },
+    "1525365": {
+      "name": "Percocypris tchangi",
+      "rank": "species",
+      "parent_id": 270339
+    },
+    "1015300": {
+      "name": "Percocypris regani",
+      "rank": "species",
+      "parent_id": 270339
+    },
+    "826614": {
+      "name": "Barbinae",
+      "rank": "subfamily",
+      "parent_id": 154163
+    },
+    "268218": {
+      "name": "Acrossocheilus",
+      "rank": "genus",
+      "parent_id": 826614
+    },
+    "1018165": {
+      "name": "Acrossocheilus kreyenbergii",
+      "rank": "species",
+      "parent_id": 268218
+    },
+    "1012710": {
+      "name": "Acrossocheilus microstoma",
+      "rank": "species",
+      "parent_id": 268218
+    },
+    "269164": {
+      "name": "Folifer",
+      "rank": "genus",
+      "parent_id": 154163
+    },
+    "280793": {
+      "name": "Folifer brevifilis",
+      "rank": "species",
+      "parent_id": 269164
+    }
+  },
+  "subspecies_mappings": [
+    {
+      "report": "KEY-497",
+      "name_in_source": "Spinibarbus denticulatus denticulatus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=497",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Spinibarbus denticulatus denticulatus",
+        "source_id": 1627426,
+        "source_rank": "Subspecies",
+        "authority": "(Oshima, 1926)",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1016276,
+        "accepted_name": "Spinibarbus denticulatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spinibarbus%20denticulatus%20denticulatus?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627426",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016276",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 3556,
+        "name_at_current_status": "Spinibarbichthys denticulatus",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3556",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-497",
+      "name_in_source": "Spinibarbus denticulatus yunnanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=497",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spinibarbus%20denticulatus%20yunnanensis?like=false&marine_only=false"
+      },
+      "other_source": {
+        "name": "Spinibarbus denticulatus yunnanensis",
+        "status": "listed_historically_or_regionally_not_verified_current_identity",
+        "source": "https://datacenter.kiz.ac.cn/DataBase/SouthwestVertebrateDetail/16187"
+      }
+    },
+    {
+      "report": "KEY-497",
+      "name_in_source": "Spinibarbus denticulatus polylepis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=497",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Spinibarbus denticulatus polylepis",
+        "source_id": 1524088,
+        "source_rank": "Subspecies",
+        "authority": "Chu, 1989",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1016276,
+        "accepted_name": "Spinibarbus denticulatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spinibarbus%20denticulatus%20polylepis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1524088",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016276",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 64060,
+        "name_at_current_status": "Spinibarbus polylepis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=64060",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-498",
+      "name_in_source": "Percocypris pingi pingi",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=498",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Percocypris pingi pingi",
+        "source_id": 1526437,
+        "source_rank": "Subspecies",
+        "authority": "(Tchang, 1930)",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1015890,
+        "accepted_name": "Percocypris pingi",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Percocypris%20pingi%20pingi?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1526437",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015890",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 3532,
+        "name_at_current_status": "Percocypris pingi",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3532",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-498",
+      "name_in_source": "Percocypris pingi retrodorsalis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=498",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Percocypris pingi retrodorsalis",
+        "source_id": 1593478,
+        "source_rank": "Subspecies",
+        "authority": "Cui & Chu, 1990",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1525365,
+        "accepted_name": "Percocypris tchangi",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Percocypris%20pingi%20retrodorsalis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1593478",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525365",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 60158,
+        "name_at_current_status": "Percocypris retrodorsalis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=60158",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-498",
+      "name_in_source": "Percocypris pingi regani",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=498",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Percocypris pingi regani",
+        "source_id": 1627049,
+        "source_rank": "Subspecies",
+        "authority": "(Tchang, 1935)",
+        "status": "unaccepted",
+        "unacceptreason": "senior synonym",
+        "accepted_id": 1015300,
+        "accepted_name": "Percocypris regani",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Percocypris%20pingi%20regani?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627049",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015300",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 31492,
+        "name_at_current_status": "Percocypris regani",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=31492",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-503",
+      "name_in_source": "Acrossocheilus hemispinus cinctus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=503",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Acrossocheilus hemispinus cinctus",
+        "source_id": 1627203,
+        "source_rank": "Subspecies",
+        "authority": "(Lin, 1931)",
+        "status": "unaccepted",
+        "unacceptreason": "junior synonym",
+        "accepted_id": 1018165,
+        "accepted_name": "Acrossocheilus kreyenbergii",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acrossocheilus%20hemispinus%20cinctus?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1627203",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018165",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 63778,
+        "name_at_current_status": "Acrossocheilus kreyenbergii",
+        "status": "uncertain",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=63778",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-503",
+      "name_in_source": "Acrossocheilus iridescens longipinnis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=503",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acrossocheilus%20iridescens%20longipinnis?like=false&marine_only=false"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 28779,
+        "name_at_current_status": "Masticbarbus longipinnis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=28779",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-503",
+      "name_in_source": "Acrossocheilus iridescens yuanjiangensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=503",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Acrossocheilus iridescens yuanjiangensis",
+        "source_id": 323580,
+        "source_rank": "Subspecies",
+        "authority": "Wu & Lin, 1977",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1012710,
+        "accepted_name": "Acrossocheilus microstoma",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acrossocheilus%20iridescens%20yuanjiangensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/323580",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012710",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 8449,
+        "name_at_current_status": "Masticbarbus microstoma",
+        "status": "synonym",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=8449",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-504",
+      "name_in_source": "Onychostoma ovalis ovalis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=504",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Onychostoma%20ovalis%20ovalis?like=false&marine_only=false"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 32007,
+        "name_at_current_status": "Onychostoma ovale",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=32007",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-504",
+      "name_in_source": "Onychostoma ovalis rhomboides",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=504",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "status": "no_unique_exact_subspecies_record",
+        "source_id": null,
+        "accepted_id": null,
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Onychostoma%20ovalis%20rhomboides?like=false&marine_only=false"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 32012,
+        "name_at_current_status": "Onychostoma ovale",
+        "status": "synonym",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=32012",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-506",
+      "name_in_source": "Tor brevifilis hainanensis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=506",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Tor brevifilis hainanensis",
+        "source_id": 324276,
+        "source_rank": "Subspecies",
+        "authority": "Wu, 1977",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 280793,
+        "accepted_name": "Folifer brevifilis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tor%20brevifilis%20hainanensis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/324276",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280793",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 8471,
+        "name_at_current_status": "Folifer hainanensis",
+        "status": "uncertain",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=8471",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    },
+    {
+      "report": "KEY-506",
+      "name_in_source": "Tor brevifilis brevifilis",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=506",
+      "source_scope": "Historical terminal as rendered in complete FishBase key; original printed monograph not independently accessible. Nominal mapping only, not reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Tor brevifilis brevifilis",
+        "source_id": 324275,
+        "source_rank": "Subspecies",
+        "authority": "(Peters, 1881)",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 280793,
+        "accepted_name": "Folifer brevifilis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tor%20brevifilis%20brevifilis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/324275",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280793",
+        "accepted_rank": "species"
+      },
+      "Catalog_of_Fishes": {
+        "catalog_spid": 3593,
+        "name_at_current_status": "Folifer brevifilis",
+        "status": "valid_species",
+        "source": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3593",
+        "rank": "species",
+        "authority_note": "Separate source; neither status nor shared nominal name means biological equivalence."
+      }
+    }
+  ]
+}

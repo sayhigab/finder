@@ -16,6 +16,8 @@ Uma leitura integral da versão publicada também pode revelar uma remissão sem
 
 O [crosswalk independente de gêneros CAS](knowledge/taxonomy-cas-genus-ranks.json) documenta nomes aceitos e identificadores de gênero (genid), subfamília, família, subordem, ordem e classe conforme o Catalog of Fishes. A classificação histórica Barbinae nas chaves chinesas de 2000 abrange gêneros hoje distribuídos entre subfamílias distintas; o vínculo nomenclatural atual não permite transferir o diagnóstico histórico à circunscrição moderna. Os nomes e ranks de pais são registrados como a autoridade os declara, sem inventar identificadores quando não disponíveis. WoRMS continua uma cadeia separada. Todas as relações são documentais, sem inferência de caráter.
 
+Os [nomes de subespécies históricas](knowledge/taxonomy-historical-subspecies.json) preservam o trinômio e o rank tal como lidos nas chaves digitais, com identificação explícita das correspondências nominais WoRMS a espécies atualmente aceitas, quando recuperadas, e a Cadeia CAS separada. Por exemplo, a mudança da circunscrição de Spinibarbus denticulatus polylepis e Percocypris pingi retrodorsalis recebe resultados diferentes nas duas autoridades. Os casos sem registro exato WoRMS não ganham ID por truncamento do trinômio; a informação de outra autoridade mantém seu próprio status, inclusive incerto. Nenhuma correspondência reidentifica amostras históricas ou autoriza fundir perfis.
+
 ## 2. Inferência do nível mais específico
 
 1. O componente visual localiza o indivíduo, classifica ou estima caracteres observáveis com incerteza; qualidade e visibilidade são entradas. A ausência de observação NÃO significa ausência da estrutura.
