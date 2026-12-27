@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2110 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2235 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -16390,6 +16390,801 @@
       "rank": "species",
       "name": "Scorpaenopsis oxycephala",
       "parent_id": 204563
+    },
+    "154197": {
+      "rank": "family",
+      "name": "Ictaluridae",
+      "parent_id": 1909292
+    },
+    "154198": {
+      "rank": "genus",
+      "name": "Ameiurus",
+      "parent_id": 154197
+    },
+    "154201": {
+      "rank": "species",
+      "name": "Ameiurus natalis",
+      "parent_id": 154198
+    },
+    "126791": {
+      "rank": "species",
+      "name": "Callionymus filamentosus",
+      "parent_id": 125930
+    },
+    "273181": {
+      "rank": "species",
+      "name": "Callionymus fluviatilis",
+      "parent_id": 125930
+    },
+    "273164": {
+      "rank": "species",
+      "name": "Callionymus belcheri",
+      "parent_id": 125930
+    },
+    "268304": {
+      "rank": "genus",
+      "name": "Anaora",
+      "parent_id": 125522
+    },
+    "279602": {
+      "rank": "species",
+      "name": "Anaora tentaculata",
+      "parent_id": 268304
+    },
+    "154370": {
+      "rank": "species",
+      "name": "Ameiurus nebulosus",
+      "parent_id": 154198
+    },
+    "273205": {
+      "rank": "species",
+      "name": "Callionymus meridionalis",
+      "parent_id": 125930
+    },
+    "273185": {
+      "rank": "species",
+      "name": "Callionymus grossi",
+      "parent_id": 125930
+    },
+    "273220": {
+      "rank": "species",
+      "name": "Callionymus russelli",
+      "parent_id": 125930
+    },
+    "219775": {
+      "rank": "species",
+      "name": "Callionymus sagitta",
+      "parent_id": 125930
+    },
+    "154205": {
+      "rank": "species",
+      "name": "Ameiurus melas",
+      "parent_id": 154198
+    },
+    "154156": {
+      "rank": "order",
+      "name": "Cypriniformes",
+      "parent_id": 293496
+    },
+    "154163": {
+      "rank": "family",
+      "name": "Cyprinidae",
+      "parent_id": 154156
+    },
+    "826615": {
+      "rank": "subfamily",
+      "name": "Cyprininae",
+      "parent_id": 154163
+    },
+    "154296": {
+      "rank": "genus",
+      "name": "Carassius",
+      "parent_id": 826615
+    },
+    "154298": {
+      "rank": "species",
+      "name": "Carassius auratus",
+      "parent_id": 154296
+    },
+    "273204": {
+      "rank": "species",
+      "name": "Callionymus melanotopterus",
+      "parent_id": 125930
+    },
+    "10305": {
+      "rank": "order",
+      "name": "Salmoniformes",
+      "parent_id": 293496
+    },
+    "125587": {
+      "rank": "family",
+      "name": "Salmonidae",
+      "parent_id": 10305
+    },
+    "154736": {
+      "rank": "subfamily",
+      "name": "Coregoninae",
+      "parent_id": 125587
+    },
+    "126139": {
+      "rank": "genus",
+      "name": "Coregonus",
+      "parent_id": 154736
+    },
+    "158726": {
+      "rank": "species",
+      "name": "Coregonus clupeaformis",
+      "parent_id": 126139
+    },
+    "154280": {
+      "rank": "genus",
+      "name": "Cyprinus",
+      "parent_id": 826615
+    },
+    "154582": {
+      "rank": "species",
+      "name": "Cyprinus carpio",
+      "parent_id": 154280
+    },
+    "158725": {
+      "rank": "species",
+      "name": "Coregonus artedi",
+      "parent_id": 126139
+    },
+    "269055": {
+      "rank": "genus",
+      "name": "Eleutherochir",
+      "parent_id": 125522
+    },
+    "280637": {
+      "rank": "species",
+      "name": "Eleutherochir opercularis",
+      "parent_id": 269055
+    },
+    "276334": {
+      "rank": "species",
+      "name": "Diplogrammus goramensis",
+      "parent_id": 159614
+    },
+    "206943": {
+      "rank": "genus",
+      "name": "Encrasicholina",
+      "parent_id": 1848003
+    },
+    "219980": {
+      "rank": "species",
+      "name": "Encrasicholina heteroloba",
+      "parent_id": 206943
+    },
+    "219982": {
+      "rank": "species",
+      "name": "Encrasicholina punctifer",
+      "parent_id": 206943
+    },
+    "154206": {
+      "rank": "order",
+      "name": "Esociformes",
+      "parent_id": 293496
+    },
+    "154207": {
+      "rank": "family",
+      "name": "Esocidae",
+      "parent_id": 154206
+    },
+    "1848465": {
+      "rank": "subfamily",
+      "name": "Esocinae",
+      "parent_id": 154207
+    },
+    "154208": {
+      "rank": "genus",
+      "name": "Esox",
+      "parent_id": 1848465
+    },
+    "1021987": {
+      "rank": "species",
+      "name": "Esox americanus",
+      "parent_id": 154208
+    },
+    "151413": {
+      "rank": "family",
+      "name": "Pinguipedidae",
+      "parent_id": 1915903
+    },
+    "204083": {
+      "rank": "genus",
+      "name": "Parapercis",
+      "parent_id": 151413
+    },
+    "219149": {
+      "rank": "species",
+      "name": "Parapercis maculata",
+      "parent_id": 204083
+    },
+    "219147": {
+      "rank": "species",
+      "name": "Parapercis millepunctata",
+      "parent_id": 204083
+    },
+    "279330": {
+      "rank": "species",
+      "name": "Encrasicholina oligobranchus",
+      "parent_id": 206943
+    },
+    "219981": {
+      "rank": "species",
+      "name": "Encrasicholina devisi",
+      "parent_id": 206943
+    },
+    "277006": {
+      "rank": "species",
+      "name": "Parapercis muronis",
+      "parent_id": 204083
+    },
+    "277013": {
+      "rank": "species",
+      "name": "Parapercis rufa",
+      "parent_id": 204083
+    },
+    "277016": {
+      "rank": "species",
+      "name": "Parapercis snyderi",
+      "parent_id": 204083
+    },
+    "219145": {
+      "rank": "species",
+      "name": "Parapercis somaliensis",
+      "parent_id": 204083
+    },
+    "219153": {
+      "rank": "species",
+      "name": "Parapercis alboguttata",
+      "parent_id": 204083
+    },
+    "219154": {
+      "rank": "species",
+      "name": "Parapercis nebulosa",
+      "parent_id": 204083
+    },
+    "276985": {
+      "rank": "species",
+      "name": "Parapercis biordinis",
+      "parent_id": 204083
+    },
+    "219155": {
+      "rank": "species",
+      "name": "Parapercis cylindrica",
+      "parent_id": 204083
+    },
+    "276987": {
+      "rank": "species",
+      "name": "Parapercis clathrata",
+      "parent_id": 204083
+    },
+    "276994": {
+      "rank": "species",
+      "name": "Parapercis filamentosa",
+      "parent_id": 204083
+    },
+    "154188": {
+      "rank": "subfamily",
+      "name": "Salmoninae",
+      "parent_id": 125587
+    },
+    "126140": {
+      "rank": "genus",
+      "name": "Oncorhynchus",
+      "parent_id": 154188
+    },
+    "127185": {
+      "rank": "species",
+      "name": "Oncorhynchus mykiss",
+      "parent_id": 126140
+    },
+    "206924": {
+      "rank": "genus",
+      "name": "Stolephorus",
+      "parent_id": 1848003
+    },
+    "275321": {
+      "rank": "species",
+      "name": "Stolephorus chinensis",
+      "parent_id": 206924
+    },
+    "152017": {
+      "rank": "species",
+      "name": "Stolephorus commersonnii",
+      "parent_id": 206924
+    },
+    "212284": {
+      "rank": "species",
+      "name": "Stolephorus insularis",
+      "parent_id": 206924
+    },
+    "279331": {
+      "rank": "species",
+      "name": "Encrasicholina purpurea",
+      "parent_id": 206943
+    },
+    "275326": {
+      "rank": "species",
+      "name": "Stolephorus ronquilloi",
+      "parent_id": 206924
+    },
+    "275328": {
+      "rank": "species",
+      "name": "Stolephorus tri",
+      "parent_id": 206924
+    },
+    "212287": {
+      "rank": "species",
+      "name": "Stolephorus holodon",
+      "parent_id": 206924
+    },
+    "212280": {
+      "rank": "species",
+      "name": "Stolephorus indicus",
+      "parent_id": 206924
+    },
+    "276341": {
+      "rank": "species",
+      "name": "Foetorepus calauropomus",
+      "parent_id": 159622
+    },
+    "219144": {
+      "rank": "species",
+      "name": "Parapercis xanthozona",
+      "parent_id": 204083
+    },
+    "270532": {
+      "rank": "genus",
+      "name": "Prosopium",
+      "parent_id": 154736
+    },
+    "282373": {
+      "rank": "species",
+      "name": "Prosopium cylindraceum",
+      "parent_id": 270532
+    },
+    "270673": {
+      "rank": "genus",
+      "name": "Pylodictis",
+      "parent_id": 154197
+    },
+    "594798": {
+      "rank": "species",
+      "name": "Pylodictis olivaris",
+      "parent_id": 270673
+    },
+    "126142": {
+      "rank": "genus",
+      "name": "Salvelinus",
+      "parent_id": 154188
+    },
+    "154241": {
+      "rank": "species",
+      "name": "Salvelinus fontinalis",
+      "parent_id": 126142
+    },
+    "126141": {
+      "rank": "genus",
+      "name": "Salmo",
+      "parent_id": 154188
+    },
+    "127187": {
+      "rank": "species",
+      "name": "Salmo trutta",
+      "parent_id": 126141
+    },
+    "127186": {
+      "rank": "species",
+      "name": "Salmo salar",
+      "parent_id": 126141
+    },
+    "1517458": {
+      "rank": "family",
+      "name": "Tincidae",
+      "parent_id": 154156
+    },
+    "154341": {
+      "rank": "genus",
+      "name": "Tinca",
+      "parent_id": 1517458
+    },
+    "154343": {
+      "rank": "species",
+      "name": "Tinca tinca",
+      "parent_id": 154341
+    },
+    "275316": {
+      "rank": "species",
+      "name": "Stolephorus andhraensis",
+      "parent_id": 206924
+    },
+    "277018": {
+      "rank": "species",
+      "name": "Parapercis striolata",
+      "parent_id": 204083
+    },
+    "275318": {
+      "rank": "species",
+      "name": "Stolephorus baganensis",
+      "parent_id": 206924
+    },
+    "273258": {
+      "rank": "species",
+      "name": "Synchiropus rameus",
+      "parent_id": 125932
+    },
+    "272964": {
+      "rank": "species",
+      "name": "Acanthurus nubilus",
+      "parent_id": 125908
+    },
+    "219630": {
+      "rank": "species",
+      "name": "Acanthurus triostegus",
+      "parent_id": 125908
+    },
+    "219648": {
+      "rank": "species",
+      "name": "Acanthurus pyroferus",
+      "parent_id": 125908
+    },
+    "219625": {
+      "rank": "species",
+      "name": "Acanthurus olivaceus",
+      "parent_id": 125908
+    },
+    "219642": {
+      "rank": "species",
+      "name": "Acanthurus nigroris",
+      "parent_id": 125908
+    },
+    "219646": {
+      "rank": "species",
+      "name": "Acanthurus thompsoni",
+      "parent_id": 125908
+    },
+    "219634": {
+      "rank": "species",
+      "name": "Acanthurus xanthopterus",
+      "parent_id": 125908
+    },
+    "219629": {
+      "rank": "species",
+      "name": "Acanthurus leucocheilus",
+      "parent_id": 125908
+    },
+    "273197": {
+      "rank": "species",
+      "name": "Callionymus limiceps",
+      "parent_id": 125930
+    },
+    "272962": {
+      "rank": "species",
+      "name": "Acanthurus japonicus",
+      "parent_id": 125908
+    },
+    "273191": {
+      "rank": "species",
+      "name": "Callionymus japonicus",
+      "parent_id": 125930
+    },
+    "219644": {
+      "rank": "species",
+      "name": "Acanthurus tristis",
+      "parent_id": 125908
+    },
+    "272963": {
+      "rank": "species",
+      "name": "Acanthurus maculiceps",
+      "parent_id": 125908
+    },
+    "219628": {
+      "rank": "species",
+      "name": "Acanthurus leucosternon",
+      "parent_id": 125908
+    },
+    "159582": {
+      "rank": "species",
+      "name": "Acanthurus lineatus",
+      "parent_id": 125908
+    },
+    "219651": {
+      "rank": "species",
+      "name": "Acanthurus mata",
+      "parent_id": 125908
+    },
+    "219624": {
+      "rank": "species",
+      "name": "Acanthurus leucopareius",
+      "parent_id": 125908
+    },
+    "219638": {
+      "rank": "species",
+      "name": "Acanthurus nigricans",
+      "parent_id": 125908
+    },
+    "272957": {
+      "rank": "species",
+      "name": "Acanthurus achilles",
+      "parent_id": 125908
+    },
+    "219640": {
+      "rank": "species",
+      "name": "Acanthurus nigrofuscus",
+      "parent_id": 125908
+    },
+    "272958": {
+      "rank": "species",
+      "name": "Acanthurus albipectoralis",
+      "parent_id": 125908
+    },
+    "219633": {
+      "rank": "species",
+      "name": "Acanthurus auranticavus",
+      "parent_id": 125908
+    },
+    "219626": {
+      "rank": "species",
+      "name": "Acanthurus nigricauda",
+      "parent_id": 125908
+    },
+    "219637": {
+      "rank": "species",
+      "name": "Acanthurus bariene",
+      "parent_id": 125908
+    },
+    "272961": {
+      "rank": "species",
+      "name": "Acanthurus grammoptilus",
+      "parent_id": 125908
+    },
+    "219641": {
+      "rank": "species",
+      "name": "Acanthurus dussumieri",
+      "parent_id": 125908
+    },
+    "272960": {
+      "rank": "species",
+      "name": "Acanthurus fowleri",
+      "parent_id": 125908
+    },
+    "219639": {
+      "rank": "species",
+      "name": "Acanthurus blochii",
+      "parent_id": 125908
+    },
+    "272959": {
+      "rank": "species",
+      "name": "Acanthurus chronixis",
+      "parent_id": 125908
+    },
+    "219650": {
+      "rank": "species",
+      "name": "Acanthurus guttatus",
+      "parent_id": 125908
+    },
+    "273212": {
+      "rank": "species",
+      "name": "Callionymus octostigmatus",
+      "parent_id": 125930
+    },
+    "154210": {
+      "rank": "species",
+      "name": "Esox lucius",
+      "parent_id": 154208
+    },
+    "296469": {
+      "rank": "genus",
+      "name": "Dactylopus",
+      "parent_id": 125522
+    },
+    "278368": {
+      "rank": "species",
+      "name": "Dactylopus dactylopus",
+      "parent_id": 296469
+    },
+    "273229": {
+      "rank": "species",
+      "name": "Callionymus sublaevis",
+      "parent_id": 125930
+    },
+    "1049459": {
+      "rank": "species",
+      "name": "Coregonus hoyi",
+      "parent_id": 126139
+    },
+    "1021830": {
+      "rank": "species",
+      "name": "Esox masquinongy",
+      "parent_id": 154208
+    },
+    "270055": {
+      "rank": "genus",
+      "name": "Noturus",
+      "parent_id": 154197
+    },
+    "1020187": {
+      "rank": "species",
+      "name": "Noturus miurus",
+      "parent_id": 270055
+    },
+    "723266": {
+      "rank": "species",
+      "name": "Noturus flavus",
+      "parent_id": 270055
+    },
+    "1022873": {
+      "rank": "species",
+      "name": "Noturus gyrinus",
+      "parent_id": 270055
+    },
+    "888530": {
+      "rank": "species",
+      "name": "Esox niger",
+      "parent_id": 154208
+    },
+    "276991": {
+      "rank": "species",
+      "name": "Parapercis diplospilus",
+      "parent_id": 204083
+    },
+    "154203": {
+      "rank": "genus",
+      "name": "Ictalurus",
+      "parent_id": 154197
+    },
+    "465537": {
+      "rank": "species",
+      "name": "Ictalurus punctatus",
+      "parent_id": 154203
+    },
+    "125562": {
+      "rank": "family",
+      "name": "Siganidae",
+      "parent_id": 1517577
+    },
+    "126071": {
+      "rank": "genus",
+      "name": "Siganus",
+      "parent_id": 125562
+    },
+    "219686": {
+      "rank": "species",
+      "name": "Siganus argenteus",
+      "parent_id": 126071
+    },
+    "277005": {
+      "rank": "species",
+      "name": "Parapercis multiplicata",
+      "parent_id": 204083
+    },
+    "276996": {
+      "rank": "species",
+      "name": "Parapercis fuscolineata",
+      "parent_id": 204083
+    },
+    "219158": {
+      "rank": "species",
+      "name": "Parapercis schauinslandii",
+      "parent_id": 204083
+    },
+    "219159": {
+      "rank": "species",
+      "name": "Parapercis hexophtalma",
+      "parent_id": 204083
+    },
+    "276995": {
+      "rank": "species",
+      "name": "Parapercis flavescens",
+      "parent_id": 204083
+    },
+    "219690": {
+      "rank": "species",
+      "name": "Siganus corallinus",
+      "parent_id": 126071
+    },
+    "273912": {
+      "rank": "species",
+      "name": "Siganus fuscescens",
+      "parent_id": 126071
+    },
+    "273913": {
+      "rank": "species",
+      "name": "Siganus guttatus",
+      "parent_id": 126071
+    },
+    "273911": {
+      "rank": "species",
+      "name": "Siganus doliatus",
+      "parent_id": 126071
+    },
+    "219687": {
+      "rank": "species",
+      "name": "Siganus canaliculatus",
+      "parent_id": 126071
+    },
+    "273914": {
+      "rank": "species",
+      "name": "Siganus javus",
+      "parent_id": 126071
+    },
+    "273926": {
+      "rank": "species",
+      "name": "Siganus uspi",
+      "parent_id": 126071
+    },
+    "273928": {
+      "rank": "species",
+      "name": "Siganus virgatus",
+      "parent_id": 126071
+    },
+    "273915": {
+      "rank": "species",
+      "name": "Siganus labyrinthodes",
+      "parent_id": 126071
+    },
+    "273927": {
+      "rank": "species",
+      "name": "Siganus vermiculatus",
+      "parent_id": 126071
+    },
+    "273916": {
+      "rank": "species",
+      "name": "Siganus lineatus",
+      "parent_id": 126071
+    },
+    "273929": {
+      "rank": "species",
+      "name": "Siganus vulpinus",
+      "parent_id": 126071
+    },
+    "219689": {
+      "rank": "species",
+      "name": "Siganus spinus",
+      "parent_id": 126071
+    },
+    "273921": {
+      "rank": "species",
+      "name": "Siganus punctatissimus",
+      "parent_id": 126071
+    },
+    "273918": {
+      "rank": "species",
+      "name": "Siganus niger",
+      "parent_id": 126071
+    },
+    "273920": {
+      "rank": "species",
+      "name": "Siganus puellus",
+      "parent_id": 126071
+    },
+    "273922": {
+      "rank": "species",
+      "name": "Siganus punctatus",
+      "parent_id": 126071
+    },
+    "273923": {
+      "rank": "species",
+      "name": "Siganus randalli",
+      "parent_id": 126071
+    },
+    "219692": {
+      "rank": "species",
+      "name": "Siganus stellatus",
+      "parent_id": 126071
+    },
+    "273925": {
+      "rank": "species",
+      "name": "Siganus unimaculatus",
+      "parent_id": 126071
+    },
+    "367286": {
+      "rank": "species",
+      "name": "Parapercis tetracantha",
+      "parent_id": 204083
     }
   },
   "species_mappings": [
@@ -40442,6 +41237,1677 @@
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lampetra+lamottei&like=false&marine_only=false",
       "authority_status": "unaccepted",
       "authority_unacceptreason": "possibly a synonym and misspelling"
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ameiurus natalis",
+      "aphia_id_in_source": 154201,
+      "accepted_name": "Ameiurus natalis",
+      "accepted_aphia_id": 154201,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154201",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus filamentosus",
+      "aphia_id_in_source": 126791,
+      "accepted_name": "Callionymus filamentosus",
+      "accepted_aphia_id": 126791,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126791",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus fluviatilis",
+      "aphia_id_in_source": 273181,
+      "accepted_name": "Callionymus fluviatilis",
+      "accepted_aphia_id": 273181,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273181",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus belcheri",
+      "aphia_id_in_source": 273164,
+      "accepted_name": "Callionymus belcheri",
+      "accepted_aphia_id": 273164,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Anaora tentaculata",
+      "aphia_id_in_source": 279602,
+      "accepted_name": "Anaora tentaculata",
+      "accepted_aphia_id": 279602,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279602",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ameiurus nebulosus",
+      "aphia_id_in_source": 154370,
+      "accepted_name": "Ameiurus nebulosus",
+      "accepted_aphia_id": 154370,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154370",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus meridionalis",
+      "aphia_id_in_source": 273205,
+      "accepted_name": "Callionymus meridionalis",
+      "accepted_aphia_id": 273205,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273205",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus grossi",
+      "aphia_id_in_source": 273185,
+      "accepted_name": "Callionymus grossi",
+      "accepted_aphia_id": 273185,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273185",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus russelli",
+      "aphia_id_in_source": 273220,
+      "accepted_name": "Callionymus russelli",
+      "accepted_aphia_id": 273220,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273220",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus sagitta",
+      "aphia_id_in_source": 219775,
+      "accepted_name": "Callionymus sagitta",
+      "accepted_aphia_id": 219775,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219775",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ameiurus melas",
+      "aphia_id_in_source": 154205,
+      "accepted_name": "Ameiurus melas",
+      "accepted_aphia_id": 154205,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154205",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ameiurus+melas&scientificnames%5B%5D=Ameiurus+natalis&scientificnames%5B%5D=Ameiurus+nebulosus&scientificnames%5B%5D=Anaora+tentaculata&scientificnames%5B%5D=Callionymus+belcheri&scientificnames%5B%5D=Callionymus+filamentosus&scientificnames%5B%5D=Callionymus+fluviatilis&scientificnames%5B%5D=Callionymus+grossi&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-315",
+      "name_in_source": "Carassius auratus",
+      "aphia_id_in_source": 154298,
+      "accepted_name": "Carassius auratus",
+      "accepted_aphia_id": 154298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus melanotopterus",
+      "aphia_id_in_source": 273204,
+      "accepted_name": "Callionymus melanotopterus",
+      "accepted_aphia_id": 273204,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273204",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-341",
+      "name_in_source": "Coregonus clupeaformis",
+      "aphia_id_in_source": 158726,
+      "accepted_name": "Coregonus clupeaformis",
+      "accepted_aphia_id": 158726,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158726",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-342",
+      "name_in_source": "Coregonus clupeaformis",
+      "aphia_id_in_source": 158726,
+      "accepted_name": "Coregonus clupeaformis",
+      "accepted_aphia_id": 158726,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158726",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+melanotopterus&scientificnames%5B%5D=Callionymus+meridionalis&scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+russelli&scientificnames%5B%5D=Callionymus+sagitta&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Carassius+auratus&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+artedii&scientificnames%5B%5D=Coregonus+clupeaformis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-315",
+      "name_in_source": "Cyprinus carpio",
+      "aphia_id_in_source": 154582,
+      "accepted_name": "Cyprinus carpio",
+      "accepted_aphia_id": 154582,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Eleutherochir opercularis",
+      "aphia_id_in_source": 280637,
+      "accepted_name": "Eleutherochir opercularis",
+      "accepted_aphia_id": 280637,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Diplogrammus goramensis",
+      "aphia_id_in_source": 276334,
+      "accepted_name": "Diplogrammus goramensis",
+      "accepted_aphia_id": 276334,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276334",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Encrasicholina heteroloba",
+      "aphia_id_in_source": 219980,
+      "accepted_name": "Encrasicholina heteroloba",
+      "accepted_aphia_id": 219980,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219980",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Encrasicholina punctifer",
+      "aphia_id_in_source": 219982,
+      "accepted_name": "Encrasicholina punctifer",
+      "accepted_aphia_id": 219982,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219982",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-338",
+      "name_in_source": "Esox americanus",
+      "aphia_id_in_source": 1021987,
+      "accepted_name": "Esox americanus",
+      "accepted_aphia_id": 1021987,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021987",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis maculata",
+      "aphia_id_in_source": 219149,
+      "accepted_name": "Parapercis maculata",
+      "accepted_aphia_id": 219149,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219149",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis millepunctata",
+      "aphia_id_in_source": 219147,
+      "accepted_name": "Parapercis millepunctata",
+      "accepted_aphia_id": 219147,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219147",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Encrasicholina oligobranchus",
+      "aphia_id_in_source": 279330,
+      "accepted_name": "Encrasicholina oligobranchus",
+      "accepted_aphia_id": 279330,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279330",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Encrasicholina devisi",
+      "aphia_id_in_source": 219981,
+      "accepted_name": "Encrasicholina devisi",
+      "accepted_aphia_id": 219981,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219981",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Cyprinus+carpio&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Diplogrammus+goramensis&scientificnames%5B%5D=Eleutherochir+opercularis&scientificnames%5B%5D=Encrasicholina+devisi&scientificnames%5B%5D=Encrasicholina+heteroloba&scientificnames%5B%5D=Encrasicholina+oligobranchus&scientificnames%5B%5D=Encrasicholina+punctifer&scientificnames%5B%5D=Esox+americanus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis muronis",
+      "aphia_id_in_source": 277006,
+      "accepted_name": "Parapercis muronis",
+      "accepted_aphia_id": 277006,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis rufa",
+      "aphia_id_in_source": 277013,
+      "accepted_name": "Parapercis rufa",
+      "accepted_aphia_id": 277013,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277013",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis snyderi",
+      "aphia_id_in_source": 277016,
+      "accepted_name": "Parapercis snyderi",
+      "accepted_aphia_id": 277016,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277016",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis somaliensis",
+      "aphia_id_in_source": 219145,
+      "accepted_name": "Parapercis somaliensis",
+      "accepted_aphia_id": 219145,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219145",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis alboguttata",
+      "aphia_id_in_source": 219153,
+      "accepted_name": "Parapercis alboguttata",
+      "accepted_aphia_id": 219153,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219153",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis nebulosa",
+      "aphia_id_in_source": 219154,
+      "accepted_name": "Parapercis nebulosa",
+      "accepted_aphia_id": 219154,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219154",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+hexophtalma&scientificnames%5B%5D=Parapercis+maculata&scientificnames%5B%5D=Parapercis+millepunctata&scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+muronis&scientificnames%5B%5D=Parapercis+nebulosa&scientificnames%5B%5D=Parapercis+rufa&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+snyderi&scientificnames%5B%5D=Parapercis+somaliensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis biordinis",
+      "aphia_id_in_source": 276985,
+      "accepted_name": "Parapercis biordinis",
+      "accepted_aphia_id": 276985,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276985",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis cylindrica",
+      "aphia_id_in_source": 219155,
+      "accepted_name": "Parapercis cylindrica",
+      "accepted_aphia_id": 219155,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219155",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis elongata",
+      "aphia_id_in_source": 276993,
+      "accepted_name": "Parapercis alboguttata",
+      "accepted_aphia_id": 219153,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219153",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis clathrata",
+      "aphia_id_in_source": 276987,
+      "accepted_name": "Parapercis clathrata",
+      "accepted_aphia_id": 276987,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276987",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis filamentosa",
+      "aphia_id_in_source": 276994,
+      "accepted_name": "Parapercis filamentosa",
+      "accepted_aphia_id": 276994,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276994",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-314",
+      "name_in_source": "Oncorhynchus mykiss",
+      "aphia_id_in_source": 127185,
+      "accepted_name": "Oncorhynchus mykiss",
+      "accepted_aphia_id": 127185,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127185",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oncorhynchus+mykiss&scientificnames%5B%5D=Parapercis+alboguttata&scientificnames%5B%5D=Parapercis+biordinis&scientificnames%5B%5D=Parapercis+clathrata&scientificnames%5B%5D=Parapercis+cylindrica&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+elongata&scientificnames%5B%5D=Parapercis+filamentosa&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus chinensis",
+      "aphia_id_in_source": 275321,
+      "accepted_name": "Stolephorus chinensis",
+      "accepted_aphia_id": 275321,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275321",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus commersonnii",
+      "aphia_id_in_source": 152017,
+      "accepted_name": "Stolephorus commersonnii",
+      "accepted_aphia_id": 152017,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/152017",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus insularis",
+      "aphia_id_in_source": 212284,
+      "accepted_name": "Stolephorus insularis",
+      "accepted_aphia_id": 212284,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212284",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus purpureus",
+      "aphia_id_in_source": 313301,
+      "accepted_name": "Encrasicholina purpurea",
+      "accepted_aphia_id": 279331,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279331",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus ronquilloi",
+      "aphia_id_in_source": 275326,
+      "accepted_name": "Stolephorus ronquilloi",
+      "accepted_aphia_id": 275326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus tri",
+      "aphia_id_in_source": 275328,
+      "accepted_name": "Stolephorus tri",
+      "accepted_aphia_id": 275328,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus holodon",
+      "aphia_id_in_source": 212287,
+      "accepted_name": "Stolephorus holodon",
+      "accepted_aphia_id": 212287,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212287",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus indicus",
+      "aphia_id_in_source": 212280,
+      "accepted_name": "Stolephorus indicus",
+      "accepted_aphia_id": 212280,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212280",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Synchiropus calauropomus",
+      "aphia_id_in_source": 302273,
+      "accepted_name": "Foetorepus calauropomus",
+      "accepted_aphia_id": 276341,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis xanthozona",
+      "aphia_id_in_source": 219144,
+      "accepted_name": "Parapercis xanthozona",
+      "accepted_aphia_id": 219144,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219144",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-341",
+      "name_in_source": "Prosopium cylindraceum",
+      "aphia_id_in_source": 282373,
+      "accepted_name": "Prosopium cylindraceum",
+      "accepted_aphia_id": 282373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-342",
+      "name_in_source": "Prosopium cylindraceum",
+      "aphia_id_in_source": 282373,
+      "accepted_name": "Prosopium cylindraceum",
+      "accepted_aphia_id": 282373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Pylodictis olivaris",
+      "aphia_id_in_source": 594798,
+      "accepted_name": "Pylodictis olivaris",
+      "accepted_aphia_id": 594798,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/594798",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-314",
+      "name_in_source": "Salvelinus fontinalis",
+      "aphia_id_in_source": 154241,
+      "accepted_name": "Salvelinus fontinalis",
+      "accepted_aphia_id": 154241,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154241",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-314",
+      "name_in_source": "Salmo trutta",
+      "aphia_id_in_source": 127187,
+      "accepted_name": "Salmo trutta",
+      "accepted_aphia_id": 127187,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127187",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-314",
+      "name_in_source": "Salmo salar",
+      "aphia_id_in_source": 127186,
+      "accepted_name": "Salmo salar",
+      "accepted_aphia_id": 127186,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127186",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-315",
+      "name_in_source": "Tinca tinca",
+      "aphia_id_in_source": 154343,
+      "accepted_name": "Tinca tinca",
+      "accepted_aphia_id": 154343,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154343",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tinca+tinca&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus andhraensis",
+      "aphia_id_in_source": 275316,
+      "accepted_name": "Stolephorus andhraensis",
+      "accepted_aphia_id": 275316,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275316",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis striolata",
+      "aphia_id_in_source": 277018,
+      "accepted_name": "Parapercis striolata",
+      "accepted_aphia_id": 277018,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277018",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-312",
+      "name_in_source": "Stolephorus baganensis",
+      "aphia_id_in_source": 275318,
+      "accepted_name": "Stolephorus baganensis",
+      "accepted_aphia_id": 275318,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275318",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+striolata&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+xanthozona&scientificnames%5B%5D=Prosopium+cylindraceum&scientificnames%5B%5D=Pylodictis+olivaris&scientificnames%5B%5D=Salmo+salar&scientificnames%5B%5D=Salmo+trutta&scientificnames%5B%5D=Salvelinus+fontinalis&scientificnames%5B%5D=Stolephorus+andhraensis&scientificnames%5B%5D=Stolephorus+baganensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Synchiropus rameus",
+      "aphia_id_in_source": 273258,
+      "accepted_name": "Synchiropus rameus",
+      "accepted_aphia_id": 273258,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273258",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Stolephorus+chinensis&scientificnames%5B%5D=Stolephorus+commersonnii&scientificnames%5B%5D=Stolephorus+holodon&scientificnames%5B%5D=Stolephorus+indicus&scientificnames%5B%5D=Stolephorus+insularis&scientificnames%5B%5D=Stolephorus+purpureus&scientificnames%5B%5D=Stolephorus+ronquilloi&scientificnames%5B%5D=Stolephorus+tri&scientificnames%5B%5D=Synchiropus+calauropomus&scientificnames%5B%5D=Synchiropus+rameus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus nubilus",
+      "aphia_id_in_source": 272964,
+      "accepted_name": "Acanthurus nubilus",
+      "accepted_aphia_id": 272964,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272964",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus triostegus",
+      "aphia_id_in_source": 219630,
+      "accepted_name": "Acanthurus triostegus",
+      "accepted_aphia_id": 219630,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219630",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus pyroferus",
+      "aphia_id_in_source": 219648,
+      "accepted_name": "Acanthurus pyroferus",
+      "accepted_aphia_id": 219648,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219648",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus olivaceus",
+      "aphia_id_in_source": 219625,
+      "accepted_name": "Acanthurus olivaceus",
+      "accepted_aphia_id": 219625,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219625",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus nigroris",
+      "aphia_id_in_source": 219642,
+      "accepted_name": "Acanthurus nigroris",
+      "accepted_aphia_id": 219642,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219642",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus thompsoni",
+      "aphia_id_in_source": 219646,
+      "accepted_name": "Acanthurus thompsoni",
+      "accepted_aphia_id": 219646,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219646",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus xanthopterus",
+      "aphia_id_in_source": 219634,
+      "accepted_name": "Acanthurus xanthopterus",
+      "accepted_aphia_id": 219634,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus leucocheilus",
+      "aphia_id_in_source": 219629,
+      "accepted_name": "Acanthurus leucocheilus",
+      "accepted_aphia_id": 219629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus limiceps",
+      "aphia_id_in_source": 273197,
+      "accepted_name": "Callionymus limiceps",
+      "accepted_aphia_id": 273197,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273197",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus japonicus",
+      "aphia_id_in_source": 272962,
+      "accepted_name": "Acanthurus japonicus",
+      "accepted_aphia_id": 272962,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272962",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus japonicus",
+      "aphia_id_in_source": 273191,
+      "accepted_name": "Callionymus japonicus",
+      "accepted_aphia_id": 273191,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273191",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus tristis",
+      "aphia_id_in_source": 219644,
+      "accepted_name": "Acanthurus tristis",
+      "accepted_aphia_id": 219644,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219644",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+nigroris&scientificnames%5B%5D=Acanthurus+nubilus&scientificnames%5B%5D=Acanthurus+olivaceus&scientificnames%5B%5D=Acanthurus+pyroferus&scientificnames%5B%5D=Acanthurus+thompsoni&scientificnames%5B%5D=Acanthurus+triostegus&scientificnames%5B%5D=Acanthurus+tristis&scientificnames%5B%5D=Acanthurus+xanthopterus&scientificnames%5B%5D=Callionymus+japonicus&scientificnames%5B%5D=Callionymus+limiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus maculiceps",
+      "aphia_id_in_source": 272963,
+      "accepted_name": "Acanthurus maculiceps",
+      "accepted_aphia_id": 272963,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272963",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus leucosternon",
+      "aphia_id_in_source": 219628,
+      "accepted_name": "Acanthurus leucosternon",
+      "accepted_aphia_id": 219628,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219628",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus lineatus",
+      "aphia_id_in_source": 159582,
+      "accepted_name": "Acanthurus lineatus",
+      "accepted_aphia_id": 159582,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus mata",
+      "aphia_id_in_source": 219651,
+      "accepted_name": "Acanthurus mata",
+      "accepted_aphia_id": 219651,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219651",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus leucopareius",
+      "aphia_id_in_source": 219624,
+      "accepted_name": "Acanthurus leucopareius",
+      "accepted_aphia_id": 219624,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219624",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus nigricans",
+      "aphia_id_in_source": 219638,
+      "accepted_name": "Acanthurus nigricans",
+      "accepted_aphia_id": 219638,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus achilles",
+      "aphia_id_in_source": 272957,
+      "accepted_name": "Acanthurus achilles",
+      "accepted_aphia_id": 272957,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272957",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus nigrofuscus",
+      "aphia_id_in_source": 219640,
+      "accepted_name": "Acanthurus nigrofuscus",
+      "accepted_aphia_id": 219640,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219640",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus albipectoralis",
+      "aphia_id_in_source": 272958,
+      "accepted_name": "Acanthurus albipectoralis",
+      "accepted_aphia_id": 272958,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272958",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus auranticavus",
+      "aphia_id_in_source": 219633,
+      "accepted_name": "Acanthurus auranticavus",
+      "accepted_aphia_id": 219633,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219633",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus nigricauda",
+      "aphia_id_in_source": 219626,
+      "accepted_name": "Acanthurus nigricauda",
+      "accepted_aphia_id": 219626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+japonicus&scientificnames%5B%5D=Acanthurus+leucocheilus&scientificnames%5B%5D=Acanthurus+leucopareius&scientificnames%5B%5D=Acanthurus+leucosternon&scientificnames%5B%5D=Acanthurus+lineatus&scientificnames%5B%5D=Acanthurus+maculiceps&scientificnames%5B%5D=Acanthurus+mata&scientificnames%5B%5D=Acanthurus+nigricans&scientificnames%5B%5D=Acanthurus+nigricauda&scientificnames%5B%5D=Acanthurus+nigrofuscus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus bariene",
+      "aphia_id_in_source": 219637,
+      "accepted_name": "Acanthurus bariene",
+      "accepted_aphia_id": 219637,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus grammoptilus",
+      "aphia_id_in_source": 272961,
+      "accepted_name": "Acanthurus grammoptilus",
+      "accepted_aphia_id": 272961,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272961",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus dussumieri",
+      "aphia_id_in_source": 219641,
+      "accepted_name": "Acanthurus dussumieri",
+      "accepted_aphia_id": 219641,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219641",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus fowleri",
+      "aphia_id_in_source": 272960,
+      "accepted_name": "Acanthurus fowleri",
+      "accepted_aphia_id": 272960,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272960",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-341",
+      "name_in_source": "Coregonus artedi",
+      "aphia_id_in_source": 158725,
+      "accepted_name": "Coregonus artedi",
+      "accepted_aphia_id": 158725,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-342",
+      "name_in_source": "Coregonus artedi",
+      "aphia_id_in_source": 158725,
+      "accepted_name": "Coregonus artedi",
+      "accepted_aphia_id": 158725,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus blochii",
+      "aphia_id_in_source": 219639,
+      "accepted_name": "Acanthurus blochii",
+      "accepted_aphia_id": 219639,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219639",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus chronixis",
+      "aphia_id_in_source": 272959,
+      "accepted_name": "Acanthurus chronixis",
+      "accepted_aphia_id": 272959,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-368",
+      "name_in_source": "Acanthurus guttatus",
+      "aphia_id_in_source": 219650,
+      "accepted_name": "Acanthurus guttatus",
+      "accepted_aphia_id": 219650,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+achilles&scientificnames%5B%5D=Acanthurus+albipectoralis&scientificnames%5B%5D=Acanthurus+auranticavus&scientificnames%5B%5D=Acanthurus+bariene&scientificnames%5B%5D=Acanthurus+blochii&scientificnames%5B%5D=Acanthurus+chronixis&scientificnames%5B%5D=Acanthurus+dussumieri&scientificnames%5B%5D=Acanthurus+fowleri&scientificnames%5B%5D=Acanthurus+grammoptilus&scientificnames%5B%5D=Acanthurus+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus octostigmatus",
+      "aphia_id_in_source": 273212,
+      "accepted_name": "Callionymus octostigmatus",
+      "accepted_aphia_id": 273212,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273212",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-338",
+      "name_in_source": "Esox lucius",
+      "aphia_id_in_source": 154210,
+      "accepted_name": "Esox lucius",
+      "accepted_aphia_id": 154210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ictalurus melas",
+      "aphia_id_in_source": 154204,
+      "accepted_name": "Ameiurus melas",
+      "accepted_aphia_id": 154205,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154205",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ictalurus natalis",
+      "aphia_id_in_source": 1534401,
+      "accepted_name": "Ameiurus natalis",
+      "accepted_aphia_id": 154201,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154201",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ictalurus nebulosus",
+      "aphia_id_in_source": 154369,
+      "accepted_name": "Ameiurus nebulosus",
+      "accepted_aphia_id": 154370,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154370",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Dactylopus dactylopus",
+      "aphia_id_in_source": 278368,
+      "accepted_name": "Dactylopus dactylopus",
+      "accepted_aphia_id": 278368,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-341",
+      "name_in_source": "Leucichthys artedi",
+      "aphia_id_in_source": 400237,
+      "accepted_name": "Coregonus artedi",
+      "accepted_aphia_id": 158725,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-342",
+      "name_in_source": "Leucichthys artedi",
+      "aphia_id_in_source": 400237,
+      "accepted_name": "Coregonus artedi",
+      "accepted_aphia_id": 158725,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158725",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Callionymus sublaevis",
+      "aphia_id_in_source": 273229,
+      "accepted_name": "Callionymus sublaevis",
+      "accepted_aphia_id": 273229,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273229",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-341",
+      "name_in_source": "Coregonus hoyi",
+      "aphia_id_in_source": 1049459,
+      "accepted_name": "Coregonus hoyi",
+      "accepted_aphia_id": 1049459,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1049459",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-342",
+      "name_in_source": "Coregonus hoyi",
+      "aphia_id_in_source": 1049459,
+      "accepted_name": "Coregonus hoyi",
+      "accepted_aphia_id": 1049459,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1049459",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-338",
+      "name_in_source": "Esox masquinongy",
+      "aphia_id_in_source": 1021830,
+      "accepted_name": "Esox masquinongy",
+      "accepted_aphia_id": 1021830,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021830",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Noturus miurus",
+      "aphia_id_in_source": 1020187,
+      "accepted_name": "Noturus miurus",
+      "accepted_aphia_id": 1020187,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020187",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Noturus flavus",
+      "aphia_id_in_source": 723266,
+      "accepted_name": "Noturus flavus",
+      "accepted_aphia_id": 723266,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/723266",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Noturus gyrinus",
+      "aphia_id_in_source": 1022873,
+      "accepted_name": "Noturus gyrinus",
+      "accepted_aphia_id": 1022873,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-338",
+      "name_in_source": "Esox niger",
+      "aphia_id_in_source": 888530,
+      "accepted_name": "Esox niger",
+      "accepted_aphia_id": 888530,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/888530",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Callionymus+octostigmatus&scientificnames%5B%5D=Callionymus+sublaevis&scientificnames%5B%5D=Coregonus+artedi&scientificnames%5B%5D=Coregonus+hoyi&scientificnames%5B%5D=Dactylopus+dactylopus&scientificnames%5B%5D=Esox+lucius&scientificnames%5B%5D=Esox+masquinongy&scientificnames%5B%5D=Esox+niger&scientificnames%5B%5D=Ictalurus+melas&scientificnames%5B%5D=Ictalurus+natalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis diplospilus",
+      "aphia_id_in_source": 276991,
+      "accepted_name": "Parapercis diplospilus",
+      "accepted_aphia_id": 276991,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276991",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-339",
+      "name_in_source": "Ictalurus punctatus",
+      "aphia_id_in_source": 465537,
+      "accepted_name": "Ictalurus punctatus",
+      "accepted_aphia_id": 465537,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/465537",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus argenteus",
+      "aphia_id_in_source": 219686,
+      "accepted_name": "Siganus argenteus",
+      "accepted_aphia_id": 219686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis multiplicata",
+      "aphia_id_in_source": 277005,
+      "accepted_name": "Parapercis multiplicata",
+      "accepted_aphia_id": 277005,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277005",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis fuscolineata",
+      "aphia_id_in_source": 276996,
+      "accepted_name": "Parapercis fuscolineata",
+      "accepted_aphia_id": 276996,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276996",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis schauinslandii",
+      "aphia_id_in_source": 219158,
+      "accepted_name": "Parapercis schauinslandii",
+      "accepted_aphia_id": 219158,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219158",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis hexophtalma",
+      "aphia_id_in_source": 219159,
+      "accepted_name": "Parapercis hexophtalma",
+      "accepted_aphia_id": 219159,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219159",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis flavescens",
+      "aphia_id_in_source": 276995,
+      "accepted_name": "Parapercis flavescens",
+      "accepted_aphia_id": 276995,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276995",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ictalurus+nebulosus&scientificnames%5B%5D=Ictalurus+punctatus&scientificnames%5B%5D=Leucichthys+artedi&scientificnames%5B%5D=Noturus+flavus&scientificnames%5B%5D=Noturus+gyrinus&scientificnames%5B%5D=Noturus+miurus&scientificnames%5B%5D=Parapercis+diplospilus&scientificnames%5B%5D=Parapercis+flavescens&scientificnames%5B%5D=Parapercis+fuscolineata&scientificnames%5B%5D=Parapercis+hexophtalma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus corallinus",
+      "aphia_id_in_source": 219690,
+      "accepted_name": "Siganus corallinus",
+      "accepted_aphia_id": 219690,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219690",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus fuscescens",
+      "aphia_id_in_source": 273912,
+      "accepted_name": "Siganus fuscescens",
+      "accepted_aphia_id": 273912,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273912",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus guttatus",
+      "aphia_id_in_source": 273913,
+      "accepted_name": "Siganus guttatus",
+      "accepted_aphia_id": 273913,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273913",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus doliatus",
+      "aphia_id_in_source": 273911,
+      "accepted_name": "Siganus doliatus",
+      "accepted_aphia_id": 273911,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273911",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus canaliculatus",
+      "aphia_id_in_source": 219687,
+      "accepted_name": "Siganus canaliculatus",
+      "accepted_aphia_id": 219687,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219687",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus javus",
+      "aphia_id_in_source": 273914,
+      "accepted_name": "Siganus javus",
+      "accepted_aphia_id": 273914,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273914",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+multiplicata&scientificnames%5B%5D=Parapercis+schauinslandii&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Siganus+argenteus&scientificnames%5B%5D=Siganus+canaliculatus&scientificnames%5B%5D=Siganus+corallinus&scientificnames%5B%5D=Siganus+doliatus&scientificnames%5B%5D=Siganus+fuscescens&scientificnames%5B%5D=Siganus+guttatus&scientificnames%5B%5D=Siganus+javus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus uspi",
+      "aphia_id_in_source": 273926,
+      "accepted_name": "Siganus uspi",
+      "accepted_aphia_id": 273926,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273926",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+uspi&scientificnames%5B%5D=Siganus+vermiculatus&scientificnames%5B%5D=Siganus+virgatus&scientificnames%5B%5D=Siganus+vulpinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus virgatus",
+      "aphia_id_in_source": 273928,
+      "accepted_name": "Siganus virgatus",
+      "accepted_aphia_id": 273928,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273928",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+uspi&scientificnames%5B%5D=Siganus+vermiculatus&scientificnames%5B%5D=Siganus+virgatus&scientificnames%5B%5D=Siganus+vulpinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus labyrinthodes",
+      "aphia_id_in_source": 273915,
+      "accepted_name": "Siganus labyrinthodes",
+      "accepted_aphia_id": 273915,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273915",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus vermiculatus",
+      "aphia_id_in_source": 273927,
+      "accepted_name": "Siganus vermiculatus",
+      "accepted_aphia_id": 273927,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273927",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+uspi&scientificnames%5B%5D=Siganus+vermiculatus&scientificnames%5B%5D=Siganus+virgatus&scientificnames%5B%5D=Siganus+vulpinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus lineatus",
+      "aphia_id_in_source": 273916,
+      "accepted_name": "Siganus lineatus",
+      "accepted_aphia_id": 273916,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273916",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus vulpinus",
+      "aphia_id_in_source": 273929,
+      "accepted_name": "Siganus vulpinus",
+      "accepted_aphia_id": 273929,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273929",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+uspi&scientificnames%5B%5D=Siganus+vermiculatus&scientificnames%5B%5D=Siganus+virgatus&scientificnames%5B%5D=Siganus+vulpinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus spinus",
+      "aphia_id_in_source": 219689,
+      "accepted_name": "Siganus spinus",
+      "accepted_aphia_id": 219689,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219689",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus punctatissimus",
+      "aphia_id_in_source": 273921,
+      "accepted_name": "Siganus punctatissimus",
+      "accepted_aphia_id": 273921,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273921",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus niger",
+      "aphia_id_in_source": 273918,
+      "accepted_name": "Siganus niger",
+      "accepted_aphia_id": 273918,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273918",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus puellus",
+      "aphia_id_in_source": 273920,
+      "accepted_name": "Siganus puellus",
+      "accepted_aphia_id": 273920,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus punctatus",
+      "aphia_id_in_source": 273922,
+      "accepted_name": "Siganus punctatus",
+      "accepted_aphia_id": 273922,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273922",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus randalli",
+      "aphia_id_in_source": 273923,
+      "accepted_name": "Siganus randalli",
+      "accepted_aphia_id": 273923,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus stellatus",
+      "aphia_id_in_source": 219692,
+      "accepted_name": "Siganus stellatus",
+      "accepted_aphia_id": 219692,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219692",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-366",
+      "name_in_source": "Siganus unimaculatus",
+      "aphia_id_in_source": 273925,
+      "accepted_name": "Siganus unimaculatus",
+      "accepted_aphia_id": 273925,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Siganus+labyrinthodes&scientificnames%5B%5D=Siganus+lineatus&scientificnames%5B%5D=Siganus+niger&scientificnames%5B%5D=Siganus+puellus&scientificnames%5B%5D=Siganus+punctatissimus&scientificnames%5B%5D=Siganus+punctatus&scientificnames%5B%5D=Siganus+randalli&scientificnames%5B%5D=Siganus+spinus&scientificnames%5B%5D=Siganus+stellatus&scientificnames%5B%5D=Siganus+unimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Foetorepus calauropomus",
+      "aphia_id_in_source": 276341,
+      "accepted_name": "Foetorepus calauropomus",
+      "accepted_aphia_id": 276341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Foetorepus+calauropomus&scientificnames%5B%5D=Orbonymus+rameus&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+tetracanthus&scientificnames%5B%5D=Repomucenus+russelli&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Orbonymus rameus",
+      "aphia_id_in_source": 319832,
+      "accepted_name": "Synchiropus rameus",
+      "accepted_aphia_id": 273258,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273258",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Foetorepus+calauropomus&scientificnames%5B%5D=Orbonymus+rameus&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+tetracanthus&scientificnames%5B%5D=Repomucenus+russelli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-331",
+      "name_in_source": "Repomucenus russelli",
+      "aphia_id_in_source": 315473,
+      "accepted_name": "Callionymus russelli",
+      "accepted_aphia_id": 273220,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273220",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Foetorepus+calauropomus&scientificnames%5B%5D=Orbonymus+rameus&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Parapercis+tetracanthus&scientificnames%5B%5D=Repomucenus+russelli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis tetracanthus",
+      "aphia_id_in_source": 303725,
+      "accepted_name": "Parapercis tetracantha",
+      "accepted_aphia_id": 367286,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/367286",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+tetracanthus&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Labrus+tetracanthus&scientificnames%5B%5D=Bodianus+tetracanthus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Original combination Labrus tetracanthus Lacepède, 1801, AphiaID 303725, explicitly cited in FoA species/5011; not exact spelling query result",
+      "authority_disambiguation": "FoA source https://fishesofaustralia.net.au/home/species/5011 identifies Labrus tetracanthus Lacepède 1801. WoRMS literal Parapercis tetracanthus AphiaID 402600 pertains to Bodianus tetracanthus Lacepède 1802, accepted P. clathrata 276987, a different nominal concept. Match original combination and year to accepted P. tetracantha 367286, not string alone or digital FishBase linked clathrata. No voucher reidentification."
+    },
+    {
+      "report": "KEY-322",
+      "name_in_source": "Parapercis tetracantha",
+      "aphia_id_in_source": 367286,
+      "accepted_name": "Parapercis tetracantha",
+      "accepted_aphia_id": 367286,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/367286",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parapercis+tetracanthus&scientificnames%5B%5D=Parapercis+tetracantha&scientificnames%5B%5D=Labrus+tetracanthus&scientificnames%5B%5D=Bodianus+tetracanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "authority_disambiguation": "FAO nominal terminal P. tetracantha (Lacepède 1801); direct current WoRMS accepted 367286 distinct from 1802 homonym 277019→P. clathrata."
     }
   ],
   "unresolved_name_notes": [
