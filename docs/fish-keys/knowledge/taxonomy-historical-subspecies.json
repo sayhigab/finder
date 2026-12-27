@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497–625. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–655. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -277,6 +277,21 @@
       "name": "Phoxinus ujmonensis",
       "rank": "species",
       "parent_id": 154325
+    },
+    "826589": {
+      "name": "Acheilognathinae",
+      "rank": "subfamily",
+      "parent_id": 154163
+    },
+    "268208": {
+      "name": "Acheilognathus",
+      "rank": "genus",
+      "parent_id": 826589
+    },
+    "1524136": {
+      "name": "Acheilognathus brevicaudatus",
+      "rank": "species",
+      "parent_id": 268208
     }
   },
   "subspecies_mappings": [
@@ -1251,6 +1266,28 @@
         "source_id": null,
         "accepted_id": null,
         "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Culter%20dabryi%20shinkainensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-655",
+      "name_in_source": "Acheilognathus elongatus brevicaudatus",
+      "rank_in_source": "subspecies",
+      "source": "https://www.fishbase.se/keys/description.php?keycode=655",
+      "source_scope": "Historical terminal in integral digital key; original pending. Nominal crosswalk only.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Acheilognathus elongatus brevicaudatus",
+        "source_id": 1593724,
+        "source_rank": "Subspecies",
+        "authority": "Chen & Li, 1987",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 1524136,
+        "accepted_name": "Acheilognathus brevicaudatus",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acheilognathus%20elongatus%20brevicaudatus?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/1593724",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524136",
+        "accepted_rank": "species"
       }
     }
   ]
