@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
-  "scope": "Selected historical subspecies labels in Chinese keys 497–550. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
+  "scope": "Selected historical subspecies labels in Chinese keys 497–562. Original rank preserved. Explicitly separate WoRMS versioned nomenclatural links, including source-ID basis for alternate combinations, CAS species statuses and unresolved labels. No inference, character propagation, automatic synonym collapse or reidentification.",
   "nodes_by_aphia_id": {
     "1": {
       "name": "Biota",
@@ -192,6 +192,56 @@
       "name": "Beaufortia kweichowensis",
       "rank": "species",
       "parent_id": 268517
+    },
+    "1517375": {
+      "name": "Chondrichthyes",
+      "rank": "parvphylum",
+      "parent_id": 1828
+    },
+    "10193": {
+      "name": "Elasmobranchii",
+      "rank": "class",
+      "parent_id": 1517375
+    },
+    "368407": {
+      "name": "Neoselachii",
+      "rank": "subclass",
+      "parent_id": 10193
+    },
+    "368408": {
+      "name": "Selachii",
+      "rank": "infraclass",
+      "parent_id": 368407
+    },
+    "368410": {
+      "name": "Galeomorphi",
+      "rank": "superorder",
+      "parent_id": 368408
+    },
+    "10210": {
+      "name": "Carcharhiniformes",
+      "rank": "order",
+      "parent_id": 368410
+    },
+    "105695": {
+      "name": "Triakidae",
+      "rank": "family",
+      "parent_id": 10210
+    },
+    "267059": {
+      "name": "Triakinae",
+      "rank": "subfamily",
+      "parent_id": 105695
+    },
+    "105732": {
+      "name": "Mustelus",
+      "rank": "genus",
+      "parent_id": 267059
+    },
+    "158518": {
+      "name": "Mustelus canis",
+      "rank": "species",
+      "parent_id": 105732
     }
   },
   "subspecies_mappings": [
@@ -965,6 +1015,50 @@
         "source_id": null,
         "accepted_id": null,
         "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Metahomaloptera%20omeiensis%20hangshuiensis?like=false&marine_only=false"
+      }
+    },
+    {
+      "report": "KEY-562",
+      "name_in_source": "Mustelus canis canis",
+      "rank_in_source": "subspecies",
+      "source": "https://sedarweb.org/docs/wsupp/S39_RD03_Heemstra%201997%20Mustelus.pdf",
+      "source_scope": "Subspecific terminal in Heemstra1997 original integral key. Nominal crosswalk only, no specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Mustelus canis canis",
+        "source_id": 323162,
+        "source_rank": "Subspecies",
+        "authority": "(Mitchill, 1815)",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 158518,
+        "accepted_name": "Mustelus canis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mustelus%20canis%20canis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/323162",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158518",
+        "accepted_rank": "species"
+      }
+    },
+    {
+      "report": "KEY-562",
+      "name_in_source": "Mustelus canis insularis",
+      "rank_in_source": "subspecies",
+      "source": "https://sedarweb.org/docs/wsupp/S39_RD03_Heemstra%201997%20Mustelus.pdf",
+      "source_scope": "Subspecific terminal in Heemstra1997 original integral key. Nominal crosswalk only, no specimen reidentification.",
+      "inference_eligible": false,
+      "WoRMS": {
+        "name": "Mustelus canis insularis",
+        "source_id": 323163,
+        "source_rank": "Subspecies",
+        "authority": "Heemstra, 1997",
+        "status": "unaccepted",
+        "unacceptreason": null,
+        "accepted_id": 158518,
+        "accepted_name": "Mustelus canis",
+        "name_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mustelus%20canis%20insularis?like=false&marine_only=false",
+        "source_record": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/323163",
+        "classification_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158518",
+        "accepted_rank": "species"
       }
     }
   ]
