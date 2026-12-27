@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2992 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3034 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -22015,6 +22015,266 @@
       "rank": "species",
       "name": "Labeo sorex",
       "parent_id": 269582
+    },
+    "1860109": {
+      "rank": "subfamily",
+      "name": "Diaphinae",
+      "parent_id": 125498
+    },
+    "125819": {
+      "rank": "genus",
+      "name": "Diaphus",
+      "parent_id": 1860109
+    },
+    "126589": {
+      "rank": "species",
+      "name": "Diaphus brachycephalus",
+      "parent_id": 125819
+    },
+    "296480": {
+      "rank": "genus",
+      "name": "Dasyscopelus",
+      "parent_id": 395001
+    },
+    "1525496": {
+      "rank": "species",
+      "name": "Dasyscopelus selenops",
+      "parent_id": 296480
+    },
+    "272663": {
+      "rank": "species",
+      "name": "Diaphus coeruleus",
+      "parent_id": 125819
+    },
+    "272668": {
+      "rank": "species",
+      "name": "Diaphus diademophilus",
+      "parent_id": 125819
+    },
+    "1525960": {
+      "rank": "species",
+      "name": "Dasyscopelus spinosus",
+      "parent_id": 296480
+    },
+    "217689": {
+      "rank": "species",
+      "name": "Diaphus aliciae",
+      "parent_id": 125819
+    },
+    "217688": {
+      "rank": "species",
+      "name": "Diaphus signatus",
+      "parent_id": 125819
+    },
+    "217686": {
+      "rank": "species",
+      "name": "Diaphus richardsoni",
+      "parent_id": 125819
+    },
+    "254361": {
+      "rank": "subfamily",
+      "name": "Lampanyctinae",
+      "parent_id": 125498
+    },
+    "125824": {
+      "rank": "genus",
+      "name": "Lampadena",
+      "parent_id": 254361
+    },
+    "158896": {
+      "rank": "species",
+      "name": "Lampadena luminosa",
+      "parent_id": 125824
+    },
+    "217691": {
+      "rank": "species",
+      "name": "Diaphus watasei",
+      "parent_id": 125819
+    },
+    "125829": {
+      "rank": "genus",
+      "name": "Myctophum",
+      "parent_id": 395001
+    },
+    "217715": {
+      "rank": "species",
+      "name": "Myctophum aurolaternatum",
+      "parent_id": 125829
+    },
+    "272693": {
+      "rank": "species",
+      "name": "Diaphus suborbitalis",
+      "parent_id": 125819
+    },
+    "217692": {
+      "rank": "species",
+      "name": "Diaphus fulgens",
+      "parent_id": 125819
+    },
+    "275617": {
+      "rank": "species",
+      "name": "Scopelarchoides nicholsi",
+      "parent_id": 158754
+    },
+    "205908": {
+      "rank": "genus",
+      "name": "Triphoturus",
+      "parent_id": 254361
+    },
+    "217721": {
+      "rank": "species",
+      "name": "Triphoturus nigrescens",
+      "parent_id": 205908
+    },
+    "158902": {
+      "rank": "species",
+      "name": "Myctophum affine",
+      "parent_id": 125829
+    },
+    "126626": {
+      "rank": "species",
+      "name": "Myctophum nitidulum",
+      "parent_id": 125829
+    },
+    "125816": {
+      "rank": "genus",
+      "name": "Bolinichthys",
+      "parent_id": 254361
+    },
+    "272652": {
+      "rank": "species",
+      "name": "Bolinichthys pyrsobolus",
+      "parent_id": 125816
+    },
+    "125833": {
+      "rank": "genus",
+      "name": "Symbolophorus",
+      "parent_id": 395001
+    },
+    "217719": {
+      "rank": "species",
+      "name": "Symbolophorus boops",
+      "parent_id": 125833
+    },
+    "272650": {
+      "rank": "species",
+      "name": "Bolinichthys longipes",
+      "parent_id": 125816
+    },
+    "317659": {
+      "rank": "species",
+      "name": "Dasyscopelus asper",
+      "parent_id": 296480
+    },
+    "1776062": {
+      "rank": "species",
+      "name": "Dasyscopelus brachygnathos",
+      "parent_id": 296480
+    },
+    "125818": {
+      "rank": "genus",
+      "name": "Ceratoscopelus",
+      "parent_id": 254361
+    },
+    "272656": {
+      "rank": "species",
+      "name": "Ceratoscopelus townsendi",
+      "parent_id": 125818
+    },
+    "272653": {
+      "rank": "species",
+      "name": "Centrobranchus andreae",
+      "parent_id": 125817
+    },
+    "1888085": {
+      "rank": "species",
+      "name": "Dasyscopelus lychnobius",
+      "parent_id": 296480
+    },
+    "126586": {
+      "rank": "species",
+      "name": "Ceratoscopelus warmingii",
+      "parent_id": 125818
+    },
+    "1525495": {
+      "rank": "species",
+      "name": "Dasyscopelus obtusirostris",
+      "parent_id": 296480
+    },
+    "272655": {
+      "rank": "species",
+      "name": "Centrobranchus choerocephalus",
+      "parent_id": 125817
+    },
+    "272662": {
+      "rank": "species",
+      "name": "Diaphus chrysorhynchus",
+      "parent_id": 125819
+    },
+    "217683": {
+      "rank": "species",
+      "name": "Diaphus jenseni",
+      "parent_id": 125819
+    },
+    "126593": {
+      "rank": "species",
+      "name": "Diaphus lucidus",
+      "parent_id": 125819
+    },
+    "158887": {
+      "rank": "species",
+      "name": "Diaphus fragilis",
+      "parent_id": 125819
+    },
+    "217694": {
+      "rank": "species",
+      "name": "Diaphus malayanus",
+      "parent_id": 125819
+    },
+    "158888": {
+      "rank": "species",
+      "name": "Diaphus garmani",
+      "parent_id": 125819
+    },
+    "158889": {
+      "rank": "species",
+      "name": "Diaphus luetkeni",
+      "parent_id": 125819
+    },
+    "126595": {
+      "rank": "species",
+      "name": "Diaphus mollis",
+      "parent_id": 125819
+    },
+    "217718": {
+      "rank": "species",
+      "name": "Symbolophorus evermanni",
+      "parent_id": 125833
+    },
+    "158890": {
+      "rank": "species",
+      "name": "Diaphus perspicillatus",
+      "parent_id": 125819
+    },
+    "217695": {
+      "rank": "species",
+      "name": "Diaphus parri",
+      "parent_id": 125819
+    },
+    "272687": {
+      "rank": "species",
+      "name": "Diaphus phillipsi",
+      "parent_id": 125819
+    },
+    "126608": {
+      "rank": "species",
+      "name": "Lampadena speculigera",
+      "parent_id": 125824
+    },
+    "272688": {
+      "rank": "species",
+      "name": "Diaphus regani",
+      "parent_id": 125819
     }
   },
   "species_mappings": [
@@ -58144,6 +58404,534 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383180",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Labeo+parvus&scientificnames%5B%5D=Labeo+sorex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus brachycephalus",
+      "aphia_id_in_source": 126589,
+      "accepted_name": "Diaphus brachycephalus",
+      "accepted_aphia_id": 126589,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126589",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus selenops",
+      "aphia_id_in_source": 1525496,
+      "accepted_name": "Dasyscopelus selenops",
+      "accepted_aphia_id": 1525496,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525496",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus coeruleus",
+      "aphia_id_in_source": 272663,
+      "accepted_name": "Diaphus coeruleus",
+      "accepted_aphia_id": 272663,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272663",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus diademophilus",
+      "aphia_id_in_source": 272668,
+      "accepted_name": "Diaphus diademophilus",
+      "accepted_aphia_id": 272668,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus spinosus",
+      "aphia_id_in_source": 1525960,
+      "accepted_name": "Dasyscopelus spinosus",
+      "accepted_aphia_id": 1525960,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525960",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus aliciae",
+      "aphia_id_in_source": 217689,
+      "accepted_name": "Diaphus aliciae",
+      "accepted_aphia_id": 217689,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217689",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus signatus",
+      "aphia_id_in_source": 217688,
+      "accepted_name": "Diaphus signatus",
+      "accepted_aphia_id": 217688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus richardsoni",
+      "aphia_id_in_source": 217686,
+      "accepted_name": "Diaphus richardsoni",
+      "accepted_aphia_id": 217686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-587",
+      "name_in_source": "Lampadena luminosa",
+      "aphia_id_in_source": 158896,
+      "accepted_name": "Lampadena luminosa",
+      "accepted_aphia_id": 158896,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158896",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus watasei",
+      "aphia_id_in_source": 217691,
+      "accepted_name": "Diaphus watasei",
+      "accepted_aphia_id": 217691,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217691",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Myctophum aurolaternatum",
+      "aphia_id_in_source": 217715,
+      "accepted_name": "Myctophum aurolaternatum",
+      "accepted_aphia_id": 217715,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217715",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus suborbitalis",
+      "aphia_id_in_source": 272693,
+      "accepted_name": "Diaphus suborbitalis",
+      "accepted_aphia_id": 272693,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272693",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus fulgens",
+      "aphia_id_in_source": 217692,
+      "accepted_name": "Diaphus fulgens",
+      "accepted_aphia_id": 217692,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217692",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Dasyscopelus+selenops&scientificnames%5B%5D=Dasyscopelus+spinosus&scientificnames%5B%5D=Diaphus+aliciae&scientificnames%5B%5D=Diaphus+brachycephalus&scientificnames%5B%5D=Diaphus+chrysorhynchus&scientificnames%5B%5D=Diaphus+coeruleus&scientificnames%5B%5D=Diaphus+diademophilus&scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+fulgens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-596",
+      "name_in_source": "Scopelarchoides nicholsi",
+      "aphia_id_in_source": 275617,
+      "accepted_name": "Scopelarchoides nicholsi",
+      "accepted_aphia_id": 275617,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275617",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-591",
+      "name_in_source": "Triphoturus micropterus",
+      "aphia_id_in_source": 400478,
+      "accepted_name": "Triphoturus nigrescens",
+      "accepted_aphia_id": 217721,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Symbolophorus+boops&scientificnames%5B%5D=Symbolophorus+evermanni&scientificnames%5B%5D=Triphoturus+micropterus&scientificnames%5B%5D=Triphoturus+nigrescens&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Myctophum affine",
+      "aphia_id_in_source": 158902,
+      "accepted_name": "Myctophum affine",
+      "accepted_aphia_id": 158902,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158902",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Myctophum nitidulum",
+      "aphia_id_in_source": 126626,
+      "accepted_name": "Myctophum nitidulum",
+      "accepted_aphia_id": 126626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+richardsoni&scientificnames%5B%5D=Diaphus+signatus&scientificnames%5B%5D=Diaphus+suborbitalis&scientificnames%5B%5D=Diaphus+watasei&scientificnames%5B%5D=Lampadena+luminosa&scientificnames%5B%5D=Lampadena+speculigera&scientificnames%5B%5D=Myctophum+affine&scientificnames%5B%5D=Myctophum+aurolaternatum&scientificnames%5B%5D=Myctophum+nitidulum&scientificnames%5B%5D=Scopelarchoides+nicholsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-588",
+      "name_in_source": "Bolinichthys nanshanensis",
+      "aphia_id_in_source": 301453,
+      "accepted_name": "Bolinichthys pyrsobolus",
+      "accepted_aphia_id": 272652,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272652",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-585",
+      "name_in_source": "Symbolophorus boops",
+      "aphia_id_in_source": 217719,
+      "accepted_name": "Symbolophorus boops",
+      "accepted_aphia_id": 217719,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217719",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Symbolophorus+boops&scientificnames%5B%5D=Symbolophorus+evermanni&scientificnames%5B%5D=Triphoturus+micropterus&scientificnames%5B%5D=Triphoturus+nigrescens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-591",
+      "name_in_source": "Triphoturus nigrescens",
+      "aphia_id_in_source": 217721,
+      "accepted_name": "Triphoturus nigrescens",
+      "accepted_aphia_id": 217721,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217721",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Symbolophorus+boops&scientificnames%5B%5D=Symbolophorus+evermanni&scientificnames%5B%5D=Triphoturus+micropterus&scientificnames%5B%5D=Triphoturus+nigrescens&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-588",
+      "name_in_source": "Bolinichthys longipes",
+      "aphia_id_in_source": 272650,
+      "accepted_name": "Bolinichthys longipes",
+      "accepted_aphia_id": 272650,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus asper",
+      "aphia_id_in_source": 317659,
+      "accepted_name": "Dasyscopelus asper",
+      "accepted_aphia_id": 317659,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/317659",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus brachygnathos",
+      "aphia_id_in_source": 1776062,
+      "accepted_name": "Dasyscopelus brachygnathos",
+      "accepted_aphia_id": 1776062,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1776062",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-589",
+      "name_in_source": "Ceratoscopelus townsendi",
+      "aphia_id_in_source": 272656,
+      "accepted_name": "Ceratoscopelus townsendi",
+      "accepted_aphia_id": 272656,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272656",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-588",
+      "name_in_source": "Bolinichthys pyrsobolus",
+      "aphia_id_in_source": 272652,
+      "accepted_name": "Bolinichthys pyrsobolus",
+      "accepted_aphia_id": 272652,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272652",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-586",
+      "name_in_source": "Centrobranchus andreae",
+      "aphia_id_in_source": 272653,
+      "accepted_name": "Centrobranchus andreae",
+      "accepted_aphia_id": 272653,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272653",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus lychnobius",
+      "aphia_id_in_source": 1888085,
+      "accepted_name": "Dasyscopelus lychnobius",
+      "accepted_aphia_id": 1888085,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1888085",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bolinichthys+longipes&scientificnames%5B%5D=Bolinichthys+nanshanensis&scientificnames%5B%5D=Bolinichthys+pyrsobolus&scientificnames%5B%5D=Centrobranchus+andreae&scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+townsendi&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+asper&scientificnames%5B%5D=Dasyscopelus+brachygnathos&scientificnames%5B%5D=Dasyscopelus+lychnobius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-589",
+      "name_in_source": "Ceratoscopelus warmingii",
+      "aphia_id_in_source": 126586,
+      "accepted_name": "Ceratoscopelus warmingii",
+      "accepted_aphia_id": 126586,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126586",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Diaphus+chrysorhynchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-584",
+      "name_in_source": "Dasyscopelus obtusirostris",
+      "aphia_id_in_source": 1525495,
+      "accepted_name": "Dasyscopelus obtusirostris",
+      "accepted_aphia_id": 1525495,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525495",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Diaphus+chrysorhynchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-586",
+      "name_in_source": "Centrobranchus choerocephalus",
+      "aphia_id_in_source": 272655,
+      "accepted_name": "Centrobranchus choerocephalus",
+      "accepted_aphia_id": 272655,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272655",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Diaphus+chrysorhynchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus chrysorhynchus",
+      "aphia_id_in_source": 272662,
+      "accepted_name": "Diaphus chrysorhynchus",
+      "accepted_aphia_id": 272662,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centrobranchus+choerocephalus&scientificnames%5B%5D=Ceratoscopelus+warmingii&scientificnames%5B%5D=Dasyscopelus+obtusirostris&scientificnames%5B%5D=Diaphus+chrysorhynchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus jenseni",
+      "aphia_id_in_source": 217683,
+      "accepted_name": "Diaphus jenseni",
+      "accepted_aphia_id": 217683,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217683",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+garmani&scientificnames%5B%5D=Diaphus+jenseni&scientificnames%5B%5D=Diaphus+lucidus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus lucidus",
+      "aphia_id_in_source": 126593,
+      "accepted_name": "Diaphus lucidus",
+      "accepted_aphia_id": 126593,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126593",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+garmani&scientificnames%5B%5D=Diaphus+jenseni&scientificnames%5B%5D=Diaphus+lucidus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus fragilis",
+      "aphia_id_in_source": 158887,
+      "accepted_name": "Diaphus fragilis",
+      "accepted_aphia_id": 158887,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158887",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+garmani&scientificnames%5B%5D=Diaphus+jenseni&scientificnames%5B%5D=Diaphus+lucidus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus malayanus",
+      "aphia_id_in_source": 217694,
+      "accepted_name": "Diaphus malayanus",
+      "accepted_aphia_id": 217694,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217694",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+luetkeni&scientificnames%5B%5D=Diaphus+malayanus&scientificnames%5B%5D=Diaphus+mollis&scientificnames%5B%5D=Diaphus+parri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus garmani",
+      "aphia_id_in_source": 158888,
+      "accepted_name": "Diaphus garmani",
+      "accepted_aphia_id": 158888,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158888",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+fragilis&scientificnames%5B%5D=Diaphus+garmani&scientificnames%5B%5D=Diaphus+jenseni&scientificnames%5B%5D=Diaphus+lucidus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus luetkeni",
+      "aphia_id_in_source": 158889,
+      "accepted_name": "Diaphus luetkeni",
+      "accepted_aphia_id": 158889,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158889",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+luetkeni&scientificnames%5B%5D=Diaphus+malayanus&scientificnames%5B%5D=Diaphus+mollis&scientificnames%5B%5D=Diaphus+parri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus mollis",
+      "aphia_id_in_source": 126595,
+      "accepted_name": "Diaphus mollis",
+      "accepted_aphia_id": 126595,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126595",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+luetkeni&scientificnames%5B%5D=Diaphus+malayanus&scientificnames%5B%5D=Diaphus+mollis&scientificnames%5B%5D=Diaphus+parri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-585",
+      "name_in_source": "Symbolophorus evermanni",
+      "aphia_id_in_source": 217718,
+      "accepted_name": "Symbolophorus evermanni",
+      "accepted_aphia_id": 217718,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217718",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Symbolophorus+evermanni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus perspicillatus",
+      "aphia_id_in_source": 158890,
+      "accepted_name": "Diaphus perspicillatus",
+      "accepted_aphia_id": 158890,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158890",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+perspicillatus&scientificnames%5B%5D=Diaphus+phillipsi&scientificnames%5B%5D=Diaphus+regani&scientificnames%5B%5D=Lampadena+speculigera&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus parri",
+      "aphia_id_in_source": 217695,
+      "accepted_name": "Diaphus parri",
+      "accepted_aphia_id": 217695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+luetkeni&scientificnames%5B%5D=Diaphus+malayanus&scientificnames%5B%5D=Diaphus+mollis&scientificnames%5B%5D=Diaphus+parri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus phillipsi",
+      "aphia_id_in_source": 272687,
+      "accepted_name": "Diaphus phillipsi",
+      "accepted_aphia_id": 272687,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272687",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+perspicillatus&scientificnames%5B%5D=Diaphus+phillipsi&scientificnames%5B%5D=Diaphus+regani&scientificnames%5B%5D=Lampadena+speculigera&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-587",
+      "name_in_source": "Lampadena speculigera",
+      "aphia_id_in_source": 126608,
+      "accepted_name": "Lampadena speculigera",
+      "accepted_aphia_id": 126608,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126608",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+perspicillatus&scientificnames%5B%5D=Diaphus+phillipsi&scientificnames%5B%5D=Diaphus+regani&scientificnames%5B%5D=Lampadena+speculigera&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-592",
+      "name_in_source": "Diaphus regani",
+      "aphia_id_in_source": 272688,
+      "accepted_name": "Diaphus regani",
+      "accepted_aphia_id": 272688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diaphus+perspicillatus&scientificnames%5B%5D=Diaphus+phillipsi&scientificnames%5B%5D=Diaphus+regani&scientificnames%5B%5D=Lampadena+speculigera&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
