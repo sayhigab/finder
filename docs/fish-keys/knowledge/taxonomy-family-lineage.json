@@ -514,7 +514,8 @@
       "suborder": "Aplocheiloidei",
       "genus_candidates": [
         "Anablepsoides",
-        "Kryptolebias"
+        "Kryptolebias",
+        "Melanorivulus"
       ],
       "genus_provenance": "Taxa revisados nos relatórios Finder; família/ordem/subordem conforme Catalog of Fishes consultado 26/12/2026; candidatos não exaustivos; cadeia WoRMS preservada separadamente.",
       "status": "family_order_verified"
@@ -1733,11 +1734,10 @@
       "order": "Aulopiformes",
       "suborder": "Synodontoidei",
       "genus_candidates": [
-        "Saurida",
         "Synodus",
         "Trachinocephalus"
       ],
-      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately. Saurida foi removido da lista CAS atual em 27/12/2026 após conferir registro genid=2057 Harpadontidae; a classificação histórica Synodontidae e hierarquia WoRMS permanecem nos relatórios próprios.",
       "status": "family_order_verified"
     },
     {
@@ -2739,6 +2739,7 @@
         "Asterropteryx",
         "Aulopareia",
         "Bathygobius",
+        "Caffrogobius",
         "Callogobius",
         "Cristatogobius",
         "Cryptocentrus",
@@ -2915,6 +2916,27 @@
         "Lepturichthys",
         "Metahomaloptera",
         "Sinogastromyzon"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Harpadontidae",
+      "order": "Aulopiformes",
+      "suborder": "Aulopoidei",
+      "genus_candidates": [
+        "Harpadon",
+        "Saurida"
+      ],
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Paraulopidae",
+      "order": "Aulopiformes",
+      "suborder": "Paraulopoidei",
+      "genus_candidates": [
+        "Paraulopus"
       ],
       "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
       "status": "family_order_verified"
