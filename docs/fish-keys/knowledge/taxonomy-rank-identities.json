@@ -2811,6 +2811,21 @@
       "rank": "genus",
       "name": "Paracaesio",
       "parent_id": 267112
+    },
+    "204083": {
+      "rank": "genus",
+      "name": "Parapercis",
+      "parent_id": 151413
+    },
+    "151413": {
+      "rank": "family",
+      "name": "Pinguipedidae",
+      "parent_id": 1915903
+    },
+    "270605": {
+      "rank": "genus",
+      "name": "Pseudopercis",
+      "parent_id": 151413
     }
   },
   "rank_mappings": [
@@ -7326,6 +7341,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Parapercis",
+      "reports": [
+        "KEY-559"
+      ],
+      "source_aphia_id": 204083,
+      "source_authority": "Bleeker, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204083,
+      "accepted_name": "Parapercis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parapercis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204083",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Parapocryptes",
       "reports": [
         "KEY-358"
@@ -7931,6 +7962,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudogobius&scientificnames%5B%5D=Pseudolabrus&scientificnames%5B%5D=Redigobius&scientificnames%5B%5D=Rhinogobius&scientificnames%5B%5D=Rotuma&scientificnames%5B%5D=Scartelaos&scientificnames%5B%5D=Schismatogobius&scientificnames%5B%5D=Stethojulis&scientificnames%5B%5D=Thalassoma&scientificnames%5B%5D=Tomiyamichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270593",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Pseudopercis",
+      "reports": [
+        "KEY-559"
+      ],
+      "source_aphia_id": 270605,
+      "source_authority": "Miranda Ribeiro, 1903",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270605,
+      "accepted_name": "Pseudopercis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudopercis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270605",
       "inference_eligible": false
     },
     {
