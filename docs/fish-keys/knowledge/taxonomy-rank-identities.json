@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "retrieved_on": "2026-12-26",
+  "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS) REST; selected lookups only",
-  "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-26. https://doi.org/10.14284/170",
+  "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
   "license": "CC BY 4.0; https://www.marinespecies.org/imis.php?dasid=1447",
   "license_scope": "Selected nomenclatural facts only; images and external data not included.",
   "scope": "Nomenclatural crosswalk of rank-level evidentiary labels in Finder. Not species identifications, not reidentification of specimens, not inheritance of source diagnostic characters by accepted taxon or descendants. Source concepts and authority-specific hierarchy remain separate; not a WoRMS mirror.",
@@ -1381,6 +1381,21 @@
       "rank": "genus",
       "name": "Potamarius",
       "parent_id": 826633
+    },
+    "1915903": {
+      "rank": "order",
+      "name": "Uranoscopiformes",
+      "parent_id": 293496
+    },
+    "125516": {
+      "rank": "family",
+      "name": "Ammodytidae",
+      "parent_id": 1915903
+    },
+    "268552": {
+      "rank": "genus",
+      "name": "Bleekeria",
+      "parent_id": 125516
     }
   },
   "rank_mappings": [
@@ -1959,6 +1974,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Belonesox&scientificnames%5B%5D=Benthosema&scientificnames%5B%5D=Bonapartia&scientificnames%5B%5D=Bothus&scientificnames%5B%5D=Brachaluteres&scientificnames%5B%5D=Brachirus&scientificnames%5B%5D=Brachyrhaphis&scientificnames%5B%5D=Cantherhines&scientificnames%5B%5D=Canthigaster&scientificnames%5B%5D=Centropyge&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125815",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Bleekeria",
+      "reports": [
+        "KEY-326"
+      ],
+      "source_aphia_id": 268552,
+      "source_authority": "Günther, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268552,
+      "accepted_name": "Bleekeria",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bleekeria&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268552",
       "inference_eligible": false
     },
     {
@@ -4147,9 +4178,17 @@
       "reports": [
         "KEY-1078"
       ],
-      "reason": "Consulta exata WoRMS pendente; acesso de rede indisponível no ciclo, nenhum ID inferido.",
-      "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/"
+      "reason": "accepted name or rank differs",
+      "candidate_aphia_ids": [
+        125557
+      ],
+      "accepted_candidate": {
+        "aphia_id": 151787,
+        "name": "Scarinae",
+        "status": "superseded rank",
+        "rank_in_lineage": "subfamily"
+      },
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151787"
     },
     {
       "source_rank": "subfamily",
@@ -4177,7 +4216,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bleekeria&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -4187,7 +4226,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bleekeria&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -4197,7 +4236,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bleekeria&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }
