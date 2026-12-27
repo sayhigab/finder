@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (2939 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (2992 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -21700,6 +21700,321 @@
       "rank": "species",
       "name": "Pristipomoides filamentosus",
       "parent_id": 159804
+    },
+    "125537": {
+      "rank": "family",
+      "name": "Gobiidae",
+      "parent_id": 151743
+    },
+    "267094": {
+      "rank": "subfamily",
+      "name": "Gobiinae",
+      "parent_id": 125537
+    },
+    "205011": {
+      "rank": "genus",
+      "name": "Caffrogobius",
+      "parent_id": 267094
+    },
+    "219398": {
+      "rank": "species",
+      "name": "Caffrogobius caffer",
+      "parent_id": 205011
+    },
+    "219403": {
+      "rank": "species",
+      "name": "Caffrogobius gilchristi",
+      "parent_id": 205011
+    },
+    "221392": {
+      "rank": "species",
+      "name": "Bathypterois guentheri",
+      "parent_id": 125669
+    },
+    "272050": {
+      "rank": "species",
+      "name": "Chlorophthalmus acutifrons",
+      "parent_id": 125664
+    },
+    "221394": {
+      "rank": "species",
+      "name": "Bathypterois atricolor",
+      "parent_id": 125669
+    },
+    "219397": {
+      "rank": "species",
+      "name": "Caffrogobius natalensis",
+      "parent_id": 205011
+    },
+    "219399": {
+      "rank": "species",
+      "name": "Caffrogobius saldanha",
+      "parent_id": 205011
+    },
+    "125823": {
+      "rank": "genus",
+      "name": "Hygophum",
+      "parent_id": 395001
+    },
+    "126604": {
+      "rank": "species",
+      "name": "Hygophum reinhardtii",
+      "parent_id": 125823
+    },
+    "219401": {
+      "rank": "species",
+      "name": "Caffrogobius nudiceps",
+      "parent_id": 205011
+    },
+    "269582": {
+      "rank": "genus",
+      "name": "Labeo",
+      "parent_id": 826617
+    },
+    "1019006": {
+      "rank": "species",
+      "name": "Labeo cyclorhynchus",
+      "parent_id": 269582
+    },
+    "1019125": {
+      "rank": "species",
+      "name": "Labeo barbatus",
+      "parent_id": 269582
+    },
+    "272051": {
+      "rank": "species",
+      "name": "Chlorophthalmus albatrossis",
+      "parent_id": 125664
+    },
+    "219402": {
+      "rank": "species",
+      "name": "Caffrogobius agulhensis",
+      "parent_id": 205011
+    },
+    "1013885": {
+      "rank": "species",
+      "name": "Labeo macrostoma",
+      "parent_id": 269582
+    },
+    "1383122": {
+      "rank": "species",
+      "name": "Labeo greenii",
+      "parent_id": 269582
+    },
+    "1018671": {
+      "rank": "species",
+      "name": "Labeo falcipinnis",
+      "parent_id": 269582
+    },
+    "1019124": {
+      "rank": "species",
+      "name": "Labeo lineatus",
+      "parent_id": 269582
+    },
+    "1019123": {
+      "rank": "species",
+      "name": "Labeo longipinnis",
+      "parent_id": 269582
+    },
+    "1016861": {
+      "rank": "species",
+      "name": "Labeo degeni",
+      "parent_id": 269582
+    },
+    "272110": {
+      "rank": "species",
+      "name": "Saurida filamentosa",
+      "parent_id": 125685
+    },
+    "1019004": {
+      "rank": "species",
+      "name": "Labeo nasus",
+      "parent_id": 269582
+    },
+    "217662": {
+      "rank": "species",
+      "name": "Saurida gracilis",
+      "parent_id": 125685
+    },
+    "217669": {
+      "rank": "species",
+      "name": "Synodus indicus",
+      "parent_id": 125686
+    },
+    "217663": {
+      "rank": "species",
+      "name": "Saurida tumbil",
+      "parent_id": 125685
+    },
+    "217674": {
+      "rank": "species",
+      "name": "Synodus binotatus",
+      "parent_id": 125686
+    },
+    "204473": {
+      "rank": "genus",
+      "name": "Harpadon",
+      "parent_id": 1901803
+    },
+    "217661": {
+      "rank": "species",
+      "name": "Harpadon nehereus",
+      "parent_id": 204473
+    },
+    "126371": {
+      "rank": "species",
+      "name": "Saurida undosquamis",
+      "parent_id": 125685
+    },
+    "272116": {
+      "rank": "species",
+      "name": "Saurida micropectoralis",
+      "parent_id": 125685
+    },
+    "272109": {
+      "rank": "species",
+      "name": "Saurida elongata",
+      "parent_id": 125685
+    },
+    "272059": {
+      "rank": "species",
+      "name": "Chlorophthalmus nigromarginatus",
+      "parent_id": 125664
+    },
+    "217696": {
+      "rank": "species",
+      "name": "Diogenichthys panurgus",
+      "parent_id": 125820
+    },
+    "277384": {
+      "rank": "species",
+      "name": "Harpadon microchir",
+      "parent_id": 204473
+    },
+    "1848716": {
+      "rank": "suborder",
+      "name": "Paraulopoidei",
+      "parent_id": 10308
+    },
+    "267001": {
+      "rank": "family",
+      "name": "Paraulopidae",
+      "parent_id": 1848716
+    },
+    "270275": {
+      "rank": "genus",
+      "name": "Paraulopus",
+      "parent_id": 267001
+    },
+    "282128": {
+      "rank": "species",
+      "name": "Paraulopus japonicus",
+      "parent_id": 270275
+    },
+    "217700": {
+      "rank": "species",
+      "name": "Hygophum proximum",
+      "parent_id": 125823
+    },
+    "272126": {
+      "rank": "species",
+      "name": "Synodus fuscus",
+      "parent_id": 125686
+    },
+    "217673": {
+      "rank": "species",
+      "name": "Synodus jaculum",
+      "parent_id": 125686
+    },
+    "272129": {
+      "rank": "species",
+      "name": "Synodus kaianus",
+      "parent_id": 125686
+    },
+    "217666": {
+      "rank": "species",
+      "name": "Synodus macrops",
+      "parent_id": 125686
+    },
+    "272137": {
+      "rank": "species",
+      "name": "Synodus rubromarmoratus",
+      "parent_id": 125686
+    },
+    "272144": {
+      "rank": "species",
+      "name": "Synodus ulae",
+      "parent_id": 125686
+    },
+    "272704": {
+      "rank": "species",
+      "name": "Hygophum atratum",
+      "parent_id": 125823
+    },
+    "1006892": {
+      "rank": "genus",
+      "name": "Melanorivulus",
+      "parent_id": 267011
+    },
+    "1011325": {
+      "rank": "species",
+      "name": "Melanorivulus modestus",
+      "parent_id": 1006892
+    },
+    "1011592": {
+      "rank": "species",
+      "name": "Melanorivulus decoratus",
+      "parent_id": 1006892
+    },
+    "1011590": {
+      "rank": "species",
+      "name": "Melanorivulus pictus",
+      "parent_id": 1006892
+    },
+    "1016663": {
+      "rank": "species",
+      "name": "Labeo weeksii",
+      "parent_id": 269582
+    },
+    "1026959": {
+      "rank": "species",
+      "name": "Melanorivulus zygonectes",
+      "parent_id": 1006892
+    },
+    "1011326": {
+      "rank": "species",
+      "name": "Melanorivulus violaceus",
+      "parent_id": 1006892
+    },
+    "217668": {
+      "rank": "species",
+      "name": "Synodus hoshinonis",
+      "parent_id": 125686
+    },
+    "217670": {
+      "rank": "species",
+      "name": "Synodus variegatus",
+      "parent_id": 125686
+    },
+    "272701": {
+      "rank": "species",
+      "name": "Diogenichthys laternatus",
+      "parent_id": 125820
+    },
+    "272736": {
+      "rank": "species",
+      "name": "Neoscopelus porosus",
+      "parent_id": 125835
+    },
+    "1013813": {
+      "rank": "species",
+      "name": "Labeo parvus",
+      "parent_id": 269582
+    },
+    "1383180": {
+      "rank": "species",
+      "name": "Labeo sorex",
+      "parent_id": 269582
     }
   },
   "species_mappings": [
@@ -57145,6 +57460,690 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218511",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pristipomoides+argyrogrammicus&scientificnames%5B%5D=Pristipomoides+auricilla&scientificnames%5B%5D=Pristipomoides+filamentosus&scientificnames%5B%5D=Pseudopercis+numida&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius caffer",
+      "aphia_id_in_source": 219398,
+      "accepted_name": "Caffrogobius caffer",
+      "accepted_aphia_id": 219398,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219398",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius gilchristi",
+      "aphia_id_in_source": 219403,
+      "accepted_name": "Caffrogobius gilchristi",
+      "accepted_aphia_id": 219403,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219403",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-579",
+      "name_in_source": "Bathypterois guentheri",
+      "aphia_id_in_source": 221392,
+      "accepted_name": "Bathypterois guentheri",
+      "accepted_aphia_id": 221392,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-578",
+      "name_in_source": "Chlorophthalmus acutifrons",
+      "aphia_id_in_source": 272050,
+      "accepted_name": "Chlorophthalmus acutifrons",
+      "accepted_aphia_id": 272050,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272050",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-579",
+      "name_in_source": "Bathypterois atricolor",
+      "aphia_id_in_source": 221394,
+      "accepted_name": "Bathypterois atricolor",
+      "accepted_aphia_id": 221394,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius natalensis",
+      "aphia_id_in_source": 219397,
+      "accepted_name": "Caffrogobius natalensis",
+      "accepted_aphia_id": 219397,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219397",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius saldanha",
+      "aphia_id_in_source": 219399,
+      "accepted_name": "Caffrogobius saldanha",
+      "accepted_aphia_id": 219399,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219399",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-583",
+      "name_in_source": "Hygophum reinhardtii",
+      "aphia_id_in_source": 126604,
+      "accepted_name": "Hygophum reinhardtii",
+      "accepted_aphia_id": 126604,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126604",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius nudiceps",
+      "aphia_id_in_source": 219401,
+      "accepted_name": "Caffrogobius nudiceps",
+      "accepted_aphia_id": 219401,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219401",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo cyclorhynchus",
+      "aphia_id_in_source": 1019006,
+      "accepted_name": "Labeo cyclorhynchus",
+      "accepted_aphia_id": 1019006,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo barbatus",
+      "aphia_id_in_source": 1019125,
+      "accepted_name": "Labeo barbatus",
+      "accepted_aphia_id": 1019125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-578",
+      "name_in_source": "Chlorophthalmus albatrossis",
+      "aphia_id_in_source": 272051,
+      "accepted_name": "Chlorophthalmus albatrossis",
+      "accepted_aphia_id": 272051,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272051",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-569",
+      "name_in_source": "Caffrogobius agulhensis",
+      "aphia_id_in_source": 219402,
+      "accepted_name": "Caffrogobius agulhensis",
+      "accepted_aphia_id": 219402,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bathypterois+atricolor&scientificnames%5B%5D=Bathypterois+guentheri&scientificnames%5B%5D=Caffrogobius+agulhensis&scientificnames%5B%5D=Caffrogobius+caffer&scientificnames%5B%5D=Caffrogobius+gilchristi&scientificnames%5B%5D=Caffrogobius+natalensis&scientificnames%5B%5D=Caffrogobius+nudiceps&scientificnames%5B%5D=Caffrogobius+saldanha&scientificnames%5B%5D=Chlorophthalmus+acutifrons&scientificnames%5B%5D=Chlorophthalmus+albatrossis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo macrostoma",
+      "aphia_id_in_source": 1013885,
+      "accepted_name": "Labeo macrostoma",
+      "accepted_aphia_id": 1013885,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013885",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo greenii",
+      "aphia_id_in_source": 1383122,
+      "accepted_name": "Labeo greenii",
+      "accepted_aphia_id": 1383122,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383122",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo falcipinnis",
+      "aphia_id_in_source": 1018671,
+      "accepted_name": "Labeo falcipinnis",
+      "accepted_aphia_id": 1018671,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018671",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo lineatus",
+      "aphia_id_in_source": 1019124,
+      "accepted_name": "Labeo lineatus",
+      "accepted_aphia_id": 1019124,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019124",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo longipinnis",
+      "aphia_id_in_source": 1019123,
+      "accepted_name": "Labeo longipinnis",
+      "accepted_aphia_id": 1019123,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019123",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo degeni",
+      "aphia_id_in_source": 1016861,
+      "accepted_name": "Labeo degeni",
+      "accepted_aphia_id": 1016861,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016861",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida filamentosa",
+      "aphia_id_in_source": 272110,
+      "accepted_name": "Saurida filamentosa",
+      "accepted_aphia_id": 272110,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272110",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo nasus",
+      "aphia_id_in_source": 1019004,
+      "accepted_name": "Labeo nasus",
+      "accepted_aphia_id": 1019004,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019004",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hygophum+reinhardtii&scientificnames%5B%5D=Labeo+barbatus&scientificnames%5B%5D=Labeo+cyclorhynchus&scientificnames%5B%5D=Labeo+degeni&scientificnames%5B%5D=Labeo+falcipinnis&scientificnames%5B%5D=Labeo+greenii&scientificnames%5B%5D=Labeo+lineatus&scientificnames%5B%5D=Labeo+longipinnis&scientificnames%5B%5D=Labeo+macrostoma&scientificnames%5B%5D=Labeo+nasus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida gracilis",
+      "aphia_id_in_source": 217662,
+      "accepted_name": "Saurida gracilis",
+      "accepted_aphia_id": 217662,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Saurus indicus",
+      "aphia_id_in_source": 321198,
+      "accepted_name": "Synodus indicus",
+      "accepted_aphia_id": 217669,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217669",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida tumbil",
+      "aphia_id_in_source": 217663,
+      "accepted_name": "Saurida tumbil",
+      "accepted_aphia_id": 217663,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217663",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus binotatus",
+      "aphia_id_in_source": 217674,
+      "accepted_name": "Synodus binotatus",
+      "accepted_aphia_id": 217674,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-577",
+      "name_in_source": "Osmerus nehereus",
+      "aphia_id_in_source": 301844,
+      "accepted_name": "Harpadon nehereus",
+      "accepted_aphia_id": 217661,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida undosquamis",
+      "aphia_id_in_source": 126371,
+      "accepted_name": "Saurida undosquamis",
+      "accepted_aphia_id": 126371,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126371",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida micropectoralis",
+      "aphia_id_in_source": 272116,
+      "accepted_name": "Saurida micropectoralis",
+      "accepted_aphia_id": 272116,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272116",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-576",
+      "name_in_source": "Saurida elongata",
+      "aphia_id_in_source": 272109,
+      "accepted_name": "Saurida elongata",
+      "accepted_aphia_id": 272109,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-578",
+      "name_in_source": "Chlorophthalmus nigromarginatus",
+      "aphia_id_in_source": 272059,
+      "accepted_name": "Chlorophthalmus nigromarginatus",
+      "accepted_aphia_id": 272059,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272059",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-582",
+      "name_in_source": "Diogenichthys panurgus",
+      "aphia_id_in_source": 217696,
+      "accepted_name": "Diogenichthys panurgus",
+      "accepted_aphia_id": 217696,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217696",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-577",
+      "name_in_source": "Harpadon nehereus",
+      "aphia_id_in_source": 217661,
+      "accepted_name": "Harpadon nehereus",
+      "accepted_aphia_id": 217661,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-577",
+      "name_in_source": "Harpadon microchir",
+      "aphia_id_in_source": 277384,
+      "accepted_name": "Harpadon microchir",
+      "accepted_aphia_id": 277384,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-577",
+      "name_in_source": "Harpodon microchir",
+      "aphia_id_in_source": 318355,
+      "accepted_name": "Harpadon microchir",
+      "accepted_aphia_id": 277384,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-578",
+      "name_in_source": "Chlorophthalmus japonicus",
+      "aphia_id_in_source": 299927,
+      "accepted_name": "Paraulopus japonicus",
+      "accepted_aphia_id": 282128,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282128",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-583",
+      "name_in_source": "Hygophum proximum",
+      "aphia_id_in_source": 217700,
+      "accepted_name": "Hygophum proximum",
+      "accepted_aphia_id": 217700,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217700",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus fuscus",
+      "aphia_id_in_source": 272126,
+      "accepted_name": "Synodus fuscus",
+      "accepted_aphia_id": 272126,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272126",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus indicus",
+      "aphia_id_in_source": 217669,
+      "accepted_name": "Synodus indicus",
+      "accepted_aphia_id": 217669,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217669",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus jaculum",
+      "aphia_id_in_source": 217673,
+      "accepted_name": "Synodus jaculum",
+      "accepted_aphia_id": 217673,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217673",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Saurus kaianus",
+      "aphia_id_in_source": 321200,
+      "accepted_name": "Synodus kaianus",
+      "accepted_aphia_id": 272129,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272129",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Osmerus+nehereus&scientificnames%5B%5D=Saurida+elongata&scientificnames%5B%5D=Saurida+filamentosa&scientificnames%5B%5D=Saurida+gracilis&scientificnames%5B%5D=Saurida+micropectoralis&scientificnames%5B%5D=Saurida+tumbil&scientificnames%5B%5D=Saurida+undosquamis&scientificnames%5B%5D=Saurus+indicus&scientificnames%5B%5D=Saurus+kaianus&scientificnames%5B%5D=Synodus+binotatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus macrops",
+      "aphia_id_in_source": 217666,
+      "accepted_name": "Synodus macrops",
+      "accepted_aphia_id": 217666,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217666",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus rubromarmoratus",
+      "aphia_id_in_source": 272137,
+      "accepted_name": "Synodus rubromarmoratus",
+      "accepted_aphia_id": 272137,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272137",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus ulae",
+      "aphia_id_in_source": 272144,
+      "accepted_name": "Synodus ulae",
+      "accepted_aphia_id": 272144,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272144",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-583",
+      "name_in_source": "Hygophum atratum",
+      "aphia_id_in_source": 272704,
+      "accepted_name": "Hygophum atratum",
+      "accepted_aphia_id": 272704,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272704",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+japonicus&scientificnames%5B%5D=Chlorophthalmus+nigromarginatus&scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Diogenichthys+panurgus&scientificnames%5B%5D=Harpadon+microchir&scientificnames%5B%5D=Harpadon+nehereus&scientificnames%5B%5D=Harpodon+microchir&scientificnames%5B%5D=Hygophum+atratum&scientificnames%5B%5D=Hygophum+proximum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus kaianus",
+      "aphia_id_in_source": 272129,
+      "accepted_name": "Synodus kaianus",
+      "accepted_aphia_id": 272129,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272129",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+fuscus&scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+indicus&scientificnames%5B%5D=Synodus+jaculum&scientificnames%5B%5D=Synodus+kaianus&scientificnames%5B%5D=Synodus+macrops&scientificnames%5B%5D=Synodus+rubromarmoratus&scientificnames%5B%5D=Synodus+ulae&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-570",
+      "name_in_source": "Melanorivulus modestus",
+      "aphia_id_in_source": 1011325,
+      "accepted_name": "Melanorivulus modestus",
+      "accepted_aphia_id": 1011325,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011325",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Labeo+weeksii&scientificnames%5B%5D=Melanorivulus+decoratus&scientificnames%5B%5D=Melanorivulus+modestus&scientificnames%5B%5D=Melanorivulus+pictus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-570",
+      "name_in_source": "Melanorivulus decoratus",
+      "aphia_id_in_source": 1011592,
+      "accepted_name": "Melanorivulus decoratus",
+      "accepted_aphia_id": 1011592,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011592",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Labeo+weeksii&scientificnames%5B%5D=Melanorivulus+decoratus&scientificnames%5B%5D=Melanorivulus+modestus&scientificnames%5B%5D=Melanorivulus+pictus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-570",
+      "name_in_source": "Melanorivulus pictus",
+      "aphia_id_in_source": 1011590,
+      "accepted_name": "Melanorivulus pictus",
+      "accepted_aphia_id": 1011590,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011590",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Labeo+weeksii&scientificnames%5B%5D=Melanorivulus+decoratus&scientificnames%5B%5D=Melanorivulus+modestus&scientificnames%5B%5D=Melanorivulus+pictus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo weeksii",
+      "aphia_id_in_source": 1016663,
+      "accepted_name": "Labeo weeksii",
+      "accepted_aphia_id": 1016663,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016663",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Labeo+weeksii&scientificnames%5B%5D=Melanorivulus+decoratus&scientificnames%5B%5D=Melanorivulus+modestus&scientificnames%5B%5D=Melanorivulus+pictus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-570",
+      "name_in_source": "Melanorivulus zygonectes",
+      "aphia_id_in_source": 1026959,
+      "accepted_name": "Melanorivulus zygonectes",
+      "accepted_aphia_id": 1026959,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Melanorivulus+punctatus&scientificnames%5B%5D=Melanorivulus+violaceus&scientificnames%5B%5D=Melanorivulus+zygonectes&scientificnames%5B%5D=Neoscopelus+porosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-570",
+      "name_in_source": "Melanorivulus violaceus",
+      "aphia_id_in_source": 1011326,
+      "accepted_name": "Melanorivulus violaceus",
+      "accepted_aphia_id": 1011326,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011326",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Melanorivulus+punctatus&scientificnames%5B%5D=Melanorivulus+violaceus&scientificnames%5B%5D=Melanorivulus+zygonectes&scientificnames%5B%5D=Neoscopelus+porosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus hoshinonis",
+      "aphia_id_in_source": 217668,
+      "accepted_name": "Synodus hoshinonis",
+      "accepted_aphia_id": 217668,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217668",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-575",
+      "name_in_source": "Synodus variegatus",
+      "aphia_id_in_source": 217670,
+      "accepted_name": "Synodus variegatus",
+      "accepted_aphia_id": 217670,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217670",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodus+hoshinonis&scientificnames%5B%5D=Synodus+variegatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-582",
+      "name_in_source": "Diogenichthys laternatus",
+      "aphia_id_in_source": 272701,
+      "accepted_name": "Diogenichthys laternatus",
+      "accepted_aphia_id": 272701,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272701",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Labeo+parvus&scientificnames%5B%5D=Labeo+sorex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-581",
+      "name_in_source": "Neoscopelus porosus",
+      "aphia_id_in_source": 272736,
+      "accepted_name": "Neoscopelus porosus",
+      "accepted_aphia_id": 272736,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272736",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Melanorivulus+punctatus&scientificnames%5B%5D=Melanorivulus+violaceus&scientificnames%5B%5D=Melanorivulus+zygonectes&scientificnames%5B%5D=Neoscopelus+porosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo parvus",
+      "aphia_id_in_source": 1013813,
+      "accepted_name": "Labeo parvus",
+      "accepted_aphia_id": 1013813,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013813",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Labeo+parvus&scientificnames%5B%5D=Labeo+sorex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-571",
+      "name_in_source": "Labeo sorex",
+      "aphia_id_in_source": 1383180,
+      "accepted_name": "Labeo sorex",
+      "accepted_aphia_id": 1383180,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383180",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorophthalmus+oblongus&scientificnames%5B%5D=Diogenichthys+laternatus&scientificnames%5B%5D=Labeo+parvus&scientificnames%5B%5D=Labeo+sorex&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
