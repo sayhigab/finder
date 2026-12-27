@@ -3051,6 +3051,111 @@
       "rank": "genus",
       "name": "Xenophysogobio",
       "parent_id": 826616
+    },
+    "268476": {
+      "rank": "genus",
+      "name": "Bagarius",
+      "parent_id": 267157
+    },
+    "269232": {
+      "rank": "genus",
+      "name": "Glyptothorax",
+      "parent_id": 267157
+    },
+    "10210": {
+      "rank": "order",
+      "name": "Carcharhiniformes",
+      "parent_id": 368410
+    },
+    "105690": {
+      "rank": "family",
+      "name": "Hemigaleidae",
+      "parent_id": 10210
+    },
+    "269344": {
+      "rank": "genus",
+      "name": "Hemigaleus",
+      "parent_id": 105690
+    },
+    "1829": {
+      "rank": "infraphylum",
+      "name": "Agnatha",
+      "parent_id": 146419
+    },
+    "1517371": {
+      "rank": "superclass",
+      "name": "Cyclostomi",
+      "parent_id": 1829
+    },
+    "10189": {
+      "rank": "class",
+      "name": "Myxini",
+      "parent_id": 1517371
+    },
+    "10197": {
+      "rank": "order",
+      "name": "Myxiniformes",
+      "parent_id": 10189
+    },
+    "101162": {
+      "rank": "family",
+      "name": "Myxinidae",
+      "parent_id": 10197
+    },
+    "148722": {
+      "rank": "subfamily",
+      "name": "Eptatretinae",
+      "parent_id": 101162
+    },
+    "206895": {
+      "rank": "genus",
+      "name": "Eptatretus",
+      "parent_id": 148722
+    },
+    "154199": {
+      "rank": "family",
+      "name": "Siluridae",
+      "parent_id": 1909292
+    },
+    "269579": {
+      "rank": "genus",
+      "name": "Kryptopterus",
+      "parent_id": 154199
+    },
+    "270119": {
+      "rank": "genus",
+      "name": "Oreoglanis",
+      "parent_id": 267156
+    },
+    "267156": {
+      "rank": "subfamily",
+      "name": "Glyptosterninae",
+      "parent_id": 154653
+    },
+    "270197": {
+      "rank": "genus",
+      "name": "Parachiloglanis",
+      "parent_id": 267156
+    },
+    "148801": {
+      "rank": "order",
+      "name": "Heterodontiformes",
+      "parent_id": 368410
+    },
+    "368412": {
+      "rank": "superorder",
+      "name": "Squalomorphi",
+      "parent_id": 368408
+    },
+    "10206": {
+      "rank": "order",
+      "name": "Hexanchiformes",
+      "parent_id": 368412
+    },
+    "10211": {
+      "rank": "order",
+      "name": "Squaliformes",
+      "parent_id": 368412
     }
   },
   "rank_mappings": [
@@ -4425,6 +4530,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Acentrogobius&scientificnames%5B%5D=Afurcagobius&scientificnames%5B%5D=Allomicrodesmus&scientificnames%5B%5D=Amblygobius&scientificnames%5B%5D=Anampses&scientificnames%5B%5D=Apocryptodon&scientificnames%5B%5D=Asterropteryx&scientificnames%5B%5D=Aulopareia&scientificnames%5B%5D=Bathygobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268456",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Bagarius",
+      "reports": [
+        "KEY-671"
+      ],
+      "source_aphia_id": 268476,
+      "source_authority": "Bleeker, 1853",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268476,
+      "accepted_name": "Bagarius",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268476",
       "inference_eligible": false
     },
     {
@@ -5937,7 +6058,8 @@
       "source_rank": "genus",
       "name_in_source": "Gagata",
       "reports": [
-        "KEY-477"
+        "KEY-477",
+        "KEY-671"
       ],
       "source_aphia_id": 269178,
       "source_authority": "Bleeker, 1858",
@@ -6043,6 +6165,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entomacrodus&scientificnames%5B%5D=Exallias&scientificnames%5B%5D=Glyptoparus&scientificnames%5B%5D=Haptogenys&scientificnames%5B%5D=Helcogramma&scientificnames%5B%5D=Heteroclinus&scientificnames%5B%5D=Istiblennius&scientificnames%5B%5D=Laiphognathus&scientificnames%5B%5D=Lepidoblennius&scientificnames%5B%5D=Litobranchus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206720",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Glyptothorax",
+      "reports": [
+        "KEY-671"
+      ],
+      "source_aphia_id": 269232,
+      "source_authority": "Blyth, 1860",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269232,
+      "accepted_name": "Glyptothorax",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269232",
       "inference_eligible": false
     },
     {
@@ -6289,6 +6427,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Hemigaleus",
+      "reports": [
+        "KEY-688"
+      ],
+      "source_aphia_id": 269344,
+      "source_authority": "Bleeker, 1852",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269344,
+      "accepted_name": "Hemigaleus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269344",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Hemigymnus",
       "reports": [
         "KEY-300"
@@ -6449,6 +6603,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Homea",
+      "reports": [
+        "KEY-679"
+      ],
+      "source_aphia_id": 296832,
+      "source_authority": "Fleming, 1822",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206895,
+      "accepted_name": "Eptatretus",
+      "nomenclatural_status": "junior subjective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206895",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Hygophum",
       "reports": [
         "KEY-940"
@@ -6589,6 +6759,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105743",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Kryptopterus",
+      "reports": [
+        "KEY-664"
+      ],
+      "source_aphia_id": 269579,
+      "source_authority": "Bleeker, 1857",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269579,
+      "accepted_name": "Kryptopterus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269579",
       "inference_eligible": false
     },
     {
@@ -7665,6 +7851,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Oreoglanis",
+      "reports": [
+        "KEY-671"
+      ],
+      "source_aphia_id": 270119,
+      "source_authority": "Smith, 1933",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270119,
+      "accepted_name": "Oreoglanis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270119",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Osteochilus",
       "reports": [
         "KEY-508"
@@ -7905,6 +8107,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Parachiloglanis",
+      "reports": [
+        "KEY-671"
+      ],
+      "source_aphia_id": 270197,
+      "source_authority": "Wu, He & Chu, 1981",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270197,
+      "accepted_name": "Parachiloglanis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270197",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Paragobiodon",
       "reports": [
         "KEY-356"
@@ -7965,6 +8183,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Opisthoproctus&scientificnames%5B%5D=Ostracion&scientificnames%5B%5D=Oxymonacanthus&scientificnames%5B%5D=Parabothus&scientificnames%5B%5D=Paracanthurus&scientificnames%5B%5D=Paraluteres&scientificnames%5B%5D=Paramonacanthus&scientificnames%5B%5D=Pardachirus&scientificnames%5B%5D=Pervagor&scientificnames%5B%5D=Photostylus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206464",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Paramyxine",
+      "reports": [
+        "KEY-679"
+      ],
+      "source_aphia_id": 270232,
+      "source_authority": "Dean, 1904",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206895,
+      "accepted_name": "Eptatretus",
+      "nomenclatural_status": "junior subjective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206895",
       "inference_eligible": false
     },
     {
@@ -9844,6 +10078,70 @@
       "inference_eligible": false
     },
     {
+      "source_rank": "order",
+      "name_in_source": "Heterodontiformes",
+      "reports": [
+        "KEY-685"
+      ],
+      "source_aphia_id": 148801,
+      "source_authority": null,
+      "accepted_rank": "order",
+      "accepted_aphia_id": 148801,
+      "accepted_name": "Heterodontiformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148801",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
+      "name_in_source": "Hexanchiformes",
+      "reports": [
+        "KEY-685"
+      ],
+      "source_aphia_id": 10206,
+      "source_authority": "Compagno, 1973",
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10206,
+      "accepted_name": "Hexanchiformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10206",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
+      "name_in_source": "Lamniformes",
+      "reports": [
+        "KEY-685"
+      ],
+      "source_aphia_id": 10209,
+      "source_authority": "Garman, 1885",
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10209,
+      "accepted_name": "Lamniformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10209",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
+      "name_in_source": "Squaliformes",
+      "reports": [
+        "KEY-685"
+      ],
+      "source_aphia_id": 10211,
+      "source_authority": "Compagno, 1973",
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10211,
+      "accepted_name": "Squaliformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10211",
+      "inference_eligible": false
+    },
+    {
       "source_rank": "subfamily",
       "name_in_source": "Amblyopinae",
       "reports": [
@@ -10049,7 +10347,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Plotosidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Acheilognathus&scientificnames%5B%5D=Aristichthys&scientificnames%5B%5D=Gobiobotia&scientificnames%5B%5D=Hypophthalmichthys&scientificnames%5B%5D=Rhodeus&scientificnames%5B%5D=Xenophysogobio&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10059,7 +10357,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "subgenus",
@@ -10069,7 +10367,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -10079,7 +10377,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     },
     {
       "source_rank": "tribe",
@@ -10089,7 +10387,7 @@
       ],
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
     }
   ]
 }
