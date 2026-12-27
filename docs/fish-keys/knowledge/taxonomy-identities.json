@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3248 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3360 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -23665,6 +23665,736 @@
       "rank": "species",
       "name": "Xenophysogobio nudicorpa",
       "parent_id": 271249
+    },
+    "271338": {
+      "rank": "species",
+      "name": "Apristurus herklotsi",
+      "parent_id": 105727
+    },
+    "271339": {
+      "rank": "species",
+      "name": "Apristurus internatus",
+      "parent_id": 105727
+    },
+    "271337": {
+      "rank": "species",
+      "name": "Apristurus gibbosus",
+      "parent_id": 105727
+    },
+    "1902560": {
+      "rank": "subfamily",
+      "name": "Akysinae",
+      "parent_id": 154651
+    },
+    "268245": {
+      "rank": "genus",
+      "name": "Akysis",
+      "parent_id": 1902560
+    },
+    "1012295": {
+      "rank": "species",
+      "name": "Akysis brachybarbatus",
+      "parent_id": 268245
+    },
+    "271344": {
+      "rank": "species",
+      "name": "Apristurus macrostomus",
+      "parent_id": 105727
+    },
+    "217634": {
+      "rank": "species",
+      "name": "Apristurus longicephalus",
+      "parent_id": 105727
+    },
+    "271341": {
+      "rank": "species",
+      "name": "Apristurus japonicus",
+      "parent_id": 105727
+    },
+    "271343": {
+      "rank": "species",
+      "name": "Apristurus macrorhynchus",
+      "parent_id": 105727
+    },
+    "271348": {
+      "rank": "species",
+      "name": "Apristurus pinguis",
+      "parent_id": 105727
+    },
+    "271349": {
+      "rank": "species",
+      "name": "Apristurus platyrhynchus",
+      "parent_id": 105727
+    },
+    "271346": {
+      "rank": "species",
+      "name": "Apristurus micropterygeus",
+      "parent_id": 105727
+    },
+    "271351": {
+      "rank": "species",
+      "name": "Apristurus sinensis",
+      "parent_id": 105727
+    },
+    "268476": {
+      "rank": "genus",
+      "name": "Bagarius",
+      "parent_id": 267157
+    },
+    "1018581": {
+      "rank": "species",
+      "name": "Bagarius yarrelli",
+      "parent_id": 268476
+    },
+    "826805": {
+      "rank": "genus",
+      "name": "Creteuchiloglanis",
+      "parent_id": 267156
+    },
+    "1013435": {
+      "rank": "species",
+      "name": "Creteuchiloglanis kamengensis",
+      "parent_id": 826805
+    },
+    "1524204": {
+      "rank": "species",
+      "name": "Creteuchiloglanis gongshanensis",
+      "parent_id": 826805
+    },
+    "279855": {
+      "rank": "species",
+      "name": "Bagarius bagarius",
+      "parent_id": 268476
+    },
+    "148722": {
+      "rank": "subfamily",
+      "name": "Eptatretinae",
+      "parent_id": 101162
+    },
+    "206895": {
+      "rank": "genus",
+      "name": "Eptatretus",
+      "parent_id": 148722
+    },
+    "313255": {
+      "rank": "species",
+      "name": "Eptatretus nelsoni",
+      "parent_id": 206895
+    },
+    "279279": {
+      "rank": "species",
+      "name": "Eptatretus fernholmi",
+      "parent_id": 206895
+    },
+    "313253": {
+      "rank": "species",
+      "name": "Eptatretus cheni",
+      "parent_id": 206895
+    },
+    "279272": {
+      "rank": "species",
+      "name": "Eptatretus burgeri",
+      "parent_id": 206895
+    },
+    "313257": {
+      "rank": "species",
+      "name": "Eptatretus taiwanae",
+      "parent_id": 206895
+    },
+    "313256": {
+      "rank": "species",
+      "name": "Eptatretus sheni",
+      "parent_id": 206895
+    },
+    "279301": {
+      "rank": "species",
+      "name": "Eptatretus wisneri",
+      "parent_id": 206895
+    },
+    "279294": {
+      "rank": "species",
+      "name": "Eptatretus okinoseanus",
+      "parent_id": 206895
+    },
+    "271397": {
+      "rank": "species",
+      "name": "Chimaera jordani",
+      "parent_id": 105733
+    },
+    "298552": {
+      "rank": "species",
+      "name": "Chimaera ogilbyi",
+      "parent_id": 105733
+    },
+    "271401": {
+      "rank": "species",
+      "name": "Chimaera phantasma",
+      "parent_id": 105733
+    },
+    "1517461": {
+      "rank": "family",
+      "name": "Ailiidae",
+      "parent_id": 1909292
+    },
+    "268803": {
+      "rank": "genus",
+      "name": "Clupisoma",
+      "parent_id": 1517461
+    },
+    "1012338": {
+      "rank": "species",
+      "name": "Clupisoma longianale",
+      "parent_id": 268803
+    },
+    "269232": {
+      "rank": "genus",
+      "name": "Glyptothorax",
+      "parent_id": 267157
+    },
+    "314477": {
+      "rank": "species",
+      "name": "Glyptothorax hainanensis",
+      "parent_id": 269232
+    },
+    "280878": {
+      "rank": "species",
+      "name": "Glyptothorax fokiensis",
+      "parent_id": 269232
+    },
+    "1016829": {
+      "rank": "species",
+      "name": "Glyptothorax dorsalis",
+      "parent_id": 269232
+    },
+    "1012361": {
+      "rank": "species",
+      "name": "Clupisoma sinense",
+      "parent_id": 268803
+    },
+    "826641": {
+      "rank": "genus",
+      "name": "Chimarrichthys",
+      "parent_id": 267156
+    },
+    "1805576": {
+      "rank": "species",
+      "name": "Chimarrichthys kishinouyei",
+      "parent_id": 826641
+    },
+    "1012088": {
+      "rank": "species",
+      "name": "Glyptothorax interspinalum",
+      "parent_id": 269232
+    },
+    "313258": {
+      "rank": "species",
+      "name": "Eptatretus yangi",
+      "parent_id": 206895
+    },
+    "1012089": {
+      "rank": "species",
+      "name": "Glyptothorax honghensis",
+      "parent_id": 269232
+    },
+    "271358": {
+      "rank": "species",
+      "name": "Galeus eastmani",
+      "parent_id": 105728
+    },
+    "269127": {
+      "rank": "genus",
+      "name": "Eudontomyzon",
+      "parent_id": 714651
+    },
+    "1525450": {
+      "rank": "species",
+      "name": "Eudontomyzon morii",
+      "parent_id": 269127
+    },
+    "271365": {
+      "rank": "species",
+      "name": "Galeus sauteri",
+      "parent_id": 105728
+    },
+    "271362": {
+      "rank": "species",
+      "name": "Galeus nipponensis",
+      "parent_id": 105728
+    },
+    "1022777": {
+      "rank": "species",
+      "name": "Glyptothorax cavia",
+      "parent_id": 269232
+    },
+    "1021200": {
+      "rank": "species",
+      "name": "Glyptothorax trilineatus",
+      "parent_id": 269232
+    },
+    "1016607": {
+      "rank": "species",
+      "name": "Glyptothorax annandalei",
+      "parent_id": 269232
+    },
+    "1011820": {
+      "rank": "species",
+      "name": "Glyptothorax deqinensis",
+      "parent_id": 269232
+    },
+    "269334": {
+      "rank": "genus",
+      "name": "Hemibagrus",
+      "parent_id": 154645
+    },
+    "1020582": {
+      "rank": "species",
+      "name": "Hemibagrus macropterus",
+      "parent_id": 269334
+    },
+    "1021012": {
+      "rank": "species",
+      "name": "Hemibagrus guttatus",
+      "parent_id": 269334
+    },
+    "1019553": {
+      "rank": "species",
+      "name": "Hemibagrus pluriradiatus",
+      "parent_id": 269334
+    },
+    "1012301": {
+      "rank": "species",
+      "name": "Glyptothorax zanaensis",
+      "parent_id": 269232
+    },
+    "1015489": {
+      "rank": "species",
+      "name": "Glyptothorax laosensis",
+      "parent_id": 269232
+    },
+    "1011816": {
+      "rank": "species",
+      "name": "Glyptothorax longjiangensis",
+      "parent_id": 269232
+    },
+    "1015488": {
+      "rank": "species",
+      "name": "Glyptothorax lampris",
+      "parent_id": 269232
+    },
+    "1012025": {
+      "rank": "species",
+      "name": "Glyptothorax longicauda",
+      "parent_id": 269232
+    },
+    "1012024": {
+      "rank": "species",
+      "name": "Glyptothorax minimaculatus",
+      "parent_id": 269232
+    },
+    "405361": {
+      "rank": "species",
+      "name": "Glyptothorax pallozonus",
+      "parent_id": 269232
+    },
+    "1012042": {
+      "rank": "species",
+      "name": "Glyptothorax macromaculatus",
+      "parent_id": 269232
+    },
+    "1010072": {
+      "rank": "species",
+      "name": "Glyptothorax quadriocellatus",
+      "parent_id": 269232
+    },
+    "1018215": {
+      "rank": "species",
+      "name": "Glyptothorax sinensis",
+      "parent_id": 269232
+    },
+    "154649": {
+      "rank": "family",
+      "name": "Amblycipitidae",
+      "parent_id": 1909292
+    },
+    "269699": {
+      "rank": "genus",
+      "name": "Liobagrus",
+      "parent_id": 154649
+    },
+    "1016960": {
+      "rank": "species",
+      "name": "Liobagrus formosanus",
+      "parent_id": 269699
+    },
+    "1016232": {
+      "rank": "species",
+      "name": "Liobagrus anguillicauda",
+      "parent_id": 269699
+    },
+    "1015878": {
+      "rank": "species",
+      "name": "Liobagrus marginatoides",
+      "parent_id": 269699
+    },
+    "1019554": {
+      "rank": "species",
+      "name": "Liobagrus marginatus",
+      "parent_id": 269699
+    },
+    "1014275": {
+      "rank": "species",
+      "name": "Hemibagrus wyckioides",
+      "parent_id": 269334
+    },
+    "1015251": {
+      "rank": "species",
+      "name": "Liobagrus kingi",
+      "parent_id": 269699
+    },
+    "271414": {
+      "rank": "species",
+      "name": "Hydrolagus mitsukurii",
+      "parent_id": 105734
+    },
+    "154199": {
+      "rank": "family",
+      "name": "Siluridae",
+      "parent_id": 1909292
+    },
+    "269867": {
+      "rank": "genus",
+      "name": "Micronema",
+      "parent_id": 154199
+    },
+    "1014473": {
+      "rank": "species",
+      "name": "Micronema moorei",
+      "parent_id": 269867
+    },
+    "269620": {
+      "rank": "genus",
+      "name": "Leiocassis",
+      "parent_id": 154645
+    },
+    "1011354": {
+      "rank": "species",
+      "name": "Leiocassis longibarbus",
+      "parent_id": 269620
+    },
+    "297459": {
+      "rank": "genus",
+      "name": "Phalacronotus",
+      "parent_id": 154199
+    },
+    "1020870": {
+      "rank": "species",
+      "name": "Phalacronotus bleekeri",
+      "parent_id": 297459
+    },
+    "298381": {
+      "rank": "species",
+      "name": "Lethenteron reissneri",
+      "parent_id": 101168
+    },
+    "154648": {
+      "rank": "family",
+      "name": "Pangasiidae",
+      "parent_id": 1909292
+    },
+    "270172": {
+      "rank": "genus",
+      "name": "Pangasius",
+      "parent_id": 154648
+    },
+    "1015095": {
+      "rank": "species",
+      "name": "Pangasius nasutus",
+      "parent_id": 270172
+    },
+    "101173": {
+      "rank": "species",
+      "name": "Lethenteron camtschaticum",
+      "parent_id": 101168
+    },
+    "405154": {
+      "rank": "genus",
+      "name": "Pseudolais",
+      "parent_id": 154648
+    },
+    "1013863": {
+      "rank": "species",
+      "name": "Pseudolais micronemus",
+      "parent_id": 405154
+    },
+    "270289": {
+      "rank": "genus",
+      "name": "Pareuchiloglanis",
+      "parent_id": 267156
+    },
+    "1012039": {
+      "rank": "species",
+      "name": "Pareuchiloglanis anteanalis",
+      "parent_id": 270289
+    },
+    "1012512": {
+      "rank": "species",
+      "name": "Pareuchiloglanis gracilicaudata",
+      "parent_id": 270289
+    },
+    "1015767": {
+      "rank": "species",
+      "name": "Pangasius sanitwongsei",
+      "parent_id": 270172
+    },
+    "1805605": {
+      "rank": "genus",
+      "name": "Barbeuchiloglanis",
+      "parent_id": 267156
+    },
+    "1805606": {
+      "rank": "species",
+      "name": "Barbeuchiloglanis feae",
+      "parent_id": 1805605
+    },
+    "1016642": {
+      "rank": "species",
+      "name": "Pareuchiloglanis myzostoma",
+      "parent_id": 270289
+    },
+    "1018568": {
+      "rank": "species",
+      "name": "Liobagrus nigricauda",
+      "parent_id": 269699
+    },
+    "1026644": {
+      "rank": "species",
+      "name": "Pareuchiloglanis macrotrema",
+      "parent_id": 270289
+    },
+    "1012334": {
+      "rank": "species",
+      "name": "Pareuchiloglanis longicauda",
+      "parent_id": 270289
+    },
+    "1014139": {
+      "rank": "species",
+      "name": "Pareuchiloglanis sinensis",
+      "parent_id": 270289
+    },
+    "1383137": {
+      "rank": "species",
+      "name": "Liobagrus styani",
+      "parent_id": 269699
+    },
+    "270325": {
+      "rank": "genus",
+      "name": "Pelteobagrus",
+      "parent_id": 154645
+    },
+    "1019552": {
+      "rank": "species",
+      "name": "Pelteobagrus eupogon",
+      "parent_id": 270325
+    },
+    "270028": {
+      "rank": "genus",
+      "name": "Netuma",
+      "parent_id": 826633
+    },
+    "281745": {
+      "rank": "species",
+      "name": "Netuma thalassina",
+      "parent_id": 270028
+    },
+    "315221": {
+      "rank": "species",
+      "name": "Pelteobagrus intermedius",
+      "parent_id": 270325
+    },
+    "270460": {
+      "rank": "genus",
+      "name": "Plicofollis",
+      "parent_id": 826633
+    },
+    "282298": {
+      "rank": "species",
+      "name": "Plicofollis nella",
+      "parent_id": 270460
+    },
+    "270571": {
+      "rank": "genus",
+      "name": "Pseudobagrus",
+      "parent_id": 154645
+    },
+    "1015501": {
+      "rank": "species",
+      "name": "Pseudobagrus brevicaudatus",
+      "parent_id": 270571
+    },
+    "1018020": {
+      "rank": "species",
+      "name": "Pseudobagrus brevianalis",
+      "parent_id": 270571
+    },
+    "1018614": {
+      "rank": "species",
+      "name": "Pseudobagrus medianalis",
+      "parent_id": 270571
+    },
+    "270565": {
+      "rank": "genus",
+      "name": "Pseudecheneis",
+      "parent_id": 267156
+    },
+    "1012264": {
+      "rank": "species",
+      "name": "Pseudecheneis paviei",
+      "parent_id": 270565
+    },
+    "1016945": {
+      "rank": "species",
+      "name": "Pseudobagrus taiwanensis",
+      "parent_id": 270571
+    },
+    "1012267": {
+      "rank": "species",
+      "name": "Pseudecheneis immaculata",
+      "parent_id": 270565
+    },
+    "1022207": {
+      "rank": "species",
+      "name": "Pseudecheneis sulcata",
+      "parent_id": 270565
+    },
+    "205029": {
+      "rank": "genus",
+      "name": "Tachysurus",
+      "parent_id": 154645
+    },
+    "1016271": {
+      "rank": "species",
+      "name": "Tachysurus virgatus",
+      "parent_id": 205029
+    },
+    "270570": {
+      "rank": "genus",
+      "name": "Pseudobagarius",
+      "parent_id": 1902560
+    },
+    "1012349": {
+      "rank": "species",
+      "name": "Pseudobagarius sinensis",
+      "parent_id": 270570
+    },
+    "1026896": {
+      "rank": "species",
+      "name": "Tachysurus adiposalis",
+      "parent_id": 205029
+    },
+    "154200": {
+      "rank": "genus",
+      "name": "Silurus",
+      "parent_id": 154199
+    },
+    "1525350": {
+      "rank": "species",
+      "name": "Silurus microdorsalis",
+      "parent_id": 154200
+    },
+    "270642": {
+      "rank": "genus",
+      "name": "Pterocryptis",
+      "parent_id": 154199
+    },
+    "1022392": {
+      "rank": "species",
+      "name": "Pterocryptis cochinchinensis",
+      "parent_id": 270642
+    },
+    "1018214": {
+      "rank": "species",
+      "name": "Silurus asotus",
+      "parent_id": 154200
+    },
+    "1014293": {
+      "rank": "species",
+      "name": "Silurus soldatovi",
+      "parent_id": 154200
+    },
+    "1018273": {
+      "rank": "species",
+      "name": "Silurus grahami",
+      "parent_id": 154200
+    },
+    "1014992": {
+      "rank": "species",
+      "name": "Pterocryptis anomala",
+      "parent_id": 270642
+    },
+    "1013203": {
+      "rank": "species",
+      "name": "Tachysurus argentivittatus",
+      "parent_id": 205029
+    },
+    "1374505": {
+      "rank": "species",
+      "name": "Silurus meridionalis",
+      "parent_id": 154200
+    },
+    "311241": {
+      "rank": "species",
+      "name": "Tachysurus sinensis",
+      "parent_id": 205029
+    },
+    "1012672": {
+      "rank": "species",
+      "name": "Silurus lanzhouensis",
+      "parent_id": 154200
+    },
+    "1018567": {
+      "rank": "species",
+      "name": "Silurus mento",
+      "parent_id": 154200
+    },
+    "1420786": {
+      "rank": "species",
+      "name": "Tachysurus dumerili",
+      "parent_id": 205029
+    },
+    "1020402": {
+      "rank": "species",
+      "name": "Tachysurus nitidus",
+      "parent_id": 205029
+    },
+    "268886": {
+      "rank": "genus",
+      "name": "Cryptarius",
+      "parent_id": 826633
+    },
+    "280443": {
+      "rank": "species",
+      "name": "Cryptarius truncatus",
+      "parent_id": 268886
+    },
+    "1804103": {
+      "rank": "species",
+      "name": "Tachysurus ussuriensis",
+      "parent_id": 205029
+    },
+    "1015499": {
+      "rank": "species",
+      "name": "Pseudobagrus vachellii",
+      "parent_id": 270571
+    },
+    "271259": {
+      "rank": "genus",
+      "name": "Xiurenbagrus",
+      "parent_id": 154649
+    },
+    "1012347": {
+      "rank": "species",
+      "name": "Xiurenbagrus xiurenensis",
+      "parent_id": 271259
     }
   },
   "species_mappings": [
@@ -63106,6 +63836,1542 @@
       "status": "accepted",
       "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011886",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Xenocypris+macrolepis&scientificnames%5B%5D=Xenocypris+microlepis&scientificnames%5B%5D=Xenocypris+yunnanensis&scientificnames%5B%5D=Xenophysogobio+boulengeri&scientificnames%5B%5D=Xenophysogobio+nudicorpa&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus herklotsi",
+      "aphia_id_in_source": 271338,
+      "accepted_name": "Apristurus herklotsi",
+      "accepted_aphia_id": 271338,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Akysis+brachybarbatus&scientificnames%5B%5D=Apristurus+gibbosus&scientificnames%5B%5D=Apristurus+herklotsi&scientificnames%5B%5D=Apristurus+internatus&scientificnames%5B%5D=Apristurus+japonicus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus internatus",
+      "aphia_id_in_source": 271339,
+      "accepted_name": "Apristurus internatus",
+      "accepted_aphia_id": 271339,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271339",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Akysis+brachybarbatus&scientificnames%5B%5D=Apristurus+gibbosus&scientificnames%5B%5D=Apristurus+herklotsi&scientificnames%5B%5D=Apristurus+internatus&scientificnames%5B%5D=Apristurus+japonicus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus gibbosus",
+      "aphia_id_in_source": 271337,
+      "accepted_name": "Apristurus gibbosus",
+      "accepted_aphia_id": 271337,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271337",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Akysis+brachybarbatus&scientificnames%5B%5D=Apristurus+gibbosus&scientificnames%5B%5D=Apristurus+herklotsi&scientificnames%5B%5D=Apristurus+internatus&scientificnames%5B%5D=Apristurus+japonicus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-670",
+      "name_in_source": "Akysis brachybarbatus",
+      "aphia_id_in_source": 1012295,
+      "accepted_name": "Akysis brachybarbatus",
+      "accepted_aphia_id": 1012295,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Akysis+brachybarbatus&scientificnames%5B%5D=Apristurus+gibbosus&scientificnames%5B%5D=Apristurus+herklotsi&scientificnames%5B%5D=Apristurus+internatus&scientificnames%5B%5D=Apristurus+japonicus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus macrostomus",
+      "aphia_id_in_source": 271344,
+      "accepted_name": "Apristurus macrostomus",
+      "accepted_aphia_id": 271344,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271344",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+longicephalus&scientificnames%5B%5D=Apristurus+macrorhynchus&scientificnames%5B%5D=Apristurus+macrostomus&scientificnames%5B%5D=Apristurus+micropterygeus&scientificnames%5B%5D=Apristurus+pinguis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus longicephalus",
+      "aphia_id_in_source": 217634,
+      "accepted_name": "Apristurus longicephalus",
+      "accepted_aphia_id": 217634,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+longicephalus&scientificnames%5B%5D=Apristurus+macrorhynchus&scientificnames%5B%5D=Apristurus+macrostomus&scientificnames%5B%5D=Apristurus+micropterygeus&scientificnames%5B%5D=Apristurus+pinguis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus japonicus",
+      "aphia_id_in_source": 271341,
+      "accepted_name": "Apristurus japonicus",
+      "accepted_aphia_id": 271341,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271341",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Akysis+brachybarbatus&scientificnames%5B%5D=Apristurus+gibbosus&scientificnames%5B%5D=Apristurus+herklotsi&scientificnames%5B%5D=Apristurus+internatus&scientificnames%5B%5D=Apristurus+japonicus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus macrorhynchus",
+      "aphia_id_in_source": 271343,
+      "accepted_name": "Apristurus macrorhynchus",
+      "accepted_aphia_id": 271343,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271343",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+longicephalus&scientificnames%5B%5D=Apristurus+macrorhynchus&scientificnames%5B%5D=Apristurus+macrostomus&scientificnames%5B%5D=Apristurus+micropterygeus&scientificnames%5B%5D=Apristurus+pinguis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus pinguis",
+      "aphia_id_in_source": 271348,
+      "accepted_name": "Apristurus pinguis",
+      "accepted_aphia_id": 271348,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271348",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+longicephalus&scientificnames%5B%5D=Apristurus+macrorhynchus&scientificnames%5B%5D=Apristurus+macrostomus&scientificnames%5B%5D=Apristurus+micropterygeus&scientificnames%5B%5D=Apristurus+pinguis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus xenolepis",
+      "aphia_id_in_source": 298472,
+      "accepted_name": "Apristurus herklotsi",
+      "accepted_aphia_id": 271338,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+platyrhynchus&scientificnames%5B%5D=Apristurus+sinensis&scientificnames%5B%5D=Apristurus+xenolepis&scientificnames%5B%5D=Bagarius+bagarius&scientificnames%5B%5D=Bagarius+lica&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus platyrhynchus",
+      "aphia_id_in_source": 271349,
+      "accepted_name": "Apristurus platyrhynchus",
+      "accepted_aphia_id": 271349,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271349",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+platyrhynchus&scientificnames%5B%5D=Apristurus+sinensis&scientificnames%5B%5D=Apristurus+xenolepis&scientificnames%5B%5D=Bagarius+bagarius&scientificnames%5B%5D=Bagarius+lica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus micropterygeus",
+      "aphia_id_in_source": 271346,
+      "accepted_name": "Apristurus micropterygeus",
+      "accepted_aphia_id": 271346,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271346",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+longicephalus&scientificnames%5B%5D=Apristurus+macrorhynchus&scientificnames%5B%5D=Apristurus+macrostomus&scientificnames%5B%5D=Apristurus+micropterygeus&scientificnames%5B%5D=Apristurus+pinguis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-686",
+      "name_in_source": "Apristurus sinensis",
+      "aphia_id_in_source": 271351,
+      "accepted_name": "Apristurus sinensis",
+      "accepted_aphia_id": 271351,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271351",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+platyrhynchus&scientificnames%5B%5D=Apristurus+sinensis&scientificnames%5B%5D=Apristurus+xenolepis&scientificnames%5B%5D=Bagarius+bagarius&scientificnames%5B%5D=Bagarius+lica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-672",
+      "name_in_source": "Bagarius lica",
+      "aphia_id_in_source": 1470309,
+      "accepted_name": "Bagarius yarrelli",
+      "accepted_aphia_id": 1018581,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018581",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+platyrhynchus&scientificnames%5B%5D=Apristurus+sinensis&scientificnames%5B%5D=Apristurus+xenolepis&scientificnames%5B%5D=Bagarius+bagarius&scientificnames%5B%5D=Bagarius+lica&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Creteuchiloglanis kamengensis",
+      "aphia_id_in_source": 1013435,
+      "accepted_name": "Creteuchiloglanis kamengensis",
+      "accepted_aphia_id": 1013435,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013435",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Creteuchiloglanis+gongshanensis&scientificnames%5B%5D=Creteuchiloglanis+kamengensis&scientificnames%5B%5D=Eptatretus+burgeri&scientificnames%5B%5D=Eptatretus+cheni&scientificnames%5B%5D=Eptatretus+fernholmi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Creteuchiloglanis gongshanensis",
+      "aphia_id_in_source": 1524204,
+      "accepted_name": "Creteuchiloglanis gongshanensis",
+      "accepted_aphia_id": 1524204,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524204",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Creteuchiloglanis+gongshanensis&scientificnames%5B%5D=Creteuchiloglanis+kamengensis&scientificnames%5B%5D=Eptatretus+burgeri&scientificnames%5B%5D=Eptatretus+cheni&scientificnames%5B%5D=Eptatretus+fernholmi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-672",
+      "name_in_source": "Bagarius bagarius",
+      "aphia_id_in_source": 279855,
+      "accepted_name": "Bagarius bagarius",
+      "accepted_aphia_id": 279855,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279855",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apristurus+platyrhynchus&scientificnames%5B%5D=Apristurus+sinensis&scientificnames%5B%5D=Apristurus+xenolepis&scientificnames%5B%5D=Bagarius+bagarius&scientificnames%5B%5D=Bagarius+lica&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus nelsoni",
+      "aphia_id_in_source": 313255,
+      "accepted_name": "Eptatretus nelsoni",
+      "accepted_aphia_id": 313255,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313255",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+nelsoni&scientificnames%5B%5D=Eptatretus+okinoseanus&scientificnames%5B%5D=Eptatretus+sheni&scientificnames%5B%5D=Eptatretus+taiwanae&scientificnames%5B%5D=Eptatretus+wisneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus fernholmi",
+      "aphia_id_in_source": 279279,
+      "accepted_name": "Eptatretus fernholmi",
+      "accepted_aphia_id": 279279,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Creteuchiloglanis+gongshanensis&scientificnames%5B%5D=Creteuchiloglanis+kamengensis&scientificnames%5B%5D=Eptatretus+burgeri&scientificnames%5B%5D=Eptatretus+cheni&scientificnames%5B%5D=Eptatretus+fernholmi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus cheni",
+      "aphia_id_in_source": 313253,
+      "accepted_name": "Eptatretus cheni",
+      "accepted_aphia_id": 313253,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313253",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Creteuchiloglanis+gongshanensis&scientificnames%5B%5D=Creteuchiloglanis+kamengensis&scientificnames%5B%5D=Eptatretus+burgeri&scientificnames%5B%5D=Eptatretus+cheni&scientificnames%5B%5D=Eptatretus+fernholmi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-680",
+      "name_in_source": "Eptatretus burgeri",
+      "aphia_id_in_source": 279272,
+      "accepted_name": "Eptatretus burgeri",
+      "accepted_aphia_id": 279272,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279272",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Creteuchiloglanis+gongshanensis&scientificnames%5B%5D=Creteuchiloglanis+kamengensis&scientificnames%5B%5D=Eptatretus+burgeri&scientificnames%5B%5D=Eptatretus+cheni&scientificnames%5B%5D=Eptatretus+fernholmi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus taiwanae",
+      "aphia_id_in_source": 313257,
+      "accepted_name": "Eptatretus taiwanae",
+      "accepted_aphia_id": 313257,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313257",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+nelsoni&scientificnames%5B%5D=Eptatretus+okinoseanus&scientificnames%5B%5D=Eptatretus+sheni&scientificnames%5B%5D=Eptatretus+taiwanae&scientificnames%5B%5D=Eptatretus+wisneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus sheni",
+      "aphia_id_in_source": 313256,
+      "accepted_name": "Eptatretus sheni",
+      "accepted_aphia_id": 313256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+nelsoni&scientificnames%5B%5D=Eptatretus+okinoseanus&scientificnames%5B%5D=Eptatretus+sheni&scientificnames%5B%5D=Eptatretus+taiwanae&scientificnames%5B%5D=Eptatretus+wisneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus wisneri",
+      "aphia_id_in_source": 279301,
+      "accepted_name": "Eptatretus wisneri",
+      "accepted_aphia_id": 279301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+nelsoni&scientificnames%5B%5D=Eptatretus+okinoseanus&scientificnames%5B%5D=Eptatretus+sheni&scientificnames%5B%5D=Eptatretus+taiwanae&scientificnames%5B%5D=Eptatretus+wisneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-680",
+      "name_in_source": "Eptatretus okinoseanus",
+      "aphia_id_in_source": 279294,
+      "accepted_name": "Eptatretus okinoseanus",
+      "accepted_aphia_id": 279294,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279294",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+nelsoni&scientificnames%5B%5D=Eptatretus+okinoseanus&scientificnames%5B%5D=Eptatretus+sheni&scientificnames%5B%5D=Eptatretus+taiwanae&scientificnames%5B%5D=Eptatretus+wisneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-683",
+      "name_in_source": "Chimaera jordani",
+      "aphia_id_in_source": 271397,
+      "accepted_name": "Chimaera jordani",
+      "accepted_aphia_id": 271397,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271397",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaera+jordani&scientificnames%5B%5D=Chimaera+ogilbyi&scientificnames%5B%5D=Chimaera+phantasma&scientificnames%5B%5D=Clupisoma+longianale&scientificnames%5B%5D=Clupisoma+sinense&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-684",
+      "name_in_source": "Chimaera ogilbyi",
+      "aphia_id_in_source": 298552,
+      "accepted_name": "Chimaera ogilbyi",
+      "accepted_aphia_id": 298552,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/298552",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaera+jordani&scientificnames%5B%5D=Chimaera+ogilbyi&scientificnames%5B%5D=Chimaera+phantasma&scientificnames%5B%5D=Clupisoma+longianale&scientificnames%5B%5D=Clupisoma+sinense&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-683",
+      "name_in_source": "Chimaera phantasma",
+      "aphia_id_in_source": 271401,
+      "accepted_name": "Chimaera phantasma",
+      "accepted_aphia_id": 271401,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271401",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaera+jordani&scientificnames%5B%5D=Chimaera+ogilbyi&scientificnames%5B%5D=Chimaera+phantasma&scientificnames%5B%5D=Clupisoma+longianale&scientificnames%5B%5D=Clupisoma+sinense&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-667",
+      "name_in_source": "Clupisoma longianale",
+      "aphia_id_in_source": 1012338,
+      "accepted_name": "Clupisoma longianale",
+      "accepted_aphia_id": 1012338,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012338",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaera+jordani&scientificnames%5B%5D=Chimaera+ogilbyi&scientificnames%5B%5D=Chimaera+phantasma&scientificnames%5B%5D=Clupisoma+longianale&scientificnames%5B%5D=Clupisoma+sinense&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax hainanensis",
+      "aphia_id_in_source": 314477,
+      "accepted_name": "Glyptothorax hainanensis",
+      "accepted_aphia_id": 314477,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314477",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+dorsalis&scientificnames%5B%5D=Glyptothorax+fokiensis&scientificnames%5B%5D=Glyptothorax+hainanensis&scientificnames%5B%5D=Glyptothorax+honghensis&scientificnames%5B%5D=Glyptothorax+interspinalum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax fokiensis",
+      "aphia_id_in_source": 280878,
+      "accepted_name": "Glyptothorax fokiensis",
+      "accepted_aphia_id": 280878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+dorsalis&scientificnames%5B%5D=Glyptothorax+fokiensis&scientificnames%5B%5D=Glyptothorax+hainanensis&scientificnames%5B%5D=Glyptothorax+honghensis&scientificnames%5B%5D=Glyptothorax+interspinalum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax dorsalis",
+      "aphia_id_in_source": 1016829,
+      "accepted_name": "Glyptothorax dorsalis",
+      "accepted_aphia_id": 1016829,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016829",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+dorsalis&scientificnames%5B%5D=Glyptothorax+fokiensis&scientificnames%5B%5D=Glyptothorax+hainanensis&scientificnames%5B%5D=Glyptothorax+honghensis&scientificnames%5B%5D=Glyptothorax+interspinalum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-667",
+      "name_in_source": "Clupisoma sinense",
+      "aphia_id_in_source": 1012361,
+      "accepted_name": "Clupisoma sinense",
+      "accepted_aphia_id": 1012361,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaera+jordani&scientificnames%5B%5D=Chimaera+ogilbyi&scientificnames%5B%5D=Chimaera+phantasma&scientificnames%5B%5D=Clupisoma+longianale&scientificnames%5B%5D=Clupisoma+sinense&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-675",
+      "name_in_source": "Euchiloglanis kishinouyei",
+      "aphia_id_in_source": 1015491,
+      "accepted_name": "Chimarrichthys kishinouyei",
+      "accepted_aphia_id": 1805576,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1805576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+yangi&scientificnames%5B%5D=Euchiloglanis+kishinouyei&scientificnames%5B%5D=Eudontomyzon+morii&scientificnames%5B%5D=Exostoma+macropterum&scientificnames%5B%5D=Galeus+eastmani&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax interspinalum",
+      "aphia_id_in_source": 1012088,
+      "accepted_name": "Glyptothorax interspinalum",
+      "accepted_aphia_id": 1012088,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012088",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+dorsalis&scientificnames%5B%5D=Glyptothorax+fokiensis&scientificnames%5B%5D=Glyptothorax+hainanensis&scientificnames%5B%5D=Glyptothorax+honghensis&scientificnames%5B%5D=Glyptothorax+interspinalum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-677",
+      "name_in_source": "Exostoma macropterum",
+      "aphia_id_in_source": 1449672,
+      "accepted_name": "Oreoglanis macroptera",
+      "accepted_aphia_id": 1605327,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605327",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+yangi&scientificnames%5B%5D=Euchiloglanis+kishinouyei&scientificnames%5B%5D=Eudontomyzon+morii&scientificnames%5B%5D=Exostoma+macropterum&scientificnames%5B%5D=Galeus+eastmani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-681",
+      "name_in_source": "Eptatretus yangi",
+      "aphia_id_in_source": 313258,
+      "accepted_name": "Eptatretus yangi",
+      "accepted_aphia_id": 313258,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313258",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+yangi&scientificnames%5B%5D=Euchiloglanis+kishinouyei&scientificnames%5B%5D=Eudontomyzon+morii&scientificnames%5B%5D=Exostoma+macropterum&scientificnames%5B%5D=Galeus+eastmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax honghensis",
+      "aphia_id_in_source": 1012089,
+      "accepted_name": "Glyptothorax honghensis",
+      "accepted_aphia_id": 1012089,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+dorsalis&scientificnames%5B%5D=Glyptothorax+fokiensis&scientificnames%5B%5D=Glyptothorax+hainanensis&scientificnames%5B%5D=Glyptothorax+honghensis&scientificnames%5B%5D=Glyptothorax+interspinalum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-687",
+      "name_in_source": "Galeus eastmani",
+      "aphia_id_in_source": 271358,
+      "accepted_name": "Galeus eastmani",
+      "accepted_aphia_id": 271358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+yangi&scientificnames%5B%5D=Euchiloglanis+kishinouyei&scientificnames%5B%5D=Eudontomyzon+morii&scientificnames%5B%5D=Exostoma+macropterum&scientificnames%5B%5D=Galeus+eastmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-682",
+      "name_in_source": "Eudontomyzon morii",
+      "aphia_id_in_source": 1525450,
+      "accepted_name": "Eudontomyzon morii",
+      "accepted_aphia_id": 1525450,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525450",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Eptatretus+yangi&scientificnames%5B%5D=Euchiloglanis+kishinouyei&scientificnames%5B%5D=Eudontomyzon+morii&scientificnames%5B%5D=Exostoma+macropterum&scientificnames%5B%5D=Galeus+eastmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-687",
+      "name_in_source": "Galeus sauteri",
+      "aphia_id_in_source": 271365,
+      "accepted_name": "Galeus sauteri",
+      "accepted_aphia_id": 271365,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeus+nipponensis&scientificnames%5B%5D=Galeus+sauteri&scientificnames%5B%5D=Glyptothorax+annandalei&scientificnames%5B%5D=Glyptothorax+cavia&scientificnames%5B%5D=Glyptothorax+deqinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-687",
+      "name_in_source": "Galeus nipponensis",
+      "aphia_id_in_source": 271362,
+      "accepted_name": "Galeus nipponensis",
+      "accepted_aphia_id": 271362,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271362",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeus+nipponensis&scientificnames%5B%5D=Galeus+sauteri&scientificnames%5B%5D=Glyptothorax+annandalei&scientificnames%5B%5D=Glyptothorax+cavia&scientificnames%5B%5D=Glyptothorax+deqinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax cavia",
+      "aphia_id_in_source": 1022777,
+      "accepted_name": "Glyptothorax cavia",
+      "accepted_aphia_id": 1022777,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022777",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeus+nipponensis&scientificnames%5B%5D=Galeus+sauteri&scientificnames%5B%5D=Glyptothorax+annandalei&scientificnames%5B%5D=Glyptothorax+cavia&scientificnames%5B%5D=Glyptothorax+deqinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax trilineatus",
+      "aphia_id_in_source": 1021200,
+      "accepted_name": "Glyptothorax trilineatus",
+      "accepted_aphia_id": 1021200,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021200",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+trilineatus&scientificnames%5B%5D=Glyptothorax+zanaensis&scientificnames%5B%5D=Hemibagrus+guttatus&scientificnames%5B%5D=Hemibagrus+macropterus&scientificnames%5B%5D=Hemibagrus+pluriradiatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax annandalei",
+      "aphia_id_in_source": 1016607,
+      "accepted_name": "Glyptothorax annandalei",
+      "accepted_aphia_id": 1016607,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016607",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeus+nipponensis&scientificnames%5B%5D=Galeus+sauteri&scientificnames%5B%5D=Glyptothorax+annandalei&scientificnames%5B%5D=Glyptothorax+cavia&scientificnames%5B%5D=Glyptothorax+deqinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax deqinensis",
+      "aphia_id_in_source": 1011820,
+      "accepted_name": "Glyptothorax deqinensis",
+      "accepted_aphia_id": 1011820,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011820",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeus+nipponensis&scientificnames%5B%5D=Galeus+sauteri&scientificnames%5B%5D=Glyptothorax+annandalei&scientificnames%5B%5D=Glyptothorax+cavia&scientificnames%5B%5D=Glyptothorax+deqinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-663",
+      "name_in_source": "Hemibagrus macropterus",
+      "aphia_id_in_source": 1020582,
+      "accepted_name": "Hemibagrus macropterus",
+      "accepted_aphia_id": 1020582,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+trilineatus&scientificnames%5B%5D=Glyptothorax+zanaensis&scientificnames%5B%5D=Hemibagrus+guttatus&scientificnames%5B%5D=Hemibagrus+macropterus&scientificnames%5B%5D=Hemibagrus+pluriradiatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-663",
+      "name_in_source": "Hemibagrus guttatus",
+      "aphia_id_in_source": 1021012,
+      "accepted_name": "Hemibagrus guttatus",
+      "accepted_aphia_id": 1021012,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021012",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+trilineatus&scientificnames%5B%5D=Glyptothorax+zanaensis&scientificnames%5B%5D=Hemibagrus+guttatus&scientificnames%5B%5D=Hemibagrus+macropterus&scientificnames%5B%5D=Hemibagrus+pluriradiatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-663",
+      "name_in_source": "Hemibagrus pluriradiatus",
+      "aphia_id_in_source": 1019553,
+      "accepted_name": "Hemibagrus pluriradiatus",
+      "accepted_aphia_id": 1019553,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019553",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+trilineatus&scientificnames%5B%5D=Glyptothorax+zanaensis&scientificnames%5B%5D=Hemibagrus+guttatus&scientificnames%5B%5D=Hemibagrus+macropterus&scientificnames%5B%5D=Hemibagrus+pluriradiatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax zanaensis",
+      "aphia_id_in_source": 1012301,
+      "accepted_name": "Glyptothorax zanaensis",
+      "accepted_aphia_id": 1012301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+trilineatus&scientificnames%5B%5D=Glyptothorax+zanaensis&scientificnames%5B%5D=Hemibagrus+guttatus&scientificnames%5B%5D=Hemibagrus+macropterus&scientificnames%5B%5D=Hemibagrus+pluriradiatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax laosensis",
+      "aphia_id_in_source": 1015489,
+      "accepted_name": "Glyptothorax laosensis",
+      "accepted_aphia_id": 1015489,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015489",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+lampris&scientificnames%5B%5D=Glyptothorax+laosensis&scientificnames%5B%5D=Glyptothorax+longicauda&scientificnames%5B%5D=Glyptothorax+longjiangensis&scientificnames%5B%5D=Glyptothorax+macromaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax longjiangensis",
+      "aphia_id_in_source": 1011816,
+      "accepted_name": "Glyptothorax longjiangensis",
+      "accepted_aphia_id": 1011816,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011816",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+lampris&scientificnames%5B%5D=Glyptothorax+laosensis&scientificnames%5B%5D=Glyptothorax+longicauda&scientificnames%5B%5D=Glyptothorax+longjiangensis&scientificnames%5B%5D=Glyptothorax+macromaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax lampris",
+      "aphia_id_in_source": 1015488,
+      "accepted_name": "Glyptothorax lampris",
+      "accepted_aphia_id": 1015488,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015488",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+lampris&scientificnames%5B%5D=Glyptothorax+laosensis&scientificnames%5B%5D=Glyptothorax+longicauda&scientificnames%5B%5D=Glyptothorax+longjiangensis&scientificnames%5B%5D=Glyptothorax+macromaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax longicauda",
+      "aphia_id_in_source": 1012025,
+      "accepted_name": "Glyptothorax longicauda",
+      "accepted_aphia_id": 1012025,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012025",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+lampris&scientificnames%5B%5D=Glyptothorax+laosensis&scientificnames%5B%5D=Glyptothorax+longicauda&scientificnames%5B%5D=Glyptothorax+longjiangensis&scientificnames%5B%5D=Glyptothorax+macromaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax minimaculatus",
+      "aphia_id_in_source": 1012024,
+      "accepted_name": "Glyptothorax minimaculatus",
+      "accepted_aphia_id": 1012024,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012024",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+minimaculatus&scientificnames%5B%5D=Glyptothorax+pallozonum&scientificnames%5B%5D=Glyptothorax+pallozonus&scientificnames%5B%5D=Glyptothorax+quadriocellatus&scientificnames%5B%5D=Glyptothorax+sinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax pallozonum",
+      "aphia_id_in_source": 280879,
+      "accepted_name": "Glyptothorax pallozonus",
+      "accepted_aphia_id": 405361,
+      "status": "historical_spelling",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/405361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+minimaculatus&scientificnames%5B%5D=Glyptothorax+pallozonum&scientificnames%5B%5D=Glyptothorax+pallozonus&scientificnames%5B%5D=Glyptothorax+quadriocellatus&scientificnames%5B%5D=Glyptothorax+sinensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling"
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax pallozonus",
+      "aphia_id_in_source": 405361,
+      "accepted_name": "Glyptothorax pallozonus",
+      "accepted_aphia_id": 405361,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/405361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+minimaculatus&scientificnames%5B%5D=Glyptothorax+pallozonum&scientificnames%5B%5D=Glyptothorax+pallozonus&scientificnames%5B%5D=Glyptothorax+quadriocellatus&scientificnames%5B%5D=Glyptothorax+sinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax macromaculatus",
+      "aphia_id_in_source": 1012042,
+      "accepted_name": "Glyptothorax macromaculatus",
+      "accepted_aphia_id": 1012042,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012042",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+lampris&scientificnames%5B%5D=Glyptothorax+laosensis&scientificnames%5B%5D=Glyptothorax+longicauda&scientificnames%5B%5D=Glyptothorax+longjiangensis&scientificnames%5B%5D=Glyptothorax+macromaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax quadriocellatus",
+      "aphia_id_in_source": 1010072,
+      "accepted_name": "Glyptothorax quadriocellatus",
+      "accepted_aphia_id": 1010072,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010072",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+minimaculatus&scientificnames%5B%5D=Glyptothorax+pallozonum&scientificnames%5B%5D=Glyptothorax+pallozonus&scientificnames%5B%5D=Glyptothorax+quadriocellatus&scientificnames%5B%5D=Glyptothorax+sinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-673",
+      "name_in_source": "Glyptothorax sinensis",
+      "aphia_id_in_source": 1018215,
+      "accepted_name": "Glyptothorax sinensis",
+      "accepted_aphia_id": 1018215,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018215",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Glyptothorax+minimaculatus&scientificnames%5B%5D=Glyptothorax+pallozonum&scientificnames%5B%5D=Glyptothorax+pallozonus&scientificnames%5B%5D=Glyptothorax+quadriocellatus&scientificnames%5B%5D=Glyptothorax+sinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus formosanus",
+      "aphia_id_in_source": 1016960,
+      "accepted_name": "Liobagrus formosanus",
+      "accepted_aphia_id": 1016960,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016960",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+anguillicauda&scientificnames%5B%5D=Liobagrus+formosanus&scientificnames%5B%5D=Liobagrus+kingi&scientificnames%5B%5D=Liobagrus+marginatoides&scientificnames%5B%5D=Liobagrus+marginatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus anguillicauda",
+      "aphia_id_in_source": 1016232,
+      "accepted_name": "Liobagrus anguillicauda",
+      "accepted_aphia_id": 1016232,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016232",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+anguillicauda&scientificnames%5B%5D=Liobagrus+formosanus&scientificnames%5B%5D=Liobagrus+kingi&scientificnames%5B%5D=Liobagrus+marginatoides&scientificnames%5B%5D=Liobagrus+marginatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus marginatoides",
+      "aphia_id_in_source": 1015878,
+      "accepted_name": "Liobagrus marginatoides",
+      "accepted_aphia_id": 1015878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+anguillicauda&scientificnames%5B%5D=Liobagrus+formosanus&scientificnames%5B%5D=Liobagrus+kingi&scientificnames%5B%5D=Liobagrus+marginatoides&scientificnames%5B%5D=Liobagrus+marginatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-680",
+      "name_in_source": "Homea burgeri",
+      "aphia_id_in_source": 318555,
+      "accepted_name": "Eptatretus burgeri",
+      "accepted_aphia_id": 279272,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279272",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemibagrus+wyckioides&scientificnames%5B%5D=Homea+burgeri&scientificnames%5B%5D=Homea+okinoseana&scientificnames%5B%5D=Hydrolagus+mitsukurii&scientificnames%5B%5D=Hydrolagus+tsengi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-680",
+      "name_in_source": "Homea okinoseana",
+      "aphia_id_in_source": 318556,
+      "accepted_name": "Eptatretus okinoseanus",
+      "accepted_aphia_id": 279294,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279294",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemibagrus+wyckioides&scientificnames%5B%5D=Homea+burgeri&scientificnames%5B%5D=Homea+okinoseana&scientificnames%5B%5D=Hydrolagus+mitsukurii&scientificnames%5B%5D=Hydrolagus+tsengi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus marginatus",
+      "aphia_id_in_source": 1019554,
+      "accepted_name": "Liobagrus marginatus",
+      "accepted_aphia_id": 1019554,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019554",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+anguillicauda&scientificnames%5B%5D=Liobagrus+formosanus&scientificnames%5B%5D=Liobagrus+kingi&scientificnames%5B%5D=Liobagrus+marginatoides&scientificnames%5B%5D=Liobagrus+marginatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-663",
+      "name_in_source": "Hemibagrus wyckioides",
+      "aphia_id_in_source": 1014275,
+      "accepted_name": "Hemibagrus wyckioides",
+      "accepted_aphia_id": 1014275,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014275",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemibagrus+wyckioides&scientificnames%5B%5D=Homea+burgeri&scientificnames%5B%5D=Homea+okinoseana&scientificnames%5B%5D=Hydrolagus+mitsukurii&scientificnames%5B%5D=Hydrolagus+tsengi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus kingi",
+      "aphia_id_in_source": 1015251,
+      "accepted_name": "Liobagrus kingi",
+      "accepted_aphia_id": 1015251,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015251",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+anguillicauda&scientificnames%5B%5D=Liobagrus+formosanus&scientificnames%5B%5D=Liobagrus+kingi&scientificnames%5B%5D=Liobagrus+marginatoides&scientificnames%5B%5D=Liobagrus+marginatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-684",
+      "name_in_source": "Hydrolagus mitsukurii",
+      "aphia_id_in_source": 271414,
+      "accepted_name": "Hydrolagus mitsukurii",
+      "accepted_aphia_id": 271414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemibagrus+wyckioides&scientificnames%5B%5D=Homea+burgeri&scientificnames%5B%5D=Homea+okinoseana&scientificnames%5B%5D=Hydrolagus+mitsukurii&scientificnames%5B%5D=Hydrolagus+tsengi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-666",
+      "name_in_source": "Kryptopterus moorei",
+      "aphia_id_in_source": 1529663,
+      "accepted_name": "Micronema moorei",
+      "accepted_aphia_id": 1014473,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014473",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kryptopterus+bleekeri&scientificnames%5B%5D=Kryptopterus+moorei&scientificnames%5B%5D=Leiocassis+longibarbus&scientificnames%5B%5D=Lethenteron+camtschaticum&scientificnames%5B%5D=Lethenteron+reissneri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-661",
+      "name_in_source": "Leiocassis longibarbus",
+      "aphia_id_in_source": 1011354,
+      "accepted_name": "Leiocassis longibarbus",
+      "accepted_aphia_id": 1011354,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011354",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kryptopterus+bleekeri&scientificnames%5B%5D=Kryptopterus+moorei&scientificnames%5B%5D=Leiocassis+longibarbus&scientificnames%5B%5D=Lethenteron+camtschaticum&scientificnames%5B%5D=Lethenteron+reissneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-666",
+      "name_in_source": "Kryptopterus bleekeri",
+      "aphia_id_in_source": 1623166,
+      "accepted_name": "Phalacronotus bleekeri",
+      "accepted_aphia_id": 1020870,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020870",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kryptopterus+bleekeri&scientificnames%5B%5D=Kryptopterus+moorei&scientificnames%5B%5D=Leiocassis+longibarbus&scientificnames%5B%5D=Lethenteron+camtschaticum&scientificnames%5B%5D=Lethenteron+reissneri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym"
+    },
+    {
+      "report": "KEY-682",
+      "name_in_source": "Lethenteron reissneri",
+      "aphia_id_in_source": 298381,
+      "accepted_name": "Lethenteron reissneri",
+      "accepted_aphia_id": 298381,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/298381",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kryptopterus+bleekeri&scientificnames%5B%5D=Kryptopterus+moorei&scientificnames%5B%5D=Leiocassis+longibarbus&scientificnames%5B%5D=Lethenteron+camtschaticum&scientificnames%5B%5D=Lethenteron+reissneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-668",
+      "name_in_source": "Pangasius nasutus",
+      "aphia_id_in_source": 1015095,
+      "accepted_name": "Pangasius nasutus",
+      "accepted_aphia_id": 1015095,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015095",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pangasius+micronemus&scientificnames%5B%5D=Pangasius+nasutus&scientificnames%5B%5D=Pangasius+sanitwongsei&scientificnames%5B%5D=Pareuchiloglanis+anteanalis&scientificnames%5B%5D=Pareuchiloglanis+feae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-682",
+      "name_in_source": "Lethenteron camtschaticum",
+      "aphia_id_in_source": 101173,
+      "accepted_name": "Lethenteron camtschaticum",
+      "accepted_aphia_id": 101173,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/101173",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kryptopterus+bleekeri&scientificnames%5B%5D=Kryptopterus+moorei&scientificnames%5B%5D=Leiocassis+longibarbus&scientificnames%5B%5D=Lethenteron+camtschaticum&scientificnames%5B%5D=Lethenteron+reissneri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-668",
+      "name_in_source": "Pangasius micronemus",
+      "aphia_id_in_source": 1022026,
+      "accepted_name": "Pseudolais micronemus",
+      "accepted_aphia_id": 1013863,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013863",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pangasius+micronemus&scientificnames%5B%5D=Pangasius+nasutus&scientificnames%5B%5D=Pangasius+sanitwongsei&scientificnames%5B%5D=Pareuchiloglanis+anteanalis&scientificnames%5B%5D=Pareuchiloglanis+feae&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis anteanalis",
+      "aphia_id_in_source": 1012039,
+      "accepted_name": "Pareuchiloglanis anteanalis",
+      "accepted_aphia_id": 1012039,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012039",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pangasius+micronemus&scientificnames%5B%5D=Pangasius+nasutus&scientificnames%5B%5D=Pangasius+sanitwongsei&scientificnames%5B%5D=Pareuchiloglanis+anteanalis&scientificnames%5B%5D=Pareuchiloglanis+feae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis kamengensis",
+      "aphia_id_in_source": 1624831,
+      "accepted_name": "Creteuchiloglanis kamengensis",
+      "accepted_aphia_id": 1013435,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013435",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+gracilicaudata&scientificnames%5B%5D=Pareuchiloglanis+kamengensis&scientificnames%5B%5D=Pareuchiloglanis+longicauda&scientificnames%5B%5D=Pareuchiloglanis+macrotrema&scientificnames%5B%5D=Pareuchiloglanis+myzostoma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym"
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis gracilicaudata",
+      "aphia_id_in_source": 1012512,
+      "accepted_name": "Pareuchiloglanis gracilicaudata",
+      "accepted_aphia_id": 1012512,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012512",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+gracilicaudata&scientificnames%5B%5D=Pareuchiloglanis+kamengensis&scientificnames%5B%5D=Pareuchiloglanis+longicauda&scientificnames%5B%5D=Pareuchiloglanis+macrotrema&scientificnames%5B%5D=Pareuchiloglanis+myzostoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-668",
+      "name_in_source": "Pangasius sanitwongsei",
+      "aphia_id_in_source": 1015767,
+      "accepted_name": "Pangasius sanitwongsei",
+      "accepted_aphia_id": 1015767,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015767",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pangasius+micronemus&scientificnames%5B%5D=Pangasius+nasutus&scientificnames%5B%5D=Pangasius+sanitwongsei&scientificnames%5B%5D=Pareuchiloglanis+anteanalis&scientificnames%5B%5D=Pareuchiloglanis+feae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis feae",
+      "aphia_id_in_source": 1019655,
+      "accepted_name": "Barbeuchiloglanis feae",
+      "accepted_aphia_id": 1805606,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1805606",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pangasius+micronemus&scientificnames%5B%5D=Pangasius+nasutus&scientificnames%5B%5D=Pangasius+sanitwongsei&scientificnames%5B%5D=Pareuchiloglanis+anteanalis&scientificnames%5B%5D=Pareuchiloglanis+feae&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis myzostoma",
+      "aphia_id_in_source": 1016642,
+      "accepted_name": "Pareuchiloglanis myzostoma",
+      "accepted_aphia_id": 1016642,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016642",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+gracilicaudata&scientificnames%5B%5D=Pareuchiloglanis+kamengensis&scientificnames%5B%5D=Pareuchiloglanis+longicauda&scientificnames%5B%5D=Pareuchiloglanis+macrotrema&scientificnames%5B%5D=Pareuchiloglanis+myzostoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus nigricauda",
+      "aphia_id_in_source": 1018568,
+      "accepted_name": "Liobagrus nigricauda",
+      "accepted_aphia_id": 1018568,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018568",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+nigricauda&scientificnames%5B%5D=Liobagrus+styani&scientificnames%5B%5D=Micronema+moorei&scientificnames%5B%5D=Netuma+thalassina&scientificnames%5B%5D=Pangasius+beani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-666",
+      "name_in_source": "Micronema moorei",
+      "aphia_id_in_source": 1014473,
+      "accepted_name": "Micronema moorei",
+      "accepted_aphia_id": 1014473,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014473",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+nigricauda&scientificnames%5B%5D=Liobagrus+styani&scientificnames%5B%5D=Micronema+moorei&scientificnames%5B%5D=Netuma+thalassina&scientificnames%5B%5D=Pangasius+beani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis macrotrema",
+      "aphia_id_in_source": 1026644,
+      "accepted_name": "Pareuchiloglanis macrotrema",
+      "accepted_aphia_id": 1026644,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026644",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+gracilicaudata&scientificnames%5B%5D=Pareuchiloglanis+kamengensis&scientificnames%5B%5D=Pareuchiloglanis+longicauda&scientificnames%5B%5D=Pareuchiloglanis+macrotrema&scientificnames%5B%5D=Pareuchiloglanis+myzostoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-668",
+      "name_in_source": "Pangasius beani",
+      "aphia_id_in_source": 1015823,
+      "accepted_name": "Pangasius sanitwongsei",
+      "accepted_aphia_id": 1015767,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015767",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+nigricauda&scientificnames%5B%5D=Liobagrus+styani&scientificnames%5B%5D=Micronema+moorei&scientificnames%5B%5D=Netuma+thalassina&scientificnames%5B%5D=Pangasius+beani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis longicauda",
+      "aphia_id_in_source": 1012334,
+      "accepted_name": "Pareuchiloglanis longicauda",
+      "accepted_aphia_id": 1012334,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012334",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+gracilicaudata&scientificnames%5B%5D=Pareuchiloglanis+kamengensis&scientificnames%5B%5D=Pareuchiloglanis+longicauda&scientificnames%5B%5D=Pareuchiloglanis+macrotrema&scientificnames%5B%5D=Pareuchiloglanis+myzostoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-676",
+      "name_in_source": "Pareuchiloglanis sinensis",
+      "aphia_id_in_source": 1014139,
+      "accepted_name": "Pareuchiloglanis sinensis",
+      "accepted_aphia_id": 1014139,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014139",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+sinensis&scientificnames%5B%5D=Pelteobagrus+eupogon&scientificnames%5B%5D=Phalacronotus+bleekeri&scientificnames%5B%5D=Platytropius+sinensis&scientificnames%5B%5D=Plicofollis+nella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-666",
+      "name_in_source": "Phalacronotus bleekeri",
+      "aphia_id_in_source": 1020870,
+      "accepted_name": "Phalacronotus bleekeri",
+      "accepted_aphia_id": 1020870,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020870",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+sinensis&scientificnames%5B%5D=Pelteobagrus+eupogon&scientificnames%5B%5D=Phalacronotus+bleekeri&scientificnames%5B%5D=Platytropius+sinensis&scientificnames%5B%5D=Plicofollis+nella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-667",
+      "name_in_source": "Platytropius sinensis",
+      "aphia_id_in_source": 1566721,
+      "accepted_name": "Clupisoma sinense",
+      "accepted_aphia_id": 1012361,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012361",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+sinensis&scientificnames%5B%5D=Pelteobagrus+eupogon&scientificnames%5B%5D=Phalacronotus+bleekeri&scientificnames%5B%5D=Platytropius+sinensis&scientificnames%5B%5D=Plicofollis+nella&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Liobagrus styani",
+      "aphia_id_in_source": 1383137,
+      "accepted_name": "Liobagrus styani",
+      "accepted_aphia_id": 1383137,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383137",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+nigricauda&scientificnames%5B%5D=Liobagrus+styani&scientificnames%5B%5D=Micronema+moorei&scientificnames%5B%5D=Netuma+thalassina&scientificnames%5B%5D=Pangasius+beani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-660",
+      "name_in_source": "Pelteobagrus eupogon",
+      "aphia_id_in_source": 1019552,
+      "accepted_name": "Pelteobagrus eupogon",
+      "accepted_aphia_id": 1019552,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019552",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+sinensis&scientificnames%5B%5D=Pelteobagrus+eupogon&scientificnames%5B%5D=Phalacronotus+bleekeri&scientificnames%5B%5D=Platytropius+sinensis&scientificnames%5B%5D=Plicofollis+nella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-678",
+      "name_in_source": "Netuma thalassina",
+      "aphia_id_in_source": 281745,
+      "accepted_name": "Netuma thalassina",
+      "accepted_aphia_id": 281745,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281745",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liobagrus+nigricauda&scientificnames%5B%5D=Liobagrus+styani&scientificnames%5B%5D=Micronema+moorei&scientificnames%5B%5D=Netuma+thalassina&scientificnames%5B%5D=Pangasius+beani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-660",
+      "name_in_source": "Pseudobagrus intermedius",
+      "aphia_id_in_source": 282405,
+      "accepted_name": "Pelteobagrus intermedius",
+      "accepted_aphia_id": 315221,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/315221",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+brevianalis&scientificnames%5B%5D=Pseudobagrus+brevicaudatus&scientificnames%5B%5D=Pseudobagrus+intermedius&scientificnames%5B%5D=Pseudobagrus+medianalis&scientificnames%5B%5D=Pseudobagrus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym"
+    },
+    {
+      "report": "KEY-678",
+      "name_in_source": "Plicofollis nella",
+      "aphia_id_in_source": 282298,
+      "accepted_name": "Plicofollis nella",
+      "accepted_aphia_id": 282298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pareuchiloglanis+sinensis&scientificnames%5B%5D=Pelteobagrus+eupogon&scientificnames%5B%5D=Phalacronotus+bleekeri&scientificnames%5B%5D=Platytropius+sinensis&scientificnames%5B%5D=Plicofollis+nella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Pseudobagrus brevicaudatus",
+      "aphia_id_in_source": 1015501,
+      "accepted_name": "Pseudobagrus brevicaudatus",
+      "accepted_aphia_id": 1015501,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015501",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+brevianalis&scientificnames%5B%5D=Pseudobagrus+brevicaudatus&scientificnames%5B%5D=Pseudobagrus+intermedius&scientificnames%5B%5D=Pseudobagrus+medianalis&scientificnames%5B%5D=Pseudobagrus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Pseudobagrus brevianalis",
+      "aphia_id_in_source": 1018020,
+      "accepted_name": "Pseudobagrus brevianalis",
+      "accepted_aphia_id": 1018020,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018020",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+brevianalis&scientificnames%5B%5D=Pseudobagrus+brevicaudatus&scientificnames%5B%5D=Pseudobagrus+intermedius&scientificnames%5B%5D=Pseudobagrus+medianalis&scientificnames%5B%5D=Pseudobagrus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Pseudobagrus medianalis",
+      "aphia_id_in_source": 1018614,
+      "accepted_name": "Pseudobagrus medianalis",
+      "accepted_aphia_id": 1018614,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018614",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+brevianalis&scientificnames%5B%5D=Pseudobagrus+brevicaudatus&scientificnames%5B%5D=Pseudobagrus+intermedius&scientificnames%5B%5D=Pseudobagrus+medianalis&scientificnames%5B%5D=Pseudobagrus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-674",
+      "name_in_source": "Pseudecheneis paviei",
+      "aphia_id_in_source": 1012264,
+      "accepted_name": "Pseudecheneis paviei",
+      "accepted_aphia_id": 1012264,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012264",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudecheneis+immaculata&scientificnames%5B%5D=Pseudecheneis+paviei&scientificnames%5B%5D=Pseudecheneis+sulcata&scientificnames%5B%5D=Pseudobagarius+sinensis&scientificnames%5B%5D=Pseudobagrus+adiposalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Pseudobagrus taiwanensis",
+      "aphia_id_in_source": 1016945,
+      "accepted_name": "Pseudobagrus taiwanensis",
+      "accepted_aphia_id": 1016945,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016945",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+brevianalis&scientificnames%5B%5D=Pseudobagrus+brevicaudatus&scientificnames%5B%5D=Pseudobagrus+intermedius&scientificnames%5B%5D=Pseudobagrus+medianalis&scientificnames%5B%5D=Pseudobagrus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-674",
+      "name_in_source": "Pseudecheneis immaculata",
+      "aphia_id_in_source": 1012267,
+      "accepted_name": "Pseudecheneis immaculata",
+      "accepted_aphia_id": 1012267,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012267",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudecheneis+immaculata&scientificnames%5B%5D=Pseudecheneis+paviei&scientificnames%5B%5D=Pseudecheneis+sulcata&scientificnames%5B%5D=Pseudobagarius+sinensis&scientificnames%5B%5D=Pseudobagrus+adiposalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-674",
+      "name_in_source": "Pseudecheneis sulcata",
+      "aphia_id_in_source": 1022207,
+      "accepted_name": "Pseudecheneis sulcata",
+      "accepted_aphia_id": 1022207,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022207",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudecheneis+immaculata&scientificnames%5B%5D=Pseudecheneis+paviei&scientificnames%5B%5D=Pseudecheneis+sulcata&scientificnames%5B%5D=Pseudobagarius+sinensis&scientificnames%5B%5D=Pseudobagrus+adiposalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-668",
+      "name_in_source": "Pseudolais micronemus",
+      "aphia_id_in_source": 1013863,
+      "accepted_name": "Pseudolais micronemus",
+      "accepted_aphia_id": 1013863,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013863",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+virgatus&scientificnames%5B%5D=Pseudolais+micronemus&scientificnames%5B%5D=Pterocryptis+cochinchinensis&scientificnames%5B%5D=Silurus+asotus&scientificnames%5B%5D=Silurus+cochinchinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-661",
+      "name_in_source": "Pseudobagrus virgatus",
+      "aphia_id_in_source": 1624826,
+      "accepted_name": "Tachysurus virgatus",
+      "accepted_aphia_id": 1016271,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016271",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+virgatus&scientificnames%5B%5D=Pseudolais+micronemus&scientificnames%5B%5D=Pterocryptis+cochinchinensis&scientificnames%5B%5D=Silurus+asotus&scientificnames%5B%5D=Silurus+cochinchinensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym"
+    },
+    {
+      "report": "KEY-670",
+      "name_in_source": "Pseudobagarius sinensis",
+      "aphia_id_in_source": 1012349,
+      "accepted_name": "Pseudobagarius sinensis",
+      "accepted_aphia_id": 1012349,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012349",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudecheneis+immaculata&scientificnames%5B%5D=Pseudecheneis+paviei&scientificnames%5B%5D=Pseudecheneis+sulcata&scientificnames%5B%5D=Pseudobagarius+sinensis&scientificnames%5B%5D=Pseudobagrus+adiposalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Pseudobagrus adiposalis",
+      "aphia_id_in_source": 1016965,
+      "accepted_name": "Tachysurus adiposalis",
+      "accepted_aphia_id": 1026896,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026896",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudecheneis+immaculata&scientificnames%5B%5D=Pseudecheneis+paviei&scientificnames%5B%5D=Pseudecheneis+sulcata&scientificnames%5B%5D=Pseudobagarius+sinensis&scientificnames%5B%5D=Pseudobagrus+adiposalis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus microdorsalis",
+      "aphia_id_in_source": 1525350,
+      "accepted_name": "Silurus microdorsalis",
+      "accepted_aphia_id": 1525350,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525350",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+microdorsalis&scientificnames%5B%5D=Silurus+soldatovi&scientificnames%5B%5D=Tachysurus+adiposalis&scientificnames%5B%5D=Tachysurus+analis&scientificnames%5B%5D=Tachysurus+argentivittatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Pterocryptis cochinchinensis",
+      "aphia_id_in_source": 1022392,
+      "accepted_name": "Pterocryptis cochinchinensis",
+      "accepted_aphia_id": 1022392,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+virgatus&scientificnames%5B%5D=Pseudolais+micronemus&scientificnames%5B%5D=Pterocryptis+cochinchinensis&scientificnames%5B%5D=Silurus+asotus&scientificnames%5B%5D=Silurus+cochinchinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Tachysurus adiposalis",
+      "aphia_id_in_source": 1026896,
+      "accepted_name": "Tachysurus adiposalis",
+      "accepted_aphia_id": 1026896,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026896",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+microdorsalis&scientificnames%5B%5D=Silurus+soldatovi&scientificnames%5B%5D=Tachysurus+adiposalis&scientificnames%5B%5D=Tachysurus+analis&scientificnames%5B%5D=Tachysurus+argentivittatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus cochinchinensis",
+      "aphia_id_in_source": 1566666,
+      "accepted_name": "Pterocryptis cochinchinensis",
+      "accepted_aphia_id": 1022392,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022392",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+virgatus&scientificnames%5B%5D=Pseudolais+micronemus&scientificnames%5B%5D=Pterocryptis+cochinchinensis&scientificnames%5B%5D=Silurus+asotus&scientificnames%5B%5D=Silurus+cochinchinensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus asotus",
+      "aphia_id_in_source": 1018214,
+      "accepted_name": "Silurus asotus",
+      "accepted_aphia_id": 1018214,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018214",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+virgatus&scientificnames%5B%5D=Pseudolais+micronemus&scientificnames%5B%5D=Pterocryptis+cochinchinensis&scientificnames%5B%5D=Silurus+asotus&scientificnames%5B%5D=Silurus+cochinchinensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus soldatovi",
+      "aphia_id_in_source": 1014293,
+      "accepted_name": "Silurus soldatovi",
+      "accepted_aphia_id": 1014293,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014293",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+microdorsalis&scientificnames%5B%5D=Silurus+soldatovi&scientificnames%5B%5D=Tachysurus+adiposalis&scientificnames%5B%5D=Tachysurus+analis&scientificnames%5B%5D=Tachysurus+argentivittatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus grahami",
+      "aphia_id_in_source": 1018273,
+      "accepted_name": "Silurus grahami",
+      "accepted_aphia_id": 1018273,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018273",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+gilberti&scientificnames%5B%5D=Silurus+grahami&scientificnames%5B%5D=Silurus+lanzhouensis&scientificnames%5B%5D=Silurus+mento&scientificnames%5B%5D=Silurus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus gilberti",
+      "aphia_id_in_source": 1528596,
+      "accepted_name": "Pterocryptis anomala",
+      "accepted_aphia_id": 1014992,
+      "status": "historical_subjective_synonym",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014992",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+gilberti&scientificnames%5B%5D=Silurus+grahami&scientificnames%5B%5D=Silurus+lanzhouensis&scientificnames%5B%5D=Silurus+mento&scientificnames%5B%5D=Silurus+meridionalis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-661",
+      "name_in_source": "Tachysurus argentivittatus",
+      "aphia_id_in_source": 1013203,
+      "accepted_name": "Tachysurus argentivittatus",
+      "accepted_aphia_id": 1013203,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+microdorsalis&scientificnames%5B%5D=Silurus+soldatovi&scientificnames%5B%5D=Tachysurus+adiposalis&scientificnames%5B%5D=Tachysurus+analis&scientificnames%5B%5D=Tachysurus+argentivittatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus meridionalis",
+      "aphia_id_in_source": 1374505,
+      "accepted_name": "Silurus meridionalis",
+      "accepted_aphia_id": 1374505,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1374505",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+gilberti&scientificnames%5B%5D=Silurus+grahami&scientificnames%5B%5D=Silurus+lanzhouensis&scientificnames%5B%5D=Silurus+mento&scientificnames%5B%5D=Silurus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Tachysurus taiwanensis",
+      "aphia_id_in_source": 1530816,
+      "accepted_name": "Pseudobagrus taiwanensis",
+      "accepted_aphia_id": 1016945,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016945",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+ondon&scientificnames%5B%5D=Tachysurus+pratti&scientificnames%5B%5D=Tachysurus+sinensis&scientificnames%5B%5D=Tachysurus+taeniatus&scientificnames%5B%5D=Tachysurus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-678",
+      "name_in_source": "Tachysurus sinensis",
+      "aphia_id_in_source": 311241,
+      "accepted_name": "Tachysurus sinensis",
+      "accepted_aphia_id": 311241,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/311241",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+ondon&scientificnames%5B%5D=Tachysurus+pratti&scientificnames%5B%5D=Tachysurus+sinensis&scientificnames%5B%5D=Tachysurus+taeniatus&scientificnames%5B%5D=Tachysurus+taiwanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-660",
+      "name_in_source": "Tachysurus intermedius",
+      "aphia_id_in_source": 1623574,
+      "accepted_name": "Pelteobagrus intermedius",
+      "accepted_aphia_id": 315221,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/315221",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+crassilabris&scientificnames%5B%5D=Tachysurus+dumerili&scientificnames%5B%5D=Tachysurus+intermedius&scientificnames%5B%5D=Tachysurus+nitidus&scientificnames%5B%5D=Tachysurus+omeihensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym"
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus lanzhouensis",
+      "aphia_id_in_source": 1012672,
+      "accepted_name": "Silurus lanzhouensis",
+      "accepted_aphia_id": 1012672,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012672",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+gilberti&scientificnames%5B%5D=Silurus+grahami&scientificnames%5B%5D=Silurus+lanzhouensis&scientificnames%5B%5D=Silurus+mento&scientificnames%5B%5D=Silurus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-665",
+      "name_in_source": "Silurus mento",
+      "aphia_id_in_source": 1018567,
+      "accepted_name": "Silurus mento",
+      "accepted_aphia_id": 1018567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Silurus+gilberti&scientificnames%5B%5D=Silurus+grahami&scientificnames%5B%5D=Silurus+lanzhouensis&scientificnames%5B%5D=Silurus+mento&scientificnames%5B%5D=Silurus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-661",
+      "name_in_source": "Tachysurus dumerili",
+      "aphia_id_in_source": 1420786,
+      "accepted_name": "Tachysurus dumerili",
+      "accepted_aphia_id": 1420786,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1420786",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+crassilabris&scientificnames%5B%5D=Tachysurus+dumerili&scientificnames%5B%5D=Tachysurus+intermedius&scientificnames%5B%5D=Tachysurus+nitidus&scientificnames%5B%5D=Tachysurus+omeihensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-660",
+      "name_in_source": "Tachysurus nitidus",
+      "aphia_id_in_source": 1020402,
+      "accepted_name": "Tachysurus nitidus",
+      "accepted_aphia_id": 1020402,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+crassilabris&scientificnames%5B%5D=Tachysurus+dumerili&scientificnames%5B%5D=Tachysurus+intermedius&scientificnames%5B%5D=Tachysurus+nitidus&scientificnames%5B%5D=Tachysurus+omeihensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-661",
+      "name_in_source": "Tachysurus virgatus",
+      "aphia_id_in_source": 1016271,
+      "accepted_name": "Tachysurus virgatus",
+      "accepted_aphia_id": 1016271,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016271",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+vachellii&scientificnames%5B%5D=Tachysurus+virgatus&scientificnames%5B%5D=Xiurenbagrus+xiurenensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Tachysurus truncatus",
+      "aphia_id_in_source": 311249,
+      "accepted_name": "Cryptarius truncatus",
+      "accepted_aphia_id": 280443,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280443",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+tenuifurcatus&scientificnames%5B%5D=Tachysurus+tenuis&scientificnames%5B%5D=Tachysurus+trilineatus&scientificnames%5B%5D=Tachysurus+truncatus&scientificnames%5B%5D=Tachysurus+ussuriensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-662",
+      "name_in_source": "Tachysurus ussuriensis",
+      "aphia_id_in_source": 1804103,
+      "accepted_name": "Tachysurus ussuriensis",
+      "accepted_aphia_id": 1804103,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1804103",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+tenuifurcatus&scientificnames%5B%5D=Tachysurus+tenuis&scientificnames%5B%5D=Tachysurus+trilineatus&scientificnames%5B%5D=Tachysurus+truncatus&scientificnames%5B%5D=Tachysurus+ussuriensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null
+    },
+    {
+      "report": "KEY-660",
+      "name_in_source": "Tachysurus vachellii",
+      "aphia_id_in_source": 1623578,
+      "accepted_name": "Pseudobagrus vachellii",
+      "accepted_aphia_id": 1015499,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015499",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+vachellii&scientificnames%5B%5D=Tachysurus+virgatus&scientificnames%5B%5D=Xiurenbagrus+xiurenensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym"
+    },
+    {
+      "report": "KEY-669",
+      "name_in_source": "Xiurenbagrus xiurenensis",
+      "aphia_id_in_source": 1012347,
+      "accepted_name": "Xiurenbagrus xiurenensis",
+      "accepted_aphia_id": 1012347,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012347",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tachysurus+vachellii&scientificnames%5B%5D=Tachysurus+virgatus&scientificnames%5B%5D=Xiurenbagrus+xiurenensis&like=false&marine_only=false",
       "authority_status": "accepted",
       "authority_unacceptreason": null
     }
