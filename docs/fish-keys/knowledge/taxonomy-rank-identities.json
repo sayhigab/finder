@@ -3351,6 +3351,31 @@
       "rank": "genus",
       "name": "Johnius",
       "parent_id": 125558
+    },
+    "206462": {
+      "rank": "genus",
+      "name": "Neopomacentrus",
+      "parent_id": 125553
+    },
+    "205723": {
+      "rank": "genus",
+      "name": "Amphiprion",
+      "parent_id": 125553
+    },
+    "1916083": {
+      "rank": "order",
+      "name": "Priacanthiformes",
+      "parent_id": 293496
+    },
+    "125527": {
+      "rank": "family",
+      "name": "Cepolidae",
+      "parent_id": 1916083
+    },
+    "205870": {
+      "rank": "genus",
+      "name": "Owstonia",
+      "parent_id": 125527
     }
   },
   "rank_mappings": [
@@ -4521,6 +4546,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Amphiprion",
+      "reports": [
+        "KEY-791"
+      ],
+      "source_aphia_id": 205723,
+      "source_authority": "Bloch & Schneider, 1801",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205723,
+      "accepted_name": "Amphiprion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amphiprion?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205723",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Anabarilius",
       "reports": [
         "KEY-614"
@@ -5660,7 +5701,8 @@
       "source_rank": "genus",
       "name_in_source": "Chromis",
       "reports": [
-        "KEY-1075"
+        "KEY-1075",
+        "KEY-791"
       ],
       "source_aphia_id": 126045,
       "source_authority": "Cuvier, 1814",
@@ -8143,6 +8185,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Neopomacentrus",
+      "reports": [
+        "KEY-791"
+      ],
+      "source_aphia_id": 206462,
+      "source_authority": "Allen, 1975",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206462,
+      "accepted_name": "Neopomacentrus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neopomacentrus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206462",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Neoscopelus",
       "reports": [
         "KEY-580"
@@ -8427,6 +8485,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158770",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Owstonia",
+      "reports": [
+        "KEY-789"
+      ],
+      "source_aphia_id": 205870,
+      "source_authority": "Tanaka, 1908",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205870,
+      "accepted_name": "Owstonia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Owstonia?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205870",
       "inference_eligible": false
     },
     {
