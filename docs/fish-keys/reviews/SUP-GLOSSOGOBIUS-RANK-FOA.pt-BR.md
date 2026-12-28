@@ -1,0 +1,3 @@
+# KEY1286 — revisão
+C60B-first/second congelados, cotejo posterior. Glossogobius gênero FoA concordante; dez registros rank inference_eligible=false, sem transferência a espécies. Redigobius lido somente na segunda, pendente de verificação independente. Nenhum estado deriva do caminho inválido. Digital 8b predorsal scaled but 10a terminal predorsal bare, inconsistency; do not reconstruct. Historical Gobiidae includes modern Oxudercidae e.g. Awaous CAS; retain rank scope. FoA Periophthalmus genus page only etymology, no usable diagnosis; others not verified at genus rank. Crossref 1287 Awaous and 1288/1289 Glossogobius.
+10 fatos aprovados, nenhum dado copiado da chave.
