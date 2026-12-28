@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4404 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4416 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -31680,6 +31680,101 @@
       "rank": "species",
       "name": "Neobythites unimaculatus",
       "parent_id": 182835
+    },
+    "125850": {
+      "rank": "genus",
+      "name": "Grammonus",
+      "parent_id": 125503
+    },
+    "272769": {
+      "rank": "species",
+      "name": "Grammonus claudei",
+      "parent_id": 125850
+    },
+    "272772": {
+      "rank": "species",
+      "name": "Grammonus robustus",
+      "parent_id": 125850
+    },
+    "158774": {
+      "rank": "genus",
+      "name": "Porogadus",
+      "parent_id": 154740
+    },
+    "275636": {
+      "rank": "species",
+      "name": "Porogadus catena",
+      "parent_id": 158774
+    },
+    "158775": {
+      "rank": "species",
+      "name": "Porogadus miles",
+      "parent_id": 158774
+    },
+    "270914": {
+      "rank": "genus",
+      "name": "Sirembo",
+      "parent_id": 154740
+    },
+    "1577355": {
+      "rank": "species",
+      "name": "Sirembo amaculata",
+      "parent_id": 270914
+    },
+    "282811": {
+      "rank": "species",
+      "name": "Sirembo jerdoni",
+      "parent_id": 270914
+    },
+    "270950": {
+      "rank": "genus",
+      "name": "Spottobrotula",
+      "parent_id": 154740
+    },
+    "282846": {
+      "rank": "species",
+      "name": "Spottobrotula mahodadi",
+      "parent_id": 270950
+    },
+    "1859431": {
+      "rank": "genus",
+      "name": "Tenuicephalichthys",
+      "parent_id": 154740
+    },
+    "1859438": {
+      "rank": "species",
+      "name": "Tenuicephalichthys silus",
+      "parent_id": 1859431
+    },
+    "125849": {
+      "rank": "genus",
+      "name": "Cataetyx",
+      "parent_id": 125503
+    },
+    "272763": {
+      "rank": "species",
+      "name": "Cataetyx lepidogenys",
+      "parent_id": 125849
+    },
+    "220358": {
+      "rank": "species",
+      "name": "Cataetyx chthamalorhynchus",
+      "parent_id": 125849
+    },
+    "272764": {
+      "rank": "species",
+      "name": "Cataetyx messieri",
+      "parent_id": 125849
+    },
+    "1310250": {
+      "rank": "genus",
+      "name": "Megacataetyx",
+      "parent_id": 125503
+    },
+    "1524203": {
+      "rank": "species",
+      "name": "Megacataetyx niki",
+      "parent_id": 1310250
     }
   },
   "species_mappings": [
@@ -89154,6 +89249,188 @@
       "authority_unacceptreason": null,
       "name_authority": "Smith & Radcliffe, 1913",
       "accepted_authority": "Smith & Radcliffe, 1913"
+    },
+    {
+      "report": "KEY-1381",
+      "name_in_source": "Grammonus claudei",
+      "aphia_id_in_source": 272769,
+      "accepted_name": "Grammonus claudei",
+      "accepted_aphia_id": 272769,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272769",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammonus+claudei&scientificnames%5B%5D=Grammonus+robustus&scientificnames%5B%5D=Porogadus+catena&scientificnames%5B%5D=Porogadus+miles&scientificnames%5B%5D=Sirembo+amaculata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Torre y Huerta, 1930)",
+      "accepted_authority": "(Torre y Huerta, 1930)"
+    },
+    {
+      "report": "KEY-1381",
+      "name_in_source": "Grammonus robustus",
+      "aphia_id_in_source": 272772,
+      "accepted_name": "Grammonus robustus",
+      "accepted_aphia_id": 272772,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272772",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammonus+claudei&scientificnames%5B%5D=Grammonus+robustus&scientificnames%5B%5D=Porogadus+catena&scientificnames%5B%5D=Porogadus+miles&scientificnames%5B%5D=Sirembo+amaculata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith & Radcliffe, 1913",
+      "accepted_authority": "Smith & Radcliffe, 1913"
+    },
+    {
+      "report": "KEY-1372",
+      "name_in_source": "Porogadus catena",
+      "aphia_id_in_source": 275636,
+      "accepted_name": "Porogadus catena",
+      "accepted_aphia_id": 275636,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275636",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammonus+claudei&scientificnames%5B%5D=Grammonus+robustus&scientificnames%5B%5D=Porogadus+catena&scientificnames%5B%5D=Porogadus+miles&scientificnames%5B%5D=Sirembo+amaculata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Goode & Bean, 1885)",
+      "accepted_authority": "(Goode & Bean, 1885)"
+    },
+    {
+      "report": "KEY-1372",
+      "name_in_source": "Porogadus miles",
+      "aphia_id_in_source": 158775,
+      "accepted_name": "Porogadus miles",
+      "accepted_aphia_id": 158775,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158775",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammonus+claudei&scientificnames%5B%5D=Grammonus+robustus&scientificnames%5B%5D=Porogadus+catena&scientificnames%5B%5D=Porogadus+miles&scientificnames%5B%5D=Sirembo+amaculata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Goode & Bean, 1885",
+      "accepted_authority": "Goode & Bean, 1885"
+    },
+    {
+      "report": "KEY-1374",
+      "name_in_source": "Sirembo amaculata",
+      "aphia_id_in_source": 1577355,
+      "accepted_name": "Sirembo amaculata",
+      "accepted_aphia_id": 1577355,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1577355",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammonus+claudei&scientificnames%5B%5D=Grammonus+robustus&scientificnames%5B%5D=Porogadus+catena&scientificnames%5B%5D=Porogadus+miles&scientificnames%5B%5D=Sirembo+amaculata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cohen & Nielsen, 1982)",
+      "accepted_authority": "(Cohen & Nielsen, 1982)"
+    },
+    {
+      "report": "KEY-1373",
+      "name_in_source": "Sirembo jerdoni",
+      "aphia_id_in_source": 282811,
+      "accepted_name": "Sirembo jerdoni",
+      "accepted_aphia_id": 282811,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282811",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sirembo+jerdoni&scientificnames%5B%5D=Spottobrotula+amaculata&scientificnames%5B%5D=Spottobrotula+mahodadi&scientificnames%5B%5D=Tenuicephalus+silus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Day, 1888)",
+      "accepted_authority": "(Day, 1888)"
+    },
+    {
+      "report": "KEY-1374",
+      "name_in_source": "Spottobrotula amaculata",
+      "aphia_id_in_source": 282845,
+      "accepted_name": "Sirembo amaculata",
+      "accepted_aphia_id": 1577355,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1577355",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sirembo+jerdoni&scientificnames%5B%5D=Spottobrotula+amaculata&scientificnames%5B%5D=Spottobrotula+mahodadi&scientificnames%5B%5D=Tenuicephalus+silus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cohen & Nielsen, 1982",
+      "accepted_authority": "(Cohen & Nielsen, 1982)"
+    },
+    {
+      "report": "KEY-1374",
+      "name_in_source": "Spottobrotula mahodadi",
+      "aphia_id_in_source": 282846,
+      "accepted_name": "Spottobrotula mahodadi",
+      "accepted_aphia_id": 282846,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282846",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sirembo+jerdoni&scientificnames%5B%5D=Spottobrotula+amaculata&scientificnames%5B%5D=Spottobrotula+mahodadi&scientificnames%5B%5D=Tenuicephalus+silus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cohen & Nielsen, 1978",
+      "accepted_authority": "Cohen & Nielsen, 1978"
+    },
+    {
+      "report": "KEY-1372",
+      "name_in_source": "Tenuicephalus silus",
+      "aphia_id_in_source": 1605271,
+      "accepted_name": "Tenuicephalichthys silus",
+      "accepted_aphia_id": 1859438,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1859438",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sirembo+jerdoni&scientificnames%5B%5D=Spottobrotula+amaculata&scientificnames%5B%5D=Spottobrotula+mahodadi&scientificnames%5B%5D=Tenuicephalus+silus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Carter & Sulak, 1984)",
+      "accepted_authority": "(Carter & Sulak, 1984)"
+    },
+    {
+      "report": "SUP-CATAETYX",
+      "name_in_source": "Bythites lepidogenys",
+      "aphia_id_in_source": 301699,
+      "accepted_name": "Cataetyx lepidogenys",
+      "accepted_aphia_id": 272763,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272763",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bythites+lepidogenys&scientificnames%5B%5D=Cataetyx+chthamalorhynchus&scientificnames%5B%5D=Cataetyx+messieri&scientificnames%5B%5D=Cataetyx+niki&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith & Radcliffe, 1913",
+      "accepted_authority": "(Smith & Radcliffe, 1913)"
+    },
+    {
+      "report": "SUP-CATAETYX",
+      "name_in_source": "Cataetyx chthamalorhynchus",
+      "aphia_id_in_source": 220358,
+      "accepted_name": "Cataetyx chthamalorhynchus",
+      "accepted_aphia_id": 220358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bythites+lepidogenys&scientificnames%5B%5D=Cataetyx+chthamalorhynchus&scientificnames%5B%5D=Cataetyx+messieri&scientificnames%5B%5D=Cataetyx+niki&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cohen, 1981",
+      "accepted_authority": "Cohen, 1981"
+    },
+    {
+      "report": "SUP-CATAETYX",
+      "name_in_source": "Cataetyx messieri",
+      "aphia_id_in_source": 272764,
+      "accepted_name": "Cataetyx messieri",
+      "accepted_aphia_id": 272764,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272764",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bythites+lepidogenys&scientificnames%5B%5D=Cataetyx+chthamalorhynchus&scientificnames%5B%5D=Cataetyx+messieri&scientificnames%5B%5D=Cataetyx+niki&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1878)",
+      "accepted_authority": "(Günther, 1878)"
+    },
+    {
+      "report": "SUP-CATAETYX",
+      "name_in_source": "Cataetyx niki",
+      "aphia_id_in_source": 220359,
+      "accepted_name": "Megacataetyx niki",
+      "accepted_aphia_id": 1524203,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bythites+lepidogenys&scientificnames%5B%5D=Cataetyx+chthamalorhynchus&scientificnames%5B%5D=Cataetyx+messieri&scientificnames%5B%5D=Cataetyx+niki&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cohen, 1981",
+      "accepted_authority": "(Cohen, 1981)"
     }
   ],
   "unresolved_name_notes": [
