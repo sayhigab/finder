@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4260 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4288 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -30585,6 +30585,211 @@
       "rank": "species",
       "name": "Oloplotosus mariae",
       "parent_id": 270088
+    },
+    "151432": {
+      "rank": "family",
+      "name": "Ambassidae",
+      "parent_id": 397228
+    },
+    "204831": {
+      "rank": "genus",
+      "name": "Ambassis",
+      "parent_id": 151432
+    },
+    "277729": {
+      "rank": "species",
+      "name": "Ambassis agrammus",
+      "parent_id": 204831
+    },
+    "277733": {
+      "rank": "species",
+      "name": "Ambassis interrupta",
+      "parent_id": 204831
+    },
+    "297595": {
+      "rank": "genus",
+      "name": "Pseudoambassis",
+      "parent_id": 151432
+    },
+    "1020153": {
+      "rank": "species",
+      "name": "Pseudoambassis macleayi",
+      "parent_id": 297595
+    },
+    "277738": {
+      "rank": "species",
+      "name": "Ambassis miops",
+      "parent_id": 204831
+    },
+    "204211": {
+      "rank": "genus",
+      "name": "Hippichthys",
+      "parent_id": 154405
+    },
+    "218014": {
+      "rank": "species",
+      "name": "Hippichthys heptagonus",
+      "parent_id": 204211
+    },
+    "277114": {
+      "rank": "species",
+      "name": "Hippichthys penicillus",
+      "parent_id": 204211
+    },
+    "218016": {
+      "rank": "species",
+      "name": "Hippichthys spicifer",
+      "parent_id": 204211
+    },
+    "151839": {
+      "rank": "family",
+      "name": "Melanotaeniidae",
+      "parent_id": 1902417
+    },
+    "269833": {
+      "rank": "genus",
+      "name": "Melanotaenia",
+      "parent_id": 151839
+    },
+    "1383768": {
+      "rank": "species",
+      "name": "Melanotaenia corona",
+      "parent_id": 269833
+    },
+    "1812027": {
+      "rank": "subfamily",
+      "name": "Nerophinae",
+      "parent_id": 125606
+    },
+    "159447": {
+      "rank": "genus",
+      "name": "Microphis",
+      "parent_id": 1812027
+    },
+    "159448": {
+      "rank": "species",
+      "name": "Microphis brachyurus",
+      "parent_id": 159447
+    },
+    "218025": {
+      "rank": "species",
+      "name": "Microphis leiaspis",
+      "parent_id": 159447
+    },
+    "276239": {
+      "rank": "species",
+      "name": "Microphis manadensis",
+      "parent_id": 159447
+    },
+    "270228": {
+      "rank": "genus",
+      "name": "Parambassis",
+      "parent_id": 151432
+    },
+    "1012228": {
+      "rank": "species",
+      "name": "Parambassis altipinnis",
+      "parent_id": 270228
+    },
+    "1017429": {
+      "rank": "species",
+      "name": "Parambassis confinis",
+      "parent_id": 270228
+    },
+    "1019822": {
+      "rank": "species",
+      "name": "Parambassis gulliveri",
+      "parent_id": 270228
+    },
+    "1526121": {
+      "rank": "species",
+      "name": "Melanotaenia affinis",
+      "parent_id": 269833
+    },
+    "1526029": {
+      "rank": "species",
+      "name": "Melanotaenia catherinae",
+      "parent_id": 269833
+    },
+    "268741": {
+      "rank": "genus",
+      "name": "Chilatherina",
+      "parent_id": 151839
+    },
+    "1525908": {
+      "rank": "species",
+      "name": "Chilatherina crassispinosa",
+      "parent_id": 268741
+    },
+    "1525674": {
+      "rank": "species",
+      "name": "Melanotaenia praecox",
+      "parent_id": 269833
+    },
+    "1525675": {
+      "rank": "species",
+      "name": "Melanotaenia vanheurni",
+      "parent_id": 269833
+    },
+    "1017844": {
+      "rank": "species",
+      "name": "Craterocephalus nouhuysi",
+      "parent_id": 268866
+    },
+    "269228": {
+      "rank": "genus",
+      "name": "Glossolepis",
+      "parent_id": 151839
+    },
+    "1018277": {
+      "rank": "species",
+      "name": "Glossolepis incisa",
+      "parent_id": 269228
+    },
+    "1016720": {
+      "rank": "species",
+      "name": "Glossolepis multisquamata",
+      "parent_id": 269228
+    },
+    "1017822": {
+      "rank": "species",
+      "name": "Melanotaenia ogilbyi",
+      "parent_id": 269833
+    },
+    "1467119": {
+      "rank": "species",
+      "name": "Melanotaenia rubrostriata",
+      "parent_id": 269833
+    },
+    "266997": {
+      "rank": "family",
+      "name": "Pseudomugilidae",
+      "parent_id": 1902417
+    },
+    "270599": {
+      "rank": "genus",
+      "name": "Pseudomugil",
+      "parent_id": 266997
+    },
+    "282447": {
+      "rank": "species",
+      "name": "Pseudomugil gertrudae",
+      "parent_id": 270599
+    },
+    "282448": {
+      "rank": "species",
+      "name": "Pseudomugil inconspicuus",
+      "parent_id": 270599
+    },
+    "1383752": {
+      "rank": "species",
+      "name": "Pseudomugil paludicola",
+      "parent_id": 270599
+    },
+    "991300": {
+      "rank": "species",
+      "name": "Pseudomugil tenellus",
+      "parent_id": 270599
     }
   },
   "species_mappings": [
@@ -85861,6 +86066,398 @@
       "authority_unacceptreason": null,
       "name_authority": "Weber, 1913",
       "accepted_authority": "Weber, 1913"
+    },
+    {
+      "report": "KEY-1262",
+      "name_in_source": "Ambassis agrammus",
+      "aphia_id_in_source": 277729,
+      "accepted_name": "Ambassis agrammus",
+      "accepted_aphia_id": 277729,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277729",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambassis+agrammus&scientificnames%5B%5D=Ambassis+interrupta&scientificnames%5B%5D=Ambassis+macleayi&scientificnames%5B%5D=Ambassis+miops&scientificnames%5B%5D=Hippichthys+heptagonus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-1262",
+      "name_in_source": "Ambassis interrupta",
+      "aphia_id_in_source": 277733,
+      "accepted_name": "Ambassis interrupta",
+      "accepted_aphia_id": 277733,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277733",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambassis+agrammus&scientificnames%5B%5D=Ambassis+interrupta&scientificnames%5B%5D=Ambassis+macleayi&scientificnames%5B%5D=Ambassis+miops&scientificnames%5B%5D=Hippichthys+heptagonus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1853",
+      "accepted_authority": "Bleeker, 1853"
+    },
+    {
+      "report": "KEY-1262",
+      "name_in_source": "Ambassis macleayi",
+      "aphia_id_in_source": 991184,
+      "accepted_name": "Pseudoambassis macleayi",
+      "accepted_aphia_id": 1020153,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020153",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambassis+agrammus&scientificnames%5B%5D=Ambassis+interrupta&scientificnames%5B%5D=Ambassis+macleayi&scientificnames%5B%5D=Ambassis+miops&scientificnames%5B%5D=Hippichthys+heptagonus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1878)",
+      "accepted_authority": "Castelnau, 1878"
+    },
+    {
+      "report": "KEY-1262",
+      "name_in_source": "Ambassis miops",
+      "aphia_id_in_source": 277738,
+      "accepted_name": "Ambassis miops",
+      "accepted_aphia_id": 277738,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277738",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambassis+agrammus&scientificnames%5B%5D=Ambassis+interrupta&scientificnames%5B%5D=Ambassis+macleayi&scientificnames%5B%5D=Ambassis+miops&scientificnames%5B%5D=Hippichthys+heptagonus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1872",
+      "accepted_authority": "Günther, 1872"
+    },
+    {
+      "report": "KEY-1259",
+      "name_in_source": "Hippichthys heptagonus",
+      "aphia_id_in_source": 218014,
+      "accepted_name": "Hippichthys heptagonus",
+      "accepted_aphia_id": 218014,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218014",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ambassis+agrammus&scientificnames%5B%5D=Ambassis+interrupta&scientificnames%5B%5D=Ambassis+macleayi&scientificnames%5B%5D=Ambassis+miops&scientificnames%5B%5D=Hippichthys+heptagonus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "Bleeker, 1849"
+    },
+    {
+      "report": "KEY-1259",
+      "name_in_source": "Hippichthys penicillus",
+      "aphia_id_in_source": 277114,
+      "accepted_name": "Hippichthys penicillus",
+      "accepted_aphia_id": 277114,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277114",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hippichthys+penicillus&scientificnames%5B%5D=Hippichthys+spicifer&scientificnames%5B%5D=Melanotaenia+corona&scientificnames%5B%5D=Microphis+brachyurus&scientificnames%5B%5D=Microphis+leiaspis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cantor, 1849)",
+      "accepted_authority": "(Cantor, 1849)"
+    },
+    {
+      "report": "KEY-1259",
+      "name_in_source": "Hippichthys spicifer",
+      "aphia_id_in_source": 218016,
+      "accepted_name": "Hippichthys spicifer",
+      "accepted_aphia_id": 218016,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218016",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hippichthys+penicillus&scientificnames%5B%5D=Hippichthys+spicifer&scientificnames%5B%5D=Melanotaenia+corona&scientificnames%5B%5D=Microphis+brachyurus&scientificnames%5B%5D=Microphis+leiaspis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1838)",
+      "accepted_authority": "(Rüppell, 1838)"
+    },
+    {
+      "report": "KEY-1254",
+      "name_in_source": "Melanotaenia corona",
+      "aphia_id_in_source": 1383768,
+      "accepted_name": "Melanotaenia corona",
+      "accepted_aphia_id": 1383768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hippichthys+penicillus&scientificnames%5B%5D=Hippichthys+spicifer&scientificnames%5B%5D=Melanotaenia+corona&scientificnames%5B%5D=Microphis+brachyurus&scientificnames%5B%5D=Microphis+leiaspis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Allen, 1982",
+      "accepted_authority": "Allen, 1982"
+    },
+    {
+      "report": "KEY-1260",
+      "name_in_source": "Microphis brachyurus",
+      "aphia_id_in_source": 159448,
+      "accepted_name": "Microphis brachyurus",
+      "accepted_aphia_id": 159448,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hippichthys+penicillus&scientificnames%5B%5D=Hippichthys+spicifer&scientificnames%5B%5D=Melanotaenia+corona&scientificnames%5B%5D=Microphis+brachyurus&scientificnames%5B%5D=Microphis+leiaspis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1854)",
+      "accepted_authority": "(Bleeker, 1854)"
+    },
+    {
+      "report": "KEY-1260",
+      "name_in_source": "Microphis leiaspis",
+      "aphia_id_in_source": 218025,
+      "accepted_name": "Microphis leiaspis",
+      "accepted_aphia_id": 218025,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218025",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hippichthys+penicillus&scientificnames%5B%5D=Hippichthys+spicifer&scientificnames%5B%5D=Melanotaenia+corona&scientificnames%5B%5D=Microphis+brachyurus&scientificnames%5B%5D=Microphis+leiaspis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1854)",
+      "accepted_authority": "(Bleeker, 1854)"
+    },
+    {
+      "report": "KEY-1260",
+      "name_in_source": "Microphis manadensis",
+      "aphia_id_in_source": 276239,
+      "accepted_name": "Microphis manadensis",
+      "accepted_aphia_id": 276239,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276239",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microphis+manadensis&scientificnames%5B%5D=Parambassis+altipinnis&scientificnames%5B%5D=Parambassis+confinis&scientificnames%5B%5D=Parambassis+gulliveri&scientificnames%5B%5D=Rhombatractus+affinis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1856)",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "KEY-1263",
+      "name_in_source": "Parambassis altipinnis",
+      "aphia_id_in_source": 1012228,
+      "accepted_name": "Parambassis altipinnis",
+      "accepted_aphia_id": 1012228,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012228",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microphis+manadensis&scientificnames%5B%5D=Parambassis+altipinnis&scientificnames%5B%5D=Parambassis+confinis&scientificnames%5B%5D=Parambassis+gulliveri&scientificnames%5B%5D=Rhombatractus+affinis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Allen, 1982",
+      "accepted_authority": "Allen, 1982"
+    },
+    {
+      "report": "KEY-1263",
+      "name_in_source": "Parambassis confinis",
+      "aphia_id_in_source": 1017429,
+      "accepted_name": "Parambassis confinis",
+      "accepted_aphia_id": 1017429,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017429",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microphis+manadensis&scientificnames%5B%5D=Parambassis+altipinnis&scientificnames%5B%5D=Parambassis+confinis&scientificnames%5B%5D=Parambassis+gulliveri&scientificnames%5B%5D=Rhombatractus+affinis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Weber, 1913)",
+      "accepted_authority": "(Weber, 1913)"
+    },
+    {
+      "report": "KEY-1263",
+      "name_in_source": "Parambassis gulliveri",
+      "aphia_id_in_source": 1019822,
+      "accepted_name": "Parambassis gulliveri",
+      "accepted_aphia_id": 1019822,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019822",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microphis+manadensis&scientificnames%5B%5D=Parambassis+altipinnis&scientificnames%5B%5D=Parambassis+confinis&scientificnames%5B%5D=Parambassis+gulliveri&scientificnames%5B%5D=Rhombatractus+affinis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1878)",
+      "accepted_authority": "(Castelnau, 1878)"
+    },
+    {
+      "report": "KEY-1254",
+      "name_in_source": "Rhombatractus affinis",
+      "aphia_id_in_source": 1531768,
+      "accepted_name": "Melanotaenia affinis",
+      "accepted_aphia_id": 1526121,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526121",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Microphis+manadensis&scientificnames%5B%5D=Parambassis+altipinnis&scientificnames%5B%5D=Parambassis+confinis&scientificnames%5B%5D=Parambassis+gulliveri&scientificnames%5B%5D=Rhombatractus+affinis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1907",
+      "accepted_authority": "(Weber, 1907)"
+    },
+    {
+      "report": "KEY-1253",
+      "name_in_source": "Rhombatractus catherinae",
+      "aphia_id_in_source": 1531536,
+      "accepted_name": "Melanotaenia catherinae",
+      "accepted_aphia_id": 1526029,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526029",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhombatractus+catherinae&scientificnames%5B%5D=Rhombatractus+crassispinosus&scientificnames%5B%5D=Rhombatractus+goldiei&scientificnames%5B%5D=Rhombatractus+praecox&scientificnames%5B%5D=Rhombatractus+vanheurni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "de Beaufort, 1910",
+      "accepted_authority": "(de Beaufort, 1910)"
+    },
+    {
+      "report": "KEY-1250",
+      "name_in_source": "Rhombatractus crassispinosus",
+      "aphia_id_in_source": 1532823,
+      "accepted_name": "Chilatherina crassispinosa",
+      "accepted_aphia_id": 1525908,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525908",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhombatractus+catherinae&scientificnames%5B%5D=Rhombatractus+crassispinosus&scientificnames%5B%5D=Rhombatractus+goldiei&scientificnames%5B%5D=Rhombatractus+praecox&scientificnames%5B%5D=Rhombatractus+vanheurni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1913",
+      "accepted_authority": "(Weber, 1913)"
+    },
+    {
+      "report": "KEY-1254",
+      "name_in_source": "Rhombatractus praecox",
+      "aphia_id_in_source": 1531429,
+      "accepted_name": "Melanotaenia praecox",
+      "accepted_aphia_id": 1525674,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhombatractus+catherinae&scientificnames%5B%5D=Rhombatractus+crassispinosus&scientificnames%5B%5D=Rhombatractus+goldiei&scientificnames%5B%5D=Rhombatractus+praecox&scientificnames%5B%5D=Rhombatractus+vanheurni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber & de Beaufort, 1922",
+      "accepted_authority": "(Weber & de Beaufort, 1922)"
+    },
+    {
+      "report": "KEY-1254",
+      "name_in_source": "Rhombatractus vanheurni",
+      "aphia_id_in_source": 1531430,
+      "accepted_name": "Melanotaenia vanheurni",
+      "accepted_aphia_id": 1525675,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhombatractus+catherinae&scientificnames%5B%5D=Rhombatractus+crassispinosus&scientificnames%5B%5D=Rhombatractus+goldiei&scientificnames%5B%5D=Rhombatractus+praecox&scientificnames%5B%5D=Rhombatractus+vanheurni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber & de Beaufort, 1922",
+      "accepted_authority": "(Weber & de Beaufort, 1922)"
+    },
+    {
+      "report": "SUP-CRATEROCEPHALUS-NOUHUYSI",
+      "name_in_source": "Craterocephalus nouhuysi",
+      "aphia_id_in_source": 1017844,
+      "accepted_name": "Craterocephalus nouhuysi",
+      "accepted_aphia_id": 1017844,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017844",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+nouhuysi&scientificnames%5B%5D=Glossolepis+incisus&scientificnames%5B%5D=Melanotaenia+multisquamata&scientificnames%5B%5D=Melanotaenia+ogilbyi&scientificnames%5B%5D=Melanotaenia+rubrostriata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Weber, 1910)",
+      "accepted_authority": "(Weber, 1910)"
+    },
+    {
+      "report": "SUP-C58A-GLOSSOLEPIS",
+      "name_in_source": "Glossolepis incisus",
+      "aphia_id_in_source": 1619982,
+      "accepted_name": "Glossolepis incisa",
+      "accepted_aphia_id": 1018277,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018277",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+nouhuysi&scientificnames%5B%5D=Glossolepis+incisus&scientificnames%5B%5D=Melanotaenia+multisquamata&scientificnames%5B%5D=Melanotaenia+ogilbyi&scientificnames%5B%5D=Melanotaenia+rubrostriata&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "Weber, 1907",
+      "accepted_authority": "Weber, 1907"
+    },
+    {
+      "report": "SUP-C58A-GLOSSOLEPIS",
+      "name_in_source": "Melanotaenia multisquamata",
+      "aphia_id_in_source": 1016764,
+      "accepted_name": "Glossolepis multisquamata",
+      "accepted_aphia_id": 1016720,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016720",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+nouhuysi&scientificnames%5B%5D=Glossolepis+incisus&scientificnames%5B%5D=Melanotaenia+multisquamata&scientificnames%5B%5D=Melanotaenia+ogilbyi&scientificnames%5B%5D=Melanotaenia+rubrostriata&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Weber & de Beaufort, 1922",
+      "accepted_authority": "(Weber & de Beaufort, 1922)"
+    },
+    {
+      "report": "SUP-MELANOTAENIA-SUL-NG",
+      "name_in_source": "Melanotaenia ogilbyi",
+      "aphia_id_in_source": 1017822,
+      "accepted_name": "Melanotaenia ogilbyi",
+      "accepted_aphia_id": 1017822,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017822",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+nouhuysi&scientificnames%5B%5D=Glossolepis+incisus&scientificnames%5B%5D=Melanotaenia+multisquamata&scientificnames%5B%5D=Melanotaenia+ogilbyi&scientificnames%5B%5D=Melanotaenia+rubrostriata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1910",
+      "accepted_authority": "Weber, 1910"
+    },
+    {
+      "report": "SUP-MELANOTAENIA-SUL-NG",
+      "name_in_source": "Melanotaenia rubrostriata",
+      "aphia_id_in_source": 1467119,
+      "accepted_name": "Melanotaenia rubrostriata",
+      "accepted_aphia_id": 1467119,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467119",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+nouhuysi&scientificnames%5B%5D=Glossolepis+incisus&scientificnames%5B%5D=Melanotaenia+multisquamata&scientificnames%5B%5D=Melanotaenia+ogilbyi&scientificnames%5B%5D=Melanotaenia+rubrostriata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ramsay & Ogilby, 1886)",
+      "accepted_authority": "(Ramsay & Ogilby, 1886)"
+    },
+    {
+      "report": "SUP-PSEUDOMUGIL-NG",
+      "name_in_source": "Pseudomugil gertrudae",
+      "aphia_id_in_source": 282447,
+      "accepted_name": "Pseudomugil gertrudae",
+      "accepted_aphia_id": 282447,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282447",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1911",
+      "accepted_authority": "Weber, 1911"
+    },
+    {
+      "report": "SUP-PSEUDOMUGIL-NG",
+      "name_in_source": "Pseudomugil inconspicuus",
+      "aphia_id_in_source": 282448,
+      "accepted_name": "Pseudomugil inconspicuus",
+      "accepted_aphia_id": 282448,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Roberts, 1978",
+      "accepted_authority": "Roberts, 1978"
+    },
+    {
+      "report": "SUP-PSEUDOMUGIL-NG",
+      "name_in_source": "Pseudomugil paludicola",
+      "aphia_id_in_source": 1383752,
+      "accepted_name": "Pseudomugil paludicola",
+      "accepted_aphia_id": 1383752,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Allen & Moore, 1981",
+      "accepted_authority": "Allen & Moore, 1981"
+    },
+    {
+      "report": "SUP-PSEUDOMUGIL-NG",
+      "name_in_source": "Pseudomugil tenellus",
+      "aphia_id_in_source": 991300,
+      "accepted_name": "Pseudomugil tenellus",
+      "accepted_aphia_id": 991300,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991300",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Taylor, 1964",
+      "accepted_authority": "Taylor, 1964"
     }
   ],
   "unresolved_name_notes": [
@@ -86056,6 +86653,18 @@
       "name_in_source": "Hemiramphus (Zenarchopterus) novae-guineae",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bleekeriella+leptaspis&scientificnames%5B%5D=Hemiramphus+%28Zenarchopterus%29+Kampeni&scientificnames%5B%5D=Hemiramphus+%28Zenarchopterus%29+novae-guineae&scientificnames%5B%5D=Neoarius+berneyi&scientificnames%5B%5D=Neoarius+graeffei&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1253",
+      "name_in_source": "Rhombatractus goldiei",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhombatractus+catherinae&scientificnames%5B%5D=Rhombatractus+crassispinosus&scientificnames%5B%5D=Rhombatractus+goldiei&scientificnames%5B%5D=Rhombatractus+praecox&scientificnames%5B%5D=Rhombatractus+vanheurni&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-PSEUDOMUGIL-NG",
+      "name_in_source": "Pseudomugil novae-guineae",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
