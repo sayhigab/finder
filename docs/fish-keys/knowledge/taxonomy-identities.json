@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4348 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4363 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -31240,6 +31240,141 @@
       "rank": "species",
       "name": "Tramitichromis intermedius",
       "parent_id": 271129
+    },
+    "219990": {
+      "rank": "species",
+      "name": "Caesio striata",
+      "parent_id": 205824
+    },
+    "297317": {
+      "rank": "genus",
+      "name": "Ostorhinchus",
+      "parent_id": 267079
+    },
+    "319876": {
+      "rank": "species",
+      "name": "Ostorhinchus cyanosoma",
+      "parent_id": 297317
+    },
+    "154389": {
+      "rank": "family",
+      "name": "Poeciliidae",
+      "parent_id": 1912806
+    },
+    "154392": {
+      "rank": "subfamily",
+      "name": "Poeciliinae",
+      "parent_id": 154389
+    },
+    "154394": {
+      "rank": "genus",
+      "name": "Poecilia",
+      "parent_id": 154392
+    },
+    "275348": {
+      "rank": "species",
+      "name": "Poecilia latipinna",
+      "parent_id": 154394
+    },
+    "154400": {
+      "rank": "species",
+      "name": "Poecilia reticulata",
+      "parent_id": 154394
+    },
+    "1916087": {
+      "rank": "order",
+      "name": "Moroniformes",
+      "parent_id": 293496
+    },
+    "125563": {
+      "rank": "family",
+      "name": "Sillaginidae",
+      "parent_id": 1916087
+    },
+    "270892": {
+      "rank": "genus",
+      "name": "Sillaginodes",
+      "parent_id": 125563
+    },
+    "282791": {
+      "rank": "species",
+      "name": "Sillaginodes punctatus",
+      "parent_id": 270892
+    },
+    "126072": {
+      "rank": "genus",
+      "name": "Sillago",
+      "parent_id": 125563
+    },
+    "273931": {
+      "rank": "species",
+      "name": "Sillago analis",
+      "parent_id": 126072
+    },
+    "273939": {
+      "rank": "species",
+      "name": "Sillago ciliata",
+      "parent_id": 126072
+    },
+    "273942": {
+      "rank": "species",
+      "name": "Sillago ingenuua",
+      "parent_id": 126072
+    },
+    "273947": {
+      "rank": "species",
+      "name": "Sillago maculata",
+      "parent_id": 126072
+    },
+    "204790": {
+      "rank": "genus",
+      "name": "Siphamia",
+      "parent_id": 267079
+    },
+    "277708": {
+      "rank": "species",
+      "name": "Siphamia tubifer",
+      "parent_id": 204790
+    },
+    "271258": {
+      "rank": "genus",
+      "name": "Xiphophorus",
+      "parent_id": 154392
+    },
+    "283197": {
+      "rank": "species",
+      "name": "Xiphophorus hellerii",
+      "parent_id": 271258
+    },
+    "269077": {
+      "rank": "genus",
+      "name": "Entosphenus",
+      "parent_id": 714651
+    },
+    "314348": {
+      "rank": "species",
+      "name": "Entosphenus tridentatus",
+      "parent_id": 269077
+    },
+    "279277": {
+      "rank": "species",
+      "name": "Eptatretus deani",
+      "parent_id": 206895
+    },
+    "279298": {
+      "rank": "species",
+      "name": "Eptatretus stoutii",
+      "parent_id": 206895
+    },
+    "1804784": {
+      "rank": "genus",
+      "name": "Occidentis",
+      "parent_id": 714651
+    },
+    "1804785": {
+      "rank": "species",
+      "name": "Occidentis ayresii",
+      "parent_id": 1804784
     }
   },
   "species_mappings": [
@@ -87832,6 +87967,244 @@
       "authority_unacceptreason": null,
       "name_authority": "(Trewavas, 1935)",
       "accepted_authority": "(Trewavas, 1935)"
+    },
+    {
+      "report": "KEY-1318",
+      "name_in_source": "Caesio chrysozona",
+      "aphia_id_in_source": 312092,
+      "accepted_name": "Pterocaesio chrysozona",
+      "accepted_aphia_id": 213662,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/213662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Caesio+chrysozona&scientificnames%5B%5D=Caesio+striatus&scientificnames%5B%5D=Caesio+tile&scientificnames%5B%5D=Ostorhinchus+cyanosoma&scientificnames%5B%5D=Poecilia+latipinna&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-1318",
+      "name_in_source": "Caesio striatus",
+      "aphia_id_in_source": 312104,
+      "accepted_name": "Caesio striata",
+      "accepted_aphia_id": 219990,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219990",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Caesio+chrysozona&scientificnames%5B%5D=Caesio+striatus&scientificnames%5B%5D=Caesio+tile&scientificnames%5B%5D=Ostorhinchus+cyanosoma&scientificnames%5B%5D=Poecilia+latipinna&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "Rüppell, 1830",
+      "accepted_authority": "Rüppell, 1830"
+    },
+    {
+      "report": "KEY-1318",
+      "name_in_source": "Caesio tile",
+      "aphia_id_in_source": 312105,
+      "accepted_name": "Pterocaesio tile",
+      "accepted_aphia_id": 213656,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/213656",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Caesio+chrysozona&scientificnames%5B%5D=Caesio+striatus&scientificnames%5B%5D=Caesio+tile&scientificnames%5B%5D=Ostorhinchus+cyanosoma&scientificnames%5B%5D=Poecilia+latipinna&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-1311",
+      "name_in_source": "Ostorhinchus cyanosoma",
+      "aphia_id_in_source": 319876,
+      "accepted_name": "Ostorhinchus cyanosoma",
+      "accepted_aphia_id": 319876,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/319876",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Caesio+chrysozona&scientificnames%5B%5D=Caesio+striatus&scientificnames%5B%5D=Caesio+tile&scientificnames%5B%5D=Ostorhinchus+cyanosoma&scientificnames%5B%5D=Poecilia+latipinna&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-1310",
+      "name_in_source": "Poecilia latipinna",
+      "aphia_id_in_source": 275348,
+      "accepted_name": "Poecilia latipinna",
+      "accepted_aphia_id": 275348,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275348",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Caesio+chrysozona&scientificnames%5B%5D=Caesio+striatus&scientificnames%5B%5D=Caesio+tile&scientificnames%5B%5D=Ostorhinchus+cyanosoma&scientificnames%5B%5D=Poecilia+latipinna&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lesueur, 1821)",
+      "accepted_authority": "(Lesueur, 1821)"
+    },
+    {
+      "report": "KEY-1310",
+      "name_in_source": "Poecilia reticulata",
+      "aphia_id_in_source": 154400,
+      "accepted_name": "Poecilia reticulata",
+      "accepted_aphia_id": 154400,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154400",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Poecilia+reticulata&scientificnames%5B%5D=Sillaginodes+punctatus&scientificnames%5B%5D=Sillago+analis&scientificnames%5B%5D=Sillago+ciliata&scientificnames%5B%5D=Sillago+ingenuua&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Peters, 1859",
+      "accepted_authority": "Peters, 1859"
+    },
+    {
+      "report": "KEY-1323",
+      "name_in_source": "Sillaginodes punctatus",
+      "aphia_id_in_source": 282791,
+      "accepted_name": "Sillaginodes punctatus",
+      "accepted_aphia_id": 282791,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282791",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Poecilia+reticulata&scientificnames%5B%5D=Sillaginodes+punctatus&scientificnames%5B%5D=Sillago+analis&scientificnames%5B%5D=Sillago+ciliata&scientificnames%5B%5D=Sillago+ingenuua&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-1323",
+      "name_in_source": "Sillago analis",
+      "aphia_id_in_source": 273931,
+      "accepted_name": "Sillago analis",
+      "accepted_aphia_id": 273931,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273931",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Poecilia+reticulata&scientificnames%5B%5D=Sillaginodes+punctatus&scientificnames%5B%5D=Sillago+analis&scientificnames%5B%5D=Sillago+ciliata&scientificnames%5B%5D=Sillago+ingenuua&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1943",
+      "accepted_authority": "Whitley, 1943"
+    },
+    {
+      "report": "KEY-1323",
+      "name_in_source": "Sillago ciliata",
+      "aphia_id_in_source": 273939,
+      "accepted_name": "Sillago ciliata",
+      "accepted_aphia_id": 273939,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273939",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Poecilia+reticulata&scientificnames%5B%5D=Sillaginodes+punctatus&scientificnames%5B%5D=Sillago+analis&scientificnames%5B%5D=Sillago+ciliata&scientificnames%5B%5D=Sillago+ingenuua&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1829",
+      "accepted_authority": "Cuvier, 1829"
+    },
+    {
+      "report": "KEY-1322",
+      "name_in_source": "Sillago ingenuua",
+      "aphia_id_in_source": 273942,
+      "accepted_name": "Sillago ingenuua",
+      "accepted_aphia_id": 273942,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273942",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Poecilia+reticulata&scientificnames%5B%5D=Sillaginodes+punctatus&scientificnames%5B%5D=Sillago+analis&scientificnames%5B%5D=Sillago+ciliata&scientificnames%5B%5D=Sillago+ingenuua&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McKay, 1985",
+      "accepted_authority": "McKay, 1985"
+    },
+    {
+      "report": "KEY-1323",
+      "name_in_source": "Sillago maculata",
+      "aphia_id_in_source": 273947,
+      "accepted_name": "Sillago maculata",
+      "accepted_aphia_id": 273947,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273947",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sillago+maculata&scientificnames%5B%5D=Siphamia+tubifer&scientificnames%5B%5D=Xiphophorus+hellerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Quoy & Gaimard, 1824",
+      "accepted_authority": "Quoy & Gaimard, 1824"
+    },
+    {
+      "report": "KEY-1311",
+      "name_in_source": "Siphamia tubifer",
+      "aphia_id_in_source": 277708,
+      "accepted_name": "Siphamia tubifer",
+      "accepted_aphia_id": 277708,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277708",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sillago+maculata&scientificnames%5B%5D=Siphamia+tubifer&scientificnames%5B%5D=Xiphophorus+hellerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1909",
+      "accepted_authority": "Weber, 1909"
+    },
+    {
+      "report": "KEY-1310",
+      "name_in_source": "Xiphophorus hellerii",
+      "aphia_id_in_source": 283197,
+      "accepted_name": "Xiphophorus hellerii",
+      "accepted_aphia_id": 283197,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283197",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sillago+maculata&scientificnames%5B%5D=Siphamia+tubifer&scientificnames%5B%5D=Xiphophorus+hellerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Heckel, 1848",
+      "accepted_authority": "Heckel, 1848"
+    },
+    {
+      "report": "SUP-PETROMYZONTIDAE-KAMIKAWA2017",
+      "name_in_source": "Entosphenus tridentatus",
+      "aphia_id_in_source": 314348,
+      "accepted_name": "Entosphenus tridentatus",
+      "accepted_aphia_id": 314348,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/314348",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entosphenus+tridentatus&scientificnames%5B%5D=Eptatretus+deani&scientificnames%5B%5D=Eptatretus+stoutii&scientificnames%5B%5D=Occidentis+ayresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1836)",
+      "accepted_authority": "(Richardson, 1836)"
+    },
+    {
+      "report": "SUP-MYXINIDAE-KAMIKAWA2017",
+      "name_in_source": "Eptatretus deani",
+      "aphia_id_in_source": 279277,
+      "accepted_name": "Eptatretus deani",
+      "accepted_aphia_id": 279277,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279277",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entosphenus+tridentatus&scientificnames%5B%5D=Eptatretus+deani&scientificnames%5B%5D=Eptatretus+stoutii&scientificnames%5B%5D=Occidentis+ayresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Evermann & Goldsborough, 1907)",
+      "accepted_authority": "(Evermann & Goldsborough, 1907)"
+    },
+    {
+      "report": "SUP-MYXINIDAE-KAMIKAWA2017",
+      "name_in_source": "Eptatretus stoutii",
+      "aphia_id_in_source": 279298,
+      "accepted_name": "Eptatretus stoutii",
+      "accepted_aphia_id": 279298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entosphenus+tridentatus&scientificnames%5B%5D=Eptatretus+deani&scientificnames%5B%5D=Eptatretus+stoutii&scientificnames%5B%5D=Occidentis+ayresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lockington, 1878)",
+      "accepted_authority": "(Lockington, 1878)"
+    },
+    {
+      "report": "SUP-PETROMYZONTIDAE-KAMIKAWA2017",
+      "name_in_source": "Occidentis ayresii",
+      "aphia_id_in_source": 1804785,
+      "accepted_name": "Occidentis ayresii",
+      "accepted_aphia_id": 1804785,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1804785",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entosphenus+tridentatus&scientificnames%5B%5D=Eptatretus+deani&scientificnames%5B%5D=Eptatretus+stoutii&scientificnames%5B%5D=Occidentis+ayresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1870)",
+      "accepted_authority": "(Günther, 1870)"
     }
   ],
   "unresolved_name_notes": [
