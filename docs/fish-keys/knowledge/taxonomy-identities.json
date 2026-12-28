@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4115 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4139 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -29490,6 +29490,196 @@
       "rank": "species",
       "name": "Tor tambroides",
       "parent_id": 271109
+    },
+    "267142": {
+      "rank": "subfamily",
+      "name": "Centromochlinae",
+      "parent_id": 154618
+    },
+    "1859601": {
+      "rank": "tribe",
+      "name": "Tatiini",
+      "parent_id": 267142
+    },
+    "271046": {
+      "rank": "genus",
+      "name": "Tatia",
+      "parent_id": 1859601
+    },
+    "1527408": {
+      "rank": "species",
+      "name": "Tatia concolor",
+      "parent_id": 271046
+    },
+    "1859600": {
+      "rank": "tribe",
+      "name": "Centromochlini",
+      "parent_id": 267142
+    },
+    "268678": {
+      "rank": "genus",
+      "name": "Centromochlus",
+      "parent_id": 1859600
+    },
+    "1012877": {
+      "rank": "species",
+      "name": "Centromochlus existimatus",
+      "parent_id": 268678
+    },
+    "1020615": {
+      "rank": "species",
+      "name": "Centromochlus heckelii",
+      "parent_id": 268678
+    },
+    "1610727": {
+      "rank": "genus",
+      "name": "Balroglanis",
+      "parent_id": 1859601
+    },
+    "1624968": {
+      "rank": "species",
+      "name": "Balroglanis macracanthus",
+      "parent_id": 1610727
+    },
+    "1605214": {
+      "rank": "genus",
+      "name": "Duringlanis",
+      "parent_id": 1859600
+    },
+    "1605380": {
+      "rank": "species",
+      "name": "Duringlanis perugiae",
+      "parent_id": 1605214
+    },
+    "1527409": {
+      "rank": "species",
+      "name": "Tatia punctata",
+      "parent_id": 271046
+    },
+    "1012915": {
+      "rank": "species",
+      "name": "Centromochlus reticulatus",
+      "parent_id": 268678
+    },
+    "1605381": {
+      "rank": "species",
+      "name": "Duringlanis romani",
+      "parent_id": 1605214
+    },
+    "1624695": {
+      "rank": "species",
+      "name": "Balroglanis schultzi",
+      "parent_id": 1610727
+    },
+    "273835": {
+      "rank": "species",
+      "name": "Epinephelus analogus",
+      "parent_id": 126068
+    },
+    "273858": {
+      "rank": "species",
+      "name": "Epinephelus labriformis",
+      "parent_id": 126068
+    },
+    "826612": {
+      "rank": "subfamily",
+      "name": "Heterocharacinae",
+      "parent_id": 151963
+    },
+    "269390": {
+      "rank": "genus",
+      "name": "Heterocharax",
+      "parent_id": 826612
+    },
+    "1017509": {
+      "rank": "species",
+      "name": "Heterocharax macrolepis",
+      "parent_id": 269390
+    },
+    "269436": {
+      "rank": "genus",
+      "name": "Hyalobagrus",
+      "parent_id": 154645
+    },
+    "1018637": {
+      "rank": "species",
+      "name": "Hyalobagrus ornatus",
+      "parent_id": 269436
+    },
+    "270259": {
+      "rank": "genus",
+      "name": "Parasinilabeo",
+      "parent_id": 826617
+    },
+    "1012661": {
+      "rank": "species",
+      "name": "Parasinilabeo assimilis",
+      "parent_id": 270259
+    },
+    "1010125": {
+      "rank": "species",
+      "name": "Parasinilabeo longicorpus",
+      "parent_id": 270259
+    },
+    "1846023": {
+      "rank": "tribe",
+      "name": "Ancistrini",
+      "parent_id": 267153
+    },
+    "270597": {
+      "rank": "genus",
+      "name": "Pseudolithoxus",
+      "parent_id": 1846023
+    },
+    "1010240": {
+      "rank": "species",
+      "name": "Pseudolithoxus anthrax",
+      "parent_id": 270597
+    },
+    "1010241": {
+      "rank": "species",
+      "name": "Pseudolithoxus dumus",
+      "parent_id": 270597
+    },
+    "1511008": {
+      "rank": "species",
+      "name": "Pseudolithoxus nicoi",
+      "parent_id": 270597
+    },
+    "1010243": {
+      "rank": "species",
+      "name": "Pseudolithoxus tigris",
+      "parent_id": 270597
+    },
+    "268277": {
+      "rank": "genus",
+      "name": "Amblyceps",
+      "parent_id": 154649
+    },
+    "1010109": {
+      "rank": "species",
+      "name": "Amblyceps foratum",
+      "parent_id": 268277
+    },
+    "1016942": {
+      "rank": "species",
+      "name": "Amblyceps murraystuarti",
+      "parent_id": 268277
+    },
+    "1010107": {
+      "rank": "species",
+      "name": "Amblyceps platycephalus",
+      "parent_id": 268277
+    },
+    "1384182": {
+      "rank": "species",
+      "name": "Amblyceps serratum",
+      "parent_id": 268277
+    },
+    "1010108": {
+      "rank": "species",
+      "name": "Amblyceps variegatum",
+      "parent_id": 268277
     }
   },
   "species_mappings": [
@@ -82498,6 +82688,356 @@
       "authority_unacceptreason": null,
       "name_authority": "(Bleeker, 1854)",
       "accepted_authority": "(Bleeker, 1854)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus concolor",
+      "aphia_id_in_source": 1012913,
+      "accepted_name": "Tatia concolor",
+      "accepted_aphia_id": 1527408,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1527408",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+concolor&scientificnames%5B%5D=Centromochlus+existimatus&scientificnames%5B%5D=Centromochlus+heckelii&scientificnames%5B%5D=Centromochlus+macracanthus&scientificnames%5B%5D=Centromochlus+perugiae&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mees, 1974)",
+      "accepted_authority": "Mees, 1974"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus existimatus",
+      "aphia_id_in_source": 1012877,
+      "accepted_name": "Centromochlus existimatus",
+      "accepted_aphia_id": 1012877,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012877",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+concolor&scientificnames%5B%5D=Centromochlus+existimatus&scientificnames%5B%5D=Centromochlus+heckelii&scientificnames%5B%5D=Centromochlus+macracanthus&scientificnames%5B%5D=Centromochlus+perugiae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees, 1974",
+      "accepted_authority": "Mees, 1974"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus heckelii",
+      "aphia_id_in_source": 1020615,
+      "accepted_name": "Centromochlus heckelii",
+      "accepted_aphia_id": 1020615,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020615",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+concolor&scientificnames%5B%5D=Centromochlus+existimatus&scientificnames%5B%5D=Centromochlus+heckelii&scientificnames%5B%5D=Centromochlus+macracanthus&scientificnames%5B%5D=Centromochlus+perugiae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(De Filippi, 1853)",
+      "accepted_authority": "(De Filippi, 1853)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus macracanthus",
+      "aphia_id_in_source": 1010122,
+      "accepted_name": "Balroglanis macracanthus",
+      "accepted_aphia_id": 1624968,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1624968",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+concolor&scientificnames%5B%5D=Centromochlus+existimatus&scientificnames%5B%5D=Centromochlus+heckelii&scientificnames%5B%5D=Centromochlus+macracanthus&scientificnames%5B%5D=Centromochlus+perugiae&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Soares-Porto, 2000",
+      "accepted_authority": "(Soares-Porto, 2000)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus perugiae",
+      "aphia_id_in_source": 1019926,
+      "accepted_name": "Duringlanis perugiae",
+      "accepted_aphia_id": 1605380,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605380",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+concolor&scientificnames%5B%5D=Centromochlus+existimatus&scientificnames%5B%5D=Centromochlus+heckelii&scientificnames%5B%5D=Centromochlus+macracanthus&scientificnames%5B%5D=Centromochlus+perugiae&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1882",
+      "accepted_authority": "(Steindachner, 1882)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus punctatus",
+      "aphia_id_in_source": 1012914,
+      "accepted_name": "Tatia punctata",
+      "accepted_aphia_id": 1527409,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1527409",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+punctatus&scientificnames%5B%5D=Centromochlus+reticulatus&scientificnames%5B%5D=Centromochlus+romani&scientificnames%5B%5D=Centromochlus+schultzi&scientificnames%5B%5D=Epinephelus+analogus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mees, 1974)",
+      "accepted_authority": "Mees, 1974"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus reticulatus",
+      "aphia_id_in_source": 1012915,
+      "accepted_name": "Centromochlus reticulatus",
+      "accepted_aphia_id": 1012915,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012915",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+punctatus&scientificnames%5B%5D=Centromochlus+reticulatus&scientificnames%5B%5D=Centromochlus+romani&scientificnames%5B%5D=Centromochlus+schultzi&scientificnames%5B%5D=Epinephelus+analogus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mees, 1974)",
+      "accepted_authority": "(Mees, 1974)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus romani",
+      "aphia_id_in_source": 1011796,
+      "accepted_name": "Duringlanis romani",
+      "accepted_aphia_id": 1605381,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605381",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+punctatus&scientificnames%5B%5D=Centromochlus+reticulatus&scientificnames%5B%5D=Centromochlus+romani&scientificnames%5B%5D=Centromochlus+schultzi&scientificnames%5B%5D=Epinephelus+analogus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mees, 1988)",
+      "accepted_authority": "(Mees, 1988)"
+    },
+    {
+      "report": "KEY-1143",
+      "name_in_source": "Centromochlus schultzi",
+      "aphia_id_in_source": 1013657,
+      "accepted_name": "Balroglanis schultzi",
+      "accepted_aphia_id": 1624695,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1624695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+punctatus&scientificnames%5B%5D=Centromochlus+reticulatus&scientificnames%5B%5D=Centromochlus+romani&scientificnames%5B%5D=Centromochlus+schultzi&scientificnames%5B%5D=Epinephelus+analogus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Rössel, 1962",
+      "accepted_authority": "(Rössel, 1962)"
+    },
+    {
+      "report": "KEY-1148",
+      "name_in_source": "Epinephelus analogus",
+      "aphia_id_in_source": 273835,
+      "accepted_name": "Epinephelus analogus",
+      "accepted_aphia_id": 273835,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273835",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centromochlus+punctatus&scientificnames%5B%5D=Centromochlus+reticulatus&scientificnames%5B%5D=Centromochlus+romani&scientificnames%5B%5D=Centromochlus+schultzi&scientificnames%5B%5D=Epinephelus+analogus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gill, 1863",
+      "accepted_authority": "Gill, 1863"
+    },
+    {
+      "report": "KEY-1148",
+      "name_in_source": "Epinephelus labriformis",
+      "aphia_id_in_source": 273858,
+      "accepted_name": "Epinephelus labriformis",
+      "accepted_aphia_id": 273858,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+labriformis&scientificnames%5B%5D=Heterocharax+macrolepis&scientificnames%5B%5D=Hyalobagrus+ornatus&scientificnames%5B%5D=Parasinilabeo+assimilis&scientificnames%5B%5D=Parasinilabeo+longicorpus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jenyns, 1840)",
+      "accepted_authority": "(Jenyns, 1840)"
+    },
+    {
+      "report": "KEY-1144",
+      "name_in_source": "Heterocharax macrolepis",
+      "aphia_id_in_source": 1017509,
+      "accepted_name": "Heterocharax macrolepis",
+      "accepted_aphia_id": 1017509,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017509",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+labriformis&scientificnames%5B%5D=Heterocharax+macrolepis&scientificnames%5B%5D=Hyalobagrus+ornatus&scientificnames%5B%5D=Parasinilabeo+assimilis&scientificnames%5B%5D=Parasinilabeo+longicorpus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann, 1912",
+      "accepted_authority": "Eigenmann, 1912"
+    },
+    {
+      "report": "KEY-1150",
+      "name_in_source": "Hyalobagrus ornatus",
+      "aphia_id_in_source": 1018637,
+      "accepted_name": "Hyalobagrus ornatus",
+      "accepted_aphia_id": 1018637,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+labriformis&scientificnames%5B%5D=Heterocharax+macrolepis&scientificnames%5B%5D=Hyalobagrus+ornatus&scientificnames%5B%5D=Parasinilabeo+assimilis&scientificnames%5B%5D=Parasinilabeo+longicorpus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Duncker, 1904)",
+      "accepted_authority": "(Duncker, 1904)"
+    },
+    {
+      "report": "KEY-1142",
+      "name_in_source": "Parasinilabeo assimilis",
+      "aphia_id_in_source": 1012661,
+      "accepted_name": "Parasinilabeo assimilis",
+      "accepted_aphia_id": 1012661,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+labriformis&scientificnames%5B%5D=Heterocharax+macrolepis&scientificnames%5B%5D=Hyalobagrus+ornatus&scientificnames%5B%5D=Parasinilabeo+assimilis&scientificnames%5B%5D=Parasinilabeo+longicorpus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Wu & Yao, 1977",
+      "accepted_authority": "Wu & Yao, 1977"
+    },
+    {
+      "report": "KEY-1142",
+      "name_in_source": "Parasinilabeo longicorpus",
+      "aphia_id_in_source": 1010125,
+      "accepted_name": "Parasinilabeo longicorpus",
+      "accepted_aphia_id": 1010125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+labriformis&scientificnames%5B%5D=Heterocharax+macrolepis&scientificnames%5B%5D=Hyalobagrus+ornatus&scientificnames%5B%5D=Parasinilabeo+assimilis&scientificnames%5B%5D=Parasinilabeo+longicorpus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Zhang, 2000",
+      "accepted_authority": "Zhang, 2000"
+    },
+    {
+      "report": "KEY-1150",
+      "name_in_source": "Pseudobagrus ornatus",
+      "aphia_id_in_source": 1471216,
+      "accepted_name": "Hyalobagrus ornatus",
+      "accepted_aphia_id": 1018637,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+ornatus&scientificnames%5B%5D=Pseudolithoxus+anthrax&scientificnames%5B%5D=Pseudolithoxus+dumus&scientificnames%5B%5D=Pseudolithoxus+nicoi&scientificnames%5B%5D=Pseudolithoxus+tigris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Duncker, 1904",
+      "accepted_authority": "(Duncker, 1904)"
+    },
+    {
+      "report": "KEY-1141",
+      "name_in_source": "Pseudolithoxus anthrax",
+      "aphia_id_in_source": 1010240,
+      "accepted_name": "Pseudolithoxus anthrax",
+      "accepted_aphia_id": 1010240,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010240",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+ornatus&scientificnames%5B%5D=Pseudolithoxus+anthrax&scientificnames%5B%5D=Pseudolithoxus+dumus&scientificnames%5B%5D=Pseudolithoxus+nicoi&scientificnames%5B%5D=Pseudolithoxus+tigris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Armbruster & Provenzano, 2000)",
+      "accepted_authority": "(Armbruster & Provenzano, 2000)"
+    },
+    {
+      "report": "KEY-1141",
+      "name_in_source": "Pseudolithoxus dumus",
+      "aphia_id_in_source": 1010241,
+      "accepted_name": "Pseudolithoxus dumus",
+      "accepted_aphia_id": 1010241,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010241",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+ornatus&scientificnames%5B%5D=Pseudolithoxus+anthrax&scientificnames%5B%5D=Pseudolithoxus+dumus&scientificnames%5B%5D=Pseudolithoxus+nicoi&scientificnames%5B%5D=Pseudolithoxus+tigris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Armbruster & Provenzano, 2000)",
+      "accepted_authority": "(Armbruster & Provenzano, 2000)"
+    },
+    {
+      "report": "KEY-1141",
+      "name_in_source": "Pseudolithoxus nicoi",
+      "aphia_id_in_source": 1511008,
+      "accepted_name": "Pseudolithoxus nicoi",
+      "accepted_aphia_id": 1511008,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1511008",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+ornatus&scientificnames%5B%5D=Pseudolithoxus+anthrax&scientificnames%5B%5D=Pseudolithoxus+dumus&scientificnames%5B%5D=Pseudolithoxus+nicoi&scientificnames%5B%5D=Pseudolithoxus+tigris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Armbruster & Provenzano, 2000)",
+      "accepted_authority": "(Armbruster & Provenzano, 2000)"
+    },
+    {
+      "report": "KEY-1141",
+      "name_in_source": "Pseudolithoxus tigris",
+      "aphia_id_in_source": 1010243,
+      "accepted_name": "Pseudolithoxus tigris",
+      "accepted_aphia_id": 1010243,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010243",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudobagrus+ornatus&scientificnames%5B%5D=Pseudolithoxus+anthrax&scientificnames%5B%5D=Pseudolithoxus+dumus&scientificnames%5B%5D=Pseudolithoxus+nicoi&scientificnames%5B%5D=Pseudolithoxus+tigris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Armbruster & Provenzano, 2000)",
+      "accepted_authority": "(Armbruster & Provenzano, 2000)"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps foratum",
+      "aphia_id_in_source": 1010109,
+      "accepted_name": "Amblyceps foratum",
+      "accepted_aphia_id": 1010109,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Kottelat, 2000",
+      "accepted_authority": "Ng & Kottelat, 2000"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps murraystuarti",
+      "aphia_id_in_source": 1016942,
+      "accepted_name": "Amblyceps murraystuarti",
+      "accepted_aphia_id": 1016942,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016942",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chaudhuri, 1919",
+      "accepted_authority": "Chaudhuri, 1919"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps platycephalus",
+      "aphia_id_in_source": 1010107,
+      "accepted_name": "Amblyceps platycephalus",
+      "accepted_aphia_id": 1010107,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010107",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Kottelat, 2000",
+      "accepted_authority": "Ng & Kottelat, 2000"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps serratum",
+      "aphia_id_in_source": 1384182,
+      "accepted_name": "Amblyceps serratum",
+      "accepted_aphia_id": 1384182,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+serratum&scientificnames%5B%5D=Amblyceps+variegatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Kottelat, 2000",
+      "accepted_authority": "Ng & Kottelat, 2000"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps variegatum",
+      "aphia_id_in_source": 1010108,
+      "accepted_name": "Amblyceps variegatum",
+      "accepted_aphia_id": 1010108,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+serratum&scientificnames%5B%5D=Amblyceps+variegatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Kottelat, 2000",
+      "accepted_authority": "Ng & Kottelat, 2000"
     }
   ],
   "unresolved_name_notes": [
@@ -82633,6 +83173,18 @@
       "name_in_source": "Diplesion fasciatus",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps mucronatum",
+      "reason": "2 exact records with accepted IDs",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-AMBLYCEPS-OPEN-1919-2016",
+      "name_in_source": "Amblyceps murray-stuarti",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
