@@ -1,0 +1,2 @@
+# Suplemento independente: Tor tambroides sensu Desrita et al. 2019
+DOI 10.29244/jppt.v2i2.26323, CC BY4, resumo da editora, amostra nominal rios Bahorok e Berkail, bacia Wampu, Sumatra, 2017. Nove características merísticas históricas false, sem transferir a espécie moderna ou ao Lancangjiang; chave KEY1129 truncada e não completa. N por caráter não confirmado, PDF integral não obtido. Conserva fórmulas dos raios na convenção original; não converte em espinhos verdadeiros ou combina margens de intervalos.
