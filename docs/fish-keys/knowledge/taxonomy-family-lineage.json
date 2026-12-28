@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "retrieved_on": "2026-12-27",
+  "retrieved_on": "2026-12-28",
   "authority": "Eschmeyer's Catalog of Fishes Classification",
   "source": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "scope": "Selected family-to-order relationships for Finder reviewed groups; factual mapping of ranks only. No copy of the catalog. Genus relationships from key literature and separately cited individual authority mappings. Individual accepted IDs for selected species are in taxonomy-identities.json; the lists are not exhaustive.",
@@ -2230,6 +2230,7 @@
       "suborder": "Loricarioidei",
       "genus_candidates": [
         "Acanthicus",
+        "Acestridium",
         "Hemipsilichthys",
         "Hypostomus",
         "Isbrueckerichthys",
@@ -2578,7 +2579,9 @@
       "family": "Percidae",
       "order": "Perciformes",
       "suborder": "Percoidei",
-      "genus_candidates": [],
+      "genus_candidates": [
+        "Etheostoma"
+      ],
       "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
       "status": "family_order_verified"
     },
@@ -3010,6 +3013,7 @@
       "suborder": "Cyprinoidei",
       "genus_candidates": [
         "Leuciscus",
+        "Pelasgus",
         "Phoxinus",
         "Pseudaspius"
       ],
@@ -3024,6 +3028,7 @@
         "Barilius",
         "Danio",
         "Devario",
+        "Opsaridium",
         "Rasbora"
       ],
       "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
@@ -3042,6 +3047,7 @@
         "Plesiomyzon",
         "Protomyzon",
         "Pseudogastromyzon",
+        "Sewellia",
         "Vanmanenia",
         "Yaoshania"
       ],
@@ -3580,6 +3586,64 @@
         "Acestrorhynchus"
       ],
       "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification; independent WoRMS, no transfer of traits. Gêneros confirmados diretamente https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Acestrorhynchidae.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Callichthyidae",
+      "order": "Siluriformes",
+      "genus_candidates": [
+        "Callichthys",
+        "Dianema",
+        "Hoplosternum",
+        "Lepthoplosternum",
+        "Megalechis"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Fluviphylacidae",
+      "order": "Cyprinodontiformes",
+      "genus_candidates": [
+        "Fluviphylax"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Spintherobolidae",
+      "order": "Characiformes",
+      "genus_candidates": [
+        "Spintherobolus"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Cynodontidae",
+      "order": "Characiformes",
+      "genus_candidates": [
+        "Hydrolycus"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Iguanodectidae",
+      "order": "Characiformes",
+      "genus_candidates": [
+        "Bryconops"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Auchenipteridae",
+      "order": "Siluriformes",
+      "genus_candidates": [
+        "Pseudepapterus"
+      ],
+      "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification/; independent WoRMS. Gêneros confirmados individualmente; não inferir caracteres.",
       "status": "family_order_verified"
     }
   ]

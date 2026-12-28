@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4076 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4115 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -29195,6 +29195,301 @@
       "rank": "species",
       "name": "Acestrorhynchus heterolepis",
       "parent_id": 268207
+    },
+    "268205": {
+      "rank": "genus",
+      "name": "Acestridium",
+      "parent_id": 267155
+    },
+    "1017674": {
+      "rank": "species",
+      "name": "Acestridium discus",
+      "parent_id": 268205
+    },
+    "1605298": {
+      "rank": "species",
+      "name": "Oreochromis alcalicus",
+      "parent_id": 206826
+    },
+    "1592358": {
+      "rank": "species",
+      "name": "Oreochromis grahami",
+      "parent_id": 206826
+    },
+    "1533297": {
+      "rank": "species",
+      "name": "Oreochromis latilabris",
+      "parent_id": 206826
+    },
+    "1533296": {
+      "rank": "species",
+      "name": "Oreochromis ndalalani",
+      "parent_id": 206826
+    },
+    "270109": {
+      "rank": "genus",
+      "name": "Opsaridium",
+      "parent_id": 1918013
+    },
+    "1019254": {
+      "rank": "species",
+      "name": "Opsaridium microcephalum",
+      "parent_id": 270109
+    },
+    "1018989": {
+      "rank": "species",
+      "name": "Opsaridium microlepis",
+      "parent_id": 270109
+    },
+    "1018845": {
+      "rank": "species",
+      "name": "Opsaridium ubangiense",
+      "parent_id": 270109
+    },
+    "1017458": {
+      "rank": "species",
+      "name": "Opsaridium zambezense",
+      "parent_id": 270109
+    },
+    "826575": {
+      "rank": "family",
+      "name": "Iguanodectidae",
+      "parent_id": 1902573
+    },
+    "268613": {
+      "rank": "genus",
+      "name": "Bryconops",
+      "parent_id": 826575
+    },
+    "1343301": {
+      "rank": "species",
+      "name": "Bryconops affinis",
+      "parent_id": 268613
+    },
+    "1021297": {
+      "rank": "species",
+      "name": "Bryconops alburnoides",
+      "parent_id": 268613
+    },
+    "1420695": {
+      "rank": "species",
+      "name": "Bryconops caudomaculatus",
+      "parent_id": 268613
+    },
+    "1010293": {
+      "rank": "species",
+      "name": "Bryconops colanegra",
+      "parent_id": 268613
+    },
+    "1010292": {
+      "rank": "species",
+      "name": "Bryconops colaroja",
+      "parent_id": 268613
+    },
+    "1010566": {
+      "rank": "species",
+      "name": "Bryconops disruptus",
+      "parent_id": 268613
+    },
+    "1525003": {
+      "rank": "species",
+      "name": "Bryconops giacopinii",
+      "parent_id": 268613
+    },
+    "1010695": {
+      "rank": "species",
+      "name": "Bryconops humeralis",
+      "parent_id": 268613
+    },
+    "1008066": {
+      "rank": "species",
+      "name": "Bryconops inpai",
+      "parent_id": 268613
+    },
+    "874256": {
+      "rank": "species",
+      "name": "Bryconops melanurus",
+      "parent_id": 268613
+    },
+    "1010694": {
+      "rank": "species",
+      "name": "Bryconops vibex",
+      "parent_id": 268613
+    },
+    "151300": {
+      "rank": "family",
+      "name": "Percidae",
+      "parent_id": 151751
+    },
+    "826595": {
+      "rank": "subfamily",
+      "name": "Etheostomatinae",
+      "parent_id": 151300
+    },
+    "269116": {
+      "rank": "genus",
+      "name": "Etheostoma",
+      "parent_id": 826595
+    },
+    "1019680": {
+      "rank": "species",
+      "name": "Etheostoma australe",
+      "parent_id": 269116
+    },
+    "1419863": {
+      "rank": "species",
+      "name": "Etheostoma grahami",
+      "parent_id": 269116
+    },
+    "1419879": {
+      "rank": "species",
+      "name": "Etheostoma pottsii",
+      "parent_id": 269116
+    },
+    "1517536": {
+      "rank": "family",
+      "name": "Fluviphylacidae",
+      "parent_id": 1912806
+    },
+    "269161": {
+      "rank": "genus",
+      "name": "Fluviphylax",
+      "parent_id": 1517536
+    },
+    "1010730": {
+      "rank": "species",
+      "name": "Fluviphylax simplex",
+      "parent_id": 269161
+    },
+    "1010729": {
+      "rank": "species",
+      "name": "Fluviphylax zonatus",
+      "parent_id": 269161
+    },
+    "151962": {
+      "rank": "family",
+      "name": "Cynodontidae",
+      "parent_id": 1902573
+    },
+    "151999": {
+      "rank": "subfamily",
+      "name": "Cynodontinae",
+      "parent_id": 151962
+    },
+    "269440": {
+      "rank": "genus",
+      "name": "Hydrolycus",
+      "parent_id": 151999
+    },
+    "1418385": {
+      "rank": "species",
+      "name": "Hydrolycus armatus",
+      "parent_id": 269440
+    },
+    "1020901": {
+      "rank": "species",
+      "name": "Hydrolycus scomberoides",
+      "parent_id": 269440
+    },
+    "154618": {
+      "rank": "family",
+      "name": "Auchenipteridae",
+      "parent_id": 1909292
+    },
+    "267143": {
+      "rank": "subfamily",
+      "name": "Auchenipterinae",
+      "parent_id": 154618
+    },
+    "1859659": {
+      "rank": "tribe",
+      "name": "Auchenipterini",
+      "parent_id": 267143
+    },
+    "270566": {
+      "rank": "genus",
+      "name": "Pseudepapterus",
+      "parent_id": 1859659
+    },
+    "1017194": {
+      "rank": "species",
+      "name": "Pseudepapterus hasemani",
+      "parent_id": 270566
+    },
+    "826685": {
+      "rank": "genus",
+      "name": "Sewellia",
+      "parent_id": 154177
+    },
+    "1021995": {
+      "rank": "species",
+      "name": "Sewellia lineolata",
+      "parent_id": 826685
+    },
+    "1902574": {
+      "rank": "family",
+      "name": "Spintherobolidae",
+      "parent_id": 1902573
+    },
+    "270948": {
+      "rank": "genus",
+      "name": "Spintherobolus",
+      "parent_id": 1902574
+    },
+    "1010343": {
+      "rank": "species",
+      "name": "Spintherobolus ankoseion",
+      "parent_id": 270948
+    },
+    "1016312": {
+      "rank": "species",
+      "name": "Spintherobolus broccae",
+      "parent_id": 270948
+    },
+    "1384112": {
+      "rank": "species",
+      "name": "Spintherobolus leptoura",
+      "parent_id": 270948
+    },
+    "1009494": {
+      "rank": "species",
+      "name": "Spintherobolus papilliferus",
+      "parent_id": 270948
+    },
+    "826751": {
+      "rank": "genus",
+      "name": "Pelasgus",
+      "parent_id": 714645
+    },
+    "1009547": {
+      "rank": "species",
+      "name": "Pelasgus laconicus",
+      "parent_id": 826751
+    },
+    "1026700": {
+      "rank": "species",
+      "name": "Pelasgus marathonicus",
+      "parent_id": 826751
+    },
+    "1525659": {
+      "rank": "species",
+      "name": "Pelasgus prespensis",
+      "parent_id": 826751
+    },
+    "1022104": {
+      "rank": "species",
+      "name": "Pelasgus stymphalicus",
+      "parent_id": 826751
+    },
+    "1525265": {
+      "rank": "species",
+      "name": "Pelasgus thesproticus",
+      "parent_id": 826751
+    },
+    "1021640": {
+      "rank": "species",
+      "name": "Tor tambroides",
+      "parent_id": 271109
     }
   },
   "species_mappings": [
@@ -81587,6 +81882,622 @@
       "authority_unacceptreason": "synonym",
       "name_authority": "Cope, 1878",
       "accepted_authority": "(Cope, 1878)"
+    },
+    {
+      "report": "KEY-1136",
+      "name_in_source": "Acestridium discus",
+      "aphia_id_in_source": 1017674,
+      "accepted_name": "Acestridium discus",
+      "accepted_aphia_id": 1017674,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acestridium+discus&scientificnames%5B%5D=Alcolapia+alcalica&scientificnames%5B%5D=Alcolapia+grahami&scientificnames%5B%5D=Alcolapia+latilabris&scientificnames%5B%5D=Alcolapia+ndalalani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Haseman, 1911",
+      "accepted_authority": "Haseman, 1911"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Alcolapia alcalica",
+      "aphia_id_in_source": 1018556,
+      "accepted_name": "Oreochromis alcalicus",
+      "accepted_aphia_id": 1605298,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acestridium+discus&scientificnames%5B%5D=Alcolapia+alcalica&scientificnames%5B%5D=Alcolapia+grahami&scientificnames%5B%5D=Alcolapia+latilabris&scientificnames%5B%5D=Alcolapia+ndalalani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hilgendorf, 1905)",
+      "accepted_authority": "(Hilgendorf, 1905)"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Alcolapia grahami",
+      "aphia_id_in_source": 1017653,
+      "accepted_name": "Oreochromis grahami",
+      "accepted_aphia_id": 1592358,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1592358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acestridium+discus&scientificnames%5B%5D=Alcolapia+alcalica&scientificnames%5B%5D=Alcolapia+grahami&scientificnames%5B%5D=Alcolapia+latilabris&scientificnames%5B%5D=Alcolapia+ndalalani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1912)",
+      "accepted_authority": "(Boulenger, 1912)"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Alcolapia latilabris",
+      "aphia_id_in_source": 1010369,
+      "accepted_name": "Oreochromis latilabris",
+      "accepted_aphia_id": 1533297,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1533297",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acestridium+discus&scientificnames%5B%5D=Alcolapia+alcalica&scientificnames%5B%5D=Alcolapia+grahami&scientificnames%5B%5D=Alcolapia+latilabris&scientificnames%5B%5D=Alcolapia+ndalalani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Seegers & Tichy, 1999)",
+      "accepted_authority": "Seegers & Tichy, 1999"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Alcolapia ndalalani",
+      "aphia_id_in_source": 1010370,
+      "accepted_name": "Oreochromis ndalalani",
+      "accepted_aphia_id": 1533296,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1533296",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acestridium+discus&scientificnames%5B%5D=Alcolapia+alcalica&scientificnames%5B%5D=Alcolapia+grahami&scientificnames%5B%5D=Alcolapia+latilabris&scientificnames%5B%5D=Alcolapia+ndalalani&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Seegers & Tichy, 1999)",
+      "accepted_authority": "Seegers & Tichy, 1999"
+    },
+    {
+      "report": "KEY-1127",
+      "name_in_source": "Barilius microcephalus",
+      "aphia_id_in_source": 1535601,
+      "accepted_name": "Opsaridium microcephalum",
+      "accepted_aphia_id": 1019254,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019254",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplesion+potsii&scientificnames%5B%5D=Barilius+microcephalus&scientificnames%5B%5D=Barilius+microlepis&scientificnames%5B%5D=Barilius+ubangensis&scientificnames%5B%5D=Barilius+zambesensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1127",
+      "name_in_source": "Barilius microlepis",
+      "aphia_id_in_source": 1535598,
+      "accepted_name": "Opsaridium microlepis",
+      "accepted_aphia_id": 1018989,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018989",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplesion+potsii&scientificnames%5B%5D=Barilius+microcephalus&scientificnames%5B%5D=Barilius+microlepis&scientificnames%5B%5D=Barilius+ubangensis&scientificnames%5B%5D=Barilius+zambesensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1127",
+      "name_in_source": "Barilius ubangensis",
+      "aphia_id_in_source": 1620717,
+      "accepted_name": "Opsaridium ubangiense",
+      "accepted_aphia_id": 1018845,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018845",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplesion+potsii&scientificnames%5B%5D=Barilius+microcephalus&scientificnames%5B%5D=Barilius+microlepis&scientificnames%5B%5D=Barilius+ubangensis&scientificnames%5B%5D=Barilius+zambesensis&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1901",
+      "accepted_authority": "(Pellegrin, 1901)"
+    },
+    {
+      "report": "KEY-1127",
+      "name_in_source": "Barilius zambesensis",
+      "aphia_id_in_source": 1620720,
+      "accepted_name": "Opsaridium zambezense",
+      "accepted_aphia_id": 1017458,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017458",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplesion+potsii&scientificnames%5B%5D=Barilius+microcephalus&scientificnames%5B%5D=Barilius+microlepis&scientificnames%5B%5D=Barilius+ubangensis&scientificnames%5B%5D=Barilius+zambesensis&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1852)",
+      "accepted_authority": "(Peters, 1852)"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops affinis",
+      "aphia_id_in_source": 1343301,
+      "accepted_name": "Bryconops affinis",
+      "accepted_aphia_id": 1343301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1343301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+affinis&scientificnames%5B%5D=Bryconops+alburnoides&scientificnames%5B%5D=Bryconops+caudomaculatus&scientificnames%5B%5D=Bryconops+colanegra&scientificnames%5B%5D=Bryconops+colaroja&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops alburnoides",
+      "aphia_id_in_source": 1021297,
+      "accepted_name": "Bryconops alburnoides",
+      "accepted_aphia_id": 1021297,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021297",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+affinis&scientificnames%5B%5D=Bryconops+alburnoides&scientificnames%5B%5D=Bryconops+caudomaculatus&scientificnames%5B%5D=Bryconops+colanegra&scientificnames%5B%5D=Bryconops+colaroja&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kner, 1858",
+      "accepted_authority": "Kner, 1858"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops caudomaculatus",
+      "aphia_id_in_source": 1420695,
+      "accepted_name": "Bryconops caudomaculatus",
+      "accepted_aphia_id": 1420695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1420695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+affinis&scientificnames%5B%5D=Bryconops+alburnoides&scientificnames%5B%5D=Bryconops+caudomaculatus&scientificnames%5B%5D=Bryconops+colanegra&scientificnames%5B%5D=Bryconops+colaroja&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops colanegra",
+      "aphia_id_in_source": 1010293,
+      "accepted_name": "Bryconops colanegra",
+      "accepted_aphia_id": 1010293,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010293",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+affinis&scientificnames%5B%5D=Bryconops+alburnoides&scientificnames%5B%5D=Bryconops+caudomaculatus&scientificnames%5B%5D=Bryconops+colanegra&scientificnames%5B%5D=Bryconops+colaroja&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernoff & Machado-Allison, 1999",
+      "accepted_authority": "Chernoff & Machado-Allison, 1999"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops colaroja",
+      "aphia_id_in_source": 1010292,
+      "accepted_name": "Bryconops colaroja",
+      "accepted_aphia_id": 1010292,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010292",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+affinis&scientificnames%5B%5D=Bryconops+alburnoides&scientificnames%5B%5D=Bryconops+caudomaculatus&scientificnames%5B%5D=Bryconops+colanegra&scientificnames%5B%5D=Bryconops+colaroja&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernoff & Machado-Allison, 1999",
+      "accepted_authority": "Chernoff & Machado-Allison, 1999"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops disruptus",
+      "aphia_id_in_source": 1010566,
+      "accepted_name": "Bryconops disruptus",
+      "accepted_aphia_id": 1010566,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010566",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+disruptus&scientificnames%5B%5D=Bryconops+giacopinii&scientificnames%5B%5D=Bryconops+humeralis&scientificnames%5B%5D=Bryconops+inpai&scientificnames%5B%5D=Bryconops+melanurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Machado-Allison & Chernoff, 1997",
+      "accepted_authority": "Machado-Allison & Chernoff, 1997"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops giacopinii",
+      "aphia_id_in_source": 1525003,
+      "accepted_name": "Bryconops giacopinii",
+      "accepted_aphia_id": 1525003,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525003",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+disruptus&scientificnames%5B%5D=Bryconops+giacopinii&scientificnames%5B%5D=Bryconops+humeralis&scientificnames%5B%5D=Bryconops+inpai&scientificnames%5B%5D=Bryconops+melanurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fernández-Yépez, 1950)",
+      "accepted_authority": "(Fernández-Yépez, 1950)"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops humeralis",
+      "aphia_id_in_source": 1010695,
+      "accepted_name": "Bryconops humeralis",
+      "accepted_aphia_id": 1010695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+disruptus&scientificnames%5B%5D=Bryconops+giacopinii&scientificnames%5B%5D=Bryconops+humeralis&scientificnames%5B%5D=Bryconops+inpai&scientificnames%5B%5D=Bryconops+melanurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Machado-Allison, Chernoff & Buckup, 1996",
+      "accepted_authority": "Machado-Allison, Chernoff & Buckup, 1996"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops inpai",
+      "aphia_id_in_source": 1008066,
+      "accepted_name": "Bryconops inpai",
+      "accepted_aphia_id": 1008066,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008066",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+disruptus&scientificnames%5B%5D=Bryconops+giacopinii&scientificnames%5B%5D=Bryconops+humeralis&scientificnames%5B%5D=Bryconops+inpai&scientificnames%5B%5D=Bryconops+melanurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Knöppel, Junk & Géry, 1968",
+      "accepted_authority": "Knöppel, Junk & Géry, 1968"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops melanurus",
+      "aphia_id_in_source": 874256,
+      "accepted_name": "Bryconops melanurus",
+      "accepted_aphia_id": 874256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/874256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+disruptus&scientificnames%5B%5D=Bryconops+giacopinii&scientificnames%5B%5D=Bryconops+humeralis&scientificnames%5B%5D=Bryconops+inpai&scientificnames%5B%5D=Bryconops+melanurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1794)",
+      "accepted_authority": "(Bloch, 1794)"
+    },
+    {
+      "report": "KEY-1137",
+      "name_in_source": "Bryconops vibex",
+      "aphia_id_in_source": 1010694,
+      "accepted_name": "Bryconops vibex",
+      "accepted_aphia_id": 1010694,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010694",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Machado-Allison, Chernoff & Buckup, 1996",
+      "accepted_authority": "Machado-Allison, Chernoff & Buckup, 1996"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Etheostoma australe",
+      "aphia_id_in_source": 1019680,
+      "accepted_name": "Etheostoma australe",
+      "accepted_aphia_id": 1019680,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019680",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan, 1889",
+      "accepted_authority": "Jordan, 1889"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Etheostoma grahami",
+      "aphia_id_in_source": 1419863,
+      "accepted_name": "Etheostoma grahami",
+      "accepted_aphia_id": 1419863,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1419863",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Girard, 1859)",
+      "accepted_authority": "(Girard, 1859)"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Etheostoma pottsii",
+      "aphia_id_in_source": 1419879,
+      "accepted_name": "Etheostoma pottsii",
+      "accepted_aphia_id": 1419879,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1419879",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Girard, 1859)",
+      "accepted_authority": "(Girard, 1859)"
+    },
+    {
+      "report": "KEY-1128",
+      "name_in_source": "Fluviphylax simplex",
+      "aphia_id_in_source": 1010730,
+      "accepted_name": "Fluviphylax simplex",
+      "accepted_aphia_id": 1010730,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010730",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fluviphylax+simplex&scientificnames%5B%5D=Fluviphylax+zonatus&scientificnames%5B%5D=Hydrolycus+armatus&scientificnames%5B%5D=Hydrolycus+scomberoides&scientificnames%5B%5D=Oligocephalus+grahami&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Costa, 1996",
+      "accepted_authority": "Costa, 1996"
+    },
+    {
+      "report": "KEY-1128",
+      "name_in_source": "Fluviphylax zonatus",
+      "aphia_id_in_source": 1010729,
+      "accepted_name": "Fluviphylax zonatus",
+      "accepted_aphia_id": 1010729,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010729",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fluviphylax+simplex&scientificnames%5B%5D=Fluviphylax+zonatus&scientificnames%5B%5D=Hydrolycus+armatus&scientificnames%5B%5D=Hydrolycus+scomberoides&scientificnames%5B%5D=Oligocephalus+grahami&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Costa, 1996",
+      "accepted_authority": "Costa, 1996"
+    },
+    {
+      "report": "KEY-1135",
+      "name_in_source": "Hydrolycus armatus",
+      "aphia_id_in_source": 1418385,
+      "accepted_name": "Hydrolycus armatus",
+      "accepted_aphia_id": 1418385,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1418385",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fluviphylax+simplex&scientificnames%5B%5D=Fluviphylax+zonatus&scientificnames%5B%5D=Hydrolycus+armatus&scientificnames%5B%5D=Hydrolycus+scomberoides&scientificnames%5B%5D=Oligocephalus+grahami&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jardine, 1841)",
+      "accepted_authority": "(Jardine, 1841)"
+    },
+    {
+      "report": "KEY-1135",
+      "name_in_source": "Hydrolycus scomberoides",
+      "aphia_id_in_source": 1020901,
+      "accepted_name": "Hydrolycus scomberoides",
+      "accepted_aphia_id": 1020901,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020901",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fluviphylax+simplex&scientificnames%5B%5D=Fluviphylax+zonatus&scientificnames%5B%5D=Hydrolycus+armatus&scientificnames%5B%5D=Hydrolycus+scomberoides&scientificnames%5B%5D=Oligocephalus+grahami&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1819)",
+      "accepted_authority": "(Cuvier, 1819)"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Oligocephalus grahami",
+      "aphia_id_in_source": 1419864,
+      "accepted_name": "Etheostoma grahami",
+      "accepted_aphia_id": 1419863,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1419863",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fluviphylax+simplex&scientificnames%5B%5D=Fluviphylax+zonatus&scientificnames%5B%5D=Hydrolycus+armatus&scientificnames%5B%5D=Hydrolycus+scomberoides&scientificnames%5B%5D=Oligocephalus+grahami&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Girard, 1859",
+      "accepted_authority": "(Girard, 1859)"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Oreochromis alcalicus",
+      "aphia_id_in_source": 1605298,
+      "accepted_name": "Oreochromis alcalicus",
+      "accepted_aphia_id": 1605298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oreochromis+alcalicus&scientificnames%5B%5D=Oreochromis+grahami&scientificnames%5B%5D=Oreochromis+latilabris&scientificnames%5B%5D=Oreochromis+ndalalani&scientificnames%5B%5D=Pseudepapterus+hasemani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hilgendorf, 1905)",
+      "accepted_authority": "(Hilgendorf, 1905)"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Oreochromis grahami",
+      "aphia_id_in_source": 1592358,
+      "accepted_name": "Oreochromis grahami",
+      "accepted_aphia_id": 1592358,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1592358",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oreochromis+alcalicus&scientificnames%5B%5D=Oreochromis+grahami&scientificnames%5B%5D=Oreochromis+latilabris&scientificnames%5B%5D=Oreochromis+ndalalani&scientificnames%5B%5D=Pseudepapterus+hasemani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1912)",
+      "accepted_authority": "(Boulenger, 1912)"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Oreochromis latilabris",
+      "aphia_id_in_source": 1533297,
+      "accepted_name": "Oreochromis latilabris",
+      "accepted_aphia_id": 1533297,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1533297",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oreochromis+alcalicus&scientificnames%5B%5D=Oreochromis+grahami&scientificnames%5B%5D=Oreochromis+latilabris&scientificnames%5B%5D=Oreochromis+ndalalani&scientificnames%5B%5D=Pseudepapterus+hasemani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Seegers & Tichy, 1999",
+      "accepted_authority": "Seegers & Tichy, 1999"
+    },
+    {
+      "report": "KEY-1134",
+      "name_in_source": "Oreochromis ndalalani",
+      "aphia_id_in_source": 1533296,
+      "accepted_name": "Oreochromis ndalalani",
+      "accepted_aphia_id": 1533296,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1533296",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oreochromis+alcalicus&scientificnames%5B%5D=Oreochromis+grahami&scientificnames%5B%5D=Oreochromis+latilabris&scientificnames%5B%5D=Oreochromis+ndalalani&scientificnames%5B%5D=Pseudepapterus+hasemani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Seegers & Tichy, 1999",
+      "accepted_authority": "Seegers & Tichy, 1999"
+    },
+    {
+      "report": "KEY-1138",
+      "name_in_source": "Pseudepapterus hasemani",
+      "aphia_id_in_source": 1017194,
+      "accepted_name": "Pseudepapterus hasemani",
+      "accepted_aphia_id": 1017194,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017194",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oreochromis+alcalicus&scientificnames%5B%5D=Oreochromis+grahami&scientificnames%5B%5D=Oreochromis+latilabris&scientificnames%5B%5D=Oreochromis+ndalalani&scientificnames%5B%5D=Pseudepapterus+hasemani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1915)",
+      "accepted_authority": "(Steindachner, 1915)"
+    },
+    {
+      "report": "KEY-1140",
+      "name_in_source": "Sewellia lineolata",
+      "aphia_id_in_source": 1021995,
+      "accepted_name": "Sewellia lineolata",
+      "accepted_aphia_id": 1021995,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021995",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sewellia+lineolata&scientificnames%5B%5D=Spintherobolus+ankoseion&scientificnames%5B%5D=Spintherobolus+broccae&scientificnames%5B%5D=Spintherobolus+leptoura&scientificnames%5B%5D=Spintherobolus+papilliferus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1846)",
+      "accepted_authority": "(Valenciennes, 1846)"
+    },
+    {
+      "report": "KEY-1132",
+      "name_in_source": "Spintherobolus ankoseion",
+      "aphia_id_in_source": 1010343,
+      "accepted_name": "Spintherobolus ankoseion",
+      "accepted_aphia_id": 1010343,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010343",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sewellia+lineolata&scientificnames%5B%5D=Spintherobolus+ankoseion&scientificnames%5B%5D=Spintherobolus+broccae&scientificnames%5B%5D=Spintherobolus+leptoura&scientificnames%5B%5D=Spintherobolus+papilliferus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weitzman & Malabarba, 1999",
+      "accepted_authority": "Weitzman & Malabarba, 1999"
+    },
+    {
+      "report": "KEY-1132",
+      "name_in_source": "Spintherobolus broccae",
+      "aphia_id_in_source": 1016312,
+      "accepted_name": "Spintherobolus broccae",
+      "accepted_aphia_id": 1016312,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016312",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sewellia+lineolata&scientificnames%5B%5D=Spintherobolus+ankoseion&scientificnames%5B%5D=Spintherobolus+broccae&scientificnames%5B%5D=Spintherobolus+leptoura&scientificnames%5B%5D=Spintherobolus+papilliferus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Myers, 1925",
+      "accepted_authority": "Myers, 1925"
+    },
+    {
+      "report": "KEY-1132",
+      "name_in_source": "Spintherobolus leptoura",
+      "aphia_id_in_source": 1384112,
+      "accepted_name": "Spintherobolus leptoura",
+      "accepted_aphia_id": 1384112,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384112",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sewellia+lineolata&scientificnames%5B%5D=Spintherobolus+ankoseion&scientificnames%5B%5D=Spintherobolus+broccae&scientificnames%5B%5D=Spintherobolus+leptoura&scientificnames%5B%5D=Spintherobolus+papilliferus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weitzman & Malabarba, 1999",
+      "accepted_authority": "Weitzman & Malabarba, 1999"
+    },
+    {
+      "report": "KEY-1132",
+      "name_in_source": "Spintherobolus papilliferus",
+      "aphia_id_in_source": 1009494,
+      "accepted_name": "Spintherobolus papilliferus",
+      "accepted_aphia_id": 1009494,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009494",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sewellia+lineolata&scientificnames%5B%5D=Spintherobolus+ankoseion&scientificnames%5B%5D=Spintherobolus+broccae&scientificnames%5B%5D=Spintherobolus+leptoura&scientificnames%5B%5D=Spintherobolus+papilliferus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann, 1911",
+      "accepted_authority": "Eigenmann, 1911"
+    },
+    {
+      "report": "SUP-PELASGUS-TSOUPAS-2022-COI",
+      "name_in_source": "Pelasgus laconicus",
+      "aphia_id_in_source": 1009547,
+      "accepted_name": "Pelasgus laconicus",
+      "accepted_aphia_id": 1009547,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009547",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelasgus+laconicus&scientificnames%5B%5D=Pelasgus+marathonicus&scientificnames%5B%5D=Pelasgus+prespensis&scientificnames%5B%5D=Pelasgus+stymphalicus&scientificnames%5B%5D=Pelasgus+thesproticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kottelat & Barbieri, 2004)",
+      "accepted_authority": "(Kottelat & Barbieri, 2004)"
+    },
+    {
+      "report": "SUP-PELASGUS-TSOUPAS-2022-COI",
+      "name_in_source": "Pelasgus marathonicus",
+      "aphia_id_in_source": 1026700,
+      "accepted_name": "Pelasgus marathonicus",
+      "accepted_aphia_id": 1026700,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026700",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelasgus+laconicus&scientificnames%5B%5D=Pelasgus+marathonicus&scientificnames%5B%5D=Pelasgus+prespensis&scientificnames%5B%5D=Pelasgus+stymphalicus&scientificnames%5B%5D=Pelasgus+thesproticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Vinciguerra, 1921)",
+      "accepted_authority": "(Vinciguerra, 1921)"
+    },
+    {
+      "report": "SUP-PELASGUS-TSOUPAS-2022-COI",
+      "name_in_source": "Pelasgus prespensis",
+      "aphia_id_in_source": 1525659,
+      "accepted_name": "Pelasgus prespensis",
+      "accepted_aphia_id": 1525659,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525659",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelasgus+laconicus&scientificnames%5B%5D=Pelasgus+marathonicus&scientificnames%5B%5D=Pelasgus+prespensis&scientificnames%5B%5D=Pelasgus+stymphalicus&scientificnames%5B%5D=Pelasgus+thesproticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Karaman, 1924)",
+      "accepted_authority": "(Karaman, 1924)"
+    },
+    {
+      "report": "SUP-PELASGUS-TSOUPAS-2022-COI",
+      "name_in_source": "Pelasgus stymphalicus",
+      "aphia_id_in_source": 1022104,
+      "accepted_name": "Pelasgus stymphalicus",
+      "accepted_aphia_id": 1022104,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022104",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelasgus+laconicus&scientificnames%5B%5D=Pelasgus+marathonicus&scientificnames%5B%5D=Pelasgus+prespensis&scientificnames%5B%5D=Pelasgus+stymphalicus&scientificnames%5B%5D=Pelasgus+thesproticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1844)",
+      "accepted_authority": "(Valenciennes, 1844)"
+    },
+    {
+      "report": "SUP-PELASGUS-TSOUPAS-2022-COI",
+      "name_in_source": "Pelasgus thesproticus",
+      "aphia_id_in_source": 1525265,
+      "accepted_name": "Pelasgus thesproticus",
+      "accepted_aphia_id": 1525265,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525265",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelasgus+laconicus&scientificnames%5B%5D=Pelasgus+marathonicus&scientificnames%5B%5D=Pelasgus+prespensis&scientificnames%5B%5D=Pelasgus+stymphalicus&scientificnames%5B%5D=Pelasgus+thesproticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Stephanidis, 1939)",
+      "accepted_authority": "(Stephanidis, 1939)"
+    },
+    {
+      "report": "SUP-TOR-DESRITA-2019",
+      "name_in_source": "Tor tambroides",
+      "aphia_id_in_source": 1021640,
+      "accepted_name": "Tor tambroides",
+      "accepted_aphia_id": 1021640,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021640",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tor+tambroides&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1854)",
+      "accepted_authority": "(Bleeker, 1854)"
     }
   ],
   "unresolved_name_notes": [
@@ -81710,6 +82621,18 @@
       "name_in_source": "Solea (Achiropsis) nattereri",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parotocinclus+spilurus&scientificnames%5B%5D=Solea+%28Achiropsis%29+nattereri&scientificnames%5B%5D=Xiphorhamphus+heterolepis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Aplesion potsii",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplesion+potsii&scientificnames%5B%5D=Barilius+microcephalus&scientificnames%5B%5D=Barilius+microlepis&scientificnames%5B%5D=Barilius+ubangensis&scientificnames%5B%5D=Barilius+zambesensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1131",
+      "name_in_source": "Diplesion fasciatus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bryconops+vibex&scientificnames%5B%5D=Diplesion+fasciatus&scientificnames%5B%5D=Etheostoma+australe&scientificnames%5B%5D=Etheostoma+grahami&scientificnames%5B%5D=Etheostoma+pottsii&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
