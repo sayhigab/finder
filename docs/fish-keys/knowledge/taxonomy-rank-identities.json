@@ -5021,6 +5021,26 @@
       "rank": "genus",
       "name": "Kribia",
       "parent_id": 1517507
+    },
+    "268372": {
+      "rank": "genus",
+      "name": "Archocentrus",
+      "parent_id": 267086
+    },
+    "826734": {
+      "rank": "genus",
+      "name": "Cryptoheros",
+      "parent_id": 267086
+    },
+    "826752": {
+      "rank": "genus",
+      "name": "Amatitlania",
+      "parent_id": 267086
+    },
+    "826753": {
+      "rank": "genus",
+      "name": "Rocio",
+      "parent_id": 267086
     }
   },
   "rank_mappings": [
@@ -7375,6 +7395,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Amatitlania",
+      "reports": [
+        "KEY-1516"
+      ],
+      "source_aphia_id": 826752,
+      "source_authority": "Schmitter-Soto, 2007",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 826752,
+      "accepted_name": "Amatitlania",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amatitlania?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826752",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Ambassis",
       "reports": [
         "KEY-1261"
@@ -7628,6 +7664,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Archiaphyosemion?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826690",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Archocentrus",
+      "reports": [
+        "KEY-1516"
+      ],
+      "source_aphia_id": 268372,
+      "source_authority": "Gill, 1877",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268372,
+      "accepted_name": "Archocentrus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Archocentrus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268372",
       "inference_eligible": false
     },
     {
@@ -9490,6 +9542,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Boleophthalmus&scientificnames%5B%5D=Callogobius&scientificnames%5B%5D=Cheilio&scientificnames%5B%5D=Cirrhilabrus&scientificnames%5B%5D=Coris&scientificnames%5B%5D=Cristatogobius&scientificnames%5B%5D=Cryptocentrus&scientificnames%5B%5D=Eugnathogobius&scientificnames%5B%5D=Eviota&scientificnames%5B%5D=Glossogobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205630",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Cryptoheros",
+      "reports": [
+        "KEY-1516"
+      ],
+      "source_aphia_id": 826734,
+      "source_authority": "Allgayer, 2001",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 826734,
+      "accepted_name": "Cryptoheros",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cryptoheros?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826734",
       "inference_eligible": false
     },
     {
@@ -15195,6 +15263,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Rocio",
+      "reports": [
+        "KEY-1516"
+      ],
+      "source_aphia_id": 826753,
+      "source_authority": "Schmitter-Soto, 2007",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 826753,
+      "accepted_name": "Rocio",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rocio?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826753",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Rotuma",
       "reports": [
         "KEY-363"
@@ -15921,7 +16005,8 @@
       "source_rank": "genus",
       "name_in_source": "Synaptura",
       "reports": [
-        "KEY-1298"
+        "KEY-1298",
+        "KEY-1510"
       ],
       "source_aphia_id": 126133,
       "source_authority": "Cantor, 1849",
@@ -17240,6 +17325,51 @@
       ],
       "reason": "0 nominal exact rank matches",
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liza?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Cryptoheros (Cryptoheros)",
+      "reports": [
+        "KEY-1521"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cryptoheros%20%28Cryptoheros%29?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Cryptoheros (Bussingius)",
+      "reports": [
+        "KEY-1521"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cryptoheros%20%28Bussingius%29?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Hypsophrys",
+      "reports": [
+        "KEY-1516"
+      ],
+      "reason": "3 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypsophrys?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Solea",
+      "reports": [
+        "KEY-1510"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Solea?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Pegusa",
+      "reports": [
+        "KEY-1510"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pegusa?like=false&marine_only=false"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4562 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4596 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32930,6 +32930,261 @@
       "rank": "species",
       "name": "Sarotherodon galilaeus",
       "parent_id": 270804
+    },
+    "826752": {
+      "rank": "genus",
+      "name": "Amatitlania",
+      "parent_id": 267086
+    },
+    "1008681": {
+      "rank": "species",
+      "name": "Amatitlania coatepeque",
+      "parent_id": 826752
+    },
+    "1008682": {
+      "rank": "species",
+      "name": "Amatitlania kanna",
+      "parent_id": 826752
+    },
+    "991202": {
+      "rank": "species",
+      "name": "Amatitlania nigrofasciata",
+      "parent_id": 826752
+    },
+    "1008683": {
+      "rank": "species",
+      "name": "Amatitlania siquia",
+      "parent_id": 826752
+    },
+    "268372": {
+      "rank": "genus",
+      "name": "Archocentrus",
+      "parent_id": 267086
+    },
+    "1020252": {
+      "rank": "species",
+      "name": "Archocentrus centrarchus",
+      "parent_id": 268372
+    },
+    "267085": {
+      "rank": "subfamily",
+      "name": "Cichlasomatinae",
+      "parent_id": 151383
+    },
+    "269383": {
+      "rank": "genus",
+      "name": "Herotilapia",
+      "parent_id": 267085
+    },
+    "1020830": {
+      "rank": "species",
+      "name": "Herotilapia multispinosa",
+      "parent_id": 269383
+    },
+    "826753": {
+      "rank": "genus",
+      "name": "Rocio",
+      "parent_id": 267086
+    },
+    "1018832": {
+      "rank": "species",
+      "name": "Rocio spinosissima",
+      "parent_id": 826753
+    },
+    "1525446": {
+      "rank": "species",
+      "name": "Amatitlania altoflava",
+      "parent_id": 826752
+    },
+    "826734": {
+      "rank": "genus",
+      "name": "Cryptoheros",
+      "parent_id": 267086
+    },
+    "1008680": {
+      "rank": "species",
+      "name": "Cryptoheros chetumalensis",
+      "parent_id": 826734
+    },
+    "1015710": {
+      "rank": "species",
+      "name": "Cryptoheros cutteri",
+      "parent_id": 826734
+    },
+    "1525735": {
+      "rank": "species",
+      "name": "Amatitlania myrnae",
+      "parent_id": 826752
+    },
+    "1010970": {
+      "rank": "species",
+      "name": "Amatitlania nanolutea",
+      "parent_id": 826752
+    },
+    "1012920": {
+      "rank": "species",
+      "name": "Amatitlania sajica",
+      "parent_id": 826752
+    },
+    "1018186": {
+      "rank": "species",
+      "name": "Amatitlania septemfasciata",
+      "parent_id": 826752
+    },
+    "1021148": {
+      "rank": "species",
+      "name": "Cryptoheros spilurus",
+      "parent_id": 826734
+    },
+    "269469": {
+      "rank": "genus",
+      "name": "Hypsophrys",
+      "parent_id": 267086
+    },
+    "1017567": {
+      "rank": "species",
+      "name": "Hypsophrys nematopus",
+      "parent_id": 269469
+    },
+    "1017636": {
+      "rank": "species",
+      "name": "Hypsophrys nicaraguensis",
+      "parent_id": 269469
+    },
+    "125825": {
+      "rank": "genus",
+      "name": "Lampanyctus",
+      "parent_id": 254361
+    },
+    "126610": {
+      "rank": "species",
+      "name": "Lampanyctus alatus",
+      "parent_id": 125825
+    },
+    "1849356": {
+      "rank": "suborder",
+      "name": "Mastacembeloidei",
+      "parent_id": 154218
+    },
+    "267040": {
+      "rank": "family",
+      "name": "Mastacembelidae",
+      "parent_id": 1849356
+    },
+    "269801": {
+      "rank": "genus",
+      "name": "Mastacembelus",
+      "parent_id": 267040
+    },
+    "1018548": {
+      "rank": "species",
+      "name": "Mastacembelus congicus",
+      "parent_id": 269801
+    },
+    "1018360": {
+      "rank": "species",
+      "name": "Mastacembelus cryptacanthus",
+      "parent_id": 269801
+    },
+    "1015108": {
+      "rank": "species",
+      "name": "Mastacembelus liberiensis",
+      "parent_id": 269801
+    },
+    "1019121": {
+      "rank": "species",
+      "name": "Mastacembelus nigromarginatus",
+      "parent_id": 269801
+    },
+    "1846221": {
+      "rank": "family",
+      "name": "Dichichthyidae",
+      "parent_id": 10210
+    },
+    "296506": {
+      "rank": "genus",
+      "name": "Dichichthys",
+      "parent_id": 1846221
+    },
+    "1846222": {
+      "rank": "species",
+      "name": "Dichichthys albimarginatus",
+      "parent_id": 296506
+    },
+    "398256": {
+      "rank": "species",
+      "name": "Parmaturus albipenis",
+      "parent_id": 270301
+    },
+    "1846223": {
+      "rank": "species",
+      "name": "Dichichthys bigus",
+      "parent_id": 296506
+    },
+    "398258": {
+      "rank": "species",
+      "name": "Parmaturus lanatus",
+      "parent_id": 270301
+    },
+    "1008684": {
+      "rank": "species",
+      "name": "Rocio gemmata",
+      "parent_id": 826753
+    },
+    "1008685": {
+      "rank": "species",
+      "name": "Rocio ocotal",
+      "parent_id": 826753
+    },
+    "956728": {
+      "rank": "species",
+      "name": "Rocio octofasciata",
+      "parent_id": 826753
+    },
+    "154803": {
+      "rank": "genus",
+      "name": "Tetraodon",
+      "parent_id": 125612
+    },
+    "154805": {
+      "rank": "species",
+      "name": "Tetraodon lineatus",
+      "parent_id": 154803
+    },
+    "275368": {
+      "rank": "species",
+      "name": "Tetraodon pustulatus",
+      "parent_id": 154803
+    },
+    "1605233": {
+      "rank": "genus",
+      "name": "Panamius",
+      "parent_id": 267086
+    },
+    "1605398": {
+      "rank": "species",
+      "name": "Panamius panamensis",
+      "parent_id": 1605233
+    },
+    "267093": {
+      "rank": "subfamily",
+      "name": "Amblyopinae",
+      "parent_id": 1517506
+    },
+    "206724": {
+      "rank": "genus",
+      "name": "Trypauchen",
+      "parent_id": 267093
+    },
+    "390124": {
+      "rank": "species",
+      "name": "Trypauchen pelaeos",
+      "parent_id": 206724
+    },
+    "219593": {
+      "rank": "species",
+      "name": "Trypauchen vagina",
+      "parent_id": 206724
     }
   },
   "species_mappings": [
@@ -92868,6 +93123,482 @@
       "authority_unacceptreason": null,
       "name_authority": "(Linnaeus, 1758)",
       "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1519",
+      "name_in_source": "Amatitlania coatepeque",
+      "aphia_id_in_source": 1008681,
+      "accepted_name": "Amatitlania coatepeque",
+      "accepted_aphia_id": 1008681,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008681",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amatitlania+coatepeque&scientificnames%5B%5D=Amatitlania+kanna&scientificnames%5B%5D=Amatitlania+nigrofasciata&scientificnames%5B%5D=Amatitlania+siquia&scientificnames%5B%5D=Archocentrus+centrarchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schmitter-Soto, 2007",
+      "accepted_authority": "Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1519",
+      "name_in_source": "Amatitlania kanna",
+      "aphia_id_in_source": 1008682,
+      "accepted_name": "Amatitlania kanna",
+      "accepted_aphia_id": 1008682,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008682",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amatitlania+coatepeque&scientificnames%5B%5D=Amatitlania+kanna&scientificnames%5B%5D=Amatitlania+nigrofasciata&scientificnames%5B%5D=Amatitlania+siquia&scientificnames%5B%5D=Archocentrus+centrarchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schmitter-Soto, 2007",
+      "accepted_authority": "Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1519",
+      "name_in_source": "Amatitlania nigrofasciata",
+      "aphia_id_in_source": 991202,
+      "accepted_name": "Amatitlania nigrofasciata",
+      "accepted_aphia_id": 991202,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991202",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amatitlania+coatepeque&scientificnames%5B%5D=Amatitlania+kanna&scientificnames%5B%5D=Amatitlania+nigrofasciata&scientificnames%5B%5D=Amatitlania+siquia&scientificnames%5B%5D=Archocentrus+centrarchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-1519",
+      "name_in_source": "Amatitlania siquia",
+      "aphia_id_in_source": 1008683,
+      "accepted_name": "Amatitlania siquia",
+      "accepted_aphia_id": 1008683,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008683",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amatitlania+coatepeque&scientificnames%5B%5D=Amatitlania+kanna&scientificnames%5B%5D=Amatitlania+nigrofasciata&scientificnames%5B%5D=Amatitlania+siquia&scientificnames%5B%5D=Archocentrus+centrarchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schmitter-Soto, 2007",
+      "accepted_authority": "Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1520",
+      "name_in_source": "Archocentrus centrarchus",
+      "aphia_id_in_source": 1020252,
+      "accepted_name": "Archocentrus centrarchus",
+      "accepted_aphia_id": 1020252,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020252",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amatitlania+coatepeque&scientificnames%5B%5D=Amatitlania+kanna&scientificnames%5B%5D=Amatitlania+nigrofasciata&scientificnames%5B%5D=Amatitlania+siquia&scientificnames%5B%5D=Archocentrus+centrarchus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Gill, 1877)",
+      "accepted_authority": "(Gill, 1877)"
+    },
+    {
+      "report": "KEY-1520",
+      "name_in_source": "Archocentrus multispinosus",
+      "aphia_id_in_source": 1535355,
+      "accepted_name": "Herotilapia multispinosa",
+      "accepted_aphia_id": 1020830,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020830",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archocentrus+multispinosus&scientificnames%5B%5D=Archocentrus+spinosissimus&scientificnames%5B%5D=Cryptoheros+altoflavus&scientificnames%5B%5D=Cryptoheros+chetumalensis&scientificnames%5B%5D=Cryptoheros+cutteri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-1520",
+      "name_in_source": "Archocentrus spinosissimus",
+      "aphia_id_in_source": 1624600,
+      "accepted_name": "Rocio spinosissima",
+      "accepted_aphia_id": 1018832,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archocentrus+multispinosus&scientificnames%5B%5D=Archocentrus+spinosissimus&scientificnames%5B%5D=Cryptoheros+altoflavus&scientificnames%5B%5D=Cryptoheros+chetumalensis&scientificnames%5B%5D=Cryptoheros+cutteri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Vaillant & Pellegrin, 1902)",
+      "accepted_authority": "(Vaillant & Pellegrin, 1902)"
+    },
+    {
+      "report": "KEY-1522",
+      "name_in_source": "Cryptoheros altoflavus",
+      "aphia_id_in_source": 1010009,
+      "accepted_name": "Amatitlania altoflava",
+      "accepted_aphia_id": 1525446,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archocentrus+multispinosus&scientificnames%5B%5D=Archocentrus+spinosissimus&scientificnames%5B%5D=Cryptoheros+altoflavus&scientificnames%5B%5D=Cryptoheros+chetumalensis&scientificnames%5B%5D=Cryptoheros+cutteri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Allgayer, 2001",
+      "accepted_authority": "(Allgayer, 2001)"
+    },
+    {
+      "report": "KEY-1523",
+      "name_in_source": "Cryptoheros chetumalensis",
+      "aphia_id_in_source": 1008680,
+      "accepted_name": "Cryptoheros chetumalensis",
+      "accepted_aphia_id": 1008680,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008680",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archocentrus+multispinosus&scientificnames%5B%5D=Archocentrus+spinosissimus&scientificnames%5B%5D=Cryptoheros+altoflavus&scientificnames%5B%5D=Cryptoheros+chetumalensis&scientificnames%5B%5D=Cryptoheros+cutteri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schmitter-Soto, 2007",
+      "accepted_authority": "Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1523",
+      "name_in_source": "Cryptoheros cutteri",
+      "aphia_id_in_source": 1015710,
+      "accepted_name": "Cryptoheros cutteri",
+      "accepted_aphia_id": 1015710,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015710",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archocentrus+multispinosus&scientificnames%5B%5D=Archocentrus+spinosissimus&scientificnames%5B%5D=Cryptoheros+altoflavus&scientificnames%5B%5D=Cryptoheros+chetumalensis&scientificnames%5B%5D=Cryptoheros+cutteri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fowler, 1932)",
+      "accepted_authority": "(Fowler, 1932)"
+    },
+    {
+      "report": "KEY-1522",
+      "name_in_source": "Cryptoheros myrnae",
+      "aphia_id_in_source": 1592802,
+      "accepted_name": "Amatitlania myrnae",
+      "accepted_aphia_id": 1525735,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525735",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+myrnae&scientificnames%5B%5D=Cryptoheros+nanoluteus&scientificnames%5B%5D=Cryptoheros+sajica&scientificnames%5B%5D=Cryptoheros+septemfasciatus&scientificnames%5B%5D=Cryptoheros+spilurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Loiselle, 1997)",
+      "accepted_authority": "(Loiselle, 1997)"
+    },
+    {
+      "report": "KEY-1522",
+      "name_in_source": "Cryptoheros nanoluteus",
+      "aphia_id_in_source": 1592827,
+      "accepted_name": "Amatitlania nanolutea",
+      "accepted_aphia_id": 1010970,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010970",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+myrnae&scientificnames%5B%5D=Cryptoheros+nanoluteus&scientificnames%5B%5D=Cryptoheros+sajica&scientificnames%5B%5D=Cryptoheros+septemfasciatus&scientificnames%5B%5D=Cryptoheros+spilurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Allgayer, 1994)",
+      "accepted_authority": "(Allgayer, 1994)"
+    },
+    {
+      "report": "KEY-1522",
+      "name_in_source": "Cryptoheros sajica",
+      "aphia_id_in_source": 1594962,
+      "accepted_name": "Amatitlania sajica",
+      "accepted_aphia_id": 1012920,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+myrnae&scientificnames%5B%5D=Cryptoheros+nanoluteus&scientificnames%5B%5D=Cryptoheros+sajica&scientificnames%5B%5D=Cryptoheros+septemfasciatus&scientificnames%5B%5D=Cryptoheros+spilurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bussing, 1974)",
+      "accepted_authority": "(Bussing, 1974)"
+    },
+    {
+      "report": "KEY-1522",
+      "name_in_source": "Cryptoheros septemfasciatus",
+      "aphia_id_in_source": 1624599,
+      "accepted_name": "Amatitlania septemfasciata",
+      "accepted_aphia_id": 1018186,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018186",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+myrnae&scientificnames%5B%5D=Cryptoheros+nanoluteus&scientificnames%5B%5D=Cryptoheros+sajica&scientificnames%5B%5D=Cryptoheros+septemfasciatus&scientificnames%5B%5D=Cryptoheros+spilurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Regan, 1908)",
+      "accepted_authority": "(Regan, 1908)"
+    },
+    {
+      "report": "KEY-1523",
+      "name_in_source": "Cryptoheros spilurus",
+      "aphia_id_in_source": 1021148,
+      "accepted_name": "Cryptoheros spilurus",
+      "accepted_aphia_id": 1021148,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021148",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+myrnae&scientificnames%5B%5D=Cryptoheros+nanoluteus&scientificnames%5B%5D=Cryptoheros+sajica&scientificnames%5B%5D=Cryptoheros+septemfasciatus&scientificnames%5B%5D=Cryptoheros+spilurus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1862)",
+      "accepted_authority": "(Günther, 1862)"
+    },
+    {
+      "report": "KEY-1517",
+      "name_in_source": "Hypsophrys nematopus",
+      "aphia_id_in_source": 1017567,
+      "accepted_name": "Hypsophrys nematopus",
+      "accepted_aphia_id": 1017567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypsophrys+nematopus&scientificnames%5B%5D=Hypsophrys+nicaraguensis&scientificnames%5B%5D=Lampanyctus+alatus&scientificnames%5B%5D=Mastacembelus+congicus&scientificnames%5B%5D=Mastacembelus+cryptacanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-1517",
+      "name_in_source": "Hypsophrys nicaraguensis",
+      "aphia_id_in_source": 1017636,
+      "accepted_name": "Hypsophrys nicaraguensis",
+      "accepted_aphia_id": 1017636,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017636",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypsophrys+nematopus&scientificnames%5B%5D=Hypsophrys+nicaraguensis&scientificnames%5B%5D=Lampanyctus+alatus&scientificnames%5B%5D=Mastacembelus+congicus&scientificnames%5B%5D=Mastacembelus+cryptacanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1512",
+      "name_in_source": "Lampanyctus alatus",
+      "aphia_id_in_source": 126610,
+      "accepted_name": "Lampanyctus alatus",
+      "accepted_aphia_id": 126610,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126610",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypsophrys+nematopus&scientificnames%5B%5D=Hypsophrys+nicaraguensis&scientificnames%5B%5D=Lampanyctus+alatus&scientificnames%5B%5D=Mastacembelus+congicus&scientificnames%5B%5D=Mastacembelus+cryptacanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Goode & Bean, 1896",
+      "accepted_authority": "Goode & Bean, 1896"
+    },
+    {
+      "report": "KEY-1509",
+      "name_in_source": "Mastacembelus congicus",
+      "aphia_id_in_source": 1018548,
+      "accepted_name": "Mastacembelus congicus",
+      "accepted_aphia_id": 1018548,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypsophrys+nematopus&scientificnames%5B%5D=Hypsophrys+nicaraguensis&scientificnames%5B%5D=Lampanyctus+alatus&scientificnames%5B%5D=Mastacembelus+congicus&scientificnames%5B%5D=Mastacembelus+cryptacanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1896",
+      "accepted_authority": "Boulenger, 1896"
+    },
+    {
+      "report": "KEY-1509",
+      "name_in_source": "Mastacembelus cryptacanthus",
+      "aphia_id_in_source": 1018360,
+      "accepted_name": "Mastacembelus cryptacanthus",
+      "accepted_aphia_id": 1018360,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypsophrys+nematopus&scientificnames%5B%5D=Hypsophrys+nicaraguensis&scientificnames%5B%5D=Lampanyctus+alatus&scientificnames%5B%5D=Mastacembelus+congicus&scientificnames%5B%5D=Mastacembelus+cryptacanthus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-1509",
+      "name_in_source": "Mastacembelus liberiensis",
+      "aphia_id_in_source": 1015108,
+      "accepted_name": "Mastacembelus liberiensis",
+      "accepted_aphia_id": 1015108,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mastacembelus+liberiensis&scientificnames%5B%5D=Mastacembelus+nigromarginatus&scientificnames%5B%5D=Parmaturus+albimarginatus&scientificnames%5B%5D=Parmaturus+albipenis&scientificnames%5B%5D=Parmaturus+bigus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1898",
+      "accepted_authority": "Boulenger, 1898"
+    },
+    {
+      "report": "KEY-1509",
+      "name_in_source": "Mastacembelus nigromarginatus",
+      "aphia_id_in_source": 1019121,
+      "accepted_name": "Mastacembelus nigromarginatus",
+      "accepted_aphia_id": 1019121,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019121",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mastacembelus+liberiensis&scientificnames%5B%5D=Mastacembelus+nigromarginatus&scientificnames%5B%5D=Parmaturus+albimarginatus&scientificnames%5B%5D=Parmaturus+albipenis&scientificnames%5B%5D=Parmaturus+bigus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1898",
+      "accepted_authority": "Boulenger, 1898"
+    },
+    {
+      "report": "KEY-1515",
+      "name_in_source": "Parmaturus albimarginatus",
+      "aphia_id_in_source": 398255,
+      "accepted_name": "Dichichthys albimarginatus",
+      "accepted_aphia_id": 1846222,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846222",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mastacembelus+liberiensis&scientificnames%5B%5D=Mastacembelus+nigromarginatus&scientificnames%5B%5D=Parmaturus+albimarginatus&scientificnames%5B%5D=Parmaturus+albipenis&scientificnames%5B%5D=Parmaturus+bigus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Séret & Last, 2007",
+      "accepted_authority": "(Séret & Last, 2007)"
+    },
+    {
+      "report": "KEY-1515",
+      "name_in_source": "Parmaturus albipenis",
+      "aphia_id_in_source": 398256,
+      "accepted_name": "Parmaturus albipenis",
+      "accepted_aphia_id": 398256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mastacembelus+liberiensis&scientificnames%5B%5D=Mastacembelus+nigromarginatus&scientificnames%5B%5D=Parmaturus+albimarginatus&scientificnames%5B%5D=Parmaturus+albipenis&scientificnames%5B%5D=Parmaturus+bigus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Séret & Last, 2007",
+      "accepted_authority": "Séret & Last, 2007"
+    },
+    {
+      "report": "KEY-1515",
+      "name_in_source": "Parmaturus bigus",
+      "aphia_id_in_source": 398257,
+      "accepted_name": "Dichichthys bigus",
+      "accepted_aphia_id": 1846223,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846223",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mastacembelus+liberiensis&scientificnames%5B%5D=Mastacembelus+nigromarginatus&scientificnames%5B%5D=Parmaturus+albimarginatus&scientificnames%5B%5D=Parmaturus+albipenis&scientificnames%5B%5D=Parmaturus+bigus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Séret & Last, 2007",
+      "accepted_authority": "(Séret & Last, 2007)"
+    },
+    {
+      "report": "KEY-1515",
+      "name_in_source": "Parmaturus lanatus",
+      "aphia_id_in_source": 398258,
+      "accepted_name": "Parmaturus lanatus",
+      "accepted_aphia_id": 398258,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/398258",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parmaturus+lanatus&scientificnames%5B%5D=Rocio+gemmata&scientificnames%5B%5D=Rocio+ocotal&scientificnames%5B%5D=Rocio+octofasciata&scientificnames%5B%5D=Tetrodon+fahaka&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Séret & Last, 2007",
+      "accepted_authority": "Séret & Last, 2007"
+    },
+    {
+      "report": "KEY-1518",
+      "name_in_source": "Rocio gemmata",
+      "aphia_id_in_source": 1008684,
+      "accepted_name": "Rocio gemmata",
+      "accepted_aphia_id": 1008684,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008684",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parmaturus+lanatus&scientificnames%5B%5D=Rocio+gemmata&scientificnames%5B%5D=Rocio+ocotal&scientificnames%5B%5D=Rocio+octofasciata&scientificnames%5B%5D=Tetrodon+fahaka&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Contreras-Balderas & Schmitter-Soto, 2007",
+      "accepted_authority": "Contreras-Balderas & Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1518",
+      "name_in_source": "Rocio ocotal",
+      "aphia_id_in_source": 1008685,
+      "accepted_name": "Rocio ocotal",
+      "accepted_aphia_id": 1008685,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008685",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parmaturus+lanatus&scientificnames%5B%5D=Rocio+gemmata&scientificnames%5B%5D=Rocio+ocotal&scientificnames%5B%5D=Rocio+octofasciata&scientificnames%5B%5D=Tetrodon+fahaka&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schmitter-Soto, 2007",
+      "accepted_authority": "Schmitter-Soto, 2007"
+    },
+    {
+      "report": "KEY-1518",
+      "name_in_source": "Rocio octofasciata",
+      "aphia_id_in_source": 956728,
+      "accepted_name": "Rocio octofasciata",
+      "accepted_aphia_id": 956728,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/956728",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parmaturus+lanatus&scientificnames%5B%5D=Rocio+gemmata&scientificnames%5B%5D=Rocio+ocotal&scientificnames%5B%5D=Rocio+octofasciata&scientificnames%5B%5D=Tetrodon+fahaka&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Regan, 1903)",
+      "accepted_authority": "(Regan, 1903)"
+    },
+    {
+      "report": "KEY-1511",
+      "name_in_source": "Tetrodon fahaka",
+      "aphia_id_in_source": 1462983,
+      "accepted_name": "Tetraodon lineatus",
+      "accepted_aphia_id": 154805,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154805",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parmaturus+lanatus&scientificnames%5B%5D=Rocio+gemmata&scientificnames%5B%5D=Rocio+ocotal&scientificnames%5B%5D=Rocio+octofasciata&scientificnames%5B%5D=Tetrodon+fahaka&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hasselquist, 1762",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "KEY-1511",
+      "name_in_source": "Tetrodon pustulatus",
+      "aphia_id_in_source": 405595,
+      "accepted_name": "Tetraodon pustulatus",
+      "accepted_aphia_id": 275368,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tetrodon+pustulatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "(Murray, 1857)",
+      "accepted_authority": "Murray, 1857"
+    },
+    {
+      "report": "SUP-CRYPTOHEROS-PANAMENSIS-2007",
+      "name_in_source": "Cryptoheros panamensis",
+      "aphia_id_in_source": 1017440,
+      "accepted_name": "Panamius panamensis",
+      "accepted_aphia_id": 1605398,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605398",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+panamensis&scientificnames%5B%5D=Trypauchen+pelaeos&scientificnames%5B%5D=Trypauchen+vagina&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Meek & Hildebrand, 1913)",
+      "accepted_authority": "(Meek & Hildebrand, 1913)"
+    },
+    {
+      "report": "SUP-TRYPAUCHEN-MURDY2006",
+      "name_in_source": "Trypauchen pelaeos",
+      "aphia_id_in_source": 390124,
+      "accepted_name": "Trypauchen pelaeos",
+      "accepted_aphia_id": 390124,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/390124",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+panamensis&scientificnames%5B%5D=Trypauchen+pelaeos&scientificnames%5B%5D=Trypauchen+vagina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Murdy, 2006",
+      "accepted_authority": "Murdy, 2006"
+    },
+    {
+      "report": "SUP-TRYPAUCHEN-MURDY2006",
+      "name_in_source": "Trypauchen vagina",
+      "aphia_id_in_source": 219593,
+      "accepted_name": "Trypauchen vagina",
+      "accepted_aphia_id": 219593,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219593",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cryptoheros+panamensis&scientificnames%5B%5D=Trypauchen+pelaeos&scientificnames%5B%5D=Trypauchen+vagina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
     }
   ],
   "unresolved_name_notes": [
