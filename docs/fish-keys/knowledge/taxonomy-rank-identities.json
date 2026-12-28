@@ -4086,6 +4086,61 @@
       "rank": "genus",
       "name": "Molva",
       "parent_id": 125470
+    },
+    "1517481": {
+      "rank": "family",
+      "name": "Trachyrincidae",
+      "parent_id": 1865954
+    },
+    "269484": {
+      "rank": "genus",
+      "name": "Idiolophorhynchus",
+      "parent_id": 1517481
+    },
+    "125762": {
+      "rank": "genus",
+      "name": "Merluccius",
+      "parent_id": 125473
+    },
+    "1517485": {
+      "rank": "family",
+      "name": "Steindachneriidae",
+      "parent_id": 1865954
+    },
+    "270968": {
+      "rank": "genus",
+      "name": "Steindachneria",
+      "parent_id": 1517485
+    },
+    "125768": {
+      "rank": "genus",
+      "name": "Lepidion",
+      "parent_id": 125474
+    },
+    "125763": {
+      "rank": "genus",
+      "name": "Antimora",
+      "parent_id": 125474
+    },
+    "125770": {
+      "rank": "genus",
+      "name": "Physiculus",
+      "parent_id": 125474
+    },
+    "221513": {
+      "rank": "genus",
+      "name": "Squalogadus",
+      "parent_id": 1517481
+    },
+    "125752": {
+      "rank": "genus",
+      "name": "Macrourus",
+      "parent_id": 125471
+    },
+    "296841": {
+      "rank": "genus",
+      "name": "Hymenogadus",
+      "parent_id": 125471
     }
   },
   "rank_mappings": [
@@ -4203,6 +4258,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154629",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Bathygadidae",
+      "reports": [
+        "KEY-1206"
+      ],
+      "source_aphia_id": 1517484,
+      "source_authority": "Jordan & Evermann, 1898",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1517484,
+      "accepted_name": "Bathygadidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bathygadidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1517484",
       "inference_eligible": false
     },
     {
@@ -6150,6 +6221,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Antimora",
+      "reports": [
+        "KEY-1219"
+      ],
+      "source_aphia_id": 125763,
+      "source_authority": "Günther, 1878",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125763,
+      "accepted_name": "Antimora",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Antimora?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125763",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Apocryptodon",
       "reports": [
         "KEY-358"
@@ -6552,6 +6639,7 @@
       "source_rank": "genus",
       "name_in_source": "Bathygadus",
       "reports": [
+        "KEY-1207",
         "KEY-461"
       ],
       "source_aphia_id": 125745,
@@ -8268,6 +8356,7 @@
       "source_rank": "genus",
       "name_in_source": "Gadomus",
       "reports": [
+        "KEY-1207",
         "KEY-461"
       ],
       "source_aphia_id": 125750,
@@ -8960,6 +9049,7 @@
       "source_rank": "genus",
       "name_in_source": "Hymenocephalus",
       "reports": [
+        "KEY-1208",
         "KEY-461"
       ],
       "source_aphia_id": 125751,
@@ -8970,6 +9060,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Grammicolepididae&scientificnames%5B%5D=Parazenidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Zeidae&scientificnames%5B%5D=Bathygadus&scientificnames%5B%5D=Coelorinchus&scientificnames%5B%5D=Coryphaenoides&scientificnames%5B%5D=Gadomus&scientificnames%5B%5D=Hymenocephalus&scientificnames%5B%5D=Kumba&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125751",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Hymenogadus",
+      "reports": [
+        "KEY-1208"
+      ],
+      "source_aphia_id": 296841,
+      "source_authority": "Gilbert & Hubbs, 1920",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 296841,
+      "accepted_name": "Hymenogadus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hymenogadus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/296841",
       "inference_eligible": false
     },
     {
@@ -9018,6 +9124,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Heterandria&scientificnames%5B%5D=Heteromycteris&scientificnames%5B%5D=Histrio&scientificnames%5B%5D=Holacanthus&scientificnames%5B%5D=Hygophum&scientificnames%5B%5D=Ichthyococcus&scientificnames%5B%5D=Ipnops&scientificnames%5B%5D=Lactoria&scientificnames%5B%5D=Laeops&scientificnames%5B%5D=Lagocephalus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126191",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Idiolophorhynchus",
+      "reports": [
+        "KEY-1215"
+      ],
+      "source_aphia_id": 269484,
+      "source_authority": "Sazonov, 1981",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269484,
+      "accepted_name": "Idiolophorhynchus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Idiolophorhynchus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269484",
       "inference_eligible": false
     },
     {
@@ -9326,6 +9448,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Lepidion",
+      "reports": [
+        "KEY-1219"
+      ],
+      "source_aphia_id": 125768,
+      "source_authority": "Swainson, 1838",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125768,
+      "accepted_name": "Lepidion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lepidion?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125768",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Lepidoblennius",
       "reports": [
         "KEY-328"
@@ -9598,8 +9736,25 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Macrourus",
+      "reports": [
+        "KEY-1208"
+      ],
+      "source_aphia_id": 125752,
+      "source_authority": "Bloch, 1786",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125752,
+      "accepted_name": "Macrourus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Macrourus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125752",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Malacocephalus",
       "reports": [
+        "KEY-1208",
         "KEY-461"
       ],
       "source_aphia_id": 125753,
@@ -9818,6 +9973,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Menticirrhus?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159324",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Merluccius",
+      "reports": [
+        "KEY-1217"
+      ],
+      "source_aphia_id": 125762,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125762,
+      "accepted_name": "Merluccius",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Merluccius?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125762",
       "inference_eligible": false
     },
     {
@@ -11216,6 +11387,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Physiculus",
+      "reports": [
+        "KEY-1219"
+      ],
+      "source_aphia_id": 125770,
+      "source_authority": "Kaup, 1858",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125770,
+      "accepted_name": "Physiculus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Physiculus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125770",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Placocheilus",
       "reports": [
         "KEY-508"
@@ -12310,6 +12497,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Squalogadus",
+      "reports": [
+        "KEY-1214"
+      ],
+      "source_aphia_id": 221513,
+      "source_authority": "Gilbert & Hubbs, 1916",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 221513,
+      "accepted_name": "Squalogadus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Squalogadus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/221513",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Squalus",
       "reports": [
         "KEY-689"
@@ -12355,6 +12558,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudalutarius&scientificnames%5B%5D=Rouleina&scientificnames%5B%5D=Rudarius&scientificnames%5B%5D=Samariscus&scientificnames%5B%5D=Solea&scientificnames%5B%5D=Soleichthys&scientificnames%5B%5D=Sphoeroides&scientificnames%5B%5D=Stegastes&scientificnames%5B%5D=Stephanolepis&scientificnames%5B%5D=Symbolophorus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/203822",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Steindachneria",
+      "reports": [
+        "KEY-1217"
+      ],
+      "source_aphia_id": 270968,
+      "source_authority": "Goode & Bean, 1888",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270968,
+      "accepted_name": "Steindachneria",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Steindachneria?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270968",
       "inference_eligible": false
     },
     {
@@ -13576,6 +13795,18 @@
       ],
       "reason": "0 nominal exact rank matches",
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psednos%20%28Protopsednos%29?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Macrourinae",
+      "reports": [
+        "KEY-1206"
+      ],
+      "reason": "WoRMS marca AphiaID154232 Macrourinae como superseded rank, accepted AphiaID125471 Macrouridae (family). Não promover a família nem transferir caracteres; preservar subfamília histórica.",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Macrourinae?like=false&marine_only=false",
+      "authority_nominal_aphia_id": 154232,
+      "authority_reported_accepted_aphia_id": 125471,
+      "authority_reported_accepted_rank": "family"
     }
   ]
 }
