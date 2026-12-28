@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4163 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4188 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -29900,6 +29900,191 @@
       "rank": "species",
       "name": "Parazacco spilurus",
       "parent_id": 270279
+    },
+    "1902420": {
+      "rank": "family",
+      "name": "Craterocephalidae",
+      "parent_id": 1902417
+    },
+    "714640": {
+      "rank": "subfamily",
+      "name": "Craterocephalinae",
+      "parent_id": 1902420
+    },
+    "268866": {
+      "rank": "genus",
+      "name": "Craterocephalus",
+      "parent_id": 714640
+    },
+    "1011381": {
+      "rank": "species",
+      "name": "Craterocephalus amniculus",
+      "parent_id": 268866
+    },
+    "1011387": {
+      "rank": "species",
+      "name": "Craterocephalus centralis",
+      "parent_id": 268866
+    },
+    "1383535": {
+      "rank": "species",
+      "name": "Craterocephalus cuneiceps",
+      "parent_id": 268866
+    },
+    "1012886": {
+      "rank": "species",
+      "name": "Craterocephalus dalhousiensis",
+      "parent_id": 268866
+    },
+    "280416": {
+      "rank": "species",
+      "name": "Craterocephalus eyresii",
+      "parent_id": 268866
+    },
+    "991206": {
+      "rank": "species",
+      "name": "Craterocephalus fluviatilis",
+      "parent_id": 268866
+    },
+    "1011696": {
+      "rank": "species",
+      "name": "Craterocephalus fulvus",
+      "parent_id": 268866
+    },
+    "1011425": {
+      "rank": "species",
+      "name": "Craterocephalus gloveri",
+      "parent_id": 268866
+    },
+    "1011672": {
+      "rank": "species",
+      "name": "Craterocephalus helenae",
+      "parent_id": 268866
+    },
+    "1011674": {
+      "rank": "species",
+      "name": "Craterocephalus lentiginosus",
+      "parent_id": 268866
+    },
+    "1383836": {
+      "rank": "species",
+      "name": "Craterocephalus marianae",
+      "parent_id": 268866
+    },
+    "1014294": {
+      "rank": "species",
+      "name": "Craterocephalus marjoriae",
+      "parent_id": 268866
+    },
+    "991207": {
+      "rank": "species",
+      "name": "Craterocephalus stercusmuscarum",
+      "parent_id": 268866
+    },
+    "1524999": {
+      "rank": "species",
+      "name": "Craterocephalus stramineus",
+      "parent_id": 268866
+    },
+    "269291": {
+      "rank": "genus",
+      "name": "Gymnogeophagus",
+      "parent_id": 267086
+    },
+    "1011746": {
+      "rank": "species",
+      "name": "Gymnogeophagus meridionalis",
+      "parent_id": 269291
+    },
+    "1019380": {
+      "rank": "species",
+      "name": "Gymnogeophagus rhabdotus",
+      "parent_id": 269291
+    },
+    "1011143": {
+      "rank": "species",
+      "name": "Gymnogeophagus setequedas",
+      "parent_id": 269291
+    },
+    "269856": {
+      "rank": "genus",
+      "name": "Microcharacidium",
+      "parent_id": 151978
+    },
+    "1524796": {
+      "rank": "species",
+      "name": "Microcharacidium eleotrioides",
+      "parent_id": 269856
+    },
+    "1009016": {
+      "rank": "species",
+      "name": "Microcharacidium gnomus",
+      "parent_id": 269856
+    },
+    "1384044": {
+      "rank": "species",
+      "name": "Microcharacidium weitzmani",
+      "parent_id": 269856
+    },
+    "1805634": {
+      "rank": "genus",
+      "name": "Rhinotocinclus",
+      "parent_id": 267155
+    },
+    "1805635": {
+      "rank": "species",
+      "name": "Rhinotocinclus britskii",
+      "parent_id": 1805634
+    },
+    "151842": {
+      "rank": "family",
+      "name": "Telmatherinidae",
+      "parent_id": 1902417
+    },
+    "271053": {
+      "rank": "genus",
+      "name": "Telmatherina",
+      "parent_id": 151842
+    },
+    "1019219": {
+      "rank": "species",
+      "name": "Telmatherina celebensis",
+      "parent_id": 271053
+    },
+    "271103": {
+      "rank": "genus",
+      "name": "Tominanga",
+      "parent_id": 151842
+    },
+    "283006": {
+      "rank": "species",
+      "name": "Tominanga sanguicauda",
+      "parent_id": 271103
+    },
+    "269046": {
+      "rank": "genus",
+      "name": "Elachocharax",
+      "parent_id": 151978
+    },
+    "1013488": {
+      "rank": "species",
+      "name": "Elachocharax pulcher",
+      "parent_id": 269046
+    },
+    "154655": {
+      "rank": "family",
+      "name": "Clariidae",
+      "parent_id": 1909292
+    },
+    "269065": {
+      "rank": "genus",
+      "name": "Encheloclarias",
+      "parent_id": 154655
+    },
+    "1011052": {
+      "rank": "species",
+      "name": "Encheloclarias baculum",
+      "parent_id": 269065
     }
   },
   "species_mappings": [
@@ -83650,6 +83835,356 @@
       "authority_unacceptreason": "synonym",
       "name_authority": "Günther, 1868",
       "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus amniculus",
+      "aphia_id_in_source": 1011381,
+      "accepted_name": "Craterocephalus amniculus",
+      "accepted_aphia_id": 1011381,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011381",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+amniculus&scientificnames%5B%5D=Craterocephalus+centralis&scientificnames%5B%5D=Craterocephalus+cuneiceps&scientificnames%5B%5D=Craterocephalus+dalhousiensis&scientificnames%5B%5D=Craterocephalus+eyresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Crowley & Ivantsoff, 1990",
+      "accepted_authority": "Crowley & Ivantsoff, 1990"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus centralis",
+      "aphia_id_in_source": 1011387,
+      "accepted_name": "Craterocephalus centralis",
+      "accepted_aphia_id": 1011387,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011387",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+amniculus&scientificnames%5B%5D=Craterocephalus+centralis&scientificnames%5B%5D=Craterocephalus+cuneiceps&scientificnames%5B%5D=Craterocephalus+dalhousiensis&scientificnames%5B%5D=Craterocephalus+eyresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Crowley & Ivantsoff, 1990",
+      "accepted_authority": "Crowley & Ivantsoff, 1990"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus cuneiceps",
+      "aphia_id_in_source": 1383535,
+      "accepted_name": "Craterocephalus cuneiceps",
+      "accepted_aphia_id": 1383535,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383535",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+amniculus&scientificnames%5B%5D=Craterocephalus+centralis&scientificnames%5B%5D=Craterocephalus+cuneiceps&scientificnames%5B%5D=Craterocephalus+dalhousiensis&scientificnames%5B%5D=Craterocephalus+eyresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1944",
+      "accepted_authority": "Whitley, 1944"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus dalhousiensis",
+      "aphia_id_in_source": 1012886,
+      "accepted_name": "Craterocephalus dalhousiensis",
+      "accepted_aphia_id": 1012886,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012886",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+amniculus&scientificnames%5B%5D=Craterocephalus+centralis&scientificnames%5B%5D=Craterocephalus+cuneiceps&scientificnames%5B%5D=Craterocephalus+dalhousiensis&scientificnames%5B%5D=Craterocephalus+eyresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ivantsoff & Glover, 1974",
+      "accepted_authority": "Ivantsoff & Glover, 1974"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus eyresii",
+      "aphia_id_in_source": 280416,
+      "accepted_name": "Craterocephalus eyresii",
+      "accepted_aphia_id": 280416,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280416",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+amniculus&scientificnames%5B%5D=Craterocephalus+centralis&scientificnames%5B%5D=Craterocephalus+cuneiceps&scientificnames%5B%5D=Craterocephalus+dalhousiensis&scientificnames%5B%5D=Craterocephalus+eyresii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1883)",
+      "accepted_authority": "(Steindachner, 1883)"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus fluviatilis",
+      "aphia_id_in_source": 991206,
+      "accepted_name": "Craterocephalus fluviatilis",
+      "accepted_aphia_id": 991206,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991206",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+fluviatilis&scientificnames%5B%5D=Craterocephalus+fulvus&scientificnames%5B%5D=Craterocephalus+gloveri&scientificnames%5B%5D=Craterocephalus+helenae&scientificnames%5B%5D=Craterocephalus+lentiginosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McCulloch, 1912",
+      "accepted_authority": "McCulloch, 1912"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus fulvus",
+      "aphia_id_in_source": 1011696,
+      "accepted_name": "Craterocephalus fulvus",
+      "accepted_aphia_id": 1011696,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011696",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+fluviatilis&scientificnames%5B%5D=Craterocephalus+fulvus&scientificnames%5B%5D=Craterocephalus+gloveri&scientificnames%5B%5D=Craterocephalus+helenae&scientificnames%5B%5D=Craterocephalus+lentiginosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ivantsoff, Crowley & Allen, 1987",
+      "accepted_authority": "Ivantsoff, Crowley & Allen, 1987"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus gloveri",
+      "aphia_id_in_source": 1011425,
+      "accepted_name": "Craterocephalus gloveri",
+      "accepted_aphia_id": 1011425,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011425",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+fluviatilis&scientificnames%5B%5D=Craterocephalus+fulvus&scientificnames%5B%5D=Craterocephalus+gloveri&scientificnames%5B%5D=Craterocephalus+helenae&scientificnames%5B%5D=Craterocephalus+lentiginosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Crowley & Ivantsoff, 1990",
+      "accepted_authority": "Crowley & Ivantsoff, 1990"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus helenae",
+      "aphia_id_in_source": 1011672,
+      "accepted_name": "Craterocephalus helenae",
+      "accepted_aphia_id": 1011672,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011672",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+fluviatilis&scientificnames%5B%5D=Craterocephalus+fulvus&scientificnames%5B%5D=Craterocephalus+gloveri&scientificnames%5B%5D=Craterocephalus+helenae&scientificnames%5B%5D=Craterocephalus+lentiginosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ivantsoff, Crowley & Allen, 1987",
+      "accepted_authority": "Ivantsoff, Crowley & Allen, 1987"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus lentiginosus",
+      "aphia_id_in_source": 1011674,
+      "accepted_name": "Craterocephalus lentiginosus",
+      "accepted_aphia_id": 1011674,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+fluviatilis&scientificnames%5B%5D=Craterocephalus+fulvus&scientificnames%5B%5D=Craterocephalus+gloveri&scientificnames%5B%5D=Craterocephalus+helenae&scientificnames%5B%5D=Craterocephalus+lentiginosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ivantsoff, Crowley & Allen, 1987",
+      "accepted_authority": "Ivantsoff, Crowley & Allen, 1987"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus marianae",
+      "aphia_id_in_source": 1383836,
+      "accepted_name": "Craterocephalus marianae",
+      "accepted_aphia_id": 1383836,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383836",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+marianae&scientificnames%5B%5D=Craterocephalus+marjoriae&scientificnames%5B%5D=Craterocephalus+stercusmuscarum&scientificnames%5B%5D=Craterocephalus+stramineus&scientificnames%5B%5D=Gymnogeophagus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ivantsoff, Crowley & Allen, 1987",
+      "accepted_authority": "Ivantsoff, Crowley & Allen, 1987"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus marjoriae",
+      "aphia_id_in_source": 1014294,
+      "accepted_name": "Craterocephalus marjoriae",
+      "accepted_aphia_id": 1014294,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014294",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+marianae&scientificnames%5B%5D=Craterocephalus+marjoriae&scientificnames%5B%5D=Craterocephalus+stercusmuscarum&scientificnames%5B%5D=Craterocephalus+stramineus&scientificnames%5B%5D=Gymnogeophagus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1948",
+      "accepted_authority": "Whitley, 1948"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus stercusmuscarum",
+      "aphia_id_in_source": 991207,
+      "accepted_name": "Craterocephalus stercusmuscarum",
+      "accepted_aphia_id": 991207,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991207",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+marianae&scientificnames%5B%5D=Craterocephalus+marjoriae&scientificnames%5B%5D=Craterocephalus+stercusmuscarum&scientificnames%5B%5D=Craterocephalus+stramineus&scientificnames%5B%5D=Gymnogeophagus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-1179",
+      "name_in_source": "Craterocephalus stramineus",
+      "aphia_id_in_source": 1524999,
+      "accepted_name": "Craterocephalus stramineus",
+      "accepted_aphia_id": 1524999,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524999",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+marianae&scientificnames%5B%5D=Craterocephalus+marjoriae&scientificnames%5B%5D=Craterocephalus+stercusmuscarum&scientificnames%5B%5D=Craterocephalus+stramineus&scientificnames%5B%5D=Gymnogeophagus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1950)",
+      "accepted_authority": "(Whitley, 1950)"
+    },
+    {
+      "report": "KEY-1178",
+      "name_in_source": "Gymnogeophagus meridionalis",
+      "aphia_id_in_source": 1011746,
+      "accepted_name": "Gymnogeophagus meridionalis",
+      "accepted_aphia_id": 1011746,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011746",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Craterocephalus+marianae&scientificnames%5B%5D=Craterocephalus+marjoriae&scientificnames%5B%5D=Craterocephalus+stercusmuscarum&scientificnames%5B%5D=Craterocephalus+stramineus&scientificnames%5B%5D=Gymnogeophagus+meridionalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Reis & Malabarba, 1988",
+      "accepted_authority": "Reis & Malabarba, 1988"
+    },
+    {
+      "report": "KEY-1178",
+      "name_in_source": "Gymnogeophagus rhabdotus",
+      "aphia_id_in_source": 1019380,
+      "accepted_name": "Gymnogeophagus rhabdotus",
+      "accepted_aphia_id": 1019380,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019380",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gymnogeophagus+rhabdotus&scientificnames%5B%5D=Gymnogeophagus+setequedas&scientificnames%5B%5D=Microcharacidium+eleotrioides&scientificnames%5B%5D=Microcharacidium+gnomus&scientificnames%5B%5D=Microcharacidium+weitzmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hensel, 1870)",
+      "accepted_authority": "(Hensel, 1870)"
+    },
+    {
+      "report": "KEY-1178",
+      "name_in_source": "Gymnogeophagus setequedas",
+      "aphia_id_in_source": 1011143,
+      "accepted_name": "Gymnogeophagus setequedas",
+      "accepted_aphia_id": 1011143,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011143",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gymnogeophagus+rhabdotus&scientificnames%5B%5D=Gymnogeophagus+setequedas&scientificnames%5B%5D=Microcharacidium+eleotrioides&scientificnames%5B%5D=Microcharacidium+gnomus&scientificnames%5B%5D=Microcharacidium+weitzmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Reis, Malabarba & Pavanelli, 1992",
+      "accepted_authority": "Reis, Malabarba & Pavanelli, 1992"
+    },
+    {
+      "report": "KEY-1172",
+      "name_in_source": "Microcharacidium eleotrioides",
+      "aphia_id_in_source": 1524796,
+      "accepted_name": "Microcharacidium eleotrioides",
+      "accepted_aphia_id": 1524796,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524796",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gymnogeophagus+rhabdotus&scientificnames%5B%5D=Gymnogeophagus+setequedas&scientificnames%5B%5D=Microcharacidium+eleotrioides&scientificnames%5B%5D=Microcharacidium+gnomus&scientificnames%5B%5D=Microcharacidium+weitzmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Géry, 1960)",
+      "accepted_authority": "(Géry, 1960)"
+    },
+    {
+      "report": "KEY-1172",
+      "name_in_source": "Microcharacidium gnomus",
+      "aphia_id_in_source": 1009016,
+      "accepted_name": "Microcharacidium gnomus",
+      "accepted_aphia_id": 1009016,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009016",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gymnogeophagus+rhabdotus&scientificnames%5B%5D=Gymnogeophagus+setequedas&scientificnames%5B%5D=Microcharacidium+eleotrioides&scientificnames%5B%5D=Microcharacidium+gnomus&scientificnames%5B%5D=Microcharacidium+weitzmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Buckup, 1993",
+      "accepted_authority": "Buckup, 1993"
+    },
+    {
+      "report": "KEY-1172",
+      "name_in_source": "Microcharacidium weitzmani",
+      "aphia_id_in_source": 1384044,
+      "accepted_name": "Microcharacidium weitzmani",
+      "accepted_aphia_id": 1384044,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384044",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gymnogeophagus+rhabdotus&scientificnames%5B%5D=Gymnogeophagus+setequedas&scientificnames%5B%5D=Microcharacidium+eleotrioides&scientificnames%5B%5D=Microcharacidium+gnomus&scientificnames%5B%5D=Microcharacidium+weitzmani&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Buckup, 1993",
+      "accepted_authority": "Buckup, 1993"
+    },
+    {
+      "report": "KEY-1175",
+      "name_in_source": "Rhinotocinclus britskii",
+      "aphia_id_in_source": 1805635,
+      "accepted_name": "Rhinotocinclus britskii",
+      "accepted_aphia_id": 1805635,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1805635",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinotocinclus+britskii&scientificnames%5B%5D=Rhinotocinclus+collinsae&scientificnames%5B%5D=Rhinotocinclus+eppleyi&scientificnames%5B%5D=Rhinotocinclus+longirostris&scientificnames%5B%5D=Rhinotocinclus+polyochrus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boeseman, 1974)",
+      "accepted_authority": "(Boeseman, 1974)"
+    },
+    {
+      "report": "KEY-1184",
+      "name_in_source": "Telmatherina celebensis",
+      "aphia_id_in_source": 1019219,
+      "accepted_name": "Telmatherina celebensis",
+      "accepted_aphia_id": 1019219,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019219",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Telmatherina+celebensis&scientificnames%5B%5D=Tominanga+sanguicauda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1897",
+      "accepted_authority": "Boulenger, 1897"
+    },
+    {
+      "report": "KEY-1186",
+      "name_in_source": "Tominanga sanguicauda",
+      "aphia_id_in_source": 283006,
+      "accepted_name": "Tominanga sanguicauda",
+      "accepted_aphia_id": 283006,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Telmatherina+celebensis&scientificnames%5B%5D=Tominanga+sanguicauda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kottelat, 1990",
+      "accepted_authority": "Kottelat, 1990"
+    },
+    {
+      "report": "SUP-ELACHOCHARAX-MYERS-1927",
+      "name_in_source": "Elachocharax pulcher",
+      "aphia_id_in_source": 1013488,
+      "accepted_name": "Elachocharax pulcher",
+      "accepted_aphia_id": 1013488,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013488",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Elachocharax+pulcher&scientificnames%5B%5D=Encheloclarias+baculum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Myers, 1927",
+      "accepted_authority": "Myers, 1927"
+    },
+    {
+      "report": "SUP-ENCHELOCLARIAS-TAN-2023",
+      "name_in_source": "Encheloclarias baculum",
+      "aphia_id_in_source": 1011052,
+      "accepted_name": "Encheloclarias baculum",
+      "accepted_aphia_id": 1011052,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011052",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Elachocharax+pulcher&scientificnames%5B%5D=Encheloclarias+baculum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Lim, 1993",
+      "accepted_authority": "Ng & Lim, 1993"
     }
   ],
   "unresolved_name_notes": [

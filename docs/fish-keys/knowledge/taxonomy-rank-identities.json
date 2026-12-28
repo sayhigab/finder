@@ -4016,6 +4016,46 @@
       "rank": "genus",
       "name": "Heterocharax",
       "parent_id": 826612
+    },
+    "1517533": {
+      "rank": "order",
+      "name": "Cichliformes",
+      "parent_id": 293496
+    },
+    "151383": {
+      "rank": "family",
+      "name": "Cichlidae",
+      "parent_id": 1517533
+    },
+    "267086": {
+      "rank": "subfamily",
+      "name": "Cichlinae",
+      "parent_id": 151383
+    },
+    "269291": {
+      "rank": "genus",
+      "name": "Gymnogeophagus",
+      "parent_id": 267086
+    },
+    "10318": {
+      "rank": "order",
+      "name": "Atheriniformes",
+      "parent_id": 293496
+    },
+    "1902417": {
+      "rank": "suborder",
+      "name": "Atherinoidei",
+      "parent_id": 10318
+    },
+    "151842": {
+      "rank": "family",
+      "name": "Telmatherinidae",
+      "parent_id": 1902417
+    },
+    "271053": {
+      "rank": "genus",
+      "name": "Telmatherina",
+      "parent_id": 151842
     }
   },
   "rank_mappings": [
@@ -8534,6 +8574,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Gymnogeophagus",
+      "reports": [
+        "KEY-1178"
+      ],
+      "source_aphia_id": 269291,
+      "source_authority": "Miranda Ribeiro, 1918",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269291,
+      "accepted_name": "Gymnogeophagus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gymnogeophagus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269291",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Halichoeres",
       "reports": [
         "KEY-300"
@@ -12444,6 +12500,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paralichthys&scientificnames%5B%5D=Pseudorhombus&scientificnames%5B%5D=Squalus&scientificnames%5B%5D=Tarphops&scientificnames%5B%5D=Tephrinectes&scientificnames%5B%5D=Torpediniformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271041",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Telmatherina",
+      "reports": [
+        "KEY-1185"
+      ],
+      "source_aphia_id": 271053,
+      "source_authority": "Boulenger, 1897",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 271053,
+      "accepted_name": "Telmatherina",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Telmatherina?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271053",
       "inference_eligible": false
     },
     {
