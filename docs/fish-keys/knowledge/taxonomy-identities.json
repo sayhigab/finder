@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3866 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3924 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -27730,6 +27730,371 @@
       "rank": "species",
       "name": "Trachinocephalus trachinus",
       "parent_id": 158883
+    },
+    "218182": {
+      "rank": "species",
+      "name": "Cephalopholis boenak",
+      "parent_id": 206732
+    },
+    "279147": {
+      "rank": "species",
+      "name": "Cephalopholis cyanostigma",
+      "parent_id": 206732
+    },
+    "218184": {
+      "rank": "species",
+      "name": "Cephalopholis miniata",
+      "parent_id": 206732
+    },
+    "218183": {
+      "rank": "species",
+      "name": "Cephalopholis sonnerati",
+      "parent_id": 206732
+    },
+    "218181": {
+      "rank": "species",
+      "name": "Cephalopholis urodeta",
+      "parent_id": 206732
+    },
+    "273834": {
+      "rank": "species",
+      "name": "Epinephelus amblycephalus",
+      "parent_id": 126068
+    },
+    "218204": {
+      "rank": "species",
+      "name": "Epinephelus areolatus",
+      "parent_id": 126068
+    },
+    "273838": {
+      "rank": "species",
+      "name": "Epinephelus bleekeri",
+      "parent_id": 126068
+    },
+    "218200": {
+      "rank": "species",
+      "name": "Epinephelus coioides",
+      "parent_id": 126068
+    },
+    "218214": {
+      "rank": "species",
+      "name": "Epinephelus latifasciatus",
+      "parent_id": 126068
+    },
+    "218228": {
+      "rank": "species",
+      "name": "Epinephelus merra",
+      "parent_id": 126068
+    },
+    "218217": {
+      "rank": "species",
+      "name": "Epinephelus ongus",
+      "parent_id": 126068
+    },
+    "203993": {
+      "rank": "genus",
+      "name": "Gnathanodon",
+      "parent_id": 125523
+    },
+    "218429": {
+      "rank": "species",
+      "name": "Gnathanodon speciosus",
+      "parent_id": 203993
+    },
+    "204303": {
+      "rank": "genus",
+      "name": "Megalaspis",
+      "parent_id": 125523
+    },
+    "218430": {
+      "rank": "species",
+      "name": "Megalaspis cordyla",
+      "parent_id": 204303
+    },
+    "204092": {
+      "rank": "genus",
+      "name": "Parastromateus",
+      "parent_id": 125523
+    },
+    "218431": {
+      "rank": "species",
+      "name": "Parastromateus niger",
+      "parent_id": 204092
+    },
+    "218360": {
+      "rank": "species",
+      "name": "Priacanthus hamrur",
+      "parent_id": 126049
+    },
+    "273765": {
+      "rank": "species",
+      "name": "Priacanthus macracanthus",
+      "parent_id": 126049
+    },
+    "273768": {
+      "rank": "species",
+      "name": "Priacanthus tayenus",
+      "parent_id": 126049
+    },
+    "204103": {
+      "rank": "genus",
+      "name": "Scomberoides",
+      "parent_id": 125523
+    },
+    "218432": {
+      "rank": "species",
+      "name": "Scomberoides commersonnianus",
+      "parent_id": 204103
+    },
+    "277037": {
+      "rank": "species",
+      "name": "Scomberoides tala",
+      "parent_id": 204103
+    },
+    "218433": {
+      "rank": "species",
+      "name": "Scomberoides tol",
+      "parent_id": 204103
+    },
+    "270863": {
+      "rank": "genus",
+      "name": "Selaroides",
+      "parent_id": 125523
+    },
+    "282745": {
+      "rank": "species",
+      "name": "Selaroides leptolepis",
+      "parent_id": 270863
+    },
+    "125944": {
+      "rank": "genus",
+      "name": "Seriola",
+      "parent_id": 125523
+    },
+    "126816": {
+      "rank": "species",
+      "name": "Seriola dumerili",
+      "parent_id": 125944
+    },
+    "206699": {
+      "rank": "genus",
+      "name": "Seriolina",
+      "parent_id": 125523
+    },
+    "218438": {
+      "rank": "species",
+      "name": "Seriolina nigrofasciata",
+      "parent_id": 206699
+    },
+    "125934": {
+      "rank": "genus",
+      "name": "Alepes",
+      "parent_id": 125523
+    },
+    "126800": {
+      "rank": "species",
+      "name": "Alepes djedaba",
+      "parent_id": 125934
+    },
+    "273269": {
+      "rank": "species",
+      "name": "Alepes melanoptera",
+      "parent_id": 125934
+    },
+    "218383": {
+      "rank": "species",
+      "name": "Alepes vari",
+      "parent_id": 125934
+    },
+    "268441": {
+      "rank": "genus",
+      "name": "Atropus",
+      "parent_id": 125523
+    },
+    "1803657": {
+      "rank": "species",
+      "name": "Atropus hedlandensis",
+      "parent_id": 268441
+    },
+    "296252": {
+      "rank": "genus",
+      "name": "Carangichthys",
+      "parent_id": 125523
+    },
+    "316846": {
+      "rank": "species",
+      "name": "Carangichthys dinema",
+      "parent_id": 296252
+    },
+    "1802005": {
+      "rank": "genus",
+      "name": "Platycaranx",
+      "parent_id": 125523
+    },
+    "1802006": {
+      "rank": "species",
+      "name": "Platycaranx chrysophrys",
+      "parent_id": 1802005
+    },
+    "298003": {
+      "rank": "genus",
+      "name": "Turrum",
+      "parent_id": 125523
+    },
+    "1802011": {
+      "rank": "species",
+      "name": "Turrum coeruleopinnatum",
+      "parent_id": 298003
+    },
+    "296636": {
+      "rank": "genus",
+      "name": "Ferdauia",
+      "parent_id": 125523
+    },
+    "1802000": {
+      "rank": "species",
+      "name": "Ferdauia ferdau",
+      "parent_id": 296636
+    },
+    "1802015": {
+      "rank": "species",
+      "name": "Turrum fulvoguttatum",
+      "parent_id": 298003
+    },
+    "1605280": {
+      "rank": "species",
+      "name": "Ferdauia orthogrammus",
+      "parent_id": 296636
+    },
+    "218414": {
+      "rank": "species",
+      "name": "Caranx ignobilis",
+      "parent_id": 125936
+    },
+    "218404": {
+      "rank": "species",
+      "name": "Caranx sexfasciatus",
+      "parent_id": 125936
+    },
+    "218418": {
+      "rank": "species",
+      "name": "Caranx tille",
+      "parent_id": 125936
+    },
+    "125937": {
+      "rank": "genus",
+      "name": "Decapterus",
+      "parent_id": 125523
+    },
+    "126807": {
+      "rank": "species",
+      "name": "Decapterus macarellus",
+      "parent_id": 125937
+    },
+    "218426": {
+      "rank": "species",
+      "name": "Decapterus macrosoma",
+      "parent_id": 125937
+    },
+    "273279": {
+      "rank": "species",
+      "name": "Decapterus muroadsi",
+      "parent_id": 125937
+    },
+    "1802007": {
+      "rank": "genus",
+      "name": "Flavocaranx",
+      "parent_id": 125523
+    },
+    "1802008": {
+      "rank": "species",
+      "name": "Flavocaranx bajad",
+      "parent_id": 1802007
+    },
+    "218498": {
+      "rank": "species",
+      "name": "Lutjanus argentimaculatus",
+      "parent_id": 159791
+    },
+    "276525": {
+      "rank": "species",
+      "name": "Lutjanus biguttatus",
+      "parent_id": 159791
+    },
+    "218479": {
+      "rank": "species",
+      "name": "Lutjanus bohar",
+      "parent_id": 159791
+    },
+    "276530": {
+      "rank": "species",
+      "name": "Lutjanus decussatus",
+      "parent_id": 159791
+    },
+    "276534": {
+      "rank": "species",
+      "name": "Lutjanus erythropterus",
+      "parent_id": 159791
+    },
+    "218490": {
+      "rank": "species",
+      "name": "Lutjanus fulviflamma",
+      "parent_id": 159791
+    },
+    "218480": {
+      "rank": "species",
+      "name": "Lutjanus gibbus",
+      "parent_id": 159791
+    },
+    "218496": {
+      "rank": "species",
+      "name": "Lutjanus johnii",
+      "parent_id": 159791
+    },
+    "218482": {
+      "rank": "species",
+      "name": "Lutjanus kasmira",
+      "parent_id": 159791
+    },
+    "218485": {
+      "rank": "species",
+      "name": "Lutjanus lemniscatus",
+      "parent_id": 159791
+    },
+    "218474": {
+      "rank": "species",
+      "name": "Lutjanus monostigma",
+      "parent_id": 159791
+    },
+    "218497": {
+      "rank": "species",
+      "name": "Lutjanus quinquelineatus",
+      "parent_id": 159791
+    },
+    "218473": {
+      "rank": "species",
+      "name": "Lutjanus russellii",
+      "parent_id": 159791
+    },
+    "218499": {
+      "rank": "species",
+      "name": "Lutjanus sebae",
+      "parent_id": 159791
+    },
+    "218483": {
+      "rank": "species",
+      "name": "Lutjanus vitta",
+      "parent_id": 159791
+    },
+    "1802012": {
+      "rank": "species",
+      "name": "Platycaranx malabaricus",
+      "parent_id": 1802005
+    },
+    "1802028": {
+      "rank": "species",
+      "name": "Turrum gymnostethus",
+      "parent_id": 298003
     }
   },
   "species_mappings": [
@@ -76645,6 +77010,848 @@
       "authority_unacceptreason": null,
       "name_authority": "(Temminck & Schlegel, 1846)",
       "accepted_authority": "(Temminck & Schlegel, 1846)"
+    },
+    {
+      "report": "KEY-824",
+      "name_in_source": "Cephalopholis boenak",
+      "aphia_id_in_source": 218182,
+      "accepted_name": "Cephalopholis boenak",
+      "accepted_aphia_id": 218182,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218182",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cephalopholis+boenak&scientificnames%5B%5D=Cephalopholis+cyanostigma&scientificnames%5B%5D=Cephalopholis+miniata&scientificnames%5B%5D=Cephalopholis+sonnerati&scientificnames%5B%5D=Cephalopholis+urodeta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "KEY-824",
+      "name_in_source": "Cephalopholis cyanostigma",
+      "aphia_id_in_source": 279147,
+      "accepted_name": "Cephalopholis cyanostigma",
+      "accepted_aphia_id": 279147,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279147",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cephalopholis+boenak&scientificnames%5B%5D=Cephalopholis+cyanostigma&scientificnames%5B%5D=Cephalopholis+miniata&scientificnames%5B%5D=Cephalopholis+sonnerati&scientificnames%5B%5D=Cephalopholis+urodeta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-824",
+      "name_in_source": "Cephalopholis miniata",
+      "aphia_id_in_source": 218184,
+      "accepted_name": "Cephalopholis miniata",
+      "accepted_aphia_id": 218184,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218184",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cephalopholis+boenak&scientificnames%5B%5D=Cephalopholis+cyanostigma&scientificnames%5B%5D=Cephalopholis+miniata&scientificnames%5B%5D=Cephalopholis+sonnerati&scientificnames%5B%5D=Cephalopholis+urodeta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-824",
+      "name_in_source": "Cephalopholis sonnerati",
+      "aphia_id_in_source": 218183,
+      "accepted_name": "Cephalopholis sonnerati",
+      "accepted_aphia_id": 218183,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218183",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cephalopholis+boenak&scientificnames%5B%5D=Cephalopholis+cyanostigma&scientificnames%5B%5D=Cephalopholis+miniata&scientificnames%5B%5D=Cephalopholis+sonnerati&scientificnames%5B%5D=Cephalopholis+urodeta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-824",
+      "name_in_source": "Cephalopholis urodeta",
+      "aphia_id_in_source": 218181,
+      "accepted_name": "Cephalopholis urodeta",
+      "accepted_aphia_id": 218181,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218181",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cephalopholis+boenak&scientificnames%5B%5D=Cephalopholis+cyanostigma&scientificnames%5B%5D=Cephalopholis+miniata&scientificnames%5B%5D=Cephalopholis+sonnerati&scientificnames%5B%5D=Cephalopholis+urodeta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus amblycephalus",
+      "aphia_id_in_source": 273834,
+      "accepted_name": "Epinephelus amblycephalus",
+      "accepted_aphia_id": 273834,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273834",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+amblycephalus&scientificnames%5B%5D=Epinephelus+areolatus&scientificnames%5B%5D=Epinephelus+bleekeri&scientificnames%5B%5D=Epinephelus+coioides&scientificnames%5B%5D=Epinephelus+latifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1857)",
+      "accepted_authority": "(Bleeker, 1857)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus areolatus",
+      "aphia_id_in_source": 218204,
+      "accepted_name": "Epinephelus areolatus",
+      "accepted_aphia_id": 218204,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218204",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+amblycephalus&scientificnames%5B%5D=Epinephelus+areolatus&scientificnames%5B%5D=Epinephelus+bleekeri&scientificnames%5B%5D=Epinephelus+coioides&scientificnames%5B%5D=Epinephelus+latifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus bleekeri",
+      "aphia_id_in_source": 273838,
+      "accepted_name": "Epinephelus bleekeri",
+      "accepted_aphia_id": 273838,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273838",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+amblycephalus&scientificnames%5B%5D=Epinephelus+areolatus&scientificnames%5B%5D=Epinephelus+bleekeri&scientificnames%5B%5D=Epinephelus+coioides&scientificnames%5B%5D=Epinephelus+latifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Vaillant, 1878)",
+      "accepted_authority": "(Vaillant, 1878)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus coioides",
+      "aphia_id_in_source": 218200,
+      "accepted_name": "Epinephelus coioides",
+      "accepted_aphia_id": 218200,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218200",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+amblycephalus&scientificnames%5B%5D=Epinephelus+areolatus&scientificnames%5B%5D=Epinephelus+bleekeri&scientificnames%5B%5D=Epinephelus+coioides&scientificnames%5B%5D=Epinephelus+latifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hamilton, 1822)",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus latifasciatus",
+      "aphia_id_in_source": 218214,
+      "accepted_name": "Epinephelus latifasciatus",
+      "accepted_aphia_id": 218214,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218214",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+amblycephalus&scientificnames%5B%5D=Epinephelus+areolatus&scientificnames%5B%5D=Epinephelus+bleekeri&scientificnames%5B%5D=Epinephelus+coioides&scientificnames%5B%5D=Epinephelus+latifasciatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Temminck & Schlegel, 1842)",
+      "accepted_authority": "(Temminck & Schlegel, 1842)"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus merra",
+      "aphia_id_in_source": 218228,
+      "accepted_name": "Epinephelus merra",
+      "accepted_aphia_id": 218228,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218228",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+merra&scientificnames%5B%5D=Epinephelus+ongus&scientificnames%5B%5D=Gnathanodon+speciosus&scientificnames%5B%5D=Megalaspis+cordyla&scientificnames%5B%5D=Parastromateus+niger&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bloch, 1793",
+      "accepted_authority": "Bloch, 1793"
+    },
+    {
+      "report": "KEY-825",
+      "name_in_source": "Epinephelus ongus",
+      "aphia_id_in_source": 218217,
+      "accepted_name": "Epinephelus ongus",
+      "accepted_aphia_id": 218217,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218217",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+merra&scientificnames%5B%5D=Epinephelus+ongus&scientificnames%5B%5D=Gnathanodon+speciosus&scientificnames%5B%5D=Megalaspis+cordyla&scientificnames%5B%5D=Parastromateus+niger&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Gnathanodon speciosus",
+      "aphia_id_in_source": 218429,
+      "accepted_name": "Gnathanodon speciosus",
+      "accepted_aphia_id": 218429,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218429",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+merra&scientificnames%5B%5D=Epinephelus+ongus&scientificnames%5B%5D=Gnathanodon+speciosus&scientificnames%5B%5D=Megalaspis+cordyla&scientificnames%5B%5D=Parastromateus+niger&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Megalaspis cordyla",
+      "aphia_id_in_source": 218430,
+      "accepted_name": "Megalaspis cordyla",
+      "accepted_aphia_id": 218430,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218430",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+merra&scientificnames%5B%5D=Epinephelus+ongus&scientificnames%5B%5D=Gnathanodon+speciosus&scientificnames%5B%5D=Megalaspis+cordyla&scientificnames%5B%5D=Parastromateus+niger&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Parastromateus niger",
+      "aphia_id_in_source": 218431,
+      "accepted_name": "Parastromateus niger",
+      "accepted_aphia_id": 218431,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218431",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Epinephelus+merra&scientificnames%5B%5D=Epinephelus+ongus&scientificnames%5B%5D=Gnathanodon+speciosus&scientificnames%5B%5D=Megalaspis+cordyla&scientificnames%5B%5D=Parastromateus+niger&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1795)",
+      "accepted_authority": "(Bloch, 1795)"
+    },
+    {
+      "report": "KEY-826",
+      "name_in_source": "Priacanthus hamrur",
+      "aphia_id_in_source": 218360,
+      "accepted_name": "Priacanthus hamrur",
+      "accepted_aphia_id": 218360,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218360",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Priacanthus+hamrur&scientificnames%5B%5D=Priacanthus+macracanthus&scientificnames%5B%5D=Priacanthus+tayenus&scientificnames%5B%5D=Scomberoides+commersonnianus&scientificnames%5B%5D=Scomberoides+tala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-826",
+      "name_in_source": "Priacanthus macracanthus",
+      "aphia_id_in_source": 273765,
+      "accepted_name": "Priacanthus macracanthus",
+      "accepted_aphia_id": 273765,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273765",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Priacanthus+hamrur&scientificnames%5B%5D=Priacanthus+macracanthus&scientificnames%5B%5D=Priacanthus+tayenus&scientificnames%5B%5D=Scomberoides+commersonnianus&scientificnames%5B%5D=Scomberoides+tala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1829",
+      "accepted_authority": "Cuvier, 1829"
+    },
+    {
+      "report": "KEY-826",
+      "name_in_source": "Priacanthus tayenus",
+      "aphia_id_in_source": 273768,
+      "accepted_name": "Priacanthus tayenus",
+      "accepted_aphia_id": 273768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Priacanthus+hamrur&scientificnames%5B%5D=Priacanthus+macracanthus&scientificnames%5B%5D=Priacanthus+tayenus&scientificnames%5B%5D=Scomberoides+commersonnianus&scientificnames%5B%5D=Scomberoides+tala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Richardson, 1846",
+      "accepted_authority": "Richardson, 1846"
+    },
+    {
+      "report": "KEY-828",
+      "name_in_source": "Scomberoides commersonnianus",
+      "aphia_id_in_source": 218432,
+      "accepted_name": "Scomberoides commersonnianus",
+      "accepted_aphia_id": 218432,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218432",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Priacanthus+hamrur&scientificnames%5B%5D=Priacanthus+macracanthus&scientificnames%5B%5D=Priacanthus+tayenus&scientificnames%5B%5D=Scomberoides+commersonnianus&scientificnames%5B%5D=Scomberoides+tala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lacepède, 1801",
+      "accepted_authority": "Lacepède, 1801"
+    },
+    {
+      "report": "KEY-828",
+      "name_in_source": "Scomberoides tala",
+      "aphia_id_in_source": 277037,
+      "accepted_name": "Scomberoides tala",
+      "accepted_aphia_id": 277037,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277037",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Priacanthus+hamrur&scientificnames%5B%5D=Priacanthus+macracanthus&scientificnames%5B%5D=Priacanthus+tayenus&scientificnames%5B%5D=Scomberoides+commersonnianus&scientificnames%5B%5D=Scomberoides+tala&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1832)",
+      "accepted_authority": "(Cuvier, 1832)"
+    },
+    {
+      "report": "KEY-828",
+      "name_in_source": "Scomberoides tol",
+      "aphia_id_in_source": 218433,
+      "accepted_name": "Scomberoides tol",
+      "accepted_aphia_id": 218433,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218433",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scomberoides+tol&scientificnames%5B%5D=Selaroides+leptolepis&scientificnames%5B%5D=Seriola+dumerili&scientificnames%5B%5D=Seriolina+nigrofasciata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1832)",
+      "accepted_authority": "(Cuvier, 1832)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Selaroides leptolepis",
+      "aphia_id_in_source": 282745,
+      "accepted_name": "Selaroides leptolepis",
+      "accepted_aphia_id": 282745,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282745",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scomberoides+tol&scientificnames%5B%5D=Selaroides+leptolepis&scientificnames%5B%5D=Seriola+dumerili&scientificnames%5B%5D=Seriolina+nigrofasciata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Seriola dumerili",
+      "aphia_id_in_source": 126816,
+      "accepted_name": "Seriola dumerili",
+      "accepted_aphia_id": 126816,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126816",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scomberoides+tol&scientificnames%5B%5D=Selaroides+leptolepis&scientificnames%5B%5D=Seriola+dumerili&scientificnames%5B%5D=Seriolina+nigrofasciata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Risso, 1810)",
+      "accepted_authority": "(Risso, 1810)"
+    },
+    {
+      "report": "KEY-827",
+      "name_in_source": "Seriolina nigrofasciata",
+      "aphia_id_in_source": 218438,
+      "accepted_name": "Seriolina nigrofasciata",
+      "accepted_aphia_id": 218438,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218438",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scomberoides+tol&scientificnames%5B%5D=Selaroides+leptolepis&scientificnames%5B%5D=Seriola+dumerili&scientificnames%5B%5D=Seriolina+nigrofasciata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1829)",
+      "accepted_authority": "(Rüppell, 1829)"
+    },
+    {
+      "report": "KEY-830",
+      "name_in_source": "Alepes djedaba",
+      "aphia_id_in_source": 126800,
+      "accepted_name": "Alepes djedaba",
+      "accepted_aphia_id": 126800,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alepes+djedaba&scientificnames%5B%5D=Alepes+melanoptera&scientificnames%5B%5D=Alepes+vari&scientificnames%5B%5D=Atropus+hedlandensis&scientificnames%5B%5D=Aurigequula+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-830",
+      "name_in_source": "Alepes melanoptera",
+      "aphia_id_in_source": 273269,
+      "accepted_name": "Alepes melanoptera",
+      "accepted_aphia_id": 273269,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273269",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alepes+djedaba&scientificnames%5B%5D=Alepes+melanoptera&scientificnames%5B%5D=Alepes+vari&scientificnames%5B%5D=Atropus+hedlandensis&scientificnames%5B%5D=Aurigequula+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Swainson, 1839)",
+      "accepted_authority": "(Swainson, 1839)"
+    },
+    {
+      "report": "KEY-830",
+      "name_in_source": "Alepes vari",
+      "aphia_id_in_source": 218383,
+      "accepted_name": "Alepes vari",
+      "accepted_aphia_id": 218383,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218383",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alepes+djedaba&scientificnames%5B%5D=Alepes+melanoptera&scientificnames%5B%5D=Alepes+vari&scientificnames%5B%5D=Atropus+hedlandensis&scientificnames%5B%5D=Aurigequula+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Atropus hedlandensis",
+      "aphia_id_in_source": 1803657,
+      "accepted_name": "Atropus hedlandensis",
+      "accepted_aphia_id": 1803657,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803657",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alepes+djedaba&scientificnames%5B%5D=Alepes+melanoptera&scientificnames%5B%5D=Alepes+vari&scientificnames%5B%5D=Atropus+hedlandensis&scientificnames%5B%5D=Aurigequula+longispina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1934)",
+      "accepted_authority": "(Whitley, 1934)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangichthys dinema",
+      "aphia_id_in_source": 316846,
+      "accepted_name": "Carangichthys dinema",
+      "accepted_aphia_id": 316846,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/316846",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangichthys+dinema&scientificnames%5B%5D=Carangoides+chrysophrys&scientificnames%5B%5D=Carangoides+coeruleopinnatus&scientificnames%5B%5D=Carangoides+ferdau&scientificnames%5B%5D=Carangoides+fulvoguttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1851)",
+      "accepted_authority": "(Bleeker, 1851)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangoides chrysophrys",
+      "aphia_id_in_source": 218396,
+      "accepted_name": "Platycaranx chrysophrys",
+      "accepted_aphia_id": 1802006,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangichthys+dinema&scientificnames%5B%5D=Carangoides+chrysophrys&scientificnames%5B%5D=Carangoides+coeruleopinnatus&scientificnames%5B%5D=Carangoides+ferdau&scientificnames%5B%5D=Carangoides+fulvoguttatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangoides coeruleopinnatus",
+      "aphia_id_in_source": 276241,
+      "accepted_name": "Turrum coeruleopinnatum",
+      "accepted_aphia_id": 1802011,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802011",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangichthys+dinema&scientificnames%5B%5D=Carangoides+chrysophrys&scientificnames%5B%5D=Carangoides+coeruleopinnatus&scientificnames%5B%5D=Carangoides+ferdau&scientificnames%5B%5D=Carangoides+fulvoguttatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1830)",
+      "accepted_authority": "(Rüppell, 1830)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangoides ferdau",
+      "aphia_id_in_source": 218395,
+      "accepted_name": "Ferdauia ferdau",
+      "accepted_aphia_id": 1802000,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802000",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangichthys+dinema&scientificnames%5B%5D=Carangoides+chrysophrys&scientificnames%5B%5D=Carangoides+coeruleopinnatus&scientificnames%5B%5D=Carangoides+ferdau&scientificnames%5B%5D=Carangoides+fulvoguttatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangoides fulvoguttatus",
+      "aphia_id_in_source": 218385,
+      "accepted_name": "Turrum fulvoguttatum",
+      "accepted_aphia_id": 1802015,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802015",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangichthys+dinema&scientificnames%5B%5D=Carangoides+chrysophrys&scientificnames%5B%5D=Carangoides+coeruleopinnatus&scientificnames%5B%5D=Carangoides+ferdau&scientificnames%5B%5D=Carangoides+fulvoguttatus&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Carangoides orthogrammus",
+      "aphia_id_in_source": 218393,
+      "accepted_name": "Ferdauia orthogrammus",
+      "accepted_aphia_id": 1605280,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605280",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangoides+orthogrammus&scientificnames%5B%5D=Caranx+ignobilis&scientificnames%5B%5D=Caranx+sexfasciatus&scientificnames%5B%5D=Caranx+tille&scientificnames%5B%5D=Decapterus+macarellus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jordan & Gilbert, 1882)",
+      "accepted_authority": "(Jordan & Gilbert, 1882)"
+    },
+    {
+      "report": "KEY-831",
+      "name_in_source": "Caranx ignobilis",
+      "aphia_id_in_source": 218414,
+      "accepted_name": "Caranx ignobilis",
+      "accepted_aphia_id": 218414,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218414",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangoides+orthogrammus&scientificnames%5B%5D=Caranx+ignobilis&scientificnames%5B%5D=Caranx+sexfasciatus&scientificnames%5B%5D=Caranx+tille&scientificnames%5B%5D=Decapterus+macarellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-831",
+      "name_in_source": "Caranx sexfasciatus",
+      "aphia_id_in_source": 218404,
+      "accepted_name": "Caranx sexfasciatus",
+      "accepted_aphia_id": 218404,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218404",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangoides+orthogrammus&scientificnames%5B%5D=Caranx+ignobilis&scientificnames%5B%5D=Caranx+sexfasciatus&scientificnames%5B%5D=Caranx+tille&scientificnames%5B%5D=Decapterus+macarellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Quoy & Gaimard, 1825",
+      "accepted_authority": "Quoy & Gaimard, 1825"
+    },
+    {
+      "report": "KEY-831",
+      "name_in_source": "Caranx tille",
+      "aphia_id_in_source": 218418,
+      "accepted_name": "Caranx tille",
+      "accepted_aphia_id": 218418,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218418",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangoides+orthogrammus&scientificnames%5B%5D=Caranx+ignobilis&scientificnames%5B%5D=Caranx+sexfasciatus&scientificnames%5B%5D=Caranx+tille&scientificnames%5B%5D=Decapterus+macarellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1833",
+      "accepted_authority": "Cuvier, 1833"
+    },
+    {
+      "report": "KEY-829",
+      "name_in_source": "Decapterus macarellus",
+      "aphia_id_in_source": 126807,
+      "accepted_name": "Decapterus macarellus",
+      "accepted_aphia_id": 126807,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126807",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Carangoides+orthogrammus&scientificnames%5B%5D=Caranx+ignobilis&scientificnames%5B%5D=Caranx+sexfasciatus&scientificnames%5B%5D=Caranx+tille&scientificnames%5B%5D=Decapterus+macarellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-829",
+      "name_in_source": "Decapterus macrosoma",
+      "aphia_id_in_source": 218426,
+      "accepted_name": "Decapterus macrosoma",
+      "accepted_aphia_id": 218426,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218426",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decapterus+macrosoma&scientificnames%5B%5D=Decapterus+muroadsi&scientificnames%5B%5D=Flavocaranx+bajad&scientificnames%5B%5D=Gerres+erythrourus&scientificnames%5B%5D=Lutjanus+argentimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1851",
+      "accepted_authority": "Bleeker, 1851"
+    },
+    {
+      "report": "KEY-829",
+      "name_in_source": "Decapterus muroadsi",
+      "aphia_id_in_source": 273279,
+      "accepted_name": "Decapterus muroadsi",
+      "accepted_aphia_id": 273279,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decapterus+macrosoma&scientificnames%5B%5D=Decapterus+muroadsi&scientificnames%5B%5D=Flavocaranx+bajad&scientificnames%5B%5D=Gerres+erythrourus&scientificnames%5B%5D=Lutjanus+argentimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Temminck & Schlegel, 1844)",
+      "accepted_authority": "(Temminck & Schlegel, 1844)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Flavocaranx bajad",
+      "aphia_id_in_source": 1802008,
+      "accepted_name": "Flavocaranx bajad",
+      "accepted_aphia_id": 1802008,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802008",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decapterus+macrosoma&scientificnames%5B%5D=Decapterus+muroadsi&scientificnames%5B%5D=Flavocaranx+bajad&scientificnames%5B%5D=Gerres+erythrourus&scientificnames%5B%5D=Lutjanus+argentimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-838",
+      "name_in_source": "Gerres erythrourus",
+      "aphia_id_in_source": 218533,
+      "accepted_name": "Gerres erythrourus",
+      "accepted_aphia_id": 218533,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decapterus+macrosoma&scientificnames%5B%5D=Decapterus+muroadsi&scientificnames%5B%5D=Flavocaranx+bajad&scientificnames%5B%5D=Gerres+erythrourus&scientificnames%5B%5D=Lutjanus+argentimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1791)",
+      "accepted_authority": "(Bloch, 1791)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus argentimaculatus",
+      "aphia_id_in_source": 218498,
+      "accepted_name": "Lutjanus argentimaculatus",
+      "accepted_aphia_id": 218498,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218498",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Decapterus+macrosoma&scientificnames%5B%5D=Decapterus+muroadsi&scientificnames%5B%5D=Flavocaranx+bajad&scientificnames%5B%5D=Gerres+erythrourus&scientificnames%5B%5D=Lutjanus+argentimaculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus biguttatus",
+      "aphia_id_in_source": 276525,
+      "accepted_name": "Lutjanus biguttatus",
+      "accepted_aphia_id": 276525,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276525",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+biguttatus&scientificnames%5B%5D=Lutjanus+bohar&scientificnames%5B%5D=Lutjanus+decussatus&scientificnames%5B%5D=Lutjanus+erythropterus&scientificnames%5B%5D=Lutjanus+fulviflamma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1830)",
+      "accepted_authority": "(Valenciennes, 1830)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus bohar",
+      "aphia_id_in_source": 218479,
+      "accepted_name": "Lutjanus bohar",
+      "accepted_aphia_id": 218479,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218479",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+biguttatus&scientificnames%5B%5D=Lutjanus+bohar&scientificnames%5B%5D=Lutjanus+decussatus&scientificnames%5B%5D=Lutjanus+erythropterus&scientificnames%5B%5D=Lutjanus+fulviflamma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus decussatus",
+      "aphia_id_in_source": 276530,
+      "accepted_name": "Lutjanus decussatus",
+      "accepted_aphia_id": 276530,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276530",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+biguttatus&scientificnames%5B%5D=Lutjanus+bohar&scientificnames%5B%5D=Lutjanus+decussatus&scientificnames%5B%5D=Lutjanus+erythropterus&scientificnames%5B%5D=Lutjanus+fulviflamma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1828)",
+      "accepted_authority": "(Cuvier, 1828)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus erythropterus",
+      "aphia_id_in_source": 276534,
+      "accepted_name": "Lutjanus erythropterus",
+      "accepted_aphia_id": 276534,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276534",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+biguttatus&scientificnames%5B%5D=Lutjanus+bohar&scientificnames%5B%5D=Lutjanus+decussatus&scientificnames%5B%5D=Lutjanus+erythropterus&scientificnames%5B%5D=Lutjanus+fulviflamma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bloch, 1790",
+      "accepted_authority": "Bloch, 1790"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus fulviflamma",
+      "aphia_id_in_source": 218490,
+      "accepted_name": "Lutjanus fulviflamma",
+      "accepted_aphia_id": 218490,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+biguttatus&scientificnames%5B%5D=Lutjanus+bohar&scientificnames%5B%5D=Lutjanus+decussatus&scientificnames%5B%5D=Lutjanus+erythropterus&scientificnames%5B%5D=Lutjanus+fulviflamma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus gibbus",
+      "aphia_id_in_source": 218480,
+      "accepted_name": "Lutjanus gibbus",
+      "accepted_aphia_id": 218480,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218480",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+gibbus&scientificnames%5B%5D=Lutjanus+johnii&scientificnames%5B%5D=Lutjanus+kasmira&scientificnames%5B%5D=Lutjanus+lemniscatus&scientificnames%5B%5D=Lutjanus+monostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus johnii",
+      "aphia_id_in_source": 218496,
+      "accepted_name": "Lutjanus johnii",
+      "accepted_aphia_id": 218496,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218496",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+gibbus&scientificnames%5B%5D=Lutjanus+johnii&scientificnames%5B%5D=Lutjanus+kasmira&scientificnames%5B%5D=Lutjanus+lemniscatus&scientificnames%5B%5D=Lutjanus+monostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1792)",
+      "accepted_authority": "(Bloch, 1792)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus kasmira",
+      "aphia_id_in_source": 218482,
+      "accepted_name": "Lutjanus kasmira",
+      "accepted_aphia_id": 218482,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218482",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+gibbus&scientificnames%5B%5D=Lutjanus+johnii&scientificnames%5B%5D=Lutjanus+kasmira&scientificnames%5B%5D=Lutjanus+lemniscatus&scientificnames%5B%5D=Lutjanus+monostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus lemniscatus",
+      "aphia_id_in_source": 218485,
+      "accepted_name": "Lutjanus lemniscatus",
+      "accepted_aphia_id": 218485,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218485",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+gibbus&scientificnames%5B%5D=Lutjanus+johnii&scientificnames%5B%5D=Lutjanus+kasmira&scientificnames%5B%5D=Lutjanus+lemniscatus&scientificnames%5B%5D=Lutjanus+monostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus monostigma",
+      "aphia_id_in_source": 218474,
+      "accepted_name": "Lutjanus monostigma",
+      "accepted_aphia_id": 218474,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218474",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+gibbus&scientificnames%5B%5D=Lutjanus+johnii&scientificnames%5B%5D=Lutjanus+kasmira&scientificnames%5B%5D=Lutjanus+lemniscatus&scientificnames%5B%5D=Lutjanus+monostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1828)",
+      "accepted_authority": "(Cuvier, 1828)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus quinquelineatus",
+      "aphia_id_in_source": 218497,
+      "accepted_name": "Lutjanus quinquelineatus",
+      "accepted_aphia_id": 218497,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218497",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+quinquelineatus&scientificnames%5B%5D=Lutjanus+russellii&scientificnames%5B%5D=Lutjanus+sebae&scientificnames%5B%5D=Lutjanus+vitta&scientificnames%5B%5D=Platycaranx+malabaricus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus russellii",
+      "aphia_id_in_source": 218473,
+      "accepted_name": "Lutjanus russellii",
+      "accepted_aphia_id": 218473,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218473",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+quinquelineatus&scientificnames%5B%5D=Lutjanus+russellii&scientificnames%5B%5D=Lutjanus+sebae&scientificnames%5B%5D=Lutjanus+vitta&scientificnames%5B%5D=Platycaranx+malabaricus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1849)",
+      "accepted_authority": "(Bleeker, 1849)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus sebae",
+      "aphia_id_in_source": 218499,
+      "accepted_name": "Lutjanus sebae",
+      "accepted_aphia_id": 218499,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218499",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+quinquelineatus&scientificnames%5B%5D=Lutjanus+russellii&scientificnames%5B%5D=Lutjanus+sebae&scientificnames%5B%5D=Lutjanus+vitta&scientificnames%5B%5D=Platycaranx+malabaricus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1816)",
+      "accepted_authority": "(Cuvier, 1816)"
+    },
+    {
+      "report": "KEY-836",
+      "name_in_source": "Lutjanus vitta",
+      "aphia_id_in_source": 218483,
+      "accepted_name": "Lutjanus vitta",
+      "accepted_aphia_id": 218483,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218483",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+quinquelineatus&scientificnames%5B%5D=Lutjanus+russellii&scientificnames%5B%5D=Lutjanus+sebae&scientificnames%5B%5D=Lutjanus+vitta&scientificnames%5B%5D=Platycaranx+malabaricus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Quoy & Gaimard, 1824)",
+      "accepted_authority": "(Quoy & Gaimard, 1824)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Platycaranx malabaricus",
+      "aphia_id_in_source": 1802012,
+      "accepted_name": "Platycaranx malabaricus",
+      "accepted_aphia_id": 1802012,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802012",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lutjanus+quinquelineatus&scientificnames%5B%5D=Lutjanus+russellii&scientificnames%5B%5D=Lutjanus+sebae&scientificnames%5B%5D=Lutjanus+vitta&scientificnames%5B%5D=Platycaranx+malabaricus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-832",
+      "name_in_source": "Turrum gymnostethus",
+      "aphia_id_in_source": 1802028,
+      "accepted_name": "Turrum gymnostethus",
+      "accepted_aphia_id": 1802028,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1802028",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Turrum+gymnostethus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-833",
+      "name_in_source": "Aurigequula longispina",
+      "aphia_id_in_source": 1888059,
+      "accepted_name": "Aurigequula longispinis",
+      "accepted_aphia_id": 1888059,
+      "status": "authority_spelling_variant",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1888059",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aurigequula%20longispinis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Accepted WoRMS spelling Aurigequula longispinis (Valenciennes, 1835); exact longispina no record. Abraham/Joshi/Murty2011 Plazi treatment explicitly Aurigequula longispina (Valenciennes, 1835), Leiognathus longispina Valenciennes, 1835, no reidentification.",
+      "authority_disambiguation": "Equula longispinis Valenciennes 1835 Aphia317903 → Aurigequula longispinis, distinct from Equula longispina De Vis 1884 Aphia317902 → Equulites leuciscus.",
+      "other_authority_name": "Aurigequula longispina (Valenciennes, 1835)",
+      "other_authority_source": "https://treatment.plazi.org/GgServer/xml/03F687F0FFA5E70F1988FDAD2FC544B2"
     }
   ],
   "unresolved_name_notes": [
