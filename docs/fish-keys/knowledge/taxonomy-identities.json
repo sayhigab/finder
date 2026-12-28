@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3815 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3824 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -27265,6 +27265,91 @@
       "rank": "species",
       "name": "Pomacanthus xanthometopon",
       "parent_id": 159286
+    },
+    "125527": {
+      "rank": "family",
+      "name": "Cepolidae",
+      "parent_id": 1916083
+    },
+    "206264": {
+      "rank": "genus",
+      "name": "Acanthocepola",
+      "parent_id": 125527
+    },
+    "278762": {
+      "rank": "species",
+      "name": "Acanthocepola abbreviata",
+      "parent_id": 206264
+    },
+    "278763": {
+      "rank": "species",
+      "name": "Acanthocepola krusensternii",
+      "parent_id": 206264
+    },
+    "278764": {
+      "rank": "species",
+      "name": "Acanthocepola limbata",
+      "parent_id": 206264
+    },
+    "268654": {
+      "rank": "genus",
+      "name": "Carasobarbus",
+      "parent_id": 826614
+    },
+    "1020743": {
+      "rank": "species",
+      "name": "Carasobarbus canis",
+      "parent_id": 268654
+    },
+    "474116": {
+      "rank": "genus",
+      "name": "Luciobarbus",
+      "parent_id": 826614
+    },
+    "1022203": {
+      "rank": "species",
+      "name": "Luciobarbus longiceps",
+      "parent_id": 474116
+    },
+    "268644": {
+      "rank": "genus",
+      "name": "Capoeta",
+      "parent_id": 154163
+    },
+    "862540": {
+      "rank": "species",
+      "name": "Capoeta damascina",
+      "parent_id": 268644
+    },
+    "125953": {
+      "rank": "genus",
+      "name": "Cepola",
+      "parent_id": 125527
+    },
+    "273318": {
+      "rank": "species",
+      "name": "Cepola australis",
+      "parent_id": 125953
+    },
+    "273321": {
+      "rank": "species",
+      "name": "Cepola schlegelii",
+      "parent_id": 125953
+    },
+    "267087": {
+      "rank": "subfamily",
+      "name": "Etroplinae",
+      "parent_id": 151383
+    },
+    "269120": {
+      "rank": "genus",
+      "name": "Etroplus",
+      "parent_id": 267087
+    },
+    "280728": {
+      "rank": "species",
+      "name": "Etroplus suratensis",
+      "parent_id": 269120
     }
   },
   "species_mappings": [
@@ -75158,6 +75243,174 @@
       "authority_unacceptreason": null,
       "name_authority": "(Bleeker, 1853)",
       "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Acanthocepola abbreviata",
+      "aphia_id_in_source": 278762,
+      "accepted_name": "Acanthocepola abbreviata",
+      "accepted_aphia_id": 278762,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278762",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthocepola+abbreviata&scientificnames%5B%5D=Acanthocepola+krusensternii&scientificnames%5B%5D=Acanthocepola+limbata&scientificnames%5B%5D=Barbus+canis&scientificnames%5B%5D=Barbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1835)",
+      "accepted_authority": "(Valenciennes, 1835)"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Acanthocepola krusensternii",
+      "aphia_id_in_source": 278763,
+      "accepted_name": "Acanthocepola krusensternii",
+      "accepted_aphia_id": 278763,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278763",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthocepola+abbreviata&scientificnames%5B%5D=Acanthocepola+krusensternii&scientificnames%5B%5D=Acanthocepola+limbata&scientificnames%5B%5D=Barbus+canis&scientificnames%5B%5D=Barbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Temminck & Schlegel, 1845)",
+      "accepted_authority": "(Temminck & Schlegel, 1845)"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Acanthocepola limbata",
+      "aphia_id_in_source": 278764,
+      "accepted_name": "Acanthocepola limbata",
+      "accepted_aphia_id": 278764,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278764",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthocepola+abbreviata&scientificnames%5B%5D=Acanthocepola+krusensternii&scientificnames%5B%5D=Acanthocepola+limbata&scientificnames%5B%5D=Barbus+canis&scientificnames%5B%5D=Barbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1835)",
+      "accepted_authority": "(Valenciennes, 1835)"
+    },
+    {
+      "report": "KEY-792",
+      "name_in_source": "Barbus canis",
+      "aphia_id_in_source": 1022206,
+      "accepted_name": "Carasobarbus canis",
+      "accepted_aphia_id": 1020743,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020743",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthocepola+abbreviata&scientificnames%5B%5D=Acanthocepola+krusensternii&scientificnames%5B%5D=Acanthocepola+limbata&scientificnames%5B%5D=Barbus+canis&scientificnames%5B%5D=Barbus+longiceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Valenciennes, 1842",
+      "accepted_authority": "(Valenciennes, 1842)"
+    },
+    {
+      "report": "KEY-792",
+      "name_in_source": "Barbus longiceps",
+      "aphia_id_in_source": 1044793,
+      "accepted_name": "Luciobarbus longiceps",
+      "accepted_aphia_id": 1022203,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthocepola+abbreviata&scientificnames%5B%5D=Acanthocepola+krusensternii&scientificnames%5B%5D=Acanthocepola+limbata&scientificnames%5B%5D=Barbus+canis&scientificnames%5B%5D=Barbus+longiceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1842",
+      "accepted_authority": "(Valenciennes, 1842)"
+    },
+    {
+      "report": "KEY-792",
+      "name_in_source": "Capoeta damascina",
+      "aphia_id_in_source": 862540,
+      "accepted_name": "Capoeta damascina",
+      "accepted_aphia_id": 862540,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/862540",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Capoeta+damascina&scientificnames%5B%5D=Carasobarbus+canis&scientificnames%5B%5D=Cepola+abbreviata&scientificnames%5B%5D=Cepola+abreviata&scientificnames%5B%5D=Cepola+australis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1842)",
+      "accepted_authority": "(Valenciennes, 1842)"
+    },
+    {
+      "report": "KEY-792",
+      "name_in_source": "Carasobarbus canis",
+      "aphia_id_in_source": 1020743,
+      "accepted_name": "Carasobarbus canis",
+      "accepted_aphia_id": 1020743,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020743",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Capoeta+damascina&scientificnames%5B%5D=Carasobarbus+canis&scientificnames%5B%5D=Cepola+abbreviata&scientificnames%5B%5D=Cepola+abreviata&scientificnames%5B%5D=Cepola+australis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1842)",
+      "accepted_authority": "(Valenciennes, 1842)"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Cepola abbreviata",
+      "aphia_id_in_source": 302587,
+      "accepted_name": "Acanthocepola abbreviata",
+      "accepted_aphia_id": 278762,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278762",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Capoeta+damascina&scientificnames%5B%5D=Carasobarbus+canis&scientificnames%5B%5D=Cepola+abbreviata&scientificnames%5B%5D=Cepola+abreviata&scientificnames%5B%5D=Cepola+australis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1835",
+      "accepted_authority": "(Valenciennes, 1835)"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Cepola australis",
+      "aphia_id_in_source": 273318,
+      "accepted_name": "Cepola australis",
+      "accepted_aphia_id": 273318,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273318",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Capoeta+damascina&scientificnames%5B%5D=Carasobarbus+canis&scientificnames%5B%5D=Cepola+abbreviata&scientificnames%5B%5D=Cepola+abreviata&scientificnames%5B%5D=Cepola+australis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilby, 1899",
+      "accepted_authority": "Ogilby, 1899"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Cepola schlegelii",
+      "aphia_id_in_source": 273321,
+      "accepted_name": "Cepola schlegelii",
+      "accepted_aphia_id": 273321,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273321",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cepola+schlegelii&scientificnames%5B%5D=Etroplus+suratensis&scientificnames%5B%5D=Luciobarbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1854",
+      "accepted_authority": "Bleeker, 1854"
+    },
+    {
+      "report": "KEY-790",
+      "name_in_source": "Etroplus suratensis",
+      "aphia_id_in_source": 280728,
+      "accepted_name": "Etroplus suratensis",
+      "accepted_aphia_id": 280728,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280728",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cepola+schlegelii&scientificnames%5B%5D=Etroplus+suratensis&scientificnames%5B%5D=Luciobarbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "KEY-792",
+      "name_in_source": "Luciobarbus longiceps",
+      "aphia_id_in_source": 1022203,
+      "accepted_name": "Luciobarbus longiceps",
+      "accepted_aphia_id": 1022203,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cepola+schlegelii&scientificnames%5B%5D=Etroplus+suratensis&scientificnames%5B%5D=Luciobarbus+longiceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1842)",
+      "accepted_authority": "(Valenciennes, 1842)"
     }
   ],
   "unresolved_name_notes": [
@@ -75221,6 +75474,12 @@
       "name_in_source": "Pomacanthus xanthometapon",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+xanthometapon&scientificnames%5B%5D=Pomacanthus+xanthometopon&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-789",
+      "name_in_source": "Cepola abreviata",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Capoeta+damascina&scientificnames%5B%5D=Carasobarbus+canis&scientificnames%5B%5D=Cepola+abbreviata&scientificnames%5B%5D=Cepola+abreviata&scientificnames%5B%5D=Cepola+australis&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
