@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3934 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3946 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -28175,6 +28175,106 @@
       "rank": "species",
       "name": "Upeneus luzonius",
       "parent_id": 126036
+    },
+    "268705": {
+      "rank": "genus",
+      "name": "Chaetodermis",
+      "parent_id": 125610
+    },
+    "280112": {
+      "rank": "species",
+      "name": "Chaetodermis penicilligerus",
+      "parent_id": 268705
+    },
+    "204543": {
+      "rank": "genus",
+      "name": "Chlorurus",
+      "parent_id": 1844755
+    },
+    "219081": {
+      "rank": "species",
+      "name": "Chlorurus japanensis",
+      "parent_id": 204543
+    },
+    "219082": {
+      "rank": "species",
+      "name": "Chlorurus sordidus",
+      "parent_id": 204543
+    },
+    "1804087": {
+      "rank": "species",
+      "name": "Choerodon typus",
+      "parent_id": 204382
+    },
+    "204143": {
+      "rank": "genus",
+      "name": "Epibulus",
+      "parent_id": 267103
+    },
+    "218972": {
+      "rank": "species",
+      "name": "Epibulus insidiator",
+      "parent_id": 204143
+    },
+    "206311": {
+      "rank": "genus",
+      "name": "Iniistius",
+      "parent_id": 267106
+    },
+    "712761": {
+      "rank": "species",
+      "name": "Iniistius evides",
+      "parent_id": 206311
+    },
+    "206458": {
+      "rank": "genus",
+      "name": "Hipposcarus",
+      "parent_id": 1844755
+    },
+    "278899": {
+      "rank": "species",
+      "name": "Hipposcarus longiceps",
+      "parent_id": 206458
+    },
+    "276256": {
+      "rank": "species",
+      "name": "Monacanthus chinensis",
+      "parent_id": 159496
+    },
+    "1902563": {
+      "rank": "suborder",
+      "name": "Psettodoidei",
+      "parent_id": 10331
+    },
+    "154167": {
+      "rank": "family",
+      "name": "Psettodidae",
+      "parent_id": 1902563
+    },
+    "203922": {
+      "rank": "genus",
+      "name": "Psettodes",
+      "parent_id": 154167
+    },
+    "219788": {
+      "rank": "species",
+      "name": "Psettodes erumei",
+      "parent_id": 203922
+    },
+    "219127": {
+      "rank": "species",
+      "name": "Scarus ghobban",
+      "parent_id": 159299
+    },
+    "219129": {
+      "rank": "species",
+      "name": "Scarus niger",
+      "parent_id": 159299
+    },
+    "367210": {
+      "rank": "species",
+      "name": "Scarus rivulatus",
+      "parent_id": 159299
     }
   },
   "species_mappings": [
@@ -78281,6 +78381,257 @@
       "authority_status": "accepted",
       "authority_unacceptreason": null,
       "source_id_basis": "Historical typography Day1878 Scolopsis Vosmeri, epithet capitalization only; existing exact accepted WoRMS lower-case Scolopsis vosmeri Aphia209217. Nominal crosswalk only, historical concept includes japonicus and kurite and remains inference_eligible false."
+    },
+    {
+      "report": "KEY-859",
+      "name_in_source": "Acanthurus strigosus",
+      "aphia_id_in_source": 301910,
+      "accepted_name": "Ctenochaetus strigosus",
+      "accepted_aphia_id": 219658,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219658",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+strigosus&scientificnames%5B%5D=Amphacanthus+guttatus&scientificnames%5B%5D=Chaetodermis+penicilligerus&scientificnames%5B%5D=Chaetodon+canaliculatus&scientificnames%5B%5D=Chlorurus+japanensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bennett, 1828",
+      "accepted_authority": "(Bennett, 1828)"
+    },
+    {
+      "report": "KEY-858",
+      "name_in_source": "Amphacanthus guttatus",
+      "aphia_id_in_source": 316231,
+      "accepted_name": "Siganus guttatus",
+      "accepted_aphia_id": 273913,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273913",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+strigosus&scientificnames%5B%5D=Amphacanthus+guttatus&scientificnames%5B%5D=Chaetodermis+penicilligerus&scientificnames%5B%5D=Chaetodon+canaliculatus&scientificnames%5B%5D=Chlorurus+japanensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-867",
+      "name_in_source": "Chaetodermis penicilligerus",
+      "aphia_id_in_source": 280112,
+      "accepted_name": "Chaetodermis penicilligerus",
+      "accepted_aphia_id": 280112,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280112",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+strigosus&scientificnames%5B%5D=Amphacanthus+guttatus&scientificnames%5B%5D=Chaetodermis+penicilligerus&scientificnames%5B%5D=Chaetodon+canaliculatus&scientificnames%5B%5D=Chlorurus+japanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1816)",
+      "accepted_authority": "(Cuvier, 1816)"
+    },
+    {
+      "report": "KEY-858",
+      "name_in_source": "Chaetodon canaliculatus",
+      "aphia_id_in_source": 302640,
+      "accepted_name": "Siganus canaliculatus",
+      "accepted_aphia_id": 219687,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219687",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+strigosus&scientificnames%5B%5D=Amphacanthus+guttatus&scientificnames%5B%5D=Chaetodermis+penicilligerus&scientificnames%5B%5D=Chaetodon+canaliculatus&scientificnames%5B%5D=Chlorurus+japanensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Park, 1797",
+      "accepted_authority": "(Park, 1797)"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Chlorurus japanensis",
+      "aphia_id_in_source": 219081,
+      "accepted_name": "Chlorurus japanensis",
+      "accepted_aphia_id": 219081,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219081",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acanthurus+strigosus&scientificnames%5B%5D=Amphacanthus+guttatus&scientificnames%5B%5D=Chaetodermis+penicilligerus&scientificnames%5B%5D=Chaetodon+canaliculatus&scientificnames%5B%5D=Chlorurus+japanensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1789)",
+      "accepted_authority": "(Bloch, 1789)"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Chlorurus sordidus",
+      "aphia_id_in_source": 219082,
+      "accepted_name": "Chlorurus sordidus",
+      "accepted_aphia_id": 219082,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219082",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorurus+sordidus&scientificnames%5B%5D=Choerodon+typus&scientificnames%5B%5D=Epibulus+insidiator&scientificnames%5B%5D=Filistriatus+sexfilis&scientificnames%5B%5D=Hemipteronotus+evides&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-855",
+      "name_in_source": "Choerodon typus",
+      "aphia_id_in_source": 1804087,
+      "accepted_name": "Choerodon typus",
+      "accepted_aphia_id": 1804087,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1804087",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorurus+sordidus&scientificnames%5B%5D=Choerodon+typus&scientificnames%5B%5D=Epibulus+insidiator&scientificnames%5B%5D=Filistriatus+sexfilis&scientificnames%5B%5D=Hemipteronotus+evides&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1856)",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "KEY-855",
+      "name_in_source": "Epibulus insidiator",
+      "aphia_id_in_source": 218972,
+      "accepted_name": "Epibulus insidiator",
+      "accepted_aphia_id": 218972,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218972",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorurus+sordidus&scientificnames%5B%5D=Choerodon+typus&scientificnames%5B%5D=Epibulus+insidiator&scientificnames%5B%5D=Filistriatus+sexfilis&scientificnames%5B%5D=Hemipteronotus+evides&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pallas, 1770)",
+      "accepted_authority": "(Pallas, 1770)"
+    },
+    {
+      "report": "KEY-854",
+      "name_in_source": "Filistriatus sexfilis",
+      "aphia_id_in_source": 1836616,
+      "accepted_name": "Filistriatus sexfilis",
+      "accepted_aphia_id": 1836616,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1836616",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorurus+sordidus&scientificnames%5B%5D=Choerodon+typus&scientificnames%5B%5D=Epibulus+insidiator&scientificnames%5B%5D=Filistriatus+sexfilis&scientificnames%5B%5D=Hemipteronotus+evides&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1831)",
+      "accepted_authority": "(Valenciennes, 1831)"
+    },
+    {
+      "report": "KEY-855",
+      "name_in_source": "Hemipteronotus evides",
+      "aphia_id_in_source": 311510,
+      "accepted_name": "Iniistius evides",
+      "accepted_aphia_id": 712761,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712761",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chlorurus+sordidus&scientificnames%5B%5D=Choerodon+typus&scientificnames%5B%5D=Epibulus+insidiator&scientificnames%5B%5D=Filistriatus+sexfilis&scientificnames%5B%5D=Hemipteronotus+evides&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Richardson, 1909",
+      "accepted_authority": "(Jordan & Richardson, 1909)"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Hipposcarus longiceps",
+      "aphia_id_in_source": 278899,
+      "accepted_name": "Hipposcarus longiceps",
+      "accepted_aphia_id": 278899,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hipposcarus+longiceps&scientificnames%5B%5D=Julis+lunaris&scientificnames%5B%5D=Monacanthus+chinensis&scientificnames%5B%5D=Psettodes+erumei&scientificnames%5B%5D=Pseudoscarus+hypselopterus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1840)",
+      "accepted_authority": "(Valenciennes, 1840)"
+    },
+    {
+      "report": "KEY-855",
+      "name_in_source": "Julis lunaris",
+      "aphia_id_in_source": 1370082,
+      "accepted_name": "Thalassoma lunare",
+      "accepted_aphia_id": 212209,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212209",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hipposcarus+longiceps&scientificnames%5B%5D=Julis+lunaris&scientificnames%5B%5D=Monacanthus+chinensis&scientificnames%5B%5D=Psettodes+erumei&scientificnames%5B%5D=Pseudoscarus+hypselopterus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-867",
+      "name_in_source": "Monacanthus chinensis",
+      "aphia_id_in_source": 276256,
+      "accepted_name": "Monacanthus chinensis",
+      "accepted_aphia_id": 276256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hipposcarus+longiceps&scientificnames%5B%5D=Julis+lunaris&scientificnames%5B%5D=Monacanthus+chinensis&scientificnames%5B%5D=Psettodes+erumei&scientificnames%5B%5D=Pseudoscarus+hypselopterus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Osbeck, 1765)",
+      "accepted_authority": "(Osbeck, 1765)"
+    },
+    {
+      "report": "KEY-866",
+      "name_in_source": "Psettodes erumei",
+      "aphia_id_in_source": 219788,
+      "accepted_name": "Psettodes erumei",
+      "accepted_aphia_id": 219788,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219788",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hipposcarus+longiceps&scientificnames%5B%5D=Julis+lunaris&scientificnames%5B%5D=Monacanthus+chinensis&scientificnames%5B%5D=Psettodes+erumei&scientificnames%5B%5D=Pseudoscarus+hypselopterus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Scarus ghobban",
+      "aphia_id_in_source": 219127,
+      "accepted_name": "Scarus ghobban",
+      "accepted_aphia_id": 219127,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219127",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudoscarus+javanicus&scientificnames%5B%5D=Pseudoscarus+rubroviolaceus&scientificnames%5B%5D=Scarus+ghobban&scientificnames%5B%5D=Scarus+niger&scientificnames%5B%5D=Scarus+rivulatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Forsskål, 1775",
+      "accepted_authority": "Forsskål, 1775"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Scarus niger",
+      "aphia_id_in_source": 219129,
+      "accepted_name": "Scarus niger",
+      "accepted_aphia_id": 219129,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219129",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudoscarus+javanicus&scientificnames%5B%5D=Pseudoscarus+rubroviolaceus&scientificnames%5B%5D=Scarus+ghobban&scientificnames%5B%5D=Scarus+niger&scientificnames%5B%5D=Scarus+rivulatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Forsskål, 1775",
+      "accepted_authority": "Forsskål, 1775"
+    },
+    {
+      "report": "KEY-858",
+      "name_in_source": "Teuthis oramin",
+      "aphia_id_in_source": 321962,
+      "accepted_name": "Siganus canaliculatus",
+      "accepted_aphia_id": 219687,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219687",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Teuthis+oramin&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Park, 1797)"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Scarus rivulatus",
+      "aphia_id_in_source": 367210,
+      "accepted_name": "Scarus rivulatus",
+      "accepted_aphia_id": 367210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/367210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scarus%20rivulatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "FoA modern parrotfish Scarus profile in Scaridae/Labridae, accepted Valenciennes1840. Distinct homonymous misspelling Forsskål & Niebuhr1775 Aphia276059 → Siganus rivulatus (rabbitfish, different family). Scope explicitly Scarus parrotfish; no specimen reidentification."
     }
   ],
   "unresolved_name_notes": [
@@ -78368,6 +78719,24 @@
       "name_in_source": "Diagramma lineatum",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Pseudoscarus hypselopterus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hipposcarus+longiceps&scientificnames%5B%5D=Julis+lunaris&scientificnames%5B%5D=Monacanthus+chinensis&scientificnames%5B%5D=Psettodes+erumei&scientificnames%5B%5D=Pseudoscarus+hypselopterus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Pseudoscarus javanicus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudoscarus+javanicus&scientificnames%5B%5D=Pseudoscarus+rubroviolaceus&scientificnames%5B%5D=Scarus+ghobban&scientificnames%5B%5D=Scarus+niger&scientificnames%5B%5D=Scarus+rivulatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-857",
+      "name_in_source": "Pseudoscarus rubroviolaceus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudoscarus+javanicus&scientificnames%5B%5D=Pseudoscarus+rubroviolaceus&scientificnames%5B%5D=Scarus+ghobban&scientificnames%5B%5D=Scarus+niger&scientificnames%5B%5D=Scarus+rivulatus&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
