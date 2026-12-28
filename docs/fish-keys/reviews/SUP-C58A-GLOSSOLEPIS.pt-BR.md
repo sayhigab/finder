@@ -1,0 +1,3 @@
+# Suplemento histórico — revisão
+Leituras independentes congeladas C58A-first e C58A-second, cotejo posterior. Fatos de duas descrições nominais históricas, sem contar KEY1251 como chave completa ou restaurar alternativas. Weber & de Beaufort 1922 pp290 Melanotaenia multisquamata e Weber 1908 pp241–242 Glossolepis incisus, ambas fontes diretamente verificadas pós-freeze. OCR das fórmulas problemático, omissão. Exemplares Sentani n8, 87–100mm, marca nucal em um exemplar explicitamente não geral; coloração álcool. Não mapear automaticamente para espécie moderna.
+46 fatos aprovados com fontes verificadas, sem duplicatas exactas, equals sempre value; não copiar a chave restrita. Repositório não alterado.
