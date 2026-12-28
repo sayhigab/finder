@@ -206,11 +206,12 @@
       "suborder": "Balistoidei",
       "genus_candidates": [
         "Aluterus",
+        "Cantherhines",
+        "Chaetodermis",
         "Monacanthus",
-        "Stephanolepis",
-        "Cantherhines"
+        "Stephanolepis"
       ],
-      "genus_provenance": "KEY-1107/1108/1110/1111; individual authority mappings in taxonomy-identities.json; order/suborder verified Catalog of Fishes 26/12/2026.",
+      "genus_provenance": "KEY-1107/1108/1110/1111; individual authority mappings in taxonomy-identities.json; order/suborder verified Catalog of Fishes 26/12/2026. Novos gêneros confirmados em https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Monacanthidae.",
       "status": "family_order_verified"
     },
     {
@@ -503,16 +504,18 @@
       "order": "Scombriformes",
       "suborder": "Scombroidei",
       "genus_candidates": [
-        "Scomber",
         "Acanthocybium",
-        "Scomberomorus",
-        "Sarda",
         "Auxis",
-        "Katsuwonus",
         "Euthynnus",
+        "Gymnosarda",
+        "Katsuwonus",
+        "Rastrelliger",
+        "Sarda",
+        "Scomber",
+        "Scomberomorus",
         "Thunnus"
       ],
-      "genus_provenance": "Taxa revisados nos relatórios Finder; família/ordem/subordem conforme Catalog of Fishes consultado 26/12/2026; candidatos não exaustivos; cadeia WoRMS preservada separadamente.",
+      "genus_provenance": "Taxa revisados nos relatórios Finder; família/ordem/subordem conforme Catalog of Fishes consultado 26/12/2026; candidatos não exaustivos; cadeia WoRMS preservada separadamente. Novos gêneros confirmados em https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Scombridae.",
       "status": "family_order_verified"
     },
     {
@@ -2344,6 +2347,7 @@
         "Bodianus",
         "Cheilinus",
         "Cheilio",
+        "Chlorurus",
         "Choerodon",
         "Cirrhilabrus",
         "Clepticus",
@@ -2352,9 +2356,11 @@
         "Decodon",
         "Diproctacanthus",
         "Doratonotus",
+        "Epibulus",
         "Gomphosus",
         "Halichoeres",
         "Hemigymnus",
+        "Hipposcarus",
         "Lachnolaimus",
         "Macropharyngodon",
         "Nicholsina",
@@ -2367,7 +2373,7 @@
         "Thalassoma",
         "Xyrichtys"
       ],
-      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately. Novos gêneros confirmados em https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Labridae.",
       "status": "family_order_verified"
     },
     {
@@ -3501,6 +3507,16 @@
         "Drepane"
       ],
       "genus_provenance": "Catalog of Fishes classification https://www.calacademy.org/scientists/catalog-of-fishes-classification and Drepane valid direct https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?genid=1241; separate historical Ephippidae context and WoRMS.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Psettodidae",
+      "order": "Carangiformes",
+      "suborder": "Pleuronectoidei",
+      "genus_candidates": [
+        "Psettodes"
+      ],
+      "genus_provenance": "CAS classification official https://www.calacademy.org/scientists/catalog-of-fishes-classification and direct genus valid https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?genid=1313; independent WoRMS.",
       "status": "family_order_verified"
     }
   ]

@@ -3686,6 +3686,106 @@
       "rank": "genus",
       "name": "Parupeneus",
       "parent_id": 125547
+    },
+    "1915417": {
+      "rank": "order",
+      "name": "Polynemiformes",
+      "parent_id": 293496
+    },
+    "125551": {
+      "rank": "family",
+      "name": "Polynemidae",
+      "parent_id": 1915417
+    },
+    "1836601": {
+      "rank": "genus",
+      "name": "Filistriatus",
+      "parent_id": 125551
+    },
+    "1841861": {
+      "rank": "subfamily",
+      "name": "Hypsigenyinae",
+      "parent_id": 125541
+    },
+    "1843778": {
+      "rank": "tribe",
+      "name": "Hypsigenyini",
+      "parent_id": 1841861
+    },
+    "204382": {
+      "rank": "genus",
+      "name": "Choerodon",
+      "parent_id": 1843778
+    },
+    "1517490": {
+      "rank": "order",
+      "name": "Scombriformes",
+      "parent_id": 293496
+    },
+    "151748": {
+      "rank": "suborder",
+      "name": "Scombroidei",
+      "parent_id": 1517490
+    },
+    "125559": {
+      "rank": "family",
+      "name": "Scombridae",
+      "parent_id": 151748
+    },
+    "267118": {
+      "rank": "subfamily",
+      "name": "Scombrinae",
+      "parent_id": 125559
+    },
+    "126064": {
+      "rank": "genus",
+      "name": "Scomberomorus",
+      "parent_id": 267118
+    },
+    "126061": {
+      "rank": "genus",
+      "name": "Rastrelliger",
+      "parent_id": 267118
+    },
+    "148803": {
+      "rank": "order",
+      "name": "Pristiophoriformes",
+      "parent_id": 368412
+    },
+    "148804": {
+      "rank": "family",
+      "name": "Pristiophoridae",
+      "parent_id": 148803
+    },
+    "267046": {
+      "rank": "family",
+      "name": "Oxynotidae",
+      "parent_id": 10211
+    },
+    "1517433": {
+      "rank": "order",
+      "name": "Echinorhiniformes",
+      "parent_id": 368412
+    },
+    "105715": {
+      "rank": "family",
+      "name": "Echinorhinidae",
+      "parent_id": 1517433
+    },
+    "267047": {
+      "rank": "family",
+      "name": "Somniosidae",
+      "parent_id": 10211
+    },
+    "105692": {
+      "rank": "family",
+      "name": "Pseudotriakidae",
+      "parent_id": 10210
+    },
+    "105695": {
+      "rank": "family",
+      "name": "Triakidae",
+      "parent_id": 10210
     }
   },
   "rank_mappings": [
@@ -4035,6 +4135,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Cynoglossidae",
+      "reports": [
+        "KEY-866"
+      ],
+      "source_aphia_id": 125578,
+      "source_authority": "Jordan, 1888",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125578,
+      "accepted_name": "Cynoglossidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cynoglossidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125578",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Danionidae",
       "reports": [
         "KEY-493"
@@ -4084,6 +4200,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Echinorhinidae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 105715,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105715,
+      "accepted_name": "Echinorhinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Echinorhinidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105715",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Engraulidae",
       "reports": [
         "KEY-811"
@@ -4129,6 +4261,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acipenseridae&scientificnames%5B%5D=Amiidae&scientificnames%5B%5D=Aphredoderidae&scientificnames%5B%5D=Catostomidae&scientificnames%5B%5D=Centrarchidae&scientificnames%5B%5D=Clupeidae&scientificnames%5B%5D=Esocidae&scientificnames%5B%5D=Hiodontidae&scientificnames%5B%5D=Ictaluridae&scientificnames%5B%5D=Lepisosteidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154207",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Etmopteridae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 267045,
+      "source_authority": "Fowler, 1934",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267045,
+      "accepted_name": "Etmopteridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etmopteridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267045",
       "inference_eligible": false
     },
     {
@@ -4733,6 +4881,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Oxynotidae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 267046,
+      "source_authority": "Gill, 1863",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267046,
+      "accepted_name": "Oxynotidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Oxynotidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267046",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Paralepididae",
       "reports": [
         "KEY-593"
@@ -4847,6 +5011,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Polynemidae",
+      "reports": [
+        "KEY-854"
+      ],
+      "source_aphia_id": 125551,
+      "source_authority": "Rafinesque, 1815",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125551,
+      "accepted_name": "Polynemidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Polynemidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125551",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Pristidae",
       "reports": [
         "KEY-794",
@@ -4880,6 +5060,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Pristiophoridae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 148804,
+      "source_authority": "Bleeker, 1859",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 148804,
+      "accepted_name": "Pristiophoridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pristiophoridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148804",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Pseudocarchariidae",
       "reports": [
         "KEY-418"
@@ -4892,6 +5088,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudocarchariidae&scientificnames%5B%5D=Rhincodontidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Brachaelurus&scientificnames%5B%5D=Carcharias&scientificnames%5B%5D=Carcharodon&scientificnames%5B%5D=Chiloscyllium&scientificnames%5B%5D=Cirrhoscyllium&scientificnames%5B%5D=Eucrossorhinus&scientificnames%5B%5D=Ginglymostoma&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148835",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Pseudotriakidae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 105692,
+      "source_authority": "Gill, 1893",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105692,
+      "accepted_name": "Pseudotriakidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudotriakidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105692",
       "inference_eligible": false
     },
     {
@@ -5074,6 +5286,38 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Soleidae",
+      "reports": [
+        "KEY-866"
+      ],
+      "source_aphia_id": 125581,
+      "source_authority": "Bonaparte, 1833",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125581,
+      "accepted_name": "Soleidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Soleidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125581",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Somniosidae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 267047,
+      "source_authority": "Jordan, 1888",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267047,
+      "accepted_name": "Somniosidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Somniosidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267047",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Sphyrnidae",
       "reports": [
         "KEY-794"
@@ -5119,6 +5363,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105718",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Triakidae",
+      "reports": [
+        "KEY-868"
+      ],
+      "source_aphia_id": 105695,
+      "source_authority": "Gray, 1851",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 105695,
+      "accepted_name": "Triakidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triakidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105695",
       "inference_eligible": false
     },
     {
@@ -5189,7 +5449,8 @@
       "source_rank": "genus",
       "name_in_source": "Acanthurus",
       "reports": [
-        "KEY-367"
+        "KEY-367",
+        "KEY-859"
       ],
       "source_aphia_id": 125908,
       "source_authority": "Forsskål, 1775",
@@ -6564,6 +6825,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Choerodon",
+      "reports": [
+        "KEY-855"
+      ],
+      "source_aphia_id": 204382,
+      "source_authority": "Bleeker, 1847",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204382,
+      "accepted_name": "Choerodon",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Choerodon?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204382",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Chromis",
       "reports": [
         "KEY-1075",
@@ -6840,7 +7117,8 @@
       "source_rank": "genus",
       "name_in_source": "Ctenochaetus",
       "reports": [
-        "KEY-367"
+        "KEY-367",
+        "KEY-859"
       ],
       "source_aphia_id": 204635,
       "source_authority": "Gill, 1884",
@@ -6866,6 +7144,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Amblyotrypauchen&scientificnames%5B%5D=Belobranchus&scientificnames%5B%5D=Bostrychus&scientificnames%5B%5D=Brachyamblyopus&scientificnames%5B%5D=Bunaka&scientificnames%5B%5D=Butis&scientificnames%5B%5D=Caragobius&scientificnames%5B%5D=Ctenotrypauchen&scientificnames%5B%5D=Gobiomorphus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206096",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Cybium",
+      "reports": [
+        "KEY-863"
+      ],
+      "source_aphia_id": 296446,
+      "source_authority": "Cuvier, 1829",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126064,
+      "accepted_name": "Scomberomorus",
+      "nomenclatural_status": "unaccepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cybium?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126064",
       "inference_eligible": false
     },
     {
@@ -7395,6 +7689,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diplophos&scientificnames%5B%5D=Dormitator&scientificnames%5B%5D=Einara&scientificnames%5B%5D=Eleotris&scientificnames%5B%5D=Engyprosopon&scientificnames%5B%5D=Facciolella&scientificnames%5B%5D=Gambusia&scientificnames%5B%5D=Gonostoma&scientificnames%5B%5D=Grammatobothus&scientificnames%5B%5D=Halieutichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125640",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Filistriatus",
+      "reports": [
+        "KEY-854"
+      ],
+      "source_aphia_id": 1836601,
+      "source_authority": "Girard, 2025",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 1836601,
+      "accepted_name": "Filistriatus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Filistriatus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1836601",
       "inference_eligible": false
     },
     {
@@ -9050,9 +9360,26 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Naseus",
+      "reports": [
+        "KEY-859"
+      ],
+      "source_aphia_id": 297183,
+      "source_authority": "Commerson in Lacepède, 1801",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205230,
+      "accepted_name": "Naso",
+      "nomenclatural_status": "unaccepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Naseus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205230",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Naso",
       "reports": [
-        "KEY-367"
+        "KEY-367",
+        "KEY-859"
       ],
       "source_aphia_id": 205230,
       "source_authority": "Lacepède, 1801",
@@ -10572,6 +10899,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Rastrelliger",
+      "reports": [
+        "KEY-863"
+      ],
+      "source_aphia_id": 126061,
+      "source_authority": "Jordan & Starks, 1908",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126061,
+      "accepted_name": "Rastrelliger",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rastrelliger?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126061",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Rectoris",
       "reports": [
         "KEY-508",
@@ -10843,6 +11186,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/203906",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Scomberomorus",
+      "reports": [
+        "KEY-863"
+      ],
+      "source_aphia_id": 126064,
+      "source_authority": "Lacepède, 1801",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126064,
+      "accepted_name": "Scomberomorus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scomberomorus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126064",
       "inference_eligible": false
     },
     {
