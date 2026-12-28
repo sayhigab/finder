@@ -4926,6 +4926,31 @@
       "rank": "genus",
       "name": "Procatopus",
       "parent_id": 267075
+    },
+    "1912805": {
+      "rank": "suborder",
+      "name": "Aplocheiloidei",
+      "parent_id": 10319
+    },
+    "267010": {
+      "rank": "family",
+      "name": "Nothobranchiidae",
+      "parent_id": 1912805
+    },
+    "826690": {
+      "rank": "genus",
+      "name": "Archiaphyosemion",
+      "parent_id": 267010
+    },
+    "268637": {
+      "rank": "genus",
+      "name": "Callopanchax",
+      "parent_id": 267010
+    },
+    "270855": {
+      "rank": "genus",
+      "name": "Scriptaphyosemion",
+      "parent_id": 267010
     }
   },
   "rank_mappings": [
@@ -7521,6 +7546,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Archiaphyosemion",
+      "reports": [
+        "KEY-1459"
+      ],
+      "source_aphia_id": 826690,
+      "source_authority": "Radda, 1977",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 826690,
+      "accepted_name": "Archiaphyosemion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Archiaphyosemion?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826690",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Argyripnus",
       "reports": [
         "KEY-929"
@@ -8575,6 +8616,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Boleophthalmus&scientificnames%5B%5D=Callogobius&scientificnames%5B%5D=Cheilio&scientificnames%5B%5D=Cirrhilabrus&scientificnames%5B%5D=Coris&scientificnames%5B%5D=Cristatogobius&scientificnames%5B%5D=Cryptocentrus&scientificnames%5B%5D=Eugnathogobius&scientificnames%5B%5D=Eviota&scientificnames%5B%5D=Glossogobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206441",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Callopanchax",
+      "reports": [
+        "KEY-1459"
+      ],
+      "source_aphia_id": 268637,
+      "source_authority": "Myers, 1933",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268637,
+      "accepted_name": "Callopanchax",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Callopanchax?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268637",
       "inference_eligible": false
     },
     {
@@ -15144,6 +15201,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125836",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Scriptaphyosemion",
+      "reports": [
+        "KEY-1459"
+      ],
+      "source_aphia_id": 270855,
+      "source_authority": "Radda & Pürzl, 1987",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270855,
+      "accepted_name": "Scriptaphyosemion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scriptaphyosemion?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270855",
       "inference_eligible": false
     },
     {

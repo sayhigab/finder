@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4507 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4516 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32485,6 +32485,71 @@
       "rank": "species",
       "name": "Poropanchax normani",
       "parent_id": 270486
+    },
+    "267010": {
+      "rank": "family",
+      "name": "Nothobranchiidae",
+      "parent_id": 1912805
+    },
+    "826690": {
+      "rank": "genus",
+      "name": "Archiaphyosemion",
+      "parent_id": 267010
+    },
+    "1014086": {
+      "rank": "species",
+      "name": "Archiaphyosemion guineense",
+      "parent_id": 826690
+    },
+    "269088": {
+      "rank": "genus",
+      "name": "Epiplatys",
+      "parent_id": 267010
+    },
+    "1014811": {
+      "rank": "species",
+      "name": "Epiplatys maeseni",
+      "parent_id": 269088
+    },
+    "1013206": {
+      "rank": "species",
+      "name": "Epiplatys bifasciatus",
+      "parent_id": 269088
+    },
+    "1013807": {
+      "rank": "species",
+      "name": "Epiplatys chaperi",
+      "parent_id": 269088
+    },
+    "1012726": {
+      "rank": "species",
+      "name": "Epiplatys fasciolatus",
+      "parent_id": 269088
+    },
+    "1021118": {
+      "rank": "species",
+      "name": "Epiplatys sexfasciatus",
+      "parent_id": 269088
+    },
+    "826779": {
+      "rank": "genus",
+      "name": "Nimbapanchax",
+      "parent_id": 267010
+    },
+    "1524256": {
+      "rank": "species",
+      "name": "Nimbapanchax jeanpoli",
+      "parent_id": 826779
+    },
+    "1013784": {
+      "rank": "species",
+      "name": "Nimbapanchax petersi",
+      "parent_id": 826779
+    },
+    "1524395": {
+      "rank": "species",
+      "name": "Nimbapanchax viridis",
+      "parent_id": 826779
     }
   },
   "species_mappings": [
@@ -91499,6 +91564,132 @@
       "authority_unacceptreason": null,
       "name_authority": "(Ahl, 1928)",
       "accepted_authority": "(Ahl, 1928)"
+    },
+    {
+      "report": "KEY-1462",
+      "name_in_source": "Archiaphyosemion guineense",
+      "aphia_id_in_source": 1014086,
+      "accepted_name": "Archiaphyosemion guineense",
+      "accepted_aphia_id": 1014086,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014086",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archiaphyosemion+guineense&scientificnames%5B%5D=Epiplatys+maeseni&scientificnames%5B%5D=Haplochilus+bifasciatus&scientificnames%5B%5D=Haplochilus+chaperi&scientificnames%5B%5D=Haplochilus+fasciolatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Daget, 1954)",
+      "accepted_authority": "(Daget, 1954)"
+    },
+    {
+      "report": "KEY-1462",
+      "name_in_source": "Epiplatys maeseni",
+      "aphia_id_in_source": 1014811,
+      "accepted_name": "Epiplatys maeseni",
+      "accepted_aphia_id": 1014811,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014811",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archiaphyosemion+guineense&scientificnames%5B%5D=Epiplatys+maeseni&scientificnames%5B%5D=Haplochilus+bifasciatus&scientificnames%5B%5D=Haplochilus+chaperi&scientificnames%5B%5D=Haplochilus+fasciolatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Poll, 1941)",
+      "accepted_authority": "(Poll, 1941)"
+    },
+    {
+      "report": "KEY-1460",
+      "name_in_source": "Haplochilus bifasciatus",
+      "aphia_id_in_source": 1020009,
+      "accepted_name": "Epiplatys bifasciatus",
+      "accepted_aphia_id": 1013206,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013206",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archiaphyosemion+guineense&scientificnames%5B%5D=Epiplatys+maeseni&scientificnames%5B%5D=Haplochilus+bifasciatus&scientificnames%5B%5D=Haplochilus+chaperi&scientificnames%5B%5D=Haplochilus+fasciolatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Steindachner, 1881",
+      "accepted_authority": "(Steindachner, 1881)"
+    },
+    {
+      "report": "KEY-1460",
+      "name_in_source": "Haplochilus chaperi",
+      "aphia_id_in_source": 1019958,
+      "accepted_name": "Epiplatys chaperi",
+      "accepted_aphia_id": 1013807,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013807",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archiaphyosemion+guineense&scientificnames%5B%5D=Epiplatys+maeseni&scientificnames%5B%5D=Haplochilus+bifasciatus&scientificnames%5B%5D=Haplochilus+chaperi&scientificnames%5B%5D=Haplochilus+fasciolatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Sauvage, 1882",
+      "accepted_authority": "(Sauvage, 1882)"
+    },
+    {
+      "report": "KEY-1460",
+      "name_in_source": "Haplochilus fasciolatus",
+      "aphia_id_in_source": 1020916,
+      "accepted_name": "Epiplatys fasciolatus",
+      "accepted_aphia_id": 1012726,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012726",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Archiaphyosemion+guineense&scientificnames%5B%5D=Epiplatys+maeseni&scientificnames%5B%5D=Haplochilus+bifasciatus&scientificnames%5B%5D=Haplochilus+chaperi&scientificnames%5B%5D=Haplochilus+fasciolatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1866",
+      "accepted_authority": "(Günther, 1866)"
+    },
+    {
+      "report": "KEY-1460",
+      "name_in_source": "Haplochilus sexfasciatus",
+      "aphia_id_in_source": 1622856,
+      "accepted_name": "Epiplatys sexfasciatus",
+      "accepted_aphia_id": 1021118,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021118",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochilus+sexfasciatus&scientificnames%5B%5D=Nimbapanchax+jeanpoli&scientificnames%5B%5D=Nimbapanchax+petersi&scientificnames%5B%5D=Nimbapanchax+viridis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Gill, 1862)",
+      "accepted_authority": "Gill, 1862"
+    },
+    {
+      "report": "KEY-1462",
+      "name_in_source": "Nimbapanchax jeanpoli",
+      "aphia_id_in_source": 1524256,
+      "accepted_name": "Nimbapanchax jeanpoli",
+      "accepted_aphia_id": 1524256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochilus+sexfasciatus&scientificnames%5B%5D=Nimbapanchax+jeanpoli&scientificnames%5B%5D=Nimbapanchax+petersi&scientificnames%5B%5D=Nimbapanchax+viridis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Berkenkamp & Etzel, 1979)",
+      "accepted_authority": "(Berkenkamp & Etzel, 1979)"
+    },
+    {
+      "report": "KEY-1462",
+      "name_in_source": "Nimbapanchax petersi",
+      "aphia_id_in_source": 1013784,
+      "accepted_name": "Nimbapanchax petersi",
+      "accepted_aphia_id": 1013784,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013784",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochilus+sexfasciatus&scientificnames%5B%5D=Nimbapanchax+jeanpoli&scientificnames%5B%5D=Nimbapanchax+petersi&scientificnames%5B%5D=Nimbapanchax+viridis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Sauvage, 1882)",
+      "accepted_authority": "(Sauvage, 1882)"
+    },
+    {
+      "report": "KEY-1462",
+      "name_in_source": "Nimbapanchax viridis",
+      "aphia_id_in_source": 1524395,
+      "accepted_name": "Nimbapanchax viridis",
+      "accepted_aphia_id": 1524395,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524395",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochilus+sexfasciatus&scientificnames%5B%5D=Nimbapanchax+jeanpoli&scientificnames%5B%5D=Nimbapanchax+petersi&scientificnames%5B%5D=Nimbapanchax+viridis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ladiges & Roloff, 1973)",
+      "accepted_authority": "(Ladiges & Roloff, 1973)"
     }
   ],
   "unresolved_name_notes": [
