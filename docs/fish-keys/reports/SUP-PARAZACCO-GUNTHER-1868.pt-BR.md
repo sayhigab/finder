@@ -1,0 +1,3 @@
+# SUP — Aspius spilurus, Günther 1868 (p.311)
+
+Suplemento PD independente, não conta como leitura da KEY-1158 bloqueada. Cinco exemplares de Hong Kong, n por medida desconhecido; nome nominal histórico sem reidentificação. D9 A14 em notação total antiga, LL46, transversal 8/5. Altura e cabeça referidas ao comprimento excluindo caudal, sem pressupor SL padronizado; mandíbula proeminente com botão sinfisário, maxila além da margem anterior ocular, mancha preta na base da caudal e fórmula faríngea histórica 5.3—2.4. Os 23 fatos são históricos, todos false. https://archive.org/details/catalogueoffishe07brit.
