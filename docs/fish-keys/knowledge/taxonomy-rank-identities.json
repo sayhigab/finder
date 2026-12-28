@@ -4306,6 +4306,66 @@
       "rank": "family",
       "name": "Sillaginidae",
       "parent_id": 1916087
+    },
+    "125504": {
+      "rank": "family",
+      "name": "Carapidae",
+      "parent_id": 10314
+    },
+    "125571": {
+      "rank": "family",
+      "name": "Trichiuridae",
+      "parent_id": 151748
+    },
+    "826593": {
+      "rank": "subfamily",
+      "name": "Lepidopodinae",
+      "parent_id": 125571
+    },
+    "159835": {
+      "rank": "genus",
+      "name": "Evoxymetopon",
+      "parent_id": 826593
+    },
+    "125536": {
+      "rank": "family",
+      "name": "Gempylidae",
+      "parent_id": 151748
+    },
+    "204166": {
+      "rank": "genus",
+      "name": "Thyrsites",
+      "parent_id": 125536
+    },
+    "125975": {
+      "rank": "genus",
+      "name": "Ruvettus",
+      "parent_id": 125536
+    },
+    "125973": {
+      "rank": "genus",
+      "name": "Nesiarchus",
+      "parent_id": 125536
+    },
+    "269087": {
+      "rank": "genus",
+      "name": "Epinnula",
+      "parent_id": 125536
+    },
+    "125972": {
+      "rank": "genus",
+      "name": "Nealotus",
+      "parent_id": 125536
+    },
+    "125974": {
+      "rank": "genus",
+      "name": "Promethichthys",
+      "parent_id": 125536
+    },
+    "125970": {
+      "rank": "genus",
+      "name": "Gempylus",
+      "parent_id": 125536
     }
   },
   "rank_mappings": [
@@ -4487,6 +4547,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Callorhinchidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148800",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Carapidae",
+      "reports": [
+        "KEY-1341"
+      ],
+      "source_aphia_id": 125504,
+      "source_authority": "Poey, 1867",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125504,
+      "accepted_name": "Carapidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Carapidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125504",
       "inference_eligible": false
     },
     {
@@ -4910,6 +4986,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125443",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Gempylidae",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125536,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125536,
+      "accepted_name": "Gempylidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gempylidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125536",
       "inference_eligible": false
     },
     {
@@ -5445,6 +5537,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105704",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Ophidiidae",
+      "reports": [
+        "KEY-1341"
+      ],
+      "source_aphia_id": 125505,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125505,
+      "accepted_name": "Ophidiidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophidiidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125505",
       "inference_eligible": false
     },
     {
@@ -6027,6 +6135,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triakidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105695",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Trichiuridae",
+      "reports": [
+        "KEY-1332"
+      ],
+      "source_aphia_id": 125571,
+      "source_authority": "Rafinesque, 1810",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125571,
+      "accepted_name": "Trichiuridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trichiuridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125571",
       "inference_eligible": false
     },
     {
@@ -8473,6 +8597,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Epinnula",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 269087,
+      "source_authority": "Poey, 1854",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269087,
+      "accepted_name": "Epinnula",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epinnula?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269087",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Equetus",
       "reports": [
         "KEY-1040"
@@ -8581,6 +8721,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Boleophthalmus&scientificnames%5B%5D=Callogobius&scientificnames%5B%5D=Cheilio&scientificnames%5B%5D=Cirrhilabrus&scientificnames%5B%5D=Coris&scientificnames%5B%5D=Cristatogobius&scientificnames%5B%5D=Cryptocentrus&scientificnames%5B%5D=Eugnathogobius&scientificnames%5B%5D=Eviota&scientificnames%5B%5D=Glossogobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205965",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Evoxymetopon",
+      "reports": [
+        "KEY-1332"
+      ],
+      "source_aphia_id": 159835,
+      "source_authority": "Gill, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 159835,
+      "accepted_name": "Evoxymetopon",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Evoxymetopon?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159835",
       "inference_eligible": false
     },
     {
@@ -8776,6 +8932,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gelanoglanis?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269192",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Gempylus",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125970,
+      "source_authority": "Cuvier, 1829",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125970,
+      "accepted_name": "Gempylus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gempylus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125970",
       "inference_eligible": false
     },
     {
@@ -10691,6 +10863,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Nealotus",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125972,
+      "source_authority": "Johnson, 1865",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125972,
+      "accepted_name": "Nealotus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nealotus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125972",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nebrodes",
       "reports": [
         "KEY-432"
@@ -10815,6 +11003,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Myctophidae&scientificnames%5B%5D=Neoscopelidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Synodontidae&scientificnames%5B%5D=Neoscopelus&scientificnames%5B%5D=Saurida&scientificnames%5B%5D=Scopelengys&scientificnames%5B%5D=Synodus&scientificnames%5B%5D=Trachinocephalus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125835",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Nesiarchus",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125973,
+      "source_authority": "Johnson, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125973,
+      "accepted_name": "Nesiarchus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nesiarchus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125973",
       "inference_eligible": false
     },
     {
@@ -12180,6 +12384,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Promethichthys",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125974,
+      "source_authority": "Gill, 1893",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125974,
+      "accepted_name": "Promethichthys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Promethichthys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125974",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Protomyzon",
       "reports": [
         "KEY-535"
@@ -12611,6 +12831,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudalutarius&scientificnames%5B%5D=Rouleina&scientificnames%5B%5D=Rudarius&scientificnames%5B%5D=Samariscus&scientificnames%5B%5D=Solea&scientificnames%5B%5D=Soleichthys&scientificnames%5B%5D=Sphoeroides&scientificnames%5B%5D=Stegastes&scientificnames%5B%5D=Stephanolepis&scientificnames%5B%5D=Symbolophorus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270782",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Ruvettus",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 125975,
+      "source_authority": "Cocco, 1833",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125975,
+      "accepted_name": "Ruvettus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ruvettus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125975",
       "inference_eligible": false
     },
     {
@@ -13351,6 +13587,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudogobius&scientificnames%5B%5D=Pseudolabrus&scientificnames%5B%5D=Redigobius&scientificnames%5B%5D=Rhinogobius&scientificnames%5B%5D=Rotuma&scientificnames%5B%5D=Scartelaos&scientificnames%5B%5D=Schismatogobius&scientificnames%5B%5D=Stethojulis&scientificnames%5B%5D=Thalassoma&scientificnames%5B%5D=Tomiyamichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126024",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Thyrsitops",
+      "reports": [
+        "KEY-1325"
+      ],
+      "source_aphia_id": 271091,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204166,
+      "accepted_name": "Thyrsites",
+      "nomenclatural_status": "junior objective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Thyrsitops?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204166",
       "inference_eligible": false
     },
     {
@@ -14296,6 +14548,24 @@
       "authority_nominal_aphia_id": 154232,
       "authority_reported_accepted_aphia_id": 125471,
       "authority_reported_accepted_rank": "family"
+    },
+    {
+      "source_rank": "suborder",
+      "name_in_source": "Ophidioidei",
+      "reports": [
+        "KEY-1340"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophidioidei?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "suborder",
+      "name_in_source": "Bythitoidei",
+      "reports": [
+        "KEY-1340"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bythitoidei?like=false&marine_only=false"
     }
   ]
 }

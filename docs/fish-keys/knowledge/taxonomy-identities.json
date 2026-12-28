@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4363 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4369 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -31375,6 +31375,41 @@
       "rank": "species",
       "name": "Occidentis ayresii",
       "parent_id": 1804784
+    },
+    "219699": {
+      "rank": "species",
+      "name": "Aphanopus mikhailini",
+      "parent_id": 126095
+    },
+    "127086": {
+      "rank": "species",
+      "name": "Benthodesmus elongatus",
+      "parent_id": 126096
+    },
+    "219704": {
+      "rank": "species",
+      "name": "Evoxymetopon poeyi",
+      "parent_id": 159835
+    },
+    "127088": {
+      "rank": "species",
+      "name": "Lepidopus caudatus",
+      "parent_id": 126097
+    },
+    "206025": {
+      "rank": "genus",
+      "name": "Paradiplospinus",
+      "parent_id": 125536
+    },
+    "219693": {
+      "rank": "species",
+      "name": "Paradiplospinus gracilis",
+      "parent_id": 206025
+    },
+    "273941": {
+      "rank": "species",
+      "name": "Sillago indica",
+      "parent_id": 126072
     }
   },
   "species_mappings": [
@@ -88205,6 +88240,146 @@
       "authority_unacceptreason": null,
       "name_authority": "(Günther, 1870)",
       "accepted_authority": "(Günther, 1870)"
+    },
+    {
+      "report": "KEY-1333",
+      "name_in_source": "Aphanopus mikhailini",
+      "aphia_id_in_source": 219699,
+      "accepted_name": "Aphanopus mikhailini",
+      "accepted_aphia_id": 219699,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219699",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphanopus+mikhailini&scientificnames%5B%5D=Benthodesmus+elongatus&scientificnames%5B%5D=Euoxymetopon+poeyi&scientificnames%5B%5D=Evoxymetopon+poeyi&scientificnames%5B%5D=Lepidopus+caudatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Parin, 1983",
+      "accepted_authority": "Parin, 1983"
+    },
+    {
+      "report": "KEY-1334",
+      "name_in_source": "Benthodesmus elongatus",
+      "aphia_id_in_source": 127086,
+      "accepted_name": "Benthodesmus elongatus",
+      "accepted_aphia_id": 127086,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127086",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphanopus+mikhailini&scientificnames%5B%5D=Benthodesmus+elongatus&scientificnames%5B%5D=Euoxymetopon+poeyi&scientificnames%5B%5D=Evoxymetopon+poeyi&scientificnames%5B%5D=Lepidopus+caudatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Clarke, 1879)",
+      "accepted_authority": "(Clarke, 1879)"
+    },
+    {
+      "report": "KEY-1336",
+      "name_in_source": "Euoxymetopon poeyi",
+      "aphia_id_in_source": 403110,
+      "accepted_name": "Evoxymetopon poeyi",
+      "accepted_aphia_id": 219704,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219704",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphanopus+mikhailini&scientificnames%5B%5D=Benthodesmus+elongatus&scientificnames%5B%5D=Euoxymetopon+poeyi&scientificnames%5B%5D=Evoxymetopon+poeyi&scientificnames%5B%5D=Lepidopus+caudatus&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": "of the generic noun",
+      "name_authority": "Günther, 1887",
+      "accepted_authority": "Günther, 1887"
+    },
+    {
+      "report": "KEY-1336",
+      "name_in_source": "Evoxymetopon poeyi",
+      "aphia_id_in_source": 219704,
+      "accepted_name": "Evoxymetopon poeyi",
+      "accepted_aphia_id": 219704,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219704",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphanopus+mikhailini&scientificnames%5B%5D=Benthodesmus+elongatus&scientificnames%5B%5D=Euoxymetopon+poeyi&scientificnames%5B%5D=Evoxymetopon+poeyi&scientificnames%5B%5D=Lepidopus+caudatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1887",
+      "accepted_authority": "Günther, 1887"
+    },
+    {
+      "report": "KEY-1337",
+      "name_in_source": "Lepidopus caudatus",
+      "aphia_id_in_source": 127088,
+      "accepted_name": "Lepidopus caudatus",
+      "accepted_aphia_id": 127088,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127088",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphanopus+mikhailini&scientificnames%5B%5D=Benthodesmus+elongatus&scientificnames%5B%5D=Euoxymetopon+poeyi&scientificnames%5B%5D=Evoxymetopon+poeyi&scientificnames%5B%5D=Lepidopus+caudatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Euphrasen, 1788)",
+      "accepted_authority": "(Euphrasen, 1788)"
+    },
+    {
+      "report": "KEY-1334",
+      "name_in_source": "Lepidopus elongatus",
+      "aphia_id_in_source": 305397,
+      "accepted_name": "Benthodesmus elongatus",
+      "accepted_aphia_id": 127086,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127086",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepidopus+elongatus&scientificnames%5B%5D=Paradiplospinus+gracilis&scientificnames%5B%5D=Sillago+indica&scientificnames%5B%5D=Trichiurus+intermedius&scientificnames%5B%5D=Trichiurus+muticus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Clarke, 1879",
+      "accepted_authority": "(Clarke, 1879)"
+    },
+    {
+      "report": "KEY-1330",
+      "name_in_source": "Paradiplospinus gracilis",
+      "aphia_id_in_source": 219693,
+      "accepted_name": "Paradiplospinus gracilis",
+      "accepted_aphia_id": 219693,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219693",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepidopus+elongatus&scientificnames%5B%5D=Paradiplospinus+gracilis&scientificnames%5B%5D=Sillago+indica&scientificnames%5B%5D=Trichiurus+intermedius&scientificnames%5B%5D=Trichiurus+muticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Brauer, 1906)",
+      "accepted_authority": "(Brauer, 1906)"
+    },
+    {
+      "report": "KEY-1324",
+      "name_in_source": "Sillago indica",
+      "aphia_id_in_source": 273941,
+      "accepted_name": "Sillago indica",
+      "accepted_aphia_id": 273941,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273941",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepidopus+elongatus&scientificnames%5B%5D=Paradiplospinus+gracilis&scientificnames%5B%5D=Sillago+indica&scientificnames%5B%5D=Trichiurus+intermedius&scientificnames%5B%5D=Trichiurus+muticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McKay, Dutt & Sujatha, 1985",
+      "accepted_authority": "McKay, Dutt & Sujatha, 1985"
+    },
+    {
+      "report": "KEY-1335",
+      "name_in_source": "Trichiurus intermedius",
+      "aphia_id_in_source": 305413,
+      "accepted_name": "Eupleurogrammus glossodon",
+      "accepted_aphia_id": 280751,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280751",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepidopus+elongatus&scientificnames%5B%5D=Paradiplospinus+gracilis&scientificnames%5B%5D=Sillago+indica&scientificnames%5B%5D=Trichiurus+intermedius&scientificnames%5B%5D=Trichiurus+muticus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Gray, 1831",
+      "accepted_authority": "(Bleeker, 1860)"
+    },
+    {
+      "report": "KEY-1335",
+      "name_in_source": "Trichiurus muticus",
+      "aphia_id_in_source": 305418,
+      "accepted_name": "Eupleurogrammus muticus",
+      "accepted_aphia_id": 280752,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Lepidopus+elongatus&scientificnames%5B%5D=Paradiplospinus+gracilis&scientificnames%5B%5D=Sillago+indica&scientificnames%5B%5D=Trichiurus+intermedius&scientificnames%5B%5D=Trichiurus+muticus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Gray, 1831",
+      "accepted_authority": "(Gray, 1831)"
     }
   ],
   "unresolved_name_notes": [
