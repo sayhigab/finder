@@ -4141,6 +4141,36 @@
       "rank": "genus",
       "name": "Hymenogadus",
       "parent_id": 125471
+    },
+    "1618557": {
+      "rank": "family",
+      "name": "Dorosomatidae",
+      "parent_id": 1903206
+    },
+    "205745": {
+      "rank": "genus",
+      "name": "Nematalosa",
+      "parent_id": 1618557
+    },
+    "1618560": {
+      "rank": "family",
+      "name": "Ehiravidae",
+      "parent_id": 1903206
+    },
+    "1909232": {
+      "rank": "subfamily",
+      "name": "Ehiravinae",
+      "parent_id": 1618560
+    },
+    "268802": {
+      "rank": "genus",
+      "name": "Clupeoides",
+      "parent_id": 1909232
+    },
+    "270609": {
+      "rank": "genus",
+      "name": "Pseudophycis",
+      "parent_id": 125474
     }
   },
   "rank_mappings": [
@@ -7472,6 +7502,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Clupeoides",
+      "reports": [
+        "KEY-1233"
+      ],
+      "source_aphia_id": 268802,
+      "source_authority": "Bleeker, 1851",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268802,
+      "accepted_name": "Clupeoides",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Clupeoides?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268802",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Coccorella",
       "reports": [
         "KEY-938"
@@ -10330,6 +10376,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Nematalosa",
+      "reports": [
+        "KEY-1233"
+      ],
+      "source_aphia_id": 205745,
+      "source_authority": "Regan, 1917",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205745,
+      "accepted_name": "Nematalosa",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nematalosa?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205745",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nematops",
       "reports": [
         "KEY-396"
@@ -11880,6 +11942,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudopercis?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270605",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Pseudophycis",
+      "reports": [
+        "KEY-1220"
+      ],
+      "source_aphia_id": 270609,
+      "source_authority": "Günther, 1862",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270609,
+      "accepted_name": "Pseudophycis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudophycis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270609",
       "inference_eligible": false
     },
     {

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4221 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4249 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -30325,6 +30325,181 @@
       "rank": "species",
       "name": "Trachyrincus longirostris",
       "parent_id": 125759
+    },
+    "125425": {
+      "rank": "family",
+      "name": "Anguillidae",
+      "parent_id": 1912895
+    },
+    "125620": {
+      "rank": "genus",
+      "name": "Anguilla",
+      "parent_id": 125425
+    },
+    "217455": {
+      "rank": "species",
+      "name": "Anguilla bicolor",
+      "parent_id": 125620
+    },
+    "217457": {
+      "rank": "species",
+      "name": "Anguilla marmorata",
+      "parent_id": 125620
+    },
+    "271710": {
+      "rank": "species",
+      "name": "Anguilla obscura",
+      "parent_id": 125620
+    },
+    "271711": {
+      "rank": "species",
+      "name": "Anguilla reinhardtii",
+      "parent_id": 125620
+    },
+    "272460": {
+      "rank": "species",
+      "name": "Antimora microlepis",
+      "parent_id": 125763
+    },
+    "268802": {
+      "rank": "genus",
+      "name": "Clupeoides",
+      "parent_id": 1909232
+    },
+    "1017555": {
+      "rank": "species",
+      "name": "Clupeoides venulosus",
+      "parent_id": 268802
+    },
+    "280247": {
+      "rank": "species",
+      "name": "Coelorinchus anatirostris",
+      "parent_id": 268809
+    },
+    "280274": {
+      "rank": "species",
+      "name": "Coelorinchus divergens",
+      "parent_id": 268809
+    },
+    "280279": {
+      "rank": "species",
+      "name": "Coelorinchus formosanus",
+      "parent_id": 268809
+    },
+    "280282": {
+      "rank": "species",
+      "name": "Coelorinchus gilberti",
+      "parent_id": 268809
+    },
+    "280285": {
+      "rank": "species",
+      "name": "Coelorinchus hexafasciatus",
+      "parent_id": 268809
+    },
+    "280293": {
+      "rank": "species",
+      "name": "Coelorinchus jordani",
+      "parent_id": 268809
+    },
+    "280295": {
+      "rank": "species",
+      "name": "Coelorinchus kamoharai",
+      "parent_id": 268809
+    },
+    "280298": {
+      "rank": "species",
+      "name": "Coelorinchus kishinouyei",
+      "parent_id": 268809
+    },
+    "280304": {
+      "rank": "species",
+      "name": "Coelorinchus macrochir",
+      "parent_id": 268809
+    },
+    "280318": {
+      "rank": "species",
+      "name": "Coelorinchus multispinulosus",
+      "parent_id": 268809
+    },
+    "280325": {
+      "rank": "species",
+      "name": "Coelorinchus parallelus",
+      "parent_id": 268809
+    },
+    "1014814": {
+      "rank": "species",
+      "name": "Clupeoides papuensis",
+      "parent_id": 268802
+    },
+    "272380": {
+      "rank": "species",
+      "name": "Hymenocephalus longipes",
+      "parent_id": 125751
+    },
+    "154631": {
+      "rank": "family",
+      "name": "Muraenolepididae",
+      "parent_id": 1865954
+    },
+    "234525": {
+      "rank": "genus",
+      "name": "Muraenolepis",
+      "parent_id": 154631
+    },
+    "313346": {
+      "rank": "species",
+      "name": "Muraenolepis marmorata",
+      "parent_id": 234525
+    },
+    "270609": {
+      "rank": "genus",
+      "name": "Pseudophycis",
+      "parent_id": 125474
+    },
+    "282468": {
+      "rank": "species",
+      "name": "Pseudophycis bachus",
+      "parent_id": 270609
+    },
+    "282469": {
+      "rank": "species",
+      "name": "Pseudophycis barbata",
+      "parent_id": 270609
+    },
+    "282470": {
+      "rank": "species",
+      "name": "Pseudophycis breviuscula",
+      "parent_id": 270609
+    },
+    "204990": {
+      "rank": "genus",
+      "name": "Tripterophycis",
+      "parent_id": 125474
+    },
+    "217739": {
+      "rank": "species",
+      "name": "Tripterophycis gilchristi",
+      "parent_id": 204990
+    },
+    "217738": {
+      "rank": "species",
+      "name": "Tripterophycis svetovidovi",
+      "parent_id": 204990
+    },
+    "275593": {
+      "rank": "species",
+      "name": "Ventrifossa garmani",
+      "parent_id": 158746
+    },
+    "275599": {
+      "rank": "species",
+      "name": "Ventrifossa misakia",
+      "parent_id": 158746
+    },
+    "275606": {
+      "rank": "species",
+      "name": "Ventrifossa saikaiensis",
+      "parent_id": 158746
     }
   },
   "species_mappings": [
@@ -85041,6 +85216,412 @@
       "authority_unacceptreason": null,
       "name_authority": "(Walbaum, 1792)",
       "accepted_authority": "(Walbaum, 1792)"
+    },
+    {
+      "report": "KEY-1232",
+      "name_in_source": "Anguilla bicolor",
+      "aphia_id_in_source": 217455,
+      "accepted_name": "Anguilla bicolor",
+      "accepted_aphia_id": 217455,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217455",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anguilla+bicolor&scientificnames%5B%5D=Anguilla+marmorata&scientificnames%5B%5D=Anguilla+obscura&scientificnames%5B%5D=Anguilla+reinhardtii&scientificnames%5B%5D=Antimora+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McClelland, 1844",
+      "accepted_authority": "McClelland, 1844"
+    },
+    {
+      "report": "KEY-1232",
+      "name_in_source": "Anguilla marmorata",
+      "aphia_id_in_source": 217457,
+      "accepted_name": "Anguilla marmorata",
+      "accepted_aphia_id": 217457,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217457",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anguilla+bicolor&scientificnames%5B%5D=Anguilla+marmorata&scientificnames%5B%5D=Anguilla+obscura&scientificnames%5B%5D=Anguilla+reinhardtii&scientificnames%5B%5D=Antimora+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Quoy & Gaimard, 1824",
+      "accepted_authority": "Quoy & Gaimard, 1824"
+    },
+    {
+      "report": "KEY-1232",
+      "name_in_source": "Anguilla obscura",
+      "aphia_id_in_source": 271710,
+      "accepted_name": "Anguilla obscura",
+      "accepted_aphia_id": 271710,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271710",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anguilla+bicolor&scientificnames%5B%5D=Anguilla+marmorata&scientificnames%5B%5D=Anguilla+obscura&scientificnames%5B%5D=Anguilla+reinhardtii&scientificnames%5B%5D=Antimora+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1872",
+      "accepted_authority": "Günther, 1872"
+    },
+    {
+      "report": "KEY-1232",
+      "name_in_source": "Anguilla reinhardtii",
+      "aphia_id_in_source": 271711,
+      "accepted_name": "Anguilla reinhardtii",
+      "accepted_aphia_id": 271711,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271711",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anguilla+bicolor&scientificnames%5B%5D=Anguilla+marmorata&scientificnames%5B%5D=Anguilla+obscura&scientificnames%5B%5D=Anguilla+reinhardtii&scientificnames%5B%5D=Antimora+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1867",
+      "accepted_authority": "Steindachner, 1867"
+    },
+    {
+      "report": "KEY-1221",
+      "name_in_source": "Antimora microlepis",
+      "aphia_id_in_source": 272460,
+      "accepted_name": "Antimora microlepis",
+      "accepted_aphia_id": 272460,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272460",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anguilla+bicolor&scientificnames%5B%5D=Anguilla+marmorata&scientificnames%5B%5D=Anguilla+obscura&scientificnames%5B%5D=Anguilla+reinhardtii&scientificnames%5B%5D=Antimora+microlepis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bean, 1890",
+      "accepted_authority": "Bean, 1890"
+    },
+    {
+      "report": "KEY-1234",
+      "name_in_source": "Clupeoides venulosus",
+      "aphia_id_in_source": 1017555,
+      "accepted_name": "Clupeoides venulosus",
+      "accepted_aphia_id": 1017555,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017555",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clupeoides+venulosus&scientificnames%5B%5D=Coelorinchus+anatirostris&scientificnames%5B%5D=Coelorinchus+divergens&scientificnames%5B%5D=Coelorinchus+formosanus&scientificnames%5B%5D=Coelorinchus+gilberti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber & de Beaufort, 1912",
+      "accepted_authority": "Weber & de Beaufort, 1912"
+    },
+    {
+      "report": "KEY-1228",
+      "name_in_source": "Coelorinchus anatirostris",
+      "aphia_id_in_source": 280247,
+      "accepted_name": "Coelorinchus anatirostris",
+      "accepted_aphia_id": 280247,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280247",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clupeoides+venulosus&scientificnames%5B%5D=Coelorinchus+anatirostris&scientificnames%5B%5D=Coelorinchus+divergens&scientificnames%5B%5D=Coelorinchus+formosanus&scientificnames%5B%5D=Coelorinchus+gilberti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Gilbert, 1904",
+      "accepted_authority": "Jordan & Gilbert, 1904"
+    },
+    {
+      "report": "KEY-1227",
+      "name_in_source": "Coelorinchus divergens",
+      "aphia_id_in_source": 280274,
+      "accepted_name": "Coelorinchus divergens",
+      "accepted_aphia_id": 280274,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280274",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clupeoides+venulosus&scientificnames%5B%5D=Coelorinchus+anatirostris&scientificnames%5B%5D=Coelorinchus+divergens&scientificnames%5B%5D=Coelorinchus+formosanus&scientificnames%5B%5D=Coelorinchus+gilberti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Okamura & Yatou, 1984",
+      "accepted_authority": "Okamura & Yatou, 1984"
+    },
+    {
+      "report": "KEY-1230",
+      "name_in_source": "Coelorinchus formosanus",
+      "aphia_id_in_source": 280279,
+      "accepted_name": "Coelorinchus formosanus",
+      "accepted_aphia_id": 280279,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clupeoides+venulosus&scientificnames%5B%5D=Coelorinchus+anatirostris&scientificnames%5B%5D=Coelorinchus+divergens&scientificnames%5B%5D=Coelorinchus+formosanus&scientificnames%5B%5D=Coelorinchus+gilberti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Okamura, 1963",
+      "accepted_authority": "Okamura, 1963"
+    },
+    {
+      "report": "KEY-1227",
+      "name_in_source": "Coelorinchus gilberti",
+      "aphia_id_in_source": 280282,
+      "accepted_name": "Coelorinchus gilberti",
+      "accepted_aphia_id": 280282,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280282",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clupeoides+venulosus&scientificnames%5B%5D=Coelorinchus+anatirostris&scientificnames%5B%5D=Coelorinchus+divergens&scientificnames%5B%5D=Coelorinchus+formosanus&scientificnames%5B%5D=Coelorinchus+gilberti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Hubbs, 1925",
+      "accepted_authority": "Jordan & Hubbs, 1925"
+    },
+    {
+      "report": "KEY-1228",
+      "name_in_source": "Coelorinchus hexafasciatus",
+      "aphia_id_in_source": 280285,
+      "accepted_name": "Coelorinchus hexafasciatus",
+      "accepted_aphia_id": 280285,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280285",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+hexafasciatus&scientificnames%5B%5D=Coelorinchus+jordani&scientificnames%5B%5D=Coelorinchus+kamoharai&scientificnames%5B%5D=Coelorinchus+kishinouyei&scientificnames%5B%5D=Coelorinchus+macrochir&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Okamura, 1982",
+      "accepted_authority": "Okamura, 1982"
+    },
+    {
+      "report": "KEY-1229",
+      "name_in_source": "Coelorinchus jordani",
+      "aphia_id_in_source": 280293,
+      "accepted_name": "Coelorinchus jordani",
+      "accepted_aphia_id": 280293,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280293",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+hexafasciatus&scientificnames%5B%5D=Coelorinchus+jordani&scientificnames%5B%5D=Coelorinchus+kamoharai&scientificnames%5B%5D=Coelorinchus+kishinouyei&scientificnames%5B%5D=Coelorinchus+macrochir&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith & Pope, 1906",
+      "accepted_authority": "Smith & Pope, 1906"
+    },
+    {
+      "report": "KEY-1230",
+      "name_in_source": "Coelorinchus kamoharai",
+      "aphia_id_in_source": 280295,
+      "accepted_name": "Coelorinchus kamoharai",
+      "accepted_aphia_id": 280295,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+hexafasciatus&scientificnames%5B%5D=Coelorinchus+jordani&scientificnames%5B%5D=Coelorinchus+kamoharai&scientificnames%5B%5D=Coelorinchus+kishinouyei&scientificnames%5B%5D=Coelorinchus+macrochir&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Matsubara, 1943",
+      "accepted_authority": "Matsubara, 1943"
+    },
+    {
+      "report": "KEY-1229",
+      "name_in_source": "Coelorinchus kishinouyei",
+      "aphia_id_in_source": 280298,
+      "accepted_name": "Coelorinchus kishinouyei",
+      "accepted_aphia_id": 280298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+hexafasciatus&scientificnames%5B%5D=Coelorinchus+jordani&scientificnames%5B%5D=Coelorinchus+kamoharai&scientificnames%5B%5D=Coelorinchus+kishinouyei&scientificnames%5B%5D=Coelorinchus+macrochir&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Snyder, 1900",
+      "accepted_authority": "Jordan & Snyder, 1900"
+    },
+    {
+      "report": "KEY-1228",
+      "name_in_source": "Coelorinchus macrochir",
+      "aphia_id_in_source": 280304,
+      "accepted_name": "Coelorinchus macrochir",
+      "accepted_aphia_id": 280304,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280304",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+hexafasciatus&scientificnames%5B%5D=Coelorinchus+jordani&scientificnames%5B%5D=Coelorinchus+kamoharai&scientificnames%5B%5D=Coelorinchus+kishinouyei&scientificnames%5B%5D=Coelorinchus+macrochir&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1877)",
+      "accepted_authority": "(Günther, 1877)"
+    },
+    {
+      "report": "KEY-1230",
+      "name_in_source": "Coelorinchus multispinulosus",
+      "aphia_id_in_source": 280318,
+      "accepted_name": "Coelorinchus multispinulosus",
+      "accepted_aphia_id": 280318,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280318",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+multispinulosus&scientificnames%5B%5D=Coelorinchus+parallelus&scientificnames%5B%5D=Corica+papuensis&scientificnames%5B%5D=Hymenocephalus+longipes&scientificnames%5B%5D=Hymenogadus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Katayama, 1942",
+      "accepted_authority": "Katayama, 1942"
+    },
+    {
+      "report": "KEY-1227",
+      "name_in_source": "Coelorinchus parallelus",
+      "aphia_id_in_source": 280325,
+      "accepted_name": "Coelorinchus parallelus",
+      "accepted_aphia_id": 280325,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280325",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+multispinulosus&scientificnames%5B%5D=Coelorinchus+parallelus&scientificnames%5B%5D=Corica+papuensis&scientificnames%5B%5D=Hymenocephalus+longipes&scientificnames%5B%5D=Hymenogadus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1877)",
+      "accepted_authority": "(Günther, 1877)"
+    },
+    {
+      "report": "KEY-1234",
+      "name_in_source": "Corica papuensis",
+      "aphia_id_in_source": 1019820,
+      "accepted_name": "Clupeoides papuensis",
+      "accepted_aphia_id": 1014814,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014814",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+multispinulosus&scientificnames%5B%5D=Coelorinchus+parallelus&scientificnames%5B%5D=Corica+papuensis&scientificnames%5B%5D=Hymenocephalus+longipes&scientificnames%5B%5D=Hymenogadus+gracilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Ramsay & Ogilby, 1886",
+      "accepted_authority": "(Ramsay & Ogilby, 1886)"
+    },
+    {
+      "report": "KEY-1225",
+      "name_in_source": "Hymenocephalus longipes",
+      "aphia_id_in_source": 272380,
+      "accepted_name": "Hymenocephalus longipes",
+      "accepted_aphia_id": 272380,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272380",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+multispinulosus&scientificnames%5B%5D=Coelorinchus+parallelus&scientificnames%5B%5D=Corica+papuensis&scientificnames%5B%5D=Hymenocephalus+longipes&scientificnames%5B%5D=Hymenogadus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith & Radcliffe, 1912",
+      "accepted_authority": "Smith & Radcliffe, 1912"
+    },
+    {
+      "report": "KEY-1225",
+      "name_in_source": "Hymenogadus gracilis",
+      "aphia_id_in_source": 318576,
+      "accepted_name": "Hymenogadus gracilis",
+      "accepted_aphia_id": 318576,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/318576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coelorinchus+multispinulosus&scientificnames%5B%5D=Coelorinchus+parallelus&scientificnames%5B%5D=Corica+papuensis&scientificnames%5B%5D=Hymenocephalus+longipes&scientificnames%5B%5D=Hymenogadus+gracilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Gilbert & Hubbs, 1920)",
+      "accepted_authority": "(Gilbert & Hubbs, 1920)"
+    },
+    {
+      "report": "KEY-1224",
+      "name_in_source": "Muraenolepis marmorata",
+      "aphia_id_in_source": 313346,
+      "accepted_name": "Muraenolepis marmorata",
+      "accepted_aphia_id": 313346,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313346",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Muraenolepis+marmorata&scientificnames%5B%5D=Murenolepis+marmoratus&scientificnames%5B%5D=Pseudophycis+bachus&scientificnames%5B%5D=Pseudophycis+barbata&scientificnames%5B%5D=Pseudophycis+breviuscula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1880",
+      "accepted_authority": "Günther, 1880"
+    },
+    {
+      "report": "KEY-1222",
+      "name_in_source": "Pseudophycis bachus",
+      "aphia_id_in_source": 282468,
+      "accepted_name": "Pseudophycis bachus",
+      "accepted_aphia_id": 282468,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282468",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Muraenolepis+marmorata&scientificnames%5B%5D=Murenolepis+marmoratus&scientificnames%5B%5D=Pseudophycis+bachus&scientificnames%5B%5D=Pseudophycis+barbata&scientificnames%5B%5D=Pseudophycis+breviuscula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-1222",
+      "name_in_source": "Pseudophycis barbata",
+      "aphia_id_in_source": 282469,
+      "accepted_name": "Pseudophycis barbata",
+      "accepted_aphia_id": 282469,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282469",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Muraenolepis+marmorata&scientificnames%5B%5D=Murenolepis+marmoratus&scientificnames%5B%5D=Pseudophycis+bachus&scientificnames%5B%5D=Pseudophycis+barbata&scientificnames%5B%5D=Pseudophycis+breviuscula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1863",
+      "accepted_authority": "Günther, 1863"
+    },
+    {
+      "report": "KEY-1222",
+      "name_in_source": "Pseudophycis breviuscula",
+      "aphia_id_in_source": 282470,
+      "accepted_name": "Pseudophycis breviuscula",
+      "accepted_aphia_id": 282470,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282470",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Muraenolepis+marmorata&scientificnames%5B%5D=Murenolepis+marmoratus&scientificnames%5B%5D=Pseudophycis+bachus&scientificnames%5B%5D=Pseudophycis+barbata&scientificnames%5B%5D=Pseudophycis+breviuscula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1846)",
+      "accepted_authority": "(Richardson, 1846)"
+    },
+    {
+      "report": "KEY-1223",
+      "name_in_source": "Tripterophycis gilchristi",
+      "aphia_id_in_source": 217739,
+      "accepted_name": "Tripterophycis gilchristi",
+      "accepted_aphia_id": 217739,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217739",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tripterophycis+gilchristi&scientificnames%5B%5D=Tripterophycis+svetovidovi&scientificnames%5B%5D=Ventrifossa+garmani&scientificnames%5B%5D=Ventrifossa+misakia&scientificnames%5B%5D=Ventrifossa+saikaiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1902",
+      "accepted_authority": "Boulenger, 1902"
+    },
+    {
+      "report": "KEY-1223",
+      "name_in_source": "Tripterophycis svetovidovi",
+      "aphia_id_in_source": 217738,
+      "accepted_name": "Tripterophycis svetovidovi",
+      "accepted_aphia_id": 217738,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217738",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tripterophycis+gilchristi&scientificnames%5B%5D=Tripterophycis+svetovidovi&scientificnames%5B%5D=Ventrifossa+garmani&scientificnames%5B%5D=Ventrifossa+misakia&scientificnames%5B%5D=Ventrifossa+saikaiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Sazonov & Shcherbachev, 1986",
+      "accepted_authority": "Sazonov & Shcherbachev, 1986"
+    },
+    {
+      "report": "KEY-1231",
+      "name_in_source": "Ventrifossa garmani",
+      "aphia_id_in_source": 275593,
+      "accepted_name": "Ventrifossa garmani",
+      "accepted_aphia_id": 275593,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275593",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tripterophycis+gilchristi&scientificnames%5B%5D=Tripterophycis+svetovidovi&scientificnames%5B%5D=Ventrifossa+garmani&scientificnames%5B%5D=Ventrifossa+misakia&scientificnames%5B%5D=Ventrifossa+saikaiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jordan & Gilbert, 1904)",
+      "accepted_authority": "(Jordan & Gilbert, 1904)"
+    },
+    {
+      "report": "KEY-1231",
+      "name_in_source": "Ventrifossa misakia",
+      "aphia_id_in_source": 275599,
+      "accepted_name": "Ventrifossa misakia",
+      "accepted_aphia_id": 275599,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275599",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tripterophycis+gilchristi&scientificnames%5B%5D=Tripterophycis+svetovidovi&scientificnames%5B%5D=Ventrifossa+garmani&scientificnames%5B%5D=Ventrifossa+misakia&scientificnames%5B%5D=Ventrifossa+saikaiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jordan & Gilbert, 1904)",
+      "accepted_authority": "(Jordan & Gilbert, 1904)"
+    },
+    {
+      "report": "KEY-1231",
+      "name_in_source": "Ventrifossa saikaiensis",
+      "aphia_id_in_source": 275606,
+      "accepted_name": "Ventrifossa saikaiensis",
+      "accepted_aphia_id": 275606,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275606",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tripterophycis+gilchristi&scientificnames%5B%5D=Tripterophycis+svetovidovi&scientificnames%5B%5D=Ventrifossa+garmani&scientificnames%5B%5D=Ventrifossa+misakia&scientificnames%5B%5D=Ventrifossa+saikaiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Okamura, 1984",
+      "accepted_authority": "Okamura, 1984"
     }
   ],
   "unresolved_name_notes": [
@@ -85218,6 +85799,12 @@
       "name_in_source": "Urophycis floridanus",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Merluccius+productus&scientificnames%5B%5D=Trachyrincus+longirostris&scientificnames%5B%5D=Urophycis+cirratus&scientificnames%5B%5D=Urophycis+earlli&scientificnames%5B%5D=Urophycis+floridanus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1224",
+      "name_in_source": "Murenolepis marmoratus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Muraenolepis+marmorata&scientificnames%5B%5D=Murenolepis+marmoratus&scientificnames%5B%5D=Pseudophycis+bachus&scientificnames%5B%5D=Pseudophycis+barbata&scientificnames%5B%5D=Pseudophycis+breviuscula&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
