@@ -3646,6 +3646,21 @@
       "rank": "family",
       "name": "Kurtidae",
       "parent_id": 1859206
+    },
+    "125523": {
+      "rank": "family",
+      "name": "Carangidae",
+      "parent_id": 1915411
+    },
+    "125937": {
+      "rank": "genus",
+      "name": "Decapterus",
+      "parent_id": 125523
+    },
+    "125542": {
+      "rank": "family",
+      "name": "Leiognathidae",
+      "parent_id": 1916138
     }
   },
   "rank_mappings": [
@@ -4332,6 +4347,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alopiidae&scientificnames%5B%5D=Cetorhinidae&scientificnames%5B%5D=Ginglymostomatidae&scientificnames%5B%5D=Hemiscylliidae&scientificnames%5B%5D=Lamnidae&scientificnames%5B%5D=Megachasmidae&scientificnames%5B%5D=Mitsukurinidae&scientificnames%5B%5D=Odontaspididae&scientificnames%5B%5D=Orectolobidae&scientificnames%5B%5D=Parascylliidae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105702",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Leiognathidae",
+      "reports": [
+        "KEY-833"
+      ],
+      "source_aphia_id": 125542,
+      "source_authority": "Gill, 1893",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125542,
+      "accepted_name": "Leiognathidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Leiognathidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125542",
       "inference_eligible": false
     },
     {
@@ -6906,6 +6937,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105771",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Decapterus",
+      "reports": [
+        "KEY-829"
+      ],
+      "source_aphia_id": 125937,
+      "source_authority": "Bleeker, 1851",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125937,
+      "accepted_name": "Decapterus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Decapterus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125937",
       "inference_eligible": false
     },
     {
