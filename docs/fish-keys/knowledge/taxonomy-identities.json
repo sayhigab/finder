@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4288 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4306 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -30790,6 +30790,131 @@
       "rank": "species",
       "name": "Pseudomugil tenellus",
       "parent_id": 270599
+    },
+    "1043446": {
+      "rank": "genus",
+      "name": "Fibramia",
+      "parent_id": 267079
+    },
+    "1043448": {
+      "rank": "species",
+      "name": "Fibramia amboinensis",
+      "parent_id": 1043446
+    },
+    "269227": {
+      "rank": "genus",
+      "name": "Glossamia",
+      "parent_id": 267079
+    },
+    "991218": {
+      "rank": "species",
+      "name": "Glossamia aprion",
+      "parent_id": 269227
+    },
+    "271207": {
+      "rank": "genus",
+      "name": "Variichthys",
+      "parent_id": 125568
+    },
+    "1013164": {
+      "rank": "species",
+      "name": "Variichthys jamoerensis",
+      "parent_id": 271207
+    },
+    "1012722": {
+      "rank": "species",
+      "name": "Variichthys lacustris",
+      "parent_id": 271207
+    },
+    "271065": {
+      "rank": "genus",
+      "name": "Tetracentrum",
+      "parent_id": 151432
+    },
+    "1525062": {
+      "rank": "species",
+      "name": "Tetracentrum honessi",
+      "parent_id": 271065
+    },
+    "826686": {
+      "rank": "genus",
+      "name": "Yarica",
+      "parent_id": 267079
+    },
+    "1016379": {
+      "rank": "species",
+      "name": "Yarica hyalosoma",
+      "parent_id": 826686
+    },
+    "1043421": {
+      "rank": "genus",
+      "name": "Planiliza",
+      "parent_id": 125546
+    },
+    "1043424": {
+      "rank": "species",
+      "name": "Planiliza macrolepis",
+      "parent_id": 1043421
+    },
+    "1919411": {
+      "rank": "species",
+      "name": "Moolgarda tade",
+      "parent_id": 203838
+    },
+    "1509596": {
+      "rank": "species",
+      "name": "Planiliza melinoptera",
+      "parent_id": 1043421
+    },
+    "1043426": {
+      "rank": "species",
+      "name": "Planiliza subviridis",
+      "parent_id": 1043421
+    },
+    "269374": {
+      "rank": "genus",
+      "name": "Hephaestus",
+      "parent_id": 125568
+    },
+    "1014865": {
+      "rank": "species",
+      "name": "Hephaestus adamsoni",
+      "parent_id": 269374
+    },
+    "991223": {
+      "rank": "species",
+      "name": "Hephaestus fuliginosus",
+      "parent_id": 269374
+    },
+    "1017845": {
+      "rank": "species",
+      "name": "Hephaestus habbemai",
+      "parent_id": 269374
+    },
+    "1012715": {
+      "rank": "species",
+      "name": "Hephaestus obtusifrons",
+      "parent_id": 269374
+    },
+    "1012717": {
+      "rank": "species",
+      "name": "Hephaestus raymondi",
+      "parent_id": 269374
+    },
+    "1017846": {
+      "rank": "species",
+      "name": "Hephaestus roemeri",
+      "parent_id": 269374
+    },
+    "1012718": {
+      "rank": "species",
+      "name": "Hephaestus transmontanus",
+      "parent_id": 269374
+    },
+    "1019909": {
+      "rank": "species",
+      "name": "Hephaestus trimaculatus",
+      "parent_id": 269374
     }
   },
   "species_mappings": [
@@ -86458,6 +86583,286 @@
       "authority_unacceptreason": null,
       "name_authority": "Taylor, 1964",
       "accepted_authority": "Taylor, 1964"
+    },
+    {
+      "report": "KEY-1271",
+      "name_in_source": "Apogon amboinensis",
+      "aphia_id_in_source": 272971,
+      "accepted_name": "Fibramia amboinensis",
+      "accepted_aphia_id": 1043448,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1853",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-1272",
+      "name_in_source": "Glossamia aprion",
+      "aphia_id_in_source": 991218,
+      "accepted_name": "Glossamia aprion",
+      "accepted_aphia_id": 991218,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991218",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1842)",
+      "accepted_authority": "(Richardson, 1842)"
+    },
+    {
+      "report": "KEY-1268",
+      "name_in_source": "Therapon jamoerensis",
+      "aphia_id_in_source": 1527523,
+      "accepted_name": "Variichthys jamoerensis",
+      "accepted_aphia_id": 1013164,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees, 1971",
+      "accepted_authority": "(Mees, 1971)"
+    },
+    {
+      "report": "KEY-1268",
+      "name_in_source": "Therapon lacustris",
+      "aphia_id_in_source": 1527238,
+      "accepted_name": "Variichthys lacustris",
+      "accepted_aphia_id": 1012722,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012722",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees & Kailola, 1977",
+      "accepted_authority": "(Mees & Kailola, 1977)"
+    },
+    {
+      "report": "KEY-1268",
+      "name_in_source": "Variichthys lacustris",
+      "aphia_id_in_source": 1012722,
+      "accepted_name": "Variichthys lacustris",
+      "accepted_aphia_id": 1012722,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012722",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Variichthys+lacustris&scientificnames%5B%5D=Xenambassis+honessi&scientificnames%5B%5D=Yarica+hyalosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mees & Kailola, 1977)",
+      "accepted_authority": "(Mees & Kailola, 1977)"
+    },
+    {
+      "report": "KEY-1264",
+      "name_in_source": "Xenambassis honessi",
+      "aphia_id_in_source": 1529682,
+      "accepted_name": "Tetracentrum honessi",
+      "accepted_aphia_id": 1525062,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525062",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Variichthys+lacustris&scientificnames%5B%5D=Xenambassis+honessi&scientificnames%5B%5D=Yarica+hyalosoma&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schultz, 1945",
+      "accepted_authority": "(Schultz, 1945)"
+    },
+    {
+      "report": "KEY-1271",
+      "name_in_source": "Yarica hyalosoma",
+      "aphia_id_in_source": 1016379,
+      "accepted_name": "Yarica hyalosoma",
+      "accepted_aphia_id": 1016379,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016379",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Variichthys+lacustris&scientificnames%5B%5D=Xenambassis+honessi&scientificnames%5B%5D=Yarica+hyalosoma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1852)",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-1277",
+      "name_in_source": "Liza macrolepis",
+      "aphia_id_in_source": 218887,
+      "accepted_name": "Planiliza macrolepis",
+      "accepted_aphia_id": 1043424,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043424",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liza+macrolepis&scientificnames%5B%5D=Moolgarda+tade&scientificnames%5B%5D=Mugil+melinopterus&scientificnames%5B%5D=Mugil+subviridis&scientificnames%5B%5D=Mugil+tade&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith, 1846)",
+      "accepted_authority": "(Smith, 1846)"
+    },
+    {
+      "report": "KEY-1278",
+      "name_in_source": "Moolgarda tade",
+      "aphia_id_in_source": 1919411,
+      "accepted_name": "Moolgarda tade",
+      "accepted_aphia_id": 1919411,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1919411",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liza+macrolepis&scientificnames%5B%5D=Moolgarda+tade&scientificnames%5B%5D=Mugil+melinopterus&scientificnames%5B%5D=Mugil+subviridis&scientificnames%5B%5D=Mugil+tade&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-1277",
+      "name_in_source": "Mugil melinopterus",
+      "aphia_id_in_source": 303907,
+      "accepted_name": "Planiliza melinoptera",
+      "accepted_aphia_id": 1509596,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1509596",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liza+macrolepis&scientificnames%5B%5D=Moolgarda+tade&scientificnames%5B%5D=Mugil+melinopterus&scientificnames%5B%5D=Mugil+subviridis&scientificnames%5B%5D=Mugil+tade&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "superseded original combination",
+      "name_authority": "Valenciennes, 1836",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "KEY-1277",
+      "name_in_source": "Mugil subviridis",
+      "aphia_id_in_source": 303952,
+      "accepted_name": "Planiliza subviridis",
+      "accepted_aphia_id": 1043426,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1043426",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liza+macrolepis&scientificnames%5B%5D=Moolgarda+tade&scientificnames%5B%5D=Mugil+melinopterus&scientificnames%5B%5D=Mugil+subviridis&scientificnames%5B%5D=Mugil+tade&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1836",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "KEY-1277",
+      "name_in_source": "Mugil tade",
+      "aphia_id_in_source": 303955,
+      "accepted_name": "Moolgarda tade",
+      "accepted_aphia_id": 1919411,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1919411",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Liza+macrolepis&scientificnames%5B%5D=Moolgarda+tade&scientificnames%5B%5D=Mugil+melinopterus&scientificnames%5B%5D=Mugil+subviridis&scientificnames%5B%5D=Mugil+tade&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Fabricius, 1775",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon adamsoni",
+      "aphia_id_in_source": 1528030,
+      "accepted_name": "Hephaestus adamsoni",
+      "accepted_aphia_id": 1014865,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+adamsoni&scientificnames%5B%5D=Therapon+fuliginosus&scientificnames%5B%5D=Therapon+habbemai&scientificnames%5B%5D=Therapon+obtusifrons&scientificnames%5B%5D=Therapon+raymondi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Trewavas, 1940",
+      "accepted_authority": "(Trewavas, 1940)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon fuliginosus",
+      "aphia_id_in_source": 1019920,
+      "accepted_name": "Hephaestus fuliginosus",
+      "accepted_aphia_id": 991223,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/991223",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+adamsoni&scientificnames%5B%5D=Therapon+fuliginosus&scientificnames%5B%5D=Therapon+habbemai&scientificnames%5B%5D=Therapon+obtusifrons&scientificnames%5B%5D=Therapon+raymondi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Macleay, 1883",
+      "accepted_authority": "(Macleay, 1883)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon habbemai",
+      "aphia_id_in_source": 1531534,
+      "accepted_name": "Hephaestus habbemai",
+      "accepted_aphia_id": 1017845,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017845",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+adamsoni&scientificnames%5B%5D=Therapon+fuliginosus&scientificnames%5B%5D=Therapon+habbemai&scientificnames%5B%5D=Therapon+obtusifrons&scientificnames%5B%5D=Therapon+raymondi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1910",
+      "accepted_authority": "(Weber, 1910)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon obtusifrons",
+      "aphia_id_in_source": 1527250,
+      "accepted_name": "Hephaestus obtusifrons",
+      "accepted_aphia_id": 1012715,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012715",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+adamsoni&scientificnames%5B%5D=Therapon+fuliginosus&scientificnames%5B%5D=Therapon+habbemai&scientificnames%5B%5D=Therapon+obtusifrons&scientificnames%5B%5D=Therapon+raymondi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees & Kailola, 1977",
+      "accepted_authority": "(Mees & Kailola, 1977)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon raymondi",
+      "aphia_id_in_source": 1527247,
+      "accepted_name": "Hephaestus raymondi",
+      "accepted_aphia_id": 1012717,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012717",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+adamsoni&scientificnames%5B%5D=Therapon+fuliginosus&scientificnames%5B%5D=Therapon+habbemai&scientificnames%5B%5D=Therapon+obtusifrons&scientificnames%5B%5D=Therapon+raymondi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees & Kailola, 1977",
+      "accepted_authority": "(Mees & Kailola, 1977)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon roemeri",
+      "aphia_id_in_source": 1531533,
+      "accepted_name": "Hephaestus roemeri",
+      "accepted_aphia_id": 1017846,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017846",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+roemeri&scientificnames%5B%5D=Therapon+transmontanus&scientificnames%5B%5D=Therapon+trimaculatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1910",
+      "accepted_authority": "(Weber, 1910)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon transmontanus",
+      "aphia_id_in_source": 1527245,
+      "accepted_name": "Hephaestus transmontanus",
+      "accepted_aphia_id": 1012718,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012718",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+roemeri&scientificnames%5B%5D=Therapon+transmontanus&scientificnames%5B%5D=Therapon+trimaculatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mees & Kailola, 1977",
+      "accepted_authority": "(Mees & Kailola, 1977)"
+    },
+    {
+      "report": "SUP-HEPHAESTUS-MEES-HISTORICAL",
+      "name_in_source": "Therapon trimaculatus",
+      "aphia_id_in_source": 1443253,
+      "accepted_name": "Hephaestus trimaculatus",
+      "accepted_aphia_id": 1019909,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019909",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Therapon+roemeri&scientificnames%5B%5D=Therapon+transmontanus&scientificnames%5B%5D=Therapon+trimaculatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Macleay, 1883",
+      "accepted_authority": "(Macleay, 1883)"
     }
   ],
   "unresolved_name_notes": [
@@ -86665,6 +87070,12 @@
       "name_in_source": "Pseudomugil novae-guineae",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudomugil+gertrudae&scientificnames%5B%5D=Pseudomugil+inconspicuus&scientificnames%5B%5D=Pseudomugil+novae-guineae&scientificnames%5B%5D=Pseudomugil+paludicola&scientificnames%5B%5D=Pseudomugil+tenellus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1273",
+      "name_in_source": "Lutianus max weberi",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",

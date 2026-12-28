@@ -4256,6 +4256,31 @@
       "rank": "genus",
       "name": "Glossolepis",
       "parent_id": 151839
+    },
+    "125568": {
+      "rank": "family",
+      "name": "Terapontidae",
+      "parent_id": 1914358
+    },
+    "125546": {
+      "rank": "family",
+      "name": "Mugilidae",
+      "parent_id": 397228
+    },
+    "126032": {
+      "rank": "genus",
+      "name": "Mugil",
+      "parent_id": 125546
+    },
+    "268691": {
+      "rank": "genus",
+      "name": "Cestraeus",
+      "parent_id": 125546
+    },
+    "270030": {
+      "rank": "genus",
+      "name": "Nibea",
+      "parent_id": 125558
     }
   },
   "rank_mappings": [
@@ -5900,6 +5925,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Terapontidae",
+      "reports": [
+        "KEY-1265"
+      ],
+      "source_aphia_id": 125568,
+      "source_authority": "Richardson, 1842",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125568,
+      "accepted_name": "Terapontidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Terapontidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125568",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Torpedinidae",
       "reports": [
         "KEY-794",
@@ -7389,6 +7430,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105772",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Cestraeus",
+      "reports": [
+        "KEY-1276"
+      ],
+      "source_aphia_id": 268691,
+      "source_authority": "Valenciennes, 1836",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268691,
+      "accepted_name": "Cestraeus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cestraeus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268691",
       "inference_eligible": false
     },
     {
@@ -10428,6 +10485,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Mugil",
+      "reports": [
+        "KEY-1276"
+      ],
+      "source_aphia_id": 126032,
+      "source_authority": "Linnaeus, 1758",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 126032,
+      "accepted_name": "Mugil",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126032",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Mystacoleucus",
       "reports": [
         "KEY-494"
@@ -10681,6 +10754,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kuronezumia&scientificnames%5B%5D=Malacocephalus&scientificnames%5B%5D=Mesovagus&scientificnames%5B%5D=Nezumia&scientificnames%5B%5D=Trachonurus&scientificnames%5B%5D=Ventrifossa&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125754",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Nibea",
+      "reports": [
+        "SUP-NIBEA-LO2017"
+      ],
+      "source_aphia_id": 270030,
+      "source_authority": "Jordan & Thompson, 1911",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270030,
+      "accepted_name": "Nibea",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nibea?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270030",
       "inference_eligible": false
     },
     {
