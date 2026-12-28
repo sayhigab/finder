@@ -1,0 +1,11 @@
+# Suplemento independente
+
+# KEY1527 — Chrysichthys, Tanganyika (Hardman 2008)
+Original Copeia 43–56, DOI 10.1643/ci-07-034: apenas resumo recuperado; POST indisponível 503/522. Não é leitura integral; não reconstruir topologia. BLOQUEADA.
+
+Suplemento PD independente, não evidência da chave: Boulenger 1911 vol II pp317–318, 339–341. C. sianenna: cabeça moderadamente deprimida, superfície lisa, processo occipital estreito quase toca pequeno escudo interneural, focinho arredondado discretamente projetado à frente da mandíbula; banda premaxilar curva, banda vomeropterigoide estreita em crescente; espinho D serrilhado posterior. C. myriodon nominal: cabeça fortemente deprimida, vértice/occipital rugoso, processo toca escudo, focinho amplamente arredondado; banda premaxilar quase reta, dentes vomeropterigoides finos e próximos formando banda ampla em adulto, mais estreita e pequena interrupção mediana em jovem; D espinho rugoso não serrilhado, P espinho serrilhado interno. Contagem inferior de rastros inclui 12 em jovem até 20; não generalizar por idade. C. brachynema nominal: cabeça fortemente deprimida, pele espessa, processo occipital oculto toca escudo; focinho achatado amplo arredondado, banda premaxilar quase reta, vomeropterigoide longa larga adulta, afunilada posterior jovem; D espinho fracamente serrilhado anterior/posterior. Frações OCR ambíguas omitidas, não misturar fontes nem transferir myriodon. Moderno MDPI Diversity 17(1):8 discute necessidade potencial de recotejo do gênero e identificação molecular controversa, audit-only.
+
+## Cotejo final
+BLOQUEADA: original Hardman2008 apenas resumo, POST completo só segundo (6/12/7). Diferença Bathybagrus/Chrysichthys nomenclatura, rakers19–21 e barbel ratio2.6–3.4 sem rota, demais medidas compostas. 15 fatos nominais Boulenger1911 bilateral; myriodon segundo recotejou após freeze via mesma edição digitada PD/CC0 https://evidencehelix.com/evidencelib/books/catalogue-of-the-fresh-water-fishes-of-africa-in-the-british-zenodo-16313663/pages-345-352/ pp339–340. Não transferir para brachynema aceito nem harmonizar idades. Suplemento false, não conta chave. MDPI2025 discussão metodológica não convertida em caracteres.
+
+Não conta chave integral; estados amostrais, nominais e rank segregados.
