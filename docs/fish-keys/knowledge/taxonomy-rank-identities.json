@@ -4171,6 +4171,31 @@
       "rank": "genus",
       "name": "Pseudophycis",
       "parent_id": 125474
+    },
+    "10320": {
+      "rank": "order",
+      "name": "Beloniformes",
+      "parent_id": 293496
+    },
+    "125453": {
+      "rank": "family",
+      "name": "Hemiramphidae",
+      "parent_id": 10320
+    },
+    "268385": {
+      "rank": "genus",
+      "name": "Arrhamphus",
+      "parent_id": 125453
+    },
+    "268604": {
+      "rank": "genus",
+      "name": "Brustiarius",
+      "parent_id": 826633
+    },
+    "826748": {
+      "rank": "genus",
+      "name": "Potamosilurus",
+      "parent_id": 826633
     }
   },
   "rank_mappings": [
@@ -6379,6 +6404,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Arrhamphus",
+      "reports": [
+        "KEY-1243"
+      ],
+      "source_aphia_id": 268385,
+      "source_authority": "Günther, 1866",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268385,
+      "accepted_name": "Arrhamphus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arrhamphus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268385",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Aseraggodes",
       "reports": [
         "KEY-401"
@@ -7016,6 +7057,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Belonesox&scientificnames%5B%5D=Benthosema&scientificnames%5B%5D=Bonapartia&scientificnames%5B%5D=Bothus&scientificnames%5B%5D=Brachaluteres&scientificnames%5B%5D=Brachirus&scientificnames%5B%5D=Brachyrhaphis&scientificnames%5B%5D=Cantherhines&scientificnames%5B%5D=Canthigaster&scientificnames%5B%5D=Centropyge&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268590",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Brustiarius",
+      "reports": [
+        "KEY-1237"
+      ],
+      "source_aphia_id": 268604,
+      "source_authority": "Herre, 1935",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268604,
+      "accepted_name": "Brustiarius",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Brustiarius?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268604",
       "inference_eligible": false
     },
     {
@@ -11685,6 +11742,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cathorops&scientificnames%5B%5D=Potamarius&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270491",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Potamosilurus",
+      "reports": [
+        "KEY-1237"
+      ],
+      "source_aphia_id": 826748,
+      "source_authority": "Marceniuk & Menezes, 2007",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 826748,
+      "accepted_name": "Potamosilurus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Potamosilurus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826748",
       "inference_eligible": false
     },
     {
