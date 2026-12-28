@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4516 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4528 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32550,6 +32550,111 @@
       "rank": "species",
       "name": "Nimbapanchax viridis",
       "parent_id": 826779
+    },
+    "268343": {
+      "rank": "genus",
+      "name": "Aphyosemion",
+      "parent_id": 267010
+    },
+    "1019351": {
+      "rank": "species",
+      "name": "Aphyosemion bivittatum",
+      "parent_id": 268343
+    },
+    "1016006": {
+      "rank": "species",
+      "name": "Aphyosemion calliurum",
+      "parent_id": 268343
+    },
+    "279151": {
+      "rank": "species",
+      "name": "Cephalopholis nigri",
+      "parent_id": 206732
+    },
+    "127032": {
+      "rank": "species",
+      "name": "Epinephelus aeneus",
+      "parent_id": 126068
+    },
+    "269173": {
+      "rank": "genus",
+      "name": "Fundulopanchax",
+      "parent_id": 267010
+    },
+    "1018222": {
+      "rank": "species",
+      "name": "Fundulopanchax arnoldi",
+      "parent_id": 269173
+    },
+    "1013634": {
+      "rank": "species",
+      "name": "Fundulopanchax gardneri",
+      "parent_id": 269173
+    },
+    "1018864": {
+      "rank": "species",
+      "name": "Fundulopanchax gularis",
+      "parent_id": 269173
+    },
+    "1012800": {
+      "rank": "species",
+      "name": "Fundulopanchax walkeri",
+      "parent_id": 269173
+    },
+    "151724": {
+      "rank": "suborder",
+      "name": "Channoidei",
+      "parent_id": 1517509
+    },
+    "151380": {
+      "rank": "family",
+      "name": "Channidae",
+      "parent_id": 151724
+    },
+    "270193": {
+      "rank": "genus",
+      "name": "Parachanna",
+      "parent_id": 151380
+    },
+    "1020092": {
+      "rank": "species",
+      "name": "Parachanna africana",
+      "parent_id": 270193
+    },
+    "743374": {
+      "rank": "species",
+      "name": "Parachanna obscura",
+      "parent_id": 270193
+    },
+    "280638": {
+      "rank": "species",
+      "name": "Eleutheronema rhadinum",
+      "parent_id": 269056
+    },
+    "154218": {
+      "rank": "order",
+      "name": "Synbranchiformes",
+      "parent_id": 293496
+    },
+    "1849360": {
+      "rank": "suborder",
+      "name": "Synbranchoidei",
+      "parent_id": 154218
+    },
+    "154579": {
+      "rank": "family",
+      "name": "Synbranchidae",
+      "parent_id": 1849360
+    },
+    "270103": {
+      "rank": "genus",
+      "name": "Ophisternon",
+      "parent_id": 154579
+    },
+    "281911": {
+      "rank": "species",
+      "name": "Ophisternon afrum",
+      "parent_id": 270103
     }
   },
   "species_mappings": [
@@ -91690,6 +91795,314 @@
       "authority_unacceptreason": null,
       "name_authority": "(Ladiges & Roloff, 1973)",
       "accepted_authority": "(Ladiges & Roloff, 1973)"
+    },
+    {
+      "report": "KEY-1466",
+      "name_in_source": "Aphyosemion bivittatum",
+      "aphia_id_in_source": 1019351,
+      "accepted_name": "Aphyosemion bivittatum",
+      "accepted_aphia_id": 1019351,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019351",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lönnberg, 1895)",
+      "accepted_authority": "(Lönnberg, 1895)"
+    },
+    {
+      "report": "KEY-1466",
+      "name_in_source": "Aphyosemion calliurum",
+      "aphia_id_in_source": 1016006,
+      "accepted_name": "Aphyosemion calliurum",
+      "accepted_aphia_id": 1016006,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1911)",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1469",
+      "name_in_source": "Cephalopholis nigri",
+      "aphia_id_in_source": 279151,
+      "accepted_name": "Cephalopholis nigri",
+      "accepted_aphia_id": 279151,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279151",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1859)",
+      "accepted_authority": "(Günther, 1859)"
+    },
+    {
+      "report": "KEY-1469",
+      "name_in_source": "Epinephelus aeneus",
+      "aphia_id_in_source": 127032,
+      "accepted_name": "Epinephelus aeneus",
+      "accepted_aphia_id": 127032,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127032",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Geoffroy Saint-Hilaire, 1817)",
+      "accepted_authority": "(Geoffroy Saint-Hilaire, 1817)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulopanchax arnoldi",
+      "aphia_id_in_source": 1018222,
+      "accepted_name": "Fundulopanchax arnoldi",
+      "accepted_aphia_id": 1018222,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018222",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulopanchax+arnoldi&scientificnames%5B%5D=Fundulopanchax+gardneri&scientificnames%5B%5D=Fundulopanchax+gularis&scientificnames%5B%5D=Fundulopanchax+walkeri&scientificnames%5B%5D=Fundulus+arnoldi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1908)",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulopanchax gardneri",
+      "aphia_id_in_source": 1013634,
+      "accepted_name": "Fundulopanchax gardneri",
+      "accepted_aphia_id": 1013634,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulopanchax+arnoldi&scientificnames%5B%5D=Fundulopanchax+gardneri&scientificnames%5B%5D=Fundulopanchax+gularis&scientificnames%5B%5D=Fundulopanchax+walkeri&scientificnames%5B%5D=Fundulus+arnoldi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1911)",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulopanchax gularis",
+      "aphia_id_in_source": 1018864,
+      "accepted_name": "Fundulopanchax gularis",
+      "accepted_aphia_id": 1018864,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulopanchax+arnoldi&scientificnames%5B%5D=Fundulopanchax+gardneri&scientificnames%5B%5D=Fundulopanchax+gularis&scientificnames%5B%5D=Fundulopanchax+walkeri&scientificnames%5B%5D=Fundulus+arnoldi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1902)",
+      "accepted_authority": "(Boulenger, 1902)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulopanchax walkeri",
+      "aphia_id_in_source": 1012800,
+      "accepted_name": "Fundulopanchax walkeri",
+      "accepted_aphia_id": 1012800,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulopanchax+arnoldi&scientificnames%5B%5D=Fundulopanchax+gardneri&scientificnames%5B%5D=Fundulopanchax+gularis&scientificnames%5B%5D=Fundulopanchax+walkeri&scientificnames%5B%5D=Fundulus+arnoldi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1911)",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulus arnoldi",
+      "aphia_id_in_source": 1566579,
+      "accepted_name": "Fundulopanchax arnoldi",
+      "accepted_aphia_id": 1018222,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018222",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulopanchax+arnoldi&scientificnames%5B%5D=Fundulopanchax+gardneri&scientificnames%5B%5D=Fundulopanchax+gularis&scientificnames%5B%5D=Fundulopanchax+walkeri&scientificnames%5B%5D=Fundulus+arnoldi&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1908",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "KEY-1466",
+      "name_in_source": "Fundulus bivittatus",
+      "aphia_id_in_source": 1019467,
+      "accepted_name": "Aphyosemion bivittatum",
+      "accepted_aphia_id": 1019351,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019351",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulus+bivittatus&scientificnames%5B%5D=Fundulus+gardneri&scientificnames%5B%5D=Fundulus+gularis&scientificnames%5B%5D=Fundulus+walkeri&scientificnames%5B%5D=Haplochilus+calliurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Lönnberg, 1895",
+      "accepted_authority": "(Lönnberg, 1895)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulus gardneri",
+      "aphia_id_in_source": 1017764,
+      "accepted_name": "Fundulopanchax gardneri",
+      "accepted_aphia_id": 1013634,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulus+bivittatus&scientificnames%5B%5D=Fundulus+gardneri&scientificnames%5B%5D=Fundulus+gularis&scientificnames%5B%5D=Fundulus+walkeri&scientificnames%5B%5D=Haplochilus+calliurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulus gularis",
+      "aphia_id_in_source": 1566582,
+      "accepted_name": "Fundulopanchax gularis",
+      "accepted_aphia_id": 1018864,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018864",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulus+bivittatus&scientificnames%5B%5D=Fundulus+gardneri&scientificnames%5B%5D=Fundulus+gularis&scientificnames%5B%5D=Fundulus+walkeri&scientificnames%5B%5D=Haplochilus+calliurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1902",
+      "accepted_authority": "(Boulenger, 1902)"
+    },
+    {
+      "report": "KEY-1465",
+      "name_in_source": "Fundulus walkeri",
+      "aphia_id_in_source": 1017761,
+      "accepted_name": "Fundulopanchax walkeri",
+      "accepted_aphia_id": 1012800,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012800",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulus+bivittatus&scientificnames%5B%5D=Fundulus+gardneri&scientificnames%5B%5D=Fundulus+gularis&scientificnames%5B%5D=Fundulus+walkeri&scientificnames%5B%5D=Haplochilus+calliurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1466",
+      "name_in_source": "Haplochilus calliurus",
+      "aphia_id_in_source": 1017768,
+      "accepted_name": "Aphyosemion calliurum",
+      "accepted_aphia_id": 1016006,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016006",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Fundulus+bivittatus&scientificnames%5B%5D=Fundulus+gardneri&scientificnames%5B%5D=Fundulus+gularis&scientificnames%5B%5D=Fundulus+walkeri&scientificnames%5B%5D=Haplochilus+calliurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1467",
+      "name_in_source": "Ophiocephalus africanus",
+      "aphia_id_in_source": 1423383,
+      "accepted_name": "Parachanna africana",
+      "accepted_aphia_id": 1020092,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020092",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophiocephalus+africanus&scientificnames%5B%5D=Ophiocephalus+obscurus&scientificnames%5B%5D=Parachanna+africana&scientificnames%5B%5D=Parachanna+obscura&scientificnames%5B%5D=Polydactylus+microstomus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Steindachner, 1879",
+      "accepted_authority": "(Steindachner, 1879)"
+    },
+    {
+      "report": "KEY-1467",
+      "name_in_source": "Ophiocephalus obscurus",
+      "aphia_id_in_source": 1566528,
+      "accepted_name": "Parachanna obscura",
+      "accepted_aphia_id": 743374,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/743374",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophiocephalus+africanus&scientificnames%5B%5D=Ophiocephalus+obscurus&scientificnames%5B%5D=Parachanna+africana&scientificnames%5B%5D=Parachanna+obscura&scientificnames%5B%5D=Polydactylus+microstomus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1861",
+      "accepted_authority": "(Günther, 1861)"
+    },
+    {
+      "report": "KEY-1467",
+      "name_in_source": "Parachanna africana",
+      "aphia_id_in_source": 1020092,
+      "accepted_name": "Parachanna africana",
+      "accepted_aphia_id": 1020092,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020092",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophiocephalus+africanus&scientificnames%5B%5D=Ophiocephalus+obscurus&scientificnames%5B%5D=Parachanna+africana&scientificnames%5B%5D=Parachanna+obscura&scientificnames%5B%5D=Polydactylus+microstomus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1879)",
+      "accepted_authority": "(Steindachner, 1879)"
+    },
+    {
+      "report": "KEY-1467",
+      "name_in_source": "Parachanna obscura",
+      "aphia_id_in_source": 743374,
+      "accepted_name": "Parachanna obscura",
+      "accepted_aphia_id": 743374,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/743374",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophiocephalus+africanus&scientificnames%5B%5D=Ophiocephalus+obscurus&scientificnames%5B%5D=Parachanna+africana&scientificnames%5B%5D=Parachanna+obscura&scientificnames%5B%5D=Polydactylus+microstomus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1861)",
+      "accepted_authority": "(Günther, 1861)"
+    },
+    {
+      "report": "KEY-1473",
+      "name_in_source": "Polydactylus microstomus",
+      "aphia_id_in_source": 276592,
+      "accepted_name": "Polydactylus microstoma",
+      "accepted_aphia_id": 309705,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/309705",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophiocephalus+africanus&scientificnames%5B%5D=Ophiocephalus+obscurus&scientificnames%5B%5D=Parachanna+africana&scientificnames%5B%5D=Parachanna+obscura&scientificnames%5B%5D=Polydactylus+microstomus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1851)",
+      "accepted_authority": "(Bleeker, 1851)"
+    },
+    {
+      "report": "KEY-1471",
+      "name_in_source": "Polydactylus rhadinus",
+      "aphia_id_in_source": 309707,
+      "accepted_name": "Eleutheronema rhadinum",
+      "accepted_aphia_id": 280638,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Polydactylus+rhadinus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Evermann, 1902",
+      "accepted_authority": "(Jordan & Evermann, 1902)"
+    },
+    {
+      "report": "SUP-C72A-SYMBRANCHUS-AFER-1915",
+      "name_in_source": "Ophisternon afrum",
+      "aphia_id_in_source": 281911,
+      "accepted_name": "Ophisternon afrum",
+      "accepted_aphia_id": 281911,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281911",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophisternon+afrum&scientificnames%5B%5D=Polynemus+hexanemus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1909)",
+      "accepted_authority": "(Boulenger, 1909)"
+    },
+    {
+      "report": "SUP-FILIMANUS-HIST-CUVIER1829",
+      "name_in_source": "Polynemus hexanemus",
+      "aphia_id_in_source": 713393,
+      "accepted_name": "Filimanus hexanema",
+      "accepted_aphia_id": 280781,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280781",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophisternon+afrum&scientificnames%5B%5D=Polynemus+hexanemus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1829",
+      "accepted_authority": "(Cuvier, 1829)"
     }
   ],
   "unresolved_name_notes": [
@@ -91921,6 +92334,12 @@
       "name_in_source": "Diplacanthopoma (Saccogaster) maculatum",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diplacanthopoma+%28Saccogaster%29+maculatum&scientificnames%5B%5D=Ematops+randalli&scientificnames%5B%5D=Hephthocara+crassiceps&scientificnames%5B%5D=Hephthocara+simum&scientificnames%5B%5D=Parasaccogaster+melanomycter&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1469",
+      "name_in_source": "Cephalapholis nigri",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
