@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4473 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4502 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32235,6 +32235,211 @@
       "rank": "species",
       "name": "Schilbe uranoscopus",
       "parent_id": 270819
+    },
+    "712254": {
+      "rank": "genus",
+      "name": "Carlarius",
+      "parent_id": 826633
+    },
+    "1525993": {
+      "rank": "species",
+      "name": "Carlarius gigas",
+      "parent_id": 712254
+    },
+    "712438": {
+      "rank": "species",
+      "name": "Carlarius heudelotii",
+      "parent_id": 712254
+    },
+    "1525989": {
+      "rank": "species",
+      "name": "Carlarius latiscutatus",
+      "parent_id": 712254
+    },
+    "826621": {
+      "rank": "subfamily",
+      "name": "Chiloglanidinae",
+      "parent_id": 154617
+    },
+    "268746": {
+      "rank": "genus",
+      "name": "Chiloglanis",
+      "parent_id": 826621
+    },
+    "280149": {
+      "rank": "species",
+      "name": "Chiloglanis batesii",
+      "parent_id": 268746
+    },
+    "1013704": {
+      "rank": "species",
+      "name": "Clarias laeviceps",
+      "parent_id": 268785
+    },
+    "1013591": {
+      "rank": "species",
+      "name": "Clarias camerunensis",
+      "parent_id": 268785
+    },
+    "269901": {
+      "rank": "genus",
+      "name": "Mochokus",
+      "parent_id": 826622
+    },
+    "1526150": {
+      "rank": "species",
+      "name": "Mochokus brevis",
+      "parent_id": 269901
+    },
+    "1022582": {
+      "rank": "species",
+      "name": "Mochokus niloticus",
+      "parent_id": 269901
+    },
+    "269071": {
+      "rank": "genus",
+      "name": "Enneacampus",
+      "parent_id": 154405
+    },
+    "280675": {
+      "rank": "species",
+      "name": "Enneacampus ansorgii",
+      "parent_id": 269071
+    },
+    "280676": {
+      "rank": "species",
+      "name": "Enneacampus kaupi",
+      "parent_id": 269071
+    },
+    "581715": {
+      "rank": "species",
+      "name": "Synodontis batensoda",
+      "parent_id": 271023
+    },
+    "1383144": {
+      "rank": "species",
+      "name": "Synodontis budgetti",
+      "parent_id": 271023
+    },
+    "1022736": {
+      "rank": "species",
+      "name": "Synodontis clarias",
+      "parent_id": 271023
+    },
+    "1016734": {
+      "rank": "species",
+      "name": "Synodontis eupterus",
+      "parent_id": 271023
+    },
+    "1015956": {
+      "rank": "species",
+      "name": "Synodontis filamentosus",
+      "parent_id": 271023
+    },
+    "1019191": {
+      "rank": "species",
+      "name": "Synodontis frontosus",
+      "parent_id": 271023
+    },
+    "1020928": {
+      "rank": "species",
+      "name": "Synodontis guttatus",
+      "parent_id": 271023
+    },
+    "1018684": {
+      "rank": "species",
+      "name": "Synodontis melanopterus",
+      "parent_id": 271023
+    },
+    "1019481": {
+      "rank": "species",
+      "name": "Synodontis membranaceus",
+      "parent_id": 271023
+    },
+    "1014116": {
+      "rank": "species",
+      "name": "Synodontis nigrita",
+      "parent_id": 271023
+    },
+    "1016223": {
+      "rank": "species",
+      "name": "Synodontis obesus",
+      "parent_id": 271023
+    },
+    "1018958": {
+      "rank": "species",
+      "name": "Synodontis ocellifer",
+      "parent_id": 271023
+    },
+    "1020970": {
+      "rank": "species",
+      "name": "Synodontis omias",
+      "parent_id": 271023
+    },
+    "1018569": {
+      "rank": "species",
+      "name": "Synodontis resupinatus",
+      "parent_id": 271023
+    },
+    "1383087": {
+      "rank": "species",
+      "name": "Synodontis robbianus",
+      "parent_id": 271023
+    },
+    "1017066": {
+      "rank": "species",
+      "name": "Synodontis sorex",
+      "parent_id": 271023
+    },
+    "1020962": {
+      "rank": "species",
+      "name": "Synodontis xiphias",
+      "parent_id": 271023
+    },
+    "1849277": {
+      "rank": "suborder",
+      "name": "Antennarioidei",
+      "parent_id": 10316
+    },
+    "125484": {
+      "rank": "family",
+      "name": "Antennariidae",
+      "parent_id": 1849277
+    },
+    "714637": {
+      "rank": "subfamily",
+      "name": "Antennariinae",
+      "parent_id": 125484
+    },
+    "1922126": {
+      "rank": "tribe",
+      "name": "Antennariini",
+      "parent_id": 714637
+    },
+    "125790": {
+      "rank": "genus",
+      "name": "Antennarius",
+      "parent_id": 1922126
+    },
+    "158790": {
+      "rank": "species",
+      "name": "Antennarius striatus",
+      "parent_id": 125790
+    },
+    "126390": {
+      "rank": "species",
+      "name": "Hyporhamphus picarti",
+      "parent_id": 125696
+    },
+    "125791": {
+      "rank": "genus",
+      "name": "Histrio",
+      "parent_id": 1922126
+    },
+    "126533": {
+      "rank": "species",
+      "name": "Histrio histrio",
+      "parent_id": 125791
     }
   },
   "species_mappings": [
@@ -90731,6 +90936,468 @@
       "authority_unacceptreason": null,
       "name_authority": "Rüppell, 1832",
       "accepted_authority": "Rüppell, 1832"
+    },
+    {
+      "report": "KEY-1439",
+      "name_in_source": "Arius gigas",
+      "aphia_id_in_source": 275573,
+      "accepted_name": "Carlarius gigas",
+      "accepted_aphia_id": 1525993,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525993",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arius+gigas&scientificnames%5B%5D=Arius+heudeloti&scientificnames%5B%5D=Arius+latiscutatus&scientificnames%5B%5D=Chiloglanis+batesii&scientificnames%5B%5D=Clarias+laeviceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1439",
+      "name_in_source": "Arius heudeloti",
+      "aphia_id_in_source": 400141,
+      "accepted_name": "Carlarius heudelotii",
+      "accepted_aphia_id": 712438,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712438",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arius+gigas&scientificnames%5B%5D=Arius+heudeloti&scientificnames%5B%5D=Arius+latiscutatus&scientificnames%5B%5D=Chiloglanis+batesii&scientificnames%5B%5D=Clarias+laeviceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "Valenciennes, 1840",
+      "accepted_authority": "(Valenciennes, 1840)"
+    },
+    {
+      "report": "KEY-1439",
+      "name_in_source": "Arius latiscutatus",
+      "aphia_id_in_source": 275576,
+      "accepted_name": "Carlarius latiscutatus",
+      "accepted_aphia_id": 1525989,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525989",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arius+gigas&scientificnames%5B%5D=Arius+heudeloti&scientificnames%5B%5D=Arius+latiscutatus&scientificnames%5B%5D=Chiloglanis+batesii&scientificnames%5B%5D=Clarias+laeviceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1436",
+      "name_in_source": "Chiloglanis batesii",
+      "aphia_id_in_source": 280149,
+      "accepted_name": "Chiloglanis batesii",
+      "accepted_aphia_id": 280149,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280149",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arius+gigas&scientificnames%5B%5D=Arius+heudeloti&scientificnames%5B%5D=Arius+latiscutatus&scientificnames%5B%5D=Chiloglanis+batesii&scientificnames%5B%5D=Clarias+laeviceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1904",
+      "accepted_authority": "Boulenger, 1904"
+    },
+    {
+      "report": "KEY-1433",
+      "name_in_source": "Clarias laeviceps",
+      "aphia_id_in_source": 1013704,
+      "accepted_name": "Clarias laeviceps",
+      "accepted_aphia_id": 1013704,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013704",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Arius+gigas&scientificnames%5B%5D=Arius+heudeloti&scientificnames%5B%5D=Arius+latiscutatus&scientificnames%5B%5D=Chiloglanis+batesii&scientificnames%5B%5D=Clarias+laeviceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gill, 1862",
+      "accepted_authority": "Gill, 1862"
+    },
+    {
+      "report": "KEY-1433",
+      "name_in_source": "Clarias walkeri",
+      "aphia_id_in_source": 1019303,
+      "accepted_name": "Clarias camerunensis",
+      "accepted_aphia_id": 1013591,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013591",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clarias+walkeri&scientificnames%5B%5D=Mochocus+brevis&scientificnames%5B%5D=Mochocus+niloticus&scientificnames%5B%5D=Mochokus+brevis&scientificnames%5B%5D=Mochokus+niloticus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1896",
+      "accepted_authority": "Lönnberg, 1895"
+    },
+    {
+      "report": "KEY-1437",
+      "name_in_source": "Mochocus brevis",
+      "aphia_id_in_source": 1621493,
+      "accepted_name": "Mochokus brevis",
+      "accepted_aphia_id": 1526150,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526150",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clarias+walkeri&scientificnames%5B%5D=Mochocus+brevis&scientificnames%5B%5D=Mochocus+niloticus&scientificnames%5B%5D=Mochokus+brevis&scientificnames%5B%5D=Mochokus+niloticus&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1906",
+      "accepted_authority": "Boulenger, 1906"
+    },
+    {
+      "report": "KEY-1437",
+      "name_in_source": "Mochocus niloticus",
+      "aphia_id_in_source": 1620537,
+      "accepted_name": "Mochokus niloticus",
+      "accepted_aphia_id": 1022582,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clarias+walkeri&scientificnames%5B%5D=Mochocus+brevis&scientificnames%5B%5D=Mochocus+niloticus&scientificnames%5B%5D=Mochokus+brevis&scientificnames%5B%5D=Mochokus+niloticus&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "Joannis, 1835",
+      "accepted_authority": "Joannis, 1835"
+    },
+    {
+      "report": "KEY-1437",
+      "name_in_source": "Mochokus brevis",
+      "aphia_id_in_source": 1526150,
+      "accepted_name": "Mochokus brevis",
+      "accepted_aphia_id": 1526150,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526150",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clarias+walkeri&scientificnames%5B%5D=Mochocus+brevis&scientificnames%5B%5D=Mochocus+niloticus&scientificnames%5B%5D=Mochokus+brevis&scientificnames%5B%5D=Mochokus+niloticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1906",
+      "accepted_authority": "Boulenger, 1906"
+    },
+    {
+      "report": "KEY-1437",
+      "name_in_source": "Mochokus niloticus",
+      "aphia_id_in_source": 1022582,
+      "accepted_name": "Mochokus niloticus",
+      "accepted_aphia_id": 1022582,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022582",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Clarias+walkeri&scientificnames%5B%5D=Mochocus+brevis&scientificnames%5B%5D=Mochocus+niloticus&scientificnames%5B%5D=Mochokus+brevis&scientificnames%5B%5D=Mochokus+niloticus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Joannis, 1835",
+      "accepted_authority": "Joannis, 1835"
+    },
+    {
+      "report": "KEY-1443",
+      "name_in_source": "Syngnathus ansorgii",
+      "aphia_id_in_source": 306841,
+      "accepted_name": "Enneacampus ansorgii",
+      "accepted_aphia_id": 280675,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Syngnathus+ansorgii&scientificnames%5B%5D=Syngnathus+kaupi&scientificnames%5B%5D=Syngnathus+pulchellus&scientificnames%5B%5D=Synodontis+batensoda&scientificnames%5B%5D=Synodontis+budgetti&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1910",
+      "accepted_authority": "(Boulenger, 1910)"
+    },
+    {
+      "report": "KEY-1443",
+      "name_in_source": "Syngnathus kaupi",
+      "aphia_id_in_source": 306894,
+      "accepted_name": "Enneacampus kaupi",
+      "accepted_aphia_id": 280676,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280676",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Syngnathus+ansorgii&scientificnames%5B%5D=Syngnathus+kaupi&scientificnames%5B%5D=Syngnathus+pulchellus&scientificnames%5B%5D=Synodontis+batensoda&scientificnames%5B%5D=Synodontis+budgetti&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1863",
+      "accepted_authority": "(Bleeker, 1863)"
+    },
+    {
+      "report": "KEY-1443",
+      "name_in_source": "Syngnathus pulchellus",
+      "aphia_id_in_source": 306925,
+      "accepted_name": "Enneacampus ansorgii",
+      "accepted_aphia_id": 280675,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Syngnathus+ansorgii&scientificnames%5B%5D=Syngnathus+kaupi&scientificnames%5B%5D=Syngnathus+pulchellus&scientificnames%5B%5D=Synodontis+batensoda&scientificnames%5B%5D=Synodontis+budgetti&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1915",
+      "accepted_authority": "(Boulenger, 1910)"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis batensoda",
+      "aphia_id_in_source": 581715,
+      "accepted_name": "Synodontis batensoda",
+      "accepted_aphia_id": 581715,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581715",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Syngnathus+ansorgii&scientificnames%5B%5D=Syngnathus+kaupi&scientificnames%5B%5D=Syngnathus+pulchellus&scientificnames%5B%5D=Synodontis+batensoda&scientificnames%5B%5D=Synodontis+budgetti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Rüppell, 1832",
+      "accepted_authority": "Rüppell, 1832"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis budgetti",
+      "aphia_id_in_source": 1383144,
+      "accepted_name": "Synodontis budgetti",
+      "accepted_aphia_id": 1383144,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383144",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Syngnathus+ansorgii&scientificnames%5B%5D=Syngnathus+kaupi&scientificnames%5B%5D=Syngnathus+pulchellus&scientificnames%5B%5D=Synodontis+batensoda&scientificnames%5B%5D=Synodontis+budgetti&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "Boulenger, 1911"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis clarias",
+      "aphia_id_in_source": 1022736,
+      "accepted_name": "Synodontis clarias",
+      "accepted_aphia_id": 1022736,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022736",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+clarias&scientificnames%5B%5D=Synodontis+eupterus&scientificnames%5B%5D=Synodontis+filamentosus&scientificnames%5B%5D=Synodontis+frontosus&scientificnames%5B%5D=Synodontis+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis eupterus",
+      "aphia_id_in_source": 1016734,
+      "accepted_name": "Synodontis eupterus",
+      "accepted_aphia_id": 1016734,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016734",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+clarias&scientificnames%5B%5D=Synodontis+eupterus&scientificnames%5B%5D=Synodontis+filamentosus&scientificnames%5B%5D=Synodontis+frontosus&scientificnames%5B%5D=Synodontis+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "Boulenger, 1901"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis filamentosus",
+      "aphia_id_in_source": 1015956,
+      "accepted_name": "Synodontis filamentosus",
+      "accepted_aphia_id": 1015956,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015956",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+clarias&scientificnames%5B%5D=Synodontis+eupterus&scientificnames%5B%5D=Synodontis+filamentosus&scientificnames%5B%5D=Synodontis+frontosus&scientificnames%5B%5D=Synodontis+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "Boulenger, 1901"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis frontosus",
+      "aphia_id_in_source": 1019191,
+      "accepted_name": "Synodontis frontosus",
+      "accepted_aphia_id": 1019191,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019191",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+clarias&scientificnames%5B%5D=Synodontis+eupterus&scientificnames%5B%5D=Synodontis+filamentosus&scientificnames%5B%5D=Synodontis+frontosus&scientificnames%5B%5D=Synodontis+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vaillant, 1895",
+      "accepted_authority": "Vaillant, 1895"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis guttatus",
+      "aphia_id_in_source": 1020928,
+      "accepted_name": "Synodontis guttatus",
+      "accepted_aphia_id": 1020928,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020928",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+clarias&scientificnames%5B%5D=Synodontis+eupterus&scientificnames%5B%5D=Synodontis+filamentosus&scientificnames%5B%5D=Synodontis+frontosus&scientificnames%5B%5D=Synodontis+guttatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1865",
+      "accepted_authority": "Günther, 1865"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis melanopterus",
+      "aphia_id_in_source": 1018684,
+      "accepted_name": "Synodontis melanopterus",
+      "accepted_aphia_id": 1018684,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018684",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+melanopterus&scientificnames%5B%5D=Synodontis+membranaceus&scientificnames%5B%5D=Synodontis+nigrita&scientificnames%5B%5D=Synodontis+obesus&scientificnames%5B%5D=Synodontis+ocellifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "Boulenger, 1903"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis membranaceus",
+      "aphia_id_in_source": 1019481,
+      "accepted_name": "Synodontis membranaceus",
+      "accepted_aphia_id": 1019481,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019481",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+melanopterus&scientificnames%5B%5D=Synodontis+membranaceus&scientificnames%5B%5D=Synodontis+nigrita&scientificnames%5B%5D=Synodontis+obesus&scientificnames%5B%5D=Synodontis+ocellifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Geoffroy Saint-Hilaire, 1809)",
+      "accepted_authority": "(Geoffroy Saint-Hilaire, 1809)"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis nigrita",
+      "aphia_id_in_source": 1014116,
+      "accepted_name": "Synodontis nigrita",
+      "accepted_aphia_id": 1014116,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014116",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+melanopterus&scientificnames%5B%5D=Synodontis+membranaceus&scientificnames%5B%5D=Synodontis+nigrita&scientificnames%5B%5D=Synodontis+obesus&scientificnames%5B%5D=Synodontis+ocellifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1840",
+      "accepted_authority": "Valenciennes, 1840"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis obesus",
+      "aphia_id_in_source": 1016223,
+      "accepted_name": "Synodontis obesus",
+      "accepted_aphia_id": 1016223,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016223",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+melanopterus&scientificnames%5B%5D=Synodontis+membranaceus&scientificnames%5B%5D=Synodontis+nigrita&scientificnames%5B%5D=Synodontis+obesus&scientificnames%5B%5D=Synodontis+ocellifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1898",
+      "accepted_authority": "Boulenger, 1898"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis ocellifer",
+      "aphia_id_in_source": 1018958,
+      "accepted_name": "Synodontis ocellifer",
+      "accepted_aphia_id": 1018958,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018958",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+melanopterus&scientificnames%5B%5D=Synodontis+membranaceus&scientificnames%5B%5D=Synodontis+nigrita&scientificnames%5B%5D=Synodontis+obesus&scientificnames%5B%5D=Synodontis+ocellifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1900",
+      "accepted_authority": "Boulenger, 1900"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis omias",
+      "aphia_id_in_source": 1020970,
+      "accepted_name": "Synodontis omias",
+      "accepted_aphia_id": 1020970,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020970",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+omias&scientificnames%5B%5D=Synodontis+resupinatus&scientificnames%5B%5D=Synodontis+robbianus&scientificnames%5B%5D=Synodontis+sorex&scientificnames%5B%5D=Synodontis+xiphias&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis resupinatus",
+      "aphia_id_in_source": 1018569,
+      "accepted_name": "Synodontis resupinatus",
+      "accepted_aphia_id": 1018569,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+omias&scientificnames%5B%5D=Synodontis+resupinatus&scientificnames%5B%5D=Synodontis+robbianus&scientificnames%5B%5D=Synodontis+sorex&scientificnames%5B%5D=Synodontis+xiphias&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1904",
+      "accepted_authority": "Boulenger, 1904"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis robbianus",
+      "aphia_id_in_source": 1383087,
+      "accepted_name": "Synodontis robbianus",
+      "accepted_aphia_id": 1383087,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383087",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+omias&scientificnames%5B%5D=Synodontis+resupinatus&scientificnames%5B%5D=Synodontis+robbianus&scientificnames%5B%5D=Synodontis+sorex&scientificnames%5B%5D=Synodontis+xiphias&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith, 1875",
+      "accepted_authority": "Smith, 1875"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis sorex",
+      "aphia_id_in_source": 1017066,
+      "accepted_name": "Synodontis sorex",
+      "accepted_aphia_id": 1017066,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017066",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+omias&scientificnames%5B%5D=Synodontis+resupinatus&scientificnames%5B%5D=Synodontis+robbianus&scientificnames%5B%5D=Synodontis+sorex&scientificnames%5B%5D=Synodontis+xiphias&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1438",
+      "name_in_source": "Synodontis xiphias",
+      "aphia_id_in_source": 1020962,
+      "accepted_name": "Synodontis xiphias",
+      "accepted_aphia_id": 1020962,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020962",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Synodontis+omias&scientificnames%5B%5D=Synodontis+resupinatus&scientificnames%5B%5D=Synodontis+robbianus&scientificnames%5B%5D=Synodontis+sorex&scientificnames%5B%5D=Synodontis+xiphias&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "SUP-ANTENNARIUS-STRIATUS-FOA",
+      "name_in_source": "Antennarius striatus",
+      "aphia_id_in_source": 158790,
+      "accepted_name": "Antennarius striatus",
+      "accepted_aphia_id": 158790,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158790",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Antennarius+striatus&scientificnames%5B%5D=Hemiramphus+picarti&scientificnames%5B%5D=Histrio+histrio&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Shaw, 1794)",
+      "accepted_authority": "(Shaw, 1794)"
+    },
+    {
+      "report": "SUP-HEMIRAMPHIDAE-HISTORICAL-1847-1896",
+      "name_in_source": "Hemiramphus picarti",
+      "aphia_id_in_source": 300263,
+      "accepted_name": "Hyporhamphus picarti",
+      "accepted_aphia_id": 126390,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126390",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Antennarius+striatus&scientificnames%5B%5D=Hemiramphus+picarti&scientificnames%5B%5D=Histrio+histrio&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1847",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "SUP-HISTRIO-FOA",
+      "name_in_source": "Histrio histrio",
+      "aphia_id_in_source": 126533,
+      "accepted_name": "Histrio histrio",
+      "accepted_aphia_id": 126533,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Antennarius+striatus&scientificnames%5B%5D=Hemiramphus+picarti&scientificnames%5B%5D=Histrio+histrio&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
     }
   ],
   "unresolved_name_notes": [
