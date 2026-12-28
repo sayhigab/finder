@@ -1,0 +1,3 @@
+# SUP-POROPANCHAX-KIM2022 — KEY1455
+
+Suplemento específico independente de ovo fertilizado, sem reclassificar a chave, sem treino ou contagem de chave. Kim2022 DOI10.1186/s42649-022-00075-0 CC BY4.0, primeiro source-only SHA 2ecbc233ca60bdd2d04380c8e801a650737e664d3966655a0db6cde3f3021ec4, segundo congelado C71B SHA364e200935ffb0a0e3c6b9962e5f0476acaf30a4c881a17ac7056a605c8345ca. 18 fatos corroborados. n30 somente diâmetro. SEM/TEM sem n. A micrópila completa não foi observada, não afirmar anatomia interna. 1,49 ± 0,07 mm, dispersão não definida. Espessura envelope 12,5–14,5 µm convertida para mm. Não inferir por foto de adulto.
