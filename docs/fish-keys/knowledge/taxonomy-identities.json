@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4641 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4662 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -33585,6 +33585,181 @@
       "rank": "species",
       "name": "Petrocephalus simus",
       "parent_id": 270353
+    },
+    "269656": {
+      "rank": "genus",
+      "name": "Leptocypris",
+      "parent_id": 1918013
+    },
+    "1019484": {
+      "rank": "species",
+      "name": "Leptocypris niloticus",
+      "parent_id": 269656
+    },
+    "270691": {
+      "rank": "genus",
+      "name": "Raiamas",
+      "parent_id": 1918013
+    },
+    "1017489": {
+      "rank": "species",
+      "name": "Raiamas senegalensis",
+      "parent_id": 270691
+    },
+    "1014733": {
+      "rank": "species",
+      "name": "Raiamas steindachneri",
+      "parent_id": 270691
+    },
+    "1902571": {
+      "rank": "suborder",
+      "name": "Citharinoidei",
+      "parent_id": 151956
+    },
+    "151973": {
+      "rank": "family",
+      "name": "Citharinidae",
+      "parent_id": 1902571
+    },
+    "268781": {
+      "rank": "genus",
+      "name": "Citharidium",
+      "parent_id": 151973
+    },
+    "1018792": {
+      "rank": "species",
+      "name": "Citharidium ansorgii",
+      "parent_id": 268781
+    },
+    "268783": {
+      "rank": "genus",
+      "name": "Citharinus",
+      "parent_id": 151973
+    },
+    "1020007": {
+      "rank": "species",
+      "name": "Citharinus citharus",
+      "parent_id": 268783
+    },
+    "1022054": {
+      "rank": "species",
+      "name": "Citharinus latus",
+      "parent_id": 268783
+    },
+    "1022598": {
+      "rank": "species",
+      "name": "Garra dembeensis",
+      "parent_id": 269185
+    },
+    "1014806": {
+      "rank": "species",
+      "name": "Garra quadrimaculata",
+      "parent_id": 269185
+    },
+    "826572": {
+      "rank": "family",
+      "name": "Distichodontidae",
+      "parent_id": 1902571
+    },
+    "269006": {
+      "rank": "genus",
+      "name": "Distichodus",
+      "parent_id": 826572
+    },
+    "1020971": {
+      "rank": "species",
+      "name": "Distichodus brevipinnis",
+      "parent_id": 269006
+    },
+    "1018483": {
+      "rank": "species",
+      "name": "Distichodus engycephalus",
+      "parent_id": 269006
+    },
+    "1020653": {
+      "rank": "species",
+      "name": "Distichodus rostratus",
+      "parent_id": 269006
+    },
+    "269477": {
+      "rank": "genus",
+      "name": "Ichthyborus",
+      "parent_id": 826572
+    },
+    "1021061": {
+      "rank": "species",
+      "name": "Ichthyborus besse",
+      "parent_id": 269477
+    },
+    "1018755": {
+      "rank": "species",
+      "name": "Labeo brachypoma",
+      "parent_id": 269582
+    },
+    "1013812": {
+      "rank": "species",
+      "name": "Labeo coubie",
+      "parent_id": 269582
+    },
+    "1022161": {
+      "rank": "species",
+      "name": "Labeo senegalensis",
+      "parent_id": 269582
+    },
+    "269949": {
+      "rank": "genus",
+      "name": "Nannocharax",
+      "parent_id": 826572
+    },
+    "1013444": {
+      "rank": "species",
+      "name": "Nannocharax fasciatus",
+      "parent_id": 269949
+    },
+    "1470712": {
+      "rank": "species",
+      "name": "Ichthyborus quadrilineatus",
+      "parent_id": 269477
+    },
+    "270004": {
+      "rank": "genus",
+      "name": "Neolebias",
+      "parent_id": 826572
+    },
+    "1014287": {
+      "rank": "species",
+      "name": "Neolebias unifasciatus",
+      "parent_id": 270004
+    },
+    "270359": {
+      "rank": "genus",
+      "name": "Phago",
+      "parent_id": 826572
+    },
+    "1016748": {
+      "rank": "species",
+      "name": "Phago loricatus",
+      "parent_id": 270359
+    },
+    "1006777": {
+      "rank": "genus",
+      "name": "Enteromius",
+      "parent_id": 826614
+    },
+    "1420090": {
+      "rank": "species",
+      "name": "Enteromius ablabes",
+      "parent_id": 1006777
+    },
+    "269583": {
+      "rank": "genus",
+      "name": "Labeobarbus",
+      "parent_id": 826617
+    },
+    "1026004": {
+      "rank": "species",
+      "name": "Labeobarbus bynni",
+      "parent_id": 269583
     }
   },
   "species_mappings": [
@@ -94713,6 +94888,300 @@
       "authority_unacceptreason": null,
       "name_authority": "(Valenciennes, 1847)",
       "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-1570",
+      "name_in_source": "Barilius niloticus",
+      "aphia_id_in_source": 1622505,
+      "accepted_name": "Leptocypris niloticus",
+      "accepted_aphia_id": 1019484,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019484",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barilius+niloticus&scientificnames%5B%5D=Barilius+senegalensis&scientificnames%5B%5D=Barilius+steindachneri&scientificnames%5B%5D=Citharidium+ansorgii&scientificnames%5B%5D=Citharinus+citharus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Joannis, 1835)",
+      "accepted_authority": "(Joannis, 1835)"
+    },
+    {
+      "report": "KEY-1571",
+      "name_in_source": "Barilius senegalensis",
+      "aphia_id_in_source": 1020654,
+      "accepted_name": "Raiamas senegalensis",
+      "accepted_aphia_id": 1017489,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017489",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barilius+niloticus&scientificnames%5B%5D=Barilius+senegalensis&scientificnames%5B%5D=Barilius+steindachneri&scientificnames%5B%5D=Citharidium+ansorgii&scientificnames%5B%5D=Citharinus+citharus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Steindachner, 1870",
+      "accepted_authority": "(Steindachner, 1870)"
+    },
+    {
+      "report": "KEY-1571",
+      "name_in_source": "Barilius steindachneri",
+      "aphia_id_in_source": 1018236,
+      "accepted_name": "Raiamas steindachneri",
+      "accepted_aphia_id": 1014733,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014733",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barilius+niloticus&scientificnames%5B%5D=Barilius+senegalensis&scientificnames%5B%5D=Barilius+steindachneri&scientificnames%5B%5D=Citharidium+ansorgii&scientificnames%5B%5D=Citharinus+citharus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Pellegrin, 1908",
+      "accepted_authority": "(Pellegrin, 1908)"
+    },
+    {
+      "report": "KEY-1569",
+      "name_in_source": "Citharidium ansorgii",
+      "aphia_id_in_source": 1018792,
+      "accepted_name": "Citharidium ansorgii",
+      "accepted_aphia_id": 1018792,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018792",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barilius+niloticus&scientificnames%5B%5D=Barilius+senegalensis&scientificnames%5B%5D=Barilius+steindachneri&scientificnames%5B%5D=Citharidium+ansorgii&scientificnames%5B%5D=Citharinus+citharus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1902",
+      "accepted_authority": "Boulenger, 1902"
+    },
+    {
+      "report": "KEY-1568",
+      "name_in_source": "Citharinus citharus",
+      "aphia_id_in_source": 1020007,
+      "accepted_name": "Citharinus citharus",
+      "accepted_aphia_id": 1020007,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020007",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barilius+niloticus&scientificnames%5B%5D=Barilius+senegalensis&scientificnames%5B%5D=Barilius+steindachneri&scientificnames%5B%5D=Citharidium+ansorgii&scientificnames%5B%5D=Citharinus+citharus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Geoffroy Saint-Hilaire, 1809)",
+      "accepted_authority": "(Geoffroy Saint-Hilaire, 1809)"
+    },
+    {
+      "report": "KEY-1568",
+      "name_in_source": "Citharinus latus",
+      "aphia_id_in_source": 1022054,
+      "accepted_name": "Citharinus latus",
+      "accepted_aphia_id": 1022054,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022054",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Citharinus+latus&scientificnames%5B%5D=Discognathus+dembeensis&scientificnames%5B%5D=Discognathus+quadrimaculatus&scientificnames%5B%5D=Distichodus+brevipinnis&scientificnames%5B%5D=Distichodus+engycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Müller & Troschel, 1844",
+      "accepted_authority": "Müller & Troschel, 1844"
+    },
+    {
+      "report": "KEY-1572",
+      "name_in_source": "Discognathus dembeensis",
+      "aphia_id_in_source": 1624022,
+      "accepted_name": "Garra dembeensis",
+      "accepted_aphia_id": 1022598,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022598",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Citharinus+latus&scientificnames%5B%5D=Discognathus+dembeensis&scientificnames%5B%5D=Discognathus+quadrimaculatus&scientificnames%5B%5D=Distichodus+brevipinnis&scientificnames%5B%5D=Distichodus+engycephalus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Rüppell, 1835)",
+      "accepted_authority": "(Rüppell, 1835)"
+    },
+    {
+      "report": "KEY-1572",
+      "name_in_source": "Discognathus quadrimaculatus",
+      "aphia_id_in_source": 1622511,
+      "accepted_name": "Garra quadrimaculata",
+      "accepted_aphia_id": 1014806,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014806",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Citharinus+latus&scientificnames%5B%5D=Discognathus+dembeensis&scientificnames%5B%5D=Discognathus+quadrimaculatus&scientificnames%5B%5D=Distichodus+brevipinnis&scientificnames%5B%5D=Distichodus+engycephalus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Rüppell, 1835)",
+      "accepted_authority": "(Rüppell, 1835)"
+    },
+    {
+      "report": "KEY-1564",
+      "name_in_source": "Distichodus brevipinnis",
+      "aphia_id_in_source": 1020971,
+      "accepted_name": "Distichodus brevipinnis",
+      "accepted_aphia_id": 1020971,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020971",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Citharinus+latus&scientificnames%5B%5D=Discognathus+dembeensis&scientificnames%5B%5D=Discognathus+quadrimaculatus&scientificnames%5B%5D=Distichodus+brevipinnis&scientificnames%5B%5D=Distichodus+engycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1564",
+      "name_in_source": "Distichodus engycephalus",
+      "aphia_id_in_source": 1018483,
+      "accepted_name": "Distichodus engycephalus",
+      "accepted_aphia_id": 1018483,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018483",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Citharinus+latus&scientificnames%5B%5D=Discognathus+dembeensis&scientificnames%5B%5D=Discognathus+quadrimaculatus&scientificnames%5B%5D=Distichodus+brevipinnis&scientificnames%5B%5D=Distichodus+engycephalus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1564",
+      "name_in_source": "Distichodus rostratus",
+      "aphia_id_in_source": 1020653,
+      "accepted_name": "Distichodus rostratus",
+      "accepted_aphia_id": 1020653,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020653",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Distichodus+rostratus&scientificnames%5B%5D=Ichthyoborus+besse&scientificnames%5B%5D=Labeo+brachypoma&scientificnames%5B%5D=Labeo+coubie&scientificnames%5B%5D=Labeo+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1563",
+      "name_in_source": "Ichthyoborus besse",
+      "aphia_id_in_source": 1621709,
+      "accepted_name": "Ichthyborus besse",
+      "accepted_aphia_id": 1021061,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021061",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Distichodus+rostratus&scientificnames%5B%5D=Ichthyoborus+besse&scientificnames%5B%5D=Labeo+brachypoma&scientificnames%5B%5D=Labeo+coubie&scientificnames%5B%5D=Labeo+senegalensis&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "(Joannis, 1835)",
+      "accepted_authority": "(Joannis, 1835)"
+    },
+    {
+      "report": "KEY-1573",
+      "name_in_source": "Labeo brachypoma",
+      "aphia_id_in_source": 1018755,
+      "accepted_name": "Labeo brachypoma",
+      "accepted_aphia_id": 1018755,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018755",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Distichodus+rostratus&scientificnames%5B%5D=Ichthyoborus+besse&scientificnames%5B%5D=Labeo+brachypoma&scientificnames%5B%5D=Labeo+coubie&scientificnames%5B%5D=Labeo+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "Günther, 1868"
+    },
+    {
+      "report": "KEY-1573",
+      "name_in_source": "Labeo coubie",
+      "aphia_id_in_source": 1013812,
+      "accepted_name": "Labeo coubie",
+      "accepted_aphia_id": 1013812,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013812",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Distichodus+rostratus&scientificnames%5B%5D=Ichthyoborus+besse&scientificnames%5B%5D=Labeo+brachypoma&scientificnames%5B%5D=Labeo+coubie&scientificnames%5B%5D=Labeo+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Rüppell, 1832",
+      "accepted_authority": "Rüppell, 1832"
+    },
+    {
+      "report": "KEY-1573",
+      "name_in_source": "Labeo senegalensis",
+      "aphia_id_in_source": 1022161,
+      "accepted_name": "Labeo senegalensis",
+      "accepted_aphia_id": 1022161,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Distichodus+rostratus&scientificnames%5B%5D=Ichthyoborus+besse&scientificnames%5B%5D=Labeo+brachypoma&scientificnames%5B%5D=Labeo+coubie&scientificnames%5B%5D=Labeo+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1842",
+      "accepted_authority": "Valenciennes, 1842"
+    },
+    {
+      "report": "KEY-1565",
+      "name_in_source": "Nannocharax fasciatus",
+      "aphia_id_in_source": 1013444,
+      "accepted_name": "Nannocharax fasciatus",
+      "accepted_aphia_id": 1013444,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013444",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nannocharax+fasciatus&scientificnames%5B%5D=Neoborus+quadrilineatus&scientificnames%5B%5D=Neolebias+unifasciatus&scientificnames%5B%5D=Phago+loricatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-1563",
+      "name_in_source": "Neoborus quadrilineatus",
+      "aphia_id_in_source": 1568596,
+      "accepted_name": "Ichthyborus quadrilineatus",
+      "accepted_aphia_id": 1470712,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1470712",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nannocharax+fasciatus&scientificnames%5B%5D=Neoborus+quadrilineatus&scientificnames%5B%5D=Neolebias+unifasciatus&scientificnames%5B%5D=Phago+loricatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1904",
+      "accepted_authority": "(Pellegrin, 1904)"
+    },
+    {
+      "report": "KEY-1566",
+      "name_in_source": "Neolebias unifasciatus",
+      "aphia_id_in_source": 1014287,
+      "accepted_name": "Neolebias unifasciatus",
+      "accepted_aphia_id": 1014287,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014287",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nannocharax+fasciatus&scientificnames%5B%5D=Neoborus+quadrilineatus&scientificnames%5B%5D=Neolebias+unifasciatus&scientificnames%5B%5D=Phago+loricatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1894",
+      "accepted_authority": "Steindachner, 1894"
+    },
+    {
+      "report": "KEY-1567",
+      "name_in_source": "Phago loricatus",
+      "aphia_id_in_source": 1016748,
+      "accepted_name": "Phago loricatus",
+      "accepted_aphia_id": 1016748,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016748",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Nannocharax+fasciatus&scientificnames%5B%5D=Neoborus+quadrilineatus&scientificnames%5B%5D=Neolebias+unifasciatus&scientificnames%5B%5D=Phago+loricatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1865",
+      "accepted_authority": "Günther, 1865"
+    },
+    {
+      "report": "SUP-C78C-1575-BOULENGER",
+      "name_in_source": "Barbus ablabes",
+      "aphia_id_in_source": 1535704,
+      "accepted_name": "Enteromius ablabes",
+      "accepted_aphia_id": 1420090,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1420090",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+ablabes&scientificnames%5B%5D=Barbus+bynni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1863)",
+      "accepted_authority": "(Bleeker, 1863)"
+    },
+    {
+      "report": "SUP-C78C-1574-BOULENGER",
+      "name_in_source": "Barbus bynni",
+      "aphia_id_in_source": 1026003,
+      "accepted_name": "Labeobarbus bynni",
+      "accepted_aphia_id": 1026004,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026004",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+ablabes&scientificnames%5B%5D=Barbus+bynni&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
     }
   ],
   "unresolved_name_notes": [
