@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3946 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3977 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -28275,6 +28275,246 @@
       "rank": "species",
       "name": "Scarus rivulatus",
       "parent_id": 159299
+    },
+    "268356": {
+      "rank": "genus",
+      "name": "Aplodinotus",
+      "parent_id": 125558
+    },
+    "590490": {
+      "rank": "species",
+      "name": "Aplodinotus grunniens",
+      "parent_id": 268356
+    },
+    "268902": {
+      "rank": "genus",
+      "name": "Ctenosciaena",
+      "parent_id": 125558
+    },
+    "280456": {
+      "rank": "species",
+      "name": "Ctenosciaena gracilicirrhus",
+      "parent_id": 268902
+    },
+    "10206": {
+      "rank": "order",
+      "name": "Hexanchiformes",
+      "parent_id": 368412
+    },
+    "105699": {
+      "rank": "family",
+      "name": "Hexanchidae",
+      "parent_id": 10206
+    },
+    "105738": {
+      "rank": "genus",
+      "name": "Heptranchias",
+      "parent_id": 105699
+    },
+    "105832": {
+      "rank": "species",
+      "name": "Heptranchias perlo",
+      "parent_id": 105738
+    },
+    "105739": {
+      "rank": "genus",
+      "name": "Hexanchus",
+      "parent_id": 105699
+    },
+    "105833": {
+      "rank": "species",
+      "name": "Hexanchus griseus",
+      "parent_id": 105739
+    },
+    "269519": {
+      "rank": "genus",
+      "name": "Isopisthus",
+      "parent_id": 125558
+    },
+    "281187": {
+      "rank": "species",
+      "name": "Isopisthus parvipinnis",
+      "parent_id": 269519
+    },
+    "159321": {
+      "rank": "genus",
+      "name": "Leiostomus",
+      "parent_id": 125558
+    },
+    "159322": {
+      "rank": "species",
+      "name": "Leiostomus xanthurus",
+      "parent_id": 159321
+    },
+    "154609": {
+      "rank": "family",
+      "name": "Abyssocottidae",
+      "parent_id": 154417
+    },
+    "268929": {
+      "rank": "genus",
+      "name": "Cyphocottus",
+      "parent_id": 154609
+    },
+    "1014370": {
+      "rank": "species",
+      "name": "Cyphocottus megalops",
+      "parent_id": 268929
+    },
+    "269767": {
+      "rank": "genus",
+      "name": "Macrodon",
+      "parent_id": 125558
+    },
+    "281477": {
+      "rank": "species",
+      "name": "Macrodon ancylodon",
+      "parent_id": 269767
+    },
+    "269965": {
+      "rank": "genus",
+      "name": "Nebris",
+      "parent_id": 125558
+    },
+    "281639": {
+      "rank": "species",
+      "name": "Nebris microps",
+      "parent_id": 269965
+    },
+    "270076": {
+      "rank": "genus",
+      "name": "Odontoscion",
+      "parent_id": 125558
+    },
+    "281837": {
+      "rank": "species",
+      "name": "Odontoscion dentex",
+      "parent_id": 270076
+    },
+    "159332": {
+      "rank": "genus",
+      "name": "Pogonias",
+      "parent_id": 125558
+    },
+    "159333": {
+      "rank": "species",
+      "name": "Pogonias cromis",
+      "parent_id": 159332
+    },
+    "126162": {
+      "rank": "genus",
+      "name": "Psednos",
+      "parent_id": 234519
+    },
+    "274614": {
+      "rank": "species",
+      "name": "Psednos andriashevi",
+      "parent_id": 126162
+    },
+    "159536": {
+      "rank": "species",
+      "name": "Psednos barnardi",
+      "parent_id": 126162
+    },
+    "127230": {
+      "rank": "species",
+      "name": "Psednos christinae",
+      "parent_id": 126162
+    },
+    "274620": {
+      "rank": "species",
+      "name": "Psednos gelatinosus",
+      "parent_id": 126162
+    },
+    "159538": {
+      "rank": "species",
+      "name": "Psednos groenlandicus",
+      "parent_id": 126162
+    },
+    "159539": {
+      "rank": "species",
+      "name": "Psednos harteli",
+      "parent_id": 126162
+    },
+    "274625": {
+      "rank": "species",
+      "name": "Psednos micruroides",
+      "parent_id": 126162
+    },
+    "274626": {
+      "rank": "species",
+      "name": "Psednos micrurus",
+      "parent_id": 126162
+    },
+    "159541": {
+      "rank": "species",
+      "name": "Psednos mirabilis",
+      "parent_id": 126162
+    },
+    "274629": {
+      "rank": "species",
+      "name": "Psednos sargassicus",
+      "parent_id": 126162
+    },
+    "159334": {
+      "rank": "genus",
+      "name": "Sciaenops",
+      "parent_id": 125558
+    },
+    "159335": {
+      "rank": "species",
+      "name": "Sciaenops ocellatus",
+      "parent_id": 159334
+    },
+    "593470": {
+      "rank": "species",
+      "name": "Starksia greenfieldi",
+      "parent_id": 159668
+    },
+    "593471": {
+      "rank": "species",
+      "name": "Starksia langi",
+      "parent_id": 159668
+    },
+    "593469": {
+      "rank": "species",
+      "name": "Starksia robertsoni",
+      "parent_id": 159668
+    },
+    "593465": {
+      "rank": "species",
+      "name": "Starksia sangreyae",
+      "parent_id": 159668
+    },
+    "276383": {
+      "rank": "species",
+      "name": "Starksia sella",
+      "parent_id": 159668
+    },
+    "593466": {
+      "rank": "species",
+      "name": "Starksia springeri",
+      "parent_id": 159668
+    },
+    "593467": {
+      "rank": "species",
+      "name": "Starksia weigti",
+      "parent_id": 159668
+    },
+    "593468": {
+      "rank": "species",
+      "name": "Starksia williamsi",
+      "parent_id": 159668
+    },
+    "269693": {
+      "rank": "genus",
+      "name": "Limnocottus",
+      "parent_id": 154609
+    },
+    "1020416": {
+      "rank": "species",
+      "name": "Limnocottus godlewskii",
+      "parent_id": 269693
     }
   },
   "species_mappings": [
@@ -78632,6 +78872,439 @@
       "authority_status": "accepted",
       "authority_unacceptreason": null,
       "source_id_basis": "FoA modern parrotfish Scarus profile in Scaridae/Labridae, accepted Valenciennes1840. Distinct homonymous misspelling Forsskål & Niebuhr1775 Aphia276059 → Siganus rivulatus (rabbitfish, different family). Scope explicitly Scarus parrotfish; no specimen reidentification."
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Aplodinotus grunniens",
+      "aphia_id_in_source": 590490,
+      "accepted_name": "Aplodinotus grunniens",
+      "accepted_aphia_id": 590490,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/590490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplodinotus+grunniens&scientificnames%5B%5D=Ctenosciaena+gracilicirrhus&scientificnames%5B%5D=Heptranchias+perlo&scientificnames%5B%5D=Hexanchus+griseus&scientificnames%5B%5D=Isopisthus+parvipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Rafinesque, 1819",
+      "accepted_authority": "Rafinesque, 1819"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Ctenosciaena gracilicirrhus",
+      "aphia_id_in_source": 280456,
+      "accepted_name": "Ctenosciaena gracilicirrhus",
+      "accepted_aphia_id": 280456,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280456",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplodinotus+grunniens&scientificnames%5B%5D=Ctenosciaena+gracilicirrhus&scientificnames%5B%5D=Heptranchias+perlo&scientificnames%5B%5D=Hexanchus+griseus&scientificnames%5B%5D=Isopisthus+parvipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Metzelaar, 1919)",
+      "accepted_authority": "(Metzelaar, 1919)"
+    },
+    {
+      "report": "KEY-869",
+      "name_in_source": "Heptranchias perlo",
+      "aphia_id_in_source": 105832,
+      "accepted_name": "Heptranchias perlo",
+      "accepted_aphia_id": 105832,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplodinotus+grunniens&scientificnames%5B%5D=Ctenosciaena+gracilicirrhus&scientificnames%5B%5D=Heptranchias+perlo&scientificnames%5B%5D=Hexanchus+griseus&scientificnames%5B%5D=Isopisthus+parvipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bonnaterre, 1788)",
+      "accepted_authority": "(Bonnaterre, 1788)"
+    },
+    {
+      "report": "KEY-869",
+      "name_in_source": "Hexanchus griseus",
+      "aphia_id_in_source": 105833,
+      "accepted_name": "Hexanchus griseus",
+      "accepted_aphia_id": 105833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplodinotus+grunniens&scientificnames%5B%5D=Ctenosciaena+gracilicirrhus&scientificnames%5B%5D=Heptranchias+perlo&scientificnames%5B%5D=Hexanchus+griseus&scientificnames%5B%5D=Isopisthus+parvipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bonnaterre, 1788)",
+      "accepted_authority": "(Bonnaterre, 1788)"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Isopisthus parvipinnis",
+      "aphia_id_in_source": 281187,
+      "accepted_name": "Isopisthus parvipinnis",
+      "accepted_aphia_id": 281187,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281187",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aplodinotus+grunniens&scientificnames%5B%5D=Ctenosciaena+gracilicirrhus&scientificnames%5B%5D=Heptranchias+perlo&scientificnames%5B%5D=Hexanchus+griseus&scientificnames%5B%5D=Isopisthus+parvipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1830)",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Leiostomus xanthurus",
+      "aphia_id_in_source": 159322,
+      "accepted_name": "Leiostomus xanthurus",
+      "accepted_aphia_id": 159322,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159322",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leiostomus+xanthurus&scientificnames%5B%5D=Limnocottus+megalops&scientificnames%5B%5D=Macrodon+ancylodon&scientificnames%5B%5D=Nebris+microps&scientificnames%5B%5D=Odontoscion+dentex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lacepède, 1802",
+      "accepted_authority": "Lacepède, 1802"
+    },
+    {
+      "report": "KEY-1072",
+      "name_in_source": "Limnocottus megalops",
+      "aphia_id_in_source": 1623499,
+      "accepted_name": "Cyphocottus megalops",
+      "accepted_aphia_id": 1014370,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014370",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leiostomus+xanthurus&scientificnames%5B%5D=Limnocottus+megalops&scientificnames%5B%5D=Macrodon+ancylodon&scientificnames%5B%5D=Nebris+microps&scientificnames%5B%5D=Odontoscion+dentex&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Gratzianov, 1902)",
+      "accepted_authority": "(Gratzianov, 1902)"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Macrodon ancylodon",
+      "aphia_id_in_source": 281477,
+      "accepted_name": "Macrodon ancylodon",
+      "accepted_aphia_id": 281477,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281477",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leiostomus+xanthurus&scientificnames%5B%5D=Limnocottus+megalops&scientificnames%5B%5D=Macrodon+ancylodon&scientificnames%5B%5D=Nebris+microps&scientificnames%5B%5D=Odontoscion+dentex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Nebris microps",
+      "aphia_id_in_source": 281639,
+      "accepted_name": "Nebris microps",
+      "accepted_aphia_id": 281639,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281639",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leiostomus+xanthurus&scientificnames%5B%5D=Limnocottus+megalops&scientificnames%5B%5D=Macrodon+ancylodon&scientificnames%5B%5D=Nebris+microps&scientificnames%5B%5D=Odontoscion+dentex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "Cuvier, 1830"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Odontoscion dentex",
+      "aphia_id_in_source": 281837,
+      "accepted_name": "Odontoscion dentex",
+      "accepted_aphia_id": 281837,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281837",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Leiostomus+xanthurus&scientificnames%5B%5D=Limnocottus+megalops&scientificnames%5B%5D=Macrodon+ancylodon&scientificnames%5B%5D=Nebris+microps&scientificnames%5B%5D=Odontoscion+dentex&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1830)",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Pogonias cromis",
+      "aphia_id_in_source": 159333,
+      "accepted_name": "Pogonias cromis",
+      "accepted_aphia_id": 159333,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159333",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pogonias+cromis&scientificnames%5B%5D=Psednos+andriashevi&scientificnames%5B%5D=Psednos+barnardi&scientificnames%5B%5D=Psednos+christinae&scientificnames%5B%5D=Psednos+gelatinosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1766)",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos andriashevi",
+      "aphia_id_in_source": 274614,
+      "accepted_name": "Psednos andriashevi",
+      "accepted_aphia_id": 274614,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274614",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pogonias+cromis&scientificnames%5B%5D=Psednos+andriashevi&scientificnames%5B%5D=Psednos+barnardi&scientificnames%5B%5D=Psednos+christinae&scientificnames%5B%5D=Psednos+gelatinosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos barnardi",
+      "aphia_id_in_source": 159536,
+      "accepted_name": "Psednos barnardi",
+      "accepted_aphia_id": 159536,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159536",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pogonias+cromis&scientificnames%5B%5D=Psednos+andriashevi&scientificnames%5B%5D=Psednos+barnardi&scientificnames%5B%5D=Psednos+christinae&scientificnames%5B%5D=Psednos+gelatinosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos christinae",
+      "aphia_id_in_source": 127230,
+      "accepted_name": "Psednos christinae",
+      "accepted_aphia_id": 127230,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127230",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pogonias+cromis&scientificnames%5B%5D=Psednos+andriashevi&scientificnames%5B%5D=Psednos+barnardi&scientificnames%5B%5D=Psednos+christinae&scientificnames%5B%5D=Psednos+gelatinosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Andriashev, 1992",
+      "accepted_authority": "Andriashev, 1992"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos gelatinosus",
+      "aphia_id_in_source": 274620,
+      "accepted_name": "Psednos gelatinosus",
+      "accepted_aphia_id": 274620,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274620",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pogonias+cromis&scientificnames%5B%5D=Psednos+andriashevi&scientificnames%5B%5D=Psednos+barnardi&scientificnames%5B%5D=Psednos+christinae&scientificnames%5B%5D=Psednos+gelatinosus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos groenlandicus",
+      "aphia_id_in_source": 159538,
+      "accepted_name": "Psednos groenlandicus",
+      "accepted_aphia_id": 159538,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159538",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+groenlandicus&scientificnames%5B%5D=Psednos+harteli&scientificnames%5B%5D=Psednos+micruroides&scientificnames%5B%5D=Psednos+micrurus&scientificnames%5B%5D=Psednos+mirabilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos harteli",
+      "aphia_id_in_source": 159539,
+      "accepted_name": "Psednos harteli",
+      "accepted_aphia_id": 159539,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159539",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+groenlandicus&scientificnames%5B%5D=Psednos+harteli&scientificnames%5B%5D=Psednos+micruroides&scientificnames%5B%5D=Psednos+micrurus&scientificnames%5B%5D=Psednos+mirabilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos micruroides",
+      "aphia_id_in_source": 274625,
+      "accepted_name": "Psednos micruroides",
+      "accepted_aphia_id": 274625,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274625",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+groenlandicus&scientificnames%5B%5D=Psednos+harteli&scientificnames%5B%5D=Psednos+micruroides&scientificnames%5B%5D=Psednos+micrurus&scientificnames%5B%5D=Psednos+mirabilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos micrurus",
+      "aphia_id_in_source": 274626,
+      "accepted_name": "Psednos micrurus",
+      "accepted_aphia_id": 274626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+groenlandicus&scientificnames%5B%5D=Psednos+harteli&scientificnames%5B%5D=Psednos+micruroides&scientificnames%5B%5D=Psednos+micrurus&scientificnames%5B%5D=Psednos+mirabilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Barnard, 1927",
+      "accepted_authority": "Barnard, 1927"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos mirabilis",
+      "aphia_id_in_source": 159541,
+      "accepted_name": "Psednos mirabilis",
+      "accepted_aphia_id": 159541,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159541",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+groenlandicus&scientificnames%5B%5D=Psednos+harteli&scientificnames%5B%5D=Psednos+micruroides&scientificnames%5B%5D=Psednos+micrurus&scientificnames%5B%5D=Psednos+mirabilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1074",
+      "name_in_source": "Psednos sargassicus",
+      "aphia_id_in_source": 274629,
+      "accepted_name": "Psednos sargassicus",
+      "accepted_aphia_id": 274629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+sargassicus&scientificnames%5B%5D=Sciaenops+ocellatus&scientificnames%5B%5D=Starksia+greenfieldi&scientificnames%5B%5D=Starksia+langi&scientificnames%5B%5D=Starksia+robertsoni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chernova, 2001",
+      "accepted_authority": "Chernova, 2001"
+    },
+    {
+      "report": "KEY-1040",
+      "name_in_source": "Sciaenops ocellatus",
+      "aphia_id_in_source": 159335,
+      "accepted_name": "Sciaenops ocellatus",
+      "accepted_aphia_id": 159335,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159335",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+sargassicus&scientificnames%5B%5D=Sciaenops+ocellatus&scientificnames%5B%5D=Starksia+greenfieldi&scientificnames%5B%5D=Starksia+langi&scientificnames%5B%5D=Starksia+robertsoni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1766)",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia greenfieldi",
+      "aphia_id_in_source": 593470,
+      "accepted_name": "Starksia greenfieldi",
+      "accepted_aphia_id": 593470,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593470",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+sargassicus&scientificnames%5B%5D=Sciaenops+ocellatus&scientificnames%5B%5D=Starksia+greenfieldi&scientificnames%5B%5D=Starksia+langi&scientificnames%5B%5D=Starksia+robertsoni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baldwin & Castillo, 2011",
+      "accepted_authority": "Baldwin & Castillo, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia langi",
+      "aphia_id_in_source": 593471,
+      "accepted_name": "Starksia langi",
+      "accepted_aphia_id": 593471,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593471",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+sargassicus&scientificnames%5B%5D=Sciaenops+ocellatus&scientificnames%5B%5D=Starksia+greenfieldi&scientificnames%5B%5D=Starksia+langi&scientificnames%5B%5D=Starksia+robertsoni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baldwin & Castillo, 2011",
+      "accepted_authority": "Baldwin & Castillo, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia robertsoni",
+      "aphia_id_in_source": 593469,
+      "accepted_name": "Starksia robertsoni",
+      "accepted_aphia_id": 593469,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593469",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Psednos+sargassicus&scientificnames%5B%5D=Sciaenops+ocellatus&scientificnames%5B%5D=Starksia+greenfieldi&scientificnames%5B%5D=Starksia+langi&scientificnames%5B%5D=Starksia+robertsoni&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baldwin, Victor & Castillo, 2011",
+      "accepted_authority": "Baldwin, Victor & Castillo, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia sangreyae",
+      "aphia_id_in_source": 593465,
+      "accepted_name": "Starksia sangreyae",
+      "accepted_aphia_id": 593465,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593465",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Starksia+sangreyae&scientificnames%5B%5D=Starksia+sella&scientificnames%5B%5D=Starksia+springeri&scientificnames%5B%5D=Starksia+weigti&scientificnames%5B%5D=Starksia+williamsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Castillo & Baldwin, 2011",
+      "accepted_authority": "Castillo & Baldwin, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia sella",
+      "aphia_id_in_source": 276383,
+      "accepted_name": "Starksia sella",
+      "accepted_aphia_id": 276383,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276383",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Starksia+sangreyae&scientificnames%5B%5D=Starksia+sella&scientificnames%5B%5D=Starksia+springeri&scientificnames%5B%5D=Starksia+weigti&scientificnames%5B%5D=Starksia+williamsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Williams & Mounts, 2003",
+      "accepted_authority": "Williams & Mounts, 2003"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia springeri",
+      "aphia_id_in_source": 593466,
+      "accepted_name": "Starksia springeri",
+      "accepted_aphia_id": 593466,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593466",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Starksia+sangreyae&scientificnames%5B%5D=Starksia+sella&scientificnames%5B%5D=Starksia+springeri&scientificnames%5B%5D=Starksia+weigti&scientificnames%5B%5D=Starksia+williamsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Castillo & Baldwin, 2011",
+      "accepted_authority": "Castillo & Baldwin, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia weigti",
+      "aphia_id_in_source": 593467,
+      "accepted_name": "Starksia weigti",
+      "accepted_aphia_id": 593467,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593467",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Starksia+sangreyae&scientificnames%5B%5D=Starksia+sella&scientificnames%5B%5D=Starksia+springeri&scientificnames%5B%5D=Starksia+weigti&scientificnames%5B%5D=Starksia+williamsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baldwin & Castillo, 2011",
+      "accepted_authority": "Baldwin & Castillo, 2011"
+    },
+    {
+      "report": "KEY-897",
+      "name_in_source": "Starksia williamsi",
+      "aphia_id_in_source": 593468,
+      "accepted_name": "Starksia williamsi",
+      "accepted_aphia_id": 593468,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/593468",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Starksia+sangreyae&scientificnames%5B%5D=Starksia+sella&scientificnames%5B%5D=Starksia+springeri&scientificnames%5B%5D=Starksia+weigti&scientificnames%5B%5D=Starksia+williamsi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baldwin & Castillo, 2011",
+      "accepted_authority": "Baldwin & Castillo, 2011"
+    },
+    {
+      "report": "SUP-BAIKAL-BERG-1907",
+      "name_in_source": "Limnocottus godlewskii",
+      "aphia_id_in_source": 1020416,
+      "accepted_name": "Limnocottus godlewskii",
+      "accepted_aphia_id": 1020416,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020416",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Limnocottus%20godlewskii?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Nominal exact name (Dybowski1874), historical Berg1907 circumscription remains false; no reidentification."
     }
   ],
   "unresolved_name_notes": [
