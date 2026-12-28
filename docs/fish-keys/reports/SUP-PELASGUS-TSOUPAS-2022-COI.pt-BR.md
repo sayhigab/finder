@@ -1,0 +1,2 @@
+# Suplemento independente: Pelasgus, COI (Tsoupas et al. 2022)
+S4 da publicação PLOS ONE DOI 10.1371/journal.pone.0263118, CC BY4, linhas 48–50 e 52–53, 20 estatísticas agrupadas de divergência, todas false, não valores individuais. Laconicus, marathonicus, prespensis, stymphalicus e thesproticus, sem epiroticus em S4. Ver relatório KEY1126 em quarentena; não completa a chave. Sem tradução de divergência genética em caracteres visuais.
