@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4448 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4457 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32025,6 +32025,81 @@
       "rank": "species",
       "name": "Malapterurus electricus",
       "parent_id": 269785
+    },
+    "1909406": {
+      "rank": "family",
+      "name": "Auchenoglanididae",
+      "parent_id": 1909292
+    },
+    "268449": {
+      "rank": "genus",
+      "name": "Auchenoglanis",
+      "parent_id": 1909406
+    },
+    "1008144": {
+      "rank": "species",
+      "name": "Auchenoglanis biscutatus",
+      "parent_id": 268449
+    },
+    "1015920": {
+      "rank": "species",
+      "name": "Auchenoglanis occidentalis",
+      "parent_id": 268449
+    },
+    "268480": {
+      "rank": "genus",
+      "name": "Bagrus",
+      "parent_id": 154645
+    },
+    "1023023": {
+      "rank": "species",
+      "name": "Bagrus bajad",
+      "parent_id": 268480
+    },
+    "1026979": {
+      "rank": "species",
+      "name": "Bagrus docmak",
+      "parent_id": 268480
+    },
+    "270047": {
+      "rank": "genus",
+      "name": "Notoglanidium",
+      "parent_id": 1909406
+    },
+    "1011719": {
+      "rank": "species",
+      "name": "Notoglanidium akiri",
+      "parent_id": 270047
+    },
+    "1017135": {
+      "rank": "species",
+      "name": "Notoglanidium thomasi",
+      "parent_id": 270047
+    },
+    "1018688": {
+      "rank": "species",
+      "name": "Notoglanidium walkeri",
+      "parent_id": 270047
+    },
+    "267144": {
+      "rank": "subfamily",
+      "name": "Claroteinae",
+      "parent_id": 154645
+    },
+    "268765": {
+      "rank": "genus",
+      "name": "Chrysichthys",
+      "parent_id": 267144
+    },
+    "1015658": {
+      "rank": "species",
+      "name": "Chrysichthys auratus",
+      "parent_id": 268765
+    },
+    "1019038": {
+      "rank": "species",
+      "name": "Chrysichthys walkeri",
+      "parent_id": 268765
     }
   },
   "species_mappings": [
@@ -90129,6 +90204,160 @@
       "authority_unacceptreason": null,
       "name_authority": "(Gmelin, 1789)",
       "accepted_authority": "(Gmelin, 1789)"
+    },
+    {
+      "report": "KEY-1414",
+      "name_in_source": "Auchenoglanis biscutatus",
+      "aphia_id_in_source": 1008144,
+      "accepted_name": "Auchenoglanis biscutatus",
+      "accepted_aphia_id": 1008144,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008144",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Auchenoglanis+biscutatus&scientificnames%5B%5D=Auchenoglanis+occidentalis&scientificnames%5B%5D=Bagrus+bajad&scientificnames%5B%5D=Bagrus+bayad&scientificnames%5B%5D=Bagrus+docmac&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Geoffroy Saint-Hilaire, 1809)",
+      "accepted_authority": "(Geoffroy Saint-Hilaire, 1809)"
+    },
+    {
+      "report": "KEY-1414",
+      "name_in_source": "Auchenoglanis occidentalis",
+      "aphia_id_in_source": 1015920,
+      "accepted_name": "Auchenoglanis occidentalis",
+      "accepted_aphia_id": 1015920,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Auchenoglanis+biscutatus&scientificnames%5B%5D=Auchenoglanis+occidentalis&scientificnames%5B%5D=Bagrus+bajad&scientificnames%5B%5D=Bagrus+bayad&scientificnames%5B%5D=Bagrus+docmac&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1840)",
+      "accepted_authority": "(Valenciennes, 1840)"
+    },
+    {
+      "report": "KEY-1408",
+      "name_in_source": "Bagrus bajad",
+      "aphia_id_in_source": 1023023,
+      "accepted_name": "Bagrus bajad",
+      "accepted_aphia_id": 1023023,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1023023",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Auchenoglanis+biscutatus&scientificnames%5B%5D=Auchenoglanis+occidentalis&scientificnames%5B%5D=Bagrus+bajad&scientificnames%5B%5D=Bagrus+bayad&scientificnames%5B%5D=Bagrus+docmac&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-1408",
+      "name_in_source": "Bagrus bayad",
+      "aphia_id_in_source": 1620345,
+      "accepted_name": "Bagrus bajad",
+      "accepted_aphia_id": 1023023,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1023023",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Auchenoglanis+biscutatus&scientificnames%5B%5D=Auchenoglanis+occidentalis&scientificnames%5B%5D=Bagrus+bajad&scientificnames%5B%5D=Bagrus+bayad&scientificnames%5B%5D=Bagrus+docmac&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-1408",
+      "name_in_source": "Bagrus docmac",
+      "aphia_id_in_source": 1620396,
+      "accepted_name": "Bagrus docmak",
+      "accepted_aphia_id": 1026979,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026979",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Auchenoglanis+biscutatus&scientificnames%5B%5D=Auchenoglanis+occidentalis&scientificnames%5B%5D=Bagrus+bajad&scientificnames%5B%5D=Bagrus+bayad&scientificnames%5B%5D=Bagrus+docmac&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-1408",
+      "name_in_source": "Bagrus docmak",
+      "aphia_id_in_source": 1026979,
+      "accepted_name": "Bagrus docmak",
+      "accepted_aphia_id": 1026979,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026979",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bagrus+docmak&scientificnames%5B%5D=Notoglanidium+akiri&scientificnames%5B%5D=Notoglanidium+thomasi&scientificnames%5B%5D=Notoglanidium+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-1415",
+      "name_in_source": "Notoglanidium akiri",
+      "aphia_id_in_source": 1011719,
+      "accepted_name": "Notoglanidium akiri",
+      "accepted_aphia_id": 1011719,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011719",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bagrus+docmak&scientificnames%5B%5D=Notoglanidium+akiri&scientificnames%5B%5D=Notoglanidium+thomasi&scientificnames%5B%5D=Notoglanidium+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Risch, 1987)",
+      "accepted_authority": "(Risch, 1987)"
+    },
+    {
+      "report": "KEY-1416",
+      "name_in_source": "Notoglanidium thomasi",
+      "aphia_id_in_source": 1017135,
+      "accepted_name": "Notoglanidium thomasi",
+      "accepted_aphia_id": 1017135,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017135",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bagrus+docmak&scientificnames%5B%5D=Notoglanidium+akiri&scientificnames%5B%5D=Notoglanidium+thomasi&scientificnames%5B%5D=Notoglanidium+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1916",
+      "accepted_authority": "Boulenger, 1916"
+    },
+    {
+      "report": "KEY-1416",
+      "name_in_source": "Notoglanidium walkeri",
+      "aphia_id_in_source": 1018688,
+      "accepted_name": "Notoglanidium walkeri",
+      "accepted_aphia_id": 1018688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bagrus+docmak&scientificnames%5B%5D=Notoglanidium+akiri&scientificnames%5B%5D=Notoglanidium+thomasi&scientificnames%5B%5D=Notoglanidium+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1903",
+      "accepted_authority": "Günther, 1903"
+    },
+    {
+      "report": "SUP-C68B-CHRYSICHTHYS-HIST1911",
+      "name_in_source": "Chrysichthys auratus",
+      "aphia_id_in_source": 1015658,
+      "accepted_name": "Chrysichthys auratus",
+      "accepted_aphia_id": 1015658,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015658",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chrysichthys+auratus&scientificnames%5B%5D=Chrysichthys+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Geoffroy Saint-Hilaire, 1809)",
+      "accepted_authority": "(Geoffroy Saint-Hilaire, 1809)"
+    },
+    {
+      "report": "SUP-C68B-CHRYSICHTHYS-HIST1911",
+      "name_in_source": "Chrysichthys walkeri",
+      "aphia_id_in_source": 1019038,
+      "accepted_name": "Chrysichthys walkeri",
+      "accepted_aphia_id": 1019038,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019038",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chrysichthys+auratus&scientificnames%5B%5D=Chrysichthys+walkeri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1899",
+      "accepted_authority": "Günther, 1899"
     }
   ],
   "unresolved_name_notes": [

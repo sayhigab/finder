@@ -4666,6 +4666,101 @@
       "rank": "genus",
       "name": "Nybelinella",
       "parent_id": 125503
+    },
+    "154645": {
+      "rank": "family",
+      "name": "Bagridae",
+      "parent_id": 1909292
+    },
+    "268480": {
+      "rank": "genus",
+      "name": "Bagrus",
+      "parent_id": 154645
+    },
+    "714646": {
+      "rank": "family",
+      "name": "Dussumieriidae",
+      "parent_id": 1903206
+    },
+    "1517447": {
+      "rank": "family",
+      "name": "Spratelloididae",
+      "parent_id": 1903206
+    },
+    "1618558": {
+      "rank": "family",
+      "name": "Alosidae",
+      "parent_id": 1903206
+    },
+    "158692": {
+      "rank": "genus",
+      "name": "Etrumeus",
+      "parent_id": 714646
+    },
+    "1903207": {
+      "rank": "family",
+      "name": "Hyperlophidae",
+      "parent_id": 1903206
+    },
+    "269445": {
+      "rank": "genus",
+      "name": "Hyperlophus",
+      "parent_id": 1903207
+    },
+    "1909233": {
+      "rank": "subfamily",
+      "name": "Pellonulinae",
+      "parent_id": 1618560
+    },
+    "154655": {
+      "rank": "family",
+      "name": "Clariidae",
+      "parent_id": 1909292
+    },
+    "397230": {
+      "rank": "family",
+      "name": "Claroteidae",
+      "parent_id": 1909292
+    },
+    "154617": {
+      "rank": "family",
+      "name": "Mochokidae",
+      "parent_id": 1909292
+    },
+    "154647": {
+      "rank": "family",
+      "name": "Schilbeidae",
+      "parent_id": 1909292
+    },
+    "1909406": {
+      "rank": "family",
+      "name": "Auchenoglanididae",
+      "parent_id": 1909292
+    },
+    "268449": {
+      "rank": "genus",
+      "name": "Auchenoglanis",
+      "parent_id": 1909406
+    },
+    "270274": {
+      "rank": "genus",
+      "name": "Parauchenoglanis",
+      "parent_id": 1909406
+    },
+    "270047": {
+      "rank": "genus",
+      "name": "Notoglanidium",
+      "parent_id": 1909406
+    },
+    "267144": {
+      "rank": "subfamily",
+      "name": "Claroteinae",
+      "parent_id": 154645
+    },
+    "268765": {
+      "rank": "genus",
+      "name": "Chrysichthys",
+      "parent_id": 267144
     }
   },
   "rank_mappings": [
@@ -4737,6 +4832,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Alosidae",
+      "reports": [
+        "KEY-1403"
+      ],
+      "source_aphia_id": 1618558,
+      "source_authority": "Svetovidov, 1952",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1618558,
+      "accepted_name": "Alosidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alosidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1618558",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Amiidae",
       "reports": [
         "KEY-332",
@@ -4799,6 +4910,38 @@
       "nomenclatural_status": "junior subjective synonym",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aphyonidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125503",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Ariidae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154659,
+      "source_authority": "Bleeker, 1858",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154659,
+      "accepted_name": "Ariidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ariidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154659",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Bagridae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154645,
+      "source_authority": "Bleeker, 1858",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154645,
+      "accepted_name": "Bagridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bagridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154645",
       "inference_eligible": false
     },
     {
@@ -5046,8 +5189,41 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Clariidae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154655,
+      "source_authority": "Bonaparte, 1845",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154655,
+      "accepted_name": "Clariidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Clariidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154655",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Claroteidae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 397230,
+      "source_authority": "Bleeker, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 397230,
+      "accepted_name": "Claroteidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Claroteidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/397230",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Clupeidae",
       "reports": [
+        "KEY-1402",
         "KEY-333",
         "KEY-811"
       ],
@@ -5192,6 +5368,38 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Dorosomatidae",
+      "reports": [
+        "KEY-1403"
+      ],
+      "source_aphia_id": 1618557,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1618557,
+      "accepted_name": "Dorosomatidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dorosomatidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1618557",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Dussumieriidae",
+      "reports": [
+        "KEY-1403"
+      ],
+      "source_aphia_id": 714646,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 714646,
+      "accepted_name": "Dussumieriidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dussumieriidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/714646",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Echeneidae",
       "reports": [
         "KEY-800"
@@ -5224,8 +5432,25 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Ehiravidae",
+      "reports": [
+        "KEY-1403"
+      ],
+      "source_aphia_id": 1618560,
+      "source_authority": "Deraniyagala, 1929",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1618560,
+      "accepted_name": "Ehiravidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ehiravidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1618560",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Engraulidae",
       "reports": [
+        "KEY-1402",
         "KEY-811"
       ],
       "source_aphia_id": 125465,
@@ -5468,6 +5693,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Hyperlophidae",
+      "reports": [
+        "KEY-1406"
+      ],
+      "source_aphia_id": 1903207,
+      "source_authority": "Ogilby, 1897",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1903207,
+      "accepted_name": "Hyperlophidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperlophidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1903207",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Ictaluridae",
       "reports": [
         "KEY-332"
@@ -5612,6 +5853,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Malapteruridae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154658,
+      "source_authority": "Bleeker, 1858",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154658,
+      "accepted_name": "Malapteruridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Malapteruridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154658",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Megachasmidae",
       "reports": [
         "KEY-418"
@@ -5689,6 +5946,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/196070",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Mochokidae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154617,
+      "source_authority": "Regan, 1912",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154617,
+      "accepted_name": "Mochokidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mochokidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154617",
       "inference_eligible": false
     },
     {
@@ -6102,6 +6375,7 @@
       "source_rank": "family",
       "name_in_source": "Pristigasteridae",
       "reports": [
+        "KEY-1402",
         "KEY-811"
       ],
       "source_aphia_id": 267009,
@@ -6277,6 +6551,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Schilbeidae",
+      "reports": [
+        "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
+      ],
+      "source_aphia_id": 154647,
+      "source_authority": "Bleeker, 1858",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154647,
+      "accepted_name": "Schilbeidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Schilbeidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154647",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Sciaenidae",
       "reports": [
         "KEY-332",
@@ -6402,6 +6692,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyrnidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105694",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Spratelloididae",
+      "reports": [
+        "KEY-1403"
+      ],
+      "source_aphia_id": 1517447,
+      "source_authority": "Jordan, 1925",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 1517447,
+      "accepted_name": "Spratelloididae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spratelloididae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1517447",
       "inference_eligible": false
     },
     {
@@ -7227,6 +7533,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Auchenoglanis",
+      "reports": [
+        "SUP-C68B-CLAROTID-GENERA"
+      ],
+      "source_aphia_id": 268449,
+      "source_authority": "Günther, 1865",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268449,
+      "accepted_name": "Auchenoglanis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Auchenoglanis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268449",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Aulopareia",
       "reports": [
         "KEY-356"
@@ -7271,6 +7593,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Bagarius&scientificnames%5B%5D=Glyptothorax&scientificnames%5B%5D=Hemigaleus&scientificnames%5B%5D=Homea&scientificnames%5B%5D=Kryptopterus&scientificnames%5B%5D=Oreoglanis&scientificnames%5B%5D=Parachiloglanis&scientificnames%5B%5D=Paramyxine&scientificnames%5B%5D=Heterodontiformes&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268476",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Bagrus",
+      "reports": [
+        "KEY-1408"
+      ],
+      "source_aphia_id": 268480,
+      "source_authority": "Bosc, 1816",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268480,
+      "accepted_name": "Bagrus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bagrus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268480",
       "inference_eligible": false
     },
     {
@@ -8430,6 +8768,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Chrysichthys",
+      "reports": [
+        "SUP-C68B-CLAROTID-GENERA"
+      ],
+      "source_aphia_id": 268765,
+      "source_authority": "Bleeker, 1858",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268765,
+      "accepted_name": "Chrysichthys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chrysichthys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268765",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Cirrhilabrus",
       "reports": [
         "KEY-300"
@@ -9405,6 +9759,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105775",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Etrumeus",
+      "reports": [
+        "KEY-1404"
+      ],
+      "source_aphia_id": 158692,
+      "source_authority": "Bleeker, 1853",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158692,
+      "accepted_name": "Etrumeus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Etrumeus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158692",
       "inference_eligible": false
     },
     {
@@ -10404,6 +10774,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hymenogadus?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/296841",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Hyperlophus",
+      "reports": [
+        "KEY-1406"
+      ],
+      "source_aphia_id": 269445,
+      "source_authority": "Ogilby, 1892",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269445,
+      "accepted_name": "Hyperlophus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperlophus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269445",
       "inference_eligible": false
     },
     {
@@ -12043,6 +12429,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Notoglanidium",
+      "reports": [
+        "SUP-C68B-CLAROTID-GENERA"
+      ],
+      "source_aphia_id": 270047,
+      "source_authority": "Günther, 1903",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270047,
+      "accepted_name": "Notoglanidium",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notoglanidium?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270047",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nybelinella",
       "reports": [
         "SUP-APHYONID-GENERA-2016-2019-RANK"
@@ -12842,6 +13244,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hemiscyllium&scientificnames%5B%5D=Heteroscyllium&scientificnames%5B%5D=Isurus&scientificnames%5B%5D=Lamna&scientificnames%5B%5D=Nebrodes&scientificnames%5B%5D=Odontaspis&scientificnames%5B%5D=Orectolobus&scientificnames%5B%5D=Parascyllium&scientificnames%5B%5D=Symphurus&scientificnames%5B%5D=Brotulinae&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270257",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Parauchenoglanis",
+      "reports": [
+        "SUP-C68B-CLAROTID-GENERA"
+      ],
+      "source_aphia_id": 270274,
+      "source_authority": "Boulenger, 1911",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270274,
+      "accepted_name": "Parauchenoglanis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270274",
       "inference_eligible": false
     },
     {
@@ -15638,6 +16056,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ophidion&scientificnames%5B%5D=Otophidium&scientificnames%5B%5D=Parophidion&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Brotulotaeniinae&scientificnames%5B%5D=Neobythitinae&scientificnames%5B%5D=Ophidiinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154739",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "subfamily",
+      "name_in_source": "Pellonulinae",
+      "reports": [
+        "KEY-1406"
+      ],
+      "source_aphia_id": 1909233,
+      "source_authority": "Svetovidov, 1952",
+      "accepted_rank": "subfamily",
+      "accepted_aphia_id": 1909233,
+      "accepted_name": "Pellonulinae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pellonulinae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1909233",
       "inference_eligible": false
     },
     {
