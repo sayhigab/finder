@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4532 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4543 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32690,6 +32690,91 @@
       "rank": "species",
       "name": "Polydactylus opercularis",
       "parent_id": 159849
+    },
+    "126053": {
+      "rank": "genus",
+      "name": "Pseudotolithus",
+      "parent_id": 125558
+    },
+    "273784": {
+      "rank": "species",
+      "name": "Pseudotolithus elongatus",
+      "parent_id": 126053
+    },
+    "269242": {
+      "rank": "genus",
+      "name": "Gobiocichla",
+      "parent_id": 267090
+    },
+    "1383760": {
+      "rank": "species",
+      "name": "Gobiocichla ethelwynnae",
+      "parent_id": 269242
+    },
+    "1383551": {
+      "rank": "species",
+      "name": "Gobiocichla wonderi",
+      "parent_id": 269242
+    },
+    "269690": {
+      "rank": "genus",
+      "name": "Limbochromis",
+      "parent_id": 267090
+    },
+    "281354": {
+      "rank": "species",
+      "name": "Limbochromis robertsi",
+      "parent_id": 269690
+    },
+    "127008": {
+      "rank": "species",
+      "name": "Pseudotolithus senegalensis",
+      "parent_id": 126053
+    },
+    "271174": {
+      "rank": "genus",
+      "name": "Tylochromis",
+      "parent_id": 267090
+    },
+    "283073": {
+      "rank": "species",
+      "name": "Tylochromis jentinki",
+      "parent_id": 271174
+    },
+    "270327": {
+      "rank": "genus",
+      "name": "Pelvicachromis",
+      "parent_id": 267090
+    },
+    "1013810": {
+      "rank": "species",
+      "name": "Pelvicachromis taeniatus",
+      "parent_id": 270327
+    },
+    "273507": {
+      "rank": "species",
+      "name": "Pomadasys jubelini",
+      "parent_id": 126011
+    },
+    "271096": {
+      "rank": "genus",
+      "name": "Tilapia",
+      "parent_id": 267090
+    },
+    "581718": {
+      "rank": "species",
+      "name": "Tilapia brevimanus",
+      "parent_id": 271096
+    },
+    "1044173": {
+      "rank": "genus",
+      "name": "Pelmatolapia",
+      "parent_id": 267090
+    },
+    "1468480": {
+      "rank": "species",
+      "name": "Pelmatolapia mariae",
+      "parent_id": 1044173
     }
   },
   "species_mappings": [
@@ -92208,6 +92293,146 @@
       "authority_unacceptreason": null,
       "name_authority": "(Gill, 1863)",
       "accepted_authority": "(Gill, 1863)"
+    },
+    {
+      "report": "KEY-1485",
+      "name_in_source": "Corvina nigrita",
+      "aphia_id_in_source": 317411,
+      "accepted_name": "Pseudotolithus elongatus",
+      "accepted_aphia_id": 273784,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273784",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Corvina+nigrita&scientificnames%5B%5D=Gobiocichla+ethelwynnae&scientificnames%5B%5D=Gobiocichla+wonderi&scientificnames%5B%5D=Limbochromis+robertsi&scientificnames%5B%5D=Otolithus+senegalensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Bowdich, 1825)"
+    },
+    {
+      "report": "KEY-1488",
+      "name_in_source": "Gobiocichla ethelwynnae",
+      "aphia_id_in_source": 1383760,
+      "accepted_name": "Gobiocichla ethelwynnae",
+      "accepted_aphia_id": 1383760,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383760",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Corvina+nigrita&scientificnames%5B%5D=Gobiocichla+ethelwynnae&scientificnames%5B%5D=Gobiocichla+wonderi&scientificnames%5B%5D=Limbochromis+robertsi&scientificnames%5B%5D=Otolithus+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Roberts, 1982",
+      "accepted_authority": "Roberts, 1982"
+    },
+    {
+      "report": "KEY-1488",
+      "name_in_source": "Gobiocichla wonderi",
+      "aphia_id_in_source": 1383551,
+      "accepted_name": "Gobiocichla wonderi",
+      "accepted_aphia_id": 1383551,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383551",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Corvina+nigrita&scientificnames%5B%5D=Gobiocichla+ethelwynnae&scientificnames%5B%5D=Gobiocichla+wonderi&scientificnames%5B%5D=Limbochromis+robertsi&scientificnames%5B%5D=Otolithus+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kanazawa, 1951",
+      "accepted_authority": "Kanazawa, 1951"
+    },
+    {
+      "report": "KEY-1490",
+      "name_in_source": "Limbochromis robertsi",
+      "aphia_id_in_source": 281354,
+      "accepted_name": "Limbochromis robertsi",
+      "accepted_aphia_id": 281354,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281354",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Corvina+nigrita&scientificnames%5B%5D=Gobiocichla+ethelwynnae&scientificnames%5B%5D=Gobiocichla+wonderi&scientificnames%5B%5D=Limbochromis+robertsi&scientificnames%5B%5D=Otolithus+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Thys van den Audenaerde & Loiselle, 1971)",
+      "accepted_authority": "(Thys van den Audenaerde & Loiselle, 1971)"
+    },
+    {
+      "report": "KEY-1485",
+      "name_in_source": "Otolithus senegalensis",
+      "aphia_id_in_source": 319925,
+      "accepted_name": "Pseudotolithus senegalensis",
+      "accepted_aphia_id": 127008,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127008",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Corvina+nigrita&scientificnames%5B%5D=Gobiocichla+ethelwynnae&scientificnames%5B%5D=Gobiocichla+wonderi&scientificnames%5B%5D=Limbochromis+robertsi&scientificnames%5B%5D=Otolithus+senegalensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Valenciennes, 1833",
+      "accepted_authority": "(Valenciennes, 1833)"
+    },
+    {
+      "report": "KEY-1489",
+      "name_in_source": "Pelmatochromis jentinki",
+      "aphia_id_in_source": 315217,
+      "accepted_name": "Tylochromis jentinki",
+      "accepted_aphia_id": 283073,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283073",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelmatochromis+jentinki&scientificnames%5B%5D=Pelvicachromis+taeniatus&scientificnames%5B%5D=Pristipoma+jubelini&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1894)",
+      "accepted_authority": "(Steindachner, 1894)"
+    },
+    {
+      "report": "KEY-1491",
+      "name_in_source": "Pelvicachromis taeniatus",
+      "aphia_id_in_source": 1013810,
+      "accepted_name": "Pelvicachromis taeniatus",
+      "accepted_aphia_id": 1013810,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013810",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelmatochromis+jentinki&scientificnames%5B%5D=Pelvicachromis+taeniatus&scientificnames%5B%5D=Pristipoma+jubelini&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1901)",
+      "accepted_authority": "(Boulenger, 1901)"
+    },
+    {
+      "report": "KEY-1484",
+      "name_in_source": "Pristipoma jubelini",
+      "aphia_id_in_source": 320613,
+      "accepted_name": "Pomadasys jubelini",
+      "accepted_aphia_id": 273507,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273507",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pelmatochromis+jentinki&scientificnames%5B%5D=Pelvicachromis+taeniatus&scientificnames%5B%5D=Pristipoma+jubelini&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "SUP-C73C-1492",
+      "name_in_source": "Tilapia brevimanus",
+      "aphia_id_in_source": 581718,
+      "accepted_name": "Tilapia brevimanus",
+      "accepted_aphia_id": 581718,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581718",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tilapia+brevimanus&scientificnames%5B%5D=Tilapia+guineensis&scientificnames%5B%5D=Tilapia+mariae&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "Boulenger, 1911"
+    },
+    {
+      "report": "SUP-C73C-1492",
+      "name_in_source": "Tilapia mariae",
+      "aphia_id_in_source": 282978,
+      "accepted_name": "Pelmatolapia mariae",
+      "accepted_aphia_id": 1468480,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1468480",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tilapia+brevimanus&scientificnames%5B%5D=Tilapia+guineensis&scientificnames%5B%5D=Tilapia+mariae&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "(Boulenger, 1899)"
     }
   ],
   "unresolved_name_notes": [
@@ -92445,6 +92670,12 @@
       "name_in_source": "Cephalapholis nigri",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aphyosemion+bivittatum&scientificnames%5B%5D=Aphyosemion+calliurum&scientificnames%5B%5D=Cephalapholis+nigri&scientificnames%5B%5D=Cephalopholis+nigri&scientificnames%5B%5D=Epinephelus+aeneus&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-C73C-1492",
+      "name_in_source": "Tilapia guineensis",
+      "reason": "2 exact records with accepted IDs",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tilapia+brevimanus&scientificnames%5B%5D=Tilapia+guineensis&scientificnames%5B%5D=Tilapia+mariae&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
