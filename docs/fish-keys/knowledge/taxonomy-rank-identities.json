@@ -5041,6 +5041,56 @@
       "rank": "genus",
       "name": "Rocio",
       "parent_id": 267086
+    },
+    "1617132": {
+      "rank": "superclass",
+      "name": "Cladistia",
+      "parent_id": 10194
+    },
+    "843663": {
+      "rank": "class",
+      "name": "Cladistii",
+      "parent_id": 1617132
+    },
+    "154219": {
+      "rank": "order",
+      "name": "Polypteriformes",
+      "parent_id": 843663
+    },
+    "154639": {
+      "rank": "family",
+      "name": "Polypteridae",
+      "parent_id": 154219
+    },
+    "270479": {
+      "rank": "genus",
+      "name": "Polypterus",
+      "parent_id": 154639
+    },
+    "269107": {
+      "rank": "genus",
+      "name": "Erpetoichthys",
+      "parent_id": 154639
+    },
+    "10317": {
+      "rank": "order",
+      "name": "Gobiesociformes",
+      "parent_id": 293496
+    },
+    "125477": {
+      "rank": "family",
+      "name": "Gobiesocidae",
+      "parent_id": 10317
+    },
+    "1493095": {
+      "rank": "subfamily",
+      "name": "Diademichthyinae",
+      "parent_id": 125477
+    },
+    "269005": {
+      "rank": "genus",
+      "name": "Discotrema",
+      "parent_id": 1493095
     }
   },
   "rank_mappings": [
@@ -8696,6 +8746,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Calamichthys",
+      "reports": [
+        "KEY-1533"
+      ],
+      "source_aphia_id": 405133,
+      "source_authority": null,
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269107,
+      "accepted_name": "Erpetoichthys",
+      "nomenclatural_status": "unaccepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Calamichthys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269107",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Calamopteryx",
       "reports": [
         "KEY-1377"
@@ -9959,6 +10025,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Cirrhinus&scientificnames%5B%5D=Crossocheilus&scientificnames%5B%5D=Discocheilus&scientificnames%5B%5D=Discogobio&scientificnames%5B%5D=Garra&scientificnames%5B%5D=Labeo&scientificnames%5B%5D=Labiobarbus&scientificnames%5B%5D=Lobocheilos&scientificnames%5B%5D=Osteochilus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269002",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Discotrema",
+      "reports": [
+        "SUP-DISCOTREMA-FUJIWARA2024"
+      ],
+      "source_aphia_id": 269005,
+      "source_authority": "Briggs, 1976",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269005,
+      "accepted_name": "Discotrema",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Discotrema?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269005",
       "inference_eligible": false
     },
     {
@@ -14632,6 +14714,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Polynemus?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204025",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Polypterus",
+      "reports": [
+        "KEY-1533"
+      ],
+      "source_aphia_id": 270479,
+      "source_authority": "Lacepède, 1803",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270479,
+      "accepted_name": "Polypterus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Polypterus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270479",
       "inference_eligible": false
     },
     {
