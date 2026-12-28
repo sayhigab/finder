@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3757 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3815 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -26910,6 +26910,361 @@
       "rank": "species",
       "name": "Upeneus vittatus",
       "parent_id": 126036
+    },
+    "1914360": {
+      "rank": "suborder",
+      "name": "Cirrhitioidei",
+      "parent_id": 1517557
+    },
+    "151475": {
+      "rank": "family",
+      "name": "Cirrhitidae",
+      "parent_id": 1914360
+    },
+    "204648": {
+      "rank": "genus",
+      "name": "Amblycirrhitus",
+      "parent_id": 151475
+    },
+    "218851": {
+      "rank": "species",
+      "name": "Amblycirrhitus bimacula",
+      "parent_id": 204648
+    },
+    "277568": {
+      "rank": "species",
+      "name": "Amblycirrhitus oxyrhynchos",
+      "parent_id": 204648
+    },
+    "277570": {
+      "rank": "species",
+      "name": "Amblycirrhitus unimacula",
+      "parent_id": 204648
+    },
+    "278828": {
+      "rank": "species",
+      "name": "Centropyge aurantia",
+      "parent_id": 206379
+    },
+    "211780": {
+      "rank": "species",
+      "name": "Centropyge bicolor",
+      "parent_id": 206379
+    },
+    "278830": {
+      "rank": "species",
+      "name": "Centropyge bispinosa",
+      "parent_id": 206379
+    },
+    "278831": {
+      "rank": "species",
+      "name": "Centropyge boylei",
+      "parent_id": 206379
+    },
+    "278832": {
+      "rank": "species",
+      "name": "Centropyge colini",
+      "parent_id": 206379
+    },
+    "278833": {
+      "rank": "species",
+      "name": "Centropyge eibli",
+      "parent_id": 206379
+    },
+    "211778": {
+      "rank": "species",
+      "name": "Centropyge fisheri",
+      "parent_id": 206379
+    },
+    "278836": {
+      "rank": "species",
+      "name": "Centropyge flavissima",
+      "parent_id": 206379
+    },
+    "278837": {
+      "rank": "species",
+      "name": "Centropyge heraldi",
+      "parent_id": 206379
+    },
+    "278838": {
+      "rank": "species",
+      "name": "Centropyge hotumatua",
+      "parent_id": 206379
+    },
+    "402161": {
+      "rank": "species",
+      "name": "Centropyge loriculus",
+      "parent_id": 206379
+    },
+    "278842": {
+      "rank": "species",
+      "name": "Centropyge multicolor",
+      "parent_id": 206379
+    },
+    "278843": {
+      "rank": "species",
+      "name": "Centropyge multifasciata",
+      "parent_id": 206379
+    },
+    "278845": {
+      "rank": "species",
+      "name": "Centropyge narcosis",
+      "parent_id": 206379
+    },
+    "312650": {
+      "rank": "species",
+      "name": "Centropyge nigriocellus",
+      "parent_id": 206379
+    },
+    "278847": {
+      "rank": "species",
+      "name": "Centropyge nox",
+      "parent_id": 206379
+    },
+    "278850": {
+      "rank": "species",
+      "name": "Centropyge shepardi",
+      "parent_id": 206379
+    },
+    "278851": {
+      "rank": "species",
+      "name": "Centropyge tibicen",
+      "parent_id": 206379
+    },
+    "312651": {
+      "rank": "species",
+      "name": "Centropyge venusta",
+      "parent_id": 206379
+    },
+    "278853": {
+      "rank": "species",
+      "name": "Centropyge vrolikii",
+      "parent_id": 206379
+    },
+    "268706": {
+      "rank": "genus",
+      "name": "Chaetodontoplus",
+      "parent_id": 151470
+    },
+    "280114": {
+      "rank": "species",
+      "name": "Chaetodontoplus caeruleopunctatus",
+      "parent_id": 268706
+    },
+    "280115": {
+      "rank": "species",
+      "name": "Chaetodontoplus chrysocephalus",
+      "parent_id": 268706
+    },
+    "280116": {
+      "rank": "species",
+      "name": "Chaetodontoplus conspicillatus",
+      "parent_id": 268706
+    },
+    "280118": {
+      "rank": "species",
+      "name": "Chaetodontoplus duboulayi",
+      "parent_id": 268706
+    },
+    "280119": {
+      "rank": "species",
+      "name": "Chaetodontoplus melanosoma",
+      "parent_id": 268706
+    },
+    "280120": {
+      "rank": "species",
+      "name": "Chaetodontoplus meredithi",
+      "parent_id": 268706
+    },
+    "280121": {
+      "rank": "species",
+      "name": "Chaetodontoplus mesoleucus",
+      "parent_id": 268706
+    },
+    "280122": {
+      "rank": "species",
+      "name": "Chaetodontoplus niger",
+      "parent_id": 268706
+    },
+    "280124": {
+      "rank": "species",
+      "name": "Chaetodontoplus septentrionalis",
+      "parent_id": 268706
+    },
+    "1916153": {
+      "rank": "suborder",
+      "name": "Latroidei",
+      "parent_id": 1517557
+    },
+    "151382": {
+      "rank": "family",
+      "name": "Latridae",
+      "parent_id": 1916153
+    },
+    "269256": {
+      "rank": "genus",
+      "name": "Goniistius",
+      "parent_id": 151382
+    },
+    "280921": {
+      "rank": "species",
+      "name": "Goniistius vittatus",
+      "parent_id": 269256
+    },
+    "204590": {
+      "rank": "genus",
+      "name": "Cirrhitichthys",
+      "parent_id": 151475
+    },
+    "218855": {
+      "rank": "species",
+      "name": "Cirrhitichthys aprinus",
+      "parent_id": 204590
+    },
+    "218854": {
+      "rank": "species",
+      "name": "Cirrhitichthys falco",
+      "parent_id": 204590
+    },
+    "218853": {
+      "rank": "species",
+      "name": "Cirrhitichthys oxycephalus",
+      "parent_id": 204590
+    },
+    "206761": {
+      "rank": "genus",
+      "name": "Cirrhitus",
+      "parent_id": 151475
+    },
+    "279158": {
+      "rank": "species",
+      "name": "Cirrhitus albopunctatus",
+      "parent_id": 206761
+    },
+    "218862": {
+      "rank": "species",
+      "name": "Cirrhitus pinnulatus",
+      "parent_id": 206761
+    },
+    "206678": {
+      "rank": "genus",
+      "name": "Genicanthus",
+      "parent_id": 151470
+    },
+    "279092": {
+      "rank": "species",
+      "name": "Genicanthus bellus",
+      "parent_id": 206678
+    },
+    "211793": {
+      "rank": "species",
+      "name": "Genicanthus lamarck",
+      "parent_id": 206678
+    },
+    "279093": {
+      "rank": "species",
+      "name": "Genicanthus melanospilos",
+      "parent_id": 206678
+    },
+    "279097": {
+      "rank": "species",
+      "name": "Genicanthus spinus",
+      "parent_id": 206678
+    },
+    "279099": {
+      "rank": "species",
+      "name": "Genicanthus watanabei",
+      "parent_id": 206678
+    },
+    "280920": {
+      "rank": "species",
+      "name": "Goniistius vestitus",
+      "parent_id": 269256
+    },
+    "1525792": {
+      "rank": "genus",
+      "name": "Morwong",
+      "parent_id": 151382
+    },
+    "1526241": {
+      "rank": "species",
+      "name": "Morwong fuscus",
+      "parent_id": 1525792
+    },
+    "269974": {
+      "rank": "genus",
+      "name": "Nemadactylus",
+      "parent_id": 151382
+    },
+    "281651": {
+      "rank": "species",
+      "name": "Nemadactylus douglasii",
+      "parent_id": 269974
+    },
+    "204162": {
+      "rank": "genus",
+      "name": "Paracirrhites",
+      "parent_id": 151475
+    },
+    "218866": {
+      "rank": "species",
+      "name": "Paracirrhites arcatus",
+      "parent_id": 204162
+    },
+    "277096": {
+      "rank": "species",
+      "name": "Paracirrhites bicolor",
+      "parent_id": 204162
+    },
+    "218867": {
+      "rank": "species",
+      "name": "Paracirrhites forsteri",
+      "parent_id": 204162
+    },
+    "277097": {
+      "rank": "species",
+      "name": "Paracirrhites hemistictus",
+      "parent_id": 204162
+    },
+    "277098": {
+      "rank": "species",
+      "name": "Paracirrhites nisus",
+      "parent_id": 204162
+    },
+    "277099": {
+      "rank": "species",
+      "name": "Paracirrhites xanthus",
+      "parent_id": 204162
+    },
+    "220004": {
+      "rank": "species",
+      "name": "Pomacanthus annularis",
+      "parent_id": 159286
+    },
+    "220001": {
+      "rank": "species",
+      "name": "Pomacanthus imperator",
+      "parent_id": 159286
+    },
+    "276024": {
+      "rank": "species",
+      "name": "Pomacanthus navarchus",
+      "parent_id": 159286
+    },
+    "220003": {
+      "rank": "species",
+      "name": "Pomacanthus semicirculatus",
+      "parent_id": 159286
+    },
+    "276026": {
+      "rank": "species",
+      "name": "Pomacanthus sexstriatus",
+      "parent_id": 159286
+    },
+    "276027": {
+      "rank": "species",
+      "name": "Pomacanthus xanthometopon",
+      "parent_id": 159286
     }
   },
   "species_mappings": [
@@ -73907,6 +74262,902 @@
       "authority_unacceptreason": null,
       "name_authority": "(Forsskål, 1775)",
       "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-784",
+      "name_in_source": "Amblycirrhitus bimacula",
+      "aphia_id_in_source": 218851,
+      "accepted_name": "Amblycirrhitus bimacula",
+      "accepted_aphia_id": 218851,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblycirrhitus+bimacula&scientificnames%5B%5D=Amblycirrhitus+oxyrhynchos&scientificnames%5B%5D=Amblycirrhitus+unimacula&scientificnames%5B%5D=Centropyge+aurantia&scientificnames%5B%5D=Centropyge+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jenkins, 1903)",
+      "accepted_authority": "(Jenkins, 1903)"
+    },
+    {
+      "report": "KEY-784",
+      "name_in_source": "Amblycirrhitus oxyrhynchos",
+      "aphia_id_in_source": 277568,
+      "accepted_name": "Amblycirrhitus oxyrhynchos",
+      "accepted_aphia_id": 277568,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277568",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblycirrhitus+bimacula&scientificnames%5B%5D=Amblycirrhitus+oxyrhynchos&scientificnames%5B%5D=Amblycirrhitus+unimacula&scientificnames%5B%5D=Centropyge+aurantia&scientificnames%5B%5D=Centropyge+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1858)",
+      "accepted_authority": "(Bleeker, 1858)"
+    },
+    {
+      "report": "KEY-784",
+      "name_in_source": "Amblycirrhitus unimacula",
+      "aphia_id_in_source": 277570,
+      "accepted_name": "Amblycirrhitus unimacula",
+      "accepted_aphia_id": 277570,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277570",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblycirrhitus+bimacula&scientificnames%5B%5D=Amblycirrhitus+oxyrhynchos&scientificnames%5B%5D=Amblycirrhitus+unimacula&scientificnames%5B%5D=Centropyge+aurantia&scientificnames%5B%5D=Centropyge+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kamohara, 1957)",
+      "accepted_authority": "(Kamohara, 1957)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge aurantia",
+      "aphia_id_in_source": 278828,
+      "accepted_name": "Centropyge aurantia",
+      "accepted_aphia_id": 278828,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278828",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblycirrhitus+bimacula&scientificnames%5B%5D=Amblycirrhitus+oxyrhynchos&scientificnames%5B%5D=Amblycirrhitus+unimacula&scientificnames%5B%5D=Centropyge+aurantia&scientificnames%5B%5D=Centropyge+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Wass, 1974",
+      "accepted_authority": "Randall & Wass, 1974"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge bicolor",
+      "aphia_id_in_source": 211780,
+      "accepted_name": "Centropyge bicolor",
+      "accepted_aphia_id": 211780,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/211780",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblycirrhitus+bimacula&scientificnames%5B%5D=Amblycirrhitus+oxyrhynchos&scientificnames%5B%5D=Amblycirrhitus+unimacula&scientificnames%5B%5D=Centropyge+aurantia&scientificnames%5B%5D=Centropyge+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge bispinosa",
+      "aphia_id_in_source": 278830,
+      "accepted_name": "Centropyge bispinosa",
+      "accepted_aphia_id": 278830,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278830",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+bispinosa&scientificnames%5B%5D=Centropyge+boylei&scientificnames%5B%5D=Centropyge+colini&scientificnames%5B%5D=Centropyge+eibli&scientificnames%5B%5D=Centropyge+fisheri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1860)",
+      "accepted_authority": "(Günther, 1860)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge boylei",
+      "aphia_id_in_source": 278831,
+      "accepted_name": "Centropyge boylei",
+      "accepted_aphia_id": 278831,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278831",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+bispinosa&scientificnames%5B%5D=Centropyge+boylei&scientificnames%5B%5D=Centropyge+colini&scientificnames%5B%5D=Centropyge+eibli&scientificnames%5B%5D=Centropyge+fisheri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pyle & Randall, 1992",
+      "accepted_authority": "Pyle & Randall, 1992"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge colini",
+      "aphia_id_in_source": 278832,
+      "accepted_name": "Centropyge colini",
+      "accepted_aphia_id": 278832,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278832",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+bispinosa&scientificnames%5B%5D=Centropyge+boylei&scientificnames%5B%5D=Centropyge+colini&scientificnames%5B%5D=Centropyge+eibli&scientificnames%5B%5D=Centropyge+fisheri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith-Vaniz & Randall, 1974",
+      "accepted_authority": "Smith-Vaniz & Randall, 1974"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge eibli",
+      "aphia_id_in_source": 278833,
+      "accepted_name": "Centropyge eibli",
+      "accepted_aphia_id": 278833,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278833",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+bispinosa&scientificnames%5B%5D=Centropyge+boylei&scientificnames%5B%5D=Centropyge+colini&scientificnames%5B%5D=Centropyge+eibli&scientificnames%5B%5D=Centropyge+fisheri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Klausewitz, 1963",
+      "accepted_authority": "Klausewitz, 1963"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge fisheri",
+      "aphia_id_in_source": 211778,
+      "accepted_name": "Centropyge fisheri",
+      "accepted_aphia_id": 211778,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/211778",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+bispinosa&scientificnames%5B%5D=Centropyge+boylei&scientificnames%5B%5D=Centropyge+colini&scientificnames%5B%5D=Centropyge+eibli&scientificnames%5B%5D=Centropyge+fisheri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Snyder, 1904)",
+      "accepted_authority": "(Snyder, 1904)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge flavicauda",
+      "aphia_id_in_source": 211776,
+      "accepted_name": "Centropyge fisheri",
+      "accepted_aphia_id": 211778,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/211778",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+flavicauda&scientificnames%5B%5D=Centropyge+flavissima&scientificnames%5B%5D=Centropyge+heraldi&scientificnames%5B%5D=Centropyge+hotumatua&scientificnames%5B%5D=Centropyge+loricula&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Fraser-Brunner, 1933",
+      "accepted_authority": "(Snyder, 1904)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge flavissima",
+      "aphia_id_in_source": 278836,
+      "accepted_name": "Centropyge flavissima",
+      "accepted_aphia_id": 278836,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278836",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+flavicauda&scientificnames%5B%5D=Centropyge+flavissima&scientificnames%5B%5D=Centropyge+heraldi&scientificnames%5B%5D=Centropyge+hotumatua&scientificnames%5B%5D=Centropyge+loricula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge heraldi",
+      "aphia_id_in_source": 278837,
+      "accepted_name": "Centropyge heraldi",
+      "accepted_aphia_id": 278837,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278837",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+flavicauda&scientificnames%5B%5D=Centropyge+flavissima&scientificnames%5B%5D=Centropyge+heraldi&scientificnames%5B%5D=Centropyge+hotumatua&scientificnames%5B%5D=Centropyge+loricula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Woods & Schultz, 1953",
+      "accepted_authority": "Woods & Schultz, 1953"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge hotumatua",
+      "aphia_id_in_source": 278838,
+      "accepted_name": "Centropyge hotumatua",
+      "accepted_aphia_id": 278838,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278838",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+flavicauda&scientificnames%5B%5D=Centropyge+flavissima&scientificnames%5B%5D=Centropyge+heraldi&scientificnames%5B%5D=Centropyge+hotumatua&scientificnames%5B%5D=Centropyge+loricula&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Caldwell, 1973",
+      "accepted_authority": "Randall & Caldwell, 1973"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge loricula",
+      "aphia_id_in_source": 278841,
+      "accepted_name": "Centropyge loriculus",
+      "accepted_aphia_id": 402161,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/402161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+flavicauda&scientificnames%5B%5D=Centropyge+flavissima&scientificnames%5B%5D=Centropyge+heraldi&scientificnames%5B%5D=Centropyge+hotumatua&scientificnames%5B%5D=Centropyge+loricula&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1874)",
+      "accepted_authority": "(Günther, 1874)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge loriculus",
+      "aphia_id_in_source": 402161,
+      "accepted_name": "Centropyge loriculus",
+      "accepted_aphia_id": 402161,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/402161",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+loriculus&scientificnames%5B%5D=Centropyge+multicolor&scientificnames%5B%5D=Centropyge+multifasciata&scientificnames%5B%5D=Centropyge+narcosis&scientificnames%5B%5D=Centropyge+nigriocella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1874)",
+      "accepted_authority": "(Günther, 1874)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge multicolor",
+      "aphia_id_in_source": 278842,
+      "accepted_name": "Centropyge multicolor",
+      "accepted_aphia_id": 278842,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278842",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+loriculus&scientificnames%5B%5D=Centropyge+multicolor&scientificnames%5B%5D=Centropyge+multifasciata&scientificnames%5B%5D=Centropyge+narcosis&scientificnames%5B%5D=Centropyge+nigriocella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Wass, 1974",
+      "accepted_authority": "Randall & Wass, 1974"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge multifasciata",
+      "aphia_id_in_source": 278843,
+      "accepted_name": "Centropyge multifasciata",
+      "accepted_aphia_id": 278843,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278843",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+loriculus&scientificnames%5B%5D=Centropyge+multicolor&scientificnames%5B%5D=Centropyge+multifasciata&scientificnames%5B%5D=Centropyge+narcosis&scientificnames%5B%5D=Centropyge+nigriocella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith & Radcliffe, 1911)",
+      "accepted_authority": "(Smith & Radcliffe, 1911)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge narcosis",
+      "aphia_id_in_source": 278845,
+      "accepted_name": "Centropyge narcosis",
+      "accepted_aphia_id": 278845,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278845",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+loriculus&scientificnames%5B%5D=Centropyge+multicolor&scientificnames%5B%5D=Centropyge+multifasciata&scientificnames%5B%5D=Centropyge+narcosis&scientificnames%5B%5D=Centropyge+nigriocella&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pyle & Randall, 1993",
+      "accepted_authority": "Pyle & Randall, 1993"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge nigriocella",
+      "aphia_id_in_source": 278846,
+      "accepted_name": "Centropyge nigriocellus",
+      "accepted_aphia_id": 312650,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/312650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+loriculus&scientificnames%5B%5D=Centropyge+multicolor&scientificnames%5B%5D=Centropyge+multifasciata&scientificnames%5B%5D=Centropyge+narcosis&scientificnames%5B%5D=Centropyge+nigriocella&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Woods & Schultz, 1953",
+      "accepted_authority": "Woods & Schultz, 1953"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge nigriocellus",
+      "aphia_id_in_source": 312650,
+      "accepted_name": "Centropyge nigriocellus",
+      "accepted_aphia_id": 312650,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/312650",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+nigriocellus&scientificnames%5B%5D=Centropyge+nox&scientificnames%5B%5D=Centropyge+shepardi&scientificnames%5B%5D=Centropyge+tibicen&scientificnames%5B%5D=Centropyge+venusta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Woods & Schultz, 1953",
+      "accepted_authority": "Woods & Schultz, 1953"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge nox",
+      "aphia_id_in_source": 278847,
+      "accepted_name": "Centropyge nox",
+      "accepted_aphia_id": 278847,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278847",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+nigriocellus&scientificnames%5B%5D=Centropyge+nox&scientificnames%5B%5D=Centropyge+shepardi&scientificnames%5B%5D=Centropyge+tibicen&scientificnames%5B%5D=Centropyge+venusta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge shepardi",
+      "aphia_id_in_source": 278850,
+      "accepted_name": "Centropyge shepardi",
+      "accepted_aphia_id": 278850,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278850",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+nigriocellus&scientificnames%5B%5D=Centropyge+nox&scientificnames%5B%5D=Centropyge+shepardi&scientificnames%5B%5D=Centropyge+tibicen&scientificnames%5B%5D=Centropyge+venusta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Yasuda, 1979",
+      "accepted_authority": "Randall & Yasuda, 1979"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge tibicen",
+      "aphia_id_in_source": 278851,
+      "accepted_name": "Centropyge tibicen",
+      "accepted_aphia_id": 278851,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278851",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+nigriocellus&scientificnames%5B%5D=Centropyge+nox&scientificnames%5B%5D=Centropyge+shepardi&scientificnames%5B%5D=Centropyge+tibicen&scientificnames%5B%5D=Centropyge+venusta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge venusta",
+      "aphia_id_in_source": 312651,
+      "accepted_name": "Centropyge venusta",
+      "accepted_aphia_id": 312651,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/312651",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+nigriocellus&scientificnames%5B%5D=Centropyge+nox&scientificnames%5B%5D=Centropyge+shepardi&scientificnames%5B%5D=Centropyge+tibicen&scientificnames%5B%5D=Centropyge+venusta&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Yasuda & Tominaga, 1969)",
+      "accepted_authority": "(Yasuda & Tominaga, 1969)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge vroliki",
+      "aphia_id_in_source": 312652,
+      "accepted_name": "Centropyge vrolikii",
+      "accepted_aphia_id": 278853,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278853",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+vroliki&scientificnames%5B%5D=Centropyge+vrolikii&scientificnames%5B%5D=Chaetodontoplus+caeruleopunctatus&scientificnames%5B%5D=Chaetodontoplus+chrysocephalus&scientificnames%5B%5D=Chaetodontoplus+conspicilatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-779",
+      "name_in_source": "Centropyge vrolikii",
+      "aphia_id_in_source": 278853,
+      "accepted_name": "Centropyge vrolikii",
+      "accepted_aphia_id": 278853,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278853",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+vroliki&scientificnames%5B%5D=Centropyge+vrolikii&scientificnames%5B%5D=Chaetodontoplus+caeruleopunctatus&scientificnames%5B%5D=Chaetodontoplus+chrysocephalus&scientificnames%5B%5D=Chaetodontoplus+conspicilatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus caeruleopunctatus",
+      "aphia_id_in_source": 280114,
+      "accepted_name": "Chaetodontoplus caeruleopunctatus",
+      "accepted_aphia_id": 280114,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280114",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+vroliki&scientificnames%5B%5D=Centropyge+vrolikii&scientificnames%5B%5D=Chaetodontoplus+caeruleopunctatus&scientificnames%5B%5D=Chaetodontoplus+chrysocephalus&scientificnames%5B%5D=Chaetodontoplus+conspicilatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Yasuda & Tominaga, 1976",
+      "accepted_authority": "Yasuda & Tominaga, 1976"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus chrysocephalus",
+      "aphia_id_in_source": 280115,
+      "accepted_name": "Chaetodontoplus chrysocephalus",
+      "accepted_aphia_id": 280115,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280115",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+vroliki&scientificnames%5B%5D=Centropyge+vrolikii&scientificnames%5B%5D=Chaetodontoplus+caeruleopunctatus&scientificnames%5B%5D=Chaetodontoplus+chrysocephalus&scientificnames%5B%5D=Chaetodontoplus+conspicilatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1855)",
+      "accepted_authority": "(Bleeker, 1855)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus conspicillatus",
+      "aphia_id_in_source": 280116,
+      "accepted_name": "Chaetodontoplus conspicillatus",
+      "accepted_aphia_id": 280116,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280116",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+conspicillatus&scientificnames%5B%5D=Chaetodontoplus+duboulayi&scientificnames%5B%5D=Chaetodontoplus+melanosoma&scientificnames%5B%5D=Chaetodontoplus+meredethi&scientificnames%5B%5D=Chaetodontoplus+meredithi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Waite, 1900)",
+      "accepted_authority": "(Waite, 1900)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus duboulayi",
+      "aphia_id_in_source": 280118,
+      "accepted_name": "Chaetodontoplus duboulayi",
+      "accepted_aphia_id": 280118,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280118",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+conspicillatus&scientificnames%5B%5D=Chaetodontoplus+duboulayi&scientificnames%5B%5D=Chaetodontoplus+melanosoma&scientificnames%5B%5D=Chaetodontoplus+meredethi&scientificnames%5B%5D=Chaetodontoplus+meredithi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus melanosoma",
+      "aphia_id_in_source": 280119,
+      "accepted_name": "Chaetodontoplus melanosoma",
+      "accepted_aphia_id": 280119,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280119",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+conspicillatus&scientificnames%5B%5D=Chaetodontoplus+duboulayi&scientificnames%5B%5D=Chaetodontoplus+melanosoma&scientificnames%5B%5D=Chaetodontoplus+meredethi&scientificnames%5B%5D=Chaetodontoplus+meredithi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus meredithi",
+      "aphia_id_in_source": 280120,
+      "accepted_name": "Chaetodontoplus meredithi",
+      "accepted_aphia_id": 280120,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280120",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+conspicillatus&scientificnames%5B%5D=Chaetodontoplus+duboulayi&scientificnames%5B%5D=Chaetodontoplus+melanosoma&scientificnames%5B%5D=Chaetodontoplus+meredethi&scientificnames%5B%5D=Chaetodontoplus+meredithi&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kuiter, 1990",
+      "accepted_authority": "Kuiter, 1990"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus mesoleucus",
+      "aphia_id_in_source": 280121,
+      "accepted_name": "Chaetodontoplus mesoleucus",
+      "accepted_aphia_id": 280121,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280121",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+mesoleucus&scientificnames%5B%5D=Chaetodontoplus+niger&scientificnames%5B%5D=Chaetodontoplus+septentrionalis&scientificnames%5B%5D=Cheilodactylus+vittatus&scientificnames%5B%5D=Cirrhitichthys+aprinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus niger",
+      "aphia_id_in_source": 280122,
+      "accepted_name": "Chaetodontoplus niger",
+      "accepted_aphia_id": 280122,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280122",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+mesoleucus&scientificnames%5B%5D=Chaetodontoplus+niger&scientificnames%5B%5D=Chaetodontoplus+septentrionalis&scientificnames%5B%5D=Cheilodactylus+vittatus&scientificnames%5B%5D=Cirrhitichthys+aprinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chan, 1966",
+      "accepted_authority": "Chan, 1966"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus septentrionalis",
+      "aphia_id_in_source": 280124,
+      "accepted_name": "Chaetodontoplus septentrionalis",
+      "accepted_aphia_id": 280124,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280124",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+mesoleucus&scientificnames%5B%5D=Chaetodontoplus+niger&scientificnames%5B%5D=Chaetodontoplus+septentrionalis&scientificnames%5B%5D=Cheilodactylus+vittatus&scientificnames%5B%5D=Cirrhitichthys+aprinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Temminck & Schlegel, 1844)",
+      "accepted_authority": "(Temminck & Schlegel, 1844)"
+    },
+    {
+      "report": "KEY-788",
+      "name_in_source": "Cheilodactylus vittatus",
+      "aphia_id_in_source": 311553,
+      "accepted_name": "Goniistius vittatus",
+      "accepted_aphia_id": 280921,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280921",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+mesoleucus&scientificnames%5B%5D=Chaetodontoplus+niger&scientificnames%5B%5D=Chaetodontoplus+septentrionalis&scientificnames%5B%5D=Cheilodactylus+vittatus&scientificnames%5B%5D=Cirrhitichthys+aprinus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Garrett, 1864",
+      "accepted_authority": "(Garrett, 1864)"
+    },
+    {
+      "report": "KEY-785",
+      "name_in_source": "Cirrhitichthys aprinus",
+      "aphia_id_in_source": 218855,
+      "accepted_name": "Cirrhitichthys aprinus",
+      "accepted_aphia_id": 218855,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218855",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+mesoleucus&scientificnames%5B%5D=Chaetodontoplus+niger&scientificnames%5B%5D=Chaetodontoplus+septentrionalis&scientificnames%5B%5D=Cheilodactylus+vittatus&scientificnames%5B%5D=Cirrhitichthys+aprinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-785",
+      "name_in_source": "Cirrhitichthys falco",
+      "aphia_id_in_source": 218854,
+      "accepted_name": "Cirrhitichthys falco",
+      "accepted_aphia_id": 218854,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218854",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhitichthys+falco&scientificnames%5B%5D=Cirrhitichthys+oxycephalus&scientificnames%5B%5D=Cirrhitus+albopunctatus&scientificnames%5B%5D=Cirrhitus+pinnulatus&scientificnames%5B%5D=Genicanthus+bellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1963",
+      "accepted_authority": "Randall, 1963"
+    },
+    {
+      "report": "KEY-785",
+      "name_in_source": "Cirrhitichthys oxycephalus",
+      "aphia_id_in_source": 218853,
+      "accepted_name": "Cirrhitichthys oxycephalus",
+      "accepted_aphia_id": 218853,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218853",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhitichthys+falco&scientificnames%5B%5D=Cirrhitichthys+oxycephalus&scientificnames%5B%5D=Cirrhitus+albopunctatus&scientificnames%5B%5D=Cirrhitus+pinnulatus&scientificnames%5B%5D=Genicanthus+bellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1855)",
+      "accepted_authority": "(Bleeker, 1855)"
+    },
+    {
+      "report": "KEY-786",
+      "name_in_source": "Cirrhitus albopunctatus",
+      "aphia_id_in_source": 279158,
+      "accepted_name": "Cirrhitus albopunctatus",
+      "accepted_aphia_id": 279158,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279158",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhitichthys+falco&scientificnames%5B%5D=Cirrhitichthys+oxycephalus&scientificnames%5B%5D=Cirrhitus+albopunctatus&scientificnames%5B%5D=Cirrhitus+pinnulatus&scientificnames%5B%5D=Genicanthus+bellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schultz, 1950",
+      "accepted_authority": "Schultz, 1950"
+    },
+    {
+      "report": "KEY-786",
+      "name_in_source": "Cirrhitus pinnulatus",
+      "aphia_id_in_source": 218862,
+      "accepted_name": "Cirrhitus pinnulatus",
+      "accepted_aphia_id": 218862,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218862",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhitichthys+falco&scientificnames%5B%5D=Cirrhitichthys+oxycephalus&scientificnames%5B%5D=Cirrhitus+albopunctatus&scientificnames%5B%5D=Cirrhitus+pinnulatus&scientificnames%5B%5D=Genicanthus+bellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-781",
+      "name_in_source": "Genicanthus bellus",
+      "aphia_id_in_source": 279092,
+      "accepted_name": "Genicanthus bellus",
+      "accepted_aphia_id": 279092,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279092",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Cirrhitichthys+falco&scientificnames%5B%5D=Cirrhitichthys+oxycephalus&scientificnames%5B%5D=Cirrhitus+albopunctatus&scientificnames%5B%5D=Cirrhitus+pinnulatus&scientificnames%5B%5D=Genicanthus+bellus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1975",
+      "accepted_authority": "Randall, 1975"
+    },
+    {
+      "report": "KEY-781",
+      "name_in_source": "Genicanthus lamarck",
+      "aphia_id_in_source": 211793,
+      "accepted_name": "Genicanthus lamarck",
+      "accepted_aphia_id": 211793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/211793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Genicanthus+lamarck&scientificnames%5B%5D=Genicanthus+melanospilos&scientificnames%5B%5D=Genicanthus+spinus&scientificnames%5B%5D=Genicanthus+watanabei&scientificnames%5B%5D=Goniistius+vestitus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1802)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-781",
+      "name_in_source": "Genicanthus melanospilos",
+      "aphia_id_in_source": 279093,
+      "accepted_name": "Genicanthus melanospilos",
+      "accepted_aphia_id": 279093,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279093",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Genicanthus+lamarck&scientificnames%5B%5D=Genicanthus+melanospilos&scientificnames%5B%5D=Genicanthus+spinus&scientificnames%5B%5D=Genicanthus+watanabei&scientificnames%5B%5D=Goniistius+vestitus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1857)",
+      "accepted_authority": "(Bleeker, 1857)"
+    },
+    {
+      "report": "KEY-781",
+      "name_in_source": "Genicanthus spinus",
+      "aphia_id_in_source": 279097,
+      "accepted_name": "Genicanthus spinus",
+      "accepted_aphia_id": 279097,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279097",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Genicanthus+lamarck&scientificnames%5B%5D=Genicanthus+melanospilos&scientificnames%5B%5D=Genicanthus+spinus&scientificnames%5B%5D=Genicanthus+watanabei&scientificnames%5B%5D=Goniistius+vestitus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1975",
+      "accepted_authority": "Randall, 1975"
+    },
+    {
+      "report": "KEY-781",
+      "name_in_source": "Genicanthus watanabei",
+      "aphia_id_in_source": 279099,
+      "accepted_name": "Genicanthus watanabei",
+      "accepted_aphia_id": 279099,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279099",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Genicanthus+lamarck&scientificnames%5B%5D=Genicanthus+melanospilos&scientificnames%5B%5D=Genicanthus+spinus&scientificnames%5B%5D=Genicanthus+watanabei&scientificnames%5B%5D=Goniistius+vestitus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Yasuda & Tominaga, 1970)",
+      "accepted_authority": "(Yasuda & Tominaga, 1970)"
+    },
+    {
+      "report": "KEY-788",
+      "name_in_source": "Goniistius vestitus",
+      "aphia_id_in_source": 280920,
+      "accepted_name": "Goniistius vestitus",
+      "accepted_aphia_id": 280920,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Genicanthus+lamarck&scientificnames%5B%5D=Genicanthus+melanospilos&scientificnames%5B%5D=Genicanthus+spinus&scientificnames%5B%5D=Genicanthus+watanabei&scientificnames%5B%5D=Goniistius+vestitus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1879)",
+      "accepted_authority": "(Castelnau, 1879)"
+    },
+    {
+      "report": "KEY-788",
+      "name_in_source": "Goniistius vittatus",
+      "aphia_id_in_source": 280921,
+      "accepted_name": "Goniistius vittatus",
+      "accepted_aphia_id": 280921,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280921",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Goniistius+vittatus&scientificnames%5B%5D=Morwong+fuscus&scientificnames%5B%5D=Nemadactylus+douglasii&scientificnames%5B%5D=Paracirrhites+arcatus&scientificnames%5B%5D=Paracirrhites+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Garrett, 1864)",
+      "accepted_authority": "(Garrett, 1864)"
+    },
+    {
+      "report": "KEY-788",
+      "name_in_source": "Morwong fuscus",
+      "aphia_id_in_source": 1526241,
+      "accepted_name": "Morwong fuscus",
+      "accepted_aphia_id": 1526241,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526241",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Goniistius+vittatus&scientificnames%5B%5D=Morwong+fuscus&scientificnames%5B%5D=Nemadactylus+douglasii&scientificnames%5B%5D=Paracirrhites+arcatus&scientificnames%5B%5D=Paracirrhites+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1879)",
+      "accepted_authority": "(Castelnau, 1879)"
+    },
+    {
+      "report": "KEY-788",
+      "name_in_source": "Nemadactylus douglasii",
+      "aphia_id_in_source": 281651,
+      "accepted_name": "Nemadactylus douglasii",
+      "accepted_aphia_id": 281651,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281651",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Goniistius+vittatus&scientificnames%5B%5D=Morwong+fuscus&scientificnames%5B%5D=Nemadactylus+douglasii&scientificnames%5B%5D=Paracirrhites+arcatus&scientificnames%5B%5D=Paracirrhites+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hector, 1875)",
+      "accepted_authority": "(Hector, 1875)"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites arcatus",
+      "aphia_id_in_source": 218866,
+      "accepted_name": "Paracirrhites arcatus",
+      "accepted_aphia_id": 218866,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218866",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Goniistius+vittatus&scientificnames%5B%5D=Morwong+fuscus&scientificnames%5B%5D=Nemadactylus+douglasii&scientificnames%5B%5D=Paracirrhites+arcatus&scientificnames%5B%5D=Paracirrhites+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites bicolor",
+      "aphia_id_in_source": 277096,
+      "accepted_name": "Paracirrhites bicolor",
+      "accepted_aphia_id": 277096,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277096",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Goniistius+vittatus&scientificnames%5B%5D=Morwong+fuscus&scientificnames%5B%5D=Nemadactylus+douglasii&scientificnames%5B%5D=Paracirrhites+arcatus&scientificnames%5B%5D=Paracirrhites+bicolor&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1963",
+      "accepted_authority": "Randall, 1963"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites forsteri",
+      "aphia_id_in_source": 218867,
+      "accepted_name": "Paracirrhites forsteri",
+      "accepted_aphia_id": 218867,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218867",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paracirrhites+forsteri&scientificnames%5B%5D=Paracirrhites+hemistictus&scientificnames%5B%5D=Paracirrhites+nisus&scientificnames%5B%5D=Paracirrhites+xanthus&scientificnames%5B%5D=Pomacanthus+annularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Schneider, 1801)",
+      "accepted_authority": "(Schneider, 1801)"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites hemistictus",
+      "aphia_id_in_source": 277097,
+      "accepted_name": "Paracirrhites hemistictus",
+      "accepted_aphia_id": 277097,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277097",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paracirrhites+forsteri&scientificnames%5B%5D=Paracirrhites+hemistictus&scientificnames%5B%5D=Paracirrhites+nisus&scientificnames%5B%5D=Paracirrhites+xanthus&scientificnames%5B%5D=Pomacanthus+annularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1874)",
+      "accepted_authority": "(Günther, 1874)"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites nisus",
+      "aphia_id_in_source": 277098,
+      "accepted_name": "Paracirrhites nisus",
+      "accepted_aphia_id": 277098,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277098",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paracirrhites+forsteri&scientificnames%5B%5D=Paracirrhites+hemistictus&scientificnames%5B%5D=Paracirrhites+nisus&scientificnames%5B%5D=Paracirrhites+xanthus&scientificnames%5B%5D=Pomacanthus+annularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1963",
+      "accepted_authority": "Randall, 1963"
+    },
+    {
+      "report": "KEY-787",
+      "name_in_source": "Paracirrhites xanthus",
+      "aphia_id_in_source": 277099,
+      "accepted_name": "Paracirrhites xanthus",
+      "accepted_aphia_id": 277099,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277099",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paracirrhites+forsteri&scientificnames%5B%5D=Paracirrhites+hemistictus&scientificnames%5B%5D=Paracirrhites+nisus&scientificnames%5B%5D=Paracirrhites+xanthus&scientificnames%5B%5D=Pomacanthus+annularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1963",
+      "accepted_authority": "Randall, 1963"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus annularis",
+      "aphia_id_in_source": 220004,
+      "accepted_name": "Pomacanthus annularis",
+      "accepted_aphia_id": 220004,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220004",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Paracirrhites+forsteri&scientificnames%5B%5D=Paracirrhites+hemistictus&scientificnames%5B%5D=Paracirrhites+nisus&scientificnames%5B%5D=Paracirrhites+xanthus&scientificnames%5B%5D=Pomacanthus+annularis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus imperator",
+      "aphia_id_in_source": 220001,
+      "accepted_name": "Pomacanthus imperator",
+      "accepted_aphia_id": 220001,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220001",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+imperator&scientificnames%5B%5D=Pomacanthus+navarchus&scientificnames%5B%5D=Pomacanthus+semicirculatus&scientificnames%5B%5D=Pomacanthus+sexstriatus&scientificnames%5B%5D=Pomacanthus+sextriatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus navarchus",
+      "aphia_id_in_source": 276024,
+      "accepted_name": "Pomacanthus navarchus",
+      "accepted_aphia_id": 276024,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276024",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+imperator&scientificnames%5B%5D=Pomacanthus+navarchus&scientificnames%5B%5D=Pomacanthus+semicirculatus&scientificnames%5B%5D=Pomacanthus+sexstriatus&scientificnames%5B%5D=Pomacanthus+sextriatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus semicirculatus",
+      "aphia_id_in_source": 220003,
+      "accepted_name": "Pomacanthus semicirculatus",
+      "accepted_aphia_id": 220003,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220003",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+imperator&scientificnames%5B%5D=Pomacanthus+navarchus&scientificnames%5B%5D=Pomacanthus+semicirculatus&scientificnames%5B%5D=Pomacanthus+sexstriatus&scientificnames%5B%5D=Pomacanthus+sextriatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus sexstriatus",
+      "aphia_id_in_source": 276026,
+      "accepted_name": "Pomacanthus sexstriatus",
+      "accepted_aphia_id": 276026,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276026",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+imperator&scientificnames%5B%5D=Pomacanthus+navarchus&scientificnames%5B%5D=Pomacanthus+semicirculatus&scientificnames%5B%5D=Pomacanthus+sexstriatus&scientificnames%5B%5D=Pomacanthus+sextriatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus sextriatus",
+      "aphia_id_in_source": 402175,
+      "accepted_name": "Pomacanthus sexstriatus",
+      "accepted_aphia_id": 276026,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276026",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+imperator&scientificnames%5B%5D=Pomacanthus+navarchus&scientificnames%5B%5D=Pomacanthus+semicirculatus&scientificnames%5B%5D=Pomacanthus+sexstriatus&scientificnames%5B%5D=Pomacanthus+sextriatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "(Cuvier, 1831)",
+      "accepted_authority": "(Cuvier, 1831)"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus xanthometopon",
+      "aphia_id_in_source": 276027,
+      "accepted_name": "Pomacanthus xanthometopon",
+      "accepted_aphia_id": 276027,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276027",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+xanthometapon&scientificnames%5B%5D=Pomacanthus+xanthometopon&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
     }
   ],
   "unresolved_name_notes": [
@@ -73952,6 +75203,24 @@
       "name_in_source": "Toxotes blythi",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tenualosa+ilisha&scientificnames%5B%5D=Terapon+jarbua&scientificnames%5B%5D=Terapon+puta&scientificnames%5B%5D=Terapon+theraps&scientificnames%5B%5D=Toxotes+blythi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus conspicilatus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Centropyge+vroliki&scientificnames%5B%5D=Centropyge+vrolikii&scientificnames%5B%5D=Chaetodontoplus+caeruleopunctatus&scientificnames%5B%5D=Chaetodontoplus+chrysocephalus&scientificnames%5B%5D=Chaetodontoplus+conspicilatus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-780",
+      "name_in_source": "Chaetodontoplus meredethi",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chaetodontoplus+conspicillatus&scientificnames%5B%5D=Chaetodontoplus+duboulayi&scientificnames%5B%5D=Chaetodontoplus+melanosoma&scientificnames%5B%5D=Chaetodontoplus+meredethi&scientificnames%5B%5D=Chaetodontoplus+meredithi&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-782",
+      "name_in_source": "Pomacanthus xanthometapon",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pomacanthus+xanthometapon&scientificnames%5B%5D=Pomacanthus+xanthometopon&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
