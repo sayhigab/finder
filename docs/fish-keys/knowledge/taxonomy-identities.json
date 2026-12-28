@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4188 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4201 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -30085,6 +30085,126 @@
       "rank": "species",
       "name": "Encheloclarias baculum",
       "parent_id": 269065
+    },
+    "151863": {
+      "rank": "family",
+      "name": "Adrianichthyidae",
+      "parent_id": 10320
+    },
+    "268226": {
+      "rank": "genus",
+      "name": "Adrianichthys",
+      "parent_id": 151863
+    },
+    "1011465": {
+      "rank": "species",
+      "name": "Adrianichthys oophorus",
+      "parent_id": 268226
+    },
+    "125728": {
+      "rank": "genus",
+      "name": "Arctogadus",
+      "parent_id": 125469
+    },
+    "126432": {
+      "rank": "species",
+      "name": "Arctogadus glacialis",
+      "parent_id": 125728
+    },
+    "125730": {
+      "rank": "genus",
+      "name": "Eleginus",
+      "parent_id": 125469
+    },
+    "254537": {
+      "rank": "species",
+      "name": "Eleginus gracilis",
+      "parent_id": 125730
+    },
+    "254538": {
+      "rank": "species",
+      "name": "Gadus macrocephalus",
+      "parent_id": 125732
+    },
+    "158927": {
+      "rank": "genus",
+      "name": "Microgadus",
+      "parent_id": 125469
+    },
+    "275873": {
+      "rank": "species",
+      "name": "Microgadus proximus",
+      "parent_id": 158927
+    },
+    "125470": {
+      "rank": "family",
+      "name": "Lotidae",
+      "parent_id": 1865951
+    },
+    "125741": {
+      "rank": "genus",
+      "name": "Ciliata",
+      "parent_id": 125470
+    },
+    "126449": {
+      "rank": "species",
+      "name": "Ciliata septentrionalis",
+      "parent_id": 125741
+    },
+    "270129": {
+      "rank": "genus",
+      "name": "Oryzias",
+      "parent_id": 151863
+    },
+    "1015394": {
+      "rank": "species",
+      "name": "Oryzias marmoratus",
+      "parent_id": 270129
+    },
+    "1015395": {
+      "rank": "species",
+      "name": "Oryzias matanensis",
+      "parent_id": 270129
+    },
+    "1011419": {
+      "rank": "species",
+      "name": "Oryzias nigrimas",
+      "parent_id": 270129
+    },
+    "1383969": {
+      "rank": "species",
+      "name": "Oryzias orthognathus",
+      "parent_id": 270129
+    },
+    "1011420": {
+      "rank": "species",
+      "name": "Oryzias profundicola",
+      "parent_id": 270129
+    },
+    "154617": {
+      "rank": "family",
+      "name": "Mochokidae",
+      "parent_id": 1909292
+    },
+    "826622": {
+      "rank": "subfamily",
+      "name": "Mochokinae",
+      "parent_id": 154617
+    },
+    "271023": {
+      "rank": "genus",
+      "name": "Synodontis",
+      "parent_id": 826622
+    },
+    "1021699": {
+      "rank": "species",
+      "name": "Synodontis nebulosus",
+      "parent_id": 271023
+    },
+    "1016662": {
+      "rank": "species",
+      "name": "Synodontis nigromaculatus",
+      "parent_id": 271023
     }
   },
   "species_mappings": [
@@ -84185,6 +84305,188 @@
       "authority_unacceptreason": null,
       "name_authority": "Ng & Lim, 1993",
       "accepted_authority": "Ng & Lim, 1993"
+    },
+    {
+      "report": "KEY-1191",
+      "name_in_source": "Adrianichthys oophorus",
+      "aphia_id_in_source": 1011465,
+      "accepted_name": "Adrianichthys oophorus",
+      "accepted_aphia_id": 1011465,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011465",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Adrianichthys+oophorus&scientificnames%5B%5D=Arctogadus+glacialis&scientificnames%5B%5D=Eleginus+gracilis&scientificnames%5B%5D=Gadus+macrocephalus&scientificnames%5B%5D=Microgadus+proximus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kottelat, 1990)",
+      "accepted_authority": "(Kottelat, 1990)"
+    },
+    {
+      "report": "KEY-1194",
+      "name_in_source": "Arctogadus glacialis",
+      "aphia_id_in_source": 126432,
+      "accepted_name": "Arctogadus glacialis",
+      "accepted_aphia_id": 126432,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126432",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Adrianichthys+oophorus&scientificnames%5B%5D=Arctogadus+glacialis&scientificnames%5B%5D=Eleginus+gracilis&scientificnames%5B%5D=Gadus+macrocephalus&scientificnames%5B%5D=Microgadus+proximus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1872)",
+      "accepted_authority": "(Peters, 1872)"
+    },
+    {
+      "report": "KEY-1196",
+      "name_in_source": "Eleginus gracilis",
+      "aphia_id_in_source": 254537,
+      "accepted_name": "Eleginus gracilis",
+      "accepted_aphia_id": 254537,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/254537",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Adrianichthys+oophorus&scientificnames%5B%5D=Arctogadus+glacialis&scientificnames%5B%5D=Eleginus+gracilis&scientificnames%5B%5D=Gadus+macrocephalus&scientificnames%5B%5D=Microgadus+proximus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Tilesius, 1810)",
+      "accepted_authority": "(Tilesius, 1810)"
+    },
+    {
+      "report": "KEY-1197",
+      "name_in_source": "Gadus macrocephalus",
+      "aphia_id_in_source": 254538,
+      "accepted_name": "Gadus macrocephalus",
+      "accepted_aphia_id": 254538,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/254538",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Adrianichthys+oophorus&scientificnames%5B%5D=Arctogadus+glacialis&scientificnames%5B%5D=Eleginus+gracilis&scientificnames%5B%5D=Gadus+macrocephalus&scientificnames%5B%5D=Microgadus+proximus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Tilesius, 1810",
+      "accepted_authority": "Tilesius, 1810"
+    },
+    {
+      "report": "KEY-1198",
+      "name_in_source": "Microgadus proximus",
+      "aphia_id_in_source": 275873,
+      "accepted_name": "Microgadus proximus",
+      "accepted_aphia_id": 275873,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Adrianichthys+oophorus&scientificnames%5B%5D=Arctogadus+glacialis&scientificnames%5B%5D=Eleginus+gracilis&scientificnames%5B%5D=Gadus+macrocephalus&scientificnames%5B%5D=Microgadus+proximus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Girard, 1854)",
+      "accepted_authority": "(Girard, 1854)"
+    },
+    {
+      "report": "KEY-1195",
+      "name_in_source": "Motella septentrionalis",
+      "aphia_id_in_source": 319441,
+      "accepted_name": "Ciliata septentrionalis",
+      "accepted_aphia_id": 126449,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126449",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Motella+septentrionalis&scientificnames%5B%5D=Oryzias+marmoratus&scientificnames%5B%5D=Oryzias+matanensis&scientificnames%5B%5D=Oryzias+nigrimas&scientificnames%5B%5D=Oryzias+orthognathus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Collett, 1875",
+      "accepted_authority": "(Collett, 1875)"
+    },
+    {
+      "report": "KEY-1189",
+      "name_in_source": "Oryzias marmoratus",
+      "aphia_id_in_source": 1015394,
+      "accepted_name": "Oryzias marmoratus",
+      "accepted_aphia_id": 1015394,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015394",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Motella+septentrionalis&scientificnames%5B%5D=Oryzias+marmoratus&scientificnames%5B%5D=Oryzias+matanensis&scientificnames%5B%5D=Oryzias+nigrimas&scientificnames%5B%5D=Oryzias+orthognathus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Aurich, 1935)",
+      "accepted_authority": "(Aurich, 1935)"
+    },
+    {
+      "report": "KEY-1189",
+      "name_in_source": "Oryzias matanensis",
+      "aphia_id_in_source": 1015395,
+      "accepted_name": "Oryzias matanensis",
+      "accepted_aphia_id": 1015395,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015395",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Motella+septentrionalis&scientificnames%5B%5D=Oryzias+marmoratus&scientificnames%5B%5D=Oryzias+matanensis&scientificnames%5B%5D=Oryzias+nigrimas&scientificnames%5B%5D=Oryzias+orthognathus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Aurich, 1935)",
+      "accepted_authority": "(Aurich, 1935)"
+    },
+    {
+      "report": "KEY-1191",
+      "name_in_source": "Oryzias nigrimas",
+      "aphia_id_in_source": 1011419,
+      "accepted_name": "Oryzias nigrimas",
+      "accepted_aphia_id": 1011419,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011419",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Motella+septentrionalis&scientificnames%5B%5D=Oryzias+marmoratus&scientificnames%5B%5D=Oryzias+matanensis&scientificnames%5B%5D=Oryzias+nigrimas&scientificnames%5B%5D=Oryzias+orthognathus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kottelat, 1990",
+      "accepted_authority": "Kottelat, 1990"
+    },
+    {
+      "report": "KEY-1191",
+      "name_in_source": "Oryzias orthognathus",
+      "aphia_id_in_source": 1383969,
+      "accepted_name": "Oryzias orthognathus",
+      "accepted_aphia_id": 1383969,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383969",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Motella+septentrionalis&scientificnames%5B%5D=Oryzias+marmoratus&scientificnames%5B%5D=Oryzias+matanensis&scientificnames%5B%5D=Oryzias+nigrimas&scientificnames%5B%5D=Oryzias+orthognathus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kottelat, 1990",
+      "accepted_authority": "Kottelat, 1990"
+    },
+    {
+      "report": "KEY-1189",
+      "name_in_source": "Oryzias profundicola",
+      "aphia_id_in_source": 1011420,
+      "accepted_name": "Oryzias profundicola",
+      "accepted_aphia_id": 1011420,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oryzias+profundicola&scientificnames%5B%5D=Synodontis+nebulosus&scientificnames%5B%5D=Synodontis+nigromaculatus&scientificnames%5B%5D=Synodontis+zambesensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kottelat, 1990",
+      "accepted_authority": "Kottelat, 1990"
+    },
+    {
+      "report": "KEY-1187",
+      "name_in_source": "Synodontis nebulosus",
+      "aphia_id_in_source": 1021699,
+      "accepted_name": "Synodontis nebulosus",
+      "accepted_aphia_id": 1021699,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021699",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oryzias+profundicola&scientificnames%5B%5D=Synodontis+nebulosus&scientificnames%5B%5D=Synodontis+nigromaculatus&scientificnames%5B%5D=Synodontis+zambesensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Peters, 1852",
+      "accepted_authority": "Peters, 1852"
+    },
+    {
+      "report": "KEY-1187",
+      "name_in_source": "Synodontis nigromaculatus",
+      "aphia_id_in_source": 1016662,
+      "accepted_name": "Synodontis nigromaculatus",
+      "accepted_aphia_id": 1016662,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016662",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oryzias+profundicola&scientificnames%5B%5D=Synodontis+nebulosus&scientificnames%5B%5D=Synodontis+nigromaculatus&scientificnames%5B%5D=Synodontis+zambesensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1905",
+      "accepted_authority": "Boulenger, 1905"
     }
   ],
   "unresolved_name_notes": [
@@ -84338,6 +84640,12 @@
       "name_in_source": "Characidium laterale",
       "reason": "2 exact records with accepted IDs",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1187",
+      "name_in_source": "Synodontis zambesensis",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oryzias+profundicola&scientificnames%5B%5D=Synodontis+nebulosus&scientificnames%5B%5D=Synodontis+nigromaculatus&scientificnames%5B%5D=Synodontis+zambesensis&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",

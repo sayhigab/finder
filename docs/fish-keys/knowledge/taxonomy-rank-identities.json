@@ -4056,6 +4056,26 @@
       "rank": "genus",
       "name": "Telmatherina",
       "parent_id": 151842
+    },
+    "1865951": {
+      "rank": "suborder",
+      "name": "Gadoidei",
+      "parent_id": 10313
+    },
+    "125469": {
+      "rank": "family",
+      "name": "Gadidae",
+      "parent_id": 1865951
+    },
+    "158927": {
+      "rank": "genus",
+      "name": "Microgadus",
+      "parent_id": 125469
+    },
+    "125732": {
+      "rank": "genus",
+      "name": "Gadus",
+      "parent_id": 125469
     }
   },
   "rank_mappings": [
@@ -8252,6 +8272,23 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Gadus",
+      "reports": [
+        "KEY-1193"
+      ],
+      "source_aphia_id": 125732,
+      "source_authority": "Linnaeus, 1758",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125732,
+      "accepted_name": "Gadus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gadus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125732",
+      "inference_eligible": false,
+      "disambiguation": "Gadus Linnaeus 1758 Gadidae (fish), not Gadus Deshayes 1861 Gadilidae (homonym, mollusk). Historical traits remain scoped."
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Gagata",
       "reports": [
         "KEY-477",
@@ -9787,6 +9824,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Kuronezumia&scientificnames%5B%5D=Malacocephalus&scientificnames%5B%5D=Mesovagus&scientificnames%5B%5D=Nezumia&scientificnames%5B%5D=Trachonurus&scientificnames%5B%5D=Ventrifossa&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1310251",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Microgadus",
+      "reports": [
+        "KEY-1193"
+      ],
+      "source_aphia_id": 158927,
+      "source_authority": "Gill, 1865",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 158927,
+      "accepted_name": "Microgadus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microgadus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158927",
       "inference_eligible": false
     },
     {
