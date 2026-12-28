@@ -796,14 +796,18 @@
       "order": "Perciformes",
       "suborder": "Percoidei",
       "genus_candidates": [
+        "Aethaloperca",
+        "Anyperodon",
         "Bathyanthias",
         "Cephalopholis",
+        "Chromileptes",
         "Epinephelus",
         "Hyporthodus",
         "Liopropoma",
-        "Mycteroperca"
+        "Mycteroperca",
+        "Plectropomus"
       ],
-      "genus_provenance": "Taxa revisados nas chaves individuais; família/ordem/subordem conferidas no Catalog of Fishes em 26/12/2026; candidatos não exaustivos; cadeias WoRMS independentes.",
+      "genus_provenance": "Taxa revisados nas chaves individuais; família/ordem/subordem conferidas no Catalog of Fishes em 26/12/2026; candidatos não exaustivos; cadeias WoRMS independentes. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Epinephelidae; hierarquia CAS independente de WoRMS.",
       "status": "family_order_verified"
     },
     {
@@ -2220,13 +2224,16 @@
         "Anchovia",
         "Anchoviella",
         "Cetengraulis",
+        "Coilia",
         "Encrasicholina",
         "Engraulis",
         "Lycengraulis",
         "Pterengraulis",
-        "Stolephorus"
+        "Setipinna",
+        "Stolephorus",
+        "Thryssa"
       ],
-      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Engraulidae; hierarquia CAS independente de WoRMS.",
       "status": "family_order_verified"
     },
     {
@@ -2235,16 +2242,18 @@
       "suborder": "Siluroidei",
       "genus_candidates": [
         "Ariopsis",
+        "Arius",
         "Bagre",
         "Cathorops",
         "Cryptarius",
         "Netuma",
         "Notarius",
+        "Osteogeneiosus",
         "Plicofollis",
         "Potamarius",
         "Sciades"
       ],
-      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately.",
+      "genus_provenance": "Family/genus associations in Finder key and supplemental literature; individual identity and possible divergent WoRMS rank/parent recorded separately. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Ariidae; hierarquia CAS independente de WoRMS.",
       "status": "family_order_verified"
     },
     {
@@ -3407,6 +3416,66 @@
         "Triplophysa"
       ],
       "genus_provenance": "Catalog of Fishes current classification https://www.calacademy.org/scientists/catalog-of-fishes-classification; genus checked directly as valid https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?genid=9240; separate WoRMS identity.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Chirocentridae",
+      "order": "Clupeiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Kurtidae",
+      "order": "Gobiiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Lactariidae",
+      "order": "Carangiformes",
+      "genus_candidates": [],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Elopidae",
+      "order": "Elopiformes",
+      "genus_candidates": [
+        "Elops"
+      ],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Elopidae; hierarquia CAS independente de WoRMS.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Megalopidae",
+      "order": "Elopiformes",
+      "genus_candidates": [
+        "Megalops"
+      ],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Megalopidae; hierarquia CAS independente de WoRMS.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Platycephalidae",
+      "order": "Perciformes",
+      "genus_candidates": [
+        "Cociella",
+        "Platycephalus",
+        "Sunagocia"
+      ],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Platycephalidae; hierarquia CAS independente de WoRMS.",
+      "status": "family_order_verified"
+    },
+    {
+      "family": "Latidae",
+      "order": "Carangiformes",
+      "genus_candidates": [
+        "Lates",
+        "Psammoperca"
+      ],
+      "genus_provenance": "Família/ordem confirmadas diretamente no Catalog of Fishes: https://www.calacademy.org/scientists/catalog-of-fishes-classification; relacionamento nominal sem transferência de características. Inclusões nominais confirmadas diretamente: https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?tbl=genus&family=Latidae; hierarquia CAS independente de WoRMS.",
       "status": "family_order_verified"
     }
   ]

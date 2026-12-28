@@ -3571,6 +3571,81 @@
       "rank": "genus",
       "name": "Triplophysa",
       "parent_id": 826577
+    },
+    "125465": {
+      "rank": "family",
+      "name": "Engraulidae",
+      "parent_id": 1903206
+    },
+    "1848003": {
+      "rank": "subfamily",
+      "name": "Engraulinae",
+      "parent_id": 125465
+    },
+    "206943": {
+      "rank": "genus",
+      "name": "Encrasicholina",
+      "parent_id": 1848003
+    },
+    "1848002": {
+      "rank": "subfamily",
+      "name": "Coiliinae",
+      "parent_id": 125465
+    },
+    "206675": {
+      "rank": "genus",
+      "name": "Coilia",
+      "parent_id": 1848002
+    },
+    "206924": {
+      "rank": "genus",
+      "name": "Stolephorus",
+      "parent_id": 1848003
+    },
+    "267009": {
+      "rank": "family",
+      "name": "Pristigasteridae",
+      "parent_id": 1903206
+    },
+    "152007": {
+      "rank": "family",
+      "name": "Chirocentridae",
+      "parent_id": 1903206
+    },
+    "10322": {
+      "rank": "order",
+      "name": "Beryciformes",
+      "parent_id": 293496
+    },
+    "10292": {
+      "rank": "order",
+      "name": "Elopiformes",
+      "parent_id": 293496
+    },
+    "1915413": {
+      "rank": "order",
+      "name": "Sphyraeniformes",
+      "parent_id": 293496
+    },
+    "151747": {
+      "rank": "suborder",
+      "name": "Sphyraenoidei",
+      "parent_id": 1915413
+    },
+    "151448": {
+      "rank": "family",
+      "name": "Lactariidae",
+      "parent_id": 151747
+    },
+    "1859206": {
+      "rank": "order",
+      "name": "Apogoniformes",
+      "parent_id": 293496
+    },
+    "151425": {
+      "rank": "family",
+      "name": "Kurtidae",
+      "parent_id": 1859206
     }
   },
   "rank_mappings": [
@@ -3823,6 +3898,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Chirocentridae",
+      "reports": [
+        "KEY-811"
+      ],
+      "source_aphia_id": 152007,
+      "source_authority": "Bleeker, 1849",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 152007,
+      "accepted_name": "Chirocentridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chirocentridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/152007",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Chlamydoselachidae",
       "reports": [
         "KEY-794"
@@ -3857,7 +3948,8 @@
       "source_rank": "family",
       "name_in_source": "Clupeidae",
       "reports": [
-        "KEY-333"
+        "KEY-333",
+        "KEY-811"
       ],
       "source_aphia_id": 125464,
       "source_authority": "Cuvier, 1816",
@@ -3948,6 +4040,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Echeneidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125533",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Engraulidae",
+      "reports": [
+        "KEY-811"
+      ],
+      "source_aphia_id": 125465,
+      "source_authority": "Gill, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125465,
+      "accepted_name": "Engraulidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Engraulidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125465",
       "inference_eligible": false
     },
     {
@@ -4176,6 +4284,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ipnopidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125444",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Kurtidae",
+      "reports": [
+        "KEY-809"
+      ],
+      "source_aphia_id": 151425,
+      "source_authority": "Bleeker, 1859",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 151425,
+      "accepted_name": "Kurtidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kurtidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151425",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Lactariidae",
+      "reports": [
+        "KEY-809"
+      ],
+      "source_aphia_id": 151448,
+      "source_authority": "Boulenger, 1904",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 151448,
+      "accepted_name": "Lactariidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lactariidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151448",
       "inference_eligible": false
     },
     {
@@ -4664,6 +4804,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105707",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Pristigasteridae",
+      "reports": [
+        "KEY-811"
+      ],
+      "source_aphia_id": 267009,
+      "source_authority": "Bleeker, 1872",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 267009,
+      "accepted_name": "Pristigasteridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pristigasteridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/267009",
       "inference_eligible": false
     },
     {
@@ -6466,6 +6622,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Coilia",
+      "reports": [
+        "KEY-812"
+      ],
+      "source_aphia_id": 206675,
+      "source_authority": "Gray, 1830",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206675,
+      "accepted_name": "Coilia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Coilia?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206675",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Conocara",
       "reports": [
         "KEY-925"
@@ -6927,6 +7099,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Alticus&scientificnames%5B%5D=Andamia&scientificnames%5B%5D=Atrosalarias&scientificnames%5B%5D=Cirripectes&scientificnames%5B%5D=Cristiceps&scientificnames%5B%5D=Crossosalarias&scientificnames%5B%5D=Ecsenius&scientificnames%5B%5D=Enchelyurus&scientificnames%5B%5D=Enneapterygius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/203959",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Encrasicholina",
+      "reports": [
+        "KEY-812"
+      ],
+      "source_aphia_id": 206943,
+      "source_authority": "Fowler, 1938",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206943,
+      "accepted_name": "Encrasicholina",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Encrasicholina?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206943",
       "inference_eligible": false
     },
     {
@@ -10844,6 +11032,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Stolephorus",
+      "reports": [
+        "KEY-812"
+      ],
+      "source_aphia_id": 206924,
+      "source_authority": "Lacepède, 1803",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206924,
+      "accepted_name": "Stolephorus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stolephorus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206924",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Symbolophorus",
       "reports": [
         "KEY-940"
@@ -11500,6 +11704,38 @@
     },
     {
       "source_rank": "order",
+      "name_in_source": "Beryciformes",
+      "reports": [
+        "KEY-809"
+      ],
+      "source_aphia_id": 10322,
+      "source_authority": null,
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10322,
+      "accepted_name": "Beryciformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Beryciformes?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10322",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
+      "name_in_source": "Elopiformes",
+      "reports": [
+        "KEY-809"
+      ],
+      "source_aphia_id": 10292,
+      "source_authority": null,
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10292,
+      "accepted_name": "Elopiformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Elopiformes?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10292",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
       "name_in_source": "Heterodontiformes",
       "reports": [
         "KEY-685"
@@ -11544,6 +11780,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hexanchiformes&scientificnames%5B%5D=Lamniformes&scientificnames%5B%5D=Squaliformes&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10209",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "order",
+      "name_in_source": "Pleuronectiformes",
+      "reports": [
+        "KEY-809"
+      ],
+      "source_aphia_id": 10331,
+      "source_authority": null,
+      "accepted_rank": "order",
+      "accepted_aphia_id": 10331,
+      "accepted_name": "Pleuronectiformes",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pleuronectiformes?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10331",
       "inference_eligible": false
     },
     {
@@ -11825,6 +12077,15 @@
       "reason": "no_unique_exact_fish_rank_in_current_query",
       "candidate_aphia_ids": [],
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Racoma&scientificnames%5B%5D=Schizothorax&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false"
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Engraulididae",
+      "reports": [
+        "KEY-811"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Engraulididae?like=false&marine_only=false"
     }
   ]
 }
