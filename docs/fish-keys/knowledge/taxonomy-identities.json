@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3924 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3934 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -28095,6 +28095,86 @@
       "rank": "species",
       "name": "Turrum gymnostethus",
       "parent_id": 298003
+    },
+    "279055": {
+      "rank": "species",
+      "name": "Argyrops bleekeri",
+      "parent_id": 206644
+    },
+    "268767": {
+      "rank": "genus",
+      "name": "Chrysochir",
+      "parent_id": 125558
+    },
+    "1805636": {
+      "rank": "species",
+      "name": "Chrysochir aurea",
+      "parent_id": 268767
+    },
+    "206237": {
+      "rank": "genus",
+      "name": "Ellochelon",
+      "parent_id": 125546
+    },
+    "218878": {
+      "rank": "species",
+      "name": "Ellochelon vaigiensis",
+      "parent_id": 206237
+    },
+    "203838": {
+      "rank": "genus",
+      "name": "Moolgarda",
+      "parent_id": 125546
+    },
+    "309766": {
+      "rank": "species",
+      "name": "Moolgarda seheli",
+      "parent_id": 203838
+    },
+    "278132": {
+      "rank": "species",
+      "name": "Nemipterus thosaporni",
+      "parent_id": 205457
+    },
+    "205008": {
+      "rank": "genus",
+      "name": "Otolithes",
+      "parent_id": 125558
+    },
+    "218641": {
+      "rank": "species",
+      "name": "Otolithes ruber",
+      "parent_id": 205008
+    },
+    "270141": {
+      "rank": "genus",
+      "name": "Otolithoides",
+      "parent_id": 125558
+    },
+    "281949": {
+      "rank": "species",
+      "name": "Otolithoides biauritus",
+      "parent_id": 270141
+    },
+    "218669": {
+      "rank": "species",
+      "name": "Parupeneus forsskali",
+      "parent_id": 204915
+    },
+    "270543": {
+      "rank": "genus",
+      "name": "Protonibea",
+      "parent_id": 125558
+    },
+    "282382": {
+      "rank": "species",
+      "name": "Protonibea diacanthus",
+      "parent_id": 270543
+    },
+    "273669": {
+      "rank": "species",
+      "name": "Upeneus luzonius",
+      "parent_id": 126036
     }
   },
   "species_mappings": [
@@ -77852,6 +77932,355 @@
       "authority_disambiguation": "Equula longispinis Valenciennes 1835 Aphia317903 → Aurigequula longispinis, distinct from Equula longispina De Vis 1884 Aphia317902 → Equulites leuciscus.",
       "other_authority_name": "Aurigequula longispina (Valenciennes, 1835)",
       "other_authority_source": "https://treatment.plazi.org/GgServer/xml/03F687F0FFA5E70F1988FDAD2FC544B2"
+    },
+    {
+      "report": "KEY-845",
+      "name_in_source": "Argyrops bleekeri",
+      "aphia_id_in_source": 279055,
+      "accepted_name": "Argyrops bleekeri",
+      "accepted_aphia_id": 279055,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279055",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Oshima, 1927",
+      "accepted_authority": "Oshima, 1927"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Chrysochir aurea",
+      "aphia_id_in_source": 1805636,
+      "accepted_name": "Chrysochir aurea",
+      "accepted_aphia_id": 1805636,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1805636",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1846)",
+      "accepted_authority": "(Richardson, 1846)"
+    },
+    {
+      "report": "KEY-841",
+      "name_in_source": "Diagramma lessonii",
+      "aphia_id_in_source": 313224,
+      "accepted_name": "Plectorhinchus lessonii",
+      "accepted_aphia_id": 273488,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273488",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-853",
+      "name_in_source": "Ellochelon vaigiensis",
+      "aphia_id_in_source": 218878,
+      "accepted_name": "Ellochelon vaigiensis",
+      "accepted_aphia_id": 218878,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218878",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Quoy & Gaimard, 1825)",
+      "accepted_authority": "(Quoy & Gaimard, 1825)"
+    },
+    {
+      "report": "KEY-853",
+      "name_in_source": "Moolgarda seheli",
+      "aphia_id_in_source": 309766,
+      "accepted_name": "Moolgarda seheli",
+      "accepted_aphia_id": 309766,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/309766",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Moolgarda+seheli&scientificnames%5B%5D=Mugil+seheli&scientificnames%5B%5D=Nemipterus+thosaporni&scientificnames%5B%5D=Otolithes+ruber&scientificnames%5B%5D=Otolithoides+biauritus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-853",
+      "name_in_source": "Mugil seheli",
+      "aphia_id_in_source": 303947,
+      "accepted_name": "Moolgarda seheli",
+      "accepted_aphia_id": 309766,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/309766",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Moolgarda+seheli&scientificnames%5B%5D=Mugil+seheli&scientificnames%5B%5D=Nemipterus+thosaporni&scientificnames%5B%5D=Otolithes+ruber&scientificnames%5B%5D=Otolithoides+biauritus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-844",
+      "name_in_source": "Nemipterus thosaporni",
+      "aphia_id_in_source": 278132,
+      "accepted_name": "Nemipterus thosaporni",
+      "accepted_aphia_id": 278132,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278132",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Moolgarda+seheli&scientificnames%5B%5D=Mugil+seheli&scientificnames%5B%5D=Nemipterus+thosaporni&scientificnames%5B%5D=Otolithes+ruber&scientificnames%5B%5D=Otolithoides+biauritus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Russell, 1991",
+      "accepted_authority": "Russell, 1991"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Otolithes ruber",
+      "aphia_id_in_source": 218641,
+      "accepted_name": "Otolithes ruber",
+      "accepted_aphia_id": 218641,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218641",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Moolgarda+seheli&scientificnames%5B%5D=Mugil+seheli&scientificnames%5B%5D=Nemipterus+thosaporni&scientificnames%5B%5D=Otolithes+ruber&scientificnames%5B%5D=Otolithoides+biauritus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Otolithoides biauritus",
+      "aphia_id_in_source": 281949,
+      "accepted_name": "Otolithoides biauritus",
+      "accepted_aphia_id": 281949,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Moolgarda+seheli&scientificnames%5B%5D=Mugil+seheli&scientificnames%5B%5D=Nemipterus+thosaporni&scientificnames%5B%5D=Otolithes+ruber&scientificnames%5B%5D=Otolithoides+biauritus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cantor, 1849)",
+      "accepted_authority": "(Cantor, 1849)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Otolithus aureus",
+      "aphia_id_in_source": 319894,
+      "accepted_name": "Chrysochir aurea",
+      "accepted_aphia_id": 1805636,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1805636",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Otolithus+aureus&scientificnames%5B%5D=Parupeneus+forsskali&scientificnames%5B%5D=Pristipoma+argenteum&scientificnames%5B%5D=Pristipoma+hasta&scientificnames%5B%5D=Pristipoma+maculatum&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Richardson, 1846",
+      "accepted_authority": "(Richardson, 1846)"
+    },
+    {
+      "report": "KEY-850",
+      "name_in_source": "Parupeneus forsskali",
+      "aphia_id_in_source": 218669,
+      "accepted_name": "Parupeneus forsskali",
+      "accepted_aphia_id": 218669,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218669",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Otolithus+aureus&scientificnames%5B%5D=Parupeneus+forsskali&scientificnames%5B%5D=Pristipoma+argenteum&scientificnames%5B%5D=Pristipoma+hasta&scientificnames%5B%5D=Pristipoma+maculatum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fourmanoir & Guézé, 1976)",
+      "accepted_authority": "(Fourmanoir & Guézé, 1976)"
+    },
+    {
+      "report": "KEY-840",
+      "name_in_source": "Pristipoma argenteum",
+      "aphia_id_in_source": 320591,
+      "accepted_name": "Pomadasys argenteus",
+      "accepted_aphia_id": 218570,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218570",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Otolithus+aureus&scientificnames%5B%5D=Parupeneus+forsskali&scientificnames%5B%5D=Pristipoma+argenteum&scientificnames%5B%5D=Pristipoma+hasta&scientificnames%5B%5D=Pristipoma+maculatum&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-840",
+      "name_in_source": "Pristipoma hasta",
+      "aphia_id_in_source": 713362,
+      "accepted_name": "Pomadasys argenteus",
+      "accepted_aphia_id": 218570,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218570",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Otolithus+aureus&scientificnames%5B%5D=Parupeneus+forsskali&scientificnames%5B%5D=Pristipoma+argenteum&scientificnames%5B%5D=Pristipoma+hasta&scientificnames%5B%5D=Pristipoma+maculatum&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-840",
+      "name_in_source": "Pristipoma maculatum",
+      "aphia_id_in_source": 1417037,
+      "accepted_name": "Pomadasys maculatus",
+      "accepted_aphia_id": 218568,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218568",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Otolithus+aureus&scientificnames%5B%5D=Parupeneus+forsskali&scientificnames%5B%5D=Pristipoma+argenteum&scientificnames%5B%5D=Pristipoma+hasta&scientificnames%5B%5D=Pristipoma+maculatum&like=false&marine_only=false",
+      "authority_status": "unassessed",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1793)",
+      "accepted_authority": "(Bloch, 1793)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Protonibea diacanthus",
+      "aphia_id_in_source": 282382,
+      "accepted_name": "Protonibea diacanthus",
+      "accepted_aphia_id": 282382,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282382",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Protonibea+diacanthus&scientificnames%5B%5D=Sciaena+diacanthus&scientificnames%5B%5D=Sciaena+miles&scientificnames%5B%5D=Sciaenoides+biauritus&scientificnames%5B%5D=Scolopsides+margaritifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1802)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Sciaena diacanthus",
+      "aphia_id_in_source": 304299,
+      "accepted_name": "Protonibea diacanthus",
+      "accepted_aphia_id": 282382,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282382",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Protonibea+diacanthus&scientificnames%5B%5D=Sciaena+diacanthus&scientificnames%5B%5D=Sciaena+miles&scientificnames%5B%5D=Sciaenoides+biauritus&scientificnames%5B%5D=Scolopsides+margaritifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1802)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Sciaena miles",
+      "aphia_id_in_source": 304351,
+      "accepted_name": "Nibea soldado",
+      "accepted_aphia_id": 281755,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281755",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Protonibea+diacanthus&scientificnames%5B%5D=Sciaena+diacanthus&scientificnames%5B%5D=Sciaena+miles&scientificnames%5B%5D=Sciaenoides+biauritus&scientificnames%5B%5D=Scolopsides+margaritifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-847",
+      "name_in_source": "Sciaenoides biauritus",
+      "aphia_id_in_source": 321266,
+      "accepted_name": "Otolithoides biauritus",
+      "accepted_aphia_id": 281949,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Protonibea+diacanthus&scientificnames%5B%5D=Sciaena+diacanthus&scientificnames%5B%5D=Sciaena+miles&scientificnames%5B%5D=Sciaenoides+biauritus&scientificnames%5B%5D=Scolopsides+margaritifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cantor, 1849)",
+      "accepted_authority": "(Cantor, 1849)"
+    },
+    {
+      "report": "KEY-843",
+      "name_in_source": "Scolopsides margaritifer",
+      "aphia_id_in_source": 321286,
+      "accepted_name": "Scolopsis margaritifera",
+      "accepted_aphia_id": 276787,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276787",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Protonibea+diacanthus&scientificnames%5B%5D=Sciaena+diacanthus&scientificnames%5B%5D=Sciaena+miles&scientificnames%5B%5D=Sciaenoides+biauritus&scientificnames%5B%5D=Scolopsides+margaritifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-843",
+      "name_in_source": "Scolopsides monogramma",
+      "aphia_id_in_source": 321287,
+      "accepted_name": "Scolopsis monogramma",
+      "accepted_aphia_id": 276788,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276788",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsides+monogramma&scientificnames%5B%5D=Scolopsides+taeniopterus&scientificnames%5B%5D=Scolopsis+Vosmeri&scientificnames%5B%5D=Scolopsis+bilineatus&scientificnames%5B%5D=Synagris+japonicus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-843",
+      "name_in_source": "Scolopsides taeniopterus",
+      "aphia_id_in_source": 321294,
+      "accepted_name": "Scolopsis taenioptera",
+      "accepted_aphia_id": 276789,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276789",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsides+monogramma&scientificnames%5B%5D=Scolopsides+taeniopterus&scientificnames%5B%5D=Scolopsis+Vosmeri&scientificnames%5B%5D=Scolopsis+bilineatus&scientificnames%5B%5D=Synagris+japonicus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1830",
+      "accepted_authority": "(Cuvier, 1830)"
+    },
+    {
+      "report": "KEY-843",
+      "name_in_source": "Scolopsis bilineatus",
+      "aphia_id_in_source": 401948,
+      "accepted_name": "Scolopsis bilineata",
+      "accepted_aphia_id": 209219,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/209219",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsides+monogramma&scientificnames%5B%5D=Scolopsides+taeniopterus&scientificnames%5B%5D=Scolopsis+Vosmeri&scientificnames%5B%5D=Scolopsis+bilineatus&scientificnames%5B%5D=Synagris+japonicus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "(Bloch, 1793)",
+      "accepted_authority": "(Bloch, 1793)"
+    },
+    {
+      "report": "KEY-844",
+      "name_in_source": "Synagris japonicus",
+      "aphia_id_in_source": 321725,
+      "accepted_name": "Nemipterus japonicus",
+      "accepted_aphia_id": 218515,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218515",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsides+monogramma&scientificnames%5B%5D=Scolopsides+taeniopterus&scientificnames%5B%5D=Scolopsis+Vosmeri&scientificnames%5B%5D=Scolopsis+bilineatus&scientificnames%5B%5D=Synagris+japonicus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1791)",
+      "accepted_authority": "(Bloch, 1791)"
+    },
+    {
+      "report": "KEY-849",
+      "name_in_source": "Upeneus luzonius",
+      "aphia_id_in_source": 273669,
+      "accepted_name": "Upeneus luzonius",
+      "accepted_aphia_id": 273669,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273669",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Upeneus+luzonius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Seale, 1907",
+      "accepted_authority": "Jordan & Seale, 1907"
+    },
+    {
+      "report": "KEY-843",
+      "name_in_source": "Scolopsis Vosmeri",
+      "aphia_id_in_source": 209217,
+      "accepted_name": "Scolopsis vosmeri",
+      "accepted_aphia_id": 209217,
+      "status": "authority_spelling_variant",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/209217",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scolopsis+vosmeri&scientificnames%5B%5D=Scolopsis+xenochrous&scientificnames%5B%5D=Secutor+hanedai&scientificnames%5B%5D=Secutor+indicius&scientificnames%5B%5D=Secutor+insidiator&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "source_id_basis": "Historical typography Day1878 Scolopsis Vosmeri, epithet capitalization only; existing exact accepted WoRMS lower-case Scolopsis vosmeri Aphia209217. Nominal crosswalk only, historical concept includes japonicus and kurite and remains inference_eligible false."
     }
   ],
   "unresolved_name_notes": [
@@ -77933,6 +78362,12 @@
       "name_in_source": "Osteogeniosus militaris",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-841",
+      "name_in_source": "Diagramma lineatum",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Argyrops+bleekeri&scientificnames%5B%5D=Chrysochir+aurea&scientificnames%5B%5D=Diagramma+lessonii&scientificnames%5B%5D=Diagramma+lineatum&scientificnames%5B%5D=Ellochelon+vaigiensis&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
