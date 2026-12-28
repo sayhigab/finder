@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4155 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4163 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -29780,6 +29780,126 @@
       "rank": "species",
       "name": "Parakysis longirostris",
       "parent_id": 270219
+    },
+    "267006": {
+      "rank": "family",
+      "name": "Crenuchidae",
+      "parent_id": 1902573
+    },
+    "151978": {
+      "rank": "subfamily",
+      "name": "Characidiinae",
+      "parent_id": 267006
+    },
+    "268287": {
+      "rank": "genus",
+      "name": "Ammocryptocharax",
+      "parent_id": 151978
+    },
+    "1017949": {
+      "rank": "species",
+      "name": "Ammocryptocharax lateralis",
+      "parent_id": 268287
+    },
+    "1017967": {
+      "rank": "species",
+      "name": "Ammocryptocharax vintonae",
+      "parent_id": 268287
+    },
+    "1517467": {
+      "rank": "order",
+      "name": "Galaxiiformes",
+      "parent_id": 293496
+    },
+    "154215": {
+      "rank": "family",
+      "name": "Galaxiidae",
+      "parent_id": 1517467
+    },
+    "154279": {
+      "rank": "subfamily",
+      "name": "Aplochitoninae",
+      "parent_id": 154215
+    },
+    "268354": {
+      "rank": "genus",
+      "name": "Aplochiton",
+      "parent_id": 154279
+    },
+    "279655": {
+      "rank": "species",
+      "name": "Aplochiton zebra",
+      "parent_id": 268354
+    },
+    "269830": {
+      "rank": "genus",
+      "name": "Melanocharacidium",
+      "parent_id": 151978
+    },
+    "1017968": {
+      "rank": "species",
+      "name": "Melanocharacidium blennioides",
+      "parent_id": 269830
+    },
+    "714647": {
+      "rank": "family",
+      "name": "Geotriidae",
+      "parent_id": 10201
+    },
+    "234558": {
+      "rank": "genus",
+      "name": "Geotria",
+      "parent_id": 714647
+    },
+    "234686": {
+      "rank": "species",
+      "name": "Geotria australis",
+      "parent_id": 234558
+    },
+    "154212": {
+      "rank": "order",
+      "name": "Gonorynchiformes",
+      "parent_id": 293496
+    },
+    "154433": {
+      "rank": "family",
+      "name": "Kneriidae",
+      "parent_id": 154212
+    },
+    "270217": {
+      "rank": "genus",
+      "name": "Parakneria",
+      "parent_id": 154433
+    },
+    "1016714": {
+      "rank": "species",
+      "name": "Parakneria spekii",
+      "parent_id": 270217
+    },
+    "154278": {
+      "rank": "subfamily",
+      "name": "Galaxiinae",
+      "parent_id": 154215
+    },
+    "269179": {
+      "rank": "genus",
+      "name": "Galaxias",
+      "parent_id": 154278
+    },
+    "280811": {
+      "rank": "species",
+      "name": "Galaxias maculatus",
+      "parent_id": 269179
+    },
+    "270279": {
+      "rank": "genus",
+      "name": "Parazacco",
+      "parent_id": 826620
+    },
+    "282137": {
+      "rank": "species",
+      "name": "Parazacco spilurus",
+      "parent_id": 270279
     }
   },
   "species_mappings": [
@@ -83362,6 +83482,174 @@
       "authority_unacceptreason": null,
       "name_authority": "Ng & Lim, 1995",
       "accepted_authority": "Ng & Lim, 1995"
+    },
+    {
+      "report": "KEY-1170",
+      "name_in_source": "Ammocryptocharax lateralis",
+      "aphia_id_in_source": 1017949,
+      "accepted_name": "Ammocryptocharax lateralis",
+      "accepted_aphia_id": 1017949,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Eigenmann, 1909)",
+      "accepted_authority": "(Eigenmann, 1909)"
+    },
+    {
+      "report": "KEY-1170",
+      "name_in_source": "Ammocryptocharax vintonae",
+      "aphia_id_in_source": 1017967,
+      "accepted_name": "Ammocryptocharax vintonae",
+      "accepted_aphia_id": 1017967,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017967",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Eigenmann, 1909)",
+      "accepted_authority": "(Eigenmann, 1909)"
+    },
+    {
+      "report": "KEY-1164",
+      "name_in_source": "Aplochiton zebra",
+      "aphia_id_in_source": 279655,
+      "accepted_name": "Aplochiton zebra",
+      "accepted_aphia_id": 279655,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279655",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jenyns, 1842",
+      "accepted_authority": "Jenyns, 1842"
+    },
+    {
+      "report": "KEY-1171",
+      "name_in_source": "Characidium blennioides",
+      "aphia_id_in_source": 1566781,
+      "accepted_name": "Melanocharacidium blennioides",
+      "accepted_aphia_id": 1017968,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017968",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann, 1909",
+      "accepted_authority": "(Eigenmann, 1909)"
+    },
+    {
+      "report": "KEY-1170",
+      "name_in_source": "Characidium vintoni",
+      "aphia_id_in_source": 1566780,
+      "accepted_name": "Ammocryptocharax vintonae",
+      "accepted_aphia_id": 1017967,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017967",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Characidium+vintoni&scientificnames%5B%5D=Coius+polota&scientificnames%5B%5D=Datnioides+polota&scientificnames%5B%5D=Geotria+australis&scientificnames%5B%5D=Kneria+spekii&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann, 1909",
+      "accepted_authority": "(Eigenmann, 1909)"
+    },
+    {
+      "report": "KEY-1160",
+      "name_in_source": "Coius polota",
+      "aphia_id_in_source": 317304,
+      "accepted_name": "Datnioides polota",
+      "accepted_aphia_id": 280490,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Characidium+vintoni&scientificnames%5B%5D=Coius+polota&scientificnames%5B%5D=Datnioides+polota&scientificnames%5B%5D=Geotria+australis&scientificnames%5B%5D=Kneria+spekii&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hamilton, 1822",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-1160",
+      "name_in_source": "Datnioides polota",
+      "aphia_id_in_source": 280490,
+      "accepted_name": "Datnioides polota",
+      "accepted_aphia_id": 280490,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280490",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Characidium+vintoni&scientificnames%5B%5D=Coius+polota&scientificnames%5B%5D=Datnioides+polota&scientificnames%5B%5D=Geotria+australis&scientificnames%5B%5D=Kneria+spekii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hamilton, 1822)",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-1164",
+      "name_in_source": "Geotria australis",
+      "aphia_id_in_source": 234686,
+      "accepted_name": "Geotria australis",
+      "accepted_aphia_id": 234686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/234686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Characidium+vintoni&scientificnames%5B%5D=Coius+polota&scientificnames%5B%5D=Datnioides+polota&scientificnames%5B%5D=Geotria+australis&scientificnames%5B%5D=Kneria+spekii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gray, 1851",
+      "accepted_authority": "Gray, 1851"
+    },
+    {
+      "report": "KEY-1156",
+      "name_in_source": "Kneria spekii",
+      "aphia_id_in_source": 1020765,
+      "accepted_name": "Parakneria spekii",
+      "accepted_aphia_id": 1016714,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016714",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Characidium+vintoni&scientificnames%5B%5D=Coius+polota&scientificnames%5B%5D=Datnioides+polota&scientificnames%5B%5D=Geotria+australis&scientificnames%5B%5D=Kneria+spekii&like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "KEY-1171",
+      "name_in_source": "Melanocharacidium blennioides",
+      "aphia_id_in_source": 1017968,
+      "accepted_name": "Melanocharacidium blennioides",
+      "accepted_aphia_id": 1017968,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017968",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Melanocharacidium+blennioides&scientificnames%5B%5D=Mesites+maculatus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Eigenmann, 1909)",
+      "accepted_authority": "(Eigenmann, 1909)"
+    },
+    {
+      "report": "KEY-1164",
+      "name_in_source": "Mesites maculatus",
+      "aphia_id_in_source": 319227,
+      "accepted_name": "Galaxias maculatus",
+      "accepted_aphia_id": 280811,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280811",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Melanocharacidium+blennioides&scientificnames%5B%5D=Mesites+maculatus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jenyns, 1842",
+      "accepted_authority": "(Jenyns, 1842)"
+    },
+    {
+      "report": "SUP-PARAZACCO-GUNTHER-1868",
+      "name_in_source": "Aspius spilurus",
+      "aphia_id_in_source": 307595,
+      "accepted_name": "Parazacco spilurus",
+      "accepted_aphia_id": 282137,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282137",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aspius+spilurus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "(Günther, 1868)"
     }
   ],
   "unresolved_name_notes": [
@@ -83509,6 +83797,12 @@
       "name_in_source": "Amblyceps murray-stuarti",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyceps+foratum&scientificnames%5B%5D=Amblyceps+mucronatum&scientificnames%5B%5D=Amblyceps+murray-stuarti&scientificnames%5B%5D=Amblyceps+murraystuarti&scientificnames%5B%5D=Amblyceps+platycephalus&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1170",
+      "name_in_source": "Characidium laterale",
+      "reason": "2 exact records with accepted IDs",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Ammocryptocharax+lateralis&scientificnames%5B%5D=Ammocryptocharax+vintonae&scientificnames%5B%5D=Aplochiton+zebra&scientificnames%5B%5D=Characidium+blennioides&scientificnames%5B%5D=Characidium+laterale&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
