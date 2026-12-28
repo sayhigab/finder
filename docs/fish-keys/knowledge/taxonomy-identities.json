@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4329 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4348 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -31095,6 +31095,151 @@
       "rank": "species",
       "name": "Glossogobius giuris",
       "parent_id": 203910
+    },
+    "268836": {
+      "rank": "genus",
+      "name": "Copadichromis",
+      "parent_id": 267090
+    },
+    "1013818": {
+      "rank": "species",
+      "name": "Copadichromis borleyi",
+      "parent_id": 268836
+    },
+    "1018237": {
+      "rank": "species",
+      "name": "Copadichromis chrysonotus",
+      "parent_id": 268836
+    },
+    "1013826": {
+      "rank": "species",
+      "name": "Copadichromis likomae",
+      "parent_id": 268836
+    },
+    "1015424": {
+      "rank": "species",
+      "name": "Copadichromis pleurostigma",
+      "parent_id": 268836
+    },
+    "1016752": {
+      "rank": "species",
+      "name": "Copadichromis quadrimaculatus",
+      "parent_id": 268836
+    },
+    "268899": {
+      "rank": "genus",
+      "name": "Ctenopharynx",
+      "parent_id": 267090
+    },
+    "1021066": {
+      "rank": "species",
+      "name": "Ctenopharynx intermedius",
+      "parent_id": 268899
+    },
+    "270032": {
+      "rank": "genus",
+      "name": "Nimbochromis",
+      "parent_id": 267090
+    },
+    "862547": {
+      "rank": "species",
+      "name": "Nimbochromis livingstonii",
+      "parent_id": 270032
+    },
+    "1016787": {
+      "rank": "species",
+      "name": "Nimbochromis venustus",
+      "parent_id": 270032
+    },
+    "269676": {
+      "rank": "genus",
+      "name": "Lethrinops",
+      "parent_id": 267090
+    },
+    "1016694": {
+      "rank": "species",
+      "name": "Lethrinops albus",
+      "parent_id": 269676
+    },
+    "1467885": {
+      "rank": "species",
+      "name": "Lethrinops lethrinus",
+      "parent_id": 269676
+    },
+    "204851": {
+      "rank": "genus",
+      "name": "Stenogobius",
+      "parent_id": 267095
+    },
+    "1018353": {
+      "rank": "species",
+      "name": "Stenogobius laterisquamatus",
+      "parent_id": 204851
+    },
+    "270992": {
+      "rank": "genus",
+      "name": "Stiphodon",
+      "parent_id": 267097
+    },
+    "1019316": {
+      "rank": "species",
+      "name": "Stiphodon semoni",
+      "parent_id": 270992
+    },
+    "271027": {
+      "rank": "genus",
+      "name": "Taeniolethrinops",
+      "parent_id": 267090
+    },
+    "1016295": {
+      "rank": "species",
+      "name": "Taeniolethrinops praeorbitalis",
+      "parent_id": 271027
+    },
+    "270418": {
+      "rank": "genus",
+      "name": "Placidochromis",
+      "parent_id": 267090
+    },
+    "1009384": {
+      "rank": "species",
+      "name": "Placidochromis boops",
+      "parent_id": 270418
+    },
+    "1009380": {
+      "rank": "species",
+      "name": "Placidochromis communis",
+      "parent_id": 270418
+    },
+    "1009399": {
+      "rank": "species",
+      "name": "Placidochromis nkhotakotae",
+      "parent_id": 270418
+    },
+    "270887": {
+      "rank": "genus",
+      "name": "Sicyopus",
+      "parent_id": 267097
+    },
+    "712899": {
+      "rank": "species",
+      "name": "Sicyopus zosterophorus",
+      "parent_id": 270887
+    },
+    "271129": {
+      "rank": "genus",
+      "name": "Tramitichromis",
+      "parent_id": 267090
+    },
+    "1018240": {
+      "rank": "species",
+      "name": "Tramitichromis brevis",
+      "parent_id": 271129
+    },
+    "1015420": {
+      "rank": "species",
+      "name": "Tramitichromis intermedius",
+      "parent_id": 271129
     }
   },
   "species_mappings": [
@@ -87379,6 +87524,314 @@
       "authority_unacceptreason": null,
       "name_authority": "(Hamilton, 1822)",
       "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-1308",
+      "name_in_source": "Copadichromis borleyi",
+      "aphia_id_in_source": 1013818,
+      "accepted_name": "Copadichromis borleyi",
+      "accepted_aphia_id": 1013818,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013818",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyopus+caeculus&scientificnames%5B%5D=Copadichromis+borleyi&scientificnames%5B%5D=Copadichromis+chrysonotus&scientificnames%5B%5D=Copadichromis+likomae&scientificnames%5B%5D=Copadichromis+pleurostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Iles, 1960)",
+      "accepted_authority": "(Iles, 1960)"
+    },
+    {
+      "report": "KEY-1308",
+      "name_in_source": "Copadichromis chrysonotus",
+      "aphia_id_in_source": 1018237,
+      "accepted_name": "Copadichromis chrysonotus",
+      "accepted_aphia_id": 1018237,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018237",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyopus+caeculus&scientificnames%5B%5D=Copadichromis+borleyi&scientificnames%5B%5D=Copadichromis+chrysonotus&scientificnames%5B%5D=Copadichromis+likomae&scientificnames%5B%5D=Copadichromis+pleurostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1908)",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "KEY-1308",
+      "name_in_source": "Copadichromis likomae",
+      "aphia_id_in_source": 1013826,
+      "accepted_name": "Copadichromis likomae",
+      "accepted_aphia_id": 1013826,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013826",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyopus+caeculus&scientificnames%5B%5D=Copadichromis+borleyi&scientificnames%5B%5D=Copadichromis+chrysonotus&scientificnames%5B%5D=Copadichromis+likomae&scientificnames%5B%5D=Copadichromis+pleurostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Iles, 1960)",
+      "accepted_authority": "(Iles, 1960)"
+    },
+    {
+      "report": "KEY-1308",
+      "name_in_source": "Copadichromis pleurostigma",
+      "aphia_id_in_source": 1015424,
+      "accepted_name": "Copadichromis pleurostigma",
+      "accepted_aphia_id": 1015424,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015424",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyopus+caeculus&scientificnames%5B%5D=Copadichromis+borleyi&scientificnames%5B%5D=Copadichromis+chrysonotus&scientificnames%5B%5D=Copadichromis+likomae&scientificnames%5B%5D=Copadichromis+pleurostigma&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Trewavas, 1935)",
+      "accepted_authority": "(Trewavas, 1935)"
+    },
+    {
+      "report": "KEY-1308",
+      "name_in_source": "Copadichromis quadrimaculatus",
+      "aphia_id_in_source": 1016752,
+      "accepted_name": "Copadichromis quadrimaculatus",
+      "accepted_aphia_id": 1016752,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Copadichromis+quadrimaculatus&scientificnames%5B%5D=Ctenopharynx+intermedius&scientificnames%5B%5D=Gobius+Beauforti&scientificnames%5B%5D=Haplochromis+intermedius&scientificnames%5B%5D=Haplochromis+livingstonii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Regan, 1922)",
+      "accepted_authority": "(Regan, 1922)"
+    },
+    {
+      "report": "KEY-1302",
+      "name_in_source": "Ctenopharynx intermedius",
+      "aphia_id_in_source": 1021066,
+      "accepted_name": "Ctenopharynx intermedius",
+      "accepted_aphia_id": 1021066,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021066",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Copadichromis+quadrimaculatus&scientificnames%5B%5D=Ctenopharynx+intermedius&scientificnames%5B%5D=Gobius+Beauforti&scientificnames%5B%5D=Haplochromis+intermedius&scientificnames%5B%5D=Haplochromis+livingstonii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1302",
+      "name_in_source": "Haplochromis intermedius",
+      "aphia_id_in_source": 1535590,
+      "accepted_name": "Ctenopharynx intermedius",
+      "accepted_aphia_id": 1021066,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021066",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Copadichromis+quadrimaculatus&scientificnames%5B%5D=Ctenopharynx+intermedius&scientificnames%5B%5D=Gobius+Beauforti&scientificnames%5B%5D=Haplochromis+intermedius&scientificnames%5B%5D=Haplochromis+livingstonii&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1301",
+      "name_in_source": "Haplochromis livingstonii",
+      "aphia_id_in_source": 1622339,
+      "accepted_name": "Nimbochromis livingstonii",
+      "accepted_aphia_id": 862547,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/862547",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Copadichromis+quadrimaculatus&scientificnames%5B%5D=Ctenopharynx+intermedius&scientificnames%5B%5D=Gobius+Beauforti&scientificnames%5B%5D=Haplochromis+intermedius&scientificnames%5B%5D=Haplochromis+livingstonii&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Günther, 1894)",
+      "accepted_authority": "(Günther, 1894)"
+    },
+    {
+      "report": "KEY-1301",
+      "name_in_source": "Haplochromis venustus",
+      "aphia_id_in_source": 1018244,
+      "accepted_name": "Nimbochromis venustus",
+      "accepted_aphia_id": 1016787,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016787",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochromis+venustus&scientificnames%5B%5D=Lethrinops+albus&scientificnames%5B%5D=Lethrinops+lethrinus&scientificnames%5B%5D=Nimbochromis+livingstonii&scientificnames%5B%5D=Nimbochromis+venustus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1908",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "KEY-1306",
+      "name_in_source": "Lethrinops albus",
+      "aphia_id_in_source": 1016694,
+      "accepted_name": "Lethrinops albus",
+      "accepted_aphia_id": 1016694,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016694",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochromis+venustus&scientificnames%5B%5D=Lethrinops+albus&scientificnames%5B%5D=Lethrinops+lethrinus&scientificnames%5B%5D=Nimbochromis+livingstonii&scientificnames%5B%5D=Nimbochromis+venustus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Regan, 1922",
+      "accepted_authority": "Regan, 1922"
+    },
+    {
+      "report": "KEY-1306",
+      "name_in_source": "Lethrinops lethrinus",
+      "aphia_id_in_source": 1467885,
+      "accepted_name": "Lethrinops lethrinus",
+      "accepted_aphia_id": 1467885,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467885",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochromis+venustus&scientificnames%5B%5D=Lethrinops+albus&scientificnames%5B%5D=Lethrinops+lethrinus&scientificnames%5B%5D=Nimbochromis+livingstonii&scientificnames%5B%5D=Nimbochromis+venustus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1894)",
+      "accepted_authority": "(Günther, 1894)"
+    },
+    {
+      "report": "KEY-1301",
+      "name_in_source": "Nimbochromis livingstonii",
+      "aphia_id_in_source": 862547,
+      "accepted_name": "Nimbochromis livingstonii",
+      "accepted_aphia_id": 862547,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/862547",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochromis+venustus&scientificnames%5B%5D=Lethrinops+albus&scientificnames%5B%5D=Lethrinops+lethrinus&scientificnames%5B%5D=Nimbochromis+livingstonii&scientificnames%5B%5D=Nimbochromis+venustus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1894)",
+      "accepted_authority": "(Günther, 1894)"
+    },
+    {
+      "report": "KEY-1301",
+      "name_in_source": "Nimbochromis venustus",
+      "aphia_id_in_source": 1016787,
+      "accepted_name": "Nimbochromis venustus",
+      "accepted_aphia_id": 1016787,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016787",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Haplochromis+venustus&scientificnames%5B%5D=Lethrinops+albus&scientificnames%5B%5D=Lethrinops+lethrinus&scientificnames%5B%5D=Nimbochromis+livingstonii&scientificnames%5B%5D=Nimbochromis+venustus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1908)",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "KEY-1295",
+      "name_in_source": "Oxyurichthys laterisquamatus",
+      "aphia_id_in_source": 1531734,
+      "accepted_name": "Stenogobius laterisquamatus",
+      "accepted_aphia_id": 1018353,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018353",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oxyurichthys+laterisquamatus&scientificnames%5B%5D=Stiphodon+semoni&scientificnames%5B%5D=Taeniolethrinops+praeorbitalis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1907",
+      "accepted_authority": "(Weber, 1907)"
+    },
+    {
+      "report": "KEY-1296",
+      "name_in_source": "Stiphodon semoni",
+      "aphia_id_in_source": 1019316,
+      "accepted_name": "Stiphodon semoni",
+      "accepted_aphia_id": 1019316,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019316",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oxyurichthys+laterisquamatus&scientificnames%5B%5D=Stiphodon+semoni&scientificnames%5B%5D=Taeniolethrinops+praeorbitalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Weber, 1895",
+      "accepted_authority": "Weber, 1895"
+    },
+    {
+      "report": "KEY-1305",
+      "name_in_source": "Taeniolethrinops praeorbitalis",
+      "aphia_id_in_source": 1016295,
+      "accepted_name": "Taeniolethrinops praeorbitalis",
+      "accepted_aphia_id": 1016295,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Oxyurichthys+laterisquamatus&scientificnames%5B%5D=Stiphodon+semoni&scientificnames%5B%5D=Taeniolethrinops+praeorbitalis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Regan, 1922)",
+      "accepted_authority": "(Regan, 1922)"
+    },
+    {
+      "report": "SUP-PLACIDOCHROMIS-TURNER-V2",
+      "name_in_source": "Placidochromis boops",
+      "aphia_id_in_source": 1009384,
+      "accepted_name": "Placidochromis boops",
+      "accepted_aphia_id": 1009384,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009384",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placidochromis+boops&scientificnames%5B%5D=Placidochromis+communis&scientificnames%5B%5D=Placidochromis+nkhotakotae&scientificnames%5B%5D=Sicydium+zosterophorum&scientificnames%5B%5D=Tramitichromis+brevis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hanssens, 2004",
+      "accepted_authority": "Hanssens, 2004"
+    },
+    {
+      "report": "SUP-PLACIDOCHROMIS-TURNER-V2",
+      "name_in_source": "Placidochromis communis",
+      "aphia_id_in_source": 1009380,
+      "accepted_name": "Placidochromis communis",
+      "accepted_aphia_id": 1009380,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009380",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placidochromis+boops&scientificnames%5B%5D=Placidochromis+communis&scientificnames%5B%5D=Placidochromis+nkhotakotae&scientificnames%5B%5D=Sicydium+zosterophorum&scientificnames%5B%5D=Tramitichromis+brevis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hanssens, 2004",
+      "accepted_authority": "Hanssens, 2004"
+    },
+    {
+      "report": "SUP-PLACIDOCHROMIS-TURNER-V2",
+      "name_in_source": "Placidochromis nkhotakotae",
+      "aphia_id_in_source": 1009399,
+      "accepted_name": "Placidochromis nkhotakotae",
+      "accepted_aphia_id": 1009399,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009399",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placidochromis+boops&scientificnames%5B%5D=Placidochromis+communis&scientificnames%5B%5D=Placidochromis+nkhotakotae&scientificnames%5B%5D=Sicydium+zosterophorum&scientificnames%5B%5D=Tramitichromis+brevis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hanssens, 2004",
+      "accepted_authority": "Hanssens, 2004"
+    },
+    {
+      "report": "SUP-SICYOPUS-GUNTHER-1861",
+      "name_in_source": "Sicydium zosterophorum",
+      "aphia_id_in_source": 315629,
+      "accepted_name": "Sicyopus zosterophorus",
+      "accepted_aphia_id": 712899,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712899",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placidochromis+boops&scientificnames%5B%5D=Placidochromis+communis&scientificnames%5B%5D=Placidochromis+nkhotakotae&scientificnames%5B%5D=Sicydium+zosterophorum&scientificnames%5B%5D=Tramitichromis+brevis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1856",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "SUP-TRAMITICHROMIS-TURNER-V2",
+      "name_in_source": "Tramitichromis brevis",
+      "aphia_id_in_source": 1018240,
+      "accepted_name": "Tramitichromis brevis",
+      "accepted_aphia_id": 1018240,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018240",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placidochromis+boops&scientificnames%5B%5D=Placidochromis+communis&scientificnames%5B%5D=Placidochromis+nkhotakotae&scientificnames%5B%5D=Sicydium+zosterophorum&scientificnames%5B%5D=Tramitichromis+brevis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1908)",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "SUP-TRAMITICHROMIS-TURNER-V2",
+      "name_in_source": "Tramitichromis intermedius",
+      "aphia_id_in_source": 1015420,
+      "accepted_name": "Tramitichromis intermedius",
+      "accepted_aphia_id": 1015420,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015420",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tramitichromis+intermedius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Trewavas, 1935)",
+      "accepted_authority": "(Trewavas, 1935)"
     }
   ],
   "unresolved_name_notes": [
@@ -87592,6 +88045,18 @@
       "name_in_source": "Lutianus max weberi",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Apogon+amboinensis&scientificnames%5B%5D=Glossamia+aprion&scientificnames%5B%5D=Lutianus+max+weberi&scientificnames%5B%5D=Therapon+jamoerensis&scientificnames%5B%5D=Therapon+lacustris&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1297",
+      "name_in_source": "Amblyopus caeculus",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblyopus+caeculus&scientificnames%5B%5D=Copadichromis+borleyi&scientificnames%5B%5D=Copadichromis+chrysonotus&scientificnames%5B%5D=Copadichromis+likomae&scientificnames%5B%5D=Copadichromis+pleurostigma&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1295",
+      "name_in_source": "Gobius Beauforti",
+      "reason": "0 exact records with accepted IDs",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Copadichromis+quadrimaculatus&scientificnames%5B%5D=Ctenopharynx+intermedius&scientificnames%5B%5D=Gobius+Beauforti&scientificnames%5B%5D=Haplochromis+intermedius&scientificnames%5B%5D=Haplochromis+livingstonii&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
