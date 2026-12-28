@@ -1,0 +1,3 @@
+# SUP-BAIKAL-BERG-1907 — confronto de leitura
+
+28/12/2026. Primeira leitura congelada como candidata em KEY1069 SHA f752eea0588ec39bfbdb2530f8f863738c12f79a7484552bfc6ae9e91e2f51ea; segunda leitura independente inicial acessou capítulo de Berg1907, complemento específico pp57–58 relido diretamente após freeze; confirmou 27 observações de first, inclusive P14–16 e ontogenia pré-opercular. Dados da tabela OCR incompleta não usados; 27 fatos preservados em arquivo histórico com inference_eligible:false. Sem duplicatas no corpus atual. Não se trata de leitura integral ou reparo de Sideleva2003; KEY1069 permanece bloqueada e fora dos totais. Nenhuma evidência elegível para modelo.
