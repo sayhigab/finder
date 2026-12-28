@@ -3881,6 +3881,61 @@
       "rank": "genus",
       "name": "Pachyurus",
       "parent_id": 125558
+    },
+    "1006831": {
+      "rank": "genus",
+      "name": "Paracanthocobitis",
+      "parent_id": 826577
+    },
+    "268188": {
+      "rank": "genus",
+      "name": "Acanthocobitis",
+      "parent_id": 826577
+    },
+    "1885400": {
+      "rank": "genus",
+      "name": "Pogonoschistura",
+      "parent_id": 826577
+    },
+    "268175": {
+      "rank": "genus",
+      "name": "Aborichthys",
+      "parent_id": 826577
+    },
+    "271265": {
+      "rank": "genus",
+      "name": "Yunnanilus",
+      "parent_id": 826577
+    },
+    "154189": {
+      "rank": "genus",
+      "name": "Nemacheilus",
+      "parent_id": 826577
+    },
+    "1517509": {
+      "rank": "order",
+      "name": "Anabantiformes",
+      "parent_id": 293496
+    },
+    "1849088": {
+      "rank": "suborder",
+      "name": "Nandoidei",
+      "parent_id": 1517509
+    },
+    "267017": {
+      "rank": "family",
+      "name": "Badidae",
+      "parent_id": 1849088
+    },
+    "268475": {
+      "rank": "genus",
+      "name": "Badis",
+      "parent_id": 267017
+    },
+    "268952": {
+      "rank": "genus",
+      "name": "Dario",
+      "parent_id": 267017
     }
   },
   "rank_mappings": [
@@ -5574,6 +5629,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Aborichthys",
+      "reports": [
+        "KEY-1114"
+      ],
+      "source_aphia_id": 268175,
+      "source_authority": "Chaudhuri, 1913",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268175,
+      "accepted_name": "Aborichthys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aborichthys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268175",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Abudefduf",
       "reports": [
         "KEY-1075"
@@ -5586,6 +5657,23 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chimaeridae&scientificnames%5B%5D=Notosudidae&scientificnames%5B%5D=Rhinochimaeridae&scientificnames%5B%5D=Abudefduf&scientificnames%5B%5D=Acanthurus&scientificnames%5B%5D=Aesopia&scientificnames%5B%5D=Alepocephalus&scientificnames%5B%5D=Aluterus&scientificnames%5B%5D=Amanses&scientificnames%5B%5D=Amblyrhynchotes&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126044",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Acanthocobitis",
+      "reports": [
+        "KEY-1114",
+        "KEY-1115"
+      ],
+      "source_aphia_id": 268188,
+      "source_authority": "Peters, 1861",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268188,
+      "accepted_name": "Acanthocobitis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Acanthocobitis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268188",
       "inference_eligible": false
     },
     {
@@ -6164,6 +6252,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Acentrogobius&scientificnames%5B%5D=Afurcagobius&scientificnames%5B%5D=Allomicrodesmus&scientificnames%5B%5D=Amblygobius&scientificnames%5B%5D=Anampses&scientificnames%5B%5D=Apocryptodon&scientificnames%5B%5D=Asterropteryx&scientificnames%5B%5D=Aulopareia&scientificnames%5B%5D=Bathygobius&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268456",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Badis",
+      "reports": [
+        "KEY-1123"
+      ],
+      "source_aphia_id": 268475,
+      "source_authority": "Bleeker, 1853",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268475,
+      "accepted_name": "Badis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Badis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268475",
       "inference_eligible": false
     },
     {
@@ -7431,6 +7535,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Anabarilius&scientificnames%5B%5D=Aspidoparia&scientificnames%5B%5D=Ateleopus&scientificnames%5B%5D=Barilius&scientificnames%5B%5D=Candidia&scientificnames%5B%5D=Danio&scientificnames%5B%5D=Hemiculterella&scientificnames%5B%5D=Ijimaia&scientificnames%5B%5D=Leuciscus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268949",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Dario",
+      "reports": [
+        "KEY-1123"
+      ],
+      "source_aphia_id": 268952,
+      "source_authority": "Kullander & Britz, 2002",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268952,
+      "accepted_name": "Dario",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dario?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268952",
       "inference_eligible": false
     },
     {
@@ -9680,6 +9800,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Nemacheilus",
+      "reports": [
+        "KEY-1114"
+      ],
+      "source_aphia_id": 154189,
+      "source_authority": "Bleeker, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 154189,
+      "accepted_name": "Nemacheilus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nemacheilus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154189",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nematops",
       "reports": [
         "KEY-396"
@@ -10273,6 +10409,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Paracanthocobitis",
+      "reports": [
+        "KEY-1115"
+      ],
+      "source_aphia_id": 1006831,
+      "source_authority": "Grant, 2007",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 1006831,
+      "accepted_name": "Paracanthocobitis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paracanthocobitis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1006831",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Paracanthurus",
       "reports": [
         "KEY-367"
@@ -10829,6 +10981,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platytroctes&scientificnames%5B%5D=Poecilia&scientificnames%5B%5D=Poecilopsetta&scientificnames%5B%5D=Pollichthys&scientificnames%5B%5D=Polymetme&scientificnames%5B%5D=Pomacanthus&scientificnames%5B%5D=Prionotus&scientificnames%5B%5D=Prionurus&scientificnames%5B%5D=Pristipomoides&scientificnames%5B%5D=Psettina&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158905",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Pogonoschistura",
+      "reports": [
+        "KEY-1118"
+      ],
+      "source_aphia_id": 1885400,
+      "source_authority": "Bohlen, Dvořák & Šlechtová, 2026",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 1885400,
+      "accepted_name": "Pogonoschistura",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pogonoschistura?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1885400",
       "inference_eligible": false
     },
     {
@@ -12549,6 +12717,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Xenophthalmichthys&scientificnames%5B%5D=Yarrella&scientificnames%5B%5D=Zalieutes&scientificnames%5B%5D=Zebrasoma&scientificnames%5B%5D=Zebrias&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158834",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Yunnanilus",
+      "reports": [
+        "KEY-1114"
+      ],
+      "source_aphia_id": 271265,
+      "source_authority": "Nichols, 1925",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 271265,
+      "accepted_name": "Yunnanilus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Yunnanilus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271265",
       "inference_eligible": false
     },
     {
