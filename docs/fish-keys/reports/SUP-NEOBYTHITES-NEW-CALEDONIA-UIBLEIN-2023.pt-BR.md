@@ -1,0 +1,3 @@
+# SUP-NEOBYTHITES-NEW-CALEDONIA-UIBLEIN-2023 — suplemento independente de KEY-1370
+Plazi Uiblein & Nielsen 2023 CC0, ambas leituras. N. longiventralis D90–94 A73–76 V32–34%SL ultrapassa ânus; dois ocelos anterior a26–27%SL e central46–50%SL, nenhum se estende ao corpo; sem barras. N. unimaculatus D90–99 A73–81 V12–20%SL não chega ao ânus; um ocelo43–50%SL, raramente se estende ao corpo; conceito geográfico amplo requer revisão. n por caráter ausente, não atribuir holótipo aos intervalos. FoA pallidus e bimaculatus primeira somente não incluídos, conflito blotches/bands em pallidus preservado; restantes lacunas.
+50 registros conferidos; não repara chave e não conta como chave integral. Nenhuma inferência automática.
