@@ -1,0 +1,3 @@
+# KEY1304 — revisão
+C61C-first/second congelados, cotejo posterior. Oito fatos em dois conceitos históricos/descritivos Turner v2 CC BY4; todos inference false, sem uso de contagens ou descrições restritas citadas na revisão. Brevis observação geral e dois exemplares sequenciados, intermedius sem voucher; não promover. Informal trilineatus plain não é trilineatus. 8a termina apenas com nome de variável sem condição; 8b possui condição; não reconstruir. Quarentena. Trilineatus, lituris, variabilis sem caracterização própria suficiente; OTUs não equiparar.
+8 fatos aprovados, nenhum dado copiado da chave.
