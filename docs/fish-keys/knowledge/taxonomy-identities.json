@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4543 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4562 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -32775,6 +32775,161 @@
       "rank": "species",
       "name": "Pelmatolapia mariae",
       "parent_id": 1044173
+    },
+    "270886": {
+      "rank": "genus",
+      "name": "Sicydium",
+      "parent_id": 267097
+    },
+    "1019857": {
+      "rank": "species",
+      "name": "Sicydium brevifile",
+      "parent_id": 270886
+    },
+    "151375": {
+      "rank": "family",
+      "name": "Anabantidae",
+      "parent_id": 151750
+    },
+    "269858": {
+      "rank": "genus",
+      "name": "Microctenopoma",
+      "parent_id": 151375
+    },
+    "1019804": {
+      "rank": "species",
+      "name": "Microctenopoma congicum",
+      "parent_id": 269858
+    },
+    "268900": {
+      "rank": "genus",
+      "name": "Ctenopoma",
+      "parent_id": 151375
+    },
+    "1015018": {
+      "rank": "species",
+      "name": "Ctenopoma kingsleyae",
+      "parent_id": 268900
+    },
+    "1019020": {
+      "rank": "species",
+      "name": "Ctenopoma ocellatum",
+      "parent_id": 268900
+    },
+    "1016213": {
+      "rank": "species",
+      "name": "Ctenopoma petherici",
+      "parent_id": 268900
+    },
+    "204736": {
+      "rank": "genus",
+      "name": "Bathygobius",
+      "parent_id": 267094
+    },
+    "277623": {
+      "rank": "species",
+      "name": "Bathygobius casamancus",
+      "parent_id": 204736
+    },
+    "219352": {
+      "rank": "species",
+      "name": "Butis koilomatodon",
+      "parent_id": 206554
+    },
+    "279942": {
+      "rank": "species",
+      "name": "Bostrychus africanus",
+      "parent_id": 268564
+    },
+    "269573": {
+      "rank": "genus",
+      "name": "Kribia",
+      "parent_id": 1517507
+    },
+    "1018365": {
+      "rank": "species",
+      "name": "Kribia kribensis",
+      "parent_id": 269573
+    },
+    "1525787": {
+      "rank": "species",
+      "name": "Kribia leonensis",
+      "parent_id": 269573
+    },
+    "1016659": {
+      "rank": "species",
+      "name": "Kribia nana",
+      "parent_id": 269573
+    },
+    "126042": {
+      "rank": "genus",
+      "name": "Galeoides",
+      "parent_id": 125551
+    },
+    "126997": {
+      "rank": "species",
+      "name": "Galeoides decadactylus",
+      "parent_id": 126042
+    },
+    "280890": {
+      "rank": "species",
+      "name": "Gobioides sagitta",
+      "parent_id": 269244
+    },
+    "125993": {
+      "rank": "genus",
+      "name": "Mauligobius",
+      "parent_id": 267094
+    },
+    "273445": {
+      "rank": "species",
+      "name": "Mauligobius nigri",
+      "parent_id": 125993
+    },
+    "826833": {
+      "rank": "genus",
+      "name": "Neochelon",
+      "parent_id": 125546
+    },
+    "1042873": {
+      "rank": "species",
+      "name": "Neochelon falcipinnis",
+      "parent_id": 826833
+    },
+    "826834": {
+      "rank": "genus",
+      "name": "Parachelon",
+      "parent_id": 125546
+    },
+    "1042881": {
+      "rank": "species",
+      "name": "Parachelon grandisquamis",
+      "parent_id": 826834
+    },
+    "270331": {
+      "rank": "genus",
+      "name": "Pentanemus",
+      "parent_id": 125551
+    },
+    "282202": {
+      "rank": "species",
+      "name": "Pentanemus quinquarius",
+      "parent_id": 270331
+    },
+    "270804": {
+      "rank": "genus",
+      "name": "Sarotherodon",
+      "parent_id": 267090
+    },
+    "1048705": {
+      "rank": "species",
+      "name": "Sarotherodon caudomarginatus",
+      "parent_id": 270804
+    },
+    "293731": {
+      "rank": "species",
+      "name": "Sarotherodon galilaeus",
+      "parent_id": 270804
     }
   },
   "species_mappings": [
@@ -92433,6 +92588,286 @@
       "authority_unacceptreason": null,
       "name_authority": "Boulenger, 1899",
       "accepted_authority": "(Boulenger, 1899)"
+    },
+    {
+      "report": "SUP-SICYDIUM-HISTORICAL-1884-1916",
+      "name_in_source": "Sicydium brevifile",
+      "aphia_id_in_source": 1019857,
+      "accepted_name": "Sicydium brevifile",
+      "accepted_aphia_id": 1019857,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019857",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sicydium+brevifile&scientificnames%5B%5D=Sicydium+brevifilis&scientificnames%5B%5D=Sphyraena+guachancho+sensu+Boulenger+%28includes+S.+afra%29&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilvie-Grant, 1884",
+      "accepted_authority": "Ogilvie-Grant, 1884"
+    },
+    {
+      "report": "KEY-1508",
+      "name_in_source": "Anabas congicus",
+      "aphia_id_in_source": 1533276,
+      "accepted_name": "Microctenopoma congicum",
+      "accepted_aphia_id": 1019804,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019804",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anabas+congicus&scientificnames%5B%5D=Anabas+kingsleyae&scientificnames%5B%5D=Anabas+ocellatus&scientificnames%5B%5D=Anabas+petherici&scientificnames%5B%5D=Bathygobius+casamancus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1887)",
+      "accepted_authority": "(Boulenger, 1887)"
+    },
+    {
+      "report": "KEY-1507",
+      "name_in_source": "Anabas kingsleyae",
+      "aphia_id_in_source": 1622387,
+      "accepted_name": "Ctenopoma kingsleyae",
+      "accepted_aphia_id": 1015018,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015018",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anabas+congicus&scientificnames%5B%5D=Anabas+kingsleyae&scientificnames%5B%5D=Anabas+ocellatus&scientificnames%5B%5D=Anabas+petherici&scientificnames%5B%5D=Bathygobius+casamancus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Günther, 1896)",
+      "accepted_authority": "Günther, 1896"
+    },
+    {
+      "report": "KEY-1507",
+      "name_in_source": "Anabas ocellatus",
+      "aphia_id_in_source": 1622881,
+      "accepted_name": "Ctenopoma ocellatum",
+      "accepted_aphia_id": 1019020,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019020",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anabas+congicus&scientificnames%5B%5D=Anabas+kingsleyae&scientificnames%5B%5D=Anabas+ocellatus&scientificnames%5B%5D=Anabas+petherici&scientificnames%5B%5D=Bathygobius+casamancus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Pellegrin, 1899)",
+      "accepted_authority": "Pellegrin, 1899"
+    },
+    {
+      "report": "KEY-1507",
+      "name_in_source": "Anabas petherici",
+      "aphia_id_in_source": 1535619,
+      "accepted_name": "Ctenopoma petherici",
+      "accepted_aphia_id": 1016213,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016213",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anabas+congicus&scientificnames%5B%5D=Anabas+kingsleyae&scientificnames%5B%5D=Anabas+ocellatus&scientificnames%5B%5D=Anabas+petherici&scientificnames%5B%5D=Bathygobius+casamancus&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "Günther, 1864"
+    },
+    {
+      "report": "KEY-1503",
+      "name_in_source": "Bathygobius casamancus",
+      "aphia_id_in_source": 277623,
+      "accepted_name": "Bathygobius casamancus",
+      "accepted_aphia_id": 277623,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277623",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anabas+congicus&scientificnames%5B%5D=Anabas+kingsleyae&scientificnames%5B%5D=Anabas+ocellatus&scientificnames%5B%5D=Anabas+petherici&scientificnames%5B%5D=Bathygobius+casamancus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rochebrune, 1880)",
+      "accepted_authority": "(Rochebrune, 1880)"
+    },
+    {
+      "report": "KEY-1504",
+      "name_in_source": "Butis koilomatodon",
+      "aphia_id_in_source": 219352,
+      "accepted_name": "Butis koilomatodon",
+      "accepted_aphia_id": 219352,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219352",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Butis+koilomatodon&scientificnames%5B%5D=Eleotris+africana&scientificnames%5B%5D=Eleotris+kribensis&scientificnames%5B%5D=Eleotris+leonensis&scientificnames%5B%5D=Eleotris+nana&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1849)",
+      "accepted_authority": "(Bleeker, 1849)"
+    },
+    {
+      "report": "KEY-1504",
+      "name_in_source": "Eleotris africana",
+      "aphia_id_in_source": 311039,
+      "accepted_name": "Bostrychus africanus",
+      "accepted_aphia_id": 279942,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279942",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Butis+koilomatodon&scientificnames%5B%5D=Eleotris+africana&scientificnames%5B%5D=Eleotris+kribensis&scientificnames%5B%5D=Eleotris+leonensis&scientificnames%5B%5D=Eleotris+nana&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1879",
+      "accepted_authority": "(Steindachner, 1879)"
+    },
+    {
+      "report": "KEY-1505",
+      "name_in_source": "Eleotris kribensis",
+      "aphia_id_in_source": 1531720,
+      "accepted_name": "Kribia kribensis",
+      "accepted_aphia_id": 1018365,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Butis+koilomatodon&scientificnames%5B%5D=Eleotris+africana&scientificnames%5B%5D=Eleotris+kribensis&scientificnames%5B%5D=Eleotris+leonensis&scientificnames%5B%5D=Eleotris+nana&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1907",
+      "accepted_authority": "(Boulenger, 1907)"
+    },
+    {
+      "report": "KEY-1505",
+      "name_in_source": "Eleotris leonensis",
+      "aphia_id_in_source": 1531228,
+      "accepted_name": "Kribia leonensis",
+      "accepted_aphia_id": 1525787,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525787",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Butis+koilomatodon&scientificnames%5B%5D=Eleotris+africana&scientificnames%5B%5D=Eleotris+kribensis&scientificnames%5B%5D=Eleotris+leonensis&scientificnames%5B%5D=Eleotris+nana&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1916",
+      "accepted_authority": "(Boulenger, 1916)"
+    },
+    {
+      "report": "KEY-1505",
+      "name_in_source": "Eleotris nana",
+      "aphia_id_in_source": 1625315,
+      "accepted_name": "Kribia nana",
+      "accepted_aphia_id": 1016659,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016659",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Butis+koilomatodon&scientificnames%5B%5D=Eleotris+africana&scientificnames%5B%5D=Eleotris+kribensis&scientificnames%5B%5D=Eleotris+leonensis&scientificnames%5B%5D=Eleotris+nana&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": "of the specific epithet",
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "(Boulenger, 1901)"
+    },
+    {
+      "report": "KEY-1499",
+      "name_in_source": "Galeoides decadactylus",
+      "aphia_id_in_source": 126997,
+      "accepted_name": "Galeoides decadactylus",
+      "accepted_aphia_id": 126997,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126997",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeoides+decadactylus&scientificnames%5B%5D=Gobioides+ansorgii&scientificnames%5B%5D=Kribia+kribensis&scientificnames%5B%5D=Mauligobius+nigri&scientificnames%5B%5D=Mugil+falcipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1795)",
+      "accepted_authority": "(Bloch, 1795)"
+    },
+    {
+      "report": "KEY-1501",
+      "name_in_source": "Gobioides ansorgii",
+      "aphia_id_in_source": 314484,
+      "accepted_name": "Gobioides sagitta",
+      "accepted_aphia_id": 280890,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280890",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeoides+decadactylus&scientificnames%5B%5D=Gobioides+ansorgii&scientificnames%5B%5D=Kribia+kribensis&scientificnames%5B%5D=Mauligobius+nigri&scientificnames%5B%5D=Mugil+falcipinnis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1909",
+      "accepted_authority": "(Günther, 1862)"
+    },
+    {
+      "report": "KEY-1505",
+      "name_in_source": "Kribia kribensis",
+      "aphia_id_in_source": 1018365,
+      "accepted_name": "Kribia kribensis",
+      "accepted_aphia_id": 1018365,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeoides+decadactylus&scientificnames%5B%5D=Gobioides+ansorgii&scientificnames%5B%5D=Kribia+kribensis&scientificnames%5B%5D=Mauligobius+nigri&scientificnames%5B%5D=Mugil+falcipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1907)",
+      "accepted_authority": "(Boulenger, 1907)"
+    },
+    {
+      "report": "KEY-1500",
+      "name_in_source": "Mauligobius nigri",
+      "aphia_id_in_source": 273445,
+      "accepted_name": "Mauligobius nigri",
+      "accepted_aphia_id": 273445,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273445",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeoides+decadactylus&scientificnames%5B%5D=Gobioides+ansorgii&scientificnames%5B%5D=Kribia+kribensis&scientificnames%5B%5D=Mauligobius+nigri&scientificnames%5B%5D=Mugil+falcipinnis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1861)",
+      "accepted_authority": "(Günther, 1861)"
+    },
+    {
+      "report": "KEY-1497",
+      "name_in_source": "Mugil falcipinnis",
+      "aphia_id_in_source": 303873,
+      "accepted_name": "Neochelon falcipinnis",
+      "accepted_aphia_id": 1042873,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042873",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Galeoides+decadactylus&scientificnames%5B%5D=Gobioides+ansorgii&scientificnames%5B%5D=Kribia+kribensis&scientificnames%5B%5D=Mauligobius+nigri&scientificnames%5B%5D=Mugil+falcipinnis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1836",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "KEY-1497",
+      "name_in_source": "Mugil grandisquamis",
+      "aphia_id_in_source": 303880,
+      "accepted_name": "Parachelon grandisquamis",
+      "accepted_aphia_id": 1042881,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1042881",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mugil+grandisquamis&scientificnames%5B%5D=Pentanemus+quinquarius&scientificnames%5B%5D=Tilapia+caudomarginata&scientificnames%5B%5D=Tilapia+galilaea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1836",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "KEY-1499",
+      "name_in_source": "Pentanemus quinquarius",
+      "aphia_id_in_source": 282202,
+      "accepted_name": "Pentanemus quinquarius",
+      "accepted_aphia_id": 282202,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282202",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mugil+grandisquamis&scientificnames%5B%5D=Pentanemus+quinquarius&scientificnames%5B%5D=Tilapia+caudomarginata&scientificnames%5B%5D=Tilapia+galilaea&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1494",
+      "name_in_source": "Tilapia caudomarginata",
+      "aphia_id_in_source": 1531222,
+      "accepted_name": "Sarotherodon caudomarginatus",
+      "accepted_aphia_id": 1048705,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1048705",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mugil+grandisquamis&scientificnames%5B%5D=Pentanemus+quinquarius&scientificnames%5B%5D=Tilapia+caudomarginata&scientificnames%5B%5D=Tilapia+galilaea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1916",
+      "accepted_authority": "(Boulenger, 1916)"
+    },
+    {
+      "report": "KEY-1494",
+      "name_in_source": "Tilapia galilaea",
+      "aphia_id_in_source": 315792,
+      "accepted_name": "Sarotherodon galilaeus",
+      "accepted_aphia_id": 293731,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293731",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mugil+grandisquamis&scientificnames%5B%5D=Pentanemus+quinquarius&scientificnames%5B%5D=Tilapia+caudomarginata&scientificnames%5B%5D=Tilapia+galilaea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
     }
   ],
   "unresolved_name_notes": [
@@ -92676,6 +93111,18 @@
       "name_in_source": "Tilapia guineensis",
       "reason": "2 exact records with accepted IDs",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tilapia+brevimanus&scientificnames%5B%5D=Tilapia+guineensis&scientificnames%5B%5D=Tilapia+mariae&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-SICYDIUM-HISTORICAL-1884-1916",
+      "name_in_source": "Sicydium brevifilis",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sicydium+brevifile&scientificnames%5B%5D=Sicydium+brevifilis&scientificnames%5B%5D=Sphyraena+guachancho+sensu+Boulenger+%28includes+S.+afra%29&like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-SPHYRAENA-BOULENGER1916",
+      "name_in_source": "Sphyraena guachancho sensu Boulenger (includes S. afra)",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sicydium+brevifile&scientificnames%5B%5D=Sicydium+brevifilis&scientificnames%5B%5D=Sphyraena+guachancho+sensu+Boulenger+%28includes+S.+afra%29&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",

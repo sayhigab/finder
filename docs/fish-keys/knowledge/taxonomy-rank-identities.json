@@ -5016,6 +5016,11 @@
       "rank": "genus",
       "name": "Gobiocichla",
       "parent_id": 267090
+    },
+    "269573": {
+      "rank": "genus",
+      "name": "Kribia",
+      "parent_id": 1517507
     }
   },
   "rank_mappings": [
@@ -8415,6 +8420,7 @@
       "source_rank": "genus",
       "name_in_source": "Bostrychus",
       "reports": [
+        "KEY-1504",
         "KEY-353"
       ],
       "source_aphia_id": 268564,
@@ -8607,6 +8613,7 @@
       "source_rank": "genus",
       "name_in_source": "Butis",
       "reports": [
+        "KEY-1504",
         "KEY-353"
       ],
       "source_aphia_id": 206554,
@@ -11621,6 +11628,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269544",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Kribia",
+      "reports": [
+        "KEY-1504"
+      ],
+      "source_aphia_id": 269573,
+      "source_authority": "Herre, 1946",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269573,
+      "accepted_name": "Kribia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kribia?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269573",
       "inference_eligible": false
     },
     {
@@ -17199,6 +17222,24 @@
       ],
       "reason": "accepted lineage rank/name mismatch",
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Brosmophycinae?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Mugil",
+      "reports": [
+        "KEY-1495"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "subgenus",
+      "name_in_source": "Liza",
+      "reports": [
+        "KEY-1495"
+      ],
+      "reason": "0 nominal exact rank matches",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liza?like=false&marine_only=false"
     }
   ]
 }
