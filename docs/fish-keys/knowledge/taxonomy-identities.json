@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4139 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4155 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -29680,6 +29680,106 @@
       "rank": "species",
       "name": "Amblyceps variegatum",
       "parent_id": 268277
+    },
+    "154291": {
+      "rank": "genus",
+      "name": "Barbus",
+      "parent_id": 826614
+    },
+    "154292": {
+      "rank": "species",
+      "name": "Barbus barbus",
+      "parent_id": 154291
+    },
+    "1022195": {
+      "rank": "species",
+      "name": "Barbus plebejus",
+      "parent_id": 154291
+    },
+    "1021675": {
+      "rank": "species",
+      "name": "Barbus tyberinus",
+      "parent_id": 154291
+    },
+    "151970": {
+      "rank": "family",
+      "name": "Curimatidae",
+      "parent_id": 1902573
+    },
+    "268909": {
+      "rank": "genus",
+      "name": "Curimata",
+      "parent_id": 151970
+    },
+    "1421164": {
+      "rank": "species",
+      "name": "Curimata aspera",
+      "parent_id": 268909
+    },
+    "1012037": {
+      "rank": "species",
+      "name": "Curimata cerasina",
+      "parent_id": 268909
+    },
+    "1014695": {
+      "rank": "species",
+      "name": "Curimata cisandina",
+      "parent_id": 268909
+    },
+    "874267": {
+      "rank": "species",
+      "name": "Curimata cyprinoides",
+      "parent_id": 268909
+    },
+    "1012038": {
+      "rank": "species",
+      "name": "Curimata incompta",
+      "parent_id": 268909
+    },
+    "1011531": {
+      "rank": "species",
+      "name": "Curimata inornata",
+      "parent_id": 268909
+    },
+    "1463314": {
+      "rank": "species",
+      "name": "Curimata knerii",
+      "parent_id": 268909
+    },
+    "1467693": {
+      "rank": "species",
+      "name": "Curimata macrops",
+      "parent_id": 268909
+    },
+    "1423166": {
+      "rank": "species",
+      "name": "Curimata mivartii",
+      "parent_id": 268909
+    },
+    "1467690": {
+      "rank": "species",
+      "name": "Curimata ocellata",
+      "parent_id": 268909
+    },
+    "1383958": {
+      "rank": "species",
+      "name": "Curimata roseni",
+      "parent_id": 268909
+    },
+    "1014688": {
+      "rank": "species",
+      "name": "Curimata vittata",
+      "parent_id": 268909
+    },
+    "270219": {
+      "rank": "genus",
+      "name": "Parakysis",
+      "parent_id": 1902559
+    },
+    "1010848": {
+      "rank": "species",
+      "name": "Parakysis longirostris",
+      "parent_id": 270219
     }
   },
   "species_mappings": [
@@ -83038,6 +83138,230 @@
       "authority_unacceptreason": null,
       "name_authority": "Ng & Kottelat, 2000",
       "accepted_authority": "Ng & Kottelat, 2000"
+    },
+    {
+      "report": "KEY-1153",
+      "name_in_source": "Barbus barbus",
+      "aphia_id_in_source": 154292,
+      "accepted_name": "Barbus barbus",
+      "accepted_aphia_id": 154292,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154292",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+barbus&scientificnames%5B%5D=Barbus+plebejus&scientificnames%5B%5D=Barbus+tyberinus&scientificnames%5B%5D=Curimata+aspera&scientificnames%5B%5D=Curimata+cerasina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1153",
+      "name_in_source": "Barbus plebejus",
+      "aphia_id_in_source": 1022195,
+      "accepted_name": "Barbus plebejus",
+      "accepted_aphia_id": 1022195,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022195",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+barbus&scientificnames%5B%5D=Barbus+plebejus&scientificnames%5B%5D=Barbus+tyberinus&scientificnames%5B%5D=Curimata+aspera&scientificnames%5B%5D=Curimata+cerasina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bonaparte, 1839",
+      "accepted_authority": "Bonaparte, 1839"
+    },
+    {
+      "report": "KEY-1153",
+      "name_in_source": "Barbus tyberinus",
+      "aphia_id_in_source": 1021675,
+      "accepted_name": "Barbus tyberinus",
+      "accepted_aphia_id": 1021675,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+barbus&scientificnames%5B%5D=Barbus+plebejus&scientificnames%5B%5D=Barbus+tyberinus&scientificnames%5B%5D=Curimata+aspera&scientificnames%5B%5D=Curimata+cerasina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bonaparte, 1839",
+      "accepted_authority": "Bonaparte, 1839"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata aspera",
+      "aphia_id_in_source": 1421164,
+      "accepted_name": "Curimata aspera",
+      "accepted_aphia_id": 1421164,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1421164",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+barbus&scientificnames%5B%5D=Barbus+plebejus&scientificnames%5B%5D=Barbus+tyberinus&scientificnames%5B%5D=Curimata+aspera&scientificnames%5B%5D=Curimata+cerasina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "Günther, 1868"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata cerasina",
+      "aphia_id_in_source": 1012037,
+      "accepted_name": "Curimata cerasina",
+      "accepted_aphia_id": 1012037,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012037",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Barbus+barbus&scientificnames%5B%5D=Barbus+plebejus&scientificnames%5B%5D=Barbus+tyberinus&scientificnames%5B%5D=Curimata+aspera&scientificnames%5B%5D=Curimata+cerasina&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vari, 1984",
+      "accepted_authority": "Vari, 1984"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata cisandina",
+      "aphia_id_in_source": 1014695,
+      "accepted_name": "Curimata cisandina",
+      "accepted_aphia_id": 1014695,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+cisandina&scientificnames%5B%5D=Curimata+cyprinoides&scientificnames%5B%5D=Curimata+incompta&scientificnames%5B%5D=Curimata+inornata&scientificnames%5B%5D=Curimata+knerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Allen, 1942)",
+      "accepted_authority": "(Allen, 1942)"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata cyprinoides",
+      "aphia_id_in_source": 874267,
+      "accepted_name": "Curimata cyprinoides",
+      "accepted_aphia_id": 874267,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/874267",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+cisandina&scientificnames%5B%5D=Curimata+cyprinoides&scientificnames%5B%5D=Curimata+incompta&scientificnames%5B%5D=Curimata+inornata&scientificnames%5B%5D=Curimata+knerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1766)",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata incompta",
+      "aphia_id_in_source": 1012038,
+      "accepted_name": "Curimata incompta",
+      "accepted_aphia_id": 1012038,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012038",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+cisandina&scientificnames%5B%5D=Curimata+cyprinoides&scientificnames%5B%5D=Curimata+incompta&scientificnames%5B%5D=Curimata+inornata&scientificnames%5B%5D=Curimata+knerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vari, 1984",
+      "accepted_authority": "Vari, 1984"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata inornata",
+      "aphia_id_in_source": 1011531,
+      "accepted_name": "Curimata inornata",
+      "accepted_aphia_id": 1011531,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1011531",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+cisandina&scientificnames%5B%5D=Curimata+cyprinoides&scientificnames%5B%5D=Curimata+incompta&scientificnames%5B%5D=Curimata+inornata&scientificnames%5B%5D=Curimata+knerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vari, 1989",
+      "accepted_authority": "Vari, 1989"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata knerii",
+      "aphia_id_in_source": 1463314,
+      "accepted_name": "Curimata knerii",
+      "accepted_aphia_id": 1463314,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1463314",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+cisandina&scientificnames%5B%5D=Curimata+cyprinoides&scientificnames%5B%5D=Curimata+incompta&scientificnames%5B%5D=Curimata+inornata&scientificnames%5B%5D=Curimata+knerii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1876",
+      "accepted_authority": "Steindachner, 1876"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata macrops",
+      "aphia_id_in_source": 1467693,
+      "accepted_name": "Curimata macrops",
+      "accepted_aphia_id": 1467693,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467693",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+macrops&scientificnames%5B%5D=Curimata+mivartii&scientificnames%5B%5D=Curimata+ocellata&scientificnames%5B%5D=Curimata+roseni&scientificnames%5B%5D=Curimata+vittata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann & Eigenmann, 1889",
+      "accepted_authority": "Eigenmann & Eigenmann, 1889"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata mivartii",
+      "aphia_id_in_source": 1423166,
+      "accepted_name": "Curimata mivartii",
+      "accepted_aphia_id": 1423166,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1423166",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+macrops&scientificnames%5B%5D=Curimata+mivartii&scientificnames%5B%5D=Curimata+ocellata&scientificnames%5B%5D=Curimata+roseni&scientificnames%5B%5D=Curimata+vittata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1878",
+      "accepted_authority": "Steindachner, 1878"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata ocellata",
+      "aphia_id_in_source": 1467690,
+      "accepted_name": "Curimata ocellata",
+      "accepted_aphia_id": 1467690,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467690",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+macrops&scientificnames%5B%5D=Curimata+mivartii&scientificnames%5B%5D=Curimata+ocellata&scientificnames%5B%5D=Curimata+roseni&scientificnames%5B%5D=Curimata+vittata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Eigenmann & Eigenmann, 1889",
+      "accepted_authority": "Eigenmann & Eigenmann, 1889"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata roseni",
+      "aphia_id_in_source": 1383958,
+      "accepted_name": "Curimata roseni",
+      "accepted_aphia_id": 1383958,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383958",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+macrops&scientificnames%5B%5D=Curimata+mivartii&scientificnames%5B%5D=Curimata+ocellata&scientificnames%5B%5D=Curimata+roseni&scientificnames%5B%5D=Curimata+vittata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vari, 1989",
+      "accepted_authority": "Vari, 1989"
+    },
+    {
+      "report": "KEY-1152",
+      "name_in_source": "Curimata vittata",
+      "aphia_id_in_source": 1014688,
+      "accepted_name": "Curimata vittata",
+      "accepted_aphia_id": 1014688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Curimata+macrops&scientificnames%5B%5D=Curimata+mivartii&scientificnames%5B%5D=Curimata+ocellata&scientificnames%5B%5D=Curimata+roseni&scientificnames%5B%5D=Curimata+vittata&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kner, 1858)",
+      "accepted_authority": "(Kner, 1858)"
+    },
+    {
+      "report": "KEY-1155",
+      "name_in_source": "Parakysis longirostris",
+      "aphia_id_in_source": 1010848,
+      "accepted_name": "Parakysis longirostris",
+      "accepted_aphia_id": 1010848,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1010848",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Parakysis+longirostris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng & Lim, 1995",
+      "accepted_authority": "Ng & Lim, 1995"
     }
   ],
   "unresolved_name_notes": [
