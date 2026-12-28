@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4201 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4210 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -30205,6 +30205,61 @@
       "rank": "species",
       "name": "Synodontis nigromaculatus",
       "parent_id": 271023
+    },
+    "300735": {
+      "rank": "species",
+      "name": "Gadus chalcogrammus",
+      "parent_id": 125732
+    },
+    "125739": {
+      "rank": "genus",
+      "name": "Trisopterus",
+      "parent_id": 125469
+    },
+    "126444": {
+      "rank": "species",
+      "name": "Trisopterus esmarkii",
+      "parent_id": 125739
+    },
+    "126445": {
+      "rank": "species",
+      "name": "Trisopterus luscus",
+      "parent_id": 125739
+    },
+    "126446": {
+      "rank": "species",
+      "name": "Trisopterus minutus",
+      "parent_id": 125739
+    },
+    "126440": {
+      "rank": "species",
+      "name": "Pollachius pollachius",
+      "parent_id": 125736
+    },
+    "125744": {
+      "rank": "genus",
+      "name": "Molva",
+      "parent_id": 125470
+    },
+    "126459": {
+      "rank": "species",
+      "name": "Molva dypterygia",
+      "parent_id": 125744
+    },
+    "126461": {
+      "rank": "species",
+      "name": "Molva molva",
+      "parent_id": 125744
+    },
+    "126501": {
+      "rank": "species",
+      "name": "Phycis blennoides",
+      "parent_id": 125773
+    },
+    "126502": {
+      "rank": "species",
+      "name": "Phycis phycis",
+      "parent_id": 125773
     }
   },
   "species_mappings": [
@@ -84487,6 +84542,258 @@
       "authority_unacceptreason": null,
       "name_authority": "Boulenger, 1905",
       "accepted_authority": "Boulenger, 1905"
+    },
+    {
+      "report": "KEY-1202",
+      "name_in_source": "Gadus chalcogrammus",
+      "aphia_id_in_source": 300735,
+      "accepted_name": "Gadus chalcogrammus",
+      "accepted_aphia_id": 300735,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/300735",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+chalcogrammus&scientificnames%5B%5D=Gadus+esmarkii&scientificnames%5B%5D=Gadus+luscus&scientificnames%5B%5D=Gadus+minutus&scientificnames%5B%5D=Gadus+pollachius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pallas, 1814",
+      "accepted_authority": "Pallas, 1814"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Gadus esmarkii",
+      "aphia_id_in_source": 300742,
+      "accepted_name": "Trisopterus esmarkii",
+      "accepted_aphia_id": 126444,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126444",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+chalcogrammus&scientificnames%5B%5D=Gadus+esmarkii&scientificnames%5B%5D=Gadus+luscus&scientificnames%5B%5D=Gadus+minutus&scientificnames%5B%5D=Gadus+pollachius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Nilsson, 1855",
+      "accepted_authority": "(Nilsson, 1855)"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Gadus luscus",
+      "aphia_id_in_source": 154762,
+      "accepted_name": "Trisopterus luscus",
+      "accepted_aphia_id": 126445,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126445",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+chalcogrammus&scientificnames%5B%5D=Gadus+esmarkii&scientificnames%5B%5D=Gadus+luscus&scientificnames%5B%5D=Gadus+minutus&scientificnames%5B%5D=Gadus+pollachius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "basionym",
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Gadus minutus",
+      "aphia_id_in_source": 154819,
+      "accepted_name": "Trisopterus minutus",
+      "accepted_aphia_id": 126446,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+chalcogrammus&scientificnames%5B%5D=Gadus+esmarkii&scientificnames%5B%5D=Gadus+luscus&scientificnames%5B%5D=Gadus+minutus&scientificnames%5B%5D=Gadus+pollachius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1201",
+      "name_in_source": "Gadus pollachius",
+      "aphia_id_in_source": 154154,
+      "accepted_name": "Pollachius pollachius",
+      "accepted_aphia_id": 126440,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+chalcogrammus&scientificnames%5B%5D=Gadus+esmarkii&scientificnames%5B%5D=Gadus+luscus&scientificnames%5B%5D=Gadus+minutus&scientificnames%5B%5D=Gadus+pollachius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1201",
+      "name_in_source": "Gadus virens",
+      "aphia_id_in_source": 300792,
+      "accepted_name": "Pollachius virens",
+      "accepted_aphia_id": 126441,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126441",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+virens&scientificnames%5B%5D=Molva+abyssorum&scientificnames%5B%5D=Molva+dypterygia&scientificnames%5B%5D=Molva+molva&scientificnames%5B%5D=Molva+vulgaris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1199",
+      "name_in_source": "Molva abyssorum",
+      "aphia_id_in_source": 300823,
+      "accepted_name": "Molva dypterygia",
+      "accepted_aphia_id": 126459,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126459",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+virens&scientificnames%5B%5D=Molva+abyssorum&scientificnames%5B%5D=Molva+dypterygia&scientificnames%5B%5D=Molva+molva&scientificnames%5B%5D=Molva+vulgaris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Nilsson, 1832)",
+      "accepted_authority": "(Pennant, 1784)"
+    },
+    {
+      "report": "KEY-1199",
+      "name_in_source": "Molva dypterygia",
+      "aphia_id_in_source": 126459,
+      "accepted_name": "Molva dypterygia",
+      "accepted_aphia_id": 126459,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126459",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+virens&scientificnames%5B%5D=Molva+abyssorum&scientificnames%5B%5D=Molva+dypterygia&scientificnames%5B%5D=Molva+molva&scientificnames%5B%5D=Molva+vulgaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pennant, 1784)",
+      "accepted_authority": "(Pennant, 1784)"
+    },
+    {
+      "report": "KEY-1199",
+      "name_in_source": "Molva molva",
+      "aphia_id_in_source": 126461,
+      "accepted_name": "Molva molva",
+      "accepted_aphia_id": 126461,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126461",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+virens&scientificnames%5B%5D=Molva+abyssorum&scientificnames%5B%5D=Molva+dypterygia&scientificnames%5B%5D=Molva+molva&scientificnames%5B%5D=Molva+vulgaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1199",
+      "name_in_source": "Molva vulgaris",
+      "aphia_id_in_source": 300828,
+      "accepted_name": "Molva molva",
+      "accepted_aphia_id": 126461,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126461",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gadus+virens&scientificnames%5B%5D=Molva+abyssorum&scientificnames%5B%5D=Molva+dypterygia&scientificnames%5B%5D=Molva+molva&scientificnames%5B%5D=Molva+vulgaris&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Fleming, 1828",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1200",
+      "name_in_source": "Phycis blennioides",
+      "aphia_id_in_source": 1578035,
+      "accepted_name": "Phycis blennoides",
+      "accepted_aphia_id": 126501,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126501",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Phycis+blennioides&scientificnames%5B%5D=Phycis+blennoides&scientificnames%5B%5D=Phycis+mediterraneus&scientificnames%5B%5D=Phycis+phycis&scientificnames%5B%5D=Pollachius+pollachius&like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "(Brünnich, 1768)",
+      "accepted_authority": "(Brünnich, 1768)"
+    },
+    {
+      "report": "KEY-1200",
+      "name_in_source": "Phycis blennoides",
+      "aphia_id_in_source": 126501,
+      "accepted_name": "Phycis blennoides",
+      "accepted_aphia_id": 126501,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126501",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Phycis+blennioides&scientificnames%5B%5D=Phycis+blennoides&scientificnames%5B%5D=Phycis+mediterraneus&scientificnames%5B%5D=Phycis+phycis&scientificnames%5B%5D=Pollachius+pollachius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Brünnich, 1768)",
+      "accepted_authority": "(Brünnich, 1768)"
+    },
+    {
+      "report": "KEY-1200",
+      "name_in_source": "Phycis mediterraneus",
+      "aphia_id_in_source": 301108,
+      "accepted_name": "Phycis phycis",
+      "accepted_aphia_id": 126502,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126502",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Phycis+blennioides&scientificnames%5B%5D=Phycis+blennoides&scientificnames%5B%5D=Phycis+mediterraneus&scientificnames%5B%5D=Phycis+phycis&scientificnames%5B%5D=Pollachius+pollachius&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Delaroche, 1809",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "KEY-1200",
+      "name_in_source": "Phycis phycis",
+      "aphia_id_in_source": 126502,
+      "accepted_name": "Phycis phycis",
+      "accepted_aphia_id": 126502,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126502",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Phycis+blennioides&scientificnames%5B%5D=Phycis+blennoides&scientificnames%5B%5D=Phycis+mediterraneus&scientificnames%5B%5D=Phycis+phycis&scientificnames%5B%5D=Pollachius+pollachius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1766)",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "KEY-1201",
+      "name_in_source": "Pollachius pollachius",
+      "aphia_id_in_source": 126440,
+      "accepted_name": "Pollachius pollachius",
+      "accepted_aphia_id": 126440,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Phycis+blennioides&scientificnames%5B%5D=Phycis+blennoides&scientificnames%5B%5D=Phycis+mediterraneus&scientificnames%5B%5D=Phycis+phycis&scientificnames%5B%5D=Pollachius+pollachius&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Trisopterus esmarkii",
+      "aphia_id_in_source": 126444,
+      "accepted_name": "Trisopterus esmarkii",
+      "accepted_aphia_id": 126444,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126444",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trisopterus+esmarkii&scientificnames%5B%5D=Trisopterus+luscus&scientificnames%5B%5D=Trisopterus+minutus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Nilsson, 1855)",
+      "accepted_authority": "(Nilsson, 1855)"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Trisopterus luscus",
+      "aphia_id_in_source": 126445,
+      "accepted_name": "Trisopterus luscus",
+      "accepted_aphia_id": 126445,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126445",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trisopterus+esmarkii&scientificnames%5B%5D=Trisopterus+luscus&scientificnames%5B%5D=Trisopterus+minutus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1203",
+      "name_in_source": "Trisopterus minutus",
+      "aphia_id_in_source": 126446,
+      "accepted_name": "Trisopterus minutus",
+      "accepted_aphia_id": 126446,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Trisopterus+esmarkii&scientificnames%5B%5D=Trisopterus+luscus&scientificnames%5B%5D=Trisopterus+minutus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
     }
   ],
   "unresolved_name_notes": [
