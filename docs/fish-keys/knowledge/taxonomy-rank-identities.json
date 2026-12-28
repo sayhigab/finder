@@ -3661,6 +3661,31 @@
       "rank": "family",
       "name": "Leiognathidae",
       "parent_id": 1916138
+    },
+    "196072": {
+      "rank": "family",
+      "name": "Drepaneidae",
+      "parent_id": 1916088
+    },
+    "205027": {
+      "rank": "genus",
+      "name": "Drepane",
+      "parent_id": 196072
+    },
+    "203909": {
+      "rank": "genus",
+      "name": "Platax",
+      "parent_id": 151426
+    },
+    "269085": {
+      "rank": "genus",
+      "name": "Ephippus",
+      "parent_id": 151426
+    },
+    "204915": {
+      "rank": "genus",
+      "name": "Parupeneus",
+      "parent_id": 125547
     }
   },
   "rank_mappings": [
@@ -7069,6 +7094,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Drepane",
+      "reports": [
+        "KEY-851"
+      ],
+      "source_aphia_id": 205027,
+      "source_authority": "Cuvier, 1831",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205027,
+      "accepted_name": "Drepane",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Drepane?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205027",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Echiostoma",
       "reports": [
         "KEY-932"
@@ -7210,6 +7251,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Entomacrodus&scientificnames%5B%5D=Exallias&scientificnames%5B%5D=Glyptoparus&scientificnames%5B%5D=Haptogenys&scientificnames%5B%5D=Helcogramma&scientificnames%5B%5D=Heteroclinus&scientificnames%5B%5D=Istiblennius&scientificnames%5B%5D=Laiphognathus&scientificnames%5B%5D=Lepidoblennius&scientificnames%5B%5D=Litobranchus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204365",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Ephippus",
+      "reports": [
+        "KEY-851"
+      ],
+      "source_aphia_id": 269085,
+      "source_authority": "Cuvier, 1816",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269085,
+      "accepted_name": "Ephippus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ephippus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269085",
       "inference_eligible": false
     },
     {
@@ -9857,6 +9914,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Parupeneus",
+      "reports": [
+        "KEY-848"
+      ],
+      "source_aphia_id": 204915,
+      "source_authority": "Bleeker, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204915,
+      "accepted_name": "Parupeneus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parupeneus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204915",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Periophthalmodon",
       "reports": [
         "KEY-358"
@@ -9981,6 +10054,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Placocheilus&scientificnames%5B%5D=Pseudocrossocheilus&scientificnames%5B%5D=Ptychidio&scientificnames%5B%5D=Rectoris&scientificnames%5B%5D=Semilabeo&scientificnames%5B%5D=Sinilabeo&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Dysomminae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270419",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Platax",
+      "reports": [
+        "KEY-851"
+      ],
+      "source_aphia_id": 203909,
+      "source_authority": "Cuvier, 1816",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 203909,
+      "accepted_name": "Platax",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Platax?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/203909",
       "inference_eligible": false
     },
     {
@@ -10743,7 +10832,8 @@
       "source_rank": "genus",
       "name_in_source": "Scolopsis",
       "reports": [
-        "KEY-739"
+        "KEY-739",
+        "KEY-842"
       ],
       "source_aphia_id": 203906,
       "source_authority": "Cuvier, 1814",
@@ -11481,7 +11571,8 @@
       "source_rank": "genus",
       "name_in_source": "Upeneus",
       "reports": [
-        "KEY-759"
+        "KEY-759",
+        "KEY-848"
       ],
       "source_aphia_id": 126036,
       "source_authority": "Cuvier, 1829",
