@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4614 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4641 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -33360,6 +33360,231 @@
       "rank": "species",
       "name": "Hemichromis fasciatus",
       "parent_id": 269338
+    },
+    "267003": {
+      "rank": "family",
+      "name": "Alestidae",
+      "parent_id": 1902573
+    },
+    "268254": {
+      "rank": "genus",
+      "name": "Alestes",
+      "parent_id": 267003
+    },
+    "826492": {
+      "rank": "species",
+      "name": "Alestes dentex",
+      "parent_id": 268254
+    },
+    "296210": {
+      "rank": "genus",
+      "name": "Bryconalestes",
+      "parent_id": 267003
+    },
+    "322546": {
+      "rank": "species",
+      "name": "Bryconalestes longipinnis",
+      "parent_id": 296210
+    },
+    "1020783": {
+      "rank": "species",
+      "name": "Alestes macrophthalmus",
+      "parent_id": 268254
+    },
+    "268605": {
+      "rank": "genus",
+      "name": "Brycinus",
+      "parent_id": 267003
+    },
+    "581695": {
+      "rank": "species",
+      "name": "Brycinus nurse",
+      "parent_id": 268605
+    },
+    "154434": {
+      "rank": "family",
+      "name": "Mormyridae",
+      "parent_id": 152241
+    },
+    "269794": {
+      "rank": "genus",
+      "name": "Marcusenius",
+      "parent_id": 154434
+    },
+    "1013935": {
+      "rank": "species",
+      "name": "Marcusenius senegalensis",
+      "parent_id": 269794
+    },
+    "269439": {
+      "rank": "genus",
+      "name": "Hydrocynus",
+      "parent_id": 267003
+    },
+    "581705": {
+      "rank": "species",
+      "name": "Hydrocynus brevis",
+      "parent_id": 269439
+    },
+    "268594": {
+      "rank": "genus",
+      "name": "Brienomyrus",
+      "parent_id": 154434
+    },
+    "1018939": {
+      "rank": "species",
+      "name": "Brienomyrus longianalis",
+      "parent_id": 268594
+    },
+    "269914": {
+      "rank": "genus",
+      "name": "Mormyrops",
+      "parent_id": 154434
+    },
+    "1013446": {
+      "rank": "species",
+      "name": "Mormyrops breviceps",
+      "parent_id": 269914
+    },
+    "1015605": {
+      "rank": "species",
+      "name": "Mormyrops engystoma",
+      "parent_id": 269914
+    },
+    "269915": {
+      "rank": "genus",
+      "name": "Mormyrus",
+      "parent_id": 154434
+    },
+    "1383078": {
+      "rank": "species",
+      "name": "Mormyrus hasselquistii",
+      "parent_id": 269915
+    },
+    "1020859": {
+      "rank": "species",
+      "name": "Mormyrus macrophthalmus",
+      "parent_id": 269915
+    },
+    "1018696": {
+      "rank": "species",
+      "name": "Mormyrus rume",
+      "parent_id": 269915
+    },
+    "1383127": {
+      "rank": "species",
+      "name": "Mormyrus tapirus",
+      "parent_id": 269915
+    },
+    "1847510": {
+      "rank": "subfamily",
+      "name": "Xenomystinae",
+      "parent_id": 154643
+    },
+    "270181": {
+      "rank": "genus",
+      "name": "Papyrocranus",
+      "parent_id": 1847510
+    },
+    "581711": {
+      "rank": "species",
+      "name": "Papyrocranus afer",
+      "parent_id": 270181
+    },
+    "270716": {
+      "rank": "genus",
+      "name": "Rhabdalestes",
+      "parent_id": 267003
+    },
+    "1013815": {
+      "rank": "species",
+      "name": "Rhabdalestes septentrionalis",
+      "parent_id": 270716
+    },
+    "271245": {
+      "rank": "genus",
+      "name": "Xenomystus",
+      "parent_id": 1847510
+    },
+    "1020010": {
+      "rank": "species",
+      "name": "Xenomystus nigri",
+      "parent_id": 271245
+    },
+    "269404": {
+      "rank": "genus",
+      "name": "Hippopotamyrus",
+      "parent_id": 154434
+    },
+    "1021062": {
+      "rank": "species",
+      "name": "Hippopotamyrus pictus",
+      "parent_id": 269404
+    },
+    "270472": {
+      "rank": "genus",
+      "name": "Pollimyrus",
+      "parent_id": 154434
+    },
+    "1020920": {
+      "rank": "species",
+      "name": "Pollimyrus adspersus",
+      "parent_id": 270472
+    },
+    "1018404": {
+      "rank": "species",
+      "name": "Hippopotamyrus castor",
+      "parent_id": 269404
+    },
+    "1026778": {
+      "rank": "species",
+      "name": "Pollimyrus isidori",
+      "parent_id": 270472
+    },
+    "269852": {
+      "rank": "genus",
+      "name": "Micralestes",
+      "parent_id": 267003
+    },
+    "1018359": {
+      "rank": "species",
+      "name": "Micralestes humilis",
+      "parent_id": 269852
+    },
+    "581710": {
+      "rank": "species",
+      "name": "Mormyrops anguilloides",
+      "parent_id": 269914
+    },
+    "270353": {
+      "rank": "genus",
+      "name": "Petrocephalus",
+      "parent_id": 154434
+    },
+    "1018690": {
+      "rank": "species",
+      "name": "Petrocephalus ansorgii",
+      "parent_id": 270353
+    },
+    "1022935": {
+      "rank": "species",
+      "name": "Petrocephalus bane",
+      "parent_id": 270353
+    },
+    "1015674": {
+      "rank": "species",
+      "name": "Petrocephalus bovei",
+      "parent_id": 270353
+    },
+    "1019805": {
+      "rank": "species",
+      "name": "Petrocephalus sauvagii",
+      "parent_id": 270353
+    },
+    "1020057": {
+      "rank": "species",
+      "name": "Petrocephalus simus",
+      "parent_id": 270353
     }
   },
   "species_mappings": [
@@ -94096,6 +94321,398 @@
       "authority_unacceptreason": null,
       "name_authority": "Peters, 1857",
       "accepted_authority": "Peters, 1857"
+    },
+    {
+      "report": "KEY-1558",
+      "name_in_source": "Alestes dentex",
+      "aphia_id_in_source": 826492,
+      "accepted_name": "Alestes dentex",
+      "accepted_aphia_id": 826492,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/826492",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alestes+dentex&scientificnames%5B%5D=Alestes+longipinnis&scientificnames%5B%5D=Alestes+macrophthalmus&scientificnames%5B%5D=Alestes+nurse&scientificnames%5B%5D=Gnathonemus+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-1559",
+      "name_in_source": "Alestes longipinnis",
+      "aphia_id_in_source": 313614,
+      "accepted_name": "Bryconalestes longipinnis",
+      "accepted_aphia_id": 322546,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/322546",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alestes+dentex&scientificnames%5B%5D=Alestes+longipinnis&scientificnames%5B%5D=Alestes+macrophthalmus&scientificnames%5B%5D=Alestes+nurse&scientificnames%5B%5D=Gnathonemus+senegalensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1864)",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1558",
+      "name_in_source": "Alestes macrophthalmus",
+      "aphia_id_in_source": 1020783,
+      "accepted_name": "Alestes macrophthalmus",
+      "accepted_aphia_id": 1020783,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020783",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alestes+dentex&scientificnames%5B%5D=Alestes+longipinnis&scientificnames%5B%5D=Alestes+macrophthalmus&scientificnames%5B%5D=Alestes+nurse&scientificnames%5B%5D=Gnathonemus+senegalensis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-1559",
+      "name_in_source": "Alestes nurse",
+      "aphia_id_in_source": 1471728,
+      "accepted_name": "Brycinus nurse",
+      "accepted_aphia_id": 581695,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581695",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alestes+dentex&scientificnames%5B%5D=Alestes+longipinnis&scientificnames%5B%5D=Alestes+macrophthalmus&scientificnames%5B%5D=Alestes+nurse&scientificnames%5B%5D=Gnathonemus+senegalensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1832)",
+      "accepted_authority": "(Rüppell, 1832)"
+    },
+    {
+      "report": "KEY-1548",
+      "name_in_source": "Gnathonemus senegalensis",
+      "aphia_id_in_source": 1535065,
+      "accepted_name": "Marcusenius senegalensis",
+      "accepted_aphia_id": 1013935,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013935",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Alestes+dentex&scientificnames%5B%5D=Alestes+longipinnis&scientificnames%5B%5D=Alestes+macrophthalmus&scientificnames%5B%5D=Alestes+nurse&scientificnames%5B%5D=Gnathonemus+senegalensis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1870)",
+      "accepted_authority": "(Steindachner, 1870)"
+    },
+    {
+      "report": "KEY-1557",
+      "name_in_source": "Hydrocyon brevis",
+      "aphia_id_in_source": 1420778,
+      "accepted_name": "Hydrocynus brevis",
+      "accepted_aphia_id": 581705,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581705",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1864",
+      "accepted_authority": "(Günther, 1864)"
+    },
+    {
+      "report": "KEY-1551",
+      "name_in_source": "Marcusenius longianalis",
+      "aphia_id_in_source": 1566520,
+      "accepted_name": "Brienomyrus longianalis",
+      "accepted_aphia_id": 1018939,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018939",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "(Boulenger, 1901)"
+    },
+    {
+      "report": "KEY-1549",
+      "name_in_source": "Mormyrops breviceps",
+      "aphia_id_in_source": 1013446,
+      "accepted_name": "Mormyrops breviceps",
+      "accepted_aphia_id": 1013446,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1894",
+      "accepted_authority": "Steindachner, 1894"
+    },
+    {
+      "report": "KEY-1549",
+      "name_in_source": "Mormyrops engystoma",
+      "aphia_id_in_source": 1015605,
+      "accepted_name": "Mormyrops engystoma",
+      "accepted_aphia_id": 1015605,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015605",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+engystoma&scientificnames%5B%5D=Mormyrus+hasselquistii&scientificnames%5B%5D=Mormyrus+macrophthalmus&scientificnames%5B%5D=Mormyrus+rume&scientificnames%5B%5D=Mormyrus+tapirus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1898",
+      "accepted_authority": "Boulenger, 1898"
+    },
+    {
+      "report": "KEY-1547",
+      "name_in_source": "Mormyrus hasselquistii",
+      "aphia_id_in_source": 1383078,
+      "accepted_name": "Mormyrus hasselquistii",
+      "accepted_aphia_id": 1383078,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383078",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+engystoma&scientificnames%5B%5D=Mormyrus+hasselquistii&scientificnames%5B%5D=Mormyrus+macrophthalmus&scientificnames%5B%5D=Mormyrus+rume&scientificnames%5B%5D=Mormyrus+tapirus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1847",
+      "accepted_authority": "Valenciennes, 1847"
+    },
+    {
+      "report": "KEY-1547",
+      "name_in_source": "Mormyrus macrophthalmus",
+      "aphia_id_in_source": 1020859,
+      "accepted_name": "Mormyrus macrophthalmus",
+      "accepted_aphia_id": 1020859,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020859",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+engystoma&scientificnames%5B%5D=Mormyrus+hasselquistii&scientificnames%5B%5D=Mormyrus+macrophthalmus&scientificnames%5B%5D=Mormyrus+rume&scientificnames%5B%5D=Mormyrus+tapirus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1866",
+      "accepted_authority": "Günther, 1866"
+    },
+    {
+      "report": "KEY-1547",
+      "name_in_source": "Mormyrus rume",
+      "aphia_id_in_source": 1018696,
+      "accepted_name": "Mormyrus rume",
+      "accepted_aphia_id": 1018696,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018696",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+engystoma&scientificnames%5B%5D=Mormyrus+hasselquistii&scientificnames%5B%5D=Mormyrus+macrophthalmus&scientificnames%5B%5D=Mormyrus+rume&scientificnames%5B%5D=Mormyrus+tapirus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1847",
+      "accepted_authority": "Valenciennes, 1847"
+    },
+    {
+      "report": "KEY-1547",
+      "name_in_source": "Mormyrus tapirus",
+      "aphia_id_in_source": 1383127,
+      "accepted_name": "Mormyrus tapirus",
+      "accepted_aphia_id": 1383127,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383127",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+engystoma&scientificnames%5B%5D=Mormyrus+hasselquistii&scientificnames%5B%5D=Mormyrus+macrophthalmus&scientificnames%5B%5D=Mormyrus+rume&scientificnames%5B%5D=Mormyrus+tapirus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pappenheim, 1905",
+      "accepted_authority": "Pappenheim, 1905"
+    },
+    {
+      "report": "KEY-1545",
+      "name_in_source": "Notopterus afer",
+      "aphia_id_in_source": 1020771,
+      "accepted_name": "Papyrocranus afer",
+      "accepted_aphia_id": 581711,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581711",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Notopterus+afer&scientificnames%5B%5D=Petersius+septentrionalis&scientificnames%5B%5D=Xenomystus+nigri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "KEY-1561",
+      "name_in_source": "Petersius septentrionalis",
+      "aphia_id_in_source": 1017806,
+      "accepted_name": "Rhabdalestes septentrionalis",
+      "accepted_aphia_id": 1013815,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013815",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Notopterus+afer&scientificnames%5B%5D=Petersius+septentrionalis&scientificnames%5B%5D=Xenomystus+nigri&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1545",
+      "name_in_source": "Xenomystus nigri",
+      "aphia_id_in_source": 1020010,
+      "accepted_name": "Xenomystus nigri",
+      "accepted_aphia_id": 1020010,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020010",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Notopterus+afer&scientificnames%5B%5D=Petersius+septentrionalis&scientificnames%5B%5D=Xenomystus+nigri&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1868)",
+      "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "SUP-C77B-1554",
+      "name_in_source": "Gnathonemus pictus",
+      "aphia_id_in_source": 1535606,
+      "accepted_name": "Hippopotamyrus pictus",
+      "accepted_aphia_id": 1021062,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021062",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnathonemus+pictus&scientificnames%5B%5D=Marcusenius+adspersus&scientificnames%5B%5D=Marcusenius+castor&scientificnames%5B%5D=Marcusenius+isidori&scientificnames%5B%5D=Micralestes+humilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Marcusen, 1864)",
+      "accepted_authority": "(Marcusen, 1864)"
+    },
+    {
+      "report": "SUP-C77B-1555",
+      "name_in_source": "Marcusenius adspersus",
+      "aphia_id_in_source": 1535387,
+      "accepted_name": "Pollimyrus adspersus",
+      "accepted_aphia_id": 1020920,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020920",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnathonemus+pictus&scientificnames%5B%5D=Marcusenius+adspersus&scientificnames%5B%5D=Marcusenius+castor&scientificnames%5B%5D=Marcusenius+isidori&scientificnames%5B%5D=Micralestes+humilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1866)",
+      "accepted_authority": "(Günther, 1866)"
+    },
+    {
+      "report": "SUP-C77B-1554",
+      "name_in_source": "Marcusenius castor",
+      "aphia_id_in_source": 1622488,
+      "accepted_name": "Hippopotamyrus castor",
+      "accepted_aphia_id": 1018404,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018404",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnathonemus+pictus&scientificnames%5B%5D=Marcusenius+adspersus&scientificnames%5B%5D=Marcusenius+castor&scientificnames%5B%5D=Marcusenius+isidori&scientificnames%5B%5D=Micralestes+humilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Pappenheim, 1906)",
+      "accepted_authority": "Pappenheim, 1906"
+    },
+    {
+      "report": "SUP-C77B-1555",
+      "name_in_source": "Marcusenius isidori",
+      "aphia_id_in_source": 1625331,
+      "accepted_name": "Pollimyrus isidori",
+      "accepted_aphia_id": 1026778,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026778",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnathonemus+pictus&scientificnames%5B%5D=Marcusenius+adspersus&scientificnames%5B%5D=Marcusenius+castor&scientificnames%5B%5D=Marcusenius+isidori&scientificnames%5B%5D=Micralestes+humilis&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": null,
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "SUP-C77C-1560",
+      "name_in_source": "Micralestes humilis",
+      "aphia_id_in_source": 1018359,
+      "accepted_name": "Micralestes humilis",
+      "accepted_aphia_id": 1018359,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018359",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Gnathonemus+pictus&scientificnames%5B%5D=Marcusenius+adspersus&scientificnames%5B%5D=Marcusenius+castor&scientificnames%5B%5D=Marcusenius+isidori&scientificnames%5B%5D=Micralestes+humilis&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "Boulenger, 1899"
+    },
+    {
+      "report": "SUP-MORMYROPS-DELICIOSUS-BOULENGER1909",
+      "name_in_source": "Mormyrops deliciosus",
+      "aphia_id_in_source": 1534387,
+      "accepted_name": "Mormyrops anguilloides",
+      "accepted_aphia_id": 581710,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581710",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+deliciosus&scientificnames%5B%5D=Petrocephalus+ansorgii&scientificnames%5B%5D=Petrocephalus+bane&scientificnames%5B%5D=Petrocephalus+bovei&scientificnames%5B%5D=Petrocephalus+sauvagii&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Leach, 1818)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-C77B-1552",
+      "name_in_source": "Petrocephalus ansorgii",
+      "aphia_id_in_source": 1018690,
+      "accepted_name": "Petrocephalus ansorgii",
+      "accepted_aphia_id": 1018690,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018690",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+deliciosus&scientificnames%5B%5D=Petrocephalus+ansorgii&scientificnames%5B%5D=Petrocephalus+bane&scientificnames%5B%5D=Petrocephalus+bovei&scientificnames%5B%5D=Petrocephalus+sauvagii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "Boulenger, 1903"
+    },
+    {
+      "report": "SUP-C77B-1552",
+      "name_in_source": "Petrocephalus bane",
+      "aphia_id_in_source": 1022935,
+      "accepted_name": "Petrocephalus bane",
+      "accepted_aphia_id": 1022935,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022935",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+deliciosus&scientificnames%5B%5D=Petrocephalus+ansorgii&scientificnames%5B%5D=Petrocephalus+bane&scientificnames%5B%5D=Petrocephalus+bovei&scientificnames%5B%5D=Petrocephalus+sauvagii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1803)",
+      "accepted_authority": "(Lacepède, 1803)"
+    },
+    {
+      "report": "SUP-C77B-1552",
+      "name_in_source": "Petrocephalus bovei",
+      "aphia_id_in_source": 1015674,
+      "accepted_name": "Petrocephalus bovei",
+      "accepted_aphia_id": 1015674,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+deliciosus&scientificnames%5B%5D=Petrocephalus+ansorgii&scientificnames%5B%5D=Petrocephalus+bane&scientificnames%5B%5D=Petrocephalus+bovei&scientificnames%5B%5D=Petrocephalus+sauvagii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "SUP-C77B-1552",
+      "name_in_source": "Petrocephalus sauvagii",
+      "aphia_id_in_source": 1019805,
+      "accepted_name": "Petrocephalus sauvagii",
+      "accepted_aphia_id": 1019805,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019805",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Mormyrops+deliciosus&scientificnames%5B%5D=Petrocephalus+ansorgii&scientificnames%5B%5D=Petrocephalus+bane&scientificnames%5B%5D=Petrocephalus+bovei&scientificnames%5B%5D=Petrocephalus+sauvagii&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1887)",
+      "accepted_authority": "(Boulenger, 1887)"
+    },
+    {
+      "report": "SUP-C77B-1553",
+      "name_in_source": "Petrocephalus simus",
+      "aphia_id_in_source": 1020057,
+      "accepted_name": "Petrocephalus simus",
+      "accepted_aphia_id": 1020057,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020057",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Petrocephalus+simus&scientificnames%5B%5D=Pollimyrus+isidori&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Sauvage, 1879",
+      "accepted_authority": "Sauvage, 1879"
+    },
+    {
+      "report": "SUP-C77B-1555",
+      "name_in_source": "Pollimyrus isidori",
+      "aphia_id_in_source": 1026778,
+      "accepted_name": "Pollimyrus isidori",
+      "accepted_aphia_id": 1026778,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026778",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Petrocephalus+simus&scientificnames%5B%5D=Pollimyrus+isidori&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
     }
   ],
   "unresolved_name_notes": [
@@ -94351,6 +94968,18 @@
       "name_in_source": "Sphyraena guachancho sensu Boulenger (includes S. afra)",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Sicydium+brevifile&scientificnames%5B%5D=Sicydium+brevifilis&scientificnames%5B%5D=Sphyraena+guachancho+sensu+Boulenger+%28includes+S.+afra%29&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1557",
+      "name_in_source": "Hydrocyon forskalii",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1551",
+      "name_in_source": "Marcusenius brachistius",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
