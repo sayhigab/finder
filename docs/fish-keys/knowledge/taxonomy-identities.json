@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (3834 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (3866 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -27445,6 +27445,291 @@
       "rank": "species",
       "name": "Schizothorax esocinus",
       "parent_id": 270830
+    },
+    "205641": {
+      "rank": "genus",
+      "name": "Aethaloperca",
+      "parent_id": 1776907
+    },
+    "218168": {
+      "rank": "species",
+      "name": "Aethaloperca rogaa",
+      "parent_id": 205641
+    },
+    "217454": {
+      "rank": "species",
+      "name": "Tenualosa toli",
+      "parent_id": 205915
+    },
+    "204491": {
+      "rank": "genus",
+      "name": "Hilsa",
+      "parent_id": 1618557
+    },
+    "212278": {
+      "rank": "species",
+      "name": "Hilsa kelee",
+      "parent_id": 204491
+    },
+    "278569": {
+      "rank": "species",
+      "name": "Tenualosa macrura",
+      "parent_id": 205915
+    },
+    "275407": {
+      "rank": "species",
+      "name": "Albula argentea",
+      "parent_id": 157878
+    },
+    "206574": {
+      "rank": "genus",
+      "name": "Amblygaster",
+      "parent_id": 1618557
+    },
+    "278995": {
+      "rank": "species",
+      "name": "Amblygaster clupeoides",
+      "parent_id": 206574
+    },
+    "1385210": {
+      "rank": "species",
+      "name": "Amblygaster indiana",
+      "parent_id": 206574
+    },
+    "217440": {
+      "rank": "species",
+      "name": "Amblygaster leiogaster",
+      "parent_id": 206574
+    },
+    "217439": {
+      "rank": "species",
+      "name": "Amblygaster sirm",
+      "parent_id": 206574
+    },
+    "268322": {
+      "rank": "genus",
+      "name": "Anodontostoma",
+      "parent_id": 1618557
+    },
+    "279626": {
+      "rank": "species",
+      "name": "Anodontostoma chacunda",
+      "parent_id": 268322
+    },
+    "204130": {
+      "rank": "genus",
+      "name": "Anyperodon",
+      "parent_id": 1776907
+    },
+    "212549": {
+      "rank": "species",
+      "name": "Anyperodon leucogrammicus",
+      "parent_id": 204130
+    },
+    "158710": {
+      "rank": "genus",
+      "name": "Arius",
+      "parent_id": 826633
+    },
+    "275578": {
+      "rank": "species",
+      "name": "Arius maculatus",
+      "parent_id": 158710
+    },
+    "397838": {
+      "rank": "genus",
+      "name": "Chromileptes",
+      "parent_id": 1776907
+    },
+    "401295": {
+      "rank": "species",
+      "name": "Chromileptes altivelis",
+      "parent_id": 397838
+    },
+    "212277": {
+      "rank": "species",
+      "name": "Sardinella gibbosa",
+      "parent_id": 125721
+    },
+    "1848002": {
+      "rank": "subfamily",
+      "name": "Coiliinae",
+      "parent_id": 125465
+    },
+    "206675": {
+      "rank": "genus",
+      "name": "Coilia",
+      "parent_id": 1848002
+    },
+    "279081": {
+      "rank": "species",
+      "name": "Coilia macrognathos",
+      "parent_id": 206675
+    },
+    "10292": {
+      "rank": "order",
+      "name": "Elopiformes",
+      "parent_id": 293496
+    },
+    "153689": {
+      "rank": "family",
+      "name": "Elopidae",
+      "parent_id": 10292
+    },
+    "157873": {
+      "rank": "genus",
+      "name": "Elops",
+      "parent_id": 153689
+    },
+    "275404": {
+      "rank": "species",
+      "name": "Elops hawaiensis",
+      "parent_id": 157873
+    },
+    "158703": {
+      "rank": "genus",
+      "name": "Thryssa",
+      "parent_id": 1848002
+    },
+    "275555": {
+      "rank": "species",
+      "name": "Thryssa hamiltonii",
+      "parent_id": 158703
+    },
+    "1920059": {
+      "rank": "species",
+      "name": "Thryssa porava",
+      "parent_id": 158703
+    },
+    "275559": {
+      "rank": "species",
+      "name": "Thryssa mystax",
+      "parent_id": 158703
+    },
+    "270883": {
+      "rank": "genus",
+      "name": "Setipinna",
+      "parent_id": 1848002
+    },
+    "282768": {
+      "rank": "species",
+      "name": "Setipinna taty",
+      "parent_id": 270883
+    },
+    "267025": {
+      "rank": "family",
+      "name": "Latidae",
+      "parent_id": 1915414
+    },
+    "206513": {
+      "rank": "genus",
+      "name": "Lates",
+      "parent_id": 267025
+    },
+    "278957": {
+      "rank": "species",
+      "name": "Lates calcarifer",
+      "parent_id": 206513
+    },
+    "125467": {
+      "rank": "family",
+      "name": "Megalopidae",
+      "parent_id": 10292
+    },
+    "125726": {
+      "rank": "genus",
+      "name": "Megalops",
+      "parent_id": 125467
+    },
+    "212253": {
+      "rank": "species",
+      "name": "Megalops cyprinoides",
+      "parent_id": 125726
+    },
+    "217922": {
+      "rank": "species",
+      "name": "Myripristis botche",
+      "parent_id": 159383
+    },
+    "217928": {
+      "rank": "species",
+      "name": "Myripristis hexagona",
+      "parent_id": 159383
+    },
+    "270137": {
+      "rank": "genus",
+      "name": "Osteogeneiosus",
+      "parent_id": 826633
+    },
+    "281947": {
+      "rank": "species",
+      "name": "Osteogeneiosus militaris",
+      "parent_id": 270137
+    },
+    "154266": {
+      "rank": "suborder",
+      "name": "Platycephaloidei",
+      "parent_id": 11014
+    },
+    "125593": {
+      "rank": "family",
+      "name": "Platycephalidae",
+      "parent_id": 154266
+    },
+    "126166": {
+      "rank": "genus",
+      "name": "Platycephalus",
+      "parent_id": 125593
+    },
+    "127234": {
+      "rank": "species",
+      "name": "Platycephalus indicus",
+      "parent_id": 126166
+    },
+    "205015": {
+      "rank": "genus",
+      "name": "Plectropomus",
+      "parent_id": 1776907
+    },
+    "218261": {
+      "rank": "species",
+      "name": "Plectropomus leopardus",
+      "parent_id": 205015
+    },
+    "270550": {
+      "rank": "genus",
+      "name": "Psammoperca",
+      "parent_id": 267025
+    },
+    "282395": {
+      "rank": "species",
+      "name": "Psammoperca waigiensis",
+      "parent_id": 270550
+    },
+    "126400": {
+      "rank": "species",
+      "name": "Sargocentron rubrum",
+      "parent_id": 125704
+    },
+    "282769": {
+      "rank": "species",
+      "name": "Setipinna tenuifilis",
+      "parent_id": 270883
+    },
+    "271007": {
+      "rank": "genus",
+      "name": "Sunagocia",
+      "parent_id": 125593
+    },
+    "712556": {
+      "rank": "species",
+      "name": "Sunagocia arenicola",
+      "parent_id": 271007
+    },
+    "308682": {
+      "rank": "species",
+      "name": "Trachinocephalus trachinus",
+      "parent_id": 158883
     }
   },
   "species_mappings": [
@@ -75688,6 +75973,678 @@
       "authority_unacceptreason": null,
       "name_authority": "Heckel, 1838",
       "accepted_authority": "Heckel, 1838"
+    },
+    {
+      "report": "KEY-823",
+      "name_in_source": "Aethaloperca rogaa",
+      "aphia_id_in_source": 218168,
+      "accepted_name": "Aethaloperca rogaa",
+      "accepted_aphia_id": 218168,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218168",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aethaloperca+rogaa&scientificnames%5B%5D=Alausa+ctenolepis&scientificnames%5B%5D=Alausa+kanagurta&scientificnames%5B%5D=Alausa+macrurus&scientificnames%5B%5D=Albula+argentea&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Alausa ctenolepis",
+      "aphia_id_in_source": 316104,
+      "accepted_name": "Tenualosa toli",
+      "accepted_aphia_id": 217454,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217454",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aethaloperca+rogaa&scientificnames%5B%5D=Alausa+ctenolepis&scientificnames%5B%5D=Alausa+kanagurta&scientificnames%5B%5D=Alausa+macrurus&scientificnames%5B%5D=Albula+argentea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Alausa kanagurta",
+      "aphia_id_in_source": 316107,
+      "accepted_name": "Hilsa kelee",
+      "accepted_aphia_id": 212278,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212278",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aethaloperca+rogaa&scientificnames%5B%5D=Alausa+ctenolepis&scientificnames%5B%5D=Alausa+kanagurta&scientificnames%5B%5D=Alausa+macrurus&scientificnames%5B%5D=Albula+argentea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Alausa macrurus",
+      "aphia_id_in_source": 316108,
+      "accepted_name": "Tenualosa macrura",
+      "accepted_aphia_id": 278569,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aethaloperca+rogaa&scientificnames%5B%5D=Alausa+ctenolepis&scientificnames%5B%5D=Alausa+kanagurta&scientificnames%5B%5D=Alausa+macrurus&scientificnames%5B%5D=Albula+argentea&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-810",
+      "name_in_source": "Albula argentea",
+      "aphia_id_in_source": 275407,
+      "accepted_name": "Albula argentea",
+      "accepted_aphia_id": 275407,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275407",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Aethaloperca+rogaa&scientificnames%5B%5D=Alausa+ctenolepis&scientificnames%5B%5D=Alausa+kanagurta&scientificnames%5B%5D=Alausa+macrurus&scientificnames%5B%5D=Albula+argentea&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Amblygaster clupeoides",
+      "aphia_id_in_source": 278995,
+      "accepted_name": "Amblygaster clupeoides",
+      "accepted_aphia_id": 278995,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278995",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblygaster+clupeoides&scientificnames%5B%5D=Amblygaster+indiana&scientificnames%5B%5D=Amblygaster+leiogaster&scientificnames%5B%5D=Amblygaster+sirm&scientificnames%5B%5D=Anodontostoma+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "Bleeker, 1849"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Amblygaster indiana",
+      "aphia_id_in_source": 1385210,
+      "accepted_name": "Amblygaster indiana",
+      "accepted_aphia_id": 1385210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1385210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblygaster+clupeoides&scientificnames%5B%5D=Amblygaster+indiana&scientificnames%5B%5D=Amblygaster+leiogaster&scientificnames%5B%5D=Amblygaster+sirm&scientificnames%5B%5D=Anodontostoma+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Mary, Balasubramanian, Selvaraju & Shiny, 2017",
+      "accepted_authority": "Mary, Balasubramanian, Selvaraju & Shiny, 2017"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Amblygaster leiogaster",
+      "aphia_id_in_source": 217440,
+      "accepted_name": "Amblygaster leiogaster",
+      "accepted_aphia_id": 217440,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblygaster+clupeoides&scientificnames%5B%5D=Amblygaster+indiana&scientificnames%5B%5D=Amblygaster+leiogaster&scientificnames%5B%5D=Amblygaster+sirm&scientificnames%5B%5D=Anodontostoma+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Amblygaster sirm",
+      "aphia_id_in_source": 217439,
+      "accepted_name": "Amblygaster sirm",
+      "accepted_aphia_id": 217439,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217439",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblygaster+clupeoides&scientificnames%5B%5D=Amblygaster+indiana&scientificnames%5B%5D=Amblygaster+leiogaster&scientificnames%5B%5D=Amblygaster+sirm&scientificnames%5B%5D=Anodontostoma+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Walbaum, 1792)",
+      "accepted_authority": "(Walbaum, 1792)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Anodontostoma chacunda",
+      "aphia_id_in_source": 279626,
+      "accepted_name": "Anodontostoma chacunda",
+      "accepted_aphia_id": 279626,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Amblygaster+clupeoides&scientificnames%5B%5D=Amblygaster+indiana&scientificnames%5B%5D=Amblygaster+leiogaster&scientificnames%5B%5D=Amblygaster+sirm&scientificnames%5B%5D=Anodontostoma+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hamilton, 1822)",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Anodontostoma hasseltii",
+      "aphia_id_in_source": 313680,
+      "accepted_name": "Anodontostoma chacunda",
+      "accepted_aphia_id": 279626,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anodontostoma+hasseltii&scientificnames%5B%5D=Anyperodon+leucogrammicus&scientificnames%5B%5D=Arius+maculatus&scientificnames%5B%5D=Arius+thalassinus&scientificnames%5B%5D=Chatoessus+chacunda&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-823",
+      "name_in_source": "Anyperodon leucogrammicus",
+      "aphia_id_in_source": 212549,
+      "accepted_name": "Anyperodon leucogrammicus",
+      "accepted_aphia_id": 212549,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212549",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anodontostoma+hasseltii&scientificnames%5B%5D=Anyperodon+leucogrammicus&scientificnames%5B%5D=Arius+maculatus&scientificnames%5B%5D=Arius+thalassinus&scientificnames%5B%5D=Chatoessus+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-818",
+      "name_in_source": "Arius maculatus",
+      "aphia_id_in_source": 275578,
+      "accepted_name": "Arius maculatus",
+      "accepted_aphia_id": 275578,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275578",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anodontostoma+hasseltii&scientificnames%5B%5D=Anyperodon+leucogrammicus&scientificnames%5B%5D=Arius+maculatus&scientificnames%5B%5D=Arius+thalassinus&scientificnames%5B%5D=Chatoessus+chacunda&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Thunberg, 1792)",
+      "accepted_authority": "(Thunberg, 1792)"
+    },
+    {
+      "report": "KEY-818",
+      "name_in_source": "Arius thalassinus",
+      "aphia_id_in_source": 214568,
+      "accepted_name": "Netuma thalassina",
+      "accepted_aphia_id": 281745,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281745",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anodontostoma+hasseltii&scientificnames%5B%5D=Anyperodon+leucogrammicus&scientificnames%5B%5D=Arius+maculatus&scientificnames%5B%5D=Arius+thalassinus&scientificnames%5B%5D=Chatoessus+chacunda&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1837)",
+      "accepted_authority": "(Rüppell, 1837)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Chatoessus chacunda",
+      "aphia_id_in_source": 317009,
+      "accepted_name": "Anodontostoma chacunda",
+      "accepted_aphia_id": 279626,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279626",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Anodontostoma+hasseltii&scientificnames%5B%5D=Anyperodon+leucogrammicus&scientificnames%5B%5D=Arius+maculatus&scientificnames%5B%5D=Arius+thalassinus&scientificnames%5B%5D=Chatoessus+chacunda&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hamilton, 1822)",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-823",
+      "name_in_source": "Chromileptes altivelis",
+      "aphia_id_in_source": 401295,
+      "accepted_name": "Chromileptes altivelis",
+      "accepted_aphia_id": 401295,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/401295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chromileptes+altivelis&scientificnames%5B%5D=Clupea+gibbosa&scientificnames%5B%5D=Clupea+leiogaster&scientificnames%5B%5D=Clupea+macrura&scientificnames%5B%5D=Clupea+toli&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Clupea gibbosa",
+      "aphia_id_in_source": 300409,
+      "accepted_name": "Sardinella gibbosa",
+      "accepted_aphia_id": 212277,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212277",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chromileptes+altivelis&scientificnames%5B%5D=Clupea+gibbosa&scientificnames%5B%5D=Clupea+leiogaster&scientificnames%5B%5D=Clupea+macrura&scientificnames%5B%5D=Clupea+toli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "(Bleeker, 1849)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Clupea leiogaster",
+      "aphia_id_in_source": 300435,
+      "accepted_name": "Amblygaster leiogaster",
+      "accepted_aphia_id": 217440,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217440",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chromileptes+altivelis&scientificnames%5B%5D=Clupea+gibbosa&scientificnames%5B%5D=Clupea+leiogaster&scientificnames%5B%5D=Clupea+macrura&scientificnames%5B%5D=Clupea+toli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Clupea macrura",
+      "aphia_id_in_source": 300442,
+      "accepted_name": "Tenualosa macrura",
+      "accepted_aphia_id": 278569,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chromileptes+altivelis&scientificnames%5B%5D=Clupea+gibbosa&scientificnames%5B%5D=Clupea+leiogaster&scientificnames%5B%5D=Clupea+macrura&scientificnames%5B%5D=Clupea+toli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1852)",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Clupea toli",
+      "aphia_id_in_source": 300524,
+      "accepted_name": "Tenualosa toli",
+      "accepted_aphia_id": 217454,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217454",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Chromileptes+altivelis&scientificnames%5B%5D=Clupea+gibbosa&scientificnames%5B%5D=Clupea+leiogaster&scientificnames%5B%5D=Clupea+macrura&scientificnames%5B%5D=Clupea+toli&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-812",
+      "name_in_source": "Coilia macrognathos",
+      "aphia_id_in_source": 279081,
+      "accepted_name": "Coilia macrognathos",
+      "accepted_aphia_id": 279081,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279081",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coilia+macrognathos&scientificnames%5B%5D=Elops+hawaiensis&scientificnames%5B%5D=Engraulis+grayi&scientificnames%5B%5D=Engraulis+mystacoides&scientificnames%5B%5D=Engraulis+mystax&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "Bleeker, 1852"
+    },
+    {
+      "report": "KEY-810",
+      "name_in_source": "Elops hawaiensis",
+      "aphia_id_in_source": 275404,
+      "accepted_name": "Elops hawaiensis",
+      "accepted_aphia_id": 275404,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275404",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coilia+macrognathos&scientificnames%5B%5D=Elops+hawaiensis&scientificnames%5B%5D=Engraulis+grayi&scientificnames%5B%5D=Engraulis+mystacoides&scientificnames%5B%5D=Engraulis+mystax&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Regan, 1909",
+      "accepted_authority": "Regan, 1909"
+    },
+    {
+      "report": "KEY-815",
+      "name_in_source": "Engraulis grayi",
+      "aphia_id_in_source": 300611,
+      "accepted_name": "Thryssa hamiltonii",
+      "accepted_aphia_id": 275555,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275555",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coilia+macrognathos&scientificnames%5B%5D=Elops+hawaiensis&scientificnames%5B%5D=Engraulis+grayi&scientificnames%5B%5D=Engraulis+mystacoides&scientificnames%5B%5D=Engraulis+mystax&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1851",
+      "accepted_authority": "Gray, 1835"
+    },
+    {
+      "report": "KEY-815",
+      "name_in_source": "Engraulis mystacoides",
+      "aphia_id_in_source": 300633,
+      "accepted_name": "Thryssa porava",
+      "accepted_aphia_id": 1920059,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1920059",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coilia+macrognathos&scientificnames%5B%5D=Elops+hawaiensis&scientificnames%5B%5D=Engraulis+grayi&scientificnames%5B%5D=Engraulis+mystacoides&scientificnames%5B%5D=Engraulis+mystax&like=false&marine_only=false",
+      "authority_status": "junior subjective synonym",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "Bleeker, 1849"
+    },
+    {
+      "report": "KEY-815",
+      "name_in_source": "Engraulis mystax",
+      "aphia_id_in_source": 300634,
+      "accepted_name": "Thryssa mystax",
+      "accepted_aphia_id": 275559,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275559",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Coilia+macrognathos&scientificnames%5B%5D=Elops+hawaiensis&scientificnames%5B%5D=Engraulis+grayi&scientificnames%5B%5D=Engraulis+mystacoides&scientificnames%5B%5D=Engraulis+mystax&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-816",
+      "name_in_source": "Engraulis taty",
+      "aphia_id_in_source": 300665,
+      "accepted_name": "Setipinna taty",
+      "accepted_aphia_id": 282768,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Engraulis+taty&scientificnames%5B%5D=Engraulis+telaroides&scientificnames%5B%5D=Engraulis+tri&scientificnames%5B%5D=Hilsa+kelee&scientificnames%5B%5D=Lates+calcarifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1848",
+      "accepted_authority": "(Valenciennes, 1848)"
+    },
+    {
+      "report": "KEY-816",
+      "name_in_source": "Engraulis telaroides",
+      "aphia_id_in_source": 300667,
+      "accepted_name": "Setipinna taty",
+      "accepted_aphia_id": 282768,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Engraulis+taty&scientificnames%5B%5D=Engraulis+telaroides&scientificnames%5B%5D=Engraulis+tri&scientificnames%5B%5D=Hilsa+kelee&scientificnames%5B%5D=Lates+calcarifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "(Valenciennes, 1848)"
+    },
+    {
+      "report": "KEY-813",
+      "name_in_source": "Engraulis tri",
+      "aphia_id_in_source": 300670,
+      "accepted_name": "Stolephorus tri",
+      "accepted_aphia_id": 275328,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275328",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Engraulis+taty&scientificnames%5B%5D=Engraulis+telaroides&scientificnames%5B%5D=Engraulis+tri&scientificnames%5B%5D=Hilsa+kelee&scientificnames%5B%5D=Lates+calcarifer&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Hilsa kelee",
+      "aphia_id_in_source": 212278,
+      "accepted_name": "Hilsa kelee",
+      "accepted_aphia_id": 212278,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212278",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Engraulis+taty&scientificnames%5B%5D=Engraulis+telaroides&scientificnames%5B%5D=Engraulis+tri&scientificnames%5B%5D=Hilsa+kelee&scientificnames%5B%5D=Lates+calcarifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-822",
+      "name_in_source": "Lates calcarifer",
+      "aphia_id_in_source": 278957,
+      "accepted_name": "Lates calcarifer",
+      "accepted_aphia_id": 278957,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278957",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Engraulis+taty&scientificnames%5B%5D=Engraulis+telaroides&scientificnames%5B%5D=Engraulis+tri&scientificnames%5B%5D=Hilsa+kelee&scientificnames%5B%5D=Lates+calcarifer&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "KEY-810",
+      "name_in_source": "Megalops cyprinoides",
+      "aphia_id_in_source": 212253,
+      "accepted_name": "Megalops cyprinoides",
+      "accepted_aphia_id": 212253,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212253",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Broussonet, 1782)",
+      "accepted_authority": "(Broussonet, 1782)"
+    },
+    {
+      "report": "KEY-820",
+      "name_in_source": "Myripristis botche",
+      "aphia_id_in_source": 217922,
+      "accepted_name": "Myripristis botche",
+      "accepted_aphia_id": 217922,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217922",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1829",
+      "accepted_authority": "Cuvier, 1829"
+    },
+    {
+      "report": "KEY-820",
+      "name_in_source": "Myripristis hexagona",
+      "aphia_id_in_source": 217928,
+      "accepted_name": "Myripristis hexagona",
+      "accepted_aphia_id": 217928,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217928",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1802)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-818",
+      "name_in_source": "Osteogeneiosus militaris",
+      "aphia_id_in_source": 281947,
+      "accepted_name": "Osteogeneiosus militaris",
+      "accepted_aphia_id": 281947,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281947",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-821",
+      "name_in_source": "Platycephalus indicus",
+      "aphia_id_in_source": 127234,
+      "accepted_name": "Platycephalus indicus",
+      "accepted_aphia_id": 127234,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127234",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platycephalus+indicus&scientificnames%5B%5D=Plectropomus+leopardus&scientificnames%5B%5D=Psammoperca+waigiensis&scientificnames%5B%5D=Sardinella+gibbosa&scientificnames%5B%5D=Sargocentron+rubrum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-823",
+      "name_in_source": "Plectropomus leopardus",
+      "aphia_id_in_source": 218261,
+      "accepted_name": "Plectropomus leopardus",
+      "accepted_aphia_id": 218261,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218261",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platycephalus+indicus&scientificnames%5B%5D=Plectropomus+leopardus&scientificnames%5B%5D=Psammoperca+waigiensis&scientificnames%5B%5D=Sardinella+gibbosa&scientificnames%5B%5D=Sargocentron+rubrum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1802)",
+      "accepted_authority": "(Lacepède, 1802)"
+    },
+    {
+      "report": "KEY-822",
+      "name_in_source": "Psammoperca waigiensis",
+      "aphia_id_in_source": 282395,
+      "accepted_name": "Psammoperca waigiensis",
+      "accepted_aphia_id": 282395,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282395",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platycephalus+indicus&scientificnames%5B%5D=Plectropomus+leopardus&scientificnames%5B%5D=Psammoperca+waigiensis&scientificnames%5B%5D=Sardinella+gibbosa&scientificnames%5B%5D=Sargocentron+rubrum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1828)",
+      "accepted_authority": "(Cuvier, 1828)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Sardinella gibbosa",
+      "aphia_id_in_source": 212277,
+      "accepted_name": "Sardinella gibbosa",
+      "accepted_aphia_id": 212277,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212277",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platycephalus+indicus&scientificnames%5B%5D=Plectropomus+leopardus&scientificnames%5B%5D=Psammoperca+waigiensis&scientificnames%5B%5D=Sardinella+gibbosa&scientificnames%5B%5D=Sargocentron+rubrum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1849)",
+      "accepted_authority": "(Bleeker, 1849)"
+    },
+    {
+      "report": "KEY-820",
+      "name_in_source": "Sargocentron rubrum",
+      "aphia_id_in_source": 126400,
+      "accepted_name": "Sargocentron rubrum",
+      "accepted_aphia_id": 126400,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126400",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platycephalus+indicus&scientificnames%5B%5D=Plectropomus+leopardus&scientificnames%5B%5D=Psammoperca+waigiensis&scientificnames%5B%5D=Sardinella+gibbosa&scientificnames%5B%5D=Sargocentron+rubrum&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-819",
+      "name_in_source": "Saurus myops",
+      "aphia_id_in_source": 321206,
+      "accepted_name": "Trachinocephalus myops",
+      "accepted_aphia_id": 158884,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158884",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Saurus+myops&scientificnames%5B%5D=Setipinna+taty&scientificnames%5B%5D=Setipinna+tenuifilis&scientificnames%5B%5D=Sunagocia+arenicola&scientificnames%5B%5D=Tenualosa+macrura&like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-816",
+      "name_in_source": "Setipinna taty",
+      "aphia_id_in_source": 282768,
+      "accepted_name": "Setipinna taty",
+      "accepted_aphia_id": 282768,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282768",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Saurus+myops&scientificnames%5B%5D=Setipinna+taty&scientificnames%5B%5D=Setipinna+tenuifilis&scientificnames%5B%5D=Sunagocia+arenicola&scientificnames%5B%5D=Tenualosa+macrura&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1848)",
+      "accepted_authority": "(Valenciennes, 1848)"
+    },
+    {
+      "report": "KEY-816",
+      "name_in_source": "Setipinna tenuifilis",
+      "aphia_id_in_source": 282769,
+      "accepted_name": "Setipinna tenuifilis",
+      "accepted_aphia_id": 282769,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282769",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Saurus+myops&scientificnames%5B%5D=Setipinna+taty&scientificnames%5B%5D=Setipinna+tenuifilis&scientificnames%5B%5D=Sunagocia+arenicola&scientificnames%5B%5D=Tenualosa+macrura&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1848)",
+      "accepted_authority": "(Valenciennes, 1848)"
+    },
+    {
+      "report": "KEY-821",
+      "name_in_source": "Sunagocia arenicola",
+      "aphia_id_in_source": 712556,
+      "accepted_name": "Sunagocia arenicola",
+      "accepted_aphia_id": 712556,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712556",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Saurus+myops&scientificnames%5B%5D=Setipinna+taty&scientificnames%5B%5D=Setipinna+tenuifilis&scientificnames%5B%5D=Sunagocia+arenicola&scientificnames%5B%5D=Tenualosa+macrura&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Schultz, 1966)",
+      "accepted_authority": "(Schultz, 1966)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Tenualosa macrura",
+      "aphia_id_in_source": 278569,
+      "accepted_name": "Tenualosa macrura",
+      "accepted_aphia_id": 278569,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278569",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Saurus+myops&scientificnames%5B%5D=Setipinna+taty&scientificnames%5B%5D=Setipinna+tenuifilis&scientificnames%5B%5D=Sunagocia+arenicola&scientificnames%5B%5D=Tenualosa+macrura&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1852)",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-817",
+      "name_in_source": "Tenualosa toli",
+      "aphia_id_in_source": 217454,
+      "accepted_name": "Tenualosa toli",
+      "accepted_aphia_id": 217454,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217454",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tenualosa+toli&scientificnames%5B%5D=Thryssa+hamiltonii&scientificnames%5B%5D=Thryssa+mystax&scientificnames%5B%5D=Trachinocephalus+trachinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-815",
+      "name_in_source": "Thryssa hamiltonii",
+      "aphia_id_in_source": 275555,
+      "accepted_name": "Thryssa hamiltonii",
+      "accepted_aphia_id": 275555,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275555",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tenualosa+toli&scientificnames%5B%5D=Thryssa+hamiltonii&scientificnames%5B%5D=Thryssa+mystax&scientificnames%5B%5D=Trachinocephalus+trachinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gray, 1835",
+      "accepted_authority": "Gray, 1835"
+    },
+    {
+      "report": "KEY-815",
+      "name_in_source": "Thryssa mystax",
+      "aphia_id_in_source": 275559,
+      "accepted_name": "Thryssa mystax",
+      "accepted_aphia_id": 275559,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275559",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tenualosa+toli&scientificnames%5B%5D=Thryssa+hamiltonii&scientificnames%5B%5D=Thryssa+mystax&scientificnames%5B%5D=Trachinocephalus+trachinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-819",
+      "name_in_source": "Trachinocephalus trachinus",
+      "aphia_id_in_source": 308682,
+      "accepted_name": "Trachinocephalus trachinus",
+      "accepted_aphia_id": 308682,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/308682",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Tenualosa+toli&scientificnames%5B%5D=Thryssa+hamiltonii&scientificnames%5B%5D=Thryssa+mystax&scientificnames%5B%5D=Trachinocephalus+trachinus&like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Temminck & Schlegel, 1846)",
+      "accepted_authority": "(Temminck & Schlegel, 1846)"
     }
   ],
   "unresolved_name_notes": [
@@ -75763,6 +76720,12 @@
       "name_in_source": "Blennius ruber",
       "reason": "2 exact records with accepted IDs",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Blennius+gattorugine&scientificnames%5B%5D=Blennius+ocellaris&scientificnames%5B%5D=Blennius+pavo&scientificnames%5B%5D=Blennius+ruber&scientificnames%5B%5D=Blennius+trigloides&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-818",
+      "name_in_source": "Osteogeniosus militaris",
+      "reason": "zero exact records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Megalops+cyprinoides&scientificnames%5B%5D=Myripristis+botche&scientificnames%5B%5D=Myripristis+hexagona&scientificnames%5B%5D=Osteogeneiosus+militaris&scientificnames%5B%5D=Osteogeniosus+militaris&like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
