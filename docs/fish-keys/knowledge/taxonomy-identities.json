@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4882 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4887 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35375,6 +35375,51 @@
       "rank": "species",
       "name": "Uropterygius micropterus",
       "parent_id": 205119
+    },
+    "268773": {
+      "rank": "genus",
+      "name": "Cinetodus",
+      "parent_id": 826633
+    },
+    "280189": {
+      "rank": "species",
+      "name": "Cinetodus froggatti",
+      "parent_id": 268773
+    },
+    "267014": {
+      "rank": "family",
+      "name": "Gonorynchidae",
+      "parent_id": 154212
+    },
+    "205076": {
+      "rank": "genus",
+      "name": "Gonorynchus",
+      "parent_id": 267014
+    },
+    "277930": {
+      "rank": "species",
+      "name": "Gonorynchus greyi",
+      "parent_id": 205076
+    },
+    "205745": {
+      "rank": "genus",
+      "name": "Nematalosa",
+      "parent_id": 1618557
+    },
+    "278453": {
+      "rank": "species",
+      "name": "Nematalosa come",
+      "parent_id": 205745
+    },
+    "278454": {
+      "rank": "species",
+      "name": "Nematalosa erebi",
+      "parent_id": 205745
+    },
+    "273663": {
+      "rank": "species",
+      "name": "Upeneus australiae",
+      "parent_id": 126036
     }
   },
   "species_mappings": [
@@ -99961,6 +100006,76 @@
       "authority_unacceptreason": null,
       "name_authority": "(Bleeker, 1852)",
       "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "KEY-149",
+      "name_in_source": "Cinetodus froggatti",
+      "aphia_id_in_source": 280189,
+      "accepted_name": "Cinetodus froggatti",
+      "accepted_aphia_id": 280189,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280189",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cinetodus%20froggatti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ramsay & Ogilby, 1886)",
+      "accepted_authority": "(Ramsay & Ogilby, 1886)"
+    },
+    {
+      "report": "KEY-146",
+      "name_in_source": "Gonorynchus greyi",
+      "aphia_id_in_source": 277930,
+      "accepted_name": "Gonorynchus greyi",
+      "accepted_aphia_id": 277930,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277930",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gonorynchus%20greyi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1845)",
+      "accepted_authority": "(Richardson, 1845)"
+    },
+    {
+      "report": "SUP-144-NEMATALOSA",
+      "name_in_source": "Nematalosa come",
+      "aphia_id_in_source": 278453,
+      "accepted_name": "Nematalosa come",
+      "accepted_aphia_id": 278453,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278453",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nematalosa%20come?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1846)",
+      "accepted_authority": "(Richardson, 1846)"
+    },
+    {
+      "report": "SUP-144-NEMATALOSA",
+      "name_in_source": "Nematalosa erebi",
+      "aphia_id_in_source": 278454,
+      "accepted_name": "Nematalosa erebi",
+      "accepted_aphia_id": 278454,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278454",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nematalosa%20erebi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1868)",
+      "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "SUP-KEY-151-FOA-UPENEUS",
+      "name_in_source": "Upeneus australiae",
+      "aphia_id_in_source": 273663,
+      "accepted_name": "Upeneus australiae",
+      "accepted_aphia_id": 273663,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273663",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Upeneus%20australiae?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Kim & Nakaya, 2002",
+      "accepted_authority": "Kim & Nakaya, 2002"
     }
   ],
   "unresolved_name_notes": [

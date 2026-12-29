@@ -5316,6 +5316,81 @@
       "rank": "genus",
       "name": "Callechelys",
       "parent_id": 151821
+    },
+    "125565": {
+      "rank": "family",
+      "name": "Sphyraenidae",
+      "parent_id": 151747
+    },
+    "125438": {
+      "rank": "family",
+      "name": "Atherinidae",
+      "parent_id": 1902417
+    },
+    "125441": {
+      "rank": "family",
+      "name": "Aulopidae",
+      "parent_id": 1848715
+    },
+    "10310": {
+      "rank": "order",
+      "name": "Lampriformes",
+      "parent_id": 293496
+    },
+    "125478": {
+      "rank": "family",
+      "name": "Lampridae",
+      "parent_id": 10310
+    },
+    "1517467": {
+      "rank": "order",
+      "name": "Galaxiiformes",
+      "parent_id": 293496
+    },
+    "154215": {
+      "rank": "family",
+      "name": "Galaxiidae",
+      "parent_id": 1517467
+    },
+    "154577": {
+      "rank": "family",
+      "name": "Fistulariidae",
+      "parent_id": 10327
+    },
+    "125451": {
+      "rank": "family",
+      "name": "Belonidae",
+      "parent_id": 10320
+    },
+    "1915412": {
+      "rank": "suborder",
+      "name": "Istiophoroidei",
+      "parent_id": 1517532
+    },
+    "125574": {
+      "rank": "family",
+      "name": "Xiphiidae",
+      "parent_id": 1915412
+    },
+    "125609": {
+      "rank": "family",
+      "name": "Molidae",
+      "parent_id": 1849266
+    },
+    "125608": {
+      "rank": "family",
+      "name": "Diodontidae",
+      "parent_id": 1849266
+    },
+    "125479": {
+      "rank": "family",
+      "name": "Lophotidae",
+      "parent_id": 10310
+    },
+    "125483": {
+      "rank": "family",
+      "name": "Trachipteridae",
+      "parent_id": 10310
     }
   },
   "rank_mappings": [
@@ -5485,6 +5560,38 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Atherinidae",
+      "reports": [
+        "SUP-KEY-158-FOA-RANK"
+      ],
+      "source_aphia_id": 125438,
+      "source_authority": "Risso, 1827",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125438,
+      "accepted_name": "Atherinidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherinidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125438",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Aulopidae",
+      "reports": [
+        "SUP-KEY-157-FOA-RANK"
+      ],
+      "source_aphia_id": 125441,
+      "source_authority": "Bonaparte, 1831",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125441,
+      "accepted_name": "Aulopidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aulopidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125441",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Bagridae",
       "reports": [
         "SUP-C68B-AFRICAN-CATFISH-FAMILIES-2022"
@@ -5513,6 +5620,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bathygadidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1517484",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Belonidae",
+      "reports": [
+        "SUP-KEY-156-FOA-RANK"
+      ],
+      "source_aphia_id": 125451,
+      "source_authority": "Bonaparte, 1835",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125451,
+      "accepted_name": "Belonidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Belonidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125451",
       "inference_eligible": false
     },
     {
@@ -5923,6 +6046,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Diodontidae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125608,
+      "source_authority": "Billberg, 1833",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125608,
+      "accepted_name": "Diodontidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Diodontidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125608",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Dorosomatidae",
       "reports": [
         "KEY-1403"
@@ -6098,6 +6237,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Evermannellidae&scientificnames%5B%5D=Coccorella&scientificnames%5B%5D=Brotulinae&scientificnames%5B%5D=Lepophidiini&scientificnames%5B%5D=Ophidiini&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125443",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Fistulariidae",
+      "reports": [
+        "SUP-KEY-156-FOA-RANK"
+      ],
+      "source_aphia_id": 154577,
+      "source_authority": "Stark, 1828",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154577,
+      "accepted_name": "Fistulariidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Fistulariidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154577",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Galaxiidae",
+      "reports": [
+        "SUP-KEY-156-FOA-RANK"
+      ],
+      "source_aphia_id": 154215,
+      "source_authority": "Müller, 1845",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 154215,
+      "accepted_name": "Galaxiidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Galaxiidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154215",
       "inference_eligible": false
     },
     {
@@ -6344,6 +6515,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Lampridae",
+      "reports": [
+        "SUP-KEY-156-FOA-RANK"
+      ],
+      "source_aphia_id": 125478,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125478,
+      "accepted_name": "Lampridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lampridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125478",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Leiognathidae",
       "reports": [
         "KEY-833"
@@ -6388,6 +6575,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Acheilognathidae&scientificnames%5B%5D=Danionidae&scientificnames%5B%5D=Gobionidae&scientificnames%5B%5D=Leuciscidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Acrossocheilus&scientificnames%5B%5D=Cyclocheilichthys&scientificnames%5B%5D=Mystacoleucus&scientificnames%5B%5D=Onychostoma&scientificnames%5B%5D=Sikukia&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1418539",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Lophotidae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125479,
+      "source_authority": "Bonaparte, 1845",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125479,
+      "accepted_name": "Lophotidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lophotidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125479",
       "inference_eligible": false
     },
     {
@@ -6517,6 +6720,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mochokidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154617",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Molidae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125609,
+      "source_authority": "Bonaparte, 1832",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125609,
+      "accepted_name": "Molidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Molidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125609",
       "inference_eligible": false
     },
     {
@@ -6745,6 +6964,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophidiidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125505",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Opisthoproctidae",
+      "reports": [
+        "SUP-KEY-157-FOA-RANK"
+      ],
+      "source_aphia_id": 125512,
+      "source_authority": "Schmidt, 1918",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125512,
+      "accepted_name": "Opisthoproctidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opisthoproctidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125512",
       "inference_eligible": false
     },
     {
@@ -7284,6 +7519,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Sphyraenidae",
+      "reports": [
+        "SUP-KEY-158-FOA-RANK"
+      ],
+      "source_aphia_id": 125565,
+      "source_authority": "Rafinesque, 1815",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125565,
+      "accepted_name": "Sphyraenidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sphyraenidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125565",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Sphyrnidae",
       "reports": [
         "KEY-794"
@@ -7348,6 +7599,22 @@
     },
     {
       "source_rank": "family",
+      "name_in_source": "Tetraodontidae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125612,
+      "source_authority": "Bonaparte, 1831",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125612,
+      "accepted_name": "Tetraodontidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetraodontidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125612",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
       "name_in_source": "Torpedinidae",
       "reports": [
         "KEY-794",
@@ -7361,6 +7628,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105718",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Trachipteridae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125483,
+      "source_authority": "Swainson, 1839",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125483,
+      "accepted_name": "Trachipteridae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachipteridae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125483",
       "inference_eligible": false
     },
     {
@@ -7425,6 +7708,22 @@
       "nomenclatural_status": "junior subjective synonym",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Dasyatidae&scientificnames%5B%5D=Mobulidae&scientificnames%5B%5D=Myliobatidae&scientificnames%5B%5D=Pristidae&scientificnames%5B%5D=Rajidae&scientificnames%5B%5D=Rhinobatidae&scientificnames%5B%5D=Torpedinidae&scientificnames%5B%5D=Xenocongridae&scientificnames%5B%5D=Chilorhinus&scientificnames%5B%5D=Chlopsis&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125426",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Xiphiidae",
+      "reports": [
+        "SUP-KEY-155-FOA-RANK"
+      ],
+      "source_aphia_id": 125574,
+      "source_authority": "Rafinesque, 1815",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 125574,
+      "accepted_name": "Xiphiidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Xiphiidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125574",
       "inference_eligible": false
     },
     {
