@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (5015 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (5037 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36535,6 +36535,176 @@
       "rank": "species",
       "name": "Valenciennea muralis",
       "parent_id": 204096
+    },
+    "204883": {
+      "rank": "genus",
+      "name": "Aporops",
+      "parent_id": 990804
+    },
+    "218170": {
+      "rank": "species",
+      "name": "Aporops bilinearis",
+      "parent_id": 204883
+    },
+    "206449": {
+      "rank": "genus",
+      "name": "Cheilodipterus",
+      "parent_id": 267079
+    },
+    "278891": {
+      "rank": "species",
+      "name": "Cheilodipterus intermedius",
+      "parent_id": 206449
+    },
+    "209371": {
+      "rank": "species",
+      "name": "Cheilodipterus quinquelineatus",
+      "parent_id": 206449
+    },
+    "203854": {
+      "rank": "genus",
+      "name": "Cirripectes",
+      "parent_id": 710670
+    },
+    "219266": {
+      "rank": "species",
+      "name": "Cirripectes castaneus",
+      "parent_id": 203854
+    },
+    "219257": {
+      "rank": "species",
+      "name": "Cirripectes filamentosus",
+      "parent_id": 203854
+    },
+    "280377": {
+      "rank": "species",
+      "name": "Congrogadus malayanus",
+      "parent_id": 268828
+    },
+    "280378": {
+      "rank": "species",
+      "name": "Congrogadus spinifer",
+      "parent_id": 268828
+    },
+    "204522": {
+      "rank": "genus",
+      "name": "Gnatholepis",
+      "parent_id": 267095
+    },
+    "219476": {
+      "rank": "species",
+      "name": "Gnatholepis cauerensis",
+      "parent_id": 204522
+    },
+    "277492": {
+      "rank": "species",
+      "name": "Gnatholepis gymnocara",
+      "parent_id": 204522
+    },
+    "206627": {
+      "rank": "genus",
+      "name": "Leptoscarus",
+      "parent_id": 1844756
+    },
+    "219091": {
+      "rank": "species",
+      "name": "Leptoscarus vaigiensis",
+      "parent_id": 206627
+    },
+    "276519": {
+      "rank": "species",
+      "name": "Lutjanus adetii",
+      "parent_id": 159791
+    },
+    "276526": {
+      "rank": "species",
+      "name": "Lutjanus bitaeniatus",
+      "parent_id": 159791
+    },
+    "276712": {
+      "rank": "species",
+      "name": "Luzonichthys earlei",
+      "parent_id": 203852
+    },
+    "206852": {
+      "rank": "genus",
+      "name": "Pervagor",
+      "parent_id": 125610
+    },
+    "279221": {
+      "rank": "species",
+      "name": "Pervagor alternans",
+      "parent_id": 206852
+    },
+    "220073": {
+      "rank": "species",
+      "name": "Pervagor aspricaudus",
+      "parent_id": 206852
+    },
+    "220072": {
+      "rank": "species",
+      "name": "Pervagor janthinosoma",
+      "parent_id": 206852
+    },
+    "220071": {
+      "rank": "species",
+      "name": "Pervagor melanocephalus",
+      "parent_id": 206852
+    },
+    "125553": {
+      "rank": "family",
+      "name": "Pomacentridae",
+      "parent_id": 1517546
+    },
+    "204335": {
+      "rank": "genus",
+      "name": "Plectroglyphidodon",
+      "parent_id": 125553
+    },
+    "1605251": {
+      "rank": "species",
+      "name": "Plectroglyphidodon apicalis",
+      "parent_id": 204335
+    },
+    "1605252": {
+      "rank": "species",
+      "name": "Plectroglyphidodon gascoynei",
+      "parent_id": 204335
+    },
+    "826591": {
+      "rank": "subfamily",
+      "name": "Pseudamiinae",
+      "parent_id": 125518
+    },
+    "203991": {
+      "rank": "genus",
+      "name": "Pseudamia",
+      "parent_id": 826591
+    },
+    "209298": {
+      "rank": "species",
+      "name": "Pseudamia gelatinosa",
+      "parent_id": 203991
+    },
+    "203822": {
+      "rank": "genus",
+      "name": "Stegastes",
+      "parent_id": 125553
+    },
+    "218847": {
+      "rank": "species",
+      "name": "Stegastes albifasciatus",
+      "parent_id": 203822
+    },
+    "206258": {
+      "rank": "genus",
+      "name": "Suezichthys",
+      "parent_id": 1843756
+    },
+    "278737": {
+      "rank": "species",
+      "name": "Suezichthys aylingi",
+      "parent_id": 206258
     }
   },
   "species_mappings": [
@@ -102984,6 +103154,314 @@
       "authority_unacceptreason": null,
       "name_authority": "(Valenciennes, 1837)",
       "accepted_authority": "(Valenciennes, 1837)"
+    },
+    {
+      "report": "SUP-KEY-456-CONTEXT",
+      "name_in_source": "Aporops bilinearis",
+      "aphia_id_in_source": 218170,
+      "accepted_name": "Aporops bilinearis",
+      "accepted_aphia_id": 218170,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218170",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aporops%20bilinearis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Schultz, 1943",
+      "accepted_authority": "Schultz, 1943"
+    },
+    {
+      "report": "SUP-KEY-448-CONTEXT",
+      "name_in_source": "Cheilodipterus intermedius",
+      "aphia_id_in_source": 278891,
+      "accepted_name": "Cheilodipterus intermedius",
+      "accepted_aphia_id": 278891,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278891",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cheilodipterus%20intermedius?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gon, 1993",
+      "accepted_authority": "Gon, 1993"
+    },
+    {
+      "report": "SUP-KEY-448-CONTEXT",
+      "name_in_source": "Cheilodipterus quinquelineatus",
+      "aphia_id_in_source": 209371,
+      "accepted_name": "Cheilodipterus quinquelineatus",
+      "accepted_aphia_id": 209371,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/209371",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cheilodipterus%20quinquelineatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Cuvier, 1828",
+      "accepted_authority": "Cuvier, 1828"
+    },
+    {
+      "report": "SUP-KEY-446-CONTEXT",
+      "name_in_source": "Cirripectes castaneus",
+      "aphia_id_in_source": 219266,
+      "accepted_name": "Cirripectes castaneus",
+      "accepted_aphia_id": 219266,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219266",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cirripectes%20castaneus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1836)",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "SUP-KEY-446-CONTEXT",
+      "name_in_source": "Cirripectes filamentosus",
+      "aphia_id_in_source": 219257,
+      "accepted_name": "Cirripectes filamentosus",
+      "accepted_aphia_id": 219257,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219257",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cirripectes%20filamentosus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Alleyne & MacLeay, 1877)",
+      "accepted_authority": "(Alleyne & MacLeay, 1877)"
+    },
+    {
+      "report": "KEY-450",
+      "name_in_source": "Congrogadus malayanus",
+      "aphia_id_in_source": 280377,
+      "accepted_name": "Congrogadus malayanus",
+      "accepted_aphia_id": 280377,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280377",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Congrogadus%20malayanus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Weber, 1909)",
+      "accepted_authority": "(Weber, 1909)"
+    },
+    {
+      "report": "KEY-450",
+      "name_in_source": "Congrogadus spinifer",
+      "aphia_id_in_source": 280378,
+      "accepted_name": "Congrogadus spinifer",
+      "accepted_aphia_id": 280378,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280378",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Congrogadus%20spinifer?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Borodin, 1933)",
+      "accepted_authority": "(Borodin, 1933)"
+    },
+    {
+      "report": "SUP-KEY-454-CONTEXT",
+      "name_in_source": "Gnatholepis cauerensis",
+      "aphia_id_in_source": 219476,
+      "accepted_name": "Gnatholepis cauerensis",
+      "accepted_aphia_id": 219476,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219476",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gnatholepis%20cauerensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "SUP-KEY-454-CONTEXT",
+      "name_in_source": "Gnatholepis gymnocara",
+      "aphia_id_in_source": 277492,
+      "accepted_name": "Gnatholepis gymnocara",
+      "accepted_aphia_id": 277492,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277492",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gnatholepis%20gymnocara?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Greenfield, 2001",
+      "accepted_authority": "Randall & Greenfield, 2001"
+    },
+    {
+      "report": "KEY-449",
+      "name_in_source": "Leptoscarus vaigiensis",
+      "aphia_id_in_source": 219091,
+      "accepted_name": "Leptoscarus vaigiensis",
+      "accepted_aphia_id": 219091,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219091",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Leptoscarus%20vaigiensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Quoy & Gaimard, 1824)",
+      "accepted_authority": "(Quoy & Gaimard, 1824)"
+    },
+    {
+      "report": "SUP-KEY-452-CONTEXT",
+      "name_in_source": "Lutjanus adetii",
+      "aphia_id_in_source": 276519,
+      "accepted_name": "Lutjanus adetii",
+      "accepted_aphia_id": 276519,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276519",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lutjanus%20adetii?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1873)",
+      "accepted_authority": "(Castelnau, 1873)"
+    },
+    {
+      "report": "SUP-KEY-452-CONTEXT",
+      "name_in_source": "Lutjanus bitaeniatus",
+      "aphia_id_in_source": 276526,
+      "accepted_name": "Lutjanus bitaeniatus",
+      "accepted_aphia_id": 276526,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276526",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lutjanus%20bitaeniatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1830)",
+      "accepted_authority": "(Valenciennes, 1830)"
+    },
+    {
+      "report": "KEY-455",
+      "name_in_source": "Luzonichthys earlei",
+      "aphia_id_in_source": 276712,
+      "accepted_name": "Luzonichthys earlei",
+      "accepted_aphia_id": 276712,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276712",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Luzonichthys%20earlei?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1981",
+      "accepted_authority": "Randall, 1981"
+    },
+    {
+      "report": "KEY-451",
+      "name_in_source": "Pervagor alternans",
+      "aphia_id_in_source": 279221,
+      "accepted_name": "Pervagor alternans",
+      "accepted_aphia_id": 279221,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279221",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pervagor%20alternans?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ogilby, 1899)",
+      "accepted_authority": "(Ogilby, 1899)"
+    },
+    {
+      "report": "KEY-451",
+      "name_in_source": "Pervagor aspricaudus",
+      "aphia_id_in_source": 220073,
+      "accepted_name": "Pervagor aspricaudus",
+      "accepted_aphia_id": 220073,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220073",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pervagor%20aspricaudus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hollard, 1854)",
+      "accepted_authority": "(Hollard, 1854)"
+    },
+    {
+      "report": "KEY-451",
+      "name_in_source": "Pervagor janthinosoma",
+      "aphia_id_in_source": 220072,
+      "accepted_name": "Pervagor janthinosoma",
+      "accepted_aphia_id": 220072,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220072",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pervagor%20janthinosoma?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1854)",
+      "accepted_authority": "(Bleeker, 1854)"
+    },
+    {
+      "report": "KEY-451",
+      "name_in_source": "Pervagor melanocephalus",
+      "aphia_id_in_source": 220071,
+      "accepted_name": "Pervagor melanocephalus",
+      "accepted_aphia_id": 220071,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220071",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pervagor%20melanocephalus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-453",
+      "name_in_source": "Plectroglyphidodon apicalis",
+      "aphia_id_in_source": 1605251,
+      "accepted_name": "Plectroglyphidodon apicalis",
+      "accepted_aphia_id": 1605251,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605251",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectroglyphidodon%20apicalis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(De Vis, 1885)",
+      "accepted_authority": "(De Vis, 1885)"
+    },
+    {
+      "report": "KEY-453",
+      "name_in_source": "Plectroglyphidodon gascoynei",
+      "aphia_id_in_source": 1605252,
+      "accepted_name": "Plectroglyphidodon gascoynei",
+      "accepted_aphia_id": 1605252,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1605252",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectroglyphidodon%20gascoynei?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1964)",
+      "accepted_authority": "(Whitley, 1964)"
+    },
+    {
+      "report": "KEY-447",
+      "name_in_source": "Pseudamia gelatinosa",
+      "aphia_id_in_source": 209298,
+      "accepted_name": "Pseudamia gelatinosa",
+      "accepted_aphia_id": 209298,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/209298",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudamia%20gelatinosa?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith, 1956",
+      "accepted_authority": "Smith, 1956"
+    },
+    {
+      "report": "KEY-453",
+      "name_in_source": "Stegastes albifasciatus",
+      "aphia_id_in_source": 218847,
+      "accepted_name": "Stegastes albifasciatus",
+      "accepted_aphia_id": 218847,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218847",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stegastes%20albifasciatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Schlegel & Müller, 1839)",
+      "accepted_authority": "(Schlegel & Müller, 1839)"
+    },
+    {
+      "report": "KEY-445",
+      "name_in_source": "Suezichthys aylingi",
+      "aphia_id_in_source": 278737,
+      "accepted_name": "Suezichthys aylingi",
+      "accepted_aphia_id": 278737,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278737",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Suezichthys%20aylingi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Russell, 1985",
+      "accepted_authority": "Russell, 1985"
     }
   ],
   "unresolved_name_notes": [
