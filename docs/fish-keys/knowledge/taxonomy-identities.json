@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4824 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4828 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34800,6 +34800,56 @@
       "rank": "species",
       "name": "Tetragonopterus denticulatus",
       "parent_id": 826640
+    },
+    "843384": {
+      "rank": "subfamily",
+      "name": "Triglinae",
+      "parent_id": 125598
+    },
+    "126178": {
+      "rank": "genus",
+      "name": "Chelidonichthys",
+      "parent_id": 843384
+    },
+    "127262": {
+      "rank": "species",
+      "name": "Chelidonichthys lucerna",
+      "parent_id": 126178
+    },
+    "125733": {
+      "rank": "genus",
+      "name": "Melanogrammus",
+      "parent_id": 125469
+    },
+    "126437": {
+      "rank": "species",
+      "name": "Melanogrammus aeglefinus",
+      "parent_id": 125733
+    },
+    "125589": {
+      "rank": "family",
+      "name": "Cottidae",
+      "parent_id": 154417
+    },
+    "126152": {
+      "rank": "genus",
+      "name": "Myoxocephalus",
+      "parent_id": 125589
+    },
+    "127203": {
+      "rank": "species",
+      "name": "Myoxocephalus scorpius",
+      "parent_id": 126152
+    },
+    "126154": {
+      "rank": "genus",
+      "name": "Triglops",
+      "parent_id": 125589
+    },
+    "127205": {
+      "rank": "species",
+      "name": "Triglops murrayi",
+      "parent_id": 126154
     }
   },
   "species_mappings": [
@@ -98546,6 +98596,62 @@
       "authority_unacceptreason": null,
       "name_authority": "Silva, Melo, Oliveira & Benine, 2013",
       "accepted_authority": "Silva, Melo, Oliveira & Benine, 2013"
+    },
+    {
+      "report": "KEY-59",
+      "name_in_source": "Chelidonichthys lucerna",
+      "aphia_id_in_source": 127262,
+      "accepted_name": "Chelidonichthys lucerna",
+      "accepted_aphia_id": 127262,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127262",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chelidonichthys%20lucerna?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-KEY-54-BALL2012-COD-HADDOCK",
+      "name_in_source": "Melanogrammus aeglefinus",
+      "aphia_id_in_source": 126437,
+      "accepted_name": "Melanogrammus aeglefinus",
+      "accepted_aphia_id": 126437,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126437",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Melanogrammus%20aeglefinus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-60",
+      "name_in_source": "Myoxocephalus scorpius",
+      "aphia_id_in_source": 127203,
+      "accepted_name": "Myoxocephalus scorpius",
+      "accepted_aphia_id": 127203,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127203",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myoxocephalus%20scorpius?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-60",
+      "name_in_source": "Triglops murrayi",
+      "aphia_id_in_source": 127205,
+      "accepted_name": "Triglops murrayi",
+      "accepted_aphia_id": 127205,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127205",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triglops%20murrayi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1888",
+      "accepted_authority": "Günther, 1888"
     }
   ],
   "unresolved_name_notes": [
