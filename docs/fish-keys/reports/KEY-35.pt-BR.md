@@ -1,0 +1,7 @@
+# KEY 35 — Pogonophryne mentella group short-barbel 2013
+
+Original textual integral por ambos os leitores, sem alegar scan. Digital HTTP200 integral estruturalmente; 2 grupos/4 alternativas/3 posições. Original Polar Biology DOI10.1007/s00300-012-1258-4 full key textual, columns interleaved with references but three leaves complete; no scan. Text protected audit-only. Overlap vertebrae37; sex-specific adult male D2; not generic photo. Separate CC BY3 ZooKeys2013 PMC3689112 Table1 three target taxa explicitly cited from prior protected papers, not own observations; no export. New own P.neyelovi is not terminal, no addition. No independent permitted diagnostic facts. Shandikov et al 2013 original author uploaded full paper https://www.researchgate.net/publication/257396662_Pogonophryne_tronio_a_new_species_of_Antarctic_short-barbeled_plunderfish_Perciformes_Notothenioidei_Artedidraconidae_from_the_deep_Ross_Sea_with_new_data_on_Pogonophryne_brevibarbata 2/4/3 original and digital congruent, protected audit only. Later Shandikov&Eakin2013 CC BY3 https://zookeys.pensoft.net/article_preview.php?id=3071 expanded subgroup four incl neyelovi, not count as key35 terminal.
+
+ZooKeys2013 CC BY3 T1 comparadores citados explicitamente de trabalhos prévios, nenhum dado próprio de espécie terminal. Fonte protegida do original audit-only, sem exportar citações como dados próprios.
+
+0 SUP false; nenhuma validação de modelo ou generalização.
