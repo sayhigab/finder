@@ -11,3 +11,5 @@ Reconciliation: Post-freeze independent direct reading of USGS/NOAA L. auritus c
 Released observations: {"knowledge":12,"historical":0,"rank-evidence":0,"supplement":2}. No key text copied, rank/species transfer or pooled cohorts.
 
 Integração estrita: 12 fatos USGS e dois suplementares não liberados; terceira leitura cega não teve acesso ao original (HTTP 403). Entrada audit-only até confirmação independente.
+
+Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.

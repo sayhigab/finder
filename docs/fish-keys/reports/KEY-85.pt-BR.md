@@ -7,3 +7,5 @@ Digital integral. Original Muus1999 indisponível. Goode & Bean1895 recotejo dir
 0 fatos históricos sem inferência . Nenhum texto protegido reutilizado.
 
 Auditoria anterior intacta, sem fatos candidatos; terceira leitura de fontes históricas não reabriu chave.
+
+Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.

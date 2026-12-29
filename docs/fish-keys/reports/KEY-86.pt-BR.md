@@ -7,3 +7,5 @@ Original 42/84/43 pp378–385 integral em duas leituras; p378 imagem confirma sa
 26 fatos históricos sem inferência, suplemento separado. Nenhum texto protegido reutilizado.
 
 Terceira leitura cega J&E 1896 entradas 349/350 confirma 26 de 28 fatos; excluir as duas fórmulas nomeadas faríngeas porque própria descrição lê apenas teeth 4–4. Fórmula literal confirmada, tipo anatômico não explicitado na extração cega. SUP separado, sem contar chave bloqueada.
+
+Classificação cumulativa: original independente integral de 42 grupos e 43 posições com evidência histórica associada em SUP-PIMEPHALES-JORDAN-EVERMANN1896. Versão digital permanece em quarentena; o original, não uma reparação digital, é contabilizado.

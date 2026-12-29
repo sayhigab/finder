@@ -5,3 +5,5 @@ Both independent freezes compared. Original and digital structural counts agree,
 Original and digital divergences documented without reconstruction. Licensed evidence only after corroboration, inference eligible false.
 
 Integração estrita: 12 fatos USGS e dois suplementares não liberados; terceira leitura cega não teve acesso ao original (HTTP 403). Entrada audit-only até confirmação independente.
+
+Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.

@@ -5,3 +5,5 @@ Primeira e segunda congeladas e SHA verificados. Digital integral. Original Muus
 0 fatos históricos aceitos; inference_eligible false.
 
 Auditoria anterior intacta, sem fatos candidatos; terceira leitura de fontes históricas não reabriu chave.
+
+Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.

@@ -9,3 +9,5 @@ Independent second: Original deepwater M. quadricornis concept not automatically
 Reconciliation: Source material has exact taxonomic and numerical disagreement; original integral but no licensed comparative source verified by both. Audit only.
 
 Released observations: {"knowledge":0,"historical":0,"rank-evidence":0,"supplement":0}. No key text copied, rank/species transfer or pooled cohorts.
+
+Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.
