@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4906 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4924 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35590,6 +35590,141 @@
       "rank": "species",
       "name": "Trachystoma petardi",
       "parent_id": 297962
+    },
+    "151916": {
+      "rank": "family",
+      "name": "Anomalopidae",
+      "parent_id": 1517487
+    },
+    "268325": {
+      "rank": "genus",
+      "name": "Anomalops",
+      "parent_id": 151916
+    },
+    "279629": {
+      "rank": "species",
+      "name": "Anomalops katoptron",
+      "parent_id": 268325
+    },
+    "125605": {
+      "rank": "family",
+      "name": "Centriscidae",
+      "parent_id": 10327
+    },
+    "154404": {
+      "rank": "subfamily",
+      "name": "Centriscinae",
+      "parent_id": 125605
+    },
+    "205389": {
+      "rank": "genus",
+      "name": "Centriscus",
+      "parent_id": 154404
+    },
+    "217970": {
+      "rank": "species",
+      "name": "Centriscus scutatus",
+      "parent_id": 205389
+    },
+    "203981": {
+      "rank": "genus",
+      "name": "Centroberyx",
+      "parent_id": 125456
+    },
+    "276891": {
+      "rank": "species",
+      "name": "Centroberyx affinis",
+      "parent_id": 203981
+    },
+    "276893": {
+      "rank": "species",
+      "name": "Centroberyx druzhinini",
+      "parent_id": 203981
+    },
+    "220012": {
+      "rank": "species",
+      "name": "Euleptorhamphus viridis",
+      "parent_id": 159274
+    },
+    "217926": {
+      "rank": "species",
+      "name": "Myripristis adusta",
+      "parent_id": 159383
+    },
+    "217927": {
+      "rank": "species",
+      "name": "Myripristis berndti",
+      "parent_id": 159383
+    },
+    "217925": {
+      "rank": "species",
+      "name": "Myripristis murdjan",
+      "parent_id": 159383
+    },
+    "217930": {
+      "rank": "species",
+      "name": "Neoniphon aurolineatus",
+      "parent_id": 159391
+    },
+    "159393": {
+      "rank": "species",
+      "name": "Neoniphon sammara",
+      "parent_id": 159391
+    },
+    "276207": {
+      "rank": "species",
+      "name": "Ostichthys japonicus",
+      "parent_id": 159398
+    },
+    "217934": {
+      "rank": "species",
+      "name": "Ostichthys kaianus",
+      "parent_id": 159398
+    },
+    "125694": {
+      "rank": "genus",
+      "name": "Parexocoetus",
+      "parent_id": 125452
+    },
+    "217872": {
+      "rank": "species",
+      "name": "Parexocoetus brachypterus",
+      "parent_id": 125694
+    },
+    "159365": {
+      "rank": "genus",
+      "name": "Photoblepharon",
+      "parent_id": 151916
+    },
+    "276188": {
+      "rank": "species",
+      "name": "Photoblepharon palpebratum",
+      "parent_id": 159365
+    },
+    "206136": {
+      "rank": "genus",
+      "name": "Pristilepis",
+      "parent_id": 267056
+    },
+    "217938": {
+      "rank": "species",
+      "name": "Pristilepis oligolepis",
+      "parent_id": 206136
+    },
+    "217950": {
+      "rank": "species",
+      "name": "Sargocentron spiniferum",
+      "parent_id": 125704
+    },
+    "272146": {
+      "rank": "species",
+      "name": "Tylosurus gavialoides",
+      "parent_id": 125690
+    },
+    "367200": {
+      "rank": "species",
+      "name": "Centriscus cristatus",
+      "parent_id": 205389
     }
   },
   "species_mappings": [
@@ -100512,6 +100647,259 @@
       "authority_unacceptreason": null,
       "name_authority": "(Castelnau, 1875)",
       "accepted_authority": "(Castelnau, 1875)"
+    },
+    {
+      "report": "SUP-KEY-193-CONTEXT",
+      "name_in_source": "Anomalops katoptron",
+      "aphia_id_in_source": 279629,
+      "accepted_name": "Anomalops katoptron",
+      "accepted_aphia_id": 279629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Anomalops%20katoptron?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1856)",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "KEY-203",
+      "name_in_source": "Centriscus scutatus",
+      "aphia_id_in_source": 217970,
+      "accepted_name": "Centriscus scutatus",
+      "accepted_aphia_id": 217970,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217970",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Centriscus%20scutatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "SUP-KEY-195-CONTEXT",
+      "name_in_source": "Centroberyx affinis",
+      "aphia_id_in_source": 276891,
+      "accepted_name": "Centroberyx affinis",
+      "accepted_aphia_id": 276891,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276891",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Centroberyx%20affinis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1859)",
+      "accepted_authority": "(Günther, 1859)"
+    },
+    {
+      "report": "SUP-KEY-195-CONTEXT",
+      "name_in_source": "Centroberyx druzhinini",
+      "aphia_id_in_source": 276893,
+      "accepted_name": "Centroberyx druzhinini",
+      "accepted_aphia_id": 276893,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276893",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Centroberyx%20druzhinini?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Busakhin, 1981)",
+      "accepted_authority": "(Busakhin, 1981)"
+    },
+    {
+      "report": "SUP-KEY-192-CONTEXT",
+      "name_in_source": "Euleptorhamphus viridis",
+      "aphia_id_in_source": 220012,
+      "accepted_name": "Euleptorhamphus viridis",
+      "accepted_aphia_id": 220012,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220012",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Euleptorhamphus%20viridis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(van Hasselt, 1823)",
+      "accepted_authority": "(van Hasselt, 1823)"
+    },
+    {
+      "report": "SUP-KEY-197-CONTEXT",
+      "name_in_source": "Myripristis adusta",
+      "aphia_id_in_source": 217926,
+      "accepted_name": "Myripristis adusta",
+      "accepted_aphia_id": 217926,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217926",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myripristis%20adusta?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1853",
+      "accepted_authority": "Bleeker, 1853"
+    },
+    {
+      "report": "SUP-KEY-197-CONTEXT",
+      "name_in_source": "Myripristis berndti",
+      "aphia_id_in_source": 217927,
+      "accepted_name": "Myripristis berndti",
+      "accepted_aphia_id": 217927,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217927",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myripristis%20berndti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Jordan & Evermann, 1903",
+      "accepted_authority": "Jordan & Evermann, 1903"
+    },
+    {
+      "report": "SUP-KEY-197-CONTEXT",
+      "name_in_source": "Myripristis murdjan",
+      "aphia_id_in_source": 217925,
+      "accepted_name": "Myripristis murdjan",
+      "accepted_aphia_id": 217925,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myripristis%20murdjan?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-198",
+      "name_in_source": "Neoniphon aurolineatus",
+      "aphia_id_in_source": 217930,
+      "accepted_name": "Neoniphon aurolineatus",
+      "accepted_aphia_id": 217930,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217930",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neoniphon%20aurolineatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Liénard, 1839)",
+      "accepted_authority": "(Liénard, 1839)"
+    },
+    {
+      "report": "KEY-198",
+      "name_in_source": "Neoniphon sammara",
+      "aphia_id_in_source": 159393,
+      "accepted_name": "Neoniphon sammara",
+      "accepted_aphia_id": 159393,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159393",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neoniphon%20sammara?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-199",
+      "name_in_source": "Ostichthys japonicus",
+      "aphia_id_in_source": 276207,
+      "accepted_name": "Ostichthys japonicus",
+      "accepted_aphia_id": 276207,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276207",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ostichthys%20japonicus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1829)",
+      "accepted_authority": "(Cuvier, 1829)"
+    },
+    {
+      "report": "KEY-199",
+      "name_in_source": "Ostichthys kaianus",
+      "aphia_id_in_source": 217934,
+      "accepted_name": "Ostichthys kaianus",
+      "accepted_aphia_id": 217934,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217934",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ostichthys%20kaianus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1880)",
+      "accepted_authority": "(Günther, 1880)"
+    },
+    {
+      "report": "SUP-KEY-191-CONTEXT",
+      "name_in_source": "Parexocoetus brachypterus",
+      "aphia_id_in_source": 217872,
+      "accepted_name": "Parexocoetus brachypterus",
+      "accepted_aphia_id": 217872,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217872",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parexocoetus%20brachypterus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1846)",
+      "accepted_authority": "(Richardson, 1846)"
+    },
+    {
+      "report": "SUP-KEY-193-CONTEXT",
+      "name_in_source": "Photoblepharon palpebratum",
+      "aphia_id_in_source": 276188,
+      "accepted_name": "Photoblepharon palpebratum",
+      "accepted_aphia_id": 276188,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276188",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Photoblepharon%20palpebratum?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boddaert, 1781)",
+      "accepted_authority": "(Boddaert, 1781)"
+    },
+    {
+      "report": "SUP-KEY-196-CONTEXT",
+      "name_in_source": "Pristilepis oligolepis",
+      "aphia_id_in_source": 217938,
+      "accepted_name": "Pristilepis oligolepis",
+      "accepted_aphia_id": 217938,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217938",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pristilepis%20oligolepis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1941)",
+      "accepted_authority": "(Whitley, 1941)"
+    },
+    {
+      "report": "SUP-KEY-200-FOA",
+      "name_in_source": "Sargocentron spiniferum",
+      "aphia_id_in_source": 217950,
+      "accepted_name": "Sargocentron spiniferum",
+      "accepted_aphia_id": 217950,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217950",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sargocentron%20spiniferum?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "SUP-KEY-190-CONTEXT",
+      "name_in_source": "Tylosurus gavialoides",
+      "aphia_id_in_source": 272146,
+      "accepted_name": "Tylosurus gavialoides",
+      "accepted_aphia_id": 272146,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272146",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tylosurus%20gavialoides?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1873)",
+      "accepted_authority": "(Castelnau, 1873)"
+    },
+    {
+      "report": "KEY-203",
+      "name_in_source": "Centriscus cristatus",
+      "aphia_id_in_source": 367200,
+      "accepted_name": "Centriscus cristatus",
+      "accepted_aphia_id": 367200,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/367200",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Centriscus%20cristatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(De Vis, 1885)",
+      "accepted_authority": "(De Vis, 1885)",
+      "disambiguation": "FoA profile heading Centriscus cristatus (De Vis 1885), https://fishesofaustralia.net.au/home/species/3164; not McCulloch 1914"
     }
   ],
   "unresolved_name_notes": [
