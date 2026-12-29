@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4828 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4843 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34850,6 +34850,171 @@
       "rank": "species",
       "name": "Triglops murrayi",
       "parent_id": 126154
+    },
+    "156706": {
+      "rank": "genus",
+      "name": "Arothron",
+      "parent_id": 125612
+    },
+    "219932": {
+      "rank": "species",
+      "name": "Arothron reticularis",
+      "parent_id": 156706
+    },
+    "1848464": {
+      "rank": "subfamily",
+      "name": "Dalliinae",
+      "parent_id": 154207
+    },
+    "268944": {
+      "rank": "genus",
+      "name": "Dallia",
+      "parent_id": 1848464
+    },
+    "1020019": {
+      "rank": "species",
+      "name": "Dallia pectoralis",
+      "parent_id": 268944
+    },
+    "1915405": {
+      "rank": "subfamily",
+      "name": "Microstominae",
+      "parent_id": 125579
+    },
+    "126114": {
+      "rank": "genus",
+      "name": "Glyptocephalus",
+      "parent_id": 1915405
+    },
+    "127136": {
+      "rank": "species",
+      "name": "Glyptocephalus cynoglossus",
+      "parent_id": 126114
+    },
+    "1517444": {
+      "rank": "order",
+      "name": "Hiodontiformes",
+      "parent_id": 293496
+    },
+    "154642": {
+      "rank": "family",
+      "name": "Hiodontidae",
+      "parent_id": 1517444
+    },
+    "269403": {
+      "rank": "genus",
+      "name": "Hiodon",
+      "parent_id": 154642
+    },
+    "567532": {
+      "rank": "species",
+      "name": "Hiodon alosoides",
+      "parent_id": 269403
+    },
+    "590492": {
+      "rank": "species",
+      "name": "Hiodon tergisus",
+      "parent_id": 269403
+    },
+    "126116": {
+      "rank": "genus",
+      "name": "Hippoglossus",
+      "parent_id": 1915406
+    },
+    "127138": {
+      "rank": "species",
+      "name": "Hippoglossus hippoglossus",
+      "parent_id": 126116
+    },
+    "10304": {
+      "rank": "order",
+      "name": "Osmeriformes",
+      "parent_id": 293496
+    },
+    "1848544": {
+      "rank": "suborder",
+      "name": "Osmeroidei",
+      "parent_id": 10304
+    },
+    "125513": {
+      "rank": "family",
+      "name": "Osmeridae",
+      "parent_id": 1848544
+    },
+    "254339": {
+      "rank": "genus",
+      "name": "Hypomesus",
+      "parent_id": 125513
+    },
+    "254556": {
+      "rank": "species",
+      "name": "Hypomesus olidus",
+      "parent_id": 254339
+    },
+    "127183": {
+      "rank": "species",
+      "name": "Oncorhynchus keta",
+      "parent_id": 126140
+    },
+    "125899": {
+      "rank": "genus",
+      "name": "Osmerus",
+      "parent_id": 125513
+    },
+    "126737": {
+      "rank": "species",
+      "name": "Osmerus mordax",
+      "parent_id": 125899
+    },
+    "270949": {
+      "rank": "genus",
+      "name": "Spirinchus",
+      "parent_id": 125513
+    },
+    "282844": {
+      "rank": "species",
+      "name": "Spirinchus thaleichthys",
+      "parent_id": 270949
+    },
+    "127023": {
+      "rank": "species",
+      "name": "Scomber scombrus",
+      "parent_id": 126063
+    },
+    "105814": {
+      "rank": "species",
+      "name": "Scyliorhinus canicula",
+      "parent_id": 105729
+    },
+    "105815": {
+      "rank": "species",
+      "name": "Scyliorhinus stellaris",
+      "parent_id": 105729
+    },
+    "271074": {
+      "rank": "genus",
+      "name": "Thaleichthys",
+      "parent_id": 125513
+    },
+    "282959": {
+      "rank": "species",
+      "name": "Thaleichthys pacificus",
+      "parent_id": 271074
+    },
+    "154211": {
+      "rank": "family",
+      "name": "Umbridae",
+      "parent_id": 154206
+    },
+    "154220": {
+      "rank": "genus",
+      "name": "Umbra",
+      "parent_id": 154211
+    },
+    "1022375": {
+      "rank": "species",
+      "name": "Umbra limi",
+      "parent_id": 154220
     }
   },
   "species_mappings": [
@@ -98652,6 +98817,244 @@
       "authority_unacceptreason": null,
       "name_authority": "Günther, 1888",
       "accepted_authority": "Günther, 1888"
+    },
+    {
+      "report": "SUP-KEY-77-KANG2020-AROTHRON",
+      "name_in_source": "Arothron reticularis",
+      "aphia_id_in_source": 219932,
+      "accepted_name": "Arothron reticularis",
+      "accepted_aphia_id": 219932,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219932",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Arothron%20reticularis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-82",
+      "name_in_source": "Dallia pectoralis",
+      "aphia_id_in_source": 1020019,
+      "accepted_name": "Dallia pectoralis",
+      "accepted_aphia_id": 1020019,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020019",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dallia%20pectoralis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bean, 1880",
+      "accepted_authority": "Bean, 1880"
+    },
+    {
+      "report": "KEY-70",
+      "name_in_source": "Glyptocephalus cynoglossus",
+      "aphia_id_in_source": 127136,
+      "accepted_name": "Glyptocephalus cynoglossus",
+      "accepted_aphia_id": 127136,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127136",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Glyptocephalus%20cynoglossus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-81",
+      "name_in_source": "Hiodon alosoides",
+      "aphia_id_in_source": 567532,
+      "accepted_name": "Hiodon alosoides",
+      "accepted_aphia_id": 567532,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/567532",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hiodon%20alosoides?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rafinesque, 1819)",
+      "accepted_authority": "(Rafinesque, 1819)"
+    },
+    {
+      "report": "KEY-81",
+      "name_in_source": "Hiodon tergisus",
+      "aphia_id_in_source": 590492,
+      "accepted_name": "Hiodon tergisus",
+      "accepted_aphia_id": 590492,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/590492",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hiodon%20tergisus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lesueur, 1818",
+      "accepted_authority": "Lesueur, 1818"
+    },
+    {
+      "report": "KEY-70",
+      "name_in_source": "Hippoglossus hippoglossus",
+      "aphia_id_in_source": 127138,
+      "accepted_name": "Hippoglossus hippoglossus",
+      "accepted_aphia_id": 127138,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127138",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hippoglossus%20hippoglossus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-KEY-80-JORDAN-EVERMANN1896",
+      "name_in_source": "Hypomesus olidus",
+      "aphia_id_in_source": 254556,
+      "accepted_name": "Hypomesus olidus",
+      "accepted_aphia_id": 254556,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/254556",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypomesus%20olidus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pallas, 1814)",
+      "accepted_authority": "(Pallas, 1814)"
+    },
+    {
+      "report": "KEY-83",
+      "name_in_source": "Lucius lucius",
+      "aphia_id_in_source": 318946,
+      "accepted_name": "Esox lucius",
+      "accepted_aphia_id": 154210,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20lucius?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "KEY-79",
+      "name_in_source": "Oncorhynchus keta",
+      "aphia_id_in_source": 127183,
+      "accepted_name": "Oncorhynchus keta",
+      "accepted_aphia_id": 127183,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127183",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Oncorhynchus%20keta?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Walbaum, 1792)",
+      "accepted_authority": "(Walbaum, 1792)"
+    },
+    {
+      "report": "KEY-79",
+      "name_in_source": "Oncorhynchus tschawytscha",
+      "aphia_id_in_source": 400267,
+      "accepted_name": "Oncorhynchus tshawytscha",
+      "accepted_aphia_id": 158075,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/158075",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Oncorhynchus%20tschawytscha?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "misspelling",
+      "name_authority": "(Walbaum, 1792)",
+      "accepted_authority": "(Walbaum, 1792)"
+    },
+    {
+      "report": "SUP-KEY-80-JORDAN-EVERMANN1896",
+      "name_in_source": "Osmerus mordax",
+      "aphia_id_in_source": 126737,
+      "accepted_name": "Osmerus mordax",
+      "accepted_aphia_id": 126737,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126737",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Osmerus%20mordax?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Mitchill, 1814)",
+      "accepted_authority": "(Mitchill, 1814)"
+    },
+    {
+      "report": "SUP-KEY-80-JORDAN-EVERMANN1896",
+      "name_in_source": "Osmerus thaleichthys",
+      "aphia_id_in_source": 301850,
+      "accepted_name": "Spirinchus thaleichthys",
+      "accepted_aphia_id": 282844,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282844",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Osmerus%20thaleichthys?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ayres, 1860",
+      "accepted_authority": "(Ayres, 1860)"
+    },
+    {
+      "report": "KEY-69",
+      "name_in_source": "Scomber scombrus",
+      "aphia_id_in_source": 127023,
+      "accepted_name": "Scomber scombrus",
+      "accepted_aphia_id": 127023,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/127023",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scomber%20scombrus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "KEY-73",
+      "name_in_source": "Scyliorhinus canicula",
+      "aphia_id_in_source": 105814,
+      "accepted_name": "Scyliorhinus canicula",
+      "accepted_aphia_id": 105814,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105814",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scyliorhinus%20canicula?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-73",
+      "name_in_source": "Scyliorhinus stellaris",
+      "aphia_id_in_source": 105815,
+      "accepted_name": "Scyliorhinus stellaris",
+      "accepted_aphia_id": 105815,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105815",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scyliorhinus%20stellaris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-KEY-80-JORDAN-EVERMANN1896",
+      "name_in_source": "Thaleichthys pacificus",
+      "aphia_id_in_source": 282959,
+      "accepted_name": "Thaleichthys pacificus",
+      "accepted_aphia_id": 282959,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282959",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Thaleichthys%20pacificus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1836)",
+      "accepted_authority": "(Richardson, 1836)"
+    },
+    {
+      "report": "KEY-82",
+      "name_in_source": "Umbra limi",
+      "aphia_id_in_source": 1022375,
+      "accepted_name": "Umbra limi",
+      "accepted_aphia_id": 1022375,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1022375",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Umbra%20limi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kirtland, 1840)",
+      "accepted_authority": "(Kirtland, 1840)"
     }
   ],
   "unresolved_name_notes": [
@@ -98943,6 +99346,30 @@
       "name_in_source": "Fundulus sjoestedti",
       "reason": "0 exact nominal records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Fundulus%20sjoestedti?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-83",
+      "name_in_source": "Lucius americanus",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20americanus?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-83",
+      "name_in_source": "Lucius masquinongy",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20masquinongy?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-83",
+      "name_in_source": "Lucius reticulatus",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20reticulatus?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-83",
+      "name_in_source": "Lucius vermiculatus",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20vermiculatus?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
