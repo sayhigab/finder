@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4969 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4983 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36195,6 +36195,101 @@
       "rank": "species",
       "name": "Priacanthus fitchi",
       "parent_id": 126049
+    },
+    "125933": {
+      "rank": "genus",
+      "name": "Alectis",
+      "parent_id": 125523
+    },
+    "159629": {
+      "rank": "species",
+      "name": "Alectis ciliaris",
+      "parent_id": 125933
+    },
+    "217697": {
+      "rank": "species",
+      "name": "Electrona antarctica",
+      "parent_id": 125821
+    },
+    "234638": {
+      "rank": "species",
+      "name": "Electrona carlsbergi",
+      "parent_id": 125821
+    },
+    "218378": {
+      "rank": "species",
+      "name": "Malacanthus brevirostris",
+      "parent_id": 204377
+    },
+    "218377": {
+      "rank": "species",
+      "name": "Malacanthus latovittatus",
+      "parent_id": 204377
+    },
+    "125941": {
+      "rank": "genus",
+      "name": "Pseudocaranx",
+      "parent_id": 125523
+    },
+    "273282": {
+      "rank": "species",
+      "name": "Pseudocaranx wrighti",
+      "parent_id": 125941
+    },
+    "218434": {
+      "rank": "species",
+      "name": "Scomberoides lysan",
+      "parent_id": 204103
+    },
+    "297781": {
+      "rank": "genus",
+      "name": "Scyris",
+      "parent_id": 125523
+    },
+    "1888072": {
+      "rank": "species",
+      "name": "Scyris indica",
+      "parent_id": 297781
+    },
+    "125942": {
+      "rank": "genus",
+      "name": "Selar",
+      "parent_id": 125523
+    },
+    "126813": {
+      "rank": "species",
+      "name": "Selar boops",
+      "parent_id": 125942
+    },
+    "159646": {
+      "rank": "species",
+      "name": "Selar crumenophthalmus",
+      "parent_id": 125942
+    },
+    "276649": {
+      "rank": "species",
+      "name": "Seriola hippos",
+      "parent_id": 125944
+    },
+    "218436": {
+      "rank": "species",
+      "name": "Seriola lalandi",
+      "parent_id": 125944
+    },
+    "126818": {
+      "rank": "species",
+      "name": "Seriola rivoliana",
+      "parent_id": 125944
+    },
+    "125946": {
+      "rank": "genus",
+      "name": "Trachurus",
+      "parent_id": 125523
+    },
+    "273301": {
+      "rank": "species",
+      "name": "Trachurus declivis",
+      "parent_id": 125946
     }
   },
   "species_mappings": [
@@ -102000,6 +102095,202 @@
       "authority_unacceptreason": null,
       "name_authority": "Starnes, 1988",
       "accepted_authority": "Starnes, 1988"
+    },
+    {
+      "report": "KEY-256",
+      "name_in_source": "Alectis ciliaris",
+      "aphia_id_in_source": 159629,
+      "accepted_name": "Alectis ciliaris",
+      "accepted_aphia_id": 159629,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159629",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alectis%20ciliaris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1787)",
+      "accepted_authority": "(Bloch, 1787)"
+    },
+    {
+      "report": "KEY-250",
+      "name_in_source": "Electrona antarctica",
+      "aphia_id_in_source": 217697,
+      "accepted_name": "Electrona antarctica",
+      "accepted_aphia_id": 217697,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217697",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Electrona%20antarctica?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1878)",
+      "accepted_authority": "(Günther, 1878)"
+    },
+    {
+      "report": "KEY-250",
+      "name_in_source": "Electrona carlsbergi",
+      "aphia_id_in_source": 234638,
+      "accepted_name": "Electrona carlsbergi",
+      "accepted_aphia_id": 234638,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/234638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Electrona%20carlsbergi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Tåning, 1932)",
+      "accepted_authority": "(Tåning, 1932)"
+    },
+    {
+      "report": "SUP-C106A-252",
+      "name_in_source": "Malacanthus brevirostris",
+      "aphia_id_in_source": 218378,
+      "accepted_name": "Malacanthus brevirostris",
+      "accepted_aphia_id": 218378,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218378",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Malacanthus%20brevirostris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Guichenot, 1848",
+      "accepted_authority": "Guichenot, 1848"
+    },
+    {
+      "report": "SUP-C106A-252",
+      "name_in_source": "Malacanthus latovittatus",
+      "aphia_id_in_source": 218377,
+      "accepted_name": "Malacanthus latovittatus",
+      "accepted_aphia_id": 218377,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218377",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Malacanthus%20latovittatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1801)",
+      "accepted_authority": "(Lacepède, 1801)"
+    },
+    {
+      "report": "SUP-KEY-261-CONTEXT",
+      "name_in_source": "Pseudocaranx wrighti",
+      "aphia_id_in_source": 273282,
+      "accepted_name": "Pseudocaranx wrighti",
+      "accepted_aphia_id": 273282,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273282",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudocaranx%20wrighti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1931)",
+      "accepted_authority": "(Whitley, 1931)"
+    },
+    {
+      "report": "KEY-262",
+      "name_in_source": "Scomberoides lysan",
+      "aphia_id_in_source": 218434,
+      "accepted_name": "Scomberoides lysan",
+      "accepted_aphia_id": 218434,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218434",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scomberoides%20lysan?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "KEY-256",
+      "name_in_source": "Scyris indica",
+      "aphia_id_in_source": 1888072,
+      "accepted_name": "Scyris indica",
+      "accepted_aphia_id": 1888072,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1888072",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Scyris%20indica?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Rüppell, 1830",
+      "accepted_authority": "Rüppell, 1830"
+    },
+    {
+      "report": "KEY-263",
+      "name_in_source": "Selar boops",
+      "aphia_id_in_source": 126813,
+      "accepted_name": "Selar boops",
+      "accepted_aphia_id": 126813,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126813",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Selar%20boops?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-263",
+      "name_in_source": "Selar crumenophthalmus",
+      "aphia_id_in_source": 159646,
+      "accepted_name": "Selar crumenophthalmus",
+      "accepted_aphia_id": 159646,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159646",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Selar%20crumenophthalmus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1793)",
+      "accepted_authority": "(Bloch, 1793)"
+    },
+    {
+      "report": "KEY-264",
+      "name_in_source": "Seriola hippos",
+      "aphia_id_in_source": 276649,
+      "accepted_name": "Seriola hippos",
+      "accepted_aphia_id": 276649,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276649",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Seriola%20hippos?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1876",
+      "accepted_authority": "Günther, 1876"
+    },
+    {
+      "report": "KEY-264",
+      "name_in_source": "Seriola lalandi",
+      "aphia_id_in_source": 218436,
+      "accepted_name": "Seriola lalandi",
+      "accepted_aphia_id": 218436,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218436",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Seriola%20lalandi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1833",
+      "accepted_authority": "Valenciennes, 1833"
+    },
+    {
+      "report": "KEY-264",
+      "name_in_source": "Seriola rivoliana",
+      "aphia_id_in_source": 126818,
+      "accepted_name": "Seriola rivoliana",
+      "accepted_aphia_id": 126818,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126818",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Seriola%20rivoliana?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Valenciennes, 1833",
+      "accepted_authority": "Valenciennes, 1833"
+    },
+    {
+      "report": "KEY-266",
+      "name_in_source": "Trachurus declivis",
+      "aphia_id_in_source": 273301,
+      "accepted_name": "Trachurus declivis",
+      "accepted_aphia_id": 273301,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273301",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachurus%20declivis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jenyns, 1841)",
+      "accepted_authority": "(Jenyns, 1841)"
     }
   ],
   "unresolved_name_notes": [
