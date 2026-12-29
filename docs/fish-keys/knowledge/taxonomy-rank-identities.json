@@ -5436,6 +5436,61 @@
       "rank": "family",
       "name": "Veliferidae",
       "parent_id": 10310
+    },
+    "206334": {
+      "rank": "genus",
+      "name": "Halieutopsis",
+      "parent_id": 125495
+    },
+    "269307": {
+      "rank": "genus",
+      "name": "Halicmetus",
+      "parent_id": 125495
+    },
+    "475045": {
+      "rank": "family",
+      "name": "Hypnidae",
+      "parent_id": 10215
+    },
+    "1902419": {
+      "rank": "family",
+      "name": "Atherinomoridae",
+      "parent_id": 1902417
+    },
+    "204813": {
+      "rank": "genus",
+      "name": "Hypoatherina",
+      "parent_id": 1902419
+    },
+    "1517534": {
+      "rank": "family",
+      "name": "Atherionidae",
+      "parent_id": 1902417
+    },
+    "204745": {
+      "rank": "genus",
+      "name": "Atherion",
+      "parent_id": 1517534
+    },
+    "125796": {
+      "rank": "genus",
+      "name": "Chaunax",
+      "parent_id": 125488
+    },
+    "268725": {
+      "rank": "genus",
+      "name": "Chaunacops",
+      "parent_id": 125488
+    },
+    "1922130": {
+      "rank": "tribe",
+      "name": "Histiophrynini",
+      "parent_id": 714637
+    },
+    "269408": {
+      "rank": "genus",
+      "name": "Histiophryne",
+      "parent_id": 1922130
     }
   },
   "rank_mappings": [
@@ -6540,6 +6595,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperlophidae?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1903207",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Hypnidae",
+      "reports": [
+        "SUP-180-HYPNIDAE"
+      ],
+      "source_aphia_id": 475045,
+      "source_authority": "Gill, 1862",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 475045,
+      "accepted_name": "Hypnidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypnidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/475045",
       "inference_eligible": false
     },
     {
@@ -8675,6 +8746,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Atherion",
+      "reports": [
+        "KEY-183"
+      ],
+      "source_aphia_id": 204745,
+      "source_authority": "Jordan & Starks, 1901",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204745,
+      "accepted_name": "Atherion",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherion?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204745",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Atopochilus",
       "reports": [
         "KEY-1651"
@@ -9858,6 +9945,38 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Rhinidae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Centroscyllium&scientificnames%5B%5D=Chascanopsetta&scientificnames%5B%5D=Dalatias&scientificnames%5B%5D=Deania&scientificnames%5B%5D=Etmopterus&scientificnames%5B%5D=Japonolaeops&scientificnames%5B%5D=Kamoharaia&scientificnames%5B%5D=Neolaeops&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205496",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Chaunacops",
+      "reports": [
+        "KEY-178"
+      ],
+      "source_aphia_id": 268725,
+      "source_authority": "Garman, 1899",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 268725,
+      "accepted_name": "Chaunacops",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaunacops?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/268725",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Chaunax",
+      "reports": [
+        "KEY-178"
+      ],
+      "source_aphia_id": 125796,
+      "source_authority": "Lowe, 1846",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125796,
+      "accepted_name": "Chaunax",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chaunax?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125796",
       "inference_eligible": false
     },
     {
@@ -12065,6 +12184,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Halicmetus",
+      "reports": [
+        "KEY-179"
+      ],
+      "source_aphia_id": 269307,
+      "source_authority": "Alcock, 1891",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269307,
+      "accepted_name": "Halicmetus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halicmetus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269307",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Halieutichthys",
       "reports": [
         "KEY-960"
@@ -12077,6 +12212,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Diplophos&scientificnames%5B%5D=Dormitator&scientificnames%5B%5D=Einara&scientificnames%5B%5D=Eleotris&scientificnames%5B%5D=Engyprosopon&scientificnames%5B%5D=Facciolella&scientificnames%5B%5D=Gambusia&scientificnames%5B%5D=Gonostoma&scientificnames%5B%5D=Grammatobothus&scientificnames%5B%5D=Halieutichthys&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159189",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Halieutopsis",
+      "reports": [
+        "KEY-179"
+      ],
+      "source_aphia_id": 206334,
+      "source_authority": "Garman, 1899",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206334,
+      "accepted_name": "Halieutopsis",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halieutopsis?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206334",
       "inference_eligible": false
     },
     {
@@ -12354,6 +12505,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Histiophryne",
+      "reports": [
+        "SUP-KEY-177-CONTEXT"
+      ],
+      "source_aphia_id": 269408,
+      "source_authority": "Gill, 1863",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269408,
+      "accepted_name": "Histiophryne",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Histiophryne?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269408",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Histrio",
       "reports": [
         "KEY-958"
@@ -12544,6 +12711,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperopisus?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269446",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Hypoatherina",
+      "reports": [
+        "KEY-183"
+      ],
+      "source_aphia_id": 204813,
+      "source_authority": "Schultz, 1948",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204813,
+      "accepted_name": "Hypoatherina",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypoatherina?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204813",
       "inference_eligible": false
     },
     {
@@ -17201,6 +17384,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stellifer?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159336",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Stenatherina",
+      "reports": [
+        "KEY-183"
+      ],
+      "source_aphia_id": 270973,
+      "source_authority": "Schultz, 1948",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204813,
+      "accepted_name": "Hypoatherina",
+      "nomenclatural_status": "junior subjective synonym",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stenatherina?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204813",
       "inference_eligible": false
     },
     {

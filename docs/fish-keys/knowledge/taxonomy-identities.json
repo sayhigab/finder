@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4894 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4906 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35475,6 +35475,121 @@
       "rank": "species",
       "name": "Zu elongatus",
       "parent_id": 125789
+    },
+    "268250": {
+      "rank": "genus",
+      "name": "Aldrichetta",
+      "parent_id": 125546
+    },
+    "279546": {
+      "rank": "species",
+      "name": "Aldrichetta forsteri",
+      "parent_id": 268250
+    },
+    "126331": {
+      "rank": "species",
+      "name": "Atherinomorus lacunosus",
+      "parent_id": 125660
+    },
+    "714641": {
+      "rank": "subfamily",
+      "name": "Halophryninae",
+      "parent_id": 125450
+    },
+    "268514": {
+      "rank": "genus",
+      "name": "Batrachomoeus",
+      "parent_id": 714641
+    },
+    "279880": {
+      "rank": "species",
+      "name": "Batrachomoeus dubius",
+      "parent_id": 268514
+    },
+    "151793": {
+      "rank": "subfamily",
+      "name": "Microdesminae",
+      "parent_id": 125537
+    },
+    "268690": {
+      "rank": "genus",
+      "name": "Cerdale",
+      "parent_id": 151793
+    },
+    "280084": {
+      "rank": "species",
+      "name": "Cerdale floridana",
+      "parent_id": 268690
+    },
+    "269310": {
+      "rank": "genus",
+      "name": "Halophryne",
+      "parent_id": 714641
+    },
+    "280985": {
+      "rank": "species",
+      "name": "Halophryne diemensis",
+      "parent_id": 269310
+    },
+    "397231": {
+      "rank": "family",
+      "name": "Isonidae",
+      "parent_id": 1902417
+    },
+    "203887": {
+      "rank": "genus",
+      "name": "Iso",
+      "parent_id": 397231
+    },
+    "276754": {
+      "rank": "species",
+      "name": "Iso rhothophilus",
+      "parent_id": 203887
+    },
+    "159407": {
+      "rank": "genus",
+      "name": "Microdesmus",
+      "parent_id": 151793
+    },
+    "276223": {
+      "rank": "species",
+      "name": "Microdesmus bahianus",
+      "parent_id": 159407
+    },
+    "276224": {
+      "rank": "species",
+      "name": "Microdesmus carri",
+      "parent_id": 159407
+    },
+    "159408": {
+      "rank": "species",
+      "name": "Microdesmus longipinnis",
+      "parent_id": 159407
+    },
+    "204073": {
+      "rank": "genus",
+      "name": "Myxus",
+      "parent_id": 125546
+    },
+    "276971": {
+      "rank": "species",
+      "name": "Myxus elongatus",
+      "parent_id": 204073
+    },
+    "282446": {
+      "rank": "species",
+      "name": "Pseudomugil cyanodorsalis",
+      "parent_id": 270599
+    },
+    "297962": {
+      "rank": "genus",
+      "name": "Trachystoma",
+      "parent_id": 125546
+    },
+    "322094": {
+      "rank": "species",
+      "name": "Trachystoma petardi",
+      "parent_id": 297962
     }
   },
   "species_mappings": [
@@ -100229,6 +100344,174 @@
       "authority_unacceptreason": null,
       "name_authority": "Heemstra & Kannemeyer, 1984",
       "accepted_authority": "Heemstra & Kannemeyer, 1984"
+    },
+    {
+      "report": "SUP-181-MUGILIDAE",
+      "name_in_source": "Aldrichetta forsteri",
+      "aphia_id_in_source": 279546,
+      "accepted_name": "Aldrichetta forsteri",
+      "accepted_aphia_id": 279546,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279546",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aldrichetta%20forsteri?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1836)",
+      "accepted_authority": "(Valenciennes, 1836)"
+    },
+    {
+      "report": "SUP-C101C-184",
+      "name_in_source": "Atherinomorus lacunosus",
+      "aphia_id_in_source": 126331,
+      "accepted_name": "Atherinomorus lacunosus",
+      "accepted_aphia_id": 126331,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126331",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atherinomorus%20lacunosus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forster, 1801)",
+      "accepted_authority": "(Forster, 1801)"
+    },
+    {
+      "report": "KEY-175",
+      "name_in_source": "Batrachomoeus dubius",
+      "aphia_id_in_source": 279880,
+      "accepted_name": "Batrachomoeus dubius",
+      "accepted_aphia_id": 279880,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279880",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Batrachomoeus%20dubius?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(White, 1790)",
+      "accepted_authority": "(White, 1790)"
+    },
+    {
+      "report": "SUP-C101C-185",
+      "name_in_source": "Cerdale floridana",
+      "aphia_id_in_source": 280084,
+      "accepted_name": "Cerdale floridana",
+      "accepted_aphia_id": 280084,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280084",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cerdale%20floridana?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Longley, 1934",
+      "accepted_authority": "Longley, 1934"
+    },
+    {
+      "report": "KEY-175",
+      "name_in_source": "Halophryne diemensis",
+      "aphia_id_in_source": 280985,
+      "accepted_name": "Halophryne diemensis",
+      "accepted_aphia_id": 280985,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280985",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halophryne%20diemensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lesueur, 1824)",
+      "accepted_authority": "(Lesueur, 1824)"
+    },
+    {
+      "report": "SUP-C101C-188",
+      "name_in_source": "Iso rhothophilus",
+      "aphia_id_in_source": 276754,
+      "accepted_name": "Iso rhothophilus",
+      "accepted_aphia_id": 276754,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276754",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Iso%20rhothophilus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ogilby, 1895)",
+      "accepted_authority": "(Ogilby, 1895)"
+    },
+    {
+      "report": "SUP-C101C-185",
+      "name_in_source": "Microdesmus bahianus",
+      "aphia_id_in_source": 276223,
+      "accepted_name": "Microdesmus bahianus",
+      "accepted_aphia_id": 276223,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276223",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microdesmus%20bahianus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Dawson, 1973",
+      "accepted_authority": "Dawson, 1973"
+    },
+    {
+      "report": "SUP-C101C-185",
+      "name_in_source": "Microdesmus carri",
+      "aphia_id_in_source": 276224,
+      "accepted_name": "Microdesmus carri",
+      "accepted_aphia_id": 276224,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276224",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microdesmus%20carri?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Gilbert, 1966",
+      "accepted_authority": "Gilbert, 1966"
+    },
+    {
+      "report": "SUP-C101C-185",
+      "name_in_source": "Microdesmus longipinnis",
+      "aphia_id_in_source": 159408,
+      "accepted_name": "Microdesmus longipinnis",
+      "accepted_aphia_id": 159408,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159408",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microdesmus%20longipinnis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Weymouth, 1910)",
+      "accepted_authority": "(Weymouth, 1910)"
+    },
+    {
+      "report": "SUP-181-MUGILIDAE",
+      "name_in_source": "Myxus elongatus",
+      "aphia_id_in_source": 276971,
+      "accepted_name": "Myxus elongatus",
+      "accepted_aphia_id": 276971,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276971",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myxus%20elongatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1861",
+      "accepted_authority": "Günther, 1861"
+    },
+    {
+      "report": "KEY-182",
+      "name_in_source": "Pseudomugil cyanodorsalis",
+      "aphia_id_in_source": 282446,
+      "accepted_name": "Pseudomugil cyanodorsalis",
+      "accepted_aphia_id": 282446,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudomugil%20cyanodorsalis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Allen & Sarti, 1983",
+      "accepted_authority": "Allen & Sarti, 1983"
+    },
+    {
+      "report": "SUP-181-MUGILIDAE",
+      "name_in_source": "Trachystoma petardi",
+      "aphia_id_in_source": 322094,
+      "accepted_name": "Trachystoma petardi",
+      "accepted_aphia_id": 322094,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/322094",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trachystoma%20petardi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1875)",
+      "accepted_authority": "(Castelnau, 1875)"
     }
   ],
   "unresolved_name_notes": [
