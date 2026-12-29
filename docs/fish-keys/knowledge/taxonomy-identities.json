@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4849 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4861 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35070,6 +35070,131 @@
       "rank": "species",
       "name": "Sander vitreus",
       "parent_id": 151307
+    },
+    "220019": {
+      "rank": "species",
+      "name": "Alopias pelagicus",
+      "parent_id": 105740
+    },
+    "204655": {
+      "rank": "genus",
+      "name": "Anoxypristis",
+      "parent_id": 105707
+    },
+    "217374": {
+      "rank": "species",
+      "name": "Anoxypristis cuspidata",
+      "parent_id": 204655
+    },
+    "1517435": {
+      "rank": "family",
+      "name": "Trygonorrhinidae",
+      "parent_id": 1042840
+    },
+    "268367": {
+      "rank": "genus",
+      "name": "Aptychotrema",
+      "parent_id": 1517435
+    },
+    "279673": {
+      "rank": "species",
+      "name": "Aptychotrema rostrata",
+      "parent_id": 268367
+    },
+    "268427": {
+      "rank": "genus",
+      "name": "Atelomycterus",
+      "parent_id": 1915724
+    },
+    "279789": {
+      "rank": "species",
+      "name": "Atelomycterus macleayi",
+      "parent_id": 268427
+    },
+    "148807": {
+      "rank": "family",
+      "name": "Brachaeluridae",
+      "parent_id": 10208
+    },
+    "268571": {
+      "rank": "genus",
+      "name": "Brachaelurus",
+      "parent_id": 148807
+    },
+    "313932": {
+      "rank": "species",
+      "name": "Brachaelurus colcloughi",
+      "parent_id": 268571
+    },
+    "279950": {
+      "rank": "species",
+      "name": "Brachaelurus waddi",
+      "parent_id": 268571
+    },
+    "296639": {
+      "rank": "genus",
+      "name": "Figaro",
+      "parent_id": 105693
+    },
+    "318064": {
+      "rank": "species",
+      "name": "Figaro boardmani",
+      "parent_id": 296639
+    },
+    "105692": {
+      "rank": "family",
+      "name": "Pseudotriakidae",
+      "parent_id": 10210
+    },
+    "269254": {
+      "rank": "genus",
+      "name": "Gollum",
+      "parent_id": 105692
+    },
+    "280912": {
+      "rank": "species",
+      "name": "Gollum attenuatus",
+      "parent_id": 269254
+    },
+    "105690": {
+      "rank": "family",
+      "name": "Hemigaleidae",
+      "parent_id": 10210
+    },
+    "269344": {
+      "rank": "genus",
+      "name": "Hemigaleus",
+      "parent_id": 105690
+    },
+    "281023": {
+      "rank": "species",
+      "name": "Hemigaleus australiensis",
+      "parent_id": 269344
+    },
+    "271380": {
+      "rank": "species",
+      "name": "Mustelus antarcticus",
+      "parent_id": 105732
+    },
+    "271422": {
+      "rank": "species",
+      "name": "Pristis clavata",
+      "parent_id": 105750
+    },
+    "342462": {
+      "rank": "family",
+      "name": "Rhinidae",
+      "parent_id": 1042840
+    },
+    "148844": {
+      "rank": "genus",
+      "name": "Rhina",
+      "parent_id": 342462
+    },
+    "148846": {
+      "rank": "species",
+      "name": "Rhina ancylostomus",
+      "parent_id": 148844
     }
   },
   "species_mappings": [
@@ -99194,6 +99319,174 @@
       "authority_unacceptreason": null,
       "name_authority": "(Mitchill, 1818)",
       "accepted_authority": "(Mitchill, 1818)"
+    },
+    {
+      "report": "KEY-105",
+      "name_in_source": "Alopias pelagicus",
+      "aphia_id_in_source": 220019,
+      "accepted_name": "Alopias pelagicus",
+      "accepted_aphia_id": 220019,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220019",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alopias%20pelagicus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Nakamura, 1935",
+      "accepted_authority": "Nakamura, 1935"
+    },
+    {
+      "report": "KEY-110",
+      "name_in_source": "Anoxypristis cuspidata",
+      "aphia_id_in_source": 217374,
+      "accepted_name": "Anoxypristis cuspidata",
+      "accepted_aphia_id": 217374,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217374",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Anoxypristis%20cuspidata?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Latham, 1794)",
+      "accepted_authority": "(Latham, 1794)"
+    },
+    {
+      "report": "KEY-112",
+      "name_in_source": "Aptychotrema rostrata",
+      "aphia_id_in_source": 279673,
+      "accepted_name": "Aptychotrema rostrata",
+      "accepted_aphia_id": 279673,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279673",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aptychotrema%20rostrata?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Shaw, 1794)",
+      "accepted_authority": "(Shaw, 1794)"
+    },
+    {
+      "report": "SUP-KEY-106-FOA-CONTEXT",
+      "name_in_source": "Atelomycterus macleayi",
+      "aphia_id_in_source": 279789,
+      "accepted_name": "Atelomycterus macleayi",
+      "accepted_aphia_id": 279789,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279789",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atelomycterus%20macleayi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1939",
+      "accepted_authority": "Whitley, 1939"
+    },
+    {
+      "report": "KEY-101",
+      "name_in_source": "Brachaelurus colcloughi",
+      "aphia_id_in_source": 313932,
+      "accepted_name": "Brachaelurus colcloughi",
+      "accepted_aphia_id": 313932,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/313932",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Brachaelurus%20colcloughi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilby, 1908",
+      "accepted_authority": "Ogilby, 1908"
+    },
+    {
+      "report": "KEY-101",
+      "name_in_source": "Brachaelurus waddi",
+      "aphia_id_in_source": 279950,
+      "accepted_name": "Brachaelurus waddi",
+      "accepted_aphia_id": 279950,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279950",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Brachaelurus%20waddi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "SUP-KEY-106-FOA-CONTEXT",
+      "name_in_source": "Figaro boardmani",
+      "aphia_id_in_source": 318064,
+      "accepted_name": "Figaro boardmani",
+      "accepted_aphia_id": 318064,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/318064",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Figaro%20boardmani?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1928)",
+      "accepted_authority": "(Whitley, 1928)"
+    },
+    {
+      "report": "KEY-107",
+      "name_in_source": "Gollum attenuatus",
+      "aphia_id_in_source": 280912,
+      "accepted_name": "Gollum attenuatus",
+      "accepted_aphia_id": 280912,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280912",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gollum%20attenuatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Garrick, 1954)",
+      "accepted_authority": "(Garrick, 1954)"
+    },
+    {
+      "report": "KEY-109",
+      "name_in_source": "Hemigaleus australiensis",
+      "aphia_id_in_source": 281023,
+      "accepted_name": "Hemigaleus australiensis",
+      "accepted_aphia_id": 281023,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281023",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hemigaleus%20australiensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "White, Last & Compagno, 2005",
+      "accepted_authority": "White, Last & Compagno, 2005"
+    },
+    {
+      "report": "KEY-108",
+      "name_in_source": "Mustelus antarcticus",
+      "aphia_id_in_source": 271380,
+      "accepted_name": "Mustelus antarcticus",
+      "accepted_aphia_id": 271380,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271380",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mustelus%20antarcticus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1870",
+      "accepted_authority": "Günther, 1870"
+    },
+    {
+      "report": "KEY-110",
+      "name_in_source": "Pristis clavata",
+      "aphia_id_in_source": 271422,
+      "accepted_name": "Pristis clavata",
+      "accepted_aphia_id": 271422,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271422",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pristis%20clavata?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Garman, 1906",
+      "accepted_authority": "Garman, 1906"
+    },
+    {
+      "report": "KEY-111",
+      "name_in_source": "Rhina ancylostomus",
+      "aphia_id_in_source": 148846,
+      "accepted_name": "Rhina ancylostomus",
+      "accepted_aphia_id": 148846,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/148846",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rhina%20ancylostomus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bloch & Schneider, 1801",
+      "accepted_authority": "Bloch & Schneider, 1801"
     }
   ],
   "unresolved_name_notes": [
