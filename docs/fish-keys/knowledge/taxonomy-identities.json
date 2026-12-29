@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4743 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4763 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34230,6 +34230,126 @@
       "rank": "species",
       "name": "Procatopus nototaenia",
       "parent_id": 270513
+    },
+    "268763": {
+      "rank": "genus",
+      "name": "Chromidotilapia",
+      "parent_id": 267090
+    },
+    "1008937": {
+      "rank": "species",
+      "name": "Chromidotilapia melaniae",
+      "parent_id": 268763
+    },
+    "1009679": {
+      "rank": "species",
+      "name": "Chromidotilapia nana",
+      "parent_id": 268763
+    },
+    "269566": {
+      "rank": "genus",
+      "name": "Konia",
+      "parent_id": 267090
+    },
+    "1013081": {
+      "rank": "species",
+      "name": "Konia dikume",
+      "parent_id": 269566
+    },
+    "1013699": {
+      "rank": "species",
+      "name": "Konia eisentrauti",
+      "parent_id": 269566
+    },
+    "270233": {
+      "rank": "genus",
+      "name": "Parananochromis",
+      "parent_id": 267090
+    },
+    "1009675": {
+      "rank": "species",
+      "name": "Parananochromis axelrodi",
+      "parent_id": 270233
+    },
+    "1009676": {
+      "rank": "species",
+      "name": "Parananochromis brevirostris",
+      "parent_id": 270233
+    },
+    "1009677": {
+      "rank": "species",
+      "name": "Parananochromis ornatus",
+      "parent_id": 270233
+    },
+    "282193": {
+      "rank": "species",
+      "name": "Pelvicachromis pulcher",
+      "parent_id": 270327
+    },
+    "282194": {
+      "rank": "species",
+      "name": "Pelvicachromis subocellatus",
+      "parent_id": 270327
+    },
+    "1821634": {
+      "rank": "species",
+      "name": "Rubricatochromis guttatus",
+      "parent_id": 1802009
+    },
+    "1821638": {
+      "rank": "species",
+      "name": "Rubricatochromis stellifer",
+      "parent_id": 1802009
+    },
+    "1015923": {
+      "rank": "species",
+      "name": "Sarotherodon caroli",
+      "parent_id": 270804
+    },
+    "1018765": {
+      "rank": "species",
+      "name": "Sarotherodon linnellii",
+      "parent_id": 270804
+    },
+    "1015925": {
+      "rank": "species",
+      "name": "Sarotherodon lohbergeri",
+      "parent_id": 270804
+    },
+    "1013706": {
+      "rank": "species",
+      "name": "Sarotherodon steinbachi",
+      "parent_id": 270804
+    },
+    "270997": {
+      "rank": "genus",
+      "name": "Stomatepia",
+      "parent_id": 267090
+    },
+    "1015916": {
+      "rank": "species",
+      "name": "Stomatepia mariae",
+      "parent_id": 270997
+    },
+    "1013083": {
+      "rank": "species",
+      "name": "Stomatepia mongo",
+      "parent_id": 270997
+    },
+    "1013084": {
+      "rank": "species",
+      "name": "Stomatepia pindu",
+      "parent_id": 270997
+    },
+    "405368": {
+      "rank": "species",
+      "name": "Sarotherodon nigripinnis",
+      "parent_id": 270804
+    },
+    "1316446": {
+      "rank": "species",
+      "name": "Coptodon tholloni",
+      "parent_id": 296394
     }
   },
   "species_mappings": [
@@ -96814,6 +96934,286 @@
       "authority_unacceptreason": null,
       "name_authority": "Boulenger, 1904",
       "accepted_authority": "Boulenger, 1904"
+    },
+    {
+      "report": "SUP-C85B-1677-LAMBOJ2003",
+      "name_in_source": "Chromidotilapia melaniae",
+      "aphia_id_in_source": 1008937,
+      "accepted_name": "Chromidotilapia melaniae",
+      "accepted_aphia_id": 1008937,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008937",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chromidotilapia%20melaniae?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lamboj, 2003",
+      "accepted_authority": "Lamboj, 2003"
+    },
+    {
+      "report": "SUP-C85B-1677-LAMBOJ2003",
+      "name_in_source": "Chromidotilapia nana",
+      "aphia_id_in_source": 1009679,
+      "accepted_name": "Chromidotilapia nana",
+      "accepted_aphia_id": 1009679,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009679",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chromidotilapia%20nana?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lamboj, 2003",
+      "accepted_authority": "Lamboj, 2003"
+    },
+    {
+      "report": "SUP-KEY-1685-MAJTANOVA2019",
+      "name_in_source": "Konia dikume",
+      "aphia_id_in_source": 1013081,
+      "accepted_name": "Konia dikume",
+      "accepted_aphia_id": 1013081,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013081",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Konia%20dikume?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Trewavas, 1972",
+      "accepted_authority": "Trewavas, 1972"
+    },
+    {
+      "report": "SUP-KEY-1685-MAJTANOVA2019",
+      "name_in_source": "Konia eisentrauti",
+      "aphia_id_in_source": 1013699,
+      "accepted_name": "Konia eisentrauti",
+      "accepted_aphia_id": 1013699,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013699",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Konia%20eisentrauti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Trewavas, 1962)",
+      "accepted_authority": "(Trewavas, 1962)"
+    },
+    {
+      "report": "KEY-1676",
+      "name_in_source": "Parananochromis axelrodi",
+      "aphia_id_in_source": 1009675,
+      "accepted_name": "Parananochromis axelrodi",
+      "accepted_aphia_id": 1009675,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009675",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parananochromis%20axelrodi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lamboj & Stiassny, 2003",
+      "accepted_authority": "Lamboj & Stiassny, 2003"
+    },
+    {
+      "report": "KEY-1676",
+      "name_in_source": "Parananochromis brevirostris",
+      "aphia_id_in_source": 1009676,
+      "accepted_name": "Parananochromis brevirostris",
+      "accepted_aphia_id": 1009676,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009676",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parananochromis%20brevirostris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lamboj & Stiassny, 2003",
+      "accepted_authority": "Lamboj & Stiassny, 2003"
+    },
+    {
+      "report": "KEY-1676",
+      "name_in_source": "Parananochromis ornatus",
+      "aphia_id_in_source": 1009677,
+      "accepted_name": "Parananochromis ornatus",
+      "accepted_aphia_id": 1009677,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009677",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parananochromis%20ornatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lamboj & Stiassny, 2003",
+      "accepted_authority": "Lamboj & Stiassny, 2003"
+    },
+    {
+      "report": "KEY-1678",
+      "name_in_source": "Pelmatochromis pulcher",
+      "aphia_id_in_source": 315219,
+      "accepted_name": "Pelvicachromis pulcher",
+      "accepted_aphia_id": 282193,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282193",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pelmatochromis%20pulcher?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "(Boulenger, 1901)"
+    },
+    {
+      "report": "KEY-1678",
+      "name_in_source": "Pelmatochromis subocellatus",
+      "aphia_id_in_source": 315220,
+      "accepted_name": "Pelvicachromis subocellatus",
+      "accepted_aphia_id": 282194,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282194",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pelmatochromis%20subocellatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1872)",
+      "accepted_authority": "(Günther, 1872)"
+    },
+    {
+      "report": "KEY-1681",
+      "name_in_source": "Rubricatochromis guttatus",
+      "aphia_id_in_source": 1821634,
+      "accepted_name": "Rubricatochromis guttatus",
+      "accepted_aphia_id": 1821634,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1821634",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rubricatochromis%20guttatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1862)",
+      "accepted_authority": "(Günther, 1862)"
+    },
+    {
+      "report": "KEY-1681",
+      "name_in_source": "Rubricatochromis stellifer",
+      "aphia_id_in_source": 1821638,
+      "accepted_name": "Rubricatochromis stellifer",
+      "accepted_aphia_id": 1821638,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1821638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Rubricatochromis%20stellifer?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Loiselle, 1979)",
+      "accepted_authority": "(Loiselle, 1979)"
+    },
+    {
+      "report": "SUP-KEY-1683-MAJTANOVA2019",
+      "name_in_source": "Sarotherodon caroli",
+      "aphia_id_in_source": 1015923,
+      "accepted_name": "Sarotherodon caroli",
+      "accepted_aphia_id": 1015923,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sarotherodon%20caroli?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Holly, 1930)",
+      "accepted_authority": "(Holly, 1930)"
+    },
+    {
+      "report": "SUP-KEY-1683-MAJTANOVA2019",
+      "name_in_source": "Sarotherodon linnellii",
+      "aphia_id_in_source": 1018765,
+      "accepted_name": "Sarotherodon linnellii",
+      "accepted_aphia_id": 1018765,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018765",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sarotherodon%20linnellii?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lönnberg, 1903)",
+      "accepted_authority": "(Lönnberg, 1903)"
+    },
+    {
+      "report": "SUP-KEY-1683-MAJTANOVA2019",
+      "name_in_source": "Sarotherodon lohbergeri",
+      "aphia_id_in_source": 1015925,
+      "accepted_name": "Sarotherodon lohbergeri",
+      "accepted_aphia_id": 1015925,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sarotherodon%20lohbergeri?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Holly, 1930)",
+      "accepted_authority": "(Holly, 1930)"
+    },
+    {
+      "report": "SUP-KEY-1683-MAJTANOVA2019",
+      "name_in_source": "Sarotherodon steinbachi",
+      "aphia_id_in_source": 1013706,
+      "accepted_name": "Sarotherodon steinbachi",
+      "accepted_aphia_id": 1013706,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013706",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sarotherodon%20steinbachi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Trewavas, 1962)",
+      "accepted_authority": "(Trewavas, 1962)"
+    },
+    {
+      "report": "SUP-KEY-1684-MAJTANOVA2019",
+      "name_in_source": "Stomatepia mariae",
+      "aphia_id_in_source": 1015916,
+      "accepted_name": "Stomatepia mariae",
+      "accepted_aphia_id": 1015916,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015916",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatepia%20mariae?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Holly, 1930)",
+      "accepted_authority": "(Holly, 1930)"
+    },
+    {
+      "report": "SUP-KEY-1684-MAJTANOVA2019",
+      "name_in_source": "Stomatepia mongo",
+      "aphia_id_in_source": 1013083,
+      "accepted_name": "Stomatepia mongo",
+      "accepted_aphia_id": 1013083,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013083",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatepia%20mongo?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Trewavas, 1972",
+      "accepted_authority": "Trewavas, 1972"
+    },
+    {
+      "report": "SUP-KEY-1684-MAJTANOVA2019",
+      "name_in_source": "Stomatepia pindu",
+      "aphia_id_in_source": 1013084,
+      "accepted_name": "Stomatepia pindu",
+      "accepted_aphia_id": 1013084,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013084",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatepia%20pindu?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Trewavas, 1972",
+      "accepted_authority": "Trewavas, 1972"
+    },
+    {
+      "report": "SUP-KEY-1683-BOULENGER1915",
+      "name_in_source": "Tilapia dolloi",
+      "aphia_id_in_source": 315788,
+      "accepted_name": "Sarotherodon nigripinnis",
+      "accepted_aphia_id": 405368,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/405368",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tilapia%20dolloi?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "(Guichenot, 1861)"
+    },
+    {
+      "report": "SUP-KEY-1682-BOULENGER1915",
+      "name_in_source": "Tilapia tholloni",
+      "aphia_id_in_source": 1389339,
+      "accepted_name": "Coptodon tholloni",
+      "accepted_aphia_id": 1316446,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1316446",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tilapia%20tholloni?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Sauvage, 1884)",
+      "accepted_authority": "(Sauvage, 1884)"
     }
   ],
   "unresolved_name_notes": [
