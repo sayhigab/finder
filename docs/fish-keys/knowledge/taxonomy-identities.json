@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4994 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (5015 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36380,6 +36380,161 @@
       "rank": "species",
       "name": "Triaenodon obesus",
       "parent_id": 203966
+    },
+    "273548": {
+      "rank": "species",
+      "name": "Coris auricularis",
+      "parent_id": 126019
+    },
+    "273551": {
+      "rank": "species",
+      "name": "Coris bulbifrons",
+      "parent_id": 126019
+    },
+    "273560": {
+      "rank": "species",
+      "name": "Coris picta",
+      "parent_id": 126019
+    },
+    "206772": {
+      "rank": "genus",
+      "name": "Exyrias",
+      "parent_id": 267094
+    },
+    "219465": {
+      "rank": "species",
+      "name": "Exyrias belissimus",
+      "parent_id": 206772
+    },
+    "279167": {
+      "rank": "species",
+      "name": "Exyrias puntang",
+      "parent_id": 206772
+    },
+    "205265": {
+      "rank": "genus",
+      "name": "Istigobius",
+      "parent_id": 267094
+    },
+    "219504": {
+      "rank": "species",
+      "name": "Istigobius decoratus",
+      "parent_id": 205265
+    },
+    "219505": {
+      "rank": "species",
+      "name": "Istigobius ornatus",
+      "parent_id": 205265
+    },
+    "269660": {
+      "rank": "genus",
+      "name": "Leptojulis",
+      "parent_id": 1843798
+    },
+    "281319": {
+      "rank": "species",
+      "name": "Leptojulis cyanopleura",
+      "parent_id": 269660
+    },
+    "203817": {
+      "rank": "genus",
+      "name": "Macrodontogobius",
+      "parent_id": 267094
+    },
+    "219511": {
+      "rank": "species",
+      "name": "Macrodontogobius wilburi",
+      "parent_id": 203817
+    },
+    "270365": {
+      "rank": "genus",
+      "name": "Phallotorynus",
+      "parent_id": 154392
+    },
+    "1009228": {
+      "rank": "species",
+      "name": "Phallotorynus pankalos",
+      "parent_id": 270365
+    },
+    "1012115": {
+      "rank": "species",
+      "name": "Phallotorynus victoriae",
+      "parent_id": 270365
+    },
+    "1846845": {
+      "rank": "species",
+      "name": "Zalanthias alleni",
+      "parent_id": 298100
+    },
+    "297743": {
+      "rank": "genus",
+      "name": "Sayonara",
+      "parent_id": 1758484
+    },
+    "1846858": {
+      "rank": "species",
+      "name": "Sayonara japonica",
+      "parent_id": 297743
+    },
+    "151752": {
+      "rank": "subfamily",
+      "name": "Ptereleotrinae",
+      "parent_id": 125537
+    },
+    "204246": {
+      "rank": "genus",
+      "name": "Ptereleotris",
+      "parent_id": 151752
+    },
+    "219622": {
+      "rank": "species",
+      "name": "Ptereleotris evides",
+      "parent_id": 204246
+    },
+    "219617": {
+      "rank": "species",
+      "name": "Ptereleotris heteroptera",
+      "parent_id": 204246
+    },
+    "219616": {
+      "rank": "species",
+      "name": "Ptereleotris microlepis",
+      "parent_id": 204246
+    },
+    "219621": {
+      "rank": "species",
+      "name": "Ptereleotris monoptera",
+      "parent_id": 204246
+    },
+    "219618": {
+      "rank": "species",
+      "name": "Ptereleotris zebra",
+      "parent_id": 204246
+    },
+    "206686": {
+      "rank": "genus",
+      "name": "Stonogobiops",
+      "parent_id": 267094
+    },
+    "279109": {
+      "rank": "species",
+      "name": "Stonogobiops xanthorhinicus",
+      "parent_id": 206686
+    },
+    "204096": {
+      "rank": "genus",
+      "name": "Valenciennea",
+      "parent_id": 267094
+    },
+    "277032": {
+      "rank": "species",
+      "name": "Valenciennea longipinnis",
+      "parent_id": 204096
+    },
+    "277033": {
+      "rank": "species",
+      "name": "Valenciennea muralis",
+      "parent_id": 204096
     }
   },
   "species_mappings": [
@@ -102535,6 +102690,300 @@
       "authority_unacceptreason": null,
       "name_authority": "(Rüppell, 1837)",
       "accepted_authority": "(Rüppell, 1837)"
+    },
+    {
+      "report": "SUP-KEY-444-FOA",
+      "name_in_source": "Coris auricularis",
+      "aphia_id_in_source": 273548,
+      "accepted_name": "Coris auricularis",
+      "accepted_aphia_id": 273548,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Coris%20auricularis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1839)",
+      "accepted_authority": "(Valenciennes, 1839)"
+    },
+    {
+      "report": "SUP-KEY-444-FOA",
+      "name_in_source": "Coris bulbifrons",
+      "aphia_id_in_source": 273551,
+      "accepted_name": "Coris bulbifrons",
+      "accepted_aphia_id": 273551,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273551",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Coris%20bulbifrons?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Kuiter, 1982",
+      "accepted_authority": "Randall & Kuiter, 1982"
+    },
+    {
+      "report": "SUP-KEY-444-FOA",
+      "name_in_source": "Coris picta",
+      "aphia_id_in_source": 273560,
+      "accepted_name": "Coris picta",
+      "accepted_aphia_id": 273560,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273560",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Coris%20picta?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch & Schneider, 1801)",
+      "accepted_authority": "(Bloch & Schneider, 1801)"
+    },
+    {
+      "report": "KEY-440",
+      "name_in_source": "Exyrias belissimus",
+      "aphia_id_in_source": 219465,
+      "accepted_name": "Exyrias belissimus",
+      "accepted_aphia_id": 219465,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219465",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Exyrias%20belissimus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith, 1959)",
+      "accepted_authority": "(Smith, 1959)"
+    },
+    {
+      "report": "KEY-440",
+      "name_in_source": "Exyrias puntang",
+      "aphia_id_in_source": 279167,
+      "accepted_name": "Exyrias puntang",
+      "accepted_aphia_id": 279167,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279167",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Exyrias%20puntang?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1851)",
+      "accepted_authority": "(Bleeker, 1851)"
+    },
+    {
+      "report": "KEY-437",
+      "name_in_source": "Istigobius decoratus",
+      "aphia_id_in_source": 219504,
+      "accepted_name": "Istigobius decoratus",
+      "accepted_aphia_id": 219504,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219504",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Istigobius%20decoratus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Herre, 1927)",
+      "accepted_authority": "(Herre, 1927)"
+    },
+    {
+      "report": "KEY-437",
+      "name_in_source": "Istigobius ornatus",
+      "aphia_id_in_source": 219505,
+      "accepted_name": "Istigobius ornatus",
+      "accepted_aphia_id": 219505,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219505",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Istigobius%20ornatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1830)",
+      "accepted_authority": "(Rüppell, 1830)"
+    },
+    {
+      "report": "KEY-443",
+      "name_in_source": "Leptojulis cyanopleura",
+      "aphia_id_in_source": 281319,
+      "accepted_name": "Leptojulis cyanopleura",
+      "accepted_aphia_id": 281319,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281319",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Leptojulis%20cyanopleura?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1853)",
+      "accepted_authority": "(Bleeker, 1853)"
+    },
+    {
+      "report": "KEY-440",
+      "name_in_source": "Macrodontogobius wilburi",
+      "aphia_id_in_source": 219511,
+      "accepted_name": "Macrodontogobius wilburi",
+      "accepted_aphia_id": 219511,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219511",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Macrodontogobius%20wilburi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Herre, 1936",
+      "accepted_authority": "Herre, 1936"
+    },
+    {
+      "report": "KEY-282",
+      "name_in_source": "Phallotorynus pankalos",
+      "aphia_id_in_source": 1009228,
+      "accepted_name": "Phallotorynus pankalos",
+      "accepted_aphia_id": 1009228,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009228",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phallotorynus%20pankalos?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lucinda, Rosa & Reis, 2005",
+      "accepted_authority": "Lucinda, Rosa & Reis, 2005"
+    },
+    {
+      "report": "KEY-282",
+      "name_in_source": "Phallotorynus victoriae",
+      "aphia_id_in_source": 1012115,
+      "accepted_name": "Phallotorynus victoriae",
+      "accepted_aphia_id": 1012115,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012115",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phallotorynus%20victoriae?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Oliveros, 1983",
+      "accepted_authority": "Oliveros, 1983"
+    },
+    {
+      "report": "SUP-436-OPEN",
+      "name_in_source": "Plectranthias alleni",
+      "aphia_id_in_source": 278996,
+      "accepted_name": "Zalanthias alleni",
+      "accepted_aphia_id": 1846845,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846845",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectranthias%20alleni?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1980",
+      "accepted_authority": "(Randall, 1980)"
+    },
+    {
+      "report": "SUP-436-OPEN",
+      "name_in_source": "Plectranthias japonicus",
+      "aphia_id_in_source": 279008,
+      "accepted_name": "Sayonara japonica",
+      "accepted_aphia_id": 1846858,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846858",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectranthias%20japonicus?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1883)",
+      "accepted_authority": "(Steindachner, 1883)"
+    },
+    {
+      "report": "KEY-441",
+      "name_in_source": "Ptereleotris evides",
+      "aphia_id_in_source": 219622,
+      "accepted_name": "Ptereleotris evides",
+      "accepted_aphia_id": 219622,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219622",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptereleotris%20evides?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Jordan & Hubbs, 1925)",
+      "accepted_authority": "(Jordan & Hubbs, 1925)"
+    },
+    {
+      "report": "KEY-441",
+      "name_in_source": "Ptereleotris heteroptera",
+      "aphia_id_in_source": 219617,
+      "accepted_name": "Ptereleotris heteroptera",
+      "accepted_aphia_id": 219617,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219617",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptereleotris%20heteroptera?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1855)",
+      "accepted_authority": "(Bleeker, 1855)"
+    },
+    {
+      "report": "KEY-441",
+      "name_in_source": "Ptereleotris microlepis",
+      "aphia_id_in_source": 219616,
+      "accepted_name": "Ptereleotris microlepis",
+      "accepted_aphia_id": 219616,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219616",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptereleotris%20microlepis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1856)",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "KEY-441",
+      "name_in_source": "Ptereleotris monoptera",
+      "aphia_id_in_source": 219621,
+      "accepted_name": "Ptereleotris monoptera",
+      "accepted_aphia_id": 219621,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219621",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptereleotris%20monoptera?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Hoese, 1985",
+      "accepted_authority": "Randall & Hoese, 1985"
+    },
+    {
+      "report": "KEY-441",
+      "name_in_source": "Ptereleotris zebra",
+      "aphia_id_in_source": 219618,
+      "accepted_name": "Ptereleotris zebra",
+      "accepted_aphia_id": 219618,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/219618",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ptereleotris%20zebra?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fowler, 1938)",
+      "accepted_authority": "(Fowler, 1938)"
+    },
+    {
+      "report": "SUP-439-OPEN",
+      "name_in_source": "Stonogobiops xanthorhinica",
+      "aphia_id_in_source": 1593962,
+      "accepted_name": "Stonogobiops xanthorhinicus",
+      "accepted_aphia_id": 279109,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279109",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stonogobiops%20xanthorhinica?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Hoese & Randall, 1982",
+      "accepted_authority": "Hoese & Randall, 1982"
+    },
+    {
+      "report": "KEY-438",
+      "name_in_source": "Valenciennea longipinnis",
+      "aphia_id_in_source": 277032,
+      "accepted_name": "Valenciennea longipinnis",
+      "accepted_aphia_id": 277032,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277032",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Valenciennea%20longipinnis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lay & Bennett, 1839)",
+      "accepted_authority": "(Lay & Bennett, 1839)"
+    },
+    {
+      "report": "KEY-438",
+      "name_in_source": "Valenciennea muralis",
+      "aphia_id_in_source": 277033,
+      "accepted_name": "Valenciennea muralis",
+      "accepted_aphia_id": 277033,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277033",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Valenciennea%20muralis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1837)",
+      "accepted_authority": "(Valenciennes, 1837)"
     }
   ],
   "unresolved_name_notes": [
