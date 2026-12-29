@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4685 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4698 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -33890,6 +33890,76 @@
       "rank": "species",
       "name": "Stomatorhinus walkeri",
       "parent_id": 270998
+    },
+    "1018640": {
+      "rank": "species",
+      "name": "Labeobarbus batesii",
+      "parent_id": 269583
+    },
+    "1526108": {
+      "rank": "species",
+      "name": "Enteromius callipterus",
+      "parent_id": 1006777
+    },
+    "1461220": {
+      "rank": "species",
+      "name": "Enteromius camptacanthus",
+      "parent_id": 1006777
+    },
+    "1018652": {
+      "rank": "species",
+      "name": "Labeobarbus micronema",
+      "parent_id": 269583
+    },
+    "1018949": {
+      "rank": "species",
+      "name": "Distichodus hypostomatus",
+      "parent_id": 269006
+    },
+    "1020780": {
+      "rank": "species",
+      "name": "Distichodus notospilus",
+      "parent_id": 269006
+    },
+    "270372": {
+      "rank": "genus",
+      "name": "Phenacogrammus",
+      "parent_id": 267003
+    },
+    "1017979": {
+      "rank": "species",
+      "name": "Phenacogrammus urotaenia",
+      "parent_id": 270372
+    },
+    "1018682": {
+      "rank": "species",
+      "name": "Nannocharax intermedius",
+      "parent_id": 269949
+    },
+    "1018390": {
+      "rank": "species",
+      "name": "Nannocharax parvus",
+      "parent_id": 269949
+    },
+    "1014024": {
+      "rank": "species",
+      "name": "Neolebias ansorgii",
+      "parent_id": 270004
+    },
+    "1018736": {
+      "rank": "species",
+      "name": "Phenacogrammus major",
+      "parent_id": 270372
+    },
+    "1017638": {
+      "rank": "species",
+      "name": "Labeobarbus sandersi",
+      "parent_id": 269583
+    },
+    "1017862": {
+      "rank": "species",
+      "name": "Labeobarbus steindachneri",
+      "parent_id": 269583
     }
   },
   "species_mappings": [
@@ -95662,6 +95732,188 @@
       "authority_unacceptreason": null,
       "name_authority": "(Günther, 1867)",
       "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "SUP-C81C-1622-BOULENGER",
+      "name_in_source": "Barbus batesii",
+      "aphia_id_in_source": 1018749,
+      "accepted_name": "Labeobarbus batesii",
+      "accepted_aphia_id": 1018640,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018640",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20batesii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "(Boulenger, 1903)"
+    },
+    {
+      "report": "KEY-1621",
+      "name_in_source": "Barbus callipterus",
+      "aphia_id_in_source": 1531724,
+      "accepted_name": "Enteromius callipterus",
+      "accepted_aphia_id": 1526108,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20callipterus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1907",
+      "accepted_authority": "(Boulenger, 1907)"
+    },
+    {
+      "report": "KEY-1621",
+      "name_in_source": "Barbus camptacanthus",
+      "aphia_id_in_source": 1535705,
+      "accepted_name": "Enteromius camptacanthus",
+      "accepted_aphia_id": 1461220,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1461220",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20camptacanthus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1863)",
+      "accepted_authority": "(Bleeker, 1863)"
+    },
+    {
+      "report": "SUP-C81C-1622-BOULENGER",
+      "name_in_source": "Barbus micronema",
+      "aphia_id_in_source": 1566628,
+      "accepted_name": "Labeobarbus micronema",
+      "accepted_aphia_id": 1018652,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018652",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20micronema?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1904",
+      "accepted_authority": "(Boulenger, 1904)"
+    },
+    {
+      "report": "KEY-1617",
+      "name_in_source": "Distichodus hypostomatus",
+      "aphia_id_in_source": 1018949,
+      "accepted_name": "Distichodus hypostomatus",
+      "accepted_aphia_id": 1018949,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018949",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Distichodus%20hypostomatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1900",
+      "accepted_authority": "Pellegrin, 1900"
+    },
+    {
+      "report": "KEY-1617",
+      "name_in_source": "Distichodus notospilus",
+      "aphia_id_in_source": 1020780,
+      "accepted_name": "Distichodus notospilus",
+      "accepted_aphia_id": 1020780,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020780",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Distichodus%20notospilus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-1611",
+      "name_in_source": "Micralestes urotaenia",
+      "aphia_id_in_source": 1566614,
+      "accepted_name": "Phenacogrammus urotaenia",
+      "accepted_aphia_id": 1017979,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017979",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Micralestes%20urotaenia?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1909",
+      "accepted_authority": "(Boulenger, 1909)"
+    },
+    {
+      "report": "KEY-1618",
+      "name_in_source": "Nannocharax intermedius",
+      "aphia_id_in_source": 1018682,
+      "accepted_name": "Nannocharax intermedius",
+      "accepted_aphia_id": 1018682,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018682",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nannocharax%20intermedius?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "Boulenger, 1903"
+    },
+    {
+      "report": "KEY-1618",
+      "name_in_source": "Nannocharax parvus",
+      "aphia_id_in_source": 1018390,
+      "accepted_name": "Nannocharax parvus",
+      "accepted_aphia_id": 1018390,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018390",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Nannocharax%20parvus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1906",
+      "accepted_authority": "Pellegrin, 1906"
+    },
+    {
+      "report": "SUP-NEOLEBIAS-ANSORGII-BOULENGER1916",
+      "name_in_source": "Neolebias ansorgii",
+      "aphia_id_in_source": 1014024,
+      "accepted_name": "Neolebias ansorgii",
+      "accepted_aphia_id": 1014024,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1014024",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neolebias%20ansorgii?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1912",
+      "accepted_authority": "Boulenger, 1912"
+    },
+    {
+      "report": "KEY-1611",
+      "name_in_source": "Petersius major",
+      "aphia_id_in_source": 1470263,
+      "accepted_name": "Phenacogrammus major",
+      "accepted_aphia_id": 1018736,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018736",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Petersius%20major?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "(Boulenger, 1903)"
+    },
+    {
+      "report": "KEY-1625",
+      "name_in_source": "Varicorhinus sandersi",
+      "aphia_id_in_source": 1532128,
+      "accepted_name": "Labeobarbus sandersi",
+      "accepted_aphia_id": 1017638,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Varicorhinus%20sandersi?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1912",
+      "accepted_authority": "(Boulenger, 1912)"
+    },
+    {
+      "report": "KEY-1625",
+      "name_in_source": "Varicorhinus steindachneri",
+      "aphia_id_in_source": 1531523,
+      "accepted_name": "Labeobarbus steindachneri",
+      "accepted_aphia_id": 1017862,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017862",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Varicorhinus%20steindachneri?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1910",
+      "accepted_authority": "(Boulenger, 1910)"
     }
   ],
   "unresolved_name_notes": [
@@ -95935,6 +96187,12 @@
       "name_in_source": "Marcusenius marchii",
       "reason": "0 exact nominal records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Marcusenius%20marchii?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1621",
+      "name_in_source": "Barbus trispilomimus",
+      "reason": "2 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20trispilomimus?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
