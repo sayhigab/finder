@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4767 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4779 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34380,6 +34380,106 @@
       "rank": "species",
       "name": "Mastacembelus niger",
       "parent_id": 269801
+    },
+    "1526228": {
+      "rank": "genus",
+      "name": "Cheilobarbus",
+      "parent_id": 154163
+    },
+    "1526229": {
+      "rank": "species",
+      "name": "Cheilobarbus capensis",
+      "parent_id": 1526228
+    },
+    "1018196": {
+      "rank": "species",
+      "name": "Labeobarbus codringtonii",
+      "parent_id": 269583
+    },
+    "1421106": {
+      "rank": "species",
+      "name": "Enteromius gurneyi",
+      "parent_id": 1006777
+    },
+    "1026324": {
+      "rank": "species",
+      "name": "Labeobarbus marequensis",
+      "parent_id": 269583
+    },
+    "1467888": {
+      "rank": "species",
+      "name": "Enteromius motebensis",
+      "parent_id": 1006777
+    },
+    "1585686": {
+      "rank": "species",
+      "name": "Cheilobarbus serra",
+      "parent_id": 1526228
+    },
+    "1418362": {
+      "rank": "species",
+      "name": "Enteromius pallidus",
+      "parent_id": 1006777
+    },
+    "1021701": {
+      "rank": "species",
+      "name": "Mormyrus longirostris",
+      "parent_id": 269915
+    },
+    "163509": {
+      "rank": "gigaclass",
+      "name": "Sarcopterygii",
+      "parent_id": 152352
+    },
+    "1849341": {
+      "rank": "class",
+      "name": "Dipnoi",
+      "parent_id": 163509
+    },
+    "178655": {
+      "rank": "order",
+      "name": "Ceratodontiformes",
+      "parent_id": 1849341
+    },
+    "1849337": {
+      "rank": "suborder",
+      "name": "Lepidosirenoidei",
+      "parent_id": 178655
+    },
+    "178662": {
+      "rank": "family",
+      "name": "Protopteridae",
+      "parent_id": 1849337
+    },
+    "270544": {
+      "rank": "genus",
+      "name": "Protopterus",
+      "parent_id": 178662
+    },
+    "1021564": {
+      "rank": "species",
+      "name": "Protopterus annectens",
+      "parent_id": 270544
+    },
+    "270572": {
+      "rank": "genus",
+      "name": "Pseudobarbus",
+      "parent_id": 826614
+    },
+    "1021052": {
+      "rank": "species",
+      "name": "Pseudobarbus afer",
+      "parent_id": 270572
+    },
+    "1525370": {
+      "rank": "species",
+      "name": "Pseudobarbus senticeps",
+      "parent_id": 270572
+    },
+    "1524353": {
+      "rank": "species",
+      "name": "Pseudobarbus swartzi",
+      "parent_id": 270572
     }
   },
   "species_mappings": [
@@ -97300,6 +97400,174 @@
       "authority_unacceptreason": null,
       "name_authority": "Sauvage, 1879",
       "accepted_authority": "Sauvage, 1879"
+    },
+    {
+      "report": "SUP-KEY-1715-BOULENGER1911",
+      "name_in_source": "Barbus capensis",
+      "aphia_id_in_source": 1022279,
+      "accepted_name": "Cheilobarbus capensis",
+      "accepted_aphia_id": 1526229,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1526229",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20capensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Smith, 1841",
+      "accepted_authority": "(Smith, 1841)"
+    },
+    {
+      "report": "SUP-KEY-1716-BOULENGER1911",
+      "name_in_source": "Barbus codringtonii",
+      "aphia_id_in_source": 1531580,
+      "accepted_name": "Labeobarbus codringtonii",
+      "accepted_aphia_id": 1018196,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018196",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20codringtonii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1908",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "SUP-KEY-1714-BOULENGER1911",
+      "name_in_source": "Barbus gurneyi",
+      "aphia_id_in_source": 1421107,
+      "accepted_name": "Enteromius gurneyi",
+      "accepted_aphia_id": 1421106,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1421106",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20gurneyi?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Günther, 1868",
+      "accepted_authority": "(Günther, 1868)"
+    },
+    {
+      "report": "SUP-KEY-1716-BOULENGER1911",
+      "name_in_source": "Barbus marequensis",
+      "aphia_id_in_source": 1017459,
+      "accepted_name": "Labeobarbus marequensis",
+      "accepted_aphia_id": 1026324,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026324",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20marequensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Smith, 1841",
+      "accepted_authority": "(Smith, 1841)"
+    },
+    {
+      "report": "SUP-KEY-1714-BOULENGER1911",
+      "name_in_source": "Barbus motebensis",
+      "aphia_id_in_source": 1568423,
+      "accepted_name": "Enteromius motebensis",
+      "accepted_aphia_id": 1467888,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467888",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20motebensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Steindachner, 1894",
+      "accepted_authority": "(Steindachner, 1894)"
+    },
+    {
+      "report": "SUP-KEY-1715-BOULENGER1911",
+      "name_in_source": "Barbus serra",
+      "aphia_id_in_source": 1388680,
+      "accepted_name": "Cheilobarbus serra",
+      "accepted_aphia_id": 1585686,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1585686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20serra?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Peters, 1864",
+      "accepted_authority": "(Peters, 1864)"
+    },
+    {
+      "report": "SUP-ENTEROMIUS-PALLIDUS-MARTIN2019-ADDITIONAL",
+      "name_in_source": "Enteromius pallidus",
+      "aphia_id_in_source": 1418362,
+      "accepted_name": "Enteromius pallidus",
+      "accepted_aphia_id": 1418362,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1418362",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Enteromius%20pallidus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith, 1841)",
+      "accepted_authority": "(Smith, 1841)"
+    },
+    {
+      "report": "SUP-C87B-1709",
+      "name_in_source": "Mormyrus longirostris",
+      "aphia_id_in_source": 1021701,
+      "accepted_name": "Mormyrus longirostris",
+      "accepted_aphia_id": 1021701,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021701",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mormyrus%20longirostris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Peters, 1852",
+      "accepted_authority": "Peters, 1852"
+    },
+    {
+      "report": "KEY-1708",
+      "name_in_source": "Protopterus annectens",
+      "aphia_id_in_source": 1021564,
+      "accepted_name": "Protopterus annectens",
+      "accepted_aphia_id": 1021564,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021564",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Protopterus%20annectens?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Owen, 1839)",
+      "accepted_authority": "(Owen, 1839)"
+    },
+    {
+      "report": "SUP-KEY-1713-CHAKONA2017",
+      "name_in_source": "Pseudobarbus afer",
+      "aphia_id_in_source": 1021052,
+      "accepted_name": "Pseudobarbus afer",
+      "accepted_aphia_id": 1021052,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1021052",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobarbus%20afer?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1864)",
+      "accepted_authority": "(Peters, 1864)"
+    },
+    {
+      "report": "SUP-KEY-1713-CHAKONA2017",
+      "name_in_source": "Pseudobarbus senticeps",
+      "aphia_id_in_source": 1525370,
+      "accepted_name": "Pseudobarbus senticeps",
+      "accepted_aphia_id": 1525370,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525370",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobarbus%20senticeps?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith, 1936)",
+      "accepted_authority": "(Smith, 1936)"
+    },
+    {
+      "report": "SUP-KEY-1713-CHAKONA2017",
+      "name_in_source": "Pseudobarbus swartzi",
+      "aphia_id_in_source": 1524353,
+      "accepted_name": "Pseudobarbus swartzi",
+      "accepted_aphia_id": 1524353,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524353",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudobarbus%20swartzi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Chakona & Skelton, 2017",
+      "accepted_authority": "Chakona & Skelton, 2017"
     }
   ],
   "unresolved_name_notes": [
