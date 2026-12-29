@@ -5501,6 +5501,26 @@
       "rank": "genus",
       "name": "Gephyroberyx",
       "parent_id": 125459
+    },
+    "1909494": {
+      "rank": "subfamily",
+      "name": "Pterygotriglinae",
+      "parent_id": 125598
+    },
+    "204113": {
+      "rank": "genus",
+      "name": "Pterygotrigla",
+      "parent_id": 1909494
+    },
+    "1631756": {
+      "rank": "subfamily",
+      "name": "Peristediinae",
+      "parent_id": 125598
+    },
+    "204059": {
+      "rank": "genus",
+      "name": "Satyrichthys",
+      "parent_id": 1631756
     }
   },
   "rank_mappings": [
@@ -16561,6 +16581,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Pterygotrigla",
+      "reports": [
+        "KEY-208"
+      ],
+      "source_aphia_id": 204113,
+      "source_authority": "Waite, 1899",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204113,
+      "accepted_name": "Pterygotrigla",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pterygotrigla?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204113",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Ptychidio",
       "reports": [
         "KEY-508",
@@ -16912,6 +16948,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Pseudalutarius&scientificnames%5B%5D=Rouleina&scientificnames%5B%5D=Rudarius&scientificnames%5B%5D=Samariscus&scientificnames%5B%5D=Solea&scientificnames%5B%5D=Soleichthys&scientificnames%5B%5D=Sphoeroides&scientificnames%5B%5D=Stegastes&scientificnames%5B%5D=Stephanolepis&scientificnames%5B%5D=Symbolophorus&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206731",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Satyrichthys",
+      "reports": [
+        "KEY-208"
+      ],
+      "source_aphia_id": 204059,
+      "source_authority": "Kaup, 1873",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204059,
+      "accepted_name": "Satyrichthys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Satyrichthys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204059",
       "inference_eligible": false
     },
     {

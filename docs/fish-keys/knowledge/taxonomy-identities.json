@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4924 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4938 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35725,6 +35725,156 @@
       "rank": "species",
       "name": "Centriscus cristatus",
       "parent_id": 205389
+    },
+    "320689": {
+      "rank": "species",
+      "name": "Pseudoambassis jacksoniensis",
+      "parent_id": 297595
+    },
+    "1860374": {
+      "rank": "suborder",
+      "name": "Bembroidei",
+      "parent_id": 11014
+    },
+    "154662": {
+      "rank": "family",
+      "name": "Bembridae",
+      "parent_id": 1860374
+    },
+    "268531": {
+      "rank": "genus",
+      "name": "Bembras",
+      "parent_id": 154662
+    },
+    "279896": {
+      "rank": "species",
+      "name": "Bembras longipinnis",
+      "parent_id": 268531
+    },
+    "279898": {
+      "rank": "species",
+      "name": "Bembras megacephala",
+      "parent_id": 268531
+    },
+    "826594": {
+      "rank": "subfamily",
+      "name": "Caracanthinae",
+      "parent_id": 125595
+    },
+    "204112": {
+      "rank": "genus",
+      "name": "Caracanthus",
+      "parent_id": 826594
+    },
+    "220364": {
+      "rank": "species",
+      "name": "Caracanthus maculatus",
+      "parent_id": 204112
+    },
+    "220365": {
+      "rank": "species",
+      "name": "Caracanthus unipinna",
+      "parent_id": 204112
+    },
+    "1860390": {
+      "rank": "suborder",
+      "name": "Hoplichthyoidei",
+      "parent_id": 11014
+    },
+    "196073": {
+      "rank": "family",
+      "name": "Hoplichthyidae",
+      "parent_id": 1860390
+    },
+    "205533": {
+      "rank": "genus",
+      "name": "Hoplichthys",
+      "parent_id": 196073
+    },
+    "278230": {
+      "rank": "species",
+      "name": "Hoplichthys ogilbyi",
+      "parent_id": 205533
+    },
+    "154253": {
+      "rank": "family",
+      "name": "Aploactinidae",
+      "parent_id": 154247
+    },
+    "269545": {
+      "rank": "genus",
+      "name": "Kanekonia",
+      "parent_id": 154253
+    },
+    "281210": {
+      "rank": "species",
+      "name": "Kanekonia queenslandica",
+      "parent_id": 269545
+    },
+    "274657": {
+      "rank": "species",
+      "name": "Platycephalus endrachtensis",
+      "parent_id": 126166
+    },
+    "125594": {
+      "rank": "family",
+      "name": "Psychrolutidae",
+      "parent_id": 154417
+    },
+    "126169": {
+      "rank": "genus",
+      "name": "Psychrolutes",
+      "parent_id": 125594
+    },
+    "274674": {
+      "rank": "species",
+      "name": "Psychrolutes marcidus",
+      "parent_id": 126169
+    },
+    "276567": {
+      "rank": "species",
+      "name": "Symphysanodon maunaloae",
+      "parent_id": 159830
+    },
+    "276572": {
+      "rank": "species",
+      "name": "Symphysanodon typus",
+      "parent_id": 159830
+    },
+    "154251": {
+      "rank": "family",
+      "name": "Synanceiidae",
+      "parent_id": 154247
+    },
+    "154413": {
+      "rank": "subfamily",
+      "name": "Synanceiinae",
+      "parent_id": 154251
+    },
+    "203950": {
+      "rank": "genus",
+      "name": "Synanceia",
+      "parent_id": 154413
+    },
+    "276862": {
+      "rank": "species",
+      "name": "Synanceia horrida",
+      "parent_id": 203950
+    },
+    "215627": {
+      "rank": "species",
+      "name": "Synanceia verrucosa",
+      "parent_id": 203950
+    },
+    "206439": {
+      "rank": "genus",
+      "name": "Taenianotus",
+      "parent_id": 154409
+    },
+    "218119": {
+      "rank": "species",
+      "name": "Taenianotus triacanthus",
+      "parent_id": 206439
     }
   },
   "species_mappings": [
@@ -100900,6 +101050,202 @@
       "name_authority": "(De Vis, 1885)",
       "accepted_authority": "(De Vis, 1885)",
       "disambiguation": "FoA profile heading Centriscus cristatus (De Vis 1885), https://fishesofaustralia.net.au/home/species/3164; not McCulloch 1914"
+    },
+    {
+      "report": "SUP-KEY-214-CONTEXT",
+      "name_in_source": "Ambassis jacksoniensis",
+      "aphia_id_in_source": 277734,
+      "accepted_name": "Pseudoambassis jacksoniensis",
+      "accepted_aphia_id": 320689,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/320689",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ambassis%20jacksoniensis?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(MacLeay, 1881)",
+      "accepted_authority": "MacLeay, 1881"
+    },
+    {
+      "report": "KEY-209",
+      "name_in_source": "Bembras longipinnis",
+      "aphia_id_in_source": 279896,
+      "accepted_name": "Bembras longipinnis",
+      "accepted_aphia_id": 279896,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279896",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bembras%20longipinnis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Imamura & Knapp, 1998",
+      "accepted_authority": "Imamura & Knapp, 1998"
+    },
+    {
+      "report": "KEY-209",
+      "name_in_source": "Bembras megacephala",
+      "aphia_id_in_source": 279898,
+      "accepted_name": "Bembras megacephala",
+      "accepted_aphia_id": 279898,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279898",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bembras%20megacephala?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Imamura & Knapp, 1998",
+      "accepted_authority": "Imamura & Knapp, 1998"
+    },
+    {
+      "report": "KEY-206",
+      "name_in_source": "Caracanthus maculatus",
+      "aphia_id_in_source": 220364,
+      "accepted_name": "Caracanthus maculatus",
+      "accepted_aphia_id": 220364,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220364",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Caracanthus%20maculatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Gray, 1831)",
+      "accepted_authority": "(Gray, 1831)"
+    },
+    {
+      "report": "KEY-206",
+      "name_in_source": "Caracanthus unipinna",
+      "aphia_id_in_source": 220365,
+      "accepted_name": "Caracanthus unipinna",
+      "accepted_aphia_id": 220365,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220365",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Caracanthus%20unipinna?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Gray, 1831)",
+      "accepted_authority": "(Gray, 1831)"
+    },
+    {
+      "report": "SUP-KEY-211-CONTEXT",
+      "name_in_source": "Hoplichthys ogilbyi",
+      "aphia_id_in_source": 278230,
+      "accepted_name": "Hoplichthys ogilbyi",
+      "accepted_aphia_id": 278230,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278230",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hoplichthys%20ogilbyi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McCulloch, 1914",
+      "accepted_authority": "McCulloch, 1914"
+    },
+    {
+      "report": "SUP-C103A-207",
+      "name_in_source": "Kanekonia queenslandica",
+      "aphia_id_in_source": 281210,
+      "accepted_name": "Kanekonia queenslandica",
+      "accepted_aphia_id": 281210,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281210",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kanekonia%20queenslandica?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1952",
+      "accepted_authority": "Whitley, 1952"
+    },
+    {
+      "report": "SUP-KEY-210-CONTEXT",
+      "name_in_source": "Platycephalus endrachtensis",
+      "aphia_id_in_source": 274657,
+      "accepted_name": "Platycephalus endrachtensis",
+      "accepted_aphia_id": 274657,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274657",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Platycephalus%20endrachtensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Quoy & Gaimard, 1825",
+      "accepted_authority": "Quoy & Gaimard, 1825"
+    },
+    {
+      "report": "KEY-212",
+      "name_in_source": "Psychrolutes marcidus",
+      "aphia_id_in_source": 274674,
+      "accepted_name": "Psychrolutes marcidus",
+      "accepted_aphia_id": 274674,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/274674",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Psychrolutes%20marcidus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(McCulloch, 1926)",
+      "accepted_authority": "(McCulloch, 1926)"
+    },
+    {
+      "report": "KEY-215",
+      "name_in_source": "Symphysanodon maunaloae",
+      "aphia_id_in_source": 276567,
+      "accepted_name": "Symphysanodon maunaloae",
+      "accepted_aphia_id": 276567,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276567",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphysanodon%20maunaloae?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Anderson, 1970",
+      "accepted_authority": "Anderson, 1970"
+    },
+    {
+      "report": "KEY-215",
+      "name_in_source": "Symphysanodon typus",
+      "aphia_id_in_source": 276572,
+      "accepted_name": "Symphysanodon typus",
+      "accepted_aphia_id": 276572,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276572",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Symphysanodon%20typus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1878",
+      "accepted_authority": "Bleeker, 1878"
+    },
+    {
+      "report": "SUP-C103A-205",
+      "name_in_source": "Synanceia horrida",
+      "aphia_id_in_source": 276862,
+      "accepted_name": "Synanceia horrida",
+      "accepted_aphia_id": 276862,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276862",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Synanceia%20horrida?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1766)",
+      "accepted_authority": "(Linnaeus, 1766)"
+    },
+    {
+      "report": "SUP-C103A-205",
+      "name_in_source": "Synanceia verrucosa",
+      "aphia_id_in_source": 215627,
+      "accepted_name": "Synanceia verrucosa",
+      "accepted_aphia_id": 215627,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215627",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Synanceia%20verrucosa?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bloch & Schneider, 1801",
+      "accepted_authority": "Bloch & Schneider, 1801"
+    },
+    {
+      "report": "SUP-C103A-205",
+      "name_in_source": "Taenianotus triacanthus",
+      "aphia_id_in_source": 218119,
+      "accepted_name": "Taenianotus triacanthus",
+      "accepted_aphia_id": 218119,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218119",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Taenianotus%20triacanthus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lacepède, 1802",
+      "accepted_authority": "Lacepède, 1802"
     }
   ],
   "unresolved_name_notes": [
