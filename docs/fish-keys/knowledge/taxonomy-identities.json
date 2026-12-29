@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4983 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4994 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36290,6 +36290,96 @@
       "rank": "species",
       "name": "Trachurus declivis",
       "parent_id": 125946
+    },
+    "271666": {
+      "rank": "species",
+      "name": "Squatina australis",
+      "parent_id": 105783
+    },
+    "1803661": {
+      "rank": "species",
+      "name": "Atropus aurochs",
+      "parent_id": 268441
+    },
+    "1803659": {
+      "rank": "species",
+      "name": "Atropus mentalis",
+      "parent_id": 268441
+    },
+    "159657": {
+      "rank": "genus",
+      "name": "Uraspis",
+      "parent_id": 125523
+    },
+    "218448": {
+      "rank": "species",
+      "name": "Uraspis uraspis",
+      "parent_id": 159657
+    },
+    "299295": {
+      "rank": "species",
+      "name": "Acipenser huso",
+      "parent_id": 125618
+    },
+    "154599": {
+      "rank": "species",
+      "name": "Leuciscus leuciscus",
+      "parent_id": 154317
+    },
+    "204946": {
+      "rank": "genus",
+      "name": "Loxodon",
+      "parent_id": 105689
+    },
+    "217355": {
+      "rank": "species",
+      "name": "Loxodon macrorhinus",
+      "parent_id": 204946
+    },
+    "397233": {
+      "rank": "subfamily",
+      "name": "Percinae",
+      "parent_id": 151300
+    },
+    "151313": {
+      "rank": "genus",
+      "name": "Perca",
+      "parent_id": 397233
+    },
+    "151353": {
+      "rank": "species",
+      "name": "Perca fluviatilis",
+      "parent_id": 151313
+    },
+    "105779": {
+      "rank": "genus",
+      "name": "Somniosus",
+      "parent_id": 267047
+    },
+    "344688": {
+      "rank": "species",
+      "name": "Somniosus antarcticus",
+      "parent_id": 105779
+    },
+    "270957": {
+      "rank": "genus",
+      "name": "Squalius",
+      "parent_id": 714645
+    },
+    "282855": {
+      "rank": "species",
+      "name": "Squalius cephalus",
+      "parent_id": 270957
+    },
+    "203966": {
+      "rank": "genus",
+      "name": "Triaenodon",
+      "parent_id": 105689
+    },
+    "214557": {
+      "rank": "species",
+      "name": "Triaenodon obesus",
+      "parent_id": 203966
     }
   },
   "species_mappings": [
@@ -102291,6 +102381,160 @@
       "authority_unacceptreason": null,
       "name_authority": "(Jenyns, 1841)",
       "accepted_authority": "(Jenyns, 1841)"
+    },
+    {
+      "report": "KEY-276",
+      "name_in_source": "Squatina australis",
+      "aphia_id_in_source": 271666,
+      "accepted_name": "Squatina australis",
+      "accepted_aphia_id": 271666,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271666",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Squatina%20australis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Regan, 1906",
+      "accepted_authority": "Regan, 1906"
+    },
+    {
+      "report": "KEY-267",
+      "name_in_source": "Ulua aurochs",
+      "aphia_id_in_source": 277517,
+      "accepted_name": "Atropus aurochs",
+      "accepted_aphia_id": 1803661,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803661",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ulua%20aurochs?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ogilby, 1915)",
+      "accepted_authority": "(Ogilby, 1915)"
+    },
+    {
+      "report": "KEY-267",
+      "name_in_source": "Ulua mentalis",
+      "aphia_id_in_source": 218447,
+      "accepted_name": "Atropus mentalis",
+      "accepted_aphia_id": 1803659,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803659",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ulua%20mentalis?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Cuvier, 1833)",
+      "accepted_authority": "(Cuvier, 1833)"
+    },
+    {
+      "report": "KEY-268",
+      "name_in_source": "Uraspis uraspis",
+      "aphia_id_in_source": 218448,
+      "accepted_name": "Uraspis uraspis",
+      "accepted_aphia_id": 218448,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218448",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Uraspis%20uraspis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1860)",
+      "accepted_authority": "(Günther, 1860)"
+    },
+    {
+      "report": "SUP-281-OPEN",
+      "name_in_source": "Huso huso",
+      "aphia_id_in_source": 126280,
+      "accepted_name": "Acipenser huso",
+      "accepted_aphia_id": 299295,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/299295",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Huso%20huso?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "SUP-C107B-272",
+      "name_in_source": "Leuciscus leuciscus",
+      "aphia_id_in_source": 154599,
+      "accepted_name": "Leuciscus leuciscus",
+      "accepted_aphia_id": 154599,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/154599",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Leuciscus%20leuciscus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-278-OPEN",
+      "name_in_source": "Loxodon macrorhinus",
+      "aphia_id_in_source": 217355,
+      "accepted_name": "Loxodon macrorhinus",
+      "accepted_aphia_id": 217355,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217355",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Loxodon%20macrorhinus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Müller & Henle, 1839",
+      "accepted_authority": "Müller & Henle, 1839"
+    },
+    {
+      "report": "SUP-KEY-270-ALIX2015",
+      "name_in_source": "Perca fluviatilis",
+      "aphia_id_in_source": 151353,
+      "accepted_name": "Perca fluviatilis",
+      "accepted_aphia_id": 151353,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151353",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Perca%20fluviatilis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "SUP-C107B-275",
+      "name_in_source": "Somniosus antarcticus",
+      "aphia_id_in_source": 344688,
+      "accepted_name": "Somniosus antarcticus",
+      "accepted_aphia_id": 344688,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/344688",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Somniosus%20antarcticus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1939",
+      "accepted_authority": "Whitley, 1939"
+    },
+    {
+      "report": "SUP-C107B-272",
+      "name_in_source": "Squalius cephalus",
+      "aphia_id_in_source": 282855,
+      "accepted_name": "Squalius cephalus",
+      "accepted_aphia_id": 282855,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282855",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Squalius%20cephalus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-278-OPEN",
+      "name_in_source": "Triaenodon obesus",
+      "aphia_id_in_source": 214557,
+      "accepted_name": "Triaenodon obesus",
+      "accepted_aphia_id": 214557,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/214557",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Triaenodon%20obesus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1837)",
+      "accepted_authority": "(Rüppell, 1837)"
     }
   ],
   "unresolved_name_notes": [
