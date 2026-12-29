@@ -7,3 +7,7 @@ Original and digital divergences documented without reconstruction. Licensed evi
 Integração estrita: 12 fatos USGS e dois suplementares não liberados; terceira leitura cega não teve acesso ao original (HTTP 403). Entrada audit-only até confirmação independente.
 
 Classificação cumulativa de integração: auditoria documental, não chave com evidência nova ou referenciada em corpus.
+
+## Complemento após recuperação independente
+
+[SUP-RECOVERY-KEY-0094](SUP-RECOVERY-KEY-0094.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.

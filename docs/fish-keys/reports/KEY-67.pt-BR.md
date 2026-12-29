@@ -7,3 +7,7 @@ Original indisponível. Preservar sobreposição de razão0,75, alternativa8b va
 
 
 Original/digital consultados para auditoria apenas. Nenhum trecho protegido copiado; sem validação do modelo. Todas evidências históricas, contextuais e rank inference_eligible:false.
+
+## Complemento após recuperação independente
+
+[SUP-67-DAY1880-GOBIUS-NIGER](SUP-67-DAY1880-GOBIUS-NIGER.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.

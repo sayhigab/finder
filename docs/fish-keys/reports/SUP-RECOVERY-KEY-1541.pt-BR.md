@@ -1,0 +1,7 @@
+# SUP-RECOVERY-KEY-1541 — Clupeidae, África ocidental
+
+Complemento bibliográfico; original Gourène & Teugels (2003) pp.125–127 e digital integrais em duas leituras (5 grupos, 10 alternativas, 6 posições). A chave original identifica gêneros; três rótulos digitais são espécies, não promovidas.
+
+Boulenger (1909), Catalogue of the fresh-water fishes of Africa in the British Museum, vol. I, pp.155 e 160, domínio público, consultado em OCR textual de edição digitalizada e conferido independentemente. 16 registros de conceitos genéricos históricos Pellonula e Odaxothrissa, em interseção com a segunda leitura anterior. Seis estados já presentes em KEY-1590 foram excluídos, assim como dois caracteres combinados de dentição palatina/lingual. A circunscrição Pellonula do autor inclui espécies não agrupadas da mesma forma atualmente e sua descrição dental difere do diagnóstico da chave de 2003. Não transformar esta observação nominal histórica em diagnóstico atual nem transferir para qualquer espécie. A compilação RMCA 2021 não fornece nova evidência bilateral independente de fontes restritas neste caso.
+
+Fonte PD: https://archive.org/download/catalogueoffres01brit/catalogueoffres01brit_djvu.txt ; edição de conferência https://upload.wikimedia.org/wikipedia/commons/8/81/Catalogue_of_the_fresh-water_fishes_of_Africa_in_the_British_Museum_%28Natural_History%29_%28IA_catalogueoffres01brit%29.pdf . Todos rank: genus, inference_eligible:false. Sem mudança de estado da chave.

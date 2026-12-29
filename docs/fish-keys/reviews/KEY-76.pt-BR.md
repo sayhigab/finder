@@ -11,3 +11,7 @@ Counts 0 species facts, 0 supplementary facts, 0 historical and 0 rank. Reviewed
 Sem alterações de corpus; auditoria original preservada.
 
 Freeze SHA256 6e4eeccf989631114ce19f90ede803a5d6139f663e7098220b547acb8a982d66.
+
+## Complemento após recuperação independente
+
+[SUP-RECOVERY-KEY-0076](SUP-RECOVERY-KEY-0076.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.

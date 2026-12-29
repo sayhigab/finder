@@ -7,3 +7,7 @@ Original indisponível. Thiel & Knebelsberger2016 ZooKeys CC BY4 T1 (85 exemplar
 
 
 Original/digital consultados para auditoria apenas. Nenhum trecho protegido copiado; sem validação do modelo. Todas evidências históricas, contextuais e rank inference_eligible:false.
+
+## Complemento após recuperação independente
+
+[SUP-65-THIEL-2016-T1](SUP-65-THIEL-2016-T1.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.
