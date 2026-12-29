@@ -5521,6 +5521,61 @@
       "rank": "genus",
       "name": "Satyrichthys",
       "parent_id": 1631756
+    },
+    "151447": {
+      "rank": "family",
+      "name": "Malacanthidae",
+      "parent_id": 1517577
+    },
+    "151772": {
+      "rank": "subfamily",
+      "name": "Malacanthinae",
+      "parent_id": 151447
+    },
+    "204377": {
+      "rank": "genus",
+      "name": "Malacanthus",
+      "parent_id": 151772
+    },
+    "205418": {
+      "rank": "genus",
+      "name": "Hoplolatilus",
+      "parent_id": 151772
+    },
+    "125518": {
+      "rank": "family",
+      "name": "Apogonidae",
+      "parent_id": 1859206
+    },
+    "267079": {
+      "rank": "subfamily",
+      "name": "Apogoninae",
+      "parent_id": 125518
+    },
+    "204285": {
+      "rank": "genus",
+      "name": "Neamia",
+      "parent_id": 267079
+    },
+    "204790": {
+      "rank": "genus",
+      "name": "Siphamia",
+      "parent_id": 267079
+    },
+    "206869": {
+      "rank": "genus",
+      "name": "Foa",
+      "parent_id": 267079
+    },
+    "270960": {
+      "rank": "genus",
+      "name": "Stalix",
+      "parent_id": 151443
+    },
+    "159746": {
+      "rank": "genus",
+      "name": "Opistognathus",
+      "parent_id": 151443
     }
   },
   "rank_mappings": [
@@ -6817,6 +6872,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Bregmacerotidae&scientificnames%5B%5D=Euclichthyidae&scientificnames%5B%5D=Macrouridae&scientificnames%5B%5D=Melanonidae&scientificnames%5B%5D=Merlucciidae&scientificnames%5B%5D=Moridae&scientificnames%5B%5D=Scaridae&scientificnames%5B%5D=Liachirus&scientificnames%5B%5D=Monochirus&scientificnames%5B%5D=Samaris&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125471",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Malacanthidae",
+      "reports": [
+        "SUP-KEY-242-CONTEXT"
+      ],
+      "source_aphia_id": 151447,
+      "source_authority": "Poey, 1861",
+      "accepted_rank": "family",
+      "accepted_aphia_id": 151447,
+      "accepted_name": "Malacanthidae",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Malacanthidae?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151447",
       "inference_eligible": false
     },
     {
@@ -11632,6 +11703,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Foa",
+      "reports": [
+        "KEY-239"
+      ],
+      "source_aphia_id": 206869,
+      "source_authority": "Jordan & Evermann, 1905",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 206869,
+      "accepted_name": "Foa",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Foa?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/206869",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Fontitrygon",
       "reports": [
         "KEY-1581"
@@ -12648,6 +12735,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Hoplolatilus",
+      "reports": [
+        "KEY-244"
+      ],
+      "source_aphia_id": 205418,
+      "source_authority": "Günther, 1887",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 205418,
+      "accepted_name": "Hoplolatilus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hoplolatilus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205418",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Hoplosternum",
       "reports": [
         "KEY-1130"
@@ -13659,6 +13762,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Malacanthus",
+      "reports": [
+        "KEY-244"
+      ],
+      "source_aphia_id": 204377,
+      "source_authority": "Cuvier, 1829",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204377,
+      "accepted_name": "Malacanthus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Malacanthus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204377",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Malacocephalus",
       "reports": [
         "KEY-1208",
@@ -14446,6 +14565,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Neamia",
+      "reports": [
+        "KEY-239"
+      ],
+      "source_aphia_id": 204285,
+      "source_authority": "Smith & Radcliffe, 1912",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204285,
+      "accepted_name": "Neamia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neamia?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204285",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Nebrodes",
       "reports": [
         "KEY-432"
@@ -14956,6 +15091,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opisthopterus?like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270107",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Opistognathus",
+      "reports": [
+        "KEY-237"
+      ],
+      "source_aphia_id": 159746,
+      "source_authority": "Cuvier, 1816",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 159746,
+      "accepted_name": "Opistognathus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Opistognathus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/159746",
       "inference_eligible": false
     },
     {
@@ -17274,6 +17425,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Siphamia",
+      "reports": [
+        "KEY-239"
+      ],
+      "source_aphia_id": 204790,
+      "source_authority": "Weber, 1909",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204790,
+      "accepted_name": "Siphamia",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Siphamia?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204790",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Sirembo",
       "reports": [
         "KEY-1354"
@@ -17400,6 +17567,22 @@
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105782",
       "inference_eligible": false,
       "disambiguation": "Jordan & Fowler1903 pp629–630 explicitly identify Squalus Linnaeus 1758, shark genus; Aphia1777346 Bonaparte1837 is freshwater misspelling Squalius, not the source name. Nominal mapping only, no transfer of historical diagnosis."
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Stalix",
+      "reports": [
+        "KEY-237"
+      ],
+      "source_aphia_id": 270960,
+      "source_authority": "Jordan & Snyder, 1902",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 270960,
+      "accepted_name": "Stalix",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stalix?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/270960",
+      "inference_eligible": false
     },
     {
       "source_rank": "genus",
@@ -19037,6 +19220,15 @@
       ],
       "reason": "0 exact nominal records",
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Clupeocharacinae?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "family",
+      "name_in_source": "Branchiostegidae",
+      "reports": [
+        "SUP-KEY-242-CONTEXT"
+      ],
+      "reason": "0 exact nominal records",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Branchiostegidae?like=false&marine_only=false"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4960 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4969 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36090,6 +36090,111 @@
       "rank": "species",
       "name": "Variola louti",
       "parent_id": 206344
+    },
+    "151728": {
+      "rank": "suborder",
+      "name": "Notothenioidei",
+      "parent_id": 11014
+    },
+    "151405": {
+      "rank": "family",
+      "name": "Bathydraconidae",
+      "parent_id": 151728
+    },
+    "826600": {
+      "rank": "subfamily",
+      "name": "Bathydraconinae",
+      "parent_id": 151405
+    },
+    "234543": {
+      "rank": "genus",
+      "name": "Akarotaxis",
+      "parent_id": 826600
+    },
+    "234600": {
+      "rank": "species",
+      "name": "Akarotaxis nudiceps",
+      "parent_id": 234543
+    },
+    "203867": {
+      "rank": "genus",
+      "name": "Branchiostegus",
+      "parent_id": 151773
+    },
+    "276742": {
+      "rank": "species",
+      "name": "Branchiostegus serratus",
+      "parent_id": 203867
+    },
+    "151441": {
+      "rank": "family",
+      "name": "Plesiopidae",
+      "parent_id": 1517546
+    },
+    "151769": {
+      "rank": "subfamily",
+      "name": "Plesiopinae",
+      "parent_id": 151441
+    },
+    "203830": {
+      "rank": "genus",
+      "name": "Calloplesiops",
+      "parent_id": 151769
+    },
+    "218340": {
+      "rank": "species",
+      "name": "Calloplesiops altivelis",
+      "parent_id": 203830
+    },
+    "273402": {
+      "rank": "species",
+      "name": "Epigonus atherinoides",
+      "parent_id": 125967
+    },
+    "205418": {
+      "rank": "genus",
+      "name": "Hoplolatilus",
+      "parent_id": 151772
+    },
+    "278094": {
+      "rank": "species",
+      "name": "Hoplolatilus starcki",
+      "parent_id": 205418
+    },
+    "151770": {
+      "rank": "subfamily",
+      "name": "Acanthoclininae",
+      "parent_id": 151441
+    },
+    "270048": {
+      "rank": "genus",
+      "name": "Notograptus",
+      "parent_id": 151770
+    },
+    "281782": {
+      "rank": "species",
+      "name": "Notograptus gregoryi",
+      "parent_id": 270048
+    },
+    "281783": {
+      "rank": "species",
+      "name": "Notograptus guttatus",
+      "parent_id": 270048
+    },
+    "203918": {
+      "rank": "genus",
+      "name": "Plesiops",
+      "parent_id": 151769
+    },
+    "218342": {
+      "rank": "species",
+      "name": "Plesiops coeruleolineatus",
+      "parent_id": 203918
+    },
+    "273764": {
+      "rank": "species",
+      "name": "Priacanthus fitchi",
+      "parent_id": 126049
     }
   },
   "species_mappings": [
@@ -101769,6 +101874,132 @@
       "authority_unacceptreason": null,
       "name_authority": "(Forsskål, 1775)",
       "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "SUP-248-AKAROTAXIS-LARVAE-2023",
+      "name_in_source": "Akarotaxis nudiceps",
+      "aphia_id_in_source": 234600,
+      "accepted_name": "Akarotaxis nudiceps",
+      "accepted_aphia_id": 234600,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/234600",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Akarotaxis%20nudiceps?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Waite, 1916)",
+      "accepted_authority": "(Waite, 1916)"
+    },
+    {
+      "report": "KEY-243",
+      "name_in_source": "Branchiostegus serratus",
+      "aphia_id_in_source": 276742,
+      "accepted_name": "Branchiostegus serratus",
+      "accepted_aphia_id": 276742,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276742",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Branchiostegus%20serratus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Dooley & Paxton, 1975",
+      "accepted_authority": "Dooley & Paxton, 1975"
+    },
+    {
+      "report": "KEY-235",
+      "name_in_source": "Calloplesiops altivelis",
+      "aphia_id_in_source": 218340,
+      "accepted_name": "Calloplesiops altivelis",
+      "accepted_aphia_id": 218340,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218340",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Calloplesiops%20altivelis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Steindachner, 1903)",
+      "accepted_authority": "(Steindachner, 1903)"
+    },
+    {
+      "report": "SUP-KEY-240-CONTEXT",
+      "name_in_source": "Epigonus atherinoides",
+      "aphia_id_in_source": 273402,
+      "accepted_name": "Epigonus atherinoides",
+      "accepted_aphia_id": 273402,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273402",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epigonus%20atherinoides?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Gilbert, 1905)",
+      "accepted_authority": "(Gilbert, 1905)"
+    },
+    {
+      "report": "SUP-245-HOPLOLATILUS",
+      "name_in_source": "Hoplolatilus starcki",
+      "aphia_id_in_source": 278094,
+      "accepted_name": "Hoplolatilus starcki",
+      "accepted_aphia_id": 278094,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278094",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hoplolatilus%20starcki?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Dooley, 1974",
+      "accepted_authority": "Randall & Dooley, 1974"
+    },
+    {
+      "report": "SUP-C105A-236",
+      "name_in_source": "Notograptus gregoryi",
+      "aphia_id_in_source": 281782,
+      "accepted_name": "Notograptus gregoryi",
+      "accepted_aphia_id": 281782,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281782",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notograptus%20gregoryi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Whitley, 1941",
+      "accepted_authority": "Whitley, 1941"
+    },
+    {
+      "report": "SUP-C105A-236",
+      "name_in_source": "Notograptus guttatus",
+      "aphia_id_in_source": 281783,
+      "accepted_name": "Notograptus guttatus",
+      "accepted_aphia_id": 281783,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281783",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notograptus%20guttatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1867",
+      "accepted_authority": "Günther, 1867"
+    },
+    {
+      "report": "KEY-235",
+      "name_in_source": "Plesiops coeruleolineatus",
+      "aphia_id_in_source": 218342,
+      "accepted_name": "Plesiops coeruleolineatus",
+      "accepted_aphia_id": 218342,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218342",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plesiops%20coeruleolineatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Rüppell, 1835",
+      "accepted_authority": "Rüppell, 1835"
+    },
+    {
+      "report": "KEY-238",
+      "name_in_source": "Priacanthus fitchi",
+      "aphia_id_in_source": 273764,
+      "accepted_name": "Priacanthus fitchi",
+      "accepted_aphia_id": 273764,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273764",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Priacanthus%20fitchi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Starnes, 1988",
+      "accepted_authority": "Starnes, 1988"
     }
   ],
   "unresolved_name_notes": [
