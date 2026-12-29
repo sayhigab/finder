@@ -2790,7 +2790,7 @@ O índice é uma ferramenta bibliográfica, não uma base de conhecimento automa
 - Centropomidae: revisão CC0 2021 e estudos posteriores discordam do conceito de C.parallelus/C.mexicanus, fatos agregados preservados em corpus histórico sem transferir vouchers. Acropomatidae histórico e Symphysanodontidae: conceitos atuais, nomes divergentes, novas espécies (mona) e identificação errônea de berryi nas Maldivas discutidos; dados 1970 de direitos não confirmados não importados.
 - Triglidae/Peristediidae: adultos >10cm SL no guia regional e dados compilados; 11 espécies nomeadas de Peristediidae, anônimo e espécie fora da área não promovidos, larvas não identificadas na própria fonte. Batrachoididae: cinco tabelas NOAA, precisão de alinhamento conferida visualmente, valores conflitantes e componentes vertebrais em quarentena. Antennariidae e Ogcocephalidae: dados genéricos separados, Antennarius histórico não equivale ao gênero moderno.
 - Pomacanthidae: TM375 e Circular369 têm protocolos diferentes para raio bifurcado terminal; divergências de A em arcuatus não são explicadas automaticamente pela contagem. Híbridos e pigmentação de larvas limitam inferência; fonte WCA corrigida em relação a títulos FishBase de 1058/1059. Não impor âmbito geográfico.
-- Atualização acumulada: 8080 fatos de rank superior em 809 rótulos e 251 arquivos, sem inferência sobre descendentes. 41 fatos CC BY-SA permanecem separados e inalterados. Catálogo de ordem/família independente inclui 386 famílias; as cadeias WoRMS e Catalog of Fishes são mantidas separadamente. As pendências nominais de crosswalk estão listadas em [fila explícita](knowledge/taxonomy-pending.json), com 18 rótulos pendentes no corpus principal; não reidentificar material histórico.
+- Atualização acumulada: 8080 fatos de rank superior em 809 rótulos e 251 arquivos, sem inferência sobre descendentes. 41 fatos CC BY-SA permanecem separados e inalterados. Catálogo de ordem/família independente inclui 387 famílias; as cadeias WoRMS e Catalog of Fishes são mantidas separadamente. As pendências nominais de crosswalk estão listadas em [fila explícita](knowledge/taxonomy-pending.json), com 18 rótulos pendentes no corpus principal; não reidentificar material histórico.
 
 ### Novas sínteses: tubarões, peixes profundos e revisões de espécies crípticas
 
@@ -3531,7 +3531,7 @@ Mais 16 chaves passaram por leitura integral da versão acessível e releitura i
 - 54 bloqueada com suplemento regional NOAA 11, 55/56/58 audit-only, 57 bloqueada. 59 29 amostrais CC BY (n1, medidas fresco/descongelado separadas) e 60 10 regionais NOAA; terceira extração fonte-only independente confirmou todos os dados. 61/63 audit-only, 62 bloqueada.
 - 64–67 audit-only. 68 FoA CC BY após deduplicação: dois valores L. caudatus já publicados KEY1337, onze novos nominal amplo histórico, nove T. lepturus false no corpus principal. Não transferir dados australianos à Europa.
 
-- Crosswalk WoRMS 788 rank resolvidos, 23 pendentes; CAS 386 famílias e 663 mapeamentos de subfamília/gênero. Nenhuma imagem, treino ou validação de modelo.
+- Crosswalk WoRMS 788 rank resolvidos, 23 pendentes; CAS 387 famílias e 665 mapeamentos de subfamília/gênero. Nenhuma imagem, treino ou validação de modelo.
 
 ### Distribuição de requisitos de observação
 
