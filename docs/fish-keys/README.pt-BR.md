@@ -4,7 +4,7 @@
 
 **Cobertura documental: 1.687 de 1.687 IDs do catálogo têm relatório individual, inclusive aliases, auditorias e tentativas bloqueadas.** Isto não equivale a 100% de evidência: os estados acima continuam distintos.
 
-A [pré-triagem de candidatos ao piloto por foto](PHOTO_PILOT_PREFLIGHT.pt-BR.md) é separada do catálogo; apresenta filtros conservadores, limites e possíveis grupos, sem seleção automática ou treinamento.
+A [pré-triagem de candidatos ao piloto por foto](PHOTO_PILOT_PREFLIGHT.pt-BR.md) e a [comparação de metadados visuais](VISUAL_DATA_FEASIBILITY.pt-BR.md) são separadas do catálogo; apresenta filtros conservadores, limites e possíveis grupos, sem seleção automática ou treinamento.
 
 ## Nova finalidade: base de conhecimento diagnóstica
 
