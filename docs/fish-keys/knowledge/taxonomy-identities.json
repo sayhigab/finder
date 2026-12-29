@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4713 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4734 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34045,6 +34045,131 @@
       "rank": "species",
       "name": "Parailia occidentalis",
       "parent_id": 270215
+    },
+    "1008644": {
+      "rank": "species",
+      "name": "Amphilius caudosignatus",
+      "parent_id": 268295
+    },
+    "1008643": {
+      "rank": "species",
+      "name": "Amphilius dimonikensis",
+      "parent_id": 268295
+    },
+    "1008640": {
+      "rank": "species",
+      "name": "Amphilius korupi",
+      "parent_id": 268295
+    },
+    "1008641": {
+      "rank": "species",
+      "name": "Amphilius mamonekenensis",
+      "parent_id": 268295
+    },
+    "268435": {
+      "rank": "genus",
+      "name": "Atopochilus",
+      "parent_id": 826621
+    },
+    "1020058": {
+      "rank": "species",
+      "name": "Atopochilus savorgnani",
+      "parent_id": 268435
+    },
+    "268715": {
+      "rank": "genus",
+      "name": "Channallabes",
+      "parent_id": 154655
+    },
+    "1020467": {
+      "rank": "species",
+      "name": "Channallabes apus",
+      "parent_id": 268715
+    },
+    "280150": {
+      "rank": "species",
+      "name": "Chiloglanis cameronensis",
+      "parent_id": 268746
+    },
+    "1012373": {
+      "rank": "species",
+      "name": "Clarias jaensis",
+      "parent_id": 268785
+    },
+    "269022": {
+      "rank": "genus",
+      "name": "Doumea",
+      "parent_id": 267140
+    },
+    "1384421": {
+      "rank": "species",
+      "name": "Doumea gracila",
+      "parent_id": 269022
+    },
+    "1008638": {
+      "rank": "species",
+      "name": "Doumea sanaga",
+      "parent_id": 269022
+    },
+    "269880": {
+      "rank": "genus",
+      "name": "Microsynodontis",
+      "parent_id": 826622
+    },
+    "1009508": {
+      "rank": "species",
+      "name": "Microsynodontis armatus",
+      "parent_id": 269880
+    },
+    "1018686": {
+      "rank": "species",
+      "name": "Microsynodontis batesii",
+      "parent_id": 269880
+    },
+    "1009550": {
+      "rank": "species",
+      "name": "Microsynodontis emarginata",
+      "parent_id": 269880
+    },
+    "1009548": {
+      "rank": "species",
+      "name": "Microsynodontis hirsuta",
+      "parent_id": 269880
+    },
+    "1009549": {
+      "rank": "species",
+      "name": "Microsynodontis laevigata",
+      "parent_id": 269880
+    },
+    "1009504": {
+      "rank": "species",
+      "name": "Microsynodontis nasutus",
+      "parent_id": 269880
+    },
+    "1009546": {
+      "rank": "species",
+      "name": "Microsynodontis notata",
+      "parent_id": 269880
+    },
+    "1009505": {
+      "rank": "species",
+      "name": "Microsynodontis vigilis",
+      "parent_id": 269880
+    },
+    "1525497": {
+      "rank": "species",
+      "name": "Paramphilius baudoni",
+      "parent_id": 270231
+    },
+    "1017001": {
+      "rank": "species",
+      "name": "Synodontis haugi",
+      "parent_id": 271023
+    },
+    "1019318": {
+      "rank": "species",
+      "name": "Synodontis polyodon",
+      "parent_id": 271023
     }
   },
   "species_mappings": [
@@ -96209,6 +96334,300 @@
       "authority_unacceptreason": "senior synonym",
       "name_authority": "(Pellegrin, 1901)",
       "accepted_authority": "(Pellegrin, 1901)"
+    },
+    {
+      "report": "KEY-1654",
+      "name_in_source": "Amphilius caudosignatus",
+      "aphia_id_in_source": 1008644,
+      "accepted_name": "Amphilius caudosignatus",
+      "accepted_aphia_id": 1008644,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008644",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amphilius%20caudosignatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1654",
+      "name_in_source": "Amphilius dimonikensis",
+      "aphia_id_in_source": 1008643,
+      "accepted_name": "Amphilius dimonikensis",
+      "accepted_aphia_id": 1008643,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008643",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amphilius%20dimonikensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1654",
+      "name_in_source": "Amphilius korupi",
+      "aphia_id_in_source": 1008640,
+      "accepted_name": "Amphilius korupi",
+      "accepted_aphia_id": 1008640,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008640",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amphilius%20korupi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1654",
+      "name_in_source": "Amphilius mamonekenensis",
+      "aphia_id_in_source": 1008641,
+      "accepted_name": "Amphilius mamonekenensis",
+      "accepted_aphia_id": 1008641,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008641",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amphilius%20mamonekenensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1651",
+      "name_in_source": "Atopochilus savorgnani",
+      "aphia_id_in_source": 1020058,
+      "accepted_name": "Atopochilus savorgnani",
+      "accepted_aphia_id": 1020058,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020058",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Atopochilus%20savorgnani?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Sauvage, 1879",
+      "accepted_authority": "Sauvage, 1879"
+    },
+    {
+      "report": "KEY-1642",
+      "name_in_source": "Channallabes apus",
+      "aphia_id_in_source": 1020467,
+      "accepted_name": "Channallabes apus",
+      "accepted_aphia_id": 1020467,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020467",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Channallabes%20apus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1873)",
+      "accepted_authority": "(Günther, 1873)"
+    },
+    {
+      "report": "KEY-1648",
+      "name_in_source": "Chiloglanis cameronensis",
+      "aphia_id_in_source": 280150,
+      "accepted_name": "Chiloglanis cameronensis",
+      "accepted_aphia_id": 280150,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280150",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chiloglanis%20cameronensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1904",
+      "accepted_authority": "Boulenger, 1904"
+    },
+    {
+      "report": "KEY-1645",
+      "name_in_source": "Clarias jaensis",
+      "aphia_id_in_source": 1012373,
+      "accepted_name": "Clarias jaensis",
+      "accepted_aphia_id": 1012373,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012373",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Clarias%20jaensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1909",
+      "accepted_authority": "Boulenger, 1909"
+    },
+    {
+      "report": "KEY-1656",
+      "name_in_source": "Doumea gracila",
+      "aphia_id_in_source": 1384421,
+      "accepted_name": "Doumea gracila",
+      "accepted_aphia_id": 1384421,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384421",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Doumea%20gracila?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1656",
+      "name_in_source": "Doumea sanaga",
+      "aphia_id_in_source": 1008638,
+      "accepted_name": "Doumea sanaga",
+      "accepted_aphia_id": 1008638,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008638",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Doumea%20sanaga?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis armatus",
+      "aphia_id_in_source": 1009508,
+      "accepted_name": "Microsynodontis armatus",
+      "accepted_aphia_id": 1009508,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009508",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20armatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis batesii",
+      "aphia_id_in_source": 1018686,
+      "accepted_name": "Microsynodontis batesii",
+      "accepted_aphia_id": 1018686,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018686",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20batesii?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "Boulenger, 1903"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis emarginatus",
+      "aphia_id_in_source": 1592650,
+      "accepted_name": "Microsynodontis emarginata",
+      "accepted_aphia_id": 1009550,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009550",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20emarginatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis hirsutus",
+      "aphia_id_in_source": 1592651,
+      "accepted_name": "Microsynodontis hirsuta",
+      "accepted_aphia_id": 1009548,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009548",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20hirsutus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis laevigatus",
+      "aphia_id_in_source": 1592652,
+      "accepted_name": "Microsynodontis laevigata",
+      "accepted_aphia_id": 1009549,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009549",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20laevigatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis nasutus",
+      "aphia_id_in_source": 1009504,
+      "accepted_name": "Microsynodontis nasutus",
+      "accepted_aphia_id": 1009504,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009504",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20nasutus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis notatus",
+      "aphia_id_in_source": 1592653,
+      "accepted_name": "Microsynodontis notata",
+      "accepted_aphia_id": 1009546,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009546",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20notatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "SUP-C83B-1649-NG2004",
+      "name_in_source": "Microsynodontis vigilis",
+      "aphia_id_in_source": 1009505,
+      "accepted_name": "Microsynodontis vigilis",
+      "accepted_aphia_id": 1009505,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009505",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Microsynodontis%20vigilis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ng, 2004",
+      "accepted_authority": "Ng, 2004"
+    },
+    {
+      "report": "KEY-1653",
+      "name_in_source": "Paramphilius baudoni",
+      "aphia_id_in_source": 1525497,
+      "accepted_name": "Paramphilius baudoni",
+      "accepted_aphia_id": 1525497,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525497",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paramphilius%20baudoni?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pellegrin, 1928)",
+      "accepted_authority": "(Pellegrin, 1928)"
+    },
+    {
+      "report": "KEY-1650",
+      "name_in_source": "Synodontis haugi",
+      "aphia_id_in_source": 1017001,
+      "accepted_name": "Synodontis haugi",
+      "accepted_aphia_id": 1017001,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017001",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Synodontis%20haugi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1906",
+      "accepted_authority": "Pellegrin, 1906"
+    },
+    {
+      "report": "KEY-1650",
+      "name_in_source": "Synodontis polyodon",
+      "aphia_id_in_source": 1019318,
+      "accepted_name": "Synodontis polyodon",
+      "accepted_aphia_id": 1019318,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019318",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Synodontis%20polyodon?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Vaillant, 1895",
+      "accepted_authority": "Vaillant, 1895"
     }
   ],
   "unresolved_name_notes": [
