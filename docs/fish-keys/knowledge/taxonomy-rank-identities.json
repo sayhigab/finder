@@ -5576,6 +5576,46 @@
       "rank": "genus",
       "name": "Opistognathus",
       "parent_id": 151443
+    },
+    "10294": {
+      "rank": "order",
+      "name": "Notacanthiformes",
+      "parent_id": 293496
+    },
+    "125500": {
+      "rank": "family",
+      "name": "Halosauridae",
+      "parent_id": 10294
+    },
+    "125839": {
+      "rank": "genus",
+      "name": "Halosaurus",
+      "parent_id": 125500
+    },
+    "125501": {
+      "rank": "family",
+      "name": "Notacanthidae",
+      "parent_id": 10294
+    },
+    "125840": {
+      "rank": "genus",
+      "name": "Notacanthus",
+      "parent_id": 125501
+    },
+    "125841": {
+      "rank": "genus",
+      "name": "Polyacanthonotus",
+      "parent_id": 125501
+    },
+    "204395": {
+      "rank": "genus",
+      "name": "Pellona",
+      "parent_id": 267009
+    },
+    "269469": {
+      "rank": "genus",
+      "name": "Hypsophrys",
+      "parent_id": 267086
     }
   },
   "rank_mappings": [
@@ -12367,6 +12407,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Halosaurus",
+      "reports": [
+        "SUP-122-GOODE-BEAN1895"
+      ],
+      "source_aphia_id": 125839,
+      "source_authority": "Johnson, 1864",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125839,
+      "accepted_name": "Halosaurus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Halosaurus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125839",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Haptogenys",
       "reports": [
         "KEY-330"
@@ -12910,6 +12966,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hypseleotris&scientificnames%5B%5D=Lentipes&scientificnames%5B%5D=Odontamblyopus&scientificnames%5B%5D=Ophiocara&scientificnames%5B%5D=Oxyeleotris&scientificnames%5B%5D=Prionobutis&scientificnames%5B%5D=Pseudotrypauchen&scientificnames%5B%5D=Sicyopterus&scientificnames%5B%5D=Sicyopus&scientificnames%5B%5D=Stiphodon&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/205500",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Hypsophrys",
+      "reports": [
+        "KEY-1516"
+      ],
+      "source_aphia_id": 269469,
+      "source_authority": "Agassiz, 1859",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 269469,
+      "accepted_name": "Hypsophrys",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypsophrys?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/269469",
       "inference_eligible": false
     },
     {
@@ -14807,6 +14879,22 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Notacanthus",
+      "reports": [
+        "SUP-123-GOODE-BEAN1895"
+      ],
+      "source_aphia_id": 125840,
+      "source_authority": "Bloch, 1788",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125840,
+      "accepted_name": "Notacanthus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notacanthus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125840",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Notoglanidium",
       "reports": [
         "SUP-C68B-CLAROTID-GENERA"
@@ -14841,7 +14929,8 @@
       "source_rank": "genus",
       "name_in_source": "Odaxothrissa",
       "reports": [
-        "KEY-1590"
+        "KEY-1590",
+        "SUP-RECOVERY-KEY-1541"
       ],
       "source_aphia_id": 270067,
       "source_authority": "Boulenger, 1899",
@@ -15082,7 +15171,8 @@
       "source_rank": "genus",
       "name_in_source": "Opisthopterus",
       "reports": [
-        "KEY-1449"
+        "KEY-1449",
+        "SUP-RECOVERY-KEY-1450"
       ],
       "source_aphia_id": 270107,
       "source_authority": "Gill, 1861",
@@ -15868,9 +15958,26 @@
     },
     {
       "source_rank": "genus",
+      "name_in_source": "Pellona",
+      "reports": [
+        "SUP-RECOVERY-KEY-1450"
+      ],
+      "source_aphia_id": 204395,
+      "source_authority": "Valenciennes, 1847",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 204395,
+      "accepted_name": "Pellona",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pellona?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/204395",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
       "name_in_source": "Pellonula",
       "reports": [
-        "KEY-1590"
+        "KEY-1590",
+        "SUP-RECOVERY-KEY-1541"
       ],
       "source_aphia_id": 270321,
       "source_authority": "Günther, 1868",
@@ -16232,6 +16339,22 @@
       "nomenclatural_status": "accepted",
       "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Platytroctes&scientificnames%5B%5D=Poecilia&scientificnames%5B%5D=Poecilopsetta&scientificnames%5B%5D=Pollichthys&scientificnames%5B%5D=Polymetme&scientificnames%5B%5D=Pomacanthus&scientificnames%5B%5D=Prionotus&scientificnames%5B%5D=Prionurus&scientificnames%5B%5D=Pristipomoides&scientificnames%5B%5D=Psettina&like=false&marine_only=false",
       "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126192",
+      "inference_eligible": false
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Polyacanthonotus",
+      "reports": [
+        "SUP-123-GOODE-BEAN1895"
+      ],
+      "source_aphia_id": 125841,
+      "source_authority": "Bleeker, 1874",
+      "accepted_rank": "genus",
+      "accepted_aphia_id": 125841,
+      "accepted_name": "Polyacanthonotus",
+      "nomenclatural_status": "accepted",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Polyacanthonotus?like=false&marine_only=false",
+      "lineage_source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/125841",
       "inference_eligible": false
     },
     {
@@ -19187,15 +19310,6 @@
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Cryptoheros%20%28Bussingius%29?like=false&marine_only=false"
     },
     {
-      "source_rank": "genus",
-      "name_in_source": "Hypsophrys",
-      "reports": [
-        "KEY-1516"
-      ],
-      "reason": "3 nominal exact rank matches",
-      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypsophrys?like=false&marine_only=false"
-    },
-    {
       "source_rank": "subgenus",
       "name_in_source": "Solea",
       "reports": [
@@ -19230,6 +19344,15 @@
       ],
       "reason": "0 exact nominal records",
       "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Branchiostegidae?like=false&marine_only=false"
+    },
+    {
+      "source_rank": "genus",
+      "name_in_source": "Aldrovandia",
+      "reports": [
+        "SUP-122-GOODE-BEAN1895"
+      ],
+      "reason": "2 exact nominal records",
+      "source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aldrovandia?like=false&marine_only=false"
     }
   ]
 }

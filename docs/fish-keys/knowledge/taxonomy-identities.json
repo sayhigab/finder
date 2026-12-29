@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (5037 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (5058 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36705,6 +36705,151 @@
       "rank": "species",
       "name": "Suezichthys aylingi",
       "parent_id": 206258
+    },
+    "298793": {
+      "rank": "species",
+      "name": "Gymnura zonurus",
+      "parent_id": 105754
+    },
+    "268239": {
+      "rank": "genus",
+      "name": "Aguarunichthys",
+      "parent_id": 154427
+    },
+    "1384050": {
+      "rank": "species",
+      "name": "Aguarunichthys inpai",
+      "parent_id": 268239
+    },
+    "1009639": {
+      "rank": "species",
+      "name": "Aguarunichthys torosus",
+      "parent_id": 268239
+    },
+    "125516": {
+      "rank": "family",
+      "name": "Ammodytidae",
+      "parent_id": 1915903
+    },
+    "125909": {
+      "rank": "genus",
+      "name": "Ammodytes",
+      "parent_id": 125516
+    },
+    "126751": {
+      "rank": "species",
+      "name": "Ammodytes marinus",
+      "parent_id": 125909
+    },
+    "126752": {
+      "rank": "species",
+      "name": "Ammodytes tobianus",
+      "parent_id": 125909
+    },
+    "1019256": {
+      "rank": "species",
+      "name": "Ctenopoma gabonense",
+      "parent_id": 268900
+    },
+    "273840": {
+      "rank": "species",
+      "name": "Epinephelus bruneus",
+      "parent_id": 126068
+    },
+    "218199": {
+      "rank": "species",
+      "name": "Epinephelus chlorostigma",
+      "parent_id": 126068
+    },
+    "276963": {
+      "rank": "species",
+      "name": "Gerres nigri",
+      "parent_id": 204064
+    },
+    "270855": {
+      "rank": "genus",
+      "name": "Scriptaphyosemion",
+      "parent_id": 267010
+    },
+    "1013318": {
+      "rank": "species",
+      "name": "Scriptaphyosemion liberiense",
+      "parent_id": 270855
+    },
+    "125911": {
+      "rank": "genus",
+      "name": "Hyperoplus",
+      "parent_id": 125516
+    },
+    "126755": {
+      "rank": "species",
+      "name": "Hyperoplus immaculatus",
+      "parent_id": 125911
+    },
+    "126756": {
+      "rank": "species",
+      "name": "Hyperoplus lanceolatus",
+      "parent_id": 125911
+    },
+    "1914368": {
+      "rank": "subfamily",
+      "name": "Lepominae",
+      "parent_id": 151288
+    },
+    "151289": {
+      "rank": "genus",
+      "name": "Lepomis",
+      "parent_id": 1914368
+    },
+    "151291": {
+      "rank": "species",
+      "name": "Lepomis auritus",
+      "parent_id": 151289
+    },
+    "276520": {
+      "rank": "species",
+      "name": "Lutjanus agennes",
+      "parent_id": 159791
+    },
+    "276533": {
+      "rank": "species",
+      "name": "Lutjanus endecacanthus",
+      "parent_id": 159791
+    },
+    "276538": {
+      "rank": "species",
+      "name": "Lutjanus goreensis",
+      "parent_id": 159791
+    },
+    "273647": {
+      "rank": "species",
+      "name": "Mugil bananensis",
+      "parent_id": 126032
+    },
+    "271488": {
+      "rank": "species",
+      "name": "Myliobatis hamlyni",
+      "parent_id": 105757
+    },
+    "268532": {
+      "rank": "genus",
+      "name": "Benitochromis",
+      "parent_id": 267090
+    },
+    "1018936": {
+      "rank": "species",
+      "name": "Benitochromis batesii",
+      "parent_id": 268532
+    },
+    "215609": {
+      "rank": "species",
+      "name": "Gymnura japonica",
+      "parent_id": 105754
+    },
+    "215611": {
+      "rank": "species",
+      "name": "Gymnura poecilura",
+      "parent_id": 105754
     }
   },
   "species_mappings": [
@@ -103462,6 +103607,328 @@
       "authority_unacceptreason": null,
       "name_authority": "Russell, 1985",
       "accepted_authority": "Russell, 1985"
+    },
+    {
+      "report": "SUP-119-GARMAN1913",
+      "name_in_source": "Aetoplatea zonura",
+      "aphia_id_in_source": 279513,
+      "accepted_name": "Gymnura zonurus",
+      "accepted_aphia_id": 298793,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/298793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aetoplatea%20zonura?like=false&marine_only=false",
+      "authority_status": "misspelling - incorrect subsequent spelling",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1852",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1168",
+      "name_in_source": "Aguarunichthys inpai",
+      "aphia_id_in_source": 1384050,
+      "accepted_name": "Aguarunichthys inpai",
+      "accepted_aphia_id": 1384050,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384050",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aguarunichthys%20inpai?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Zuanon, Rapp Py-Daniel & Jégu, 1993",
+      "accepted_authority": "Zuanon, Rapp Py-Daniel & Jégu, 1993"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1168",
+      "name_in_source": "Aguarunichthys torosus",
+      "aphia_id_in_source": 1009639,
+      "accepted_name": "Aguarunichthys torosus",
+      "accepted_aphia_id": 1009639,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009639",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aguarunichthys%20torosus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Stewart, 1986",
+      "accepted_authority": "Stewart, 1986"
+    },
+    {
+      "report": "SUP-65-THIEL-2016-T1",
+      "name_in_source": "Ammodytes marinus",
+      "aphia_id_in_source": 126751,
+      "accepted_name": "Ammodytes marinus",
+      "accepted_aphia_id": 126751,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126751",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ammodytes%20marinus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Raitt, 1934",
+      "accepted_authority": "Raitt, 1934"
+    },
+    {
+      "report": "SUP-65-THIEL-2016-T1",
+      "name_in_source": "Ammodytes tobianus",
+      "aphia_id_in_source": 126752,
+      "accepted_name": "Ammodytes tobianus",
+      "accepted_aphia_id": 126752,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126752",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ammodytes%20tobianus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Linnaeus, 1758",
+      "accepted_authority": "Linnaeus, 1758"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1672",
+      "name_in_source": "Ctenopoma gabonense",
+      "aphia_id_in_source": 1019256,
+      "accepted_name": "Ctenopoma gabonense",
+      "accepted_aphia_id": 1019256,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019256",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ctenopoma%20gabonense?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1896",
+      "accepted_authority": "Günther, 1896"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1149",
+      "name_in_source": "Epinephelus bruneus",
+      "aphia_id_in_source": 273840,
+      "accepted_name": "Epinephelus bruneus",
+      "accepted_aphia_id": 273840,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273840",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epinephelus%20bruneus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bloch, 1793",
+      "accepted_authority": "Bloch, 1793"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1149",
+      "name_in_source": "Epinephelus chlorostigma",
+      "aphia_id_in_source": 218199,
+      "accepted_name": "Epinephelus chlorostigma",
+      "accepted_aphia_id": 218199,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218199",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Epinephelus%20chlorostigma?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1482",
+      "name_in_source": "Gerres melanopterus",
+      "aphia_id_in_source": 310034,
+      "accepted_name": "Eucinostomus melanopterus",
+      "accepted_aphia_id": 276423,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276423",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gerres%20melanopterus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1863",
+      "accepted_authority": "(Bleeker, 1863)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1482",
+      "name_in_source": "Gerres nigri",
+      "aphia_id_in_source": 276963,
+      "accepted_name": "Gerres nigri",
+      "accepted_aphia_id": 276963,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276963",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gerres%20nigri?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1859",
+      "accepted_authority": "Günther, 1859"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1463",
+      "name_in_source": "Haplochilus liberiensis",
+      "aphia_id_in_source": 1018223,
+      "accepted_name": "Scriptaphyosemion liberiense",
+      "accepted_aphia_id": 1013318,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013318",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20liberiensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1908",
+      "accepted_authority": "(Boulenger, 1908)"
+    },
+    {
+      "report": "SUP-65-THIEL-2016-T1",
+      "name_in_source": "Hyperoplus immaculatus",
+      "aphia_id_in_source": 126755,
+      "accepted_name": "Hyperoplus immaculatus",
+      "accepted_aphia_id": 126755,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126755",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperoplus%20immaculatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Corbin, 1950)",
+      "accepted_authority": "(Corbin, 1950)"
+    },
+    {
+      "report": "SUP-65-THIEL-2016-T1",
+      "name_in_source": "Hyperoplus lanceolatus",
+      "aphia_id_in_source": 126756,
+      "accepted_name": "Hyperoplus lanceolatus",
+      "accepted_aphia_id": 126756,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126756",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperoplus%20lanceolatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Le Sauvage, 1824)",
+      "accepted_authority": "(Le Sauvage, 1824)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1146",
+      "name_in_source": "Hyporthodus nigritus",
+      "aphia_id_in_source": 475100,
+      "accepted_name": "Hyporthodus nigritus",
+      "accepted_aphia_id": 475100,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/475100",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyporthodus%20nigritus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Holbrook, 1855)",
+      "accepted_authority": "(Holbrook, 1855)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-0094",
+      "name_in_source": "Lepomis auritus",
+      "aphia_id_in_source": 151291,
+      "accepted_name": "Lepomis auritus",
+      "accepted_aphia_id": 151291,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/151291",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lepomis%20auritus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1481",
+      "name_in_source": "Lutjanus agennes",
+      "aphia_id_in_source": 276520,
+      "accepted_name": "Lutjanus agennes",
+      "accepted_aphia_id": 276520,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276520",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lutjanus%20agennes?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1863",
+      "accepted_authority": "Bleeker, 1863"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1481",
+      "name_in_source": "Lutjanus endecacanthus",
+      "aphia_id_in_source": 276533,
+      "accepted_name": "Lutjanus endecacanthus",
+      "accepted_aphia_id": 276533,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276533",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lutjanus%20endecacanthus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1863",
+      "accepted_authority": "Bleeker, 1863"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1481",
+      "name_in_source": "Lutjanus goreensis",
+      "aphia_id_in_source": 276538,
+      "accepted_name": "Lutjanus goreensis",
+      "accepted_aphia_id": 276538,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276538",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lutjanus%20goreensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1830)",
+      "accepted_authority": "(Valenciennes, 1830)"
+    },
+    {
+      "report": "SUP-1692-KONAN2014",
+      "name_in_source": "Mugil bananensis",
+      "aphia_id_in_source": 273647,
+      "accepted_name": "Mugil bananensis",
+      "accepted_aphia_id": 273647,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273647",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Mugil%20bananensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pellegrin, 1927)",
+      "accepted_authority": "(Pellegrin, 1927)"
+    },
+    {
+      "report": "SUP-120-FOA-CONTEXT-ADDENDUM",
+      "name_in_source": "Myliobatis hamlyni",
+      "aphia_id_in_source": 271488,
+      "accepted_name": "Myliobatis hamlyni",
+      "accepted_aphia_id": 271488,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/271488",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Myliobatis%20hamlyni?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilby, 1911",
+      "accepted_authority": "Ogilby, 1911"
+    },
+    {
+      "report": "SUP-RECOVERY-KEY-1679",
+      "name_in_source": "Pelmatochromis batesii",
+      "aphia_id_in_source": 1566551,
+      "accepted_name": "Benitochromis batesii",
+      "accepted_aphia_id": 1018936,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018936",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pelmatochromis%20batesii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1901",
+      "accepted_authority": "(Boulenger, 1901)"
+    },
+    {
+      "report": "SUP-119-GARMAN1913",
+      "name_in_source": "Pteroplatea japonica",
+      "aphia_id_in_source": 320863,
+      "accepted_name": "Gymnura japonica",
+      "accepted_aphia_id": 215609,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215609",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pteroplatea%20japonica?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Temminck & Schlegel, 1850",
+      "accepted_authority": "(Temminck & Schlegel, 1850)"
+    },
+    {
+      "report": "SUP-119-GARMAN1913",
+      "name_in_source": "Pteroplatea poecilura",
+      "aphia_id_in_source": 320868,
+      "accepted_name": "Gymnura poecilura",
+      "accepted_aphia_id": 215611,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/215611",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pteroplatea%20poecilura?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Shaw, 1804)",
+      "accepted_authority": "(Shaw, 1804)"
     }
   ],
   "unresolved_name_notes": [
@@ -103777,6 +104244,12 @@
       "name_in_source": "Lucius vermiculatus",
       "reason": "0 exact nominal records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Lucius%20vermiculatus?like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-67-DAY1880-GOBIUS-NIGER",
+      "name_in_source": "Gobius niger",
+      "reason": "2 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gobius%20niger?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
