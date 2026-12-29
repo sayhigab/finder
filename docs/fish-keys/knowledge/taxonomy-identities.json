@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (5058 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (5062 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -36850,6 +36850,26 @@
       "rank": "species",
       "name": "Gymnura poecilura",
       "parent_id": 105754
+    },
+    "278007": {
+      "rank": "species",
+      "name": "Naso maculatus",
+      "parent_id": 205230
+    },
+    "278009": {
+      "rank": "species",
+      "name": "Naso reticulatus",
+      "parent_id": 205230
+    },
+    "712903": {
+      "rank": "species",
+      "name": "Naso tergus",
+      "parent_id": 205230
+    },
+    "278008": {
+      "rank": "species",
+      "name": "Naso mcdadei",
+      "parent_id": 205230
     }
   },
   "species_mappings": [
@@ -103929,6 +103949,62 @@
       "authority_unacceptreason": null,
       "name_authority": "(Shaw, 1804)",
       "accepted_authority": "(Shaw, 1804)"
+    },
+    {
+      "report": "SUP-NASO-PREFLIGHT-MISSING",
+      "name_in_source": "Naso maculatus",
+      "aphia_id_in_source": 278007,
+      "accepted_name": "Naso maculatus",
+      "accepted_aphia_id": 278007,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278007",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/278007",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Struhsaker, 1981",
+      "accepted_authority": "Randall & Struhsaker, 1981"
+    },
+    {
+      "report": "SUP-NASO-PREFLIGHT-MISSING",
+      "name_in_source": "Naso reticulatus",
+      "aphia_id_in_source": 278009,
+      "accepted_name": "Naso reticulatus",
+      "accepted_aphia_id": 278009,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278009",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/278009",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 2001",
+      "accepted_authority": "Randall, 2001"
+    },
+    {
+      "report": "SUP-NASO-PREFLIGHT-MISSING",
+      "name_in_source": "Naso tergus",
+      "aphia_id_in_source": 712903,
+      "accepted_name": "Naso tergus",
+      "accepted_aphia_id": 712903,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712903",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/712903",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ho, Shen & Chang, 2011",
+      "accepted_authority": "Ho, Shen & Chang, 2011"
+    },
+    {
+      "report": "SUP-NASO-PREFLIGHT-MISSING",
+      "name_in_source": "Naso mcdadei",
+      "aphia_id_in_source": 278008,
+      "accepted_name": "Naso mcdadei",
+      "accepted_aphia_id": 278008,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278008",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/278008",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Johnson, 2002",
+      "accepted_authority": "Johnson, 2002"
     }
   ],
   "unresolved_name_notes": [
