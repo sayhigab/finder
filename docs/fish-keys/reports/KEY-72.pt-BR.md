@@ -1,0 +1,3 @@
+# KEY-72
+
+Froese1990 exact dissertation unavailable, DNB contents only. Raw HTML recheck confirms 338 rows including capital 14 I not captured by previous lowercase regex; 122 groups,188 leaf positions, 10b→6/17b→16 cycles, 15e truncated, image-dependent branches incl identical labels without images, 126 both to129. No repair, audit only. Independent historical Bigelow 8 larval development facts as SUP, preserve TL and unspecified length, no European route claims. Terceira leitura cega confirma oito SUP, recém-eclodidos vivos, nota de encolhimento em conservação; 9 mm comprimento até fim caudal, 14–15 mm TL, demais bases não definidas.
