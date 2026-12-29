@@ -1,0 +1,7 @@
+# Review KEY-0094
+
+Both independent freezes compared. Original and digital structural counts agree, 9/18/10. countable source-reviewed; diagnostic evidence separate. Post-freeze independent direct reading of USGS/NOAA L. auritus confirms 12 general morphological observations and 2 breeding male observations separate. Approximate juvenile stripe number not coded as exact. USFWS bluegill unilateral pending.
+
+Original and digital divergences documented without reconstruction. Licensed evidence only after corroboration, inference eligible false.
+
+Integração estrita: 12 fatos USGS e dois suplementares não liberados; terceira leitura cega não teve acesso ao original (HTTP 403). Entrada audit-only até confirmação independente.
