@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4861 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4869 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35195,6 +35195,76 @@
       "rank": "species",
       "name": "Rhina ancylostomus",
       "parent_id": 148844
+    },
+    "278243": {
+      "rank": "species",
+      "name": "Aetobatus ocellatus",
+      "parent_id": 205558
+    },
+    "205777": {
+      "rank": "genus",
+      "name": "Aetomylaeus",
+      "parent_id": 105710
+    },
+    "217427": {
+      "rank": "species",
+      "name": "Aetomylaeus vespertilio",
+      "parent_id": 205777
+    },
+    "293541": {
+      "rank": "species",
+      "name": "Anguilla australis",
+      "parent_id": 125620
+    },
+    "217469": {
+      "rank": "species",
+      "name": "Echidna nebulosa",
+      "parent_id": 206151
+    },
+    "269964": {
+      "rank": "genus",
+      "name": "Neblinichthys",
+      "parent_id": 1846023
+    },
+    "1007469": {
+      "rank": "species",
+      "name": "Neblinichthys peniculatus",
+      "parent_id": 269964
+    },
+    "105753": {
+      "rank": "genus",
+      "name": "Taeniura",
+      "parent_id": 105708
+    },
+    "217422": {
+      "rank": "species",
+      "name": "Taeniura lymma",
+      "parent_id": 105753
+    },
+    "148830": {
+      "rank": "family",
+      "name": "Urolophidae",
+      "parent_id": 196069
+    },
+    "271164": {
+      "rank": "genus",
+      "name": "Trygonoptera",
+      "parent_id": 148830
+    },
+    "283063": {
+      "rank": "species",
+      "name": "Trygonoptera testacea",
+      "parent_id": 271164
+    },
+    "271195": {
+      "rank": "genus",
+      "name": "Urolophus",
+      "parent_id": 148830
+    },
+    "283099": {
+      "rank": "species",
+      "name": "Urolophus flavomosaicus",
+      "parent_id": 271195
     }
   },
   "species_mappings": [
@@ -99487,6 +99557,118 @@
       "authority_unacceptreason": null,
       "name_authority": "Bloch & Schneider, 1801",
       "accepted_authority": "Bloch & Schneider, 1801"
+    },
+    {
+      "report": "SUP-KEY-120-CONTEXT",
+      "name_in_source": "Aetobatus ocellatus",
+      "aphia_id_in_source": 278243,
+      "accepted_name": "Aetobatus ocellatus",
+      "accepted_aphia_id": 278243,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278243",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aetobatus%20ocellatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Kuhl, 1823)",
+      "accepted_authority": "(Kuhl, 1823)"
+    },
+    {
+      "report": "SUP-KEY-120-CONTEXT",
+      "name_in_source": "Aetomylaeus vespertilio",
+      "aphia_id_in_source": 217427,
+      "accepted_name": "Aetomylaeus vespertilio",
+      "accepted_aphia_id": 217427,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217427",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Aetomylaeus%20vespertilio?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1852)",
+      "accepted_authority": "(Bleeker, 1852)"
+    },
+    {
+      "report": "SUP-C97C-124",
+      "name_in_source": "Anguilla australis",
+      "aphia_id_in_source": 293541,
+      "accepted_name": "Anguilla australis",
+      "accepted_aphia_id": 293541,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/293541",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Anguilla%20australis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Richardson, 1841",
+      "accepted_authority": "Richardson, 1841"
+    },
+    {
+      "report": "SUP-C97C-128",
+      "name_in_source": "Echidna nebulosa",
+      "aphia_id_in_source": 217469,
+      "accepted_name": "Echidna nebulosa",
+      "accepted_aphia_id": 217469,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217469",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Echidna%20nebulosa?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ahl, 1789)",
+      "accepted_authority": "(Ahl, 1789)"
+    },
+    {
+      "report": "SUP-KEY-121-CONTEXT",
+      "name_in_source": "Neblinichthys peniculatus",
+      "aphia_id_in_source": 1007469,
+      "accepted_name": "Neblinichthys peniculatus",
+      "accepted_aphia_id": 1007469,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007469",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Neblinichthys%20peniculatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Armbruster & Taphorn, 2013",
+      "accepted_authority": "Armbruster & Taphorn, 2013"
+    },
+    {
+      "report": "SUP-118-TAENIURA",
+      "name_in_source": "Taeniura lymma",
+      "aphia_id_in_source": 217422,
+      "accepted_name": "Taeniura lymma",
+      "accepted_aphia_id": 217422,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/217422",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Taeniura%20lymma?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fabricius, 1775)",
+      "accepted_authority": "(Fabricius, 1775)"
+    },
+    {
+      "report": "KEY-117",
+      "name_in_source": "Trygonoptera testacea",
+      "aphia_id_in_source": 283063,
+      "accepted_name": "Trygonoptera testacea",
+      "accepted_aphia_id": 283063,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283063",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Trygonoptera%20testacea?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Müller & Henle, 1841",
+      "accepted_authority": "Müller & Henle, 1841"
+    },
+    {
+      "report": "KEY-117",
+      "name_in_source": "Urolophus flavomosaicus",
+      "aphia_id_in_source": 283099,
+      "accepted_name": "Urolophus flavomosaicus",
+      "accepted_aphia_id": 283099,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/283099",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Urolophus%20flavomosaicus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Last & Gomon, 1987",
+      "accepted_authority": "Last & Gomon, 1987"
     }
   ],
   "unresolved_name_notes": [
