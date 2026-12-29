@@ -1,0 +1,3 @@
+# KEY-83
+
+Original DFO Pt4 pp346–347 integral 3 species and 2 subspecific positions, digital 4a/b both Esox americanus whereas original printed redfin E.a.americanus and grass E.a.vermiculatus. No digital repair, keep original labels. Rare pore9 and cardioid threshold gaps historical audit. Jordan1896 55 historical nominal Lucius candidates unilateral pending. No modern synonym or rank transfer. Terceira fonte cega Jordan & Evermann1896 confirma 55 campos históricos da segunda leitura, antes de acessar dados candidatos. Escopos nominais e aproximações mantidos; sem inferência moderna ou fatos do original Scott protegido; primeiros dados NOAA unilaterais continuam pendentes.

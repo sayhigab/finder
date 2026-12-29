@@ -1,0 +1,3 @@
+# KEY-79
+
+Scott & Crossman1973 DFO Pt2 pp139–143 original integral countable documentary only; digital21b false Stenodus duplicate vs original 11-species Leucichthys not separated, 20b canadensis/huntsmani, original Salmo names, often adipose margin vs digital unconditional. 2a vs10b adult spots condition tension and GR overlaps. Original audit-only license. First NOAA sources and second Jordan1896 historical accounts different; no same-source independently frozen records. Terceira fonte cega Jordan & Evermann1896 confirma 74 campos históricos da segunda leitura, antes de acessar dados candidatos. Escopos nominais e aproximações mantidos; sem inferência moderna ou fatos do original Scott protegido; primeiros dados NOAA unilaterais continuam pendentes.
