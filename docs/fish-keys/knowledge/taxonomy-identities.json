@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4779 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4788 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34480,6 +34480,61 @@
       "rank": "species",
       "name": "Pseudobarbus swartzi",
       "parent_id": 270572
+    },
+    "1493473": {
+      "rank": "species",
+      "name": "Engyprosopon brevifrontale",
+      "parent_id": 204480
+    },
+    "1525997": {
+      "rank": "species",
+      "name": "Schilbe banguelensis",
+      "parent_id": 270819
+    },
+    "1467064": {
+      "rank": "species",
+      "name": "Schilbe bocagii",
+      "parent_id": 270819
+    },
+    "1018865": {
+      "rank": "species",
+      "name": "Parailia congica",
+      "parent_id": 270215
+    },
+    "1517527": {
+      "rank": "family",
+      "name": "Rhombosoleidae",
+      "parent_id": 1915378
+    },
+    "270326": {
+      "rank": "genus",
+      "name": "Peltorhamphus",
+      "parent_id": 1517527
+    },
+    "1536401": {
+      "rank": "species",
+      "name": "Peltorhamphus kryptostomus",
+      "parent_id": 270326
+    },
+    "1007120": {
+      "rank": "species",
+      "name": "Petrocephalus arnegardi",
+      "parent_id": 270353
+    },
+    "1016405": {
+      "rank": "species",
+      "name": "Petrocephalus binotatus",
+      "parent_id": 270353
+    },
+    "1524756": {
+      "rank": "species",
+      "name": "Petrocephalus boboto",
+      "parent_id": 270353
+    },
+    "1026279": {
+      "rank": "species",
+      "name": "Parailia somalensis",
+      "parent_id": 270215
     }
   },
   "species_mappings": [
@@ -97568,6 +97623,132 @@
       "authority_unacceptreason": null,
       "name_authority": "Chakona & Skelton, 2017",
       "accepted_authority": "Chakona & Skelton, 2017"
+    },
+    {
+      "report": "SUP-KEY-1736-AMAOKAHO2018",
+      "name_in_source": "Engyprosopon brevifrontale",
+      "aphia_id_in_source": 1493473,
+      "accepted_name": "Engyprosopon brevifrontale",
+      "accepted_aphia_id": 1493473,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1493473",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Engyprosopon%20brevifrontale?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Amaoka & Ho, 2018",
+      "accepted_authority": "Amaoka & Ho, 2018"
+    },
+    {
+      "report": "KEY-1726",
+      "name_in_source": "Eutropius banguelensis",
+      "aphia_id_in_source": 1532397,
+      "accepted_name": "Schilbe banguelensis",
+      "accepted_aphia_id": 1525997,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1525997",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eutropius%20banguelensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1727",
+      "name_in_source": "Eutropius bocagii",
+      "aphia_id_in_source": 1467065,
+      "accepted_name": "Schilbe bocagii",
+      "accepted_aphia_id": 1467064,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1467064",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eutropius%20bocagii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Guimarães, 1884",
+      "accepted_authority": "(Guimarães, 1884)"
+    },
+    {
+      "report": "KEY-1730",
+      "name_in_source": "Parailia congica",
+      "aphia_id_in_source": 1018865,
+      "accepted_name": "Parailia congica",
+      "accepted_aphia_id": 1018865,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018865",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parailia%20congica?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "Boulenger, 1899"
+    },
+    {
+      "report": "SUP-KEY-1735-MUNROE2021",
+      "name_in_source": "Peltorhamphus kryptostomus",
+      "aphia_id_in_source": 1536401,
+      "accepted_name": "Peltorhamphus kryptostomus",
+      "accepted_aphia_id": 1536401,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1536401",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Peltorhamphus%20kryptostomus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Munroe, 2021",
+      "accepted_authority": "Munroe, 2021"
+    },
+    {
+      "report": "KEY-1723",
+      "name_in_source": "Petrocephalus arnegardi",
+      "aphia_id_in_source": 1007120,
+      "accepted_name": "Petrocephalus arnegardi",
+      "accepted_aphia_id": 1007120,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007120",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Petrocephalus%20arnegardi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lavoué & Sullivan, 2014",
+      "accepted_authority": "Lavoué & Sullivan, 2014"
+    },
+    {
+      "report": "KEY-1723",
+      "name_in_source": "Petrocephalus binotatus",
+      "aphia_id_in_source": 1016405,
+      "accepted_name": "Petrocephalus binotatus",
+      "accepted_aphia_id": 1016405,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016405",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Petrocephalus%20binotatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1924",
+      "accepted_authority": "Pellegrin, 1924"
+    },
+    {
+      "report": "KEY-1723",
+      "name_in_source": "Petrocephalus boboto",
+      "aphia_id_in_source": 1524756,
+      "accepted_name": "Petrocephalus boboto",
+      "accepted_aphia_id": 1524756,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1524756",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Petrocephalus%20boboto?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lavoué & Sullivan, 2014",
+      "accepted_authority": "Lavoué & Sullivan, 2014"
+    },
+    {
+      "report": "KEY-1730",
+      "name_in_source": "Physailia somalensis",
+      "aphia_id_in_source": 1622777,
+      "accepted_name": "Parailia somalensis",
+      "accepted_aphia_id": 1026279,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Physailia%20somalensis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Vinciguerra, 1897)",
+      "accepted_authority": "(Vinciguerra, 1897)"
     }
   ],
   "unresolved_name_notes": [
