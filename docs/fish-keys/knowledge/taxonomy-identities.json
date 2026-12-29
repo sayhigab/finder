@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4819 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4824 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34745,6 +34745,61 @@
       "rank": "species",
       "name": "Vinciguerria poweriae",
       "parent_id": 126194
+    },
+    "268558": {
+      "rank": "genus",
+      "name": "Boleophthalmus",
+      "parent_id": 267096
+    },
+    "1007482": {
+      "rank": "species",
+      "name": "Boleophthalmus poti",
+      "parent_id": 268558
+    },
+    "298167": {
+      "rank": "species",
+      "name": "Deania calceus",
+      "parent_id": 105771
+    },
+    "267058": {
+      "rank": "subfamily",
+      "name": "Galeorhininae",
+      "parent_id": 105695
+    },
+    "105731": {
+      "rank": "genus",
+      "name": "Galeorhinus",
+      "parent_id": 267058
+    },
+    "105820": {
+      "rank": "species",
+      "name": "Galeorhinus galeus",
+      "parent_id": 105731
+    },
+    "151961": {
+      "rank": "family",
+      "name": "Characidae",
+      "parent_id": 1902573
+    },
+    "267061": {
+      "rank": "subfamily",
+      "name": "Tetragonopterinae",
+      "parent_id": 151961
+    },
+    "826640": {
+      "rank": "genus",
+      "name": "Tetragonopterus",
+      "parent_id": 267061
+    },
+    "1384682": {
+      "rank": "species",
+      "name": "Tetragonopterus araguaiensis",
+      "parent_id": 826640
+    },
+    "1007443": {
+      "rank": "species",
+      "name": "Tetragonopterus denticulatus",
+      "parent_id": 826640
     }
   },
   "species_mappings": [
@@ -98421,6 +98476,76 @@
       "authority_unacceptreason": null,
       "name_authority": "(Cocco, 1838)",
       "accepted_authority": "(Cocco, 1838)"
+    },
+    {
+      "report": "KEY-40",
+      "name_in_source": "Boleophthalmus poti",
+      "aphia_id_in_source": 1007482,
+      "accepted_name": "Boleophthalmus poti",
+      "accepted_aphia_id": 1007482,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007482",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Boleophthalmus%20poti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Polgar, Jaafar & Konstantinidis, 2013",
+      "accepted_authority": "Polgar, Jaafar & Konstantinidis, 2013"
+    },
+    {
+      "report": "KEY-48",
+      "name_in_source": "Deania calceus",
+      "aphia_id_in_source": 298167,
+      "accepted_name": "Deania calceus",
+      "accepted_aphia_id": 298167,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/298167",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Deania%20calceus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lowe, 1839)",
+      "accepted_authority": "(Lowe, 1839)"
+    },
+    {
+      "report": "KEY-47",
+      "name_in_source": "Galeorhinus galeus",
+      "aphia_id_in_source": 105820,
+      "accepted_name": "Galeorhinus galeus",
+      "accepted_aphia_id": 105820,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/105820",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Galeorhinus%20galeus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Linnaeus, 1758)",
+      "accepted_authority": "(Linnaeus, 1758)"
+    },
+    {
+      "report": "KEY-44",
+      "name_in_source": "Tetragonopterus araguaiensis",
+      "aphia_id_in_source": 1384682,
+      "accepted_name": "Tetragonopterus araguaiensis",
+      "accepted_aphia_id": 1384682,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1384682",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetragonopterus%20araguaiensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Silva, Melo, Oliveira & Benine, 2013",
+      "accepted_authority": "Silva, Melo, Oliveira & Benine, 2013"
+    },
+    {
+      "report": "KEY-44",
+      "name_in_source": "Tetragonopterus denticulatus",
+      "aphia_id_in_source": 1007443,
+      "accepted_name": "Tetragonopterus denticulatus",
+      "accepted_aphia_id": 1007443,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1007443",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Tetragonopterus%20denticulatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Silva, Melo, Oliveira & Benine, 2013",
+      "accepted_authority": "Silva, Melo, Oliveira & Benine, 2013"
     }
   ],
   "unresolved_name_notes": [
