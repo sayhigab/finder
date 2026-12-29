@@ -11,3 +11,7 @@ Original/digital consultados para auditoria apenas. Nenhum trecho protegido copi
 ## Complemento após recuperação independente
 
 [SUP-65-THIEL-2016-T1](SUP-65-THIEL-2016-T1.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.
+
+## Estado atualizado após recuperação
+
+Evidência contextual/histórica confirmada e diretamente associada à chave: [SUP-65-THIEL-2016-T1](SUP-65-THIEL-2016-T1.pt-BR.md). 155 fatos amostrais de quatro coortes, incluindo terminais Ammodytes/Hyperoplus; digital integral, fonte original pendente; não inferir Gymnammodytes. Classificação reavaliada: leitura integral com evidência estruturada contextual, não diagnóstico completo ou acurácia.

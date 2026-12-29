@@ -11,3 +11,7 @@ Classificação cumulativa de integração: auditoria documental, não chave com
 ## Complemento após recuperação independente
 
 [SUP-RECOVERY-KEY-0094](SUP-RECOVERY-KEY-0094.pt-BR.md) — dados bibliográficos do mesmo estudo complementar, com escopo e licença verificados; não confirma a rota original nem implica acurácia ou transposição de conceitos. Ver classificações e totais atuais no índice.
+
+## Estado atualizado após recuperação
+
+Evidência contextual/histórica confirmada e diretamente associada à chave: [SUP-RECOVERY-KEY-0094](SUP-RECOVERY-KEY-0094.pt-BR.md). 14 fatos NOAA/USGS sobre Lepomis auritus, terceiro cotejo da seção oficial indexada, 2 caracteres nupciais segregados; original integral já verificado. Classificação reavaliada: leitura integral com evidência estruturada contextual, não diagnóstico completo ou acurácia.
