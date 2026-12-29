@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4671 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4685 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -33805,6 +33805,91 @@
       "rank": "species",
       "name": "Sardinella maderensis",
       "parent_id": 125721
+    },
+    "1018759": {
+      "rank": "species",
+      "name": "Brycinus intermedius",
+      "parent_id": 268605
+    },
+    "1018748": {
+      "rank": "species",
+      "name": "Brycinus opisthotaenia",
+      "parent_id": 268605
+    },
+    "1018925": {
+      "rank": "species",
+      "name": "Brycinus tholloni",
+      "parent_id": 268605
+    },
+    "268609": {
+      "rank": "genus",
+      "name": "Bryconaethiops",
+      "parent_id": 267003
+    },
+    "1019824": {
+      "rank": "species",
+      "name": "Bryconaethiops microstoma",
+      "parent_id": 268609
+    },
+    "581708": {
+      "rank": "species",
+      "name": "Marcusenius mento",
+      "parent_id": 269794
+    },
+    "1012799": {
+      "rank": "species",
+      "name": "Marcusenius moorii",
+      "parent_id": 269794
+    },
+    "1017980": {
+      "rank": "species",
+      "name": "Parakneria cameronensis",
+      "parent_id": 270217
+    },
+    "270230": {
+      "rank": "genus",
+      "name": "Paramormyrops",
+      "parent_id": 154434
+    },
+    "1018449": {
+      "rank": "species",
+      "name": "Paramormyrops batesii",
+      "parent_id": 270230
+    },
+    "1018988": {
+      "rank": "species",
+      "name": "Paramormyrops kingsleyae",
+      "parent_id": 270230
+    },
+    "1020089": {
+      "rank": "species",
+      "name": "Paramormyrops sphekodes",
+      "parent_id": 270230
+    },
+    "1013808": {
+      "rank": "species",
+      "name": "Micralestes acutidens",
+      "parent_id": 269852
+    },
+    "270998": {
+      "rank": "genus",
+      "name": "Stomatorhinus",
+      "parent_id": 154434
+    },
+    "1009292": {
+      "rank": "species",
+      "name": "Stomatorhinus ivindoensis",
+      "parent_id": 270998
+    },
+    "1019014": {
+      "rank": "species",
+      "name": "Stomatorhinus polylepis",
+      "parent_id": 270998
+    },
+    "1020062": {
+      "rank": "species",
+      "name": "Stomatorhinus walkeri",
+      "parent_id": 270998
     }
   },
   "species_mappings": [
@@ -95367,6 +95452,216 @@
       "authority_unacceptreason": null,
       "name_authority": "(Lowe, 1838)",
       "accepted_authority": "(Lowe, 1838)"
+    },
+    {
+      "report": "KEY-1609",
+      "name_in_source": "Alestes intermedius",
+      "aphia_id_in_source": 1470313,
+      "accepted_name": "Brycinus intermedius",
+      "accepted_aphia_id": 1018759,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018759",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alestes%20intermedius?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "(Boulenger, 1903)"
+    },
+    {
+      "report": "KEY-1609",
+      "name_in_source": "Alestes opisthotaenia",
+      "aphia_id_in_source": 1470270,
+      "accepted_name": "Brycinus opisthotaenia",
+      "accepted_aphia_id": 1018748,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018748",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alestes%20opisthotaenia?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "(Boulenger, 1903)"
+    },
+    {
+      "report": "KEY-1609",
+      "name_in_source": "Alestes tholloni",
+      "aphia_id_in_source": 1566616,
+      "accepted_name": "Brycinus tholloni",
+      "accepted_aphia_id": 1018925,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018925",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Alestes%20tholloni?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Pellegrin, 1901",
+      "accepted_authority": "(Pellegrin, 1901)"
+    },
+    {
+      "report": "KEY-1608",
+      "name_in_source": "Bryconaethiops microstoma",
+      "aphia_id_in_source": 1019824,
+      "accepted_name": "Bryconaethiops microstoma",
+      "accepted_aphia_id": 1019824,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019824",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Bryconaethiops%20microstoma?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Günther, 1873",
+      "accepted_authority": "Günther, 1873"
+    },
+    {
+      "report": "KEY-1597",
+      "name_in_source": "Gnathonemus mento",
+      "aphia_id_in_source": 1533054,
+      "accepted_name": "Marcusenius mento",
+      "accepted_aphia_id": 581708,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581708",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gnathonemus%20mento?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1890)",
+      "accepted_authority": "(Boulenger, 1890)"
+    },
+    {
+      "report": "KEY-1597",
+      "name_in_source": "Gnathonemus moorii",
+      "aphia_id_in_source": 1622969,
+      "accepted_name": "Marcusenius moorii",
+      "accepted_aphia_id": 1012799,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012799",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Gnathonemus%20moorii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
+    },
+    {
+      "report": "KEY-1605",
+      "name_in_source": "Kneria cameronensis",
+      "aphia_id_in_source": 1566613,
+      "accepted_name": "Parakneria cameronensis",
+      "accepted_aphia_id": 1017980,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017980",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Kneria%20cameronensis?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1909",
+      "accepted_authority": "(Boulenger, 1909)"
+    },
+    {
+      "report": "KEY-1598",
+      "name_in_source": "Marcusenius batesii",
+      "aphia_id_in_source": 1531836,
+      "accepted_name": "Paramormyrops batesii",
+      "accepted_aphia_id": 1018449,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018449",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Marcusenius%20batesii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1906",
+      "accepted_authority": "(Boulenger, 1906)"
+    },
+    {
+      "report": "KEY-1598",
+      "name_in_source": "Marcusenius kingsleyae",
+      "aphia_id_in_source": 1622493,
+      "accepted_name": "Paramormyrops kingsleyae",
+      "accepted_aphia_id": 1018988,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018988",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Marcusenius%20kingsleyae?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Günther, 1896)",
+      "accepted_authority": "(Günther, 1896)"
+    },
+    {
+      "report": "KEY-1598",
+      "name_in_source": "Marcusenius sphecodes",
+      "aphia_id_in_source": 1534026,
+      "accepted_name": "Paramormyrops sphekodes",
+      "accepted_aphia_id": 1020089,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Marcusenius%20sphecodes?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Sauvage, 1879)",
+      "accepted_authority": "(Sauvage, 1879)"
+    },
+    {
+      "report": "KEY-1610",
+      "name_in_source": "Micralestes acutidens",
+      "aphia_id_in_source": 1013808,
+      "accepted_name": "Micralestes acutidens",
+      "accepted_aphia_id": 1013808,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013808",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Micralestes%20acutidens?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1852)",
+      "accepted_authority": "(Peters, 1852)"
+    },
+    {
+      "report": "SUP-PARAMORMYROPS-SPHEKODES-RICH2017",
+      "name_in_source": "Paramormyrops sphekodes",
+      "aphia_id_in_source": 1020089,
+      "accepted_name": "Paramormyrops sphekodes",
+      "accepted_aphia_id": 1020089,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020089",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Paramormyrops%20sphekodes?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Sauvage, 1879)",
+      "accepted_authority": "(Sauvage, 1879)"
+    },
+    {
+      "report": "KEY-1596",
+      "name_in_source": "Stomatorhinus ivindoensis",
+      "aphia_id_in_source": 1009292,
+      "accepted_name": "Stomatorhinus ivindoensis",
+      "accepted_aphia_id": 1009292,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1009292",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatorhinus%20ivindoensis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Sullivan & Hopkins, 2005",
+      "accepted_authority": "Sullivan & Hopkins, 2005"
+    },
+    {
+      "report": "KEY-1596",
+      "name_in_source": "Stomatorhinus polylepis",
+      "aphia_id_in_source": 1019014,
+      "accepted_name": "Stomatorhinus polylepis",
+      "accepted_aphia_id": 1019014,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019014",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatorhinus%20polylepis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "Boulenger, 1899"
+    },
+    {
+      "report": "KEY-1596",
+      "name_in_source": "Stomatorhinus walkeri",
+      "aphia_id_in_source": 1020062,
+      "accepted_name": "Stomatorhinus walkeri",
+      "accepted_aphia_id": 1020062,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020062",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Stomatorhinus%20walkeri?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1867)",
+      "accepted_authority": "(Günther, 1867)"
     }
   ],
   "unresolved_name_notes": [
@@ -95634,6 +95929,12 @@
       "name_in_source": "Marcusenius brachistius",
       "reason": "zero exact records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByNames?scientificnames%5B%5D=Hydrocyon+brevis&scientificnames%5B%5D=Hydrocyon+forskalii&scientificnames%5B%5D=Marcusenius+brachistius&scientificnames%5B%5D=Marcusenius+longianalis&scientificnames%5B%5D=Mormyrops+breviceps&like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1600",
+      "name_in_source": "Marcusenius marchii",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Marcusenius%20marchii?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
