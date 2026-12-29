@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4698 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4713 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -33960,6 +33960,91 @@
       "rank": "species",
       "name": "Labeobarbus steindachneri",
       "parent_id": 269583
+    },
+    "1020322": {
+      "rank": "species",
+      "name": "Raiamas buchholzi",
+      "parent_id": 270691
+    },
+    "581699": {
+      "rank": "species",
+      "name": "Chrysichthys nigrodigitatus",
+      "parent_id": 268765
+    },
+    "270290": {
+      "rank": "genus",
+      "name": "Pareutropius",
+      "parent_id": 154647
+    },
+    "1468631": {
+      "rank": "species",
+      "name": "Pareutropius debauwi",
+      "parent_id": 270290
+    },
+    "1245684": {
+      "rank": "species",
+      "name": "Schilbe grenfelli",
+      "parent_id": 270819
+    },
+    "1468484": {
+      "rank": "species",
+      "name": "Schilbe laticeps",
+      "parent_id": 270819
+    },
+    "1018681": {
+      "rank": "species",
+      "name": "Labeo annectens",
+      "parent_id": 269582
+    },
+    "1013493": {
+      "rank": "species",
+      "name": "Notoglanidium boutchangai",
+      "parent_id": 270047
+    },
+    "1017647": {
+      "rank": "species",
+      "name": "Notoglanidium macrostoma",
+      "parent_id": 270047
+    },
+    "270274": {
+      "rank": "genus",
+      "name": "Parauchenoglanis",
+      "parent_id": 1909406
+    },
+    "1015915": {
+      "rank": "species",
+      "name": "Parauchenoglanis ahli",
+      "parent_id": 270274
+    },
+    "1017792": {
+      "rank": "species",
+      "name": "Parauchenoglanis altipinnis",
+      "parent_id": 270274
+    },
+    "1019352": {
+      "rank": "species",
+      "name": "Parauchenoglanis monkei",
+      "parent_id": 270274
+    },
+    "1016219": {
+      "rank": "species",
+      "name": "Parauchenoglanis longiceps",
+      "parent_id": 270274
+    },
+    "1016014": {
+      "rank": "species",
+      "name": "Parauchenoglanis pantherinus",
+      "parent_id": 270274
+    },
+    "1017793": {
+      "rank": "species",
+      "name": "Parauchenoglanis punctatus",
+      "parent_id": 270274
+    },
+    "1018923": {
+      "rank": "species",
+      "name": "Parailia occidentalis",
+      "parent_id": 270215
     }
   },
   "species_mappings": [
@@ -95914,6 +95999,216 @@
       "authority_unacceptreason": null,
       "name_authority": "Boulenger, 1910",
       "accepted_authority": "(Boulenger, 1910)"
+    },
+    {
+      "report": "KEY-1628",
+      "name_in_source": "Barilius buchholzi",
+      "aphia_id_in_source": 1534374,
+      "accepted_name": "Raiamas buchholzi",
+      "accepted_aphia_id": 1020322,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1020322",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barilius%20buchholzi?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1876)",
+      "accepted_authority": "(Peters, 1876)"
+    },
+    {
+      "report": "KEY-1635",
+      "name_in_source": "Chrysichthys nigrodigitatus",
+      "aphia_id_in_source": 581699,
+      "accepted_name": "Chrysichthys nigrodigitatus",
+      "accepted_aphia_id": 581699,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/581699",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chrysichthys%20nigrodigitatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lacepède, 1803)",
+      "accepted_authority": "(Lacepède, 1803)"
+    },
+    {
+      "report": "KEY-1639",
+      "name_in_source": "Eutropius debauwi",
+      "aphia_id_in_source": 1572528,
+      "accepted_name": "Pareutropius debauwi",
+      "accepted_aphia_id": 1468631,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1468631",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eutropius%20debauwi?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1900",
+      "accepted_authority": "(Boulenger, 1900)"
+    },
+    {
+      "report": "KEY-1640",
+      "name_in_source": "Eutropius grenfelli",
+      "aphia_id_in_source": 1566569,
+      "accepted_name": "Schilbe grenfelli",
+      "accepted_aphia_id": 1245684,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1245684",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eutropius%20grenfelli?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1900",
+      "accepted_authority": "(Boulenger, 1900)"
+    },
+    {
+      "report": "KEY-1640",
+      "name_in_source": "Eutropius laticeps",
+      "aphia_id_in_source": 1468510,
+      "accepted_name": "Schilbe laticeps",
+      "accepted_aphia_id": 1468484,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1468484",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Eutropius%20laticeps?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "(Boulenger, 1899)"
+    },
+    {
+      "report": "SUP-C82A-1626",
+      "name_in_source": "Labeo annectens",
+      "aphia_id_in_source": 1018681,
+      "accepted_name": "Labeo annectens",
+      "accepted_aphia_id": 1018681,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018681",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Labeo%20annectens?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1903",
+      "accepted_authority": "Boulenger, 1903"
+    },
+    {
+      "report": "KEY-1630",
+      "name_in_source": "Notoglanidium boutchangai",
+      "aphia_id_in_source": 1013493,
+      "accepted_name": "Notoglanidium boutchangai",
+      "accepted_aphia_id": 1013493,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1013493",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notoglanidium%20boutchangai?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Thys van den Audenaerde, 1965)",
+      "accepted_authority": "(Thys van den Audenaerde, 1965)"
+    },
+    {
+      "report": "KEY-1630",
+      "name_in_source": "Notoglanidium macrostoma",
+      "aphia_id_in_source": 1017647,
+      "accepted_name": "Notoglanidium macrostoma",
+      "accepted_aphia_id": 1017647,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017647",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Notoglanidium%20macrostoma?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pellegrin, 1909)",
+      "accepted_authority": "(Pellegrin, 1909)"
+    },
+    {
+      "report": "SUP-C82B-1631-GEERINCKX2004",
+      "name_in_source": "Parauchenoglanis ahli",
+      "aphia_id_in_source": 1015915,
+      "accepted_name": "Parauchenoglanis ahli",
+      "accepted_aphia_id": 1015915,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015915",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20ahli?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Holly, 1930)",
+      "accepted_authority": "(Holly, 1930)"
+    },
+    {
+      "report": "SUP-C82B-1631-GEERINCKX2004",
+      "name_in_source": "Parauchenoglanis altipinnis",
+      "aphia_id_in_source": 1017792,
+      "accepted_name": "Parauchenoglanis altipinnis",
+      "accepted_aphia_id": 1017792,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017792",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20altipinnis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1911)",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1631",
+      "name_in_source": "Parauchenoglanis guttatus",
+      "aphia_id_in_source": 1435098,
+      "accepted_name": "Parauchenoglanis monkei",
+      "accepted_aphia_id": 1019352,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019352",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20guttatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Lönnberg, 1895)",
+      "accepted_authority": "(Keilhack, 1910)"
+    },
+    {
+      "report": "SUP-C82B-1631-GEERINCKX2004",
+      "name_in_source": "Parauchenoglanis longiceps",
+      "aphia_id_in_source": 1016219,
+      "accepted_name": "Parauchenoglanis longiceps",
+      "accepted_aphia_id": 1016219,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016219",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20longiceps?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1913)",
+      "accepted_authority": "(Boulenger, 1913)"
+    },
+    {
+      "report": "SUP-C82B-1631-GEERINCKX2004",
+      "name_in_source": "Parauchenoglanis pantherinus",
+      "aphia_id_in_source": 1016014,
+      "accepted_name": "Parauchenoglanis pantherinus",
+      "accepted_aphia_id": 1016014,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016014",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20pantherinus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Pellegrin, 1929)",
+      "accepted_authority": "(Pellegrin, 1929)"
+    },
+    {
+      "report": "SUP-C82B-1631-GEERINCKX2004",
+      "name_in_source": "Parauchenoglanis punctatus",
+      "aphia_id_in_source": 1017793,
+      "accepted_name": "Parauchenoglanis punctatus",
+      "accepted_aphia_id": 1017793,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1017793",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Parauchenoglanis%20punctatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Boulenger, 1902)",
+      "accepted_authority": "(Boulenger, 1902)"
+    },
+    {
+      "report": "KEY-1638",
+      "name_in_source": "Physailia occidentalis",
+      "aphia_id_in_source": 1622776,
+      "accepted_name": "Parailia occidentalis",
+      "accepted_aphia_id": 1018923,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1018923",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Physailia%20occidentalis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "senior synonym",
+      "name_authority": "(Pellegrin, 1901)",
+      "accepted_authority": "(Pellegrin, 1901)"
     }
   ],
   "unresolved_name_notes": [
@@ -96193,6 +96488,12 @@
       "name_in_source": "Barbus trispilomimus",
       "reason": "2 exact nominal records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Barbus%20trispilomimus?like=false&marine_only=false"
+    },
+    {
+      "report": "SUP-C82A-1626",
+      "name_in_source": "Labeo lukula",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Labeo%20lukula?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
