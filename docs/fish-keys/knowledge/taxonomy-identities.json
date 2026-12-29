@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4869 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4882 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35265,6 +35265,116 @@
       "rank": "species",
       "name": "Urolophus flavomosaicus",
       "parent_id": 271195
+    },
+    "152007": {
+      "rank": "family",
+      "name": "Chirocentridae",
+      "parent_id": 1903206
+    },
+    "204475": {
+      "rank": "genus",
+      "name": "Chirocentrus",
+      "parent_id": 152007
+    },
+    "212257": {
+      "rank": "species",
+      "name": "Chirocentrus dorab",
+      "parent_id": 204475
+    },
+    "125718": {
+      "rank": "genus",
+      "name": "Dussumieria",
+      "parent_id": 714646
+    },
+    "212259": {
+      "rank": "species",
+      "name": "Dussumieria elopsoides",
+      "parent_id": 125718
+    },
+    "272285": {
+      "rank": "species",
+      "name": "Engraulis australis",
+      "parent_id": 125724
+    },
+    "125719": {
+      "rank": "genus",
+      "name": "Herklotsichthys",
+      "parent_id": 1618557
+    },
+    "272261": {
+      "rank": "species",
+      "name": "Herklotsichthys castelnaui",
+      "parent_id": 125719
+    },
+    "212264": {
+      "rank": "species",
+      "name": "Herklotsichthys quadrimaculatus",
+      "parent_id": 125719
+    },
+    "1903207": {
+      "rank": "family",
+      "name": "Hyperlophidae",
+      "parent_id": 1903206
+    },
+    "269445": {
+      "rank": "genus",
+      "name": "Hyperlophus",
+      "parent_id": 1903207
+    },
+    "281095": {
+      "rank": "species",
+      "name": "Hyperlophus translucidus",
+      "parent_id": 269445
+    },
+    "281096": {
+      "rank": "species",
+      "name": "Hyperlophus vittatus",
+      "parent_id": 269445
+    },
+    "125430": {
+      "rank": "family",
+      "name": "Muraenesocidae",
+      "parent_id": 1912897
+    },
+    "125633": {
+      "rank": "genus",
+      "name": "Muraenesox",
+      "parent_id": 125430
+    },
+    "220037": {
+      "rank": "species",
+      "name": "Muraenesox bagio",
+      "parent_id": 125633
+    },
+    "126296": {
+      "rank": "species",
+      "name": "Muraenesox cinereus",
+      "parent_id": 125633
+    },
+    "272269": {
+      "rank": "species",
+      "name": "Sardinella fimbriata",
+      "parent_id": 125721
+    },
+    "125722": {
+      "rank": "genus",
+      "name": "Spratelloides",
+      "parent_id": 1517447
+    },
+    "126424": {
+      "rank": "species",
+      "name": "Spratelloides delicatulus",
+      "parent_id": 125722
+    },
+    "272279": {
+      "rank": "species",
+      "name": "Spratelloides robustus",
+      "parent_id": 125722
+    },
+    "212034": {
+      "rank": "species",
+      "name": "Uropterygius micropterus",
+      "parent_id": 205119
     }
   },
   "species_mappings": [
@@ -99669,6 +99779,188 @@
       "authority_unacceptreason": null,
       "name_authority": "Last & Gomon, 1987",
       "accepted_authority": "Last & Gomon, 1987"
+    },
+    {
+      "report": "SUP-KEY-139-CONTEXT",
+      "name_in_source": "Chirocentrus dorab",
+      "aphia_id_in_source": 212257,
+      "accepted_name": "Chirocentrus dorab",
+      "accepted_aphia_id": 212257,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212257",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Chirocentrus%20dorab?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "SUP-KEY-141-CONTEXT",
+      "name_in_source": "Dussumieria elopsoides",
+      "aphia_id_in_source": 212259,
+      "accepted_name": "Dussumieria elopsoides",
+      "accepted_aphia_id": 212259,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212259",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Dussumieria%20elopsoides?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Bleeker, 1849",
+      "accepted_authority": "Bleeker, 1849"
+    },
+    {
+      "report": "SUP-KEY-138-FOA-ENGRAULIS",
+      "name_in_source": "Engraulis australis",
+      "aphia_id_in_source": 272285,
+      "accepted_name": "Engraulis australis",
+      "accepted_aphia_id": 272285,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272285",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Engraulis%20australis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(White, 1790)",
+      "accepted_authority": "(White, 1790)"
+    },
+    {
+      "report": "SUP-KEY-142-CONTEXT",
+      "name_in_source": "Herklotsichthys castelnaui",
+      "aphia_id_in_source": 272261,
+      "accepted_name": "Herklotsichthys castelnaui",
+      "accepted_aphia_id": 272261,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272261",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Herklotsichthys%20castelnaui?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Ogilby, 1897)",
+      "accepted_authority": "(Ogilby, 1897)"
+    },
+    {
+      "report": "SUP-KEY-142-CONTEXT",
+      "name_in_source": "Herklotsichthys quadrimaculatus",
+      "aphia_id_in_source": 212264,
+      "accepted_name": "Herklotsichthys quadrimaculatus",
+      "accepted_aphia_id": 212264,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212264",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Herklotsichthys%20quadrimaculatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Rüppell, 1837)",
+      "accepted_authority": "(Rüppell, 1837)"
+    },
+    {
+      "report": "SUP-KEY-143-CONTEXT",
+      "name_in_source": "Hyperlophus translucidus",
+      "aphia_id_in_source": 281095,
+      "accepted_name": "Hyperlophus translucidus",
+      "accepted_aphia_id": 281095,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281095",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperlophus%20translucidus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "McCulloch, 1917",
+      "accepted_authority": "McCulloch, 1917"
+    },
+    {
+      "report": "SUP-KEY-143-CONTEXT",
+      "name_in_source": "Hyperlophus vittatus",
+      "aphia_id_in_source": 281096,
+      "accepted_name": "Hyperlophus vittatus",
+      "accepted_aphia_id": 281096,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281096",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hyperlophus%20vittatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Castelnau, 1875)",
+      "accepted_authority": "(Castelnau, 1875)"
+    },
+    {
+      "report": "KEY-133",
+      "name_in_source": "Muraenesox bagio",
+      "aphia_id_in_source": 220037,
+      "accepted_name": "Muraenesox bagio",
+      "accepted_aphia_id": 220037,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/220037",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Muraenesox%20bagio?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Hamilton, 1822)",
+      "accepted_authority": "(Hamilton, 1822)"
+    },
+    {
+      "report": "KEY-133",
+      "name_in_source": "Muraenesox cinereus",
+      "aphia_id_in_source": 126296,
+      "accepted_name": "Muraenesox cinereus",
+      "accepted_aphia_id": 126296,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126296",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Muraenesox%20cinereus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
+    },
+    {
+      "report": "SUP-KEY-142-CONTEXT",
+      "name_in_source": "Sardinella fimbriata",
+      "aphia_id_in_source": 272269,
+      "accepted_name": "Sardinella fimbriata",
+      "accepted_aphia_id": 272269,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272269",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sardinella%20fimbriata?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1847)",
+      "accepted_authority": "(Valenciennes, 1847)"
+    },
+    {
+      "report": "KEY-141",
+      "name_in_source": "Spratelloides delicatulus",
+      "aphia_id_in_source": 126424,
+      "accepted_name": "Spratelloides delicatulus",
+      "accepted_aphia_id": 126424,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/126424",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spratelloides%20delicatulus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bennett, 1832)",
+      "accepted_authority": "(Bennett, 1832)"
+    },
+    {
+      "report": "SUP-KEY-141-CONTEXT",
+      "name_in_source": "Spratelloides robustus",
+      "aphia_id_in_source": 272279,
+      "accepted_name": "Spratelloides robustus",
+      "accepted_aphia_id": 272279,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/272279",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Spratelloides%20robustus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilby, 1897",
+      "accepted_authority": "Ogilby, 1897"
+    },
+    {
+      "report": "SUP-C98A-129",
+      "name_in_source": "Uropterygius micropterus",
+      "aphia_id_in_source": 212034,
+      "accepted_name": "Uropterygius micropterus",
+      "accepted_aphia_id": 212034,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212034",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Uropterygius%20micropterus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1852)",
+      "accepted_authority": "(Bleeker, 1852)"
     }
   ],
   "unresolved_name_notes": [
