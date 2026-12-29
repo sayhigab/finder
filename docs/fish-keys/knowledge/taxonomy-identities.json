@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4734 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4743 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -34170,6 +34170,66 @@
       "rank": "species",
       "name": "Synodontis polyodon",
       "parent_id": 271023
+    },
+    "1012637": {
+      "rank": "species",
+      "name": "Epiplatys ansorgii",
+      "parent_id": 269088
+    },
+    "270430": {
+      "rank": "genus",
+      "name": "Plataplochilus",
+      "parent_id": 267075
+    },
+    "1026673": {
+      "rank": "species",
+      "name": "Plataplochilus cabindae",
+      "parent_id": 270430
+    },
+    "1015104": {
+      "rank": "species",
+      "name": "Epiplatys grahami",
+      "parent_id": 269088
+    },
+    "1016285": {
+      "rank": "species",
+      "name": "Epiplatys multifasciatus",
+      "parent_id": 269088
+    },
+    "1026677": {
+      "rank": "species",
+      "name": "Epiplatys singa",
+      "parent_id": 269088
+    },
+    "268352": {
+      "rank": "genus",
+      "name": "Aplocheilichthys",
+      "parent_id": 154749
+    },
+    "279648": {
+      "rank": "species",
+      "name": "Aplocheilichthys spilauchen",
+      "parent_id": 268352
+    },
+    "1019879": {
+      "rank": "species",
+      "name": "Parachanna insignis",
+      "parent_id": 270193
+    },
+    "1008639": {
+      "rank": "species",
+      "name": "Phractura stiassny",
+      "parent_id": 270387
+    },
+    "270513": {
+      "rank": "genus",
+      "name": "Procatopus",
+      "parent_id": 267075
+    },
+    "1383125": {
+      "rank": "species",
+      "name": "Procatopus nototaenia",
+      "parent_id": 270513
     }
   },
   "species_mappings": [
@@ -96628,6 +96688,132 @@
       "authority_unacceptreason": null,
       "name_authority": "Vaillant, 1895",
       "accepted_authority": "Vaillant, 1895"
+    },
+    {
+      "report": "KEY-1666",
+      "name_in_source": "Haplochilus ansorgii",
+      "aphia_id_in_source": 1017709,
+      "accepted_name": "Epiplatys ansorgii",
+      "accepted_aphia_id": 1012637,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1012637",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20ansorgii?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1662",
+      "name_in_source": "Haplochilus cabindae",
+      "aphia_id_in_source": 1016089,
+      "accepted_name": "Plataplochilus cabindae",
+      "accepted_aphia_id": 1026673,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026673",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20cabindae?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1666",
+      "name_in_source": "Haplochilus grahami",
+      "aphia_id_in_source": 1017760,
+      "accepted_name": "Epiplatys grahami",
+      "accepted_aphia_id": 1015104,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1015104",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20grahami?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1911",
+      "accepted_authority": "(Boulenger, 1911)"
+    },
+    {
+      "report": "KEY-1666",
+      "name_in_source": "Haplochilus multifasciatus",
+      "aphia_id_in_source": 1017453,
+      "accepted_name": "Epiplatys multifasciatus",
+      "accepted_aphia_id": 1016285,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1016285",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20multifasciatus?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": "synonym",
+      "name_authority": "Boulenger, 1913",
+      "accepted_authority": "(Boulenger, 1913)"
+    },
+    {
+      "report": "KEY-1666",
+      "name_in_source": "Haplochilus singa",
+      "aphia_id_in_source": 1016087,
+      "accepted_name": "Epiplatys singa",
+      "accepted_aphia_id": 1026677,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1026677",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20singa?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1899",
+      "accepted_authority": "(Boulenger, 1899)"
+    },
+    {
+      "report": "KEY-1658",
+      "name_in_source": "Haplochilus spilauchen",
+      "aphia_id_in_source": 318343,
+      "accepted_name": "Aplocheilichthys spilauchen",
+      "accepted_aphia_id": 279648,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/279648",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Haplochilus%20spilauchen?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Duméril, 1861)",
+      "accepted_authority": "(Duméril, 1861)"
+    },
+    {
+      "report": "KEY-1670",
+      "name_in_source": "Ophiocephalus insignis",
+      "aphia_id_in_source": 1443288,
+      "accepted_name": "Parachanna insignis",
+      "accepted_aphia_id": 1019879,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1019879",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ophiocephalus%20insignis?like=false&marine_only=false",
+      "authority_status": "unaccepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Sauvage, 1884",
+      "accepted_authority": "(Sauvage, 1884)"
+    },
+    {
+      "report": "KEY-1657",
+      "name_in_source": "Phractura stiassny",
+      "aphia_id_in_source": 1008639,
+      "accepted_name": "Phractura stiassny",
+      "accepted_aphia_id": 1008639,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1008639",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Phractura%20stiassny?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Skelton, 2007",
+      "accepted_authority": "Skelton, 2007"
+    },
+    {
+      "report": "KEY-1663",
+      "name_in_source": "Procatopus nototaenia",
+      "aphia_id_in_source": 1383125,
+      "accepted_name": "Procatopus nototaenia",
+      "accepted_aphia_id": 1383125,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1383125",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Procatopus%20nototaenia?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Boulenger, 1904",
+      "accepted_authority": "Boulenger, 1904"
     }
   ],
   "unresolved_name_notes": [
@@ -96913,6 +97099,12 @@
       "name_in_source": "Labeo lukula",
       "reason": "0 exact nominal records",
       "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Labeo%20lukula?like=false&marine_only=false"
+    },
+    {
+      "report": "KEY-1668",
+      "name_in_source": "Fundulus sjoestedti",
+      "reason": "0 exact nominal records",
+      "WoRMS_exact_query": "https://www.marinespecies.org/rest/AphiaRecordsByName/Fundulus%20sjoestedti?like=false&marine_only=false"
     }
   ],
   "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-27. https://doi.org/10.14284/170",
