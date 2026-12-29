@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "retrieved_on": "2026-12-27",
   "authority": "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries",
-  "scope": "Selected reviewed species (4938 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
+  "scope": "Selected reviewed species (4960 accepted AphiaIDs); historical combinations, spellings and subjective synonym crosswalks are nomenclatural only, never reidentification of vouchers. Do not collapse historical concept facts, whose corpus is segregated. This is not a mirror of the WoRMS database.",
   "authority_difference": "WoRMS places Sciaenidae under Eupercaria incertae sedis1 and Teleostei as Class; Eschmeyer family classification places Sciaenidae in Acanthuriformes, Actinopteri used at class level (WoRMS Actinopteri superclass and Actinopterygii gigaclass). Do not merge authority rank/parent chains; preserve separate taxonomy-family-lineage.json. WoRMS places Dactylopteridae under Dactylopteriformes, while Catalog of Fishes uses Syngnathiformes / Dactylopteroidei. Preserve authority-specific parentage. WoRMS uses Chaetodontiformes for Chaetodontidae, Ovalentaria incertae sedis for Opistognathidae and Mulliformes for Mullidae, compared with Acanthuriformes, Blenniiformes and Syngnathiformes respectively in Catalog of Fishes. The verified WoRMS Trachinotus chains use Carangidae, not Trachinotidae. WoRMS treats Menticirrhus martinicensis as a synonym of M. americanus; the 2020 revision in KEY-1047 preserves separate species concepts, so this crosswalk must not merge their diagnostic evidence. WoRMS uses Pleuronectiformes for flatfishes (Pleuronectoidei or Soleoidei), whereas Catalog of Fishes embeds them within Carangiformes/Pleuronectoidei; WoRMS retains Citharichthys, Cyclopsetta, Etropus and Syacium within Paralichthyidae, CAS separates Cyclopsettidae. WoRMS uses Carangiformes/Istiophoroidei for Istiophoridae and Xiphiidae (CAS Menoidei), Sphyraeniformes/Sphyraenoidei for Sphyraenidae (CAS Carangiformes/Centropomoidei). WoRMS treats Etropus intermedius as E. crossotus, CAS as E. delsmani. Preserve diagnostic concepts and authority-specific relationships. WoRMS accepts Acanthurus randalli separately, whereas Bernal & Rocha 2011 and ITIS treat it as a synonym of A. tractus; historical A. bahianus may include tractus. WoRMS nomenclatural Teuthis hepatus accepted as Paracanthurus hepatus, but the Atlantic historical usage of Teuthis hepatus in Evermann & Marsh is not an identity match to the modern Indo-Pacific species. Both WoRMS and CAS place Lepidocybium in Lepidocybiidae rather than Gempylidae. WoRMS places Uranoscopidae in Uranoscopiformes, Catalog of Fishes in Labriformes/Uranoscopoidei; WoRMS Callionymidae and Draconettidae in Callionymiformes, Catalog of Fishes in Syngnathiformes/Callionymoidei. Ostraciidae WoRMS Ostracioidei vs CAS Balistoidei; Soleidae WoRMS Pleuronectiformes/Soleoidei vs CAS Carangiformes/Pleuronectoidei. Preserve these separate authority paths. Enneanectes pectoralis and jordani are nomenclatural synonyms, but historical voucher identifications of jordani can refer to quadra or other species; retain concept scopes. Catalog of Fishes places Peristediinae within Triglidae, while the FAO 2002 KEY-996 and WoRMS retain Peristediidae as a family; preserve hierarchy sources. Centropomus mexicanus and C. parallelus synonymy in the 2021 revision is disputed by Malcher et al. 2025; aggregate 2021 characters are segregated. Synagrops bellus accepted by WoRMS, a recent revision treats it as synonym of S. japonicus; do not pool Atlantic and Pacific vouchers. Historic Synagrops concept spans Caraibops/Parascombrops and several families; keep historical concepts separate. Catalog of Fishes places Carcharias in Carchariidae whereas WoRMS in Odontaspididae; separate Elasmobranchii family file. WoRMS Holocentridae order Holocentriformes vs CAS Beryciformes/Holocentroidei; WoRMS Epinephelidae/Anthiadidae suborder Epinepheloidei vs CAS Percoidei; Lutjanidae WoRMS Eupercaria incertae sedis1 vs CAS Acanthuriformes. WoRMS accepts Sargocentron coruscum and Neoniphon coruscus separately; do not duplicate historical specimens. WoRMS treats Rhinoptera lalandii as synonym of R. bonasus, whereas Cunha et al. 2026 proposed a resurrection; preserve historical concepts. Old Manta birostris and Gymnura micrura concepts predate Mobula yarae and Gymnura lessae, respectively; nomenclatural mapping alone does not identify vouchers. Sphyrna lewini and S. tiburo older aggregate descriptions do not resolve S. gilberti/S. alleni.",
   "eschmeyer_reference": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
   "nodes_by_aphia_id": {
@@ -35875,6 +35875,221 @@
       "rank": "species",
       "name": "Taenianotus triacanthus",
       "parent_id": 206439
+    },
+    "151438": {
+      "rank": "family",
+      "name": "Pseudochromidae",
+      "parent_id": 1517546
+    },
+    "151766": {
+      "rank": "subfamily",
+      "name": "Pseudoplesiopinae",
+      "parent_id": 151438
+    },
+    "712289": {
+      "rank": "genus",
+      "name": "Amsichthys",
+      "parent_id": 151766
+    },
+    "712619": {
+      "rank": "species",
+      "name": "Amsichthys knighti",
+      "parent_id": 712289
+    },
+    "125521": {
+      "rank": "family",
+      "name": "Callanthiidae",
+      "parent_id": 1517577
+    },
+    "125929": {
+      "rank": "genus",
+      "name": "Callanthias",
+      "parent_id": 125521
+    },
+    "273152": {
+      "rank": "species",
+      "name": "Callanthias australis",
+      "parent_id": 125929
+    },
+    "267117": {
+      "rank": "subfamily",
+      "name": "Congrogadinae",
+      "parent_id": 151438
+    },
+    "268828": {
+      "rank": "genus",
+      "name": "Congrogadus",
+      "parent_id": 267117
+    },
+    "280379": {
+      "rank": "species",
+      "name": "Congrogadus subducens",
+      "parent_id": 268828
+    },
+    "281104": {
+      "rank": "species",
+      "name": "Hypoplectrodes annulatus",
+      "parent_id": 269455
+    },
+    "281108": {
+      "rank": "species",
+      "name": "Hypoplectrodes maccullochi",
+      "parent_id": 269455
+    },
+    "151765": {
+      "rank": "subfamily",
+      "name": "Pseudochrominae",
+      "parent_id": 151438
+    },
+    "269588": {
+      "rank": "genus",
+      "name": "Labracinus",
+      "parent_id": 151765
+    },
+    "281241": {
+      "rank": "species",
+      "name": "Labracinus atrofasciatus",
+      "parent_id": 269588
+    },
+    "275950": {
+      "rank": "species",
+      "name": "Liopropoma mitratum",
+      "parent_id": 159229
+    },
+    "275952": {
+      "rank": "species",
+      "name": "Liopropoma multilineatum",
+      "parent_id": 159229
+    },
+    "203852": {
+      "rank": "genus",
+      "name": "Luzonichthys",
+      "parent_id": 1758484
+    },
+    "212528": {
+      "rank": "species",
+      "name": "Luzonichthys waitei",
+      "parent_id": 203852
+    },
+    "276714": {
+      "rank": "species",
+      "name": "Luzonichthys whitleyi",
+      "parent_id": 203852
+    },
+    "205290": {
+      "rank": "genus",
+      "name": "Odontanthias",
+      "parent_id": 1758484
+    },
+    "311418": {
+      "rank": "species",
+      "name": "Odontanthias borbonius",
+      "parent_id": 205290
+    },
+    "151436": {
+      "rank": "family",
+      "name": "Ostracoberycidae",
+      "parent_id": 1916105
+    },
+    "206286": {
+      "rank": "genus",
+      "name": "Ostracoberyx",
+      "parent_id": 151436
+    },
+    "278773": {
+      "rank": "species",
+      "name": "Ostracoberyx paxtoni",
+      "parent_id": 206286
+    },
+    "206150": {
+      "rank": "genus",
+      "name": "Xenanthias",
+      "parent_id": 1758484
+    },
+    "1846826": {
+      "rank": "species",
+      "name": "Xenanthias inermis",
+      "parent_id": 206150
+    },
+    "218267": {
+      "rank": "species",
+      "name": "Plectropomus maculatus",
+      "parent_id": 205015
+    },
+    "204513": {
+      "rank": "genus",
+      "name": "Pseudanthias",
+      "parent_id": 1758484
+    },
+    "218278": {
+      "rank": "species",
+      "name": "Pseudanthias squamipinnis",
+      "parent_id": 204513
+    },
+    "205515": {
+      "rank": "genus",
+      "name": "Pseudochromis",
+      "parent_id": 151765
+    },
+    "278169": {
+      "rank": "species",
+      "name": "Pseudochromis colei",
+      "parent_id": 205515
+    },
+    "205592": {
+      "rank": "genus",
+      "name": "Pseudogramma",
+      "parent_id": 990804
+    },
+    "401379": {
+      "rank": "species",
+      "name": "Pseudogramma polyacanthus",
+      "parent_id": 205592
+    },
+    "1803575": {
+      "rank": "genus",
+      "name": "Pyronotanthias",
+      "parent_id": 1758484
+    },
+    "1803576": {
+      "rank": "species",
+      "name": "Pyronotanthias parvirostris",
+      "parent_id": 1803575
+    },
+    "204292": {
+      "rank": "genus",
+      "name": "Sacura",
+      "parent_id": 1758484
+    },
+    "277202": {
+      "rank": "species",
+      "name": "Sacura parva",
+      "parent_id": 204292
+    },
+    "270864": {
+      "rank": "genus",
+      "name": "Selenanthias",
+      "parent_id": 1758484
+    },
+    "282746": {
+      "rank": "species",
+      "name": "Selenanthias analis",
+      "parent_id": 270864
+    },
+    "206344": {
+      "rank": "genus",
+      "name": "Variola",
+      "parent_id": 1776907
+    },
+    "218305": {
+      "rank": "species",
+      "name": "Variola albimarginata",
+      "parent_id": 206344
+    },
+    "218304": {
+      "rank": "species",
+      "name": "Variola louti",
+      "parent_id": 206344
     }
   },
   "species_mappings": [
@@ -101246,6 +101461,314 @@
       "authority_unacceptreason": null,
       "name_authority": "Lacepède, 1802",
       "accepted_authority": "Lacepède, 1802"
+    },
+    {
+      "report": "SUP-234-PSEUDOCHROMIDAE",
+      "name_in_source": "Amsichthys knighti",
+      "aphia_id_in_source": 712619,
+      "accepted_name": "Amsichthys knighti",
+      "accepted_aphia_id": 712619,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/712619",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Amsichthys%20knighti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Allen, 1987)",
+      "accepted_authority": "(Allen, 1987)"
+    },
+    {
+      "report": "KEY-232",
+      "name_in_source": "Callanthias australis",
+      "aphia_id_in_source": 273152,
+      "accepted_name": "Callanthias australis",
+      "accepted_aphia_id": 273152,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/273152",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Callanthias%20australis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Ogilby, 1899",
+      "accepted_authority": "Ogilby, 1899"
+    },
+    {
+      "report": "SUP-234-PSEUDOCHROMIDAE",
+      "name_in_source": "Congrogadus subducens",
+      "aphia_id_in_source": 280379,
+      "accepted_name": "Congrogadus subducens",
+      "accepted_aphia_id": 280379,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/280379",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Congrogadus%20subducens?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Richardson, 1843)",
+      "accepted_authority": "(Richardson, 1843)"
+    },
+    {
+      "report": "KEY-221",
+      "name_in_source": "Hypoplectrodes annulatus",
+      "aphia_id_in_source": 281104,
+      "accepted_name": "Hypoplectrodes annulatus",
+      "accepted_aphia_id": 281104,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281104",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypoplectrodes%20annulatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Günther, 1859)",
+      "accepted_authority": "(Günther, 1859)"
+    },
+    {
+      "report": "KEY-221",
+      "name_in_source": "Hypoplectrodes maccullochi",
+      "aphia_id_in_source": 281108,
+      "accepted_name": "Hypoplectrodes maccullochi",
+      "accepted_aphia_id": 281108,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281108",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Hypoplectrodes%20maccullochi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Whitley, 1929)",
+      "accepted_authority": "(Whitley, 1929)"
+    },
+    {
+      "report": "SUP-234-PSEUDOCHROMIDAE",
+      "name_in_source": "Labracinus atrofasciatus",
+      "aphia_id_in_source": 281241,
+      "accepted_name": "Labracinus atrofasciatus",
+      "accepted_aphia_id": 281241,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/281241",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Labracinus%20atrofasciatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Herre, 1933)",
+      "accepted_authority": "(Herre, 1933)"
+    },
+    {
+      "report": "KEY-222",
+      "name_in_source": "Liopropoma mitratum",
+      "aphia_id_in_source": 275950,
+      "accepted_name": "Liopropoma mitratum",
+      "accepted_aphia_id": 275950,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275950",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20mitratum?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Lubbock & Randall, 1978",
+      "accepted_authority": "Lubbock & Randall, 1978"
+    },
+    {
+      "report": "KEY-222",
+      "name_in_source": "Liopropoma multilineatum",
+      "aphia_id_in_source": 275952,
+      "accepted_name": "Liopropoma multilineatum",
+      "accepted_aphia_id": 275952,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/275952",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Liopropoma%20multilineatum?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall & Taylor, 1988",
+      "accepted_authority": "Randall & Taylor, 1988"
+    },
+    {
+      "report": "KEY-223",
+      "name_in_source": "Luzonichthys waitei",
+      "aphia_id_in_source": 212528,
+      "accepted_name": "Luzonichthys waitei",
+      "accepted_aphia_id": 212528,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/212528",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Luzonichthys%20waitei?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Fowler, 1931)",
+      "accepted_authority": "(Fowler, 1931)"
+    },
+    {
+      "report": "KEY-223",
+      "name_in_source": "Luzonichthys whitleyi",
+      "aphia_id_in_source": 276714,
+      "accepted_name": "Luzonichthys whitleyi",
+      "accepted_aphia_id": 276714,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/276714",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Luzonichthys%20whitleyi?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Smith, 1955)",
+      "accepted_authority": "(Smith, 1955)"
+    },
+    {
+      "report": "KEY-220",
+      "name_in_source": "Odontanthias borbonius",
+      "aphia_id_in_source": 311418,
+      "accepted_name": "Odontanthias borbonius",
+      "accepted_aphia_id": 311418,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/311418",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Odontanthias%20borbonius?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Valenciennes, 1828)",
+      "accepted_authority": "(Valenciennes, 1828)"
+    },
+    {
+      "report": "KEY-231",
+      "name_in_source": "Ostracoberyx paxtoni",
+      "aphia_id_in_source": 278773,
+      "accepted_name": "Ostracoberyx paxtoni",
+      "accepted_aphia_id": 278773,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278773",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Ostracoberyx%20paxtoni?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Quéro & Ozouf-Costaz, 1991",
+      "accepted_authority": "Quéro & Ozouf-Costaz, 1991"
+    },
+    {
+      "report": "SUP-KEY-224-CONTEXT",
+      "name_in_source": "Plectranthias inermis",
+      "aphia_id_in_source": 212539,
+      "accepted_name": "Xenanthias inermis",
+      "accepted_aphia_id": 1846826,
+      "status": "historical_combination",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1846826",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectranthias%20inermis?like=false&marine_only=false",
+      "authority_status": "superseded combination",
+      "authority_unacceptreason": null,
+      "name_authority": "Randall, 1980",
+      "accepted_authority": "(Randall, 1980)"
+    },
+    {
+      "report": "KEY-225",
+      "name_in_source": "Plectropomus maculatus",
+      "aphia_id_in_source": 218267,
+      "accepted_name": "Plectropomus maculatus",
+      "accepted_aphia_id": 218267,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218267",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Plectropomus%20maculatus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bloch, 1790)",
+      "accepted_authority": "(Bloch, 1790)"
+    },
+    {
+      "report": "SUP-KEY-226-CONTEXT",
+      "name_in_source": "Pseudanthias squamipinnis",
+      "aphia_id_in_source": 218278,
+      "accepted_name": "Pseudanthias squamipinnis",
+      "accepted_aphia_id": 218278,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218278",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudanthias%20squamipinnis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Peters, 1855)",
+      "accepted_authority": "(Peters, 1855)"
+    },
+    {
+      "report": "SUP-234-PSEUDOCHROMIDAE",
+      "name_in_source": "Pseudochromis colei",
+      "aphia_id_in_source": 278169,
+      "accepted_name": "Pseudochromis colei",
+      "accepted_aphia_id": 278169,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/278169",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudochromis%20colei?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Herre, 1933",
+      "accepted_authority": "Herre, 1933"
+    },
+    {
+      "report": "SUP-KEY-227-CONTEXT",
+      "name_in_source": "Pseudogramma polyacanthus",
+      "aphia_id_in_source": 401379,
+      "accepted_name": "Pseudogramma polyacanthus",
+      "accepted_aphia_id": 401379,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/401379",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pseudogramma%20polyacanthus?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Bleeker, 1856)",
+      "accepted_authority": "(Bleeker, 1856)"
+    },
+    {
+      "report": "SUP-KEY-226-CONTEXT",
+      "name_in_source": "Pyronotanthias parvirostris",
+      "aphia_id_in_source": 1803576,
+      "accepted_name": "Pyronotanthias parvirostris",
+      "accepted_aphia_id": 1803576,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/1803576",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Pyronotanthias%20parvirostris?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Randall & Lubbock, 1981)",
+      "accepted_authority": "(Randall & Lubbock, 1981)"
+    },
+    {
+      "report": "KEY-228",
+      "name_in_source": "Sacura parva",
+      "aphia_id_in_source": 277202,
+      "accepted_name": "Sacura parva",
+      "accepted_aphia_id": 277202,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/277202",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Sacura%20parva?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Heemstra & Randall, 1979",
+      "accepted_authority": "Heemstra & Randall, 1979"
+    },
+    {
+      "report": "KEY-229",
+      "name_in_source": "Selenanthias analis",
+      "aphia_id_in_source": 282746,
+      "accepted_name": "Selenanthias analis",
+      "accepted_aphia_id": 282746,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/282746",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Selenanthias%20analis?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Tanaka, 1918",
+      "accepted_authority": "Tanaka, 1918"
+    },
+    {
+      "report": "KEY-230",
+      "name_in_source": "Variola albimarginata",
+      "aphia_id_in_source": 218305,
+      "accepted_name": "Variola albimarginata",
+      "accepted_aphia_id": 218305,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218305",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Variola%20albimarginata?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "Baissac, 1953",
+      "accepted_authority": "Baissac, 1953"
+    },
+    {
+      "report": "KEY-230",
+      "name_in_source": "Variola louti",
+      "aphia_id_in_source": 218304,
+      "accepted_name": "Variola louti",
+      "accepted_aphia_id": 218304,
+      "status": "accepted",
+      "source": "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/218304",
+      "name_source": "https://www.marinespecies.org/rest/AphiaRecordsByName/Variola%20louti?like=false&marine_only=false",
+      "authority_status": "accepted",
+      "authority_unacceptreason": null,
+      "name_authority": "(Forsskål, 1775)",
+      "accepted_authority": "(Forsskål, 1775)"
     }
   ],
   "unresolved_name_notes": [
