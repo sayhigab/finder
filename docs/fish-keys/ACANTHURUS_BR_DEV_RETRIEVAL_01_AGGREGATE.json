@@ -1,0 +1,65 @@
+{
+  "assets_without_box_review": 24,
+  "boxes_sha256": "77fd23fa4d543661d3a940829c87d5f9cc6ae72e41f5047da0b3c87744b115d7",
+  "comparisons": {
+    "crop": {
+      "color": {
+        "nominal_neighbor_hits": 1,
+        "supported_queries": 8
+      },
+      "combined": {
+        "nominal_neighbor_hits": 2,
+        "supported_queries": 8
+      },
+      "dinov2_frozen": {
+        "nominal_neighbor_hits": 5,
+        "supported_queries": 8
+      },
+      "shape": {
+        "nominal_neighbor_hits": 4,
+        "supported_queries": 8
+      }
+    },
+    "whole": {
+      "color": {
+        "nominal_neighbor_hits": 0,
+        "supported_queries": 8
+      },
+      "combined": {
+        "nominal_neighbor_hits": 0,
+        "supported_queries": 8
+      },
+      "dinov2_frozen": {
+        "nominal_neighbor_hits": 4,
+        "supported_queries": 8
+      },
+      "shape": {
+        "nominal_neighbor_hits": 3,
+        "supported_queries": 8
+      }
+    }
+  },
+  "confidence": null,
+  "contextual_assets": 6,
+  "control_assets": 0,
+  "eligible_registry_assets": 32,
+  "encoder": {
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "name": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "independence_certified": false,
+  "model_eligible": false,
+  "queries_without_contrast": 0,
+  "queries_without_nominal_match": 0,
+  "registry_sha256": "46f000f51c947e5829dfe7c19a31e57dbc55f908466cd511a5013e81f164a4db",
+  "schema": "finder-source-photo-retrieval-aggregate-v1",
+  "scientific_validation": false,
+  "status": "previously_viewed_nominal_development_only",
+  "supported_queries": 8,
+  "target_assets": 8,
+  "training_performed": false,
+  "unsupported_queries": 0,
+  "usage": "development_only_not_independent"
+}
