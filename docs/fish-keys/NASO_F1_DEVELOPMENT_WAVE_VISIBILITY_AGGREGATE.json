@@ -1,0 +1,269 @@
+{
+  "schema": "finder_naso_f1_development_wave_visibility_aggregate_v1",
+  "purpose": "development-only candidates from prior metadata train witness, never untouched test, not final split",
+  "images": 32,
+  "licenses": {
+    "cc-by": 22,
+    "cc0": 10
+  },
+  "reviewers": 2,
+  "selected_per_metadata_target": 8,
+  "all_observer_proxies_unique_across_96": true,
+  "fields": {
+    "whole_lateral": {
+      "reader_a": {
+        "O": 8,
+        "N": 15,
+        "I": 9
+      },
+      "reader_b": {
+        "O": 7,
+        "N": 22,
+        "I": 3
+      },
+      "joint_O": 6,
+      "exact": 23
+    },
+    "head_profile": {
+      "reader_a": {
+        "O": 14,
+        "N": 2,
+        "I": 16
+      },
+      "reader_b": {
+        "O": 15,
+        "N": 1,
+        "I": 16
+      },
+      "joint_O": 12,
+      "exact": 26
+    },
+    "flank_pattern": {
+      "reader_a": {
+        "O": 26,
+        "N": 0,
+        "I": 6
+      },
+      "reader_b": {
+        "O": 25,
+        "N": 0,
+        "I": 7
+      },
+      "joint_O": 23,
+      "exact": 27
+    },
+    "peduncle_plates": {
+      "reader_a": {
+        "O": 9,
+        "N": 0,
+        "I": 23
+      },
+      "reader_b": {
+        "O": 3,
+        "N": 0,
+        "I": 29
+      },
+      "joint_O": 2,
+      "exact": 24
+    },
+    "caudal_shape": {
+      "reader_a": {
+        "O": 24,
+        "N": 2,
+        "I": 6
+      },
+      "reader_b": {
+        "O": 24,
+        "N": 2,
+        "I": 6
+      },
+      "joint_O": 21,
+      "exact": 25
+    },
+    "dorsal_pigment": {
+      "reader_a": {
+        "O": 21,
+        "N": 0,
+        "I": 11
+      },
+      "reader_b": {
+        "O": 19,
+        "N": 0,
+        "I": 13
+      },
+      "joint_O": 18,
+      "exact": 28
+    },
+    "anal_pigment": {
+      "reader_a": {
+        "O": 9,
+        "N": 1,
+        "I": 22
+      },
+      "reader_b": {
+        "O": 10,
+        "N": 1,
+        "I": 21
+      },
+      "joint_O": 8,
+      "exact": 29
+    }
+  },
+  "quality": {
+    "reader_a": {
+      "good": 9,
+      "limited": 20,
+      "unsuitable": 3
+    },
+    "reader_b": {
+      "good": 4,
+      "limited": 26,
+      "unsuitable": 2
+    }
+  },
+  "stats": {
+    "both_underwater": 32,
+    "both_single": 27,
+    "both_good": 4,
+    "both_fish": 32,
+    "same_hypothesis_normalized": 28,
+    "same_species_hypothesis": 15
+  },
+  "blinding": {
+    "pre_review_credit_mask_count": 1,
+    "timestamp_flagged_by_both_count": 1,
+    "first_review_scores_preserved": true,
+    "v2_corrected_review_copy": true,
+    "sensitivity_excluding_flagged_timestamp": {
+      "denominator": 31,
+      "fields": {
+        "whole_lateral": {
+          "reader_a": {
+            "O": 8,
+            "N": 14,
+            "I": 9
+          },
+          "reader_b": {
+            "O": 7,
+            "N": 21,
+            "I": 3
+          },
+          "joint_O": 6,
+          "exact": 22
+        },
+        "head_profile": {
+          "reader_a": {
+            "O": 14,
+            "N": 1,
+            "I": 16
+          },
+          "reader_b": {
+            "O": 15,
+            "N": 0,
+            "I": 16
+          },
+          "joint_O": 12,
+          "exact": 25
+        },
+        "flank_pattern": {
+          "reader_a": {
+            "O": 26,
+            "N": 0,
+            "I": 5
+          },
+          "reader_b": {
+            "O": 24,
+            "N": 0,
+            "I": 7
+          },
+          "joint_O": 23,
+          "exact": 27
+        },
+        "peduncle_plates": {
+          "reader_a": {
+            "O": 9,
+            "N": 0,
+            "I": 22
+          },
+          "reader_b": {
+            "O": 3,
+            "N": 0,
+            "I": 28
+          },
+          "joint_O": 2,
+          "exact": 23
+        },
+        "caudal_shape": {
+          "reader_a": {
+            "O": 24,
+            "N": 1,
+            "I": 6
+          },
+          "reader_b": {
+            "O": 24,
+            "N": 2,
+            "I": 5
+          },
+          "joint_O": 21,
+          "exact": 25
+        },
+        "dorsal_pigment": {
+          "reader_a": {
+            "O": 20,
+            "N": 0,
+            "I": 11
+          },
+          "reader_b": {
+            "O": 18,
+            "N": 0,
+            "I": 13
+          },
+          "joint_O": 17,
+          "exact": 27
+        },
+        "anal_pigment": {
+          "reader_a": {
+            "O": 9,
+            "N": 0,
+            "I": 22
+          },
+          "reader_b": {
+            "O": 10,
+            "N": 0,
+            "I": 21
+          },
+          "joint_O": 8,
+          "exact": 28
+        }
+      }
+    },
+    "no_model_output_selection": true
+  },
+  "deduplication": {
+    "images": 96,
+    "unique_original_hashes": 96,
+    "unique_observer_proxies": 96,
+    "all_pairs": 4560,
+    "dhash_phash_threshold_each": 6,
+    "union_candidates": 0,
+    "cross_stage_not_checked": true
+  },
+  "model_eligible": 0,
+  "real_model_trained": false,
+  "identification_accuracy_measured": false,
+  "prepared_human_review_draft_private": true,
+  "human_review_completed": false,
+  "source_provenance": {
+    "matched_observation_token_and_photo_id": 32,
+    "community_taxon_match": 32,
+    "license_attribution_url_match": 32,
+    "recorded_disagreements_zero": 32,
+    "recorded_agreements_counts": {
+      "1": 19,
+      "2": 10,
+      "3": 3
+    },
+    "community_not_specialist": true,
+    "human_label_review_pending": 32
+  }
+}
