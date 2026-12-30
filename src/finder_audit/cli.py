@@ -202,7 +202,14 @@ def main(argv=None):
     from .taxonomic_context import add_arguments as add_taxonomic_context_args
     taxonomic_context=subs.add_parser("taxonomic-context",help="Read-only documentary context for exact accepted species")
     add_taxonomic_context_args(taxonomic_context)
+    from .taxonomic_compare import add_arguments as add_taxonomic_compare_args
+    taxonomic_compare=subs.add_parser("taxonomic-compare",help="Manual observation versus exact documentary value; not identification")
+    add_taxonomic_compare_args(taxonomic_compare)
     args=p.parse_args(argv)
+    if args.command=="taxonomic-compare":
+        from .taxonomic_compare import run_cli
+        run_cli(taxonomic_compare,args)
+        return
     if args.command=="taxonomic-context":
         from .taxonomic_context import run_cli
         run_cli(taxonomic_context,args)
