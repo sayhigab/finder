@@ -35,3 +35,35 @@ Perdas relativas de proxies por categoria: brevirostris 6,7%; lituratus 11,4%; u
 
 ## Conclusão e portas que continuam fechadas
 Existe testemunha de viabilidade de metadados para os mínimos pretendidos de etapa de campo usando corte de arestas e bancos independentes, ao contrário do desenho sem corte. Não é uma coorte final: nenhuma foto foi inspecionada e nenhum indivíduo real, local de mergulho, fotógrafo distinto, duplicata visual, data de sessão, coorte independente ou descrição anatômica foi certificado. A célula grosseira tem bordas artificiais e não prova que células vizinhas são locais independentes. Uma validação real deve agregar por observador, autor/licenciador se diferente, sessão, local/expedição, duplicatas visuais e qualquer outra ligação verificável, reaplicar cortes e confirmar direitos/fotografias/labels. É possível que a elegibilidade real caia abaixo dos mínimos. Também não se sabe se os outros congêneres têm suporte suficiente individualmente; pool não pode ocultar esse problema. Não utilizar esta testemunha como métrica, classe definitiva, promessa de desempenho ou autorização de treinamento. Nenhum pixel e nenhum dado bruto pessoal ou espacial foram persistidos.
+
+## Reprodução local versionada da testemunha (sem imagens)
+
+`finder-audit naso-field-witness` reimplementa a consulta/ordenação, colapso de proxies e busca histórica (seed 20261230, 100.000 iterações/restart, até três restarts por escopo 6→5→4, mesma ordem de chamadas RNG, temperatura/penalidades e parada após o segundo restart quando penalidade zero). O grafo residual e o objetivo são recalculados independentemente da busca. Não reproduz o MILP de três splits. Não declara ótimo global, classes, divisão final ou autorização de treino.
+
+Entrada local explícita JSON v1: `{"schema_version":1,"worms":[...],"pages":[...]}`, com registros WoRMS e páginas completas iNat (`results,total_results`) nas ordens e filtros acima. Dados brutos de metadados são privados, inclusive coordenadas e IDs. Não versionar o snapshot. Uso padrão **sem rede**:
+
+```bash
+finder-audit naso-field-witness --metadata /private/snapshot.json --output runs/naso-witness-01
+```
+
+Alternativamente, e apenas por escolha explícita, o comando consulta as duas APIs de metadados oficiais em memória, até 10 páginas iNat (intervalo 1,25 s), sem baixar fotos ou persistir resposta bruta:
+
+```bash
+finder-audit naso-field-witness --fetch-public-metadata --output runs/naso-witness-live-01
+```
+
+O relatório agregado compara totais conhecidos (incluindo 1.192 proxies, 493 vértices, 781 arestas, contagens por categoria e tamanho do componente gigante) e valida paginação, ordem, unicidade de IDs e snapshot taxonômico. Se houver drift agregado, por padrão não roda a heurística; `--allow-snapshot-drift` permite nova análise explicitamente, sem afirmar reprodução histórica. Paginação inválida ou taxonomia divergente permanece bloqueada mesmo com essa opção. A correspondência de agregados, dos dois restarts esperados e de todas as células testemunha reprodução desses invariantes, não identidade byte-a-byte do snapshot antigo: não existe hash original. O hash da entrada atual é para integridade, não prova histórica.
+
+A testemunha original contém controles no treino porque reproduz a busca anterior de seis categorias, não porque F1 aceita negativos no treino. O relatório adicional pós-exclusão de controles em treino recalcula componentes, suporte e cruzamentos; qualquer exportação candidata exclui esses controles (split proposto vazio), além dos cortes de bancos. Também apresenta suporte de proxies no teste por categoria com `observed_on` a partir de 2024-01-01, data de corte prospectiva conservadora para investigar pré-treino visual. É metadado de observação, não data garantida de captura nem ausência comprovada do pré-treino. Não altera a alocação histórica e pode motivar nova auditoria prospectiva antes de F1. Relatar sítios agregados compartilhados *lituratus/elegans*, sem coordenadas e sem prova de coocorrência.
+
+### Exportação candidata estritamente privada, opcional
+
+Somente quando a testemunha recalculada tem suporte de proxies e reprodução dos invariantes (ou nova análise explicitamente autorizada via drift), pode-se solicitar uma fila privada JSONL de candidatos e exclusões. Escolher caminhos absolutos fora de qualquer repositório, separados do diretório agregado e sob diretório POSIX owner-only já existente (modo 0700); ambos os argumentos são obrigatórios. O arquivo de manifesto deve ser novo. Chave HMAC-SHA256 aleatória de 32 bytes é gerada localmente em caminho separado se não existir; chave existente deve ser arquivo regular owner-only de 32 bytes. Arquivos 0600, sem permitir sobrescrita, não armazenar chave em repositório ou saída agregada.
+
+```bash
+finder-audit naso-field-witness --metadata /private/snapshot.json --output runs/naso-witness-private-01 --private-manifest /private/naso-candidates.jsonl --hmac-key /private/naso-key.bin
+```
+
+A fila privada usa tokens HMAC distintos por namespace para foto, observação, observador proxy, célula proxy, evento e captura; nenhuma coordenada, data individual ou ID bruto de observador/observação emitida. Por proxy retém metadados da primeira observação elegível (foto individual permissiva de menor ID nela), ID/URL literal/código de licença/atribuição da foto apenas no JSONL privado, link de página candidato para verificar direitos, papel provisório, banco, exclusão ou split proposto. Atribuição pode conter dados pessoais, não compartilhar o arquivo. Toda linha mantém revisão de coorte/fotógrafo/modalidade/rótulo/direitos/identidade/duplicatas pendente e `model_eligible=false`; **não é o manifesto F1**. Cortes, inclusive dentro de um split por bancos diferentes, ficam `group_bridge_conflict`; controles no treino ficam `control_assigned_train`. Não reclassificar silenciosamente nem mover ao teste. O relatório público sempre contém apenas agregados, parâmetros e hashes de integridade, sem caminhos, atribuição, coordenadas, IDs individuais ou dados brutos. Em caso de drift/inviabilidade sem novo testemunho suportado, nenhum manifesto ou chave é criado.
+
+A revisão por pixels de uma amostra preliminar já mostrou variabilidade de modalidade/visibilidade; a testemunha documental não garante as mesmas classes ou grupos depois de revisão de direitos e imagens. Aplicar os gates [F1](NASO_FIELD_ONLY_PROTOCOL.pt-BR.md) e controles negativos ausentes (outros peixes e não peixe) separadamente. Nenhuma inferência, treino, precisão ou capacidade de identificação é produzida por este comando.
