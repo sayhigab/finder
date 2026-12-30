@@ -1,0 +1,223 @@
+"""Synthetic metadata only; the fixtures do not assert taxonomic or image facts."""
+import csv
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from finder_audit.acanthurus_manifest import (
+    FIELDS, GROUP_FIELDS, TARGETS, TAXONOMY, TARGET_MIN, audit_acanthurus_manifest,
+)
+
+
+def token(value):
+    return hmac.new(b"synthetic-not-private-key", value.encode(), hashlib.sha256).hexdigest()
+
+
+def row(i, modality="controlled", split="test", kind="target", aphia=159578):
+    partition = f"{modality}-{split}"
+    # Two graph components in every cell; photographer group stays nested in
+    # one cohort instead of inadvertently connecting the two cohort sets.
+    cohort = i % 2
+    person = f"{cohort}-{(i // 2) % 3}"
+    unit = f"{partition}-{kind}-{aphia}-{i}"
+    nonfish = kind == "nonfish"
+    underwater = modality == "underwater"
+    return dict(asset_id=token("asset-" + unit), modality=modality, disposition="included",
+        exclusion_reason="", split=split, label_kind=kind, aphia_id="" if nonfish else str(aphia),
+        accepted_name="" if nonfish else TAXONOMY.get(aphia, "Synthetic fish"),
+        label_review="verified_double", label_evidence_url="https://example.invalid/taxon",
+        license="CC-BY-4.0", rights_review="verified", rights_evidence_url="https://example.invalid/rights",
+        photo_source_url="https://example.invalid/photo", attribution="synthetic private attribution",
+        capture_group=token("capture-" + unit), source_group=token(f"source-{partition}-{cohort}"),
+        photographer_group=token(f"photographer-{partition}-{person}"),
+        site_group=token(f"site-{partition}-{cohort}"), cohort_group=token(f"cohort-{partition}-{cohort}"),
+        duplicate_group=token("duplicate-" + unit), capture_date="2024-01-01" if underwater else "2016-01-01",
+        country_code="BR", exposure_status="not_previously_viewed", exposure_origin="none",
+        specimen_condition="not_applicable" if nonfish else ("live_underwater" if underwater else "fresh"),
+        life_stage="not_applicable" if nonfish else "unknown", sex="not_applicable" if nonfish else "unknown",
+        view_orientation="not_applicable" if nonfish else "lateral", full_frame_review="pending",
+        fish_only_review="pending" if underwater and not nonfish else "not_applicable",
+        background_only_review="pending" if underwater and not nonfish else "not_applicable")
+
+
+def wave():
+    result = []
+    for i in range(9):
+        r = row(i, "underwater", "wave", "nonfish", 0)
+        r.update(disposition="excluded", split="", exclusion_reason="prior_exposure",
+                 exposure_status="previously_viewed", exposure_origin="visibility_wave1")
+        result.append(r)
+    return result
+
+
+def full_rows():
+    rows = wave()
+    for (modality, split), minimum in TARGET_MIN.items():
+        for target in sorted(TARGETS):
+            rows.extend(row(i, modality, split, aphia=target) for i in range(minimum))
+        if split != "train":
+            rows.extend(row(i, modality, split, "unseen_congener", 301914 if i % 2 else 126750)
+                        for i in range(10))
+            for kind, aphia in (("other_fish", 99999), ("nonfish", 0)):
+                rows.extend(row(i, modality, split, kind, aphia) for i in range(10))
+    return rows
+
+
+class AcanthurusManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.plan = self.root / "plan.json"
+        self.manifest = self.root / "private.csv"
+        self.plan_data = {"schema_version": 1, "protocol": "acanthurus_br_v1",
+                          "taxonomy_snapshot": "2026-12-30", "planned_date": "2026-12-30",
+                          "target_aphia_ids": sorted(TARGETS)}
+        self.plan.write_text(json.dumps(self.plan_data))
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def audit(self, rows):
+        with self.manifest.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=FIELDS)
+            writer.writeheader()
+            writer.writerows(rows)
+        return audit_acanthurus_manifest(self.manifest, self.plan)
+
+    def test_fixed_target_set(self):
+        self.plan_data["target_aphia_ids"] = [159578, 159580, 301914]
+        self.plan.write_text(json.dumps(self.plan_data))
+        with self.assertRaisesRegex(ValueError, "fixed preregistration"):
+            self.audit([])
+
+    def test_empty_incomplete_wave_blocks(self):
+        self.assertEqual(self.audit([])["metadata_gate"], "blocked")
+        self.assertFalse(self.audit(wave()[:-1])["metadata_contract_ok"])
+        report = self.audit(wave())
+        self.assertTrue(report["metadata_contract_ok"])
+        self.assertFalse(report["prior_exposure"]["private_mapping_verified"])
+        self.assertEqual(report["metadata_gate"], "blocked")
+
+    def test_full_synthetic_support_and_stage_sequence(self):
+        rows = full_rows()
+        self.assertEqual(len(rows), 309)
+        report = self.audit(rows)
+        self.assertEqual(report["metadata_gate"], "ready_for_private_pixel_review")
+        self.assertEqual(report["included_valid_rows"], 300)
+        for f in ("pixel_review_completed", "training_authorized_by_audit",
+                  "scientific_accuracy_measured", "controlled_transfer_validated",
+                  "cross_stage_pixel_independence_verified", "congener_contrast_verified"):
+            self.assertFalse(report[f])
+        self.assertEqual(report["exclusion_counts"], {"prior_exposure": 9})
+        field = self.audit([r for r in rows if r["modality"] == "underwater"])
+        self.assertEqual(field["stage_gates"]["underwater"], "blocked")
+        controlled = self.audit([r for r in rows if r["modality"] == "controlled" or r["disposition"] == "excluded"])
+        self.assertEqual(controlled["stage_gates"]["controlled"], "ready_for_private_pixel_review")
+        self.assertEqual(controlled["stage_gates"]["underwater"], "blocked")
+
+    def test_country_and_date_scopes(self):
+        a = row(1, "underwater")
+        a.update(country_code="US", capture_date="2023-12-31")
+        b = row(2, "underwater", kind="unseen_congener", aphia=301914)
+        b["country_code"] = "US"
+        c = row(3)
+        c.update(country_code="AU", specimen_condition="preserved")
+        d = row(4, "underwater", kind="nonfish", aphia=0)
+        d["country_code"] = "US"
+        report = self.audit(wave() + [a,b,c,d])
+        self.assertEqual(report["validation_errors"]["brazilian_field_context_required"], 2)
+        self.assertEqual(report["validation_errors"]["field_capture_before_cutoff"], 1)
+        self.assertEqual(report["included_valid_rows"], 2)
+        self.assertEqual(next(x for x in report["unseen_congener_support_by_taxon"]
+                             if x["accepted_name"] == "Acanthurus tractus" and x["modality"] == "underwater")["non_brazilian_capture_groups"], 1)
+        self.assertEqual(next(x for x in report["support"] if x["label"] == "Acanthurus bahianus"
+                             and x["modality"] == "controlled" and x["split"] == "test")["image_counts_by_declared_stratum"]["specimen_condition"], {"preserved": 1})
+
+    def test_rights_names_hmacs_controls(self):
+        a = row(1)
+        a.update(license="CC-BY-NC-4.0", label_review="single",
+                 accepted_name="PRIVATE_BAD_NAME", cohort_group="", photographer_group="", site_group="")
+        b = row(2, split="train", kind="unseen_congener", aphia=301914)
+        c = row(3, kind="other_fish", aphia=99999)
+        c["accepted_name"] = "acanthurus unknown"
+        report = self.audit(wave() + [a,b,c])
+        for f in ("rights_not_explicitly_eligible", "label_not_doubly_verified", "accepted_name_mismatch",
+                  "invalid_cohort_group", "invalid_photographer_group", "invalid_site_group",
+                  "heldout_control_in_training", "invalid_other_fish_label"):
+            self.assertIn(f, report["validation_errors"])
+        self.assertNotIn("PRIVATE_BAD_NAME", json.dumps(report))
+
+    def test_transitive_exposure_linkage_and_training_exclusion(self):
+        known = wave()
+        bridge = row(42)
+        bridge.update(disposition="excluded", split="", exclusion_reason="other_reviewed")
+        bridge["source_group"] = known[0]["source_group"]
+        a = row(7, split="test")
+        a["cohort_group"] = bridge["cohort_group"]
+        b = row(8, split="train")
+        b["photographer_group"] = a["photographer_group"]
+        c = row(9, split="validation")
+        c.update(exposure_status="unknown", exposure_origin="unknown")
+        report = self.audit(known + [bridge,a,b,c])
+        self.assertEqual(report["included_valid_rows"], 0)
+        self.assertEqual(sum(x["rows"] for x in report["prior_exposure"]["linked_risk_included_rows"]), 2)
+        self.assertIn("prior_exposure_or_unknown_not_eligible", report["validation_errors"])
+        self.assertEqual(report["metadata_gate"], "blocked")
+
+    def test_cohort_transitive_bridge_cross_split(self):
+        a = row(1, split="test")
+        b = row(2, split="train")
+        bridge = row(3)
+        bridge.update(disposition="excluded", split="", exclusion_reason="other_reviewed")
+        bridge["cohort_group"] = a["cohort_group"]
+        bridge["site_group"] = b["site_group"]
+        result = self.audit(wave() + [a,b,bridge])
+        self.assertGreater(result["declared_group_graph"]["cross_partition_components"], 0)
+        self.assertFalse(result["metadata_contract_ok"])
+
+    def test_counts_capture_groups_and_connected_cohorts(self):
+        rows = [row(i) for i in range(20)]
+        for r in rows:
+            r["site_group"] = rows[0]["site_group"]  # combines two otherwise distinct cohorts
+        result = self.audit(wave() + rows)
+        cell = next(x for x in result["support"] if x["modality"] == "controlled" and x["split"] == "test" and x["label"] == TAXONOMY[159578])
+        self.assertEqual(cell["distinct_declared_groups"]["capture_group"], 20)
+        self.assertEqual(cell["distinct_declared_groups"]["cohort_group"], 2)
+        self.assertEqual(cell["declared_connected_components"], 1)
+        self.assertFalse(cell["passes_declared_support"])
+        rows[1]["duplicate_group"] = rows[0]["duplicate_group"]
+        self.assertEqual(self.audit(wave() + rows)["duplicate_groups_with_multiple_capture_ids"], 1)
+
+    def test_unknown_exposure_requires_linkage_and_duplicates_are_separate(self):
+        a = row(1)
+        a.update(disposition="excluded", split="", exclusion_reason="exposure_unknown",
+                 exposure_status="unknown", exposure_origin="unknown", cohort_group="")
+        b = row(2)
+        b["duplicate_group"] = ""
+        c = row(3)
+        c["capture_date"] = "9999-01-01"
+        result = self.audit(wave() + [a,b,c])
+        for code in ("invalid_cohort_group", "invalid_duplicate_group", "capture_date_in_future"):
+            self.assertIn(code, result["validation_errors"])
+        self.assertFalse(result["metadata_contract_ok"])
+
+    def test_aggregate_privacy_and_cli(self):
+        a = row(1)
+        self.audit(wave() + [a])
+        out = self.root / "run"
+        src = str(Path(__file__).resolve().parents[1] / "src")
+        proc = subprocess.run([sys.executable,"-m","finder_audit","acanthurus-manifest",
+                              "--manifest",str(self.manifest),"--plan",str(self.plan),"--output",str(out)],
+                              env=dict(os.environ, PYTHONPATH=src), cwd=self.root, check=True, capture_output=True)
+        report = (out / "acanthurus_manifest.json").read_text()
+        run = (out / "run.json").read_text()
+        self.assertIn("acanthurus_manifest.json", json.loads(run)["artifacts"])
+        for value in (a["asset_id"], a["attribution"], a["photo_source_url"], str(self.root),
+                      *[a[k] for k in GROUP_FIELDS]):
+            self.assertNotIn(value, report + run + proc.stdout.decode())

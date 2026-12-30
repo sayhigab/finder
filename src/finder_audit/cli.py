@@ -179,6 +179,10 @@ def main(argv=None):
     naso.add_argument("--manifest",required=True,type=Path)
     naso.add_argument("--plan",required=True,type=Path)
     naso.add_argument("--output",required=True,type=Path)
+    acanthurus=subs.add_parser("acanthurus-manifest",help="Audit prospective Acanthurus BR metadata; no images")
+    acanthurus.add_argument("--manifest",required=True,type=Path)
+    acanthurus.add_argument("--plan",required=True,type=Path)
+    acanthurus.add_argument("--output",required=True,type=Path)
     naso_reconcile=subs.add_parser("naso-reconcile",help="Compare private blind reader declarations; aggregate counts only")
     naso_reconcile.add_argument("--reader-a",required=True,type=Path)
     naso_reconcile.add_argument("--reader-b",required=True,type=Path)
@@ -224,6 +228,20 @@ def main(argv=None):
         print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
         return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
+    if args.command=="acanthurus-manifest":
+        from .acanthurus_manifest import audit_acanthurus_manifest
+        try:
+            config={"command":args.command,"plan_sha256":file_sha256(args.plan)}
+            with record_run(args.output,config,manifest=args.manifest) as record:
+                result=audit_acanthurus_manifest(args.manifest,args.plan)
+                if (file_sha256(args.manifest)!=record["manifest_sha256"]
+                        or file_sha256(args.plan)!=config["plan_sha256"]):
+                    raise ValueError("Acanthurus manifest or plan changed during audit")
+                (args.output/"acanthurus_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+        except OSError:
+            raise ValueError("Cannot read or write private Acanthurus audit files") from None
+        print(f"Acanthurus metadata gate: {result['metadata_gate']}; aggregate report written")
+        return
     if args.command=="naso-manifest":
         from .naso_manifest import audit_naso_manifest
         config={"command":args.command,"plan_sha256":file_sha256(args.plan)}
