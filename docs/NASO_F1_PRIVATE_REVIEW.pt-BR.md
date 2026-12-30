@@ -82,6 +82,8 @@ verifique permissões. Nunca envie, exporte para uma terceira pessoa, publique
 ou anexe o pacote/rascunho (mesmo privado) sem autorização separada do responsável.
 O script não entrega nada a terceiros.
 
+Após exportar dois rascunhos independentes, o [validador privado de rascunhos](NASO_F1_BLIND_DRAFTS.pt-BR.md) verifica o índice pinado, a cobertura e a coerência estrutural, e produz uma fila privada para revisão humana ainda pendente. Não promove rótulos nem elegibilidade.
+
 Os testes usam exclusivamente imagens sintéticas e não leem acervos, resultados
 de revisores, fontes ou rótulos reais.
 
