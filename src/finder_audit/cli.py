@@ -179,6 +179,10 @@ def main(argv=None):
     naso.add_argument("--manifest",required=True,type=Path)
     naso.add_argument("--plan",required=True,type=Path)
     naso.add_argument("--output",required=True,type=Path)
+    naso_reconcile=subs.add_parser("naso-reconcile",help="Compare private blind reader declarations; aggregate counts only")
+    naso_reconcile.add_argument("--reader-a",required=True,type=Path)
+    naso_reconcile.add_argument("--reader-b",required=True,type=Path)
+    naso_reconcile.add_argument("--output",required=True,type=Path)
     args=p.parse_args(argv)
     if args.command=="export-mlflow":
         from .mlflow_export import export_mlflow
@@ -196,6 +200,20 @@ def main(argv=None):
                 raise ValueError("Naso manifest or plan changed during audit")
             (args.output/"naso_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
         print(f"Naso metadata gate: {result['metadata_gate']}; aggregate report written")
+        return
+    if args.command=="naso-reconcile":
+        from .naso_reconcile import reconcile_naso_readers
+        config={"command":args.command,"reader_a_sha256":file_sha256(args.reader_a),
+                "reader_b_sha256":file_sha256(args.reader_b)}
+        with record_run(args.output,config,manifest=args.reader_a) as record:
+            record["manifest_scope"]="Private reader A JSONL bytes; reader B hash in config. No image bytes."
+            result=reconcile_naso_readers(args.reader_a,args.reader_b)
+            if (file_sha256(args.reader_a)!=config["reader_a_sha256"]
+                    or record["manifest_sha256"]!=config["reader_a_sha256"]
+                    or file_sha256(args.reader_b)!=config["reader_b_sha256"]):
+                raise ValueError("Reader files changed during reconciliation")
+            (args.output/"naso_reconciliation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+        print("Naso qualitative reconciliation: aggregate report written")
         return
     if args.command=="candidate-support":
         from .candidate_support import audit_candidate_support
