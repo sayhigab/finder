@@ -183,6 +183,11 @@ def main(argv=None):
     naso_reconcile.add_argument("--reader-a",required=True,type=Path)
     naso_reconcile.add_argument("--reader-b",required=True,type=Path)
     naso_reconcile.add_argument("--output",required=True,type=Path)
+    naso_field=subs.add_parser("naso-field-manifest",help="Audit prospective field-only Naso metadata; no images")
+    naso_field.add_argument("--manifest",required=True,type=Path)
+    naso_field.add_argument("--plan",required=True,type=Path)
+    naso_field.add_argument("--rationale",required=True,type=Path)
+    naso_field.add_argument("--output",required=True,type=Path)
     args=p.parse_args(argv)
     if args.command=="export-mlflow":
         from .mlflow_export import export_mlflow
@@ -200,6 +205,19 @@ def main(argv=None):
                 raise ValueError("Naso manifest or plan changed during audit")
             (args.output/"naso_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
         print(f"Naso metadata gate: {result['metadata_gate']}; aggregate report written")
+        return
+    if args.command=="naso-field-manifest":
+        from .naso_field_manifest import audit_naso_field_manifest
+        config={"command":args.command,"plan_sha256":file_sha256(args.plan),
+                "rationale_sha256":file_sha256(args.rationale)}
+        with record_run(args.output,config,manifest=args.manifest) as record:
+            result=audit_naso_field_manifest(args.manifest,args.plan,args.rationale)
+            if (file_sha256(args.manifest)!=record["manifest_sha256"]
+                    or file_sha256(args.plan)!=config["plan_sha256"]
+                    or file_sha256(args.rationale)!=config["rationale_sha256"]):
+                raise ValueError("Field-only manifest, plan or rationale changed during audit")
+            (args.output/"naso_field_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+        print(f"Naso field-only metadata gate: {result['metadata_gate']}; aggregate report written")
         return
     if args.command=="naso-reconcile":
         from .naso_reconcile import reconcile_naso_readers

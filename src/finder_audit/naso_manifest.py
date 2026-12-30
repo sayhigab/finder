@@ -98,7 +98,7 @@ def _https(value):
         return False
 
 
-def _validate(row, targets):
+def _validate(row, targets, *, split_options=None):
     """Return field-based reason codes only; never interpolate private values."""
     errors = []
     if not HEX64.fullmatch(row["asset_id"]):
@@ -115,7 +115,8 @@ def _validate(row, targets):
         return errors + ["invalid_disposition"]
     if row["exclusion_reason"]:
         errors.append("included_row_has_exclusion")
-    if row["split"] not in SPLITS.get(row["modality"], ()):
+    partitions = SPLITS if split_options is None else split_options
+    if row["split"] not in partitions.get(row["modality"], ()):
         errors.append("invalid_stage_split")
     if row["license"] not in ALLOWED_LICENSES or row["rights_review"] != "verified":
         errors.append("rights_not_explicitly_eligible")
