@@ -85,6 +85,63 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual((self.root/"registry2.json").stat().st_mode & 0o777,0o600)
         self.assertEqual((self.root/"registry2.json").stat().st_nlink,1)
 
+    def test_official_jpeg_plate_distinct_panels_duplicate_and_unknown_capture(self):
+        # Two actual synthetic extracts of a single JPEG container. The
+        # registry verifies the extracted bytes, not the documentary source.
+        plate = Image.new("RGB", (8, 3), (230, 0, 0))
+        plate.paste((0, 0, 230), (4, 0, 8, 3))
+        buf = io.BytesIO()
+        plate.save(buf, "JPEG", quality=95, subsampling=0)
+        plate_bytes = buf.getvalue()
+        plate_pin = self.put("plate.jpg", plate_bytes)
+        rows = []
+        with Image.open(io.BytesIO(plate_bytes)) as decoded:
+            for i, letter, box in ((1, "A", (0, 0, 4, 3)), (2, "B", (4, 0, 8, 3))):
+                row = self.row(i)
+                crop = io.BytesIO()
+                decoded.crop(box).save(crop, "PNG")
+                raw = crop.getvalue()
+                row.update(sha256=self.put(row["file"], raw), bytes=len(raw),
+                           source_page="https://journal.invalid/article",
+                           asset_url=None, document_url="https://journal.invalid/figure1.jpg",
+                           document_sha256=plate_pin, document_page=1,
+                           panel=f"JPEG Fig 1{letter} xyxy={box} half-open; crop RGB to PNG, no resize",
+                           source_event="same synthetic study/source series, focal unknown",
+                           capture_group=None)
+                row["taxon"]["basis"] = "article_label"
+                rows.append(row)
+        a, b = rows
+        self.assertNotEqual(a["sha256"], b["sha256"])
+        self.assertNotEqual(r.locator(a), r.locator(b))
+        alias = copy.deepcopy(a)
+        alias["record_id"] = "r3"
+        self.assertEqual(r.locator(a), r.locator(alias))
+        status, out = self.run_cli(self.flags([a, b, alias]))
+        self.assertEqual(status, 0, out)
+        self.assertEqual(out["states"], {"candidate": 2, "duplicate": 1})
+        self.assertEqual(out["unique_development_assets"], 2)
+        self.assertEqual(out["shared_source_event_labels"], 1)
+        self.assertEqual(out["known_focal_capture_groups"], 0)
+        self.assertEqual(out["assets_without_capture_group"], 2)
+        self.assertFalse(out["independence_certified"])
+        self.assertFalse(out["model_eligible"])
+        self.assertEqual(r.h._digest((self.root / "plate.jpg").read_bytes()), plate_pin)
+
+        # A second byte sequence falsely declared as the same panel/locator
+        # must not increase the active assets. The distinct panel stays active.
+        conflict = self.row(4)
+        conflict.update({k: a[k] for k in ("source_page", "asset_url", "document_url",
+                         "document_sha256", "document_page", "panel", "source_event",
+                         "capture_group", "taxon")})
+        self.assertEqual(r.locator(conflict), r.locator(a))
+        self.assertNotEqual(conflict["sha256"], a["sha256"])
+        status, out = self.run_cli(self.flags([conflict], "next.json", "registry.json"))
+        self.assertEqual(status, 0, out)
+        self.assertEqual(out["states"], {"candidate": 1, "quarantined": 3})
+        self.assertEqual(out["quarantine_reasons"]["source_asset_bytes_conflict"], 3)
+        self.assertEqual(out["known_focal_capture_groups"], 0)
+        self.assertFalse(out["independence_certified"])
+
     def test_bytes_duplicate_and_conflicting_license(self):
         a=self.row()
         b=copy.deepcopy(a);b.update(record_id="alias",asset_url="https://other.invalid/photo")
