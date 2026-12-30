@@ -6,6 +6,8 @@
 
 A [pré-triagem de candidatos ao piloto por foto](PHOTO_PILOT_PREFLIGHT.pt-BR.md) e a [comparação de metadados visuais](VISUAL_DATA_FEASIBILITY.pt-BR.md) são separadas do catálogo; apresenta filtros conservadores, limites e possíveis grupos, sem seleção automática ou treinamento.
 
+**Piloto Naso aprovado (29/12):** [estado do identificador, como testar e fluxos científicos](NASO_F1_WORKFLOW.pt-BR.md). Encoder real executado, cabeça especializada ainda sem treino ou acurácia.
+
 ## Nova finalidade: base de conhecimento diagnóstica
 
 A partir de 26/12/2026, a prioridade é gerar perfis por espécie, suficientes para contextualizar agentes/modelos e orientar reconhecimento de caracteres, **não apenas auditar chaves**. A estrutura de dados está definida em [KNOWLEDGE_SCHEMA.pt-BR.md](KNOWLEDGE_SCHEMA.pt-BR.md), com [inferência hierárquica e abstenção](TAXONOMIC_HIERARCHY.pt-BR.md). Os documentos históricos abaixo ficam como apoio. A confirmação da leitura integral da chave é diferente da conclusão da base de conhecimento, que requer perfis, revisão independente e confronto.
