@@ -114,6 +114,8 @@ class ApiPhotoIntake(unittest.TestCase):
             ("i", "id", 202, "missing_or_conflicting_photo_link"),
             ("i", "url", "https://inaturalist-open-data.s3.amazonaws.com/photos/202/square.jpeg", "not_exact_original_photo_match"),
             ("i", "url", "https://inaturalist-open-data.s3.amazonaws.com/photos/201/square.jpg", "not_exact_original_photo_match"),
+            ("i", "url", "https://static.inaturalist.org/photos/201/square.jpeg", "not_exact_original_photo_match"),
+            ("g", "identifier", "https://static.inaturalist.org/photos/201/original.jpeg", "unrecognized_gbif_media"),
             ("g", "identifier", "https://inaturalist-open-data.s3.amazonaws.com/photos/201/large.jpeg", "not_exact_original_photo_match"),
             ("g", "identifier", "https://inaturalist-open-data.s3.amazonaws.com/photos/201/original.jpeg?x=1", "unrecognized_gbif_media"),
             ("g", "identifier", "https://evil.example/photos/201/original.jpeg", "unrecognized_gbif_media"),

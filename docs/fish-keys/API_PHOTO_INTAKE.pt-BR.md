@@ -90,7 +90,10 @@ além dos pins de entrada. Identificadores e atribuições ficam **fora de Git**
    `inaturalist-open-data.s3.amazonaws.com/photos/ID/original.jpg|jpeg`,
    `StillImage`, mesmo ID e extensão na variante iNat `photos[].url` e
    `photos[].id`. Sem trocar host, remover query, inferir caminho original
-   ou aceitar uma foto que só aparece em uma fonte. `original` é o nome
+   ou aceitar uma foto que só aparece em uma fonte. Segundo a especificação
+   oficial Swagger iNat, o domínio `static.inaturalist.org` indica mídia
+   sem licença aberta e pode mudar caso a licença mude; por isso é
+   recusado mesmo quando o ID coincide. `original` é o nome
    da versão publicada iNat (até 2048 px na documentação), não promessa de
    negativos/RAW nem de bytes originais da câmera.
 5. Licença **individual do arquivo** GBIF CC BY 4.0 ou CC0 1.0, concordante
