@@ -1,0 +1,45 @@
+{
+  "below_region_pixel_floor": 0,
+  "boxes_sha256": "d47a5a2bb3873a33f7730c5deb4b2a2cfbea082a5f12f0b8e54f9c3e3585b16b",
+  "common_control_assets": 0,
+  "common_target_assets": 6,
+  "comparisons": {
+    "dinov2_body_region_hybrid": {
+      "nominal_neighbor_hits": 2,
+      "supported_queries": 5
+    },
+    "dinov2_focal": {
+      "nominal_neighbor_hits": 3,
+      "supported_queries": 5
+    },
+    "dinov2_region_equal": {
+      "nominal_neighbor_hits": 5,
+      "supported_queries": 5
+    }
+  },
+  "confidence": null,
+  "encoder": {
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "name": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "independence_certified": false,
+  "missing_region_reviews": 0,
+  "model_eligible": false,
+  "queries_without_contrast": 0,
+  "queries_without_nominal_match": 1,
+  "reason": "previously_viewed_not_independent",
+  "regions_sha256": "838dcbd34f3e383d3a3c0fab5facab80c98977d2d877bdb161ee50fd0a95d085",
+  "registry_sha256": "eb588df38253af7be11a929869c0de70135c78aba28e26f44f3fbdb6e22d54e0",
+  "reviewed_focal_assets": 13,
+  "schema": "finder-source-photo-region-comparison-v1",
+  "scientific_validation": false,
+  "status": "development_nominal_comparison",
+  "supported_queries": 5,
+  "supported_target_taxa": 2,
+  "training_performed": false,
+  "unsupported_queries": 1,
+  "unusable_region_reviews": 7,
+  "usage": "development_only_not_independent"
+}
