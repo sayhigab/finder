@@ -20,9 +20,10 @@ SPEC = {
     "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                 "weights_sha256": h.BACKBONE_SHA256, "preprocess": h.PREPROCESS,
                 "dimension": h.FEATURES, "representation": "final_cls"},
-    "representative": "min_asset_hmac_per_transitive_component_and_label",
-    "gallery_per_label": 20, "calibration_min_components_per_label": 10,
-    "test_min_components_per_label": 20,
+    "representative": "min_asset_hmac_per_event_proxy_and_label",
+    "gallery_per_label": 20, "calibration_min_events_per_label": 10,
+    "test_min_events_per_label": 20, "test_min_components_per_label": 5,
+    "test_min_observers_per_label": 5, "test_min_sites_per_label": 2,
     "test_country": "BR", "test_not_before": "2024-01-01",
     "score": "max_cosine_per_label", "top1": "largest_class_max",
     "margin": "top_class_max_minus_other_class_max",
@@ -85,6 +86,7 @@ def read_manifest(raw, stage):
             or not isinstance(obj["rows"], list) or not 1 <= len(obj["rows"]) <= MAX_ROWS):
         fail("Incomplete independent manifest declarations")
     seen = {k: set() for k in DIGESTS}
+    focal_events = {}
     for row in obj["rows"]:
         keys(row, ("label", "source", "date", "country", *DIGESTS, *GROUPS))
         if (row["label"] not in LABELS or not text(row["source"])
@@ -97,6 +99,10 @@ def read_manifest(raw, stage):
         if stage == "test" and (row["country"] != SPEC["test_country"]
                                or d < date.fromisoformat(SPEC["test_not_before"])):
             fail("External test outside recent Brazil scope")
+        focal = row["asset_group"]
+        if focal in focal_events and focal_events[focal] != row["event"]:
+            fail("Focal asset group crosses declared event proxies")
+        focal_events[focal] = row["event"]
         for k in DIGESTS:
             if row[k] in seen[k]:
                 fail("Duplicate asset, image or embedding")
@@ -143,32 +149,59 @@ def components(obj):
 
 def representatives(obj, stage):
     comps = components(obj)
+    by_event = defaultdict(list)
+    for row in obj["rows"]:
+        by_event[row["event"]].append(row)
+
     reps = {label: [] for label in LABELS}
-    for group in comps:
+    for event_rows in by_event.values():
         for label in LABELS:
-            matching = [r for r in group if r["label"] == label]
+            matching = [r for r in event_rows if r["label"] == label]
             if matching:
                 reps[label].append(min(matching, key=lambda r: r["asset"]))
     minimum = SPEC["gallery_per_label"] if stage == "development" else SPEC[
-        "calibration_min_components_per_label" if stage == "validation" else "test_min_components_per_label"]
+        "calibration_min_events_per_label" if stage == "validation" else "test_min_events_per_label"]
     if any(len(rows) < minimum for rows in reps.values()):
-        fail("Insufficient distinct components by label")
+        fail("Insufficient distinct event proxies by label")
     selected = []
     for label in LABELS:
         ordered = sorted(reps[label], key=lambda r: r["asset"])
         selected.extend(ordered[:minimum] if stage == "development" else ordered)
     selected_tokens = {r["asset"] for r in selected}
-    selected_components = [g for g in comps if selected_tokens.intersection(r["asset"] for r in g)]
+    selected_groups = [[r for r in group if r["asset"] in selected_tokens] for group in comps]
+    selected_groups = [g for g in selected_groups if g]
+    mixed = lambda groups: sum(len({r["label"] for r in group}) > 1 for group in groups)
+    events_by_label = {k: len(x) for k, x in reps.items()}
+    components_by_label = {
+        k: sum(any(r["label"] == k for r in g) for g in comps) for k in LABELS}
+    selected_components_by_label = {
+        k: sum(any(r["label"] == k for r in g) for g in selected_groups) for k in LABELS}
+    selected_observers_by_label = {
+        k: len({r["observer"] for r in selected if r["label"] == k}) for k in LABELS}
+    selected_sites_by_label = {
+        k: len({r["site"] for r in selected if r["label"] == k}) for k in LABELS}
+    if stage == "test" and any(
+        selected_components_by_label[k] < SPEC["test_min_components_per_label"]
+        or selected_observers_by_label[k] < SPEC["test_min_observers_per_label"]
+        or selected_sites_by_label[k] < SPEC["test_min_sites_per_label"] for k in LABELS):
+        fail("Insufficient external test component, observer or site diversity")
+    selected_events = defaultdict(list)
+    for row in selected:
+        selected_events[row["event"]].append(row)
     return selected, {
-        "assets": len(obj["rows"]), "components": len(comps),
-        "mixed_label_components": sum(len({r["label"] for r in group}) > 1 for group in comps),
-        "selected_components": len(selected_components),
-        "selected_mixed_label_components": sum(
-          len({r["label"] for r in group if r["asset"] in selected_tokens}) > 1
-          for group in selected_components),
+        "assets": len(obj["rows"]), "events": len(by_event), "components": len(comps),
+        "mixed_label_events": mixed(by_event.values()), "mixed_label_components": mixed(comps),
+        "selected_events": len(selected_events),
+        "selected_mixed_label_events": mixed(selected_events.values()),
+        "selected_components": len(selected_groups),
+        "selected_mixed_label_components": mixed(selected_groups),
         "distinct_groups": {k: len({r[k] for r in obj["rows"]}) for k in GROUPS},
         "distinct_sources": len({r["source"] for r in obj["rows"]}),
-        "components_by_label": {k: len(x) for k, x in reps.items()},
+        "events_by_label": events_by_label,
+        "components_by_label": components_by_label,
+        "selected_components_by_label": selected_components_by_label,
+        "selected_observers_by_label": selected_observers_by_label,
+        "selected_sites_by_label": selected_sites_by_label,
         "representatives_by_label": dict(Counter(r["label"] for r in selected)),
     }
 
@@ -221,7 +254,7 @@ def metrics(scored, threshold):
             hits[actual] += int(actual == winner)
     recall = {k: hits[k] / n[k] for k in LABELS}
     total = sum(n.values())
-    return {"n_component_label_representatives": total, "n_by_label": dict(n),
+    return {"n_event_label_representatives": total, "n_by_label": dict(n),
             "correct_by_label": {k: hits[k] for k in LABELS},
             "accepted_by_label": {k: accepted[k] for k in LABELS},
             "abstained_by_label": {k: n[k] - accepted[k] for k in LABELS},
@@ -376,8 +409,8 @@ def main(argv=None):
                       "scientific_validation": False, "independence_certified": False,
                       "review_status": "externally_declared_not_authenticated",
                       "caveats": ["not species identification or open-set rejection",
-                                  "one representative per component and label; mixed components are not independent",
-                                  "declared groups, labels, encoder and review provenance not independently authenticated"]},
+                                  "one representative per event proxy and label; events in a transitive component are dependent",
+                                  "event proxies are not verified captures; declared groups, labels, encoder and review provenance not independently authenticated"]},
                      indent=2, sort_keys=True, allow_nan=False))
     return 0
 

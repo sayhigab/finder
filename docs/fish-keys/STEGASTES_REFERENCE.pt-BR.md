@@ -14,9 +14,9 @@ final do DINOv2 small na revisão, SHA-256 de pesos e pré-processamento já fix
 no projeto. O programa não autentica a extração realizada externamente.
 
 - A galeria é **development** e só contém exatamente 20 referências por rótulo;
-  não é um conjunto de treino. Escolhe-se o menor HMAC do asset por componente
-  transitivo/rótulo e, antes dos scores, os 20 menores HMACs de cada categoria.
-- **Validation** usa todos os representantes, mínimo de 10 componentes por
+  não é um conjunto de treino. Escolhe-se o menor HMAC do asset por evento
+  proxy/rótulo e, antes dos scores, os 20 menores HMACs de cada categoria.
+- **Validation** usa todos os representantes, mínimo de 10 eventos proxy por
   categoria. As maiores similaridades cosseno (vetores normalizados L2) dentro
   de cada uma das duas categorias definem a decisão. Margem = maior cosseno
   menos o maior da outra categoria. Empate abstém; a margem deve ser positiva
@@ -25,18 +25,25 @@ no projeto. O programa não autentica a extração realizada externamente.
   desempate pelo maior limiar. Se nenhum acerto, o limiar nulo abstém sempre.
   Esta regra não promete uma taxa mínima de erro ou de cobertura.
 - **Test** só aceita coleta externa declarada, no Brasil, com captura de
-  2024-01-01 em diante (não futura), no mínimo 20 componentes por categoria.
+  2024-01-01 em diante (não futura), no mínimo 20 eventos proxy por categoria.
+  Os representantes selecionados devem abranger, por categoria, pelo menos
+  cinco componentes transitivos, cinco observadores e dois sítios.
   O teste usa o limiar e as referências congeladas; não refaz calibração.
   Métricas top1 sem limiar calibrado também são reportadas (empates abstêm).
 - Os HMACs de observador, sítio, crédito, evento e grupo de asset formam
   componentes por união transitiva. Nenhum grupo ou hash pode aparecer em
   mais de uma partição, mesmo em colunas distintas (conservador).
-  Eventos compartilhados dentro da partição são permitidos. Componentes
-  contendo ambos os rótulos são **um só cluster**, podendo contribuir um
-  representante por rótulo. Métricas macro/micro são sobre representantes
-  componente-rótulo; não são contagens de indivíduos independentes.
-  O relatório explicita os números de componentes únicos, mistos, selecionados,
-  por rótulo e grupos distintos por coluna. Não produz IC nem probabilidade.
+  Eventos compartilhados dentro da partição são permitidos. Um grupo de
+  identidade focal (asset_group) nunca pode abarcar mais de um evento proxy;
+  se ocorrer, a entrada é rejeitada. Eventos proxy não são capturas cuja
+  independência foi certificada. Cada evento misto continua sendo um só
+  evento, podendo contribuir um representante por rótulo. Componentes
+  transitivos, inclusive mistos, continuam sendo **um só cluster**, ainda
+  que contribuam vários eventos e rótulos. Métricas macro/micro são sobre
+  representantes evento-rótulo, não sobre indivíduos independentes.
+  O relatório explicita os números de eventos e componentes únicos,
+  mistos, selecionados, por rótulo, observadores e sítios selecionados por
+  rótulo e grupos distintos por coluna. Não produz IC nem probabilidade.
 - SHA-256 do arquivo inteiro e do vetor canonical JSON detectam mudanças
   exatas; não detectam near-duplicates, disfarces, ou pré-treino contaminado.
 
@@ -132,5 +139,7 @@ outros arquivos; supervisão independente e custódia prévia são indispensáve
 
 Testes sintéticos de CLI, componentes mistos e transitivos, manipulação de
 pin, vetores inválidos, caminho/symlink, limiares, empate, escopo geográfico
-e cronológico, número mínimo e bloqueio de leitura sem aprovação. Nenhuma
+e cronológico, número mínimo, muitos eventos em poucos componentes, piso
+de diversidade externa, identidade focal cruzando eventos e bloqueio de leitura
+sem aprovação. Nenhuma
 avaliação biológica, validação científica ou acurácia real foi executada.

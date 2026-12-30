@@ -98,7 +98,7 @@ class ReferenceTest(unittest.TestCase):
         command = [sys.executable, "-m", "finder_audit.stegastes_reference", *test, *flags]
         proc = subprocess.run(command, capture_output=True, text=True, check=True)
         out = json.loads(proc.stdout)
-        self.assertEqual(out["metrics"]["n_component_label_representatives"], 40)
+        self.assertEqual(out["metrics"]["n_event_label_representatives"], 40)
         self.assertEqual(out["support"]["components"], 40)
         self.assertFalse(out["model_eligible"])
         self.assertFalse(out["scientific_validation"])
@@ -162,7 +162,63 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual(code,0,out)
         self.assertEqual(out["support"]["selected_components"],39)
         self.assertEqual(out["support"]["selected_mixed_label_components"],1)
-        self.assertEqual(out["metrics"]["n_component_label_representatives"],40)
+        self.assertEqual(out["metrics"]["n_event_label_representatives"],40)
+
+    def test_events_not_components_gallery_and_calibration(self):
+        def modify(obj, _):
+            for row in obj["rows"]:
+                row["observer"] = self.token(obj["stage"] + "-one-observer")
+        dev, _ = self.fixture("development", 20, modify=modify)
+        code, out = self.call(dev)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["support"]["selected_components"], 1)
+        self.assertEqual(out["support"]["selected_events"], 40)
+        sha = out["gallery_receipt_sha256"]
+        val, _ = self.fixture("validation", 10, {"gallery_sha256": sha}, modify)
+        flags = ["--gallery", "development-receipt.json", "--gallery-sha256", sha,
+                 "--gallery-manifest", "development-m.json", "--gallery-features", "development-f.json"]
+        code, out = self.call(val + flags)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["support"]["selected_components"], 1)
+        self.assertEqual(out["support"]["selected_events"], 20)
+
+    def test_test_diversity_floor(self):
+        prior, flags = self.calibration()
+        def clustered(obj, _):
+            # Every class has twenty event proxies, but only FIVE components.
+            # Each component has a different site, observer and credit token.
+            for i, row in enumerate(obj["rows"]):
+                bucket = i % 5
+                for field in ("site", "observer", "credit"):
+                    row[field] = self.token(f"test-{field}-{bucket}")
+        test, _ = self.fixture("test", 20, prior, clustered)
+        code, out = self.call(test + flags)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["support"]["selected_components"], 5)
+        self.assertEqual(out["support"]["selected_mixed_label_components"], 5)
+        self.assertEqual(out["support"]["selected_components_by_label"], dict.fromkeys(r.LABELS, 5))
+        self.assertEqual(out["support"]["selected_events"], 40)
+        for field in ("site", "credit", "observer"):
+            def fail_floor(obj, features):
+                clustered(obj, features)
+                # Merge two transitive clusters, leaving 4 clusters even when
+                # observer and site diversity individually pass.
+                obj["rows"][0][field] = obj["rows"][1][field]
+            test, _ = self.fixture("test", 20, prior, fail_floor)
+            self.assertEqual(self.call(test + flags)[0], 2)
+
+    def test_focal_asset_group_cannot_cross_events(self):
+        def bad(obj, _):
+            obj["rows"][1]["asset_group"] = obj["rows"][0]["asset_group"]
+        dev, _ = self.fixture("development", 21, modify=bad)
+        self.assertEqual(self.call(dev)[0], 2)
+        def same_event(obj, _):
+            bad(obj, _)
+            obj["rows"][1]["event"] = obj["rows"][0]["event"]
+        dev, _ = self.fixture("development", 21, modify=same_event)
+        code, out = self.call(dev)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["support"]["events_by_label"][r.LABELS[0]], 20)
 
     def test_invalid_feature_zero_and_shape(self):
         for vector in ([0.0]*384,[0.0]*383,[False]*384):
