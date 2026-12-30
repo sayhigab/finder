@@ -11,7 +11,7 @@ from . import naso_field_head as h
 from . import naso_field_views as v
 
 LABELS = ("stegastes", "other_pomacentridae")
-GROUPS = ("observer", "site", "credit", "event", "asset_group")
+GROUPS = ("observer", "site", "credit", "event", "asset_group", "cohort")
 DIGESTS = ("asset", "image_sha256", "embedding_sha256")
 STAGES = ("development", "validation", "test")
 SPEC = {
@@ -25,6 +25,7 @@ SPEC = {
     "test_min_events_per_label": 20, "test_min_components_per_label": 5,
     "test_min_observers_per_label": 5, "test_min_sites_per_label": 2,
     "test_country": "BR", "test_not_before": "2024-01-01",
+    "development_not_after": "2023-12-31",
     "score": "max_cosine_per_label", "top1": "largest_class_max",
     "margin": "top_class_max_minus_other_class_max",
     "decision": "abstain_on_tie_or_margin_below_threshold",
@@ -99,10 +100,13 @@ def read_manifest(raw, stage):
         if stage == "test" and (row["country"] != SPEC["test_country"]
                                or d < date.fromisoformat(SPEC["test_not_before"])):
             fail("External test outside recent Brazil scope")
+        if stage != "test" and d > date.fromisoformat(SPEC["development_not_after"]):
+            fail("Development and calibration must be historical")
         focal = row["asset_group"]
-        if focal in focal_events and focal_events[focal] != row["event"]:
-            fail("Focal asset group crosses declared event proxies")
-        focal_events[focal] = row["event"]
+        identity = row["event"], row["label"]
+        if focal in focal_events and focal_events[focal] != identity:
+            fail("Focal asset group crosses events or has inconsistent labels")
+        focal_events[focal] = identity
         for k in DIGESTS:
             if row[k] in seen[k]:
                 fail("Duplicate asset, image or embedding")

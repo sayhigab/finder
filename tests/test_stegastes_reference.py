@@ -39,7 +39,8 @@ class ReferenceTest(unittest.TestCase):
                 vector[k] = 1.0
                 vector[2] = j / 1000 + (r.STAGES.index(stage) + 1) / 10
                 row = {f: self.token(unique + f) for f in (*r.DIGESTS, *r.GROUPS)}
-                row.update(label=label, source="fixture-source", date="2024-02-01", country="BR")
+                row.update(label=label, source="fixture-source",
+                           date="2024-02-01" if stage == "test" else "2023-12-31", country="BR")
                 row["embedding_sha256"] = self.token(r.h._canonical(vector))
                 rows.append(row)
                 features.append({"asset": row["asset"], "image_sha256": row["image_sha256"], "vector": vector})
@@ -219,6 +220,25 @@ class ReferenceTest(unittest.TestCase):
         code, out = self.call(dev)
         self.assertEqual(code, 0, out)
         self.assertEqual(out["support"]["events_by_label"][r.LABELS[0]], 20)
+
+    def test_reserve_recent_records_and_cross_cohort(self):
+        flags, _ = self.fixture("development", modify=lambda obj,_: obj["rows"][0].update(date="2024-01-01"))
+        self.assertEqual(self.call(flags)[0], 2)
+        prior, flags, development = self.gallery()
+        val, _ = self.fixture("validation", 10, prior,
+                              modify=lambda obj,_: obj["rows"][0].update(date="2024-01-01"))
+        self.assertEqual(self.call(val + flags)[0], 2)
+        val, _ = self.fixture("validation", 10, prior,
+                              modify=lambda obj,_: obj["rows"][0].update(cohort=development["rows"][0]["cohort"]))
+        self.assertEqual(self.call(val + flags)[0], 2)
+
+    def test_focal_conflicting_label_same_event(self):
+        def modify(obj, _):
+            first, second = obj["rows"][0], obj["rows"][20]
+            second["asset_group"] = first["asset_group"]
+            second["event"] = first["event"]
+        dev, _ = self.fixture("development", 20, modify=modify)
+        self.assertEqual(self.call(dev)[0], 2)
 
     def test_invalid_feature_zero_and_shape(self):
         for vector in ([0.0]*384,[0.0]*383,[False]*384):

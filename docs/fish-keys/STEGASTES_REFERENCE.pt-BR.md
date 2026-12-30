@@ -14,7 +14,9 @@ final do DINOv2 small na revisão, SHA-256 de pesos e pré-processamento já fix
 no projeto. O programa não autentica a extração realizada externamente.
 
 - A galeria é **development** e só contém exatamente 20 referências por rótulo;
-  não é um conjunto de treino. Escolhe-se o menor HMAC do asset por evento
+  não é um conjunto de treino. Development e validation usam exclusivamente
+  registros históricos globais até 2023-12-31; todo Brasil recente fica
+  reservado para teste externo. Escolhe-se o menor HMAC do asset por evento
   proxy/rótulo e, antes dos scores, os 20 menores HMACs de cada categoria.
 - **Validation** usa todos os representantes, mínimo de 10 eventos proxy por
   categoria. As maiores similaridades cosseno (vetores normalizados L2) dentro
@@ -30,14 +32,14 @@ no projeto. O programa não autentica a extração realizada externamente.
   cinco componentes transitivos, cinco observadores e dois sítios.
   O teste usa o limiar e as referências congeladas; não refaz calibração.
   Métricas top1 sem limiar calibrado também são reportadas (empates abstêm).
-- Os HMACs de observador, sítio, crédito, evento e grupo de asset formam
+- Os HMACs de observador, sítio, crédito, evento, grupo de asset e coorte formam
   componentes por união transitiva. Nenhum grupo ou hash pode aparecer em
   mais de uma partição, mesmo em colunas distintas (conservador).
   Eventos compartilhados dentro da partição são permitidos. Um grupo de
-  identidade focal (asset_group) nunca pode abarcar mais de um evento proxy;
-  se ocorrer, a entrada é rejeitada. Eventos proxy não são capturas cuja
+  identidade focal (asset_group) nunca pode abarcar mais de um evento proxy
+  ou receber rótulos contraditórios; se ocorrer, a entrada é rejeitada. Eventos proxy não são capturas cuja
   independência foi certificada. Cada evento misto continua sendo um só
-  evento, podendo contribuir um representante por rótulo. Componentes
+  evento, podendo contribuir um representante por rótulo de focais distintos. Componentes
   transitivos, inclusive mistos, continuam sendo **um só cluster**, ainda
   que contribuam vários eventos e rótulos. Métricas macro/micro são sobre
   representantes evento-rótulo, não sobre indivíduos independentes.
@@ -70,10 +72,12 @@ consistente entre partições), `rows`, `independently_reviewed`,
 Cada linha: `label` (`stegastes` ou `other_pomacentridae`),
 `source` (texto privado de proveniência), `date` (ISO data de captura),
 `country` (ISO alpha-2 em maiúsculas), `asset` (HMAC individual),
-`observer`, `site`, `credit`, `event`, `asset_group` (HMACs de grupos),
+`observer`, `site`, `credit`, `event`, `asset_group`, `cohort` (HMACs de grupos),
 `image_sha256`, `embedding_sha256`. Todos os tokens/digests têm 64 hex
 minúsculos. Não inventar grupos para metadados ausentes; impedir uso do
-registro até revisão. Grupos devem capturar vínculos inclusive entre fontes.
+registro até revisão. Coortes devem representar grupo conhecido ou proxy
+  defendido na revisão, não inventado individualmente para burlar disjunção.
+  Grupos devem capturar vínculos inclusive entre fontes.
 Licenças e a taxonomia binária são verificadas externamente antes do score.
 
 `features-v1`: `schema`, `manifest_sha256`, `encoder` (SPEC.encoder),
@@ -140,6 +144,8 @@ outros arquivos; supervisão independente e custódia prévia são indispensáve
 Testes sintéticos de CLI, componentes mistos e transitivos, manipulação de
 pin, vetores inválidos, caminho/symlink, limiares, empate, escopo geográfico
 e cronológico, número mínimo, muitos eventos em poucos componentes, piso
-de diversidade externa, identidade focal cruzando eventos e bloqueio de leitura
+de diversidade externa, coortes compartilhadas entre partições, exclusão de
+registros recentes de development/validation, identidade focal cruzando eventos
+ou rótulos e bloqueio de leitura
 sem aprovação. Nenhuma
 avaliação biológica, validação científica ou acurácia real foi executada.
