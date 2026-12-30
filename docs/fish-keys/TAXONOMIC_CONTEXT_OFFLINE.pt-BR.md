@@ -52,3 +52,26 @@ Um campo de elegibilidade ausente não recebe `true`. Não transformar faixas
 amostrais em limites de espécie, mesclar intervalos, converter unidades,
 atribuir confiança ou transformar resultado vazio em ausência do caráter.
 A consulta não usa fotos, rede, revisão privada ou novos rótulos.
+
+## Reexecução integrada (30/12/2026)
+
+Ledger WoRMS 2026-12-27, SHA-256 `d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4`.
+O hash agregado dos nomes ordenados e bytes do corpus consultado foi
+`b5195fc9c2746bc91e90b402e9f595780647c12b36b89b94ee42f5d5a652c3fe`.
+Foram varridos 930 JSONL/45.557 registros em cinco consultas independentes
+ao mesmo snapshot, sem pixels ou saídas de modelo. Contagens de correspondência
+documental nominal (não observações de indivíduos):
+
+| AphiaID | Registros retornáveis | Explicitamente inelegíveis |
+|---|---:|---:|
+| 219671 (*N. brevirostris*) | 20 | 0 |
+| 219665 (*N. lituratus*) | 7 | 1 |
+| 219668 (*N. unicornis*) | 12 | 0 |
+| 219672 (*N. vlamingii*) | 10 | 1 |
+| 278005 (*N. elegans*) | 11 | 0 |
+
+Os dois registros bloqueados são a contagem lateral não sustentada de
+*lituratus* e a divergência textual da cor labial de *vlamingii*.
+Os 60 retornáveis continuam literatura de escopo explicitado, não suporte
+de espécie, referência rotulada ou 60 fotos. Uma consulta vazia por caráter
+não é evidência de ausência anatômica.
