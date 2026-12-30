@@ -87,11 +87,15 @@ class PrivateTree:
 
     @staticmethod
     def _no_git(fd):
-        try:
-            os.stat(".git", dir_fd=fd, follow_symlinks=False)
-        except FileNotFoundError:
-            return
-        raise _error()
+        def exists(name):
+            try:
+                os.stat(name, dir_fd=fd, follow_symlinks=False)
+                return True
+            except FileNotFoundError:
+                return False
+        # Bare repositories have HEAD/objects/refs without a .git marker.
+        if exists(".git") or all(exists(n) for n in ("HEAD", "objects", "refs")):
+            raise _error()
 
     def __enter__(self):
         return self
@@ -133,6 +137,20 @@ class PrivateTree:
                     raise _error()
                 return result
         except (OSError, h.NasoFieldError):
+            raise _error() from None
+        finally:
+            os.close(parent)
+
+    def require_new(self, relative):
+        """Fail early before opening encoder/pixels; atomic_new still closes races."""
+        parent, name = self._parent(relative)
+        try:
+            try:
+                os.stat(name, dir_fd=parent, follow_symlinks=False)
+            except FileNotFoundError:
+                return
+            raise _error()
+        except OSError:
             raise _error() from None
         finally:
             os.close(parent)
@@ -313,6 +331,7 @@ def extract(*, private_root, split, output, backbone, backbone_config, **metadat
         if len(parts) != 2 or parts[0] != "encoder":
             raise h.NasoFieldError("Encoder inputs must be in private encoder directory")
     with PrivateTree(private_root) as tree:
+        tree.require_new(output)
         selected, index = _prepare(tree, split=split, **metadata)
         # Validate immutable local checkpoints before optional imports or encoding.
         config = tree.read(backbone_config, h.MAX_CONFIG)

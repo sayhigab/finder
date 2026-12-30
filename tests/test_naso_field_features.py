@@ -207,6 +207,22 @@ class FeatureTests(unittest.TestCase):
         (self.root/".git").write_text("worktree pointer")
         self.blocked()
 
+    def test_bare_git_root_rejected(self):
+        self.stage("train")
+        (self.root/"HEAD").write_text("ref: refs/heads/synthetic")
+        (self.root/"objects").mkdir(mode=0o700)
+        (self.root/"refs").mkdir(mode=0o700)
+        self.blocked()
+
+    def test_preexisting_destination_blocks_before_private_reads(self):
+        self.stage("test")
+        self.write(self.args["output"],b"synthetic prior output")
+        with patch.object(x.PrivateTree,"read",side_effect=AssertionError("must not read")), \
+             patch.object(h,"load_backbone_bytes",side_effect=AssertionError("must not load")):
+            with self.assertRaises(h.NasoFieldError):
+                x.extract(**self.args)
+        self.assertEqual((self.root/self.args["output"]).read_bytes(),b"synthetic prior output")
+
     def test_nonfinite_mock_vector_no_output(self):
         self.stage("train")
         with patch.object(h,"load_backbone_bytes",return_value=object()), \
