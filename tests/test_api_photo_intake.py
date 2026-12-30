@@ -56,6 +56,23 @@ class ApiPhotoIntake(unittest.TestCase):
             self.assertFalse(rows[0]["model_eligible"])
             self.assertEqual(rows[0]["modality"], "unknown")
 
+    def test_gbif_occurrence_positive_status_alias_only(self):
+        for value in ("PRESENT", "DETECTED"):
+            g, i = pair()
+            g["occurrenceStatus"] = value
+            self.assertEqual(len(a.build(plan(), [g], [i])[0]), 1)
+        for value in ("ABSENT", "NOT_DETECTED", "MISSING", "UNKNOWN", "present",
+                      "detected", "", None, False, 1, ["DETECTED"]):
+            with self.subTest(value=value):
+                g, i = pair()
+                g["occurrenceStatus"] = value
+                rows, summary = a.build(plan(), [g], [i])
+                self.assertEqual(rows, [])
+                self.assertEqual(summary["reasons"]["occurrence_not_present"], 1)
+        g, i = pair()
+        del g["occurrenceStatus"]
+        self.assertEqual(a.build(plan(), [g], [i])[0], [])
+
     def test_strict_record_gate(self):
         changes = [
             ("g", "datasetKey", "NHMUK-register", "wrong_dataset_or_basis"),

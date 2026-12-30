@@ -200,7 +200,7 @@ def build(p, gbif, inat):
                 or i["num_identification_disagreements"] != 0):
             reason["not_unambiguously_research_wild_agreed"] += 1
             continue
-        if g.get("occurrenceStatus") != "PRESENT":
+        if g.get("occurrenceStatus") not in ("PRESENT", "DETECTED"):
             reason["occurrence_not_present"] += 1
             continue
         places, issues = i.get("place_ids"), g.get("issues")

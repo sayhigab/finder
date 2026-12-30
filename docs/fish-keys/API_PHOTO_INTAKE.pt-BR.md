@@ -71,7 +71,10 @@ além dos pins de entrada. Identificadores e atribuições ficam **fora de Git**
 
 1. Somente dataset GBIF iNaturalist Research-grade Observations com chave
    `50c9509d-22c7-4a22-a47d-8c48425ef4a7`, `HUMAN_OBSERVATION`,
-   ocorrência presente e URL de observação iNat reconhecida. Assim
+   ocorrência positiva (somente `DETECTED` atual ou `PRESENT` legado) e
+   URL de observação iNat reconhecida. O vocabulário oficial GBIF mudou em
+   novembro de 2026; outras categorias, ausência ou valor desconhecido
+   continuam recusados. Assim
    imagens de registro de coleção (inclusive NHMUK) não entram.
 2. Espécie exata nos campos `speciesKey`, `taxonKey`, `species`,
    `taxonRank` de GBIF e `taxon.id`, `taxon.name`, `taxon.rank`,
@@ -122,6 +125,7 @@ Não transfira a saída diretamente para treino, calibração ou teste.
 
 - [Dataset GBIF iNaturalist](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7)
 - [API GBIF ocorrência](https://techdocs.gbif.org/en/openapi/v1/occurrence)
+- [Enum oficial OccurrenceStatus, normalização dos termos legados](https://gbif.github.io/gbif-api/apidocs/src-html/org/gbif/api/vocabulary/OccurrenceStatus.html) e [nota técnica GBIF sobre a mudança de vocabulário em novembro de 2026](https://data-blog.gbif.org/post/sql-downloads-col-xr/)
 - [API pública iNaturalist v1 e filtros](https://api.inaturalist.org/v1/docs/)
   ([especificação Swagger oficial](https://github.com/inaturalist/iNaturalistAPI/blob/main/lib/views/swagger_v1.yml.ejs))
 - [iNaturalist Brazil, entidade 6878](https://www.inaturalist.org/places/6878)
