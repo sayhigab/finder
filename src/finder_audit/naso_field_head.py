@@ -366,14 +366,19 @@ def preprocess_image(path):
     return preprocess_image_bytes(_read(path, MAX_IMAGE_BYTES, "image"))
 
 
+def _letterbox_rect(size):
+    w, height = size
+    scale = INPUT_SIZE / max(w, height)
+    nw, nh = (max(1, min(INPUT_SIZE, round(d * scale))) for d in (w, height))
+    return (INPUT_SIZE - nw) // 2, (INPUT_SIZE - nh) // 2, nw, nh
+
+
 def preprocess_image_bytes(data):
     rgb = _decode_rgb_bytes(data)
-    w, h = rgb.size
-    scale = INPUT_SIZE / max(w, h)
-    nw, nh = (max(1, min(INPUT_SIZE, round(d * scale))) for d in (w, h))
+    left, top, nw, nh = _letterbox_rect(rgb.size)
     resized = rgb.resize((nw, nh), Image.Resampling.BICUBIC)
     canvas = Image.new("RGB", (INPUT_SIZE, INPUT_SIZE), FILL)
-    canvas.paste(resized, ((INPUT_SIZE - nw) // 2, (INPUT_SIZE - nh) // 2))
+    canvas.paste(resized, (left, top))
     x = np.asarray(canvas, dtype=np.float32) / np.float32(255)
     x = (x - np.asarray(MEAN, dtype=np.float32)) / np.asarray(STD, dtype=np.float32)
     return np.ascontiguousarray(x.transpose(2, 0, 1)[None], dtype=np.float32)
@@ -389,6 +394,14 @@ def encode_image_bytes(model, data):
 
 
 def _encode_array(model, pixels):
+    return _forward_tokens(model, pixels)[0, 0].detach().cpu().numpy().copy()
+
+
+def _encode_tokens(model, pixels):
+    return _forward_tokens(model, pixels).detach().cpu().numpy().copy()
+
+
+def _forward_tokens(model, pixels):
     import torch
 
     x = torch.from_numpy(pixels).to(dtype=torch.float32, device="cpu")
@@ -397,7 +410,7 @@ def _encode_array(model, pixels):
         if (tuple(tokens.shape) != (1, 257, FEATURES) or tokens.dtype != torch.float32
                 or tokens.device.type != "cpu" or not bool(torch.isfinite(tokens).all())):
             raise NasoFieldError("Unexpected DINOv2 token shape, dtype, device or values")
-        return tokens[0, 0].detach().cpu().numpy().copy()
+        return tokens
 
 
 def add_arguments(parser):

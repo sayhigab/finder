@@ -20,6 +20,10 @@ STATUS = "same_source_preexposed_development_retrieval_no_training_no_scientific
 MAX_MANIFEST = 1024 * 1024
 MAX_ROWS = 512
 METHODS = ("shape", "color", "combined")
+REGION_METHODS = ("three_regions_direct", "three_regions_reverse_max",
+                  "cls_and_regions_equal_weight")
+PATCH = 14
+GRID = 16
 
 
 def _private_text(value):
@@ -103,6 +107,20 @@ def descriptors(crop):
     return {"shape": shape, "color": rgb, "combined": np.concatenate((shape, rgb)) / np.sqrt(2)}
 
 
+def _similarity(a, b, method):
+    if method not in REGION_METHODS:
+        return float(np.dot(a[method], b[method]))
+    regions_a, regions_b = a["_regions"], b["_regions"]
+    direct = float(np.sum(regions_a * regions_b, axis=1).mean())
+    if method == "three_regions_direct":
+        return direct
+    reverse = float(np.sum(regions_a * regions_b[::-1], axis=1).mean())
+    invariant = max(direct, reverse)
+    if method == "three_regions_reverse_max":
+        return invariant
+    return .5 * float(np.dot(a["dinov2_frozen"], b["dinov2_frozen"])) + .5 * invariant
+
+
 def aggregate(rows, features, methods=METHODS):
     counts = Counter(r["label"] for r in rows)
     queries = [i for i, r in enumerate(rows) if counts[r["label"]] >= 2]
@@ -112,8 +130,7 @@ def aggregate(rows, features, methods=METHODS):
         label_totals = Counter()
         for i in queries:
             others = [j for j in range(len(rows)) if rows[i]["voucher"] != rows[j]["voucher"]]
-            ranked = sorted(others, key=lambda j: (-float(np.dot(features[i][method],
-                                                                 features[j][method])), rows[j]["sha256"]))
+            ranked = sorted(others, key=lambda j: (-_similarity(features[i], features[j], method), rows[j]["sha256"]))
             label = rows[i]["label"]
             label_totals[label] += 1
             correct[label] += int(rows[ranked[0]]["label"] == label)
@@ -156,13 +173,50 @@ def _dino_descriptor(model, crop):
     return unit(z)
 
 
-def run(root, manifest, pin, weights=None, config=None):
+def _checked_unit(a):
+    norm = np.linalg.norm(a)
+    if not np.isfinite(a).all() or not np.isfinite(norm) or norm <= 0:
+        raise h.NasoFieldError("Invalid frozen development descriptor")
+    return a / norm
+
+
+def _region_descriptors(tokens, crop_size):
+    """Reduce the fixed token grid by horizontal position, not anatomy."""
+    if (tokens.shape != (1, 1 + GRID * GRID, h.FEATURES)
+            or tokens.dtype != np.float32 or not np.isfinite(tokens).all()):
+        raise h.NasoFieldError("Invalid frozen development token grid")
+    left, top, nw, nh = h._letterbox_rect(crop_size)
+    patch_tokens = tokens[0, 1:].reshape(GRID, GRID, h.FEATURES)
+    regions = [[], [], []]
+    for yy in range(GRID):
+        y = (yy + .5) * PATCH
+        if not top <= y < top + nh:
+            continue
+        for xx in range(GRID):
+            x = (xx + .5) * PATCH
+            if left <= x < left + nw:
+                region = min(2, int((x - left) / nw * 3))
+                regions[region].append(patch_tokens[yy, xx])
+    if not all(regions):
+        raise h.NasoFieldError("Empty development token region")
+    return (_checked_unit(tokens[0, 0]),
+            np.stack([_checked_unit(np.mean(z, axis=0)) for z in regions]))
+
+
+def _dino_region_descriptor(model, crop):
+    pixels = h.preprocess_image_bytes(v._png(crop))
+    return _region_descriptors(h._encode_tokens(model, pixels), crop.size)
+
+
+def run(root, manifest, pin, weights=None, config=None, experimental_regions=False):
     with v._root_fd(root) as fd:
         raw = v._private_read(fd, manifest, MAX_MANIFEST, "development manifest")
         v._pin(raw, pin, "development manifest")
         rows = manifest_rows(raw)
         if (weights is None) != (config is None):
             raise h.NasoFieldError("Both pinned local encoder files required")
+        if type(experimental_regions) is not bool or (experimental_regions and weights is None):
+            raise h.NasoFieldError("Experimental regions require both pinned local encoder files")
         ancillary = [manifest] if weights is None else [manifest, v._name(weights), v._name(config)]
         if len(set(ancillary)) != len(ancillary) or set(ancillary) & {r["file"] for r in rows}:
             raise h.NasoFieldError("Ancillary and image files must be distinct")
@@ -175,10 +229,19 @@ def run(root, manifest, pin, weights=None, config=None):
                 raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development image")
                 crop = crop_image(raw, row)
                 f = descriptors(crop)
-                if model is not None:
+                if experimental_regions:
+                    f["dinov2_frozen"], f["_regions"] = _dino_region_descriptor(model, crop)
+                elif model is not None:
                     f["dinov2_frozen"] = _dino_descriptor(model, crop)
                 features.append(f)
-    result = aggregate(rows, features, METHODS if weights is None else (*METHODS, "dinov2_frozen"))
+    methods = METHODS if weights is None else (*METHODS, "dinov2_frozen")
+    if experimental_regions:
+        methods = (*methods, *REGION_METHODS)
+    result = aggregate(rows, features, methods)
+    if experimental_regions:
+        result["experimental_regions"] = {"status": "development_only_position_regions",
+                                          "horizontal_regions": 3, "patch_size": PATCH,
+                                          "grid": [GRID, GRID]}
     if weights is not None:
         result["encoder"] = {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                              "feature_dimension": h.FEATURES, "frozen": True}
@@ -192,9 +255,11 @@ def main(argv=None):
     p.add_argument("--manifest-sha256", required=True, help="SHA-256 pin fixed before scores")
     p.add_argument("--backbone", help="optional exact pinned DINOv2 safetensors basename")
     p.add_argument("--backbone-config", help="optional exact pinned DINOv2 config basename")
+    p.add_argument("--experimental-regions", action="store_true",
+                   help="development-only horizontal DINOv2 token regions; requires both pinned files")
     a = p.parse_args(argv)
     try:
-        result = run(a.private_root, a.manifest, a.manifest_sha256, a.backbone, a.backbone_config)
+        result = run(a.private_root, a.manifest, a.manifest_sha256, a.backbone, a.backbone_config, a.experimental_regions)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError, ImportError):
         print("Development retrieval blocked: invalid declarations, private paths, hashes or crop.",
               file=sys.stderr)
