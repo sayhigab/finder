@@ -92,7 +92,9 @@ def crop_image(im, box):
 
 def allowed(a, b):
     return (a["sha256"] != b["sha256"]
-            and not (a["source_event"] is not None and a["source_event"] == b["source_event"])
+            and a["source_event"] is not None and b["source_event"] is not None
+            and a["source_event"] != b["source_event"]
+            and a["photo_credit"] is not None and b["photo_credit"] is not None
             and norm(a["photo_credit"]) != norm(b["photo_credit"]))
 
 
@@ -151,12 +153,24 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
         boxes = boxes_manifest(raw, registry_pin, eligible)
         rows = [eligible[k] for k in sorted(boxes)]
         features = []
+        encoder = None
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
-            model = None if weights is None or not rows else d._load_dino(fd, weights, config)
-            # Verify pins even if there are no usable rows.
-            if weights is not None and not rows:
-                h._validate_backbone_config_bytes(v._private_read(fd, config, h.MAX_CONFIG, "encoder config"))
-                h._validate_backbone_weight_bytes(v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights"))
+            model = None
+            if weights is not None:
+                # Read once; report the hash of the actual config supplied to the
+                # existing pinned byte-only loader (no TOCTOU second config read).
+                config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
+                weight_data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
+                h._validate_backbone_config_bytes(config_data)
+                h._validate_backbone_weight_bytes(weight_data)
+                encoder = {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
+                           "weights_sha256": h.BACKBONE_SHA256,
+                           "config_sha256": h._digest(config_data)}
+                if rows:
+                    import torch
+                    torch.set_num_threads(1)
+                    torch.set_num_interop_threads(1)
+                    model = h.load_backbone_bytes(weight_data, config_data)
             for row in rows:
                 raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development original")
                 if len(raw) != row["bytes"] or h._digest(raw) != row["sha256"]:
@@ -174,7 +188,10 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
     methods = d.METHODS if weights is None else (*d.METHODS, "dinov2_frozen")
     return {"schema": "finder-source-photo-retrieval-aggregate-v1",
             "status": "previously_viewed_nominal_development_only",
-            "usage": r.USAGE, "eligible_registry_assets": len(eligible),
+            "usage": r.USAGE, "model_eligible": False, "training_performed": False,
+            "scientific_validation": False, "independence_certified": False, "confidence": None,
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "encoder": encoder,
+            "eligible_registry_assets": len(eligible),
             "assets_without_box_review": len(eligible)-len(rows),
             "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
             **aggregate(rows, features, methods)}
@@ -201,4 +218,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-

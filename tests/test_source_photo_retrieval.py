@@ -94,9 +94,13 @@ class RetrievalTest(unittest.TestCase):
             for method in ("shape","color","combined"):
                 self.assertEqual(out["comparisons"][view][method]["supported_queries"],2)
                 self.assertLessEqual(out["comparisons"][view][method]["nominal_neighbor_hits"],2)
-        self.assertNotIn("confidence",out)
+        self.assertIsNone(out["confidence"])
         self.assertNotIn("accuracy",out)
-        self.assertNotIn("scientific_validation",out)
+        for flag in ("model_eligible","training_performed","scientific_validation","independence_certified"):
+            self.assertIs(out[flag],False)
+        self.assertEqual(out["registry_sha256"],f[f.index("--registry-sha256")+1])
+        self.assertEqual(out["boxes_sha256"],f[f.index("--boxes-sha256")+1])
+        self.assertIsNone(out["encoder"])
 
     def test_same_credit_and_event_no_support(self):
         a,b,c,d=self.row(1), self.row(2), self.row(3), self.row(4,"tractus")
@@ -111,6 +115,15 @@ class RetrievalTest(unittest.TestCase):
         out=self.cli(f)
         self.assertEqual(out["supported_queries"],0)
         self.assertEqual(out["queries_without_contrast"],2)
+
+    def test_unknown_event_blocks_pair(self):
+        a,b,c = self.row(1),self.row(2),self.row(3,"tractus")
+        a["source_event"]=None
+        f,_,_=self.setup_case([a,b,c])
+        out=self.cli(f)
+        self.assertEqual(out["supported_queries"],0)
+        self.assertEqual(out["queries_without_nominal_match"],2)
+        self.assertEqual(out["queries_without_contrast"],1)
 
     def test_oriented_box_rounding_and_min(self):
         self.assertEqual(s.crop_image(Image.new("RGB",(400,250)),(101,101,899,899)).size,(320,200))
@@ -179,4 +192,3 @@ class RetrievalTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

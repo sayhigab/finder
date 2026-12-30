@@ -83,16 +83,14 @@ independentes. O controle é apenas distrator.
 
 Para cada consulta-alvo com caixas aprovadas, excluem-se da galeria o mesmo SHA,
 um evento-fonte não nulo literalmente igual e crédito fotográfico igual após
-casefold e colapso de espaços. Evento ausente não é um novo evento comprovado.
+casefold e colapso de espaços. Pares com evento ou crédito ausentes em qualquer lado também são excluídos.
 Empates usam SHA lexicográfico. Uma consulta precisa de pelo menos um vizinho
 nominal da mesma espécie e um de outra classe; sem ambos é contabilizada como
 sem suporte, não pontuada ou imputada. Contagens das duas causas podem se
 sobrepor. Controle não é uma consulta-alvo. Nenhuma dessas regras garante
 independência verdadeira entre fotos, indivíduos ou coortes.
 
-A saída JSON contém somente status de desenvolvimento e contagens agregadas:
+A saída JSON contém status de desenvolvimento, pins dos dois manifestos, pin e revisão do encoder (se usado), flags explicitamente negativas e contagens agregadas:
 ativos-alvo/controle, contexto, omissões de caixa, consultas com/sem suporte e
 acertos do vizinho nominal por descritor/vista. Não imprime dados pessoais,
-IDs, caminhos, imagens, medidas percentuais, confiança, classificação ou flag
-de validação. Erros são genéricos. Não há treinamento.
-
+IDs, caminhos, imagens, medidas percentuais ou classificação. A confiança é sempre null; model_eligible, training_performed, scientific_validation e independence_certified são sempre false. Erros são genéricos. Não há treinamento.
