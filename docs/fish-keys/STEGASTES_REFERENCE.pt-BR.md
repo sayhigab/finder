@@ -1,7 +1,7 @@
 # Bancada experimental de referências: Stegastes × outros Pomacentridae
 
 Esta CLI offline é uma prova binária **de gênero, dentro da família Pomacentridae**.
-Não substitui o piloto de espécies de Acanthurus; não identifica outros gêneros,
+A [seleção de candidatos e a custódia dos conjuntos reservados](STEGASTES_FREEZE_SEALED.md) são etapas separadas, anteriores à extração ou avaliação. Não substitui o piloto de espécies de Acanthurus; não identifica outros gêneros,
 não decide se um peixe pertence à família e não faz rejeição open-set. Não é
 um gate de produção. Nenhum pixel, peso, download, ajuste de pesos ou treino
 é realizado pela bancada.
