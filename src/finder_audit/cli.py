@@ -188,6 +188,14 @@ def main(argv=None):
     naso_field.add_argument("--plan",required=True,type=Path)
     naso_field.add_argument("--rationale",required=True,type=Path)
     naso_field.add_argument("--output",required=True,type=Path)
+    naso_witness=subs.add_parser("naso-field-witness",help="Reproduce the 15-bank metadata witness; no images")
+    witness_source=naso_witness.add_mutually_exclusive_group(required=True)
+    witness_source.add_argument("--metadata",type=Path)
+    witness_source.add_argument("--fetch-public-metadata",action="store_true")
+    naso_witness.add_argument("--allow-snapshot-drift",action="store_true")
+    naso_witness.add_argument("--private-manifest",type=Path)
+    naso_witness.add_argument("--hmac-key",type=Path)
+    naso_witness.add_argument("--output",required=True,type=Path)
     args=p.parse_args(argv)
     if args.command=="export-mlflow":
         from .mlflow_export import export_mlflow
@@ -205,6 +213,28 @@ def main(argv=None):
                 raise ValueError("Naso manifest or plan changed during audit")
             (args.output/"naso_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
         print(f"Naso metadata gate: {result['metadata_gate']}; aggregate report written")
+        return
+    if args.command=="naso-field-witness":
+        from .naso_field_witness import (load_local_snapshot,fetch_public_snapshot,audit_witness,
+                                         validate_private_paths,write_private_candidate_manifest)
+        if (args.private_manifest is None)!=(args.hmac_key is None):
+            p.error("Private manifest and separate HMAC key paths must be provided together")
+        if args.private_manifest is not None:
+            validate_private_paths(args.private_manifest,args.hmac_key,args.output)
+        config={"command":args.command,"source":"fetch_public_metadata" if args.fetch_public_metadata else "local_snapshot",
+                "allow_snapshot_drift":args.allow_snapshot_drift,
+                "private_candidate_export_requested":args.private_manifest is not None}
+        with record_run(args.output,config,manifest=args.metadata) as record:
+            snapshot=fetch_public_snapshot() if args.fetch_public_metadata else load_local_snapshot(args.metadata)
+            report,graph,assignment=audit_witness(snapshot,allow_snapshot_drift=args.allow_snapshot_drift)
+            record["metadata_snapshot_sha256"]=report["snapshot_sha256"]
+            if args.metadata is not None and file_sha256(args.metadata)!=record["manifest_sha256"]:
+                raise ValueError("Local snapshot changed during witness audit")
+            if args.private_manifest is not None and report["private_candidate_export_eligible"]:
+                write_private_candidate_manifest(graph,assignment,args.private_manifest,args.hmac_key,args.output)
+                report["private_manifest_written"]=True
+            (args.output/"naso_field_witness.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+        print("Naso field witness: aggregate metadata report written")
         return
     if args.command=="naso-field-manifest":
         from .naso_field_manifest import audit_naso_field_manifest
