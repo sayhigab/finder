@@ -4114,6 +4114,10 @@ Mais 16 chaves passaram por leitura integral da versão acessível e releitura i
 - 73 novos fatos contextuais: 23 lateral, 9 extended_lateral, 32 calibrated_lateral, 7 macro_lateral, 2 specimen_exam; seis de lituratus já existentes, não duplicados; quatro novos nomes aceitos WoRMS verificados, dois nomes com mapeamentos anteriores passam a ter fatos principais.
 - 1.687 relatórios e 1.262 chaves com evidência continuam inalterados. Matriz preliminar ampliada com referências laterais de 16 nomes aceitos, não equivalente a cobertura de identificação. Cinco lacunas taxonômicas/observacionais permanecem; nenhuma seleção final do grupo, transferência de exemplar, imagem ou treino.
 
+### Piloto visual Naso aprovado — 29/12/2026 BRT
+
+Gabriel escolheu o gênero Naso, em duas etapas independentes: imagens laterais controladas e depois fotos subaquáticas reais. O [protocolo prospectivo de piloto](NASO_PILOT_PROTOCOL.pt-BR.md) especifica direitos por foto, metadados privados, separação entre exemplares/eventos/etapas, mínimos de suporte e avaliação de espécie, rejeição e controles de contexto. Nenhuma classe exata, imagem adquirida, treino ou acurácia definida nesta etapa de especificação; não confundir testes sintéticos de engenharia com validação biológica.
+
 ### Distribuição de requisitos de observação
 
 No corpus principal de 45.557 fatos bibliográficos, 6.605 estão anotados como perfil lateral simples; 8.035 exigem nadadeiras estendidas, 5.825 geometria e marcos calibrados, 4.451 alta resolução, 19.718 exame de espécime e 923 exame de estágios larvais em laboratório. 20.641 (45,3%) pedem exame de espécime ou laboratorial, não fotografia comum. Esta é a distribuição de **registros, não de espécies independentes nem de acurácia**: muitos fatos pertencem a uma amostra, fontes repetem compilações, e mesmo "lateral" não implica capacidade de reconhecimento demonstrada. A arquitetura deve aprender visibilidade, qualidade e alternativas em cada observação, não forçar a espécie a partir de dados ausentes.
