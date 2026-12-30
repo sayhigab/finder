@@ -1,0 +1,37 @@
+# Sparisoma: pré-triagem de contingência para a fila costeira brasileira
+
+**30/12/2026 UTC — investigação preliminar, não escolha de novo piloto.** *Acanthurus* continua sendo o gênero autorizado. A triagem de *Sparisoma* mantém o mesmo critério prospectivo, sem escolher por desempenho, restringir permanentemente classes ou treinar. Duas leituras independentes de fontes e metadados; nenhuma imagem adquirida ou observada.
+
+## Recorte exploratório e cautela taxonômica
+
+[Pereira et al. 2021](https://doi.org/10.1590/1982-0224-2021-0071), APA Costa dos Corais, lista *amplum*, *axillare*, *frondosum* e *radians* nas entradas 205–208. [Paim et al. 2014](https://doi.org/10.1590/S1415-47572014005000024) menciona sete espécies registradas na província brasileira; *rocha* foi descrita em [Trindade](https://doi.org/10.11646/zootaxa.2493.1.5), portanto não presumir ocorrência costeira continental. O [checklist de recifes de 2026](https://doi.org/10.1590/1982-0224-2025-0090) também documenta *tuiupiranga* na figura 2B. O catálogo atual [WoRMS](https://www.marinespecies.org/aphia.php?p=taxlist&tName=Sparisoma) aceita os sete nomes na família Labridae, diferentemente do rank familiar Scaridae empregado no checklist de 2021; preservar o rank da fonte histórica, não misturá-lo com a classificação atual. Não considerar esta lista uma delimitação exaustiva ou um conjunto de classes congelado.
+
+| Táxon | AphiaID | GBIF preservados + StillImage global / BR | Entradas de mídia permissivas / URLs distintas dentro do táxon | iNat BR recente obs. / fotos | Observador-dia / observadores |
+|---|---:|---:|---:|---:|---:|
+| *S. amplum* | 273770 | 0 / 0 | 0 / 0 | 4 / 8 | 3 / 3 |
+| *S. axillare* | 273773 | 1 / 1 | 1 / 1 | 10 / 20 | 6 / 3 |
+| *S. frondosum* | 273775 | 5 / 1 | 7 / 5 | 14 / 22 | 7 / 4 |
+| *S. radians* | 273777 | 28 / 4 | 25 / 21 | 0 / 0 | 0 / 0 |
+| *S. atomarium* | 273771 | 6 / 0 | 2 / 2 | 0 / 0 | 0 / 0 |
+| *S. rocha* | 712774 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| *S. tuiupiranga* | 273779 | 0 / 0 | 0 / 0 | 4 / 11 | 1 / 1 |
+
+## Metadados de exemplares, direitos e modalidades
+
+[GBIF API](https://api.gbif.org/v1/occurrence/search): correspondências exatas aceitas dos sete nomes, chaves 2393931, 2393922, 2393899, 2393901, 2393934, 5852347 e 2393936 nessa ordem. Filtros `basisOfRecord=PRESERVED_SPECIMEN&mediaType=StillImage&limit=300`; Brasil acrescenta `country=BR`. Os 40 registros globais (6 brasileiros) não equivalem a indivíduos fotografados. Foram contadas 35 entradas de mídia com BY4 ou CC0, não 35 fotos: 24 correspondem a títulos de página de registro NHMUK (7 *frondosum*, 16 *radians*, 1 *atomarium*), duas são mídias MNHN de modalidade incerta e nove são CC0 vinculadas no backbone de *radians*. Não somar URLs distintas por espécie como ativos globais: há dois links idênticos de páginas de registro compartilhados entre *radians* e *frondosum*. Das seis entradas BR com BY4, cinco têm títulos de página de registro e uma MNHN declara holótipo de *axillare*, BR, sem data de captura; outra de *atomarium* está vinculada a BZ, junho de 1964. As duas mídias têm BY4, autoria C. Ferrara, sem título/descrição/rightsHolder; não se comprovou orientação lateral nem condição. A etiqueta BR do holótipo não resolve por si só a localidade-tipo historicamente problemática. Exige reconciliação com a publicação primária e o acervo, sem relabelar automaticamente.
+
+Na consulta por *radians* o backbone aceita diferentes grafias/conceitos históricos. Das 25 entradas permissivas relativas a 23 registros, as nove CC0 não são nove fotos de peixes: cinco são registros USNM com título RAD (quatro descrevem radiografias explicitamente; um tem somente título RAD e nota de envelope), dois CAS têm descrição explícita de radiografia e dois CAS têm descrição de fotografia de exemplar. As duas fotos CAS se associam a registros históricos literalmente denominados *Sparisoma xystrodon*, aceitos pelo backbone GBIF como *S. radians*. São dois vouchers nos EUA, não capturas brasileiras, sem vista lateral ou condição de preservação confirmadas; não reclassificar automaticamente pelo campo de nome aceito. O registro USNM nominal *niphobles* tem nota de envelope com nome *pachycephalum* e correção de catálogo na placa, outro motivo de quarentena. Os registros USNM incluem radiografias originalmente conjuntas e posteriormente recortadas; não contar imagens do mesmo filme como evidência independente. Nenhum ativo elegível confirmado.
+
+A [busca FDA RSSL](https://www.hfpappexternal.fda.gov/scripts/fdcc/?search=Sparisoma&set=RSSL_seafood_barcode_data&type=basic) retornou HTTP 200 e zero registros em ambas as leituras. É resultado daquela fonte, não prova de inexistência de fotografias em outros acervos.
+
+## Campo: suporte recente e independência
+
+[iNaturalist API](https://api.inaturalist.org/v1/observations): IDs 112856, 112859, 112861, 112863, 112857, 620275 e 112866 na ordem da tabela; `place_id=6878&quality_grade=research&captive=false&d1=2024-01-01&photo_license=cc-by,cc0&per_page=200`. Todas as respostas recuperadas integralmente; taxon e community_taxon_id exatos, zero divergências de identificação declaradas, data e observador. Contar só as mídias individualmente marcadas BY ou CC0 (frondosum 21 BY + 1 CC0; as demais fotos BY). Observador-dia é proxy de agrupamento, não valida indivíduos/eventos independentes, modalidade subaquática, direitos originais, evolução de fase, nem identificação especializada. Nenhum táxon atinge sequer o piso de 20 observador-dias recentes. Os zeros referem-se aos filtros aplicados, não à ausência da espécie no Brasil. Não dividir fotos por imagem sem verificar identidade de captura.
+
+## Riscos e pistas de aquisição
+
+[Moura, Figueiredo e Sazima 2001](https://www.marinespecies.org/aphia.php?id=276066&p=taxdetails) revalidaram espécies brasileiras nomeadas historicamente como congêneres caribenhos. Não relabelar material histórico por país; a data de autoridade de *amplum* difere entre o título de 2001 (1842) e o registro aceito atual (1841). [Gasparini et al. 2003](https://www.biotaxa.org/Zootaxa/article/view/zootaxa.384.1.1) descreve *tuiupiranga* em material identificado de coleção, com caracteres que exigem contagem corporal/merística e documentação de fases; os exemplares fotografados em figuras 1 e 3 têm vínculos individuais (holótipo e parátipo UFES), mas a edição é protegida e não estabelece licença individual permissiva. Não importar imagens nem inferir percentual de fotos úteis a partir da série-tipo.
+
+[Paim et al. 2014](https://doi.org/10.1590/S1415-47572014005000024) (licença CC BY declarada) examinou cinco exemplares de *radians* da Bahia, três fêmeas e dois juvenis de sexo indeterminado, com identificação molecular. Essa coorte é uma pista de material verificável, não uma coleção de cinco fotografias. Os autores discutem variações de coloração por sexo e desenvolvimento; caracteres laboratoriais não são observáveis em fotografia. A descrição de *rocha* também distingue fases e condições fresco/vivo. Um futuro protocolo deve registrar a fase/condição quando conhecida, estratificar a cobertura e abster-se se a aparência não for diagnóstica, não identificar apenas por cor nem impor distribuição como regra absoluta.
+
+**Parecer:** os dados públicos investigados não sustentam uma mudança de piloto para *Sparisoma* sob os critérios mantidos. Nenhuma mídia elegível confirmada, nenhum conjunto de classes selecionado, nenhum treino ou validação visual; preservar *Acanthurus* e a fila de gêneros futuros. Sem contato externo.
