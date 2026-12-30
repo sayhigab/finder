@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "snapshot_integrity_ok": true,
+  "snapshot_integrity_errors": {},
+  "pagination": {
+    "page_lengths": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      14
+    ],
+    "page_count": 10,
+    "reported_total": 1814,
+    "accepted_taxonomy_matches_snapshot": true,
+    "accepted_names_missing_from_expected": 0,
+    "accepted_names_unexpected": 0,
+    "accepted_name_id_mismatches": 0
+  },
+  "filtering_counts": {
+    "cross_label_photo_collision": 2,
+    "identification_disagreement": 14,
+    "nonpublic_or_missing_or_low_location_accuracy": 308,
+    "proxy_repeat_removed": 298
+  },
+  "expected_historical_aggregate_invariants": {
+    "observations": 1814,
+    "geographic_observations": 1490,
+    "capture_proxies": 1192,
+    "vertices": 493,
+    "observer_vertices": 259,
+    "cell_vertices": 234,
+    "weighted_edges": 781,
+    "initial_components": 43,
+    "initial_largest_component_proxies": 994,
+    "accepted_worms_names": 21,
+    "conflicting_photo_ids": 1,
+    "category_proxies": {
+      "Naso brevirostris": 119,
+      "Naso lituratus": 315,
+      "Naso unicornis": 371,
+      "Naso vlamingii": 104,
+      "Naso elegans": 129,
+      "other Naso": 154
+    }
+  },
+  "observed_aggregate_invariants": {
+    "observations": 1814,
+    "geographic_observations": 1490,
+    "capture_proxies": 1192,
+    "vertices": 493,
+    "observer_vertices": 259,
+    "cell_vertices": 234,
+    "weighted_edges": 781,
+    "initial_components": 43,
+    "initial_largest_component_proxies": 994,
+    "accepted_worms_names": 21,
+    "conflicting_photo_ids": 1,
+    "category_proxies": {
+      "Naso brevirostris": 119,
+      "Naso lituratus": 315,
+      "Naso unicornis": 371,
+      "Naso vlamingii": 104,
+      "Naso elegans": 129,
+      "other Naso": 154
+    }
+  },
+  "aggregate_differences": {},
+  "matches_known_snapshot_invariants": true,
+  "original_raw_snapshot_identity_verified": false,
+  "allow_snapshot_drift": true,
+  "search_parameters": {
+    "seed": 20261230,
+    "iterations_per_restart": 100000,
+    "max_restarts_per_scope": 3,
+    "scopes": [
+      6,
+      5,
+      4
+    ],
+    "banks": 15,
+    "banks_per_split": 5
+  },
+  "search_performed": true,
+  "search_result": {
+    "scope": 6,
+    "best_penalty": 0,
+    "best_retention": 1085
+  },
+  "restart_summaries": [
+    {
+      "scope": 6,
+      "restart": 0,
+      "best_penalty": 0,
+      "best_retention": 1081
+    },
+    {
+      "scope": 6,
+      "restart": 1,
+      "best_penalty": 0,
+      "best_retention": 1085
+    }
+  ],
+  "expected_historical_witness_aggregates": {
+    "scope": 6,
+    "best_penalty": 0,
+    "retained": 1085,
+    "cut": 107,
+    "category_split_support": {
+      "Naso brevirostris": [
+        [
+          42,
+          22,
+          23,
+          10
+        ],
+        [
+          30,
+          19,
+          15,
+          12
+        ],
+        [
+          39,
+          19,
+          25,
+          8
+        ]
+      ],
+      "Naso lituratus": [
+        [
+          72,
+          36,
+          25,
+          10
+        ],
+        [
+          91,
+          44,
+          25,
+          10
+        ],
+        [
+          116,
+          57,
+          43,
+          10
+        ]
+      ],
+      "Naso unicornis": [
+        [
+          168,
+          37,
+          28,
+          13
+        ],
+        [
+          69,
+          38,
+          25,
+          17
+        ],
+        [
+          107,
+          51,
+          41,
+          14
+        ]
+      ],
+      "Naso vlamingii": [
+        [
+          39,
+          21,
+          21,
+          10
+        ],
+        [
+          25,
+          13,
+          16,
+          10
+        ],
+        [
+          32,
+          9,
+          16,
+          6
+        ]
+      ],
+      "Naso elegans": [
+        [
+          53,
+          21,
+          22,
+          7
+        ],
+        [
+          20,
+          15,
+          15,
+          13
+        ],
+        [
+          42,
+          21,
+          16,
+          7
+        ]
+      ],
+      "other Naso": [
+        [
+          50,
+          20,
+          23,
+          7
+        ],
+        [
+          29,
+          10,
+          12,
+          6
+        ],
+        [
+          61,
+          21,
+          39,
+          8
+        ]
+      ]
+    }
+  },
+  "expected_historical_restart_summaries": [
+    {
+      "scope": 6,
+      "restart": 0,
+      "best_penalty": 0,
+      "best_retention": 1081
+    },
+    {
+      "scope": 6,
+      "restart": 1,
+      "best_penalty": 0,
+      "best_retention": 1085
+    }
+  ],
+  "historical_witness": {
+    "retained": 1085,
+    "cut": 107,
+    "control_assigned_train_excluded": 0,
+    "support_order": [
+      "capture_proxies",
+      "observers",
+      "site_cells",
+      "components"
+    ],
+    "split_order": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "category_split_support": {
+      "Naso brevirostris": [
+        [
+          42,
+          22,
+          23,
+          10
+        ],
+        [
+          30,
+          19,
+          15,
+          12
+        ],
+        [
+          39,
+          19,
+          25,
+          8
+        ]
+      ],
+      "Naso lituratus": [
+        [
+          72,
+          36,
+          25,
+          10
+        ],
+        [
+          91,
+          44,
+          25,
+          10
+        ],
+        [
+          116,
+          57,
+          43,
+          10
+        ]
+      ],
+      "Naso unicornis": [
+        [
+          168,
+          37,
+          28,
+          13
+        ],
+        [
+          69,
+          38,
+          25,
+          17
+        ],
+        [
+          107,
+          51,
+          41,
+          14
+        ]
+      ],
+      "Naso vlamingii": [
+        [
+          39,
+          21,
+          21,
+          10
+        ],
+        [
+          25,
+          13,
+          16,
+          10
+        ],
+        [
+          32,
+          9,
+          16,
+          6
+        ]
+      ],
+      "Naso elegans": [
+        [
+          53,
+          21,
+          22,
+          7
+        ],
+        [
+          20,
+          15,
+          15,
+          13
+        ],
+        [
+          42,
+          21,
+          16,
+          7
+        ]
+      ],
+      "other Naso": [
+        [
+          50,
+          20,
+          23,
+          7
+        ],
+        [
+          29,
+          10,
+          12,
+          6
+        ],
+        [
+          61,
+          21,
+          39,
+          8
+        ]
+      ]
+    },
+    "cross_split_overlap_counts": {
+      "observers": 0,
+      "site_cells": 0,
+      "components": 0
+    },
+    "retained_components": 77,
+    "all_proxy_support_checks_pass": true,
+    "lituratus_elegans_test_shared_site_cells": 0,
+    "lituratus_elegans_capture_proxies_in_shared_cells": {
+      "Naso lituratus": 0,
+      "Naso elegans": 0
+    },
+    "test_post_backbone_cutoff_support": {
+      "cutoff": "2024-01-01",
+      "basis": "observed_on metadata only; not upload date; not independently verified",
+      "per_category": {
+        "Naso brevirostris": {
+          "capture_proxies": 22,
+          "observers": 10,
+          "site_cells": 13,
+          "components": 7
+        },
+        "Naso lituratus": {
+          "capture_proxies": 53,
+          "observers": 26,
+          "site_cells": 29,
+          "components": 12
+        },
+        "Naso unicornis": {
+          "capture_proxies": 53,
+          "observers": 25,
+          "site_cells": 27,
+          "components": 14
+        },
+        "Naso vlamingii": {
+          "capture_proxies": 20,
+          "observers": 4,
+          "site_cells": 11,
+          "components": 4
+        },
+        "Naso elegans": {
+          "capture_proxies": 13,
+          "observers": 8,
+          "site_cells": 9,
+          "components": 5
+        },
+        "other Naso": {
+          "capture_proxies": 42,
+          "observers": 13,
+          "site_cells": 27,
+          "components": 8
+        }
+      }
+    },
+    "actual_identity_or_site_independence_verified": false
+  },
+  "search_objective_verification": {
+    "recomputed_penalty": 0,
+    "recomputed_retention": 1085,
+    "search_objective_matches": true,
+    "category_presence_in_all_15_banks": {
+      "Naso brevirostris": true,
+      "Naso lituratus": true,
+      "Naso unicornis": true,
+      "Naso vlamingii": true,
+      "Naso elegans": true,
+      "other Naso": true
+    }
+  },
+  "candidate_proxy_support_after_control_train_exclusion": {
+    "retained": 982,
+    "cut": 107,
+    "control_assigned_train_excluded": 103,
+    "support_order": [
+      "capture_proxies",
+      "observers",
+      "site_cells",
+      "components"
+    ],
+    "split_order": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "category_split_support": {
+      "Naso brevirostris": [
+        [
+          42,
+          22,
+          23,
+          11
+        ],
+        [
+          30,
+          19,
+          15,
+          12
+        ],
+        [
+          39,
+          19,
+          25,
+          8
+        ]
+      ],
+      "Naso lituratus": [
+        [
+          72,
+          36,
+          25,
+          10
+        ],
+        [
+          91,
+          44,
+          25,
+          10
+        ],
+        [
+          116,
+          57,
+          43,
+          10
+        ]
+      ],
+      "Naso unicornis": [
+        [
+          168,
+          37,
+          28,
+          13
+        ],
+        [
+          69,
+          38,
+          25,
+          17
+        ],
+        [
+          107,
+          51,
+          41,
+          14
+        ]
+      ],
+      "Naso vlamingii": [
+        [
+          39,
+          21,
+          21,
+          11
+        ],
+        [
+          25,
+          13,
+          16,
+          10
+        ],
+        [
+          32,
+          9,
+          16,
+          6
+        ]
+      ],
+      "Naso elegans": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          15,
+          15,
+          13
+        ],
+        [
+          42,
+          21,
+          16,
+          7
+        ]
+      ],
+      "other Naso": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          29,
+          10,
+          12,
+          6
+        ],
+        [
+          61,
+          21,
+          39,
+          8
+        ]
+      ]
+    },
+    "cross_split_overlap_counts": {
+      "observers": 0,
+      "site_cells": 0,
+      "components": 0
+    },
+    "retained_components": 76,
+    "all_proxy_support_checks_pass": true,
+    "lituratus_elegans_test_shared_site_cells": 0,
+    "lituratus_elegans_capture_proxies_in_shared_cells": {
+      "Naso lituratus": 0,
+      "Naso elegans": 0
+    },
+    "test_post_backbone_cutoff_support": {
+      "cutoff": "2024-01-01",
+      "basis": "observed_on metadata only; not upload date; not independently verified",
+      "per_category": {
+        "Naso brevirostris": {
+          "capture_proxies": 22,
+          "observers": 10,
+          "site_cells": 13,
+          "components": 7
+        },
+        "Naso lituratus": {
+          "capture_proxies": 53,
+          "observers": 26,
+          "site_cells": 29,
+          "components": 12
+        },
+        "Naso unicornis": {
+          "capture_proxies": 53,
+          "observers": 25,
+          "site_cells": 27,
+          "components": 14
+        },
+        "Naso vlamingii": {
+          "capture_proxies": 20,
+          "observers": 4,
+          "site_cells": 11,
+          "components": 4
+        },
+        "Naso elegans": {
+          "capture_proxies": 13,
+          "observers": 8,
+          "site_cells": 9,
+          "components": 5
+        },
+        "other Naso": {
+          "capture_proxies": 42,
+          "observers": 13,
+          "site_cells": 27,
+          "components": 8
+        }
+      }
+    },
+    "actual_identity_or_site_independence_verified": false
+  },
+  "matches_historical_witness_aggregates": true,
+  "private_candidate_export_eligible": true,
+  "private_manifest_written": true,
+  "training_authorized": false,
+  "final_plan_locked": false,
+  "scientific_accuracy_measured": false,
+  "limitations": [
+    "Historic counts and restart/support match are not a byte-identical snapshot; no original digest exists.",
+    "Bounded metadata heuristic, not optimal solution, final split or class lock.",
+    "Historic witness allowed controls in train only to reproduce original; candidate rows exclude them.",
+    "Capture proxies, observers and coarse public cells are not verified individuals, photographers, sites or coortes.",
+    "No pixel, modality, actual source/cohort, identity, rights, duplicates, masks or model evidence validated.",
+    "Edge cuts are nonrandom; re-audit after visual/source review and before training.",
+    "Observed-on cutoff is only prospective pretraining-overlap screening, not confirmed image capture or absence from pretraining."
+  ]
+}

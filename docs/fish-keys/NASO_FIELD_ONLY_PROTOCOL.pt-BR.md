@@ -46,3 +46,4 @@ Modelo: head próprio CPU sobre backbone leve congelado com licença exata dos p
 - [Escolha preliminar de backbone](NASO_F1_BACKBONE_DECISION.pt-BR.md): DINOv2-S/14 genérico com cabeça própria, CPU, pesos ainda não adquiridos; data de captura posterior à publicação para reduzir contaminação no teste.
 
 - [Interface offline de cabeça F1 não validada](NASO_F1_OFFLINE_HEAD.pt-BR.md): contrato numérico local, DINOv2 genérico fixado e abstenção obrigatória; nenhum peso real, treino ou acurácia publicável.
+- [Reprodução real da testemunha](NASO_F1_WITNESS_REAL.pt-BR.md): 982 proxies candidatos após excluir controles no treino; restrição temporal e contraste de congêneres ainda bloqueiam a validação completa. Não é split final.
