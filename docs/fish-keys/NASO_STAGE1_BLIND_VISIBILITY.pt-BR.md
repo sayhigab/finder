@@ -15,6 +15,8 @@ As 32 imagens têm SHA-256 de bytes distintos, total de 939.012 bytes, largura 4
 3. Dois leitores automatizados de visão, em contextos independentes sem rótulo, voucher, origem ou anotações do outro, leram individualmente as mesmas 32 cópias. Pedir observação de atributos, não identificação de espécie. A condição de fotografias controladas de exemplares frescos foi informada. O cegamento é operacional, não uma garantia de que nenhum leitor reconheça padrões ou conheça fontes fotograficamente semelhantes.
 4. Igualdade de IDs conferida somente após o encerramento de ambas as leituras. O = detalhe suficiente para julgar a região/característica; N = não visível, oculto ou recortado; I = região presente, mas insuficiente ou ambígua. Registrar literalmente estados visíveis e dano/iluminação; não inferir sexo, idade, contagem de raios ou caracteres de uma região indeterminada. Interpretações discordantes ficam indeterminadas no consenso conservador. Essas anotações são de leitores automatizados, não anotações taxonômicas certificadas.
 
+Os totais foram reproduzidos pelo comando privado `finder-audit naso-reconcile` após a entrega de ambas as leituras e conferidos contra uma agregação independente. [Resultado agregado legível por máquina](NASO_STAGE1_VISIBILITY_AGGREGATE.json); o manifesto e o registro de integridade com hashes dos insumos permanecem privados.
+
 ## Resultados de observabilidade e concordância (32 imagens)
 
 | Característica avaliada | O leitor A | O leitor B | O em ambos | Acordo O/N/I | Discordância |

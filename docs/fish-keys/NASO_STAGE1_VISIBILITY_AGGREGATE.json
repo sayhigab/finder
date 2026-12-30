@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "paired_records": 32,
+  "visibility": {
+    "whole_lateral": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    },
+    "head_profile": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    },
+    "flank_pattern": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    },
+    "peduncle_plates": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 12,
+        "N": 0,
+        "I": 20
+      },
+      "reader_b_counts": {
+        "O": 7,
+        "N": 0,
+        "I": 25
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 7,
+          "N": 0,
+          "I": 5
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 20
+        }
+      },
+      "both_observable": 7,
+      "exact_agreement": 27,
+      "disagreement": 5
+    },
+    "caudal_shape": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    },
+    "dorsal_pigment": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    },
+    "anal_pigment": {
+      "paired": 32,
+      "reader_a_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "reader_b_counts": {
+        "O": 32,
+        "N": 0,
+        "I": 0
+      },
+      "paired_counts_a_by_b": {
+        "O": {
+          "O": 32,
+          "N": 0,
+          "I": 0
+        },
+        "N": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        },
+        "I": {
+          "O": 0,
+          "N": 0,
+          "I": 0
+        }
+      },
+      "both_observable": 32,
+      "exact_agreement": 32,
+      "disagreement": 0
+    }
+  },
+  "categorical_states": {
+    "rostrum_state": {
+      "visibility_field": "head_profile",
+      "paired": 32,
+      "reader_a_declared_state_counts": {
+        "none_visible": 22,
+        "short_rounded": 4,
+        "short_pointed": 1,
+        "long_pointed": 3,
+        "bulbous": 2,
+        "indeterminate": 0
+      },
+      "reader_b_declared_state_counts": {
+        "none_visible": 24,
+        "short_rounded": 3,
+        "short_pointed": 2,
+        "long_pointed": 3,
+        "bulbous": 0,
+        "indeterminate": 0
+      },
+      "both_observable": 32,
+      "not_jointly_observable": 0,
+      "both_observable_state_reader_a_counts": {
+        "none_visible": 22,
+        "short_rounded": 4,
+        "short_pointed": 1,
+        "long_pointed": 3,
+        "bulbous": 2,
+        "indeterminate": 0
+      },
+      "both_observable_state_reader_b_counts": {
+        "none_visible": 24,
+        "short_rounded": 3,
+        "short_pointed": 2,
+        "long_pointed": 3,
+        "bulbous": 0,
+        "indeterminate": 0
+      },
+      "both_observable_state_pairs_a_by_b": {
+        "none_visible": {
+          "none_visible": 22,
+          "short_rounded": 0,
+          "short_pointed": 0,
+          "long_pointed": 0,
+          "bulbous": 0,
+          "indeterminate": 0
+        },
+        "short_rounded": {
+          "none_visible": 1,
+          "short_rounded": 2,
+          "short_pointed": 1,
+          "long_pointed": 0,
+          "bulbous": 0,
+          "indeterminate": 0
+        },
+        "short_pointed": {
+          "none_visible": 0,
+          "short_rounded": 0,
+          "short_pointed": 1,
+          "long_pointed": 0,
+          "bulbous": 0,
+          "indeterminate": 0
+        },
+        "long_pointed": {
+          "none_visible": 0,
+          "short_rounded": 0,
+          "short_pointed": 0,
+          "long_pointed": 3,
+          "bulbous": 0,
+          "indeterminate": 0
+        },
+        "bulbous": {
+          "none_visible": 1,
+          "short_rounded": 1,
+          "short_pointed": 0,
+          "long_pointed": 0,
+          "bulbous": 0,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "none_visible": 0,
+          "short_rounded": 0,
+          "short_pointed": 0,
+          "long_pointed": 0,
+          "bulbous": 0,
+          "indeterminate": 0
+        }
+      },
+      "both_observable_literal_agreement": 28,
+      "both_observable_literal_disagreement": 4,
+      "both_observable_at_least_one_indeterminate": 0,
+      "both_observable_both_indeterminate": 0,
+      "both_observable_both_determinate": 32,
+      "determinate_state_pairs_a_by_b": {
+        "none_visible": {
+          "none_visible": 22,
+          "short_rounded": 0,
+          "short_pointed": 0,
+          "long_pointed": 0,
+          "bulbous": 0
+        },
+        "short_rounded": {
+          "none_visible": 1,
+          "short_rounded": 2,
+          "short_pointed": 1,
+          "long_pointed": 0,
+          "bulbous": 0
+        },
+        "short_pointed": {
+          "none_visible": 0,
+          "short_rounded": 0,
+          "short_pointed": 1,
+          "long_pointed": 0,
+          "bulbous": 0
+        },
+        "long_pointed": {
+          "none_visible": 0,
+          "short_rounded": 0,
+          "short_pointed": 0,
+          "long_pointed": 3,
+          "bulbous": 0
+        },
+        "bulbous": {
+          "none_visible": 1,
+          "short_rounded": 1,
+          "short_pointed": 0,
+          "long_pointed": 0,
+          "bulbous": 0
+        }
+      },
+      "determinate_exact_agreement": 28,
+      "determinate_disagreement": 4,
+      "nonobservable_with_determinate_state": {
+        "reader_a": 0,
+        "reader_b": 0
+      }
+    },
+    "caudal_state": {
+      "visibility_field": "caudal_shape",
+      "paired": 32,
+      "reader_a_declared_state_counts": {
+        "forked": 17,
+        "lunate": 10,
+        "truncate": 0,
+        "rounded": 0,
+        "other": 5,
+        "indeterminate": 0
+      },
+      "reader_b_declared_state_counts": {
+        "forked": 13,
+        "lunate": 14,
+        "truncate": 0,
+        "rounded": 0,
+        "other": 5,
+        "indeterminate": 0
+      },
+      "both_observable": 32,
+      "not_jointly_observable": 0,
+      "both_observable_state_reader_a_counts": {
+        "forked": 17,
+        "lunate": 10,
+        "truncate": 0,
+        "rounded": 0,
+        "other": 5,
+        "indeterminate": 0
+      },
+      "both_observable_state_reader_b_counts": {
+        "forked": 13,
+        "lunate": 14,
+        "truncate": 0,
+        "rounded": 0,
+        "other": 5,
+        "indeterminate": 0
+      },
+      "both_observable_state_pairs_a_by_b": {
+        "forked": {
+          "forked": 13,
+          "lunate": 3,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 1,
+          "indeterminate": 0
+        },
+        "lunate": {
+          "forked": 0,
+          "lunate": 10,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0,
+          "indeterminate": 0
+        },
+        "truncate": {
+          "forked": 0,
+          "lunate": 0,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0,
+          "indeterminate": 0
+        },
+        "rounded": {
+          "forked": 0,
+          "lunate": 0,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0,
+          "indeterminate": 0
+        },
+        "other": {
+          "forked": 0,
+          "lunate": 1,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 4,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "forked": 0,
+          "lunate": 0,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0,
+          "indeterminate": 0
+        }
+      },
+      "both_observable_literal_agreement": 27,
+      "both_observable_literal_disagreement": 5,
+      "both_observable_at_least_one_indeterminate": 0,
+      "both_observable_both_indeterminate": 0,
+      "both_observable_both_determinate": 32,
+      "determinate_state_pairs_a_by_b": {
+        "forked": {
+          "forked": 13,
+          "lunate": 3,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 1
+        },
+        "lunate": {
+          "forked": 0,
+          "lunate": 10,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0
+        },
+        "truncate": {
+          "forked": 0,
+          "lunate": 0,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0
+        },
+        "rounded": {
+          "forked": 0,
+          "lunate": 0,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 0
+        },
+        "other": {
+          "forked": 0,
+          "lunate": 1,
+          "truncate": 0,
+          "rounded": 0,
+          "other": 4
+        }
+      },
+      "determinate_exact_agreement": 27,
+      "determinate_disagreement": 5,
+      "nonobservable_with_determinate_state": {
+        "reader_a": 0,
+        "reader_b": 0
+      }
+    }
+  },
+  "scientific_accuracy_measured": false,
+  "expert_diagnosis_validated": false,
+  "reader_independence_verified": false,
+  "limitations": [
+    "Visibility agreement includes O/O, N/N and I/I; it is not taxonomic accuracy.",
+    "Substantive categorical agreement requires both readers to report O and determinate states.",
+    "Literal agreement includes both indeterminate states; those are not substantive morphology agreement.",
+    "Indeterminate and nonobservable records are not evidence of absence or agreement on morphology.",
+    "A correctly formatted blind ID does not prove randomness, specimen identity or independent sampling.",
+    "The command ignores extra text, does not examine photos or source metadata, and does not resolve differences."
+  ]
+}
