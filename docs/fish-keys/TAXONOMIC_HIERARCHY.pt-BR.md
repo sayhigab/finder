@@ -25,7 +25,9 @@ Os [nomes de subespécies históricas](knowledge/taxonomy-historical-subspecies.
 3. Agregar evidências de candidatos por ancestrais usando uma classificação versionada. Exemplo: se as espécies candidatas A e B forem do mesmo gênero, e houver suporte independente para esse gênero, retornar gênero; se forem gêneros diferentes com evidência para uma família comum, retornar família. Se há candidatos plausíveis de famílias diferentes de uma ordem, só informar ordem se sustentada. Encontrar o ancestral comum mais específico é uma heurística de reconciliação, não prova taxonômica nem confiança por si só; classes omitidas do catálogo podem invalidar a conclusão.
 4. Calibrar separadamente confiança em espécie, gênero, família, ordem e rejeição do desconhecido em dados independentes. Predições devem ser consistentes com a hierarquia. Evitar somar escores não probabilísticos e chamá-los de probabilidades. Fallback não é um erro oculto: registrar rank final, candidatos, razões, observações faltantes, fonte e se uma imagem adicional ajudaria. Se não houver evidência suficiente nem para ordem, abster-se explicitamente.
 
-## 3. Contrato de saída proposto (não implementado)
+## 3. Contrato de saída proposto (subconjunto documental implementado)
+
+O [reconciliador offline](TAXONOMIC_RECONCILE_OFFLINE.pt-BR.md) implementa somente tentative_rank/abstain, sem classificador, confiança ou promoção a supported_rank. O restante do contrato continua prospectivo.
 
 | Campo | Descrição |
 | --- | --- |
