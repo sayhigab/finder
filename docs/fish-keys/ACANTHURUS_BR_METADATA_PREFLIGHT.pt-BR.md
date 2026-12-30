@@ -75,3 +75,7 @@ Consulta complementar iNat dos cinco candidatos de identificação não concluí
 ## Viabilidade prospectiva por modalidade
 
 Ver [auditoria adicional de fontes de campo](ACANTHURUS_BR_FIELD_SOURCE_AUDIT.pt-BR.md), que confirmou três painéis em Pereira 2021, gravações históricas em Longo 2014 e limites de ligação do arquivo ReefSYN IX; nenhum novo indivíduo elegível. O [plano de aquisição](ACANTHURUS_BR_ACQUISITION_PLAN.pt-BR.md) dimensiona 150 grupos-alvo controlados e 60 subaquáticos, antes dos controles, com déficits otimistas explícitos e zero elegíveis verificados.
+
+### Onda de observabilidade documental posterior
+
+[Primeira análise visual cega](ACANTHURUS_BR_VISIBILITY_WAVE1.pt-BR.md): nove fotos históricas e CC BY, sem identificação por espécie, seis focos claros para ambos os leitores, três contornos laterais inteiros em comum e zero raios contáveis. Separar todas as observações e grupos vistos de futuro teste independente. Isto não torna nenhuma foto elegível, não altera as 161 candidatas de metadados e não mede desempenho de modelo.

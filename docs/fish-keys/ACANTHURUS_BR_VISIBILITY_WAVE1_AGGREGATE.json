@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "purpose": "descriptive exploratory observability only",
+  "n": 9,
+  "metadata": {
+    "nominal_candidates_per_target": 3,
+    "distinct_observer_ids": 9,
+    "individual_photo_licenses": {
+      "cc-by": 9
+    },
+    "date_range": [
+      "2006-05-13",
+      "2023-07-25"
+    ],
+    "images_downloaded": 9,
+    "sha256_unique": 9,
+    "total_bytes": 8212427,
+    "isolated_from_future_test": true
+  },
+  "fields": {
+    "whole_lateral": {
+      "a": {
+        "I": 5,
+        "O": 3,
+        "N": 1
+      },
+      "b": {
+        "I": 4,
+        "O": 4,
+        "N": 1
+      },
+      "joint": {
+        "I/I": 4,
+        "O/O": 3,
+        "N/N": 1,
+        "I/O": 1
+      },
+      "agreement": 8
+    },
+    "flank_pattern": {
+      "a": {
+        "I": 6,
+        "O": 3
+      },
+      "b": {
+        "I": 6,
+        "O": 3
+      },
+      "joint": {
+        "I/I": 6,
+        "O/O": 3
+      },
+      "agreement": 9
+    },
+    "body_colour": {
+      "a": {
+        "I": 4,
+        "O": 5
+      },
+      "b": {
+        "I": 3,
+        "O": 6
+      },
+      "joint": {
+        "I/I": 3,
+        "O/O": 5,
+        "I/O": 1
+      },
+      "agreement": 8
+    },
+    "caudal_posterior_edge": {
+      "a": {
+        "I": 5,
+        "O": 4
+      },
+      "b": {
+        "I": 6,
+        "O": 3
+      },
+      "joint": {
+        "I/I": 5,
+        "O/O": 3,
+        "O/I": 1
+      },
+      "agreement": 8
+    },
+    "dorsal_edge": {
+      "a": {
+        "I": 6,
+        "O": 3
+      },
+      "b": {
+        "I": 4,
+        "O": 5
+      },
+      "joint": {
+        "I/I": 4,
+        "O/O": 3,
+        "I/O": 2
+      },
+      "agreement": 7
+    },
+    "anal_edge": {
+      "a": {
+        "I": 5,
+        "O": 3,
+        "N": 1
+      },
+      "b": {
+        "I": 5,
+        "O": 3,
+        "N": 1
+      },
+      "joint": {
+        "I/I": 5,
+        "O/O": 3,
+        "N/N": 1
+      },
+      "agreement": 9
+    },
+    "peduncle": {
+      "a": {
+        "I": 5,
+        "O": 4
+      },
+      "b": {
+        "I": 5,
+        "O": 4
+      },
+      "joint": {
+        "I/I": 5,
+        "O/O": 4
+      },
+      "agreement": 9
+    },
+    "dorsal_ray_countability": {
+      "a": {
+        "I": 9
+      },
+      "b": {
+        "I": 9
+      },
+      "joint": {
+        "I/I": 9
+      },
+      "agreement": 9
+    },
+    "anal_ray_countability": {
+      "a": {
+        "I": 8,
+        "N": 1
+      },
+      "b": {
+        "I": 8,
+        "N": 1
+      },
+      "joint": {
+        "I/I": 8,
+        "N/N": 1
+      },
+      "agreement": 9
+    },
+    "domain": {
+      "a": {
+        "underwater_alive": 9
+      },
+      "b": {
+        "underwater_alive": 9
+      },
+      "joint": {
+        "underwater_alive/underwater_alive": 9
+      },
+      "agreement": 9
+    },
+    "focal": {
+      "a": {
+        "ambiguous": 3,
+        "single": 6
+      },
+      "b": {
+        "ambiguous": 3,
+        "single": 6
+      },
+      "joint": {
+        "ambiguous/ambiguous": 3,
+        "single/single": 6
+      },
+      "agreement": 9
+    },
+    "quality": {
+      "a": {
+        "inadequate": 4,
+        "good": 2,
+        "limited": 3
+      },
+      "b": {
+        "limited": 7,
+        "good": 2
+      },
+      "joint": {
+        "inadequate/limited": 4,
+        "good/good": 2,
+        "limited/limited": 3
+      },
+      "agreement": 5
+    }
+  },
+  "near_duplicates": {
+    "pairs_per_representation": 36,
+    "threshold_hamming": 6,
+    "original": {
+      "dhash64_grayscale": 0,
+      "phash64_grayscale": 0,
+      "min_dhash": 17,
+      "min_phash": 22
+    },
+    "blind": {
+      "dhash64_grayscale": 0,
+      "phash64_grayscale": 0,
+      "min_dhash": 17,
+      "min_phash": 22
+    }
+  },
+  "model_eligible": 0,
+  "accuracy": null
+}
