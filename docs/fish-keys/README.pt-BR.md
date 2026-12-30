@@ -4152,3 +4152,5 @@ O desenvolvimento passa a validar gêneros costeiros brasileiros de forma increm
 - [Matriz de cobertura de caracteres](ACANTHURUS_BR_CHARACTER_COVERAGE.pt-BR.md): 74 linhas documentais, 36 caracteres distintos; 17 registros com região correlata O/O na onda global, 22 com pré-requisito de contagem O/O zero e 35 sem campo específico observado ou exame compatível. Não são estados observados por espécie; 24 contextuais excluídos, zero imagem elegível.
 
 - [Controle monroviae: fontes históricas 1876/1894](reports/SUP-ACANTHURUS-MONROVIAE-STEINDACHNER.pt-BR.md): 34 fatos históricos segregados, dupla leitura e diferenças amostrais preservadas; nenhum perfil moderno elegível nem imagem nova.
+
+- [Acervos de SC e rotas locais](ACANTHURUS_BR_ACQUISITION_PLAN.pt-BR.md#complemento-bancos-e-coleções-próximos-ao-usuário): banco fotográfico UFSC com registros dos três alvos e *monroviae*, três vouchers históricos sem ligação a fotos, divergência de licenças; MOVI e coleção IFSC como possíveis colaboradores. Zero imagens elegíveis adicionais, nenhuma mudança de escopo ou treinamento.
