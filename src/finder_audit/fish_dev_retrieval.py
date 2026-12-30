@@ -1,0 +1,166 @@
+"""Frozen, same-source, previously-viewed development retrieval; never evaluation."""
+import argparse
+from collections import Counter, defaultdict
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from . import naso_field_head as h
+from . import naso_field_views as v
+
+SCHEMA = "finder-fish-dev-retrieval-v1"
+CROP_RULE = "oriented_full_width_y_ceil17_floor85"
+STATUS = "same_source_preexposed_development_retrieval_no_training_no_scientific_validation"
+MAX_MANIFEST = 1024 * 1024
+MAX_ROWS = 512
+METHODS = ("shape", "color", "combined")
+
+
+def _private_text(value):
+    return (isinstance(value, str) and 0 < len(value) <= 255
+            and value.strip() == value and value.isprintable())
+
+
+def manifest_rows(data):
+    obj = h._json(data, "development manifest")
+    if (set(obj) != {"schema", "usage", "exposure", "source_scope", "crop_rule",
+                    "crop_reviewed_before_scores", "rows"}
+            or obj["schema"] != SCHEMA or obj["usage"] != "development_only"
+            or obj["exposure"] != "previously_viewed" or obj["source_scope"] != "same_source"
+            or obj["crop_rule"] != CROP_RULE or obj["crop_reviewed_before_scores"] is not True
+            or not isinstance(obj["rows"], list) or not 2 <= len(obj["rows"]) <= MAX_ROWS):
+        raise h.NasoFieldError("Development-only manifest declarations required")
+    fs, vouchers, hashes = set(), set(), set()
+    rows = []
+    for row in obj["rows"]:
+        if (not isinstance(row, dict)
+                or set(row) != {"file", "voucher", "label", "sha256", "bytes", "rectangles"}
+                or not _private_text(row["voucher"]) or not _private_text(row["label"])
+                or not h._sha(row["sha256"])
+                or type(row["bytes"]) is not int or not 0 < row["bytes"] <= h.MAX_IMAGE_BYTES
+                or not isinstance(row["rectangles"], list) or len(row["rectangles"]) > 100):
+            raise h.NasoFieldError("Invalid development asset declaration")
+        path = v._name(row["file"])
+        if path in fs or row["voucher"] in vouchers or row["sha256"] in hashes:
+            raise h.NasoFieldError("Development files/vouchers/digests must be unique")
+        fs.add(path)
+        vouchers.add(row["voucher"])
+        hashes.add(row["sha256"])
+        for box in row["rectangles"]:
+            if (not isinstance(box, list) or len(box) != 5 or not _private_text(box[0])
+                    or any(type(x) is not int for x in box[1:])
+                    or not 0 <= box[1] <= box[3] or not 0 <= box[2] <= box[4]):
+                raise h.NasoFieldError("Invalid metadata rectangle")
+        rows.append(row)
+    if not any(n > 1 for n in Counter(r["label"] for r in rows).values()):
+        raise h.NasoFieldError("No query label has a gallery match")
+    return rows
+
+
+def crop_image(raw, row):
+    if len(raw) != row["bytes"] or h._digest(raw) != row["sha256"]:
+        raise h.NasoFieldError("Development original digest or size mismatch")
+    im = v._image(raw)
+    w, height = im.size
+    top, bottom = math.ceil(.17 * height), math.floor(.85 * height)
+    if bottom <= top:
+        raise h.NasoFieldError("Empty development crop")
+    # Rectangle coordinates are on the EXIF-oriented original, maxima inclusive.
+    for _, x0, y0, x1, y1 in row["rectangles"]:
+        if not (0 <= x0 <= x1 < w and 0 <= y0 <= y1 < height
+                and (y1 < top or y0 >= bottom)):
+            raise h.NasoFieldError("Crop may retain declared text or marker pixels")
+    return im.crop((0, top, w, bottom))
+
+
+def unit(a):
+    n = np.linalg.norm(a)
+    return a / n if n > 0 else a
+
+
+def descriptors(crop):
+    # Exact frozen development prototype, not tuned in response to results.
+    a = np.asarray(crop.resize((128, 64), Image.Resampling.BILINEAR), dtype=np.float64) / 255
+    gray = a @ np.array([.2126, .7152, .0722])
+    dy, dx = np.gradient(gray)
+    mag = np.hypot(dx, dy)
+    ori = np.mod(np.arctan2(dy, dx), np.pi)
+    bins = np.minimum((ori * 9 / np.pi).astype(int), 8)
+    hist = []
+    for yy in range(4):
+        for xx in range(8):
+            sl = (slice(yy * 16, (yy + 1) * 16), slice(xx * 16, (xx + 1) * 16))
+            hist.extend(unit(np.bincount(bins[sl].ravel(), weights=mag[sl].ravel(), minlength=9)))
+    shape = unit(np.array(hist))
+    rgb = unit(np.concatenate([np.sqrt(np.histogram(a[:, :, k], bins=8, range=(0, 1))[0]
+                                      / a.shape[0] / a.shape[1]) for k in range(3)]))
+    return {"shape": shape, "color": rgb, "combined": np.concatenate((shape, rgb)) / np.sqrt(2)}
+
+
+def aggregate(rows, features, methods=METHODS):
+    counts = Counter(r["label"] for r in rows)
+    queries = [i for i, r in enumerate(rows) if counts[r["label"]] >= 2]
+    methods_out = {}
+    for method in methods:
+        correct = Counter()
+        label_totals = Counter()
+        for i in queries:
+            others = [j for j in range(len(rows)) if rows[i]["voucher"] != rows[j]["voucher"]]
+            ranked = sorted(others, key=lambda j: (-float(np.dot(features[i][method],
+                                                                 features[j][method])), rows[j]["sha256"]))
+            label = rows[i]["label"]
+            label_totals[label] += 1
+            correct[label] += int(rows[ranked[0]]["label"] == label)
+        n = len(queries)
+        hits = sum(correct.values())
+        methods_out[method] = {"hits": hits, "n": n, "micro": hits / n,
+                               "macro": sum(correct[k] / label_totals[k] for k in label_totals)
+                                        / len(label_totals)}
+    return {"schema_version": 1, "status": STATUS, "source_scope": "same_source_declared",
+            "usage": "development_only", "exposure": "previously_viewed_declared",
+            "model_eligible": False, "scientific_validation": False, "confidence": None,
+            "training_performed": False, "independence_certified": False,
+            "vouchers": len(rows), "nominal_labels": len(counts),
+            "query_labels": len({rows[i]["label"] for i in queries}), "queries": len(queries),
+            "gallery_size_per_query": len(rows) - 1,
+            "uniform_gallery_expected": sum((counts[rows[i]["label"]] - 1) / (len(rows) - 1)
+                                            for i in queries) / len(queries),
+            "method": methods_out}
+
+
+def run(root, manifest, pin):
+    with v._root_fd(root) as fd:
+        raw = v._private_read(fd, manifest, MAX_MANIFEST, "development manifest")
+        v._pin(raw, pin, "development manifest")
+        rows = manifest_rows(raw)
+        if manifest in {r["file"] for r in rows}:
+            raise h.NasoFieldError("Manifest cannot double as an image")
+        features = []
+        for row in rows:
+            raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development image")
+            features.append(descriptors(crop_image(raw, row)))
+    return aggregate(rows, features)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--private-root", type=Path, required=True)
+    p.add_argument("--manifest", required=True, help="simple basename in owner-only private root")
+    p.add_argument("--manifest-sha256", required=True, help="SHA-256 pin fixed before scores")
+    a = p.parse_args(argv)
+    try:
+        result = run(a.private_root, a.manifest, a.manifest_sha256)
+    except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError):
+        print("Development retrieval blocked: invalid declarations, private paths, hashes or crop.",
+              file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
