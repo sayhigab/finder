@@ -16,6 +16,7 @@ import numpy as np
 
 from . import naso_field_head as h
 from . import naso_field_fit as f
+from . import naso_field_eval as ev
 from .naso_field_manifest import audit_naso_field_manifest
 
 SPLITS = ("train", "validation", "test")
@@ -23,6 +24,8 @@ HELDOUT_SCHEMA = "finder-naso-field-heldout-features-v1"
 SOURCE_REVIEW_SCHEMA = "finder-naso-field-feature-input-review-v1"
 INDEX_SCHEMA = "finder-naso-field-feature-input-index-v1"
 APPROVAL_SCHEMA = "finder-naso-field-feature-stage-approval-v1"
+TEST_APPROVAL_SCHEMA = "finder-naso-field-feature-test-stage-approval-v2"
+TEST_GATE_PATHS = ("calibration", "fit_review", "fit_receipt", "head", "train_features", "test_approval_evidence")
 MAX_INDEX = 16 * 1024 * 1024
 MAX_APPROVAL = 64_000
 MAX_OUTPUT = f.MAX_FEATURES
@@ -34,6 +37,9 @@ SOURCE_REVIEW_FIELDS = ("schema", "plan_sha256", "rationale_sha256",
 APPROVAL_FIELDS = ("schema", "split", "source_review_sha256", "index_sha256",
                    "evidence_sha256", "backbone_sha256", "preprocess",
                    "feature_extraction_approved")
+TEST_APPROVAL_FIELDS = (*APPROVAL_FIELDS, "calibration_sha256", "fit_review_sha256",
+                        "fit_receipt_sha256", "head_sha256", "test_approval_evidence_sha256",
+                        "partition_not_previously_inspected_for_selection")
 
 
 def _error():
@@ -268,8 +274,59 @@ def _index(index, selected, split):
     return result
 
 
+def _verify_frozen_test_gate(tree, paths, stage, source_review, plan, rationale, manifest, evidence):
+    """Use evaluator's exact context/freeze checks on immutable private snapshots.
+
+    No loader call, fit, validation feature read, test feature read or test
+    pixel read is permitted in this gate. External approval remains essential.
+    """
+    _pinned(tree, paths["test_approval_evidence"], f.MAX_EVIDENCE,
+            stage["test_approval_evidence_sha256"])
+    if stage["test_approval_evidence_sha256"] == source_review["evidence_sha256"]:
+        raise h.NasoFieldError("Separate post-freeze test extraction approval evidence required")
+    calibration = _pinned(tree, paths["calibration"], ev.MAX_ARTIFACT, stage["calibration_sha256"])
+    fit_review = _pinned(tree, paths["fit_review"], f.MAX_REVIEW, stage["fit_review_sha256"])
+    receipt = _pinned(tree, paths["fit_receipt"], ev.MAX_ARTIFACT, stage["fit_receipt_sha256"])
+    head = _pinned(tree, paths["head"], h.MAX_JSON, stage["head_sha256"])
+    fit_review_obj = h._json(fit_review, "fit review")
+    receipt_obj = h._json(receipt, "fit receipt")
+    f._keys(fit_review_obj, ("schema", "plan_sha256", "rationale_sha256", "manifest_sha256",
+                           "evidence_sha256", "features_sha256", "fit_spec", "runtime_versions",
+                           "assets", *f.REVIEW_FLAGS), "fit review")
+    f._keys(receipt_obj, ("schema", "head_sha256", "review_sha256", "manifest_sha256",
+                        "features_sha256", "evidence_sha256", "plan_sha256", "rationale_sha256",
+                        "fit_spec", "runtime_versions", "status", "threshold"), "fit receipt")
+    f._review_rows(fit_review_obj, f._read_rows(manifest))
+    # Both source review and post-extraction fit review must describe the
+    # identical independently reviewed population and all view byte digests.
+    common = ("plan_sha256", "rationale_sha256", "manifest_sha256", "evidence_sha256", *f.REVIEW_FLAGS)
+    f._check_equal({k: fit_review_obj[k] for k in common},
+                   {k: source_review[k] for k in common}, "source and fit review binding")
+    f._check_equal(sorted(fit_review_obj["assets"], key=lambda a:a["asset_id"]),
+                   sorted(source_review["assets"], key=lambda a:a["asset_id"]),
+                   "source and fit reviewed assets")
+    if receipt_obj.get("head_sha256") != stage["head_sha256"]:
+        raise h.NasoFieldError("Test approval head differs from fit receipt")
+    train_features = _pinned(tree, paths["train_features"], f.MAX_FEATURES,
+                             receipt_obj.get("features_sha256"))
+    snapshots = {"plan": plan, "rationale": rationale, "manifest": manifest, "evidence": evidence,
+                 "review": fit_review, "receipt": receipt, "head": head,
+                 "train_features": train_features, "calibration": calibration}
+    with tempfile.TemporaryDirectory(prefix="finder-test-frozen-") as folder:
+        local = {}
+        for name, data in snapshots.items():
+            path = Path(folder) / name
+            with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
+                stream.write(data)
+            local[name] = path
+        ctx = ev._context(**{k:local[k] for k in local if k!="calibration"},
+                          review_sha256=stage["fit_review_sha256"],
+                          receipt_sha256=stage["fit_receipt_sha256"])
+        ev._frozen_calibration(local["calibration"], stage["calibration_sha256"], ctx)
+
+
 def _prepare(tree, *, split, plan, rationale, manifest, source_review, source_review_sha256,
-             evidence, approval, approval_sha256, index):
+             evidence, approval, approval_sha256, index, test_gate=None):
     review_data = _pinned(tree, source_review, f.MAX_REVIEW, source_review_sha256)
     review = h._json(review_data, "private pre-extraction review")
     f._keys(review, SOURCE_REVIEW_FIELDS, "private pre-extraction review")
@@ -277,17 +334,18 @@ def _prepare(tree, *, split, plan, rationale, manifest, source_review, source_re
         raise h.NasoFieldError("External pre-extraction review is incomplete")
     approval_data = _pinned(tree, approval, MAX_APPROVAL, approval_sha256)
     stage = h._json(approval_data, "private stage approval")
-    f._keys(stage, APPROVAL_FIELDS, "private stage approval")
+    f._keys(stage, TEST_APPROVAL_FIELDS if split == "test" else APPROVAL_FIELDS,
+            "private stage approval")
     f._check_equal({k: stage[k] for k in ("schema", "split", "source_review_sha256",
                    "backbone_sha256", "preprocess", "feature_extraction_approved")},
-                   {"schema": APPROVAL_SCHEMA, "split": split,
+                   {"schema": TEST_APPROVAL_SCHEMA if split == "test" else APPROVAL_SCHEMA, "split": split,
                     "source_review_sha256": source_review_sha256,
                     "backbone_sha256": h.BACKBONE_SHA256, "preprocess": h.PREPROCESS,
                     "feature_extraction_approved": True}, "external split approval")
     p = _pinned(tree, plan, h.MAX_REGISTRATION, review["plan_sha256"])
     r = _pinned(tree, rationale, h.MAX_REGISTRATION, review["rationale_sha256"])
     m = _pinned(tree, manifest, f.MAX_MANIFEST, review["manifest_sha256"])
-    _pinned(tree, evidence, f.MAX_EVIDENCE, review["evidence_sha256"])
+    e = _pinned(tree, evidence, f.MAX_EVIDENCE, review["evidence_sha256"])
     if stage["evidence_sha256"] != review["evidence_sha256"]:
         raise h.NasoFieldError("Stage approval differs from external review evidence")
     _, plan_hash, rationale_hash = _metadata(p, r, m)
@@ -296,7 +354,12 @@ def _prepare(tree, *, split, plan, rationale, manifest, source_review, source_re
     rows = f._read_rows(m)
     selected = _selected(rows, review, split)
     index_data = _pinned(tree, index, MAX_INDEX, stage["index_sha256"])
-    return selected, _index(h._json(index_data, "private image index"), selected, split)
+    result = _index(h._json(index_data, "private image index"), selected, split)
+    if split == "test":
+        if test_gate is None or stage["partition_not_previously_inspected_for_selection"] is not True:
+            raise h.NasoFieldError("Test extraction requires independently approved frozen calibration")
+        _verify_frozen_test_gate(tree, test_gate, stage, review, p, r, m, e)
+    return selected, result
 
 
 def _feature(vector):
@@ -308,7 +371,9 @@ def _feature(vector):
     return a.astype(np.float64).tolist()
 
 
-def extract(*, private_root, split, output, backbone, backbone_config, **metadata):
+def extract(*, private_root, split, output, backbone, backbone_config,
+            calibration=None, fit_review=None, fit_receipt=None, head=None,
+            train_features=None, test_approval_evidence=None, **metadata):
     """Build split-specific features from verified bytes, no real-data approval."""
     if split not in SPLITS:
         raise h.NasoFieldError("Unknown extraction split")
@@ -330,9 +395,28 @@ def extract(*, private_root, split, output, backbone, backbone_config, **metadat
         parts = _parts(path)
         if len(parts) != 2 or parts[0] != "encoder":
             raise h.NasoFieldError("Encoder inputs must be in private encoder directory")
+    test_gate = dict(calibration=calibration, fit_review=fit_review, fit_receipt=fit_receipt,
+                     head=head, train_features=train_features, test_approval_evidence=test_approval_evidence)
+    if split == "test":
+        for name, value in test_gate.items():
+            parts = _parts(value)
+            expected = (["metadata", "validation"] if name == "calibration" else
+                        ["metadata", "test"] if name == "test_approval_evidence" else
+                        ["metadata", "train"])
+            if name == "train_features":
+                if parts != ["features", "train.json"]:
+                    raise h.NasoFieldError("Test gate requires exact private train feature artifact")
+            elif len(parts) != 3 or parts[:2] != expected:
+                raise h.NasoFieldError("Test gate inputs must be in their designated private roles")
+        if len(set(test_gate.values()) | set(metadata[n] for n in ("approval", "index"))) != len(test_gate)+2:
+            raise h.NasoFieldError("Test gate input paths must be distinct")
+    elif any(value is not None for value in test_gate.values()):
+        raise h.NasoFieldError("Training and validation extraction must not access test gate inputs")
+    else:
+        test_gate = None
     with PrivateTree(private_root) as tree:
         tree.require_new(output)
-        selected, index = _prepare(tree, split=split, **metadata)
+        selected, index = _prepare(tree, split=split, test_gate=test_gate, **metadata)
         # Validate immutable local checkpoints before optional imports or encoding.
         config = tree.read(backbone_config, h.MAX_CONFIG)
         weights = tree.read(backbone, h.BACKBONE_BYTES)
@@ -386,6 +470,9 @@ def main(argv=None):
                      "approval", "index", "backbone", "backbone_config", "output",
                      "source_review_sha256", "approval_sha256"):
             command.add_argument("--" + name.replace("_", "-"), required=True)
+        if split == "test":
+            for name in TEST_GATE_PATHS:
+                command.add_argument("--" + name.replace("_", "-"), required=True)
     args = vars(parser.parse_args(argv))
     try:
         summary = extract(**args)

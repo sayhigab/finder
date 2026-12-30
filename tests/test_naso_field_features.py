@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
-from finder_audit import naso_field_features as x, naso_field_fit as f, naso_field_head as h
+from finder_audit import naso_field_features as x, naso_field_fit as f, naso_field_head as h, naso_field_eval as ev
 import test_naso_field_manifest as fixtures
 
 
@@ -96,16 +96,88 @@ class FeatureTests(unittest.TestCase):
                          evidence="metadata/evidence.txt", approval=f"metadata/{split}/approval.json",
                          index=f"metadata/{split}/index.json", backbone="encoder/weights.safetensors",
                          backbone_config="encoder/config.json")
+        if split=="test":
+            self.build_frozen_fixture()
         self.pin_stage()
+
+    def build_frozen_fixture(self):
+        """Synthetic head + real evaluator calibration contract; never fit real data."""
+        try:
+            versions=f._runtime_versions()
+        except h.NasoFieldError:
+            raise unittest.SkipTest("Optional fit runtime needed for frozen calibration fixture")
+        self.args.update(calibration="metadata/validation/calibration.json",
+                         fit_review="metadata/train/fit-review.json",
+                         fit_receipt="metadata/train/receipt.json",
+                         head="metadata/train/head.json",
+                         train_features="features/train.json",
+                         test_approval_evidence="metadata/test/post-freeze-evidence.txt")
+        targets=tuple(sorted(fixtures.TARGETS))
+        coeff=np.zeros((len(targets),h.FEATURES))
+        for i in range(len(targets)):coeff[i,i]=1
+        numeric=dict(mean=[0]*h.FEATURES,scale=[1]*h.FEATURES,coef=coeff.tolist(),
+                     intercept=[0]*len(targets))
+        by_token={a["asset_id"]:a for a in self.assets}
+        def feature_payload(split):
+            rows=[]
+            for row in self.rows:
+                if row["split"]!=split:continue
+                label=int(row["aphia_id"]) if row["aphia_id"] else None
+                vec=[0]*h.FEATURES
+                if row["label_kind"]=="target":vec[targets.index(label)]=10
+                item=dict(asset_id=row["asset_id"],split=split,aphia_id=label,
+                          image_sha256=by_token[row["asset_id"]]["full_frame_sha256"],feature=vec)
+                if split!="train":item.update(view="full_frame",label_kind=row["label_kind"])
+                rows.append(item)
+            return dict(schema=f.FEATURE_SCHEMA if split=="train" else ev.FEATURE_SCHEMA,
+                        backbone=h.BACKBONE,backbone_revision=h.BACKBONE_REVISION,
+                        backbone_sha256=h.BACKBONE_SHA256,preprocess=h.PREPROCESS,
+                        feature_dimension=h.FEATURES,rows=rows)
+        self.write_json(self.args["train_features"],feature_payload("train"))
+        digest=lambda path:h._digest((self.root/path).read_bytes())
+        fit_review=dict(self.review,schema=f.REVIEW_SCHEMA,features_sha256=digest(self.args["train_features"]),
+                        fit_spec=f.FIT_SPEC,runtime_versions=versions)
+        self.write_json(self.args["fit_review"],fit_review)
+        common={k:self.root/self.args[k] for k in ("plan","rationale","manifest","evidence")}
+        with patch.object(f,"_fit",return_value=numeric):
+            head,receipt,_=f.build_head(**common,review=self.root/self.args["fit_review"],
+                                        review_sha256=digest(self.args["fit_review"]),
+                                        features=self.root/self.args["train_features"])
+        self.write(self.args["head"],head)
+        self.write_json(self.args["fit_receipt"],receipt)
+        val_features="features/validation-gate-fixture.json"
+        val_approval="metadata/validation/calibration-approval.json"
+        val_evidence="metadata/validation/calibration-evidence.txt"
+        self.write_json(val_features,feature_payload("validation"))
+        self.write(val_evidence,b"Synthetic independent calibration approval fixture only.")
+        app=dict(schema=ev.APPROVAL,stage="validation",review_sha256=digest(self.args["fit_review"]),
+                 receipt_sha256=digest(self.args["fit_receipt"]),head_sha256=digest(self.args["head"]),
+                 feature_sha256=digest(val_features),approval_evidence_sha256=digest(val_evidence),
+                 calibration_sha256=None,evaluation_spec=ev.EVAL_SPEC,approval_effective=True,
+                 partition_not_previously_inspected_for_selection=True)
+        self.write_json(val_approval,app)
+        cal=ev.calibrate(**common,review=self.root/self.args["fit_review"],
+                         review_sha256=digest(self.args["fit_review"]),
+                         train_features=self.root/self.args["train_features"],head=self.root/self.args["head"],
+                         receipt=self.root/self.args["fit_receipt"],receipt_sha256=digest(self.args["fit_receipt"]),
+                         approval=self.root/val_approval,approval_sha256=digest(val_approval),
+                         approval_evidence=self.root/val_evidence,features=self.root/val_features)
+        self.assertEqual(cal["status"],"calibration_candidate")
+        self.write_json(self.args["calibration"],cal)
+        self.write(self.args["test_approval_evidence"],b"Synthetic post-freeze test extraction approval fixture only.")
 
     def pin_stage(self):
         self.write_json(self.args["index"], self.index)
-        self.approval = {"schema": x.APPROVAL_SCHEMA, "split": self.args["split"],
+        self.approval = {"schema": x.TEST_APPROVAL_SCHEMA if self.args["split"]=="test" else x.APPROVAL_SCHEMA, "split": self.args["split"],
                          "source_review_sha256": h._digest((self.root/self.args["source_review"]).read_bytes()),
                          "index_sha256": h._digest((self.root/self.args["index"]).read_bytes()),
                          "evidence_sha256": self.review["evidence_sha256"],
                          "backbone_sha256": h.BACKBONE_SHA256, "preprocess": h.PREPROCESS,
                          "feature_extraction_approved": True}
+        if self.args["split"]=="test":
+            for name in ("calibration","fit_review","fit_receipt","head","test_approval_evidence"):
+                self.approval[name+"_sha256"]=h._digest((self.root/self.args[name]).read_bytes())
+            self.approval["partition_not_previously_inspected_for_selection"]=True
         self.write_json(self.args["approval"], self.approval)
         self.args.update(source_review_sha256=self.approval["source_review_sha256"],
                          approval_sha256=h._digest((self.root/self.args["approval"]).read_bytes()))
@@ -222,6 +294,71 @@ class FeatureTests(unittest.TestCase):
             with self.assertRaises(h.NasoFieldError):
                 x.extract(**self.args)
         self.assertEqual((self.root/self.args["output"]).read_bytes(),b"synthetic prior output")
+
+    def assert_gate_blocked_before_pixels(self):
+        reads=[]
+        original=x.PrivateTree.read
+        def logged(tree,path,maximum):
+            reads.append(path)
+            return original(tree,path,maximum)
+        with patch.object(x.PrivateTree,"read",logged), \
+             patch.object(h,"load_backbone_bytes",side_effect=AssertionError("no encoder")):
+            with self.assertRaises(h.NasoFieldError):
+                x.extract(**self.args)
+        self.assertFalse(any(p.startswith(("test/","encoder/","validation/")) for p in reads))
+        self.assertFalse((self.root/self.args["output"]).exists())
+
+    def test_test_legacy_approval_and_missing_frozen_gate_block(self):
+        self.stage("test")
+        old={k:self.approval[k] for k in x.APPROVAL_FIELDS}
+        old["schema"]=x.APPROVAL_SCHEMA
+        self.write_json(self.args["approval"],old)
+        self.args["approval_sha256"]=h._digest((self.root/self.args["approval"]).read_bytes())
+        self.assert_gate_blocked_before_pixels()
+        self.pin_stage()
+        del self.args["calibration"]
+        self.assert_gate_blocked_before_pixels()
+
+    def test_test_calibration_tamper_and_blocked_status(self):
+        self.stage("test")
+        path=self.root/self.args["calibration"]
+        original=path.read_bytes()
+        self.write(self.args["calibration"],original+b" ")
+        self.assert_gate_blocked_before_pixels()
+        bad=json.loads(original)
+        bad["status"]="calibration_blocked"
+        bad["selection"]=None
+        self.write_json(self.args["calibration"],bad)
+        self.pin_stage() # even re-pinned, blocked calibration is not feasible
+        self.assert_gate_blocked_before_pixels()
+
+    def test_test_calibration_review_binding_and_counts(self):
+        self.stage("test")
+        bad=json.loads((self.root/self.args["calibration"]).read_bytes())
+        bad["selection"]["counts"][str(sorted(fixtures.TARGETS)[0])]["total"]+=1
+        self.write_json(self.args["calibration"],bad)
+        self.pin_stage()
+        self.assert_gate_blocked_before_pixels()
+        self.stage("test")
+        review=json.loads((self.root/self.args["fit_review"]).read_bytes())
+        review["assets"][0]["full_frame_sha256"]="0"*64
+        self.write_json(self.args["fit_review"],review);self.pin_stage()
+        self.assert_gate_blocked_before_pixels()
+
+    def test_train_and_validation_do_not_accept_test_gate_inputs(self):
+        for split in ("train","validation"):
+            self.stage(split)
+            self.args["calibration"]="metadata/validation/no-file.json"
+            self.assert_gate_blocked_before_pixels()
+
+    def test_test_separate_approval_evidence_and_path_roles(self):
+        self.stage("test")
+        self.write(self.args["test_approval_evidence"],(self.root/self.args["evidence"]).read_bytes())
+        self.pin_stage()
+        self.assert_gate_blocked_before_pixels()
+        self.stage("test")
+        self.args["calibration"]="test/misplaced.png"
+        self.assert_gate_blocked_before_pixels()
 
     def test_nonfinite_mock_vector_no_output(self):
         self.stage("train")
