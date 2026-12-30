@@ -47,6 +47,7 @@ FIELDS = ("asset_id", "modality", "disposition", "exclusion_reason", "split",
           "label_kind", "aphia_id", "accepted_name", "label_review",
           "label_evidence_url", "license", "rights_review", "rights_evidence_url",
           "photo_source_url", "attribution", *HASH_FIELDS,
+          "specimen_condition", "life_stage", "sex", "view_orientation",
           "full_frame_review", "fish_only_review", "background_only_review")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 POSITIVE_INT = re.compile(r"[1-9][0-9]*\Z")
@@ -150,6 +151,21 @@ def _validate(row, targets):
                     or row["accepted_name"].startswith("Naso ")
                     or len(row["accepted_name"].split()) != 2):
                 errors.append("invalid_other_fish_label")
+    if kind == "nonfish":
+        for key in ("specimen_condition", "life_stage", "sex", "view_orientation"):
+            if row[key] != "not_applicable":
+                errors.append("invalid_" + key)
+    else:
+        allowed_condition = ("preserved", "fresh", "live_controlled") if row["modality"] == "controlled" else ("live_underwater",)
+        if row["specimen_condition"] not in allowed_condition:
+            errors.append("invalid_specimen_condition")
+        if row["life_stage"] not in ("juvenile", "subadult", "adult", "unknown"):
+            errors.append("invalid_life_stage")
+        if row["sex"] not in ("male", "female", "unknown"):
+            errors.append("invalid_sex")
+        if row["view_orientation"] not in (("lateral",) if row["modality"] == "controlled"
+                                           else ("lateral", "oblique", "not_observable")):
+            errors.append("invalid_view_orientation")
     matched_required = row["modality"] == "underwater" and kind != "nonfish"
     if row["full_frame_review"] not in ("pending", "verified"):
         errors.append("invalid_full_frame_review")
@@ -221,7 +237,10 @@ def audit_naso_manifest(manifest, plan):
                       and groups["source_group"] >= 2
                       and (stage != "underwater" or
                            (groups["photographer_group"] >= 5 and groups["site_group"] >= 2)))
+            strata = {field: dict(sorted(Counter(r[field] for r in rows).items()))
+                      for field in ("specimen_condition", "life_stage", "sex", "view_orientation")}
             support.append({"modality": stage, "split": split, "label": label,
+                            "image_counts_by_declared_stratum": strata,
                             "images": len(rows), "distinct_declared_groups": groups,
                             "minimum_capture_groups": minimum,
                             "minimum_source_groups": 2,

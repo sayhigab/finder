@@ -38,6 +38,11 @@ def make_row(i, stage="controlled", split="test", kind="target", aphia=219665):
         source_group=token(f"source-{partition}-{i % 2}"),
         photographer_group=token(f"person-{partition}-{i % 5}") if stage == "underwater" else "",
         site_group=token(f"site-{partition}-{i % 2}") if stage == "underwater" else "",
+        specimen_condition="not_applicable" if kind == "nonfish" else (
+            "live_underwater" if stage == "underwater" else "fresh"),
+        life_stage="not_applicable" if kind == "nonfish" else "unknown",
+        sex="not_applicable" if kind == "nonfish" else "unknown",
+        view_orientation="not_applicable" if kind == "nonfish" else "lateral",
         full_frame_review="pending",
         fish_only_review="pending" if stage == "underwater" and kind != "nonfish" else "not_applicable",
         background_only_review="pending" if stage == "underwater" and kind != "nonfish" else "not_applicable",
@@ -128,6 +133,20 @@ class NasoManifestTests(unittest.TestCase):
         self.assertIn("invalid_photographer_group", result["validation_errors"])
         self.assertIn("invalid_site_group", result["validation_errors"])
         self.assertNotIn("raw-location", json.dumps(result))
+
+    def test_conditions_separate_preserved_from_live_and_unknown_is_preserved(self):
+        a = make_row(1)
+        a["specimen_condition"] = "preserved"
+        b = make_row(2, stage="underwater")
+        b["specimen_condition"] = "preserved"
+        report = self.audit([a,b])
+        self.assertIn("invalid_specimen_condition", report["validation_errors"])
+        bucket = next(x for x in report["support"] if x["modality"] == "controlled"
+                      and x["split"] == "test" and x["label"] == NASO[219665])
+        self.assertEqual(bucket["image_counts_by_declared_stratum"]["specimen_condition"], {"preserved":1})
+        self.assertEqual(bucket["image_counts_by_declared_stratum"]["life_stage"], {"unknown":1})
+        a["view_orientation"] = "oblique"
+        self.assertIn("invalid_view_orientation", self.audit([a])["validation_errors"])
 
     def test_underwater_matched_views_flagged_on_same_original_not_counted_as_samples(self):
         a, b = make_row(1, stage="underwater"), make_row(2, stage="underwater")
