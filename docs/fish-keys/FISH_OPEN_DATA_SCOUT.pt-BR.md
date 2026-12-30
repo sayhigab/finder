@@ -51,3 +51,5 @@ verificada visualmente. Suficiência depende do gate original, não destes totai
 ## Execução real de pré-triagem
 
 Em 30/12/2026, o comando consultou os três alvos fixados de *Acanthurus* (IDs iNaturalist verificados, três consultas delimitadas) e retornou 9/32/24 observações recentes. Após filtros conservadores de localização pública e demais requisitos, restaram 8/27/23 observações estritas, 11/35/30 IDs de fotos, 6/15/13 proxies observador-dia-célula, 3/7/6 observadores e 3/6/4 células, respectivamente. Zero colisões de identidade de foto/observação entre alvos declarados. Nenhum dos três alcançou o piso externo de 20 grupos nem foi marcado elegível. Não confundir esta população filtrada (células 0,25° e precisão pública ≤5 km) com a pré-triagem anterior, menos restritiva. O resultado demonstra execução do programa com metadados reais, não identificação visual ou independência científica.
+
+As contagens da triagem ajudam a priorizar dados, não a escolher classes por desempenho. A [bancada de recuperação visual](FISH_DEV_RETRIEVAL.pt-BR.md) fornece uma comparação técnica em acervo previamente exposto, separada de teste e treino científico.

@@ -51,3 +51,43 @@ o mesmo crop em PNG RGB em memória e usa o preprocessing congelado existente.
 Descritores CLS de 384 dimensões normalizados, CPU uma thread, sem acesso à rede
 via sockets Python durante a execução. A opção mantém status desenvolvimento;
 o teste sintético dessa integração usa encoder mock, não pesos reais.
+
+## Reprodução real do ensaio técnico Naso — 30/12/2026
+
+A execução do módulo integrado, em CPU, reproduziu exatamente os resultados do
+script experimental prévio sobre os 32 originais [FDA/RSSL de espécimes Naso](NASO_STAGE1_METADATA_PREFLIGHT.pt-BR.md)
+com direitos individuais já verificados (crédito das fotos: Jeff Williams/FDA,
+conforme a ficha original de cada ativo). Nenhum novo exemplar, partição de teste,
+modelo ajustado ou peso especializado foi introduzido. Todos os 32 vouchers já
+haviam sido vistos em revisão qualitativa, vêm de uma única colaboração e têm
+rótulos nominais documentados na fonte. Os bytes e SHA-256 dos originais foram
+reconferidos; o manifesto de replay privado preserva os retângulos anteriores,
+limitando somente cinco extremos ao último pixel da imagem quando coincidiam
+com o tamanho da dimensão. Essa conversão não muda o corte nem sua disjunção
+com os retângulos; a revisão e os originais foram preservados.
+
+As consultas são os 28 vouchers de nove rótulos com ao menos outro voucher do
+mesmo rótulo; cada galeria tem os outros 31 vouchers dos 13 rótulos nominais,
+incluindo os singletons como distratores. O método de recuperação é fixo, sem
+ajuste de pesos, e as classificações por similaridade são comparações internas:
+
+| Descritor | Correspondências / consultas | Micro | Macro |
+|---|---:|---:|---:|
+| Forma | 3/28 | 10,71% | 11,11% |
+| Cor | 4/28 | 14,29% | 11,11% |
+| Combinado | 3/28 | 10,71% | 9,26% |
+| DINOv2-S/14 genérico congelado | 18/28 | 64,29% | 61,11% |
+
+A referência uniforme da galeria é 7,37% em expectativa micro. O encoder oficial
+Apache-2.0, revisão `ed25f3a31f01632728cabb09d1542f84ab7b0056`, foi carregado dos
+bytes oficiais já pinados; os vetores de 384 dimensões foram finitos, sem rede
+ou treinamento. O replay confirmou as contagens e médias dos quatro métodos.
+Não foi possível descartar sobreposição com imagens do pré-treinamento.
+Possíveis atalhos incluem fundo, coloração de captura e padrão do acervo;
+consulta e galeria não são fontes independentes e labels com dois a quatro
+exemplares são amostras mínimas. **O resultado de 64,29% é recuperação interna
+exploratória de Naso, não acurácia do Finder, não validação de espécies no
+Brasil e não satisfaz a meta de 80% em teste independente.** Nenhuma imagem,
+identificador individual, manifesto privado ou peso é publicado. A seleção do
+piloto brasileiro não foi alterada; aquisição e avaliação independentes
+continuam necessárias.
