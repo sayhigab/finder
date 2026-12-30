@@ -1,7 +1,7 @@
 # Finder — pré-viabilidade de imagens controladas de *Naso* (etapa 1)
 
-**Data da consulta:** 30/12/2026 UTC (29/12/2026 no horário de Brasília).  
-**Escopo aprovado:** gênero *Naso*, primeiro imagens laterais de exemplares em condição controlada, depois fotografias subaquáticas de indivíduos vivos em campo. Os dois domínios serão validados separadamente.  
+**Data da consulta:** 30/12/2026 UTC (29/12/2026 no horário de Brasília).
+**Escopo aprovado:** gênero *Naso*, primeiro imagens laterais de exemplares em condição controlada, depois fotografias subaquáticas de indivíduos vivos em campo. Os dois domínios serão validados separadamente.
 **Estado:** pré-viabilidade documental e de licenças; nenhuma fotografia foi baixada ou inspecionada visualmente nesta etapa. Não houve treinamento, seleção final de classes, predição ou cálculo de desempenho.
 
 ## 1. Critérios e unidade de evidência
@@ -111,4 +111,3 @@ Próximo passo controlado:
 Uma segunda verificação independente reproduziu a consulta GBIF (346 ocorrências, 99 menções laterais restritas, 187 registros de mídia individualmente licenciados como permissivos) e a consulta FDA (38 registros e contagens por espécie), verificou duas páginas FDA e conferiu a unicidade dos 32 vouchers e URLs da imagem no manifesto. Isso confirma a consistência documental da pré-viabilidade, não constitui revisão biológica independente dos pixels de cada exemplar. A revisão visual permanece pendente.
 
 Nenhuma imagem/arquivo de pesos foi baixado, nenhum modelo treinado ou avaliado, nenhuma coleta foi artificialmente criada, não houve gasto, contato com a instituição, mudança de repositório ou publicação de mídias.
-

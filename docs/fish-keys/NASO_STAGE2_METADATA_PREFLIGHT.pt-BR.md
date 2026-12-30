@@ -69,7 +69,7 @@ A revisão [Lim & Tan 2023, p. 1](https://lkcnhm.nus.edu.sg/wp-content/uploads/s
 - Bali, *elegans*: 2 observações, 3 fotos, 1 observador, 1 observador–dia, ambas observações com consenso comunitário estrito.
 - Bali, *lituratus*: 9 observações, 10 fotos, 6 observadores, 8 observador–dias, todas as observações com consenso comunitário estrito.
 - 1 observador aparece nas duas espécies nessa região, nenhum par observador–dia comum; no conjunto mundial inicial, 15 observadores comuns, nenhum par observador–dia comum. Isso não comprova mesma estação, evento, indivíduo independente nem coocorrência.
-  
+
 Bali isolada não sustenta teste robusto do par; não escolher região por conveniência, nem utilizar distribuição como regra rígida de exclusão. Buscar outros estratos compartilhados quando houver suporte, sem vazar localização associada a registros sensíveis.
 
 ## Decisão e sequência proposta (provisória)
@@ -85,4 +85,3 @@ Antes de adquirir imagens ou treinar na etapa 2, após a validação da etapa 1:
 5. Relatar top-1 de espécie, desempenho por classe, suporte de grupos, intervalos de incerteza, cobertura/abstenção e falsa aceitação de desconhecidos. O objetivo de 80% de espécie requer teste independente com suporte adequado; acerto de gênero/família ou precisão somente em aceitos não substitui top-1 de espécie. Nenhum resultado numérico de modelo está disponível neste levantamento.
 
 **Conclusão:** material documental abundante para investigar um piloto restrito de etapa 2; evidência atual não demonstra elegibilidade real, separação por caracteres, nem alcance dos 80%. Etapa 1 controlada permanece primeiro. Nenhuma foto baixada, nenhum treino, nenhuma modificação de repositório e nenhum gasto nesta investigação.
-
