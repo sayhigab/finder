@@ -91,3 +91,46 @@ Brasil e não satisfaz a meta de 80% em teste independente.** Nenhuma imagem,
 identificador individual, manifesto privado ou peso é publicado. A seleção do
 piloto brasileiro não foi alterada; aquisição e avaliação independentes
 continuam necessárias.
+
+## Opção experimental: três regiões horizontais de tokens (sem treino)
+
+A opção explícita `--experimental-regions` só funciona junto de
+`--backbone model.safetensors --backbone-config config.json` e não altera
+os descritores, resultados ou saída padrão. Ela mantém todas as verificações
+do manifesto e da origem/crop, o verificador dos pesos/configuração e o
+encoder congelado sem acesso a sockets Python. Nenhum arquivo de holdout é
+necessário.
+
+No mesmo forward pass que produz o CLS, os 256 tokens não-CLS são organizados
+em grade 16 × 16 de patches de 14 × 14 pixels. O retângulo real do letterbox
+é obtido pela mesma função usada pelo preprocessing. Somente tokens cujos
+centros estão dentro desse retângulo são usados. Dividem-se as coordenadas
+horizontais normalizadas do retângulo em três intervalos de mesma largura
+(esquerda, centro, direita), sem segmentação anatômica. Para cada intervalo,
+calcula-se a média dos tokens e sua normalização L2. Formatos/dtype inválidos,
+NaN/Inf, norma nula/não finita ou região vazia bloqueiam a execução. O método
+não afirma que os tokens sejam livres de influência de padding ou fundo.
+
+Além de todos os métodos fixos de referência, a opção registra somente
+agregados dos três métodos abaixo:
+
+- `three_regions_direct`: média dos três produtos internos correspondentes.
+- `three_regions_reverse_max`: máximo entre a média direta e a média após
+  inverter a ordem das regiões de um dos descritores.
+- `cls_and_regions_equal_weight`: 50% produto interno CLS e 50% máximo acima.
+
+A comparação direta/reversa não espelha nem reencoda a imagem. Consultas,
+galerias, critérios de inclusão, desempate por SHA-256 e política de
+abstenção de alegações permanecem exatamente os mesmos. Nenhum ajuste de
+pesos, treinamento, confiança, imagem, nome individual, vetor ou resultado
+por espécime é exportado pelo módulo.
+
+A implementação foi testada com entradas sintéticas de ambas orientações,
+exclusão dos centros no padding, regiões vazias, forma/dtype e valores
+inválidos, comparação reversa, desempate, bloqueio de sockets e manifesto
+holdout, ausência de pesos, e estabilidade dos métodos padrão. O caminho
+positivo do CLI usa tokens simulados; o subprocesso real testa a execução
+padrão e a falha segura do argumento experimental sem pesos. Não foi feita
+nova execução com pesos ou fotos reais nesta implementação. O ensaio prévio
+separado nas fotos já vistas não demonstra identificação independente,
+e não constitui validação científica ou critério de seleção do método.
