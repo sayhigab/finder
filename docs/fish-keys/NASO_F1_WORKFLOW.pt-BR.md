@@ -23,7 +23,7 @@ python -m unittest discover -s tests -q
 finder-audit --help
 ```
 
-Os testes opcionais podem ser ignorados quando extras não estão disponíveis; um teste verde verifica contratos de software, não validade científica. A carga real do DINOv2 com checkpoint local de terceiro tem [procedência, hashes e procedimento](NASO_F1_DINOV2_REAL_SMOKE.pt-BR.md). Não há download automático pelo Finder.
+Os testes opcionais podem ser ignorados quando extras não estão disponíveis; um teste verde verifica contratos de software, não validade científica. A carga real do DINOv2 com checkpoint local de terceiro tem [procedência e hashes](NASO_F1_DINOV2_REAL_SMOKE.pt-BR.md) e [teste técnico opcional reproduzível](NASO_F1_DINOV2_OPTIONAL_SMOKE.pt-BR.md). Não há download automático pelo Finder.
 
 ## Fluxo cientificamente bloqueado para treino real
 
@@ -33,6 +33,6 @@ Os testes opcionais podem ser ignorados quando extras não estão disponíveis; 
 4. **Treinar só a cabeça do Finder.** [Contrato](NASO_F1_TRAIN_ONLY.pt-BR.md) do módulo `finder_audit.naso_field_fit` aprende o classificador supervisionado de espécies sobre o encoder genérico congelado. Não é treinamento inteiro do zero; não usar dados heldout.
 5. **Calibrar e congelar.** [Avaliação](NASO_F1_EVALUATION.pt-BR.md), `finder_audit.naso_field_eval calibrate`, margem bruta, metas explícitas e quatro estratos desconhecidos. Se inviável, abster-se e não abrir teste.
 6. **Teste independente.** Mesmo módulo `test` com pin de calibração e aprovação externa independente, top-1 e macro, cobertura, falsa aceitação, vistas pareadas, grupos e intervalos. Não alterar classe/limiar em resposta ao teste. Revisão científica externa antecede qualquer liberação.
-7. **Inferência local futura.** [Cabeça offline](NASO_F1_OFFLINE_HEAD.pt-BR.md), `finder_audit.naso_field_head`. No contrato atual a saída necessariamente se abstém, mesmo com ranking de logits. A saída de espécie e a identificação hierárquica confiável não estão liberadas.
+7. **Inferência local futura.** [Cabeça offline](NASO_F1_OFFLINE_HEAD.pt-BR.md), `finder_audit.naso_field_head`. No contrato atual a saída necessariamente se abstém, mesmo com ranking de logits. A saída de espécie e a identificação hierárquica confiável não estão liberadas. O [reconciliador documental de ranks](TAXONOMIC_RECONCILE_OFFLINE.pt-BR.md) é uma ferramenta separada: só retorna hipótese tentativa com evidência externa revisada daquele rank, ou abstenção; logits por si sós não fornecem evidência.
 
 Os manifestos, fotos e parâmetros privados de aprovação não fazem parte do repositório e não devem ser publicados. O dataset, os pesos de base e o código Finder têm direitos distintos. O próximo marco científico é resolver rótulos revisados e suporte agrupado independente, sem baixar os critérios para obter uma pontuação conveniente.
