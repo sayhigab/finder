@@ -98,7 +98,7 @@ def _https(value):
         return False
 
 
-def _validate(row, targets, *, split_options=None):
+def _validate(row, targets, *, split_options=None, exclusion_reasons=None):
     """Return field-based reason codes only; never interpolate private values."""
     errors = []
     if not HEX64.fullmatch(row["asset_id"]):
@@ -108,7 +108,8 @@ def _validate(row, targets, *, split_options=None):
     if row["disposition"] == "excluded":
         if row["split"]:
             errors.append("excluded_row_assigned_split")
-        if row["exclusion_reason"] not in EXCLUSION_REASONS:
+        allowed_exclusions = EXCLUSION_REASONS if exclusion_reasons is None else exclusion_reasons
+        if row["exclusion_reason"] not in allowed_exclusions:
             errors.append("invalid_exclusion_reason")
         return errors
     if row["disposition"] != "included":

@@ -14,7 +14,7 @@ from finder_audit.naso_field_manifest import (
     CANDIDATES, ELEGANS, FIELD_FIELDS, LITURATUS, TARGET_MIN, PROTOCOL,
     audit_naso_field_manifest,
 )
-from finder_audit.naso_manifest import NASO, SNAPSHOT
+from finder_audit.naso_manifest import NASO, SNAPSHOT, _validate
 
 KEY = b"synthetic-field-only-test-not-a-real-key"
 TARGETS = sorted(CANDIDATES)  # synthetic fixture, not a real class lock
@@ -149,6 +149,17 @@ class NasoFieldManifestTests(unittest.TestCase):
         self.assertEqual(result["excluded_valid_rows"],1)
         self.assertIn("rights_not_explicitly_eligible",result["validation_errors"])
         self.assertIn("label_not_doubly_verified",result["validation_errors"])
+
+    def test_bridge_exclusion_reason_is_field_only_and_aggregated(self):
+        a=make_row(1)
+        a.update(disposition="excluded",split="",exclusion_reason="group_bridge_conflict")
+        result=self.audit([a])
+        self.assertEqual(result["excluded_valid_rows"],1)
+        self.assertEqual(result["exclusion_counts"],{"group_bridge_conflict":1})
+        self.assertEqual(result["included_valid_rows"],0)
+        self.assertIn("invalid_exclusion_reason",_validate(a,frozenset(TARGETS)))
+        a["split"]="train"
+        self.assertIn("excluded_row_assigned_split",self.audit([a])["validation_errors"])
 
     def test_transitive_group_graph_and_overlaps(self):
         a,b,c = make_row(1,"train"),make_row(2,"validation"),make_row(3,"test")

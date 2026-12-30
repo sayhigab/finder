@@ -9,7 +9,7 @@ from datetime import date
 import json
 from pathlib import Path
 
-from .naso_manifest import (FIELDS, HASH_FIELDS, HEX64, NASO, SNAPSHOT, _validate)
+from .naso_manifest import (FIELDS, HASH_FIELDS, HEX64, NASO, SNAPSHOT, EXCLUSION_REASONS, _validate)
 from .provenance import file_sha256
 
 PROTOCOL = "naso_field_v1"
@@ -18,6 +18,7 @@ ELEGANS = 278005
 LITURATUS = 219665
 FIELD_SPLITS = {"underwater": ("train", "validation", "test")}
 FIELD_FIELDS = (*FIELDS, "duplicate_group")
+FIELD_EXCLUSION_REASONS = EXCLUSION_REASONS | {"group_bridge_conflict"}
 GROUP_FIELDS = (*HASH_FIELDS, "duplicate_group")
 TARGET_MIN = {"train": 30, "validation": 15, "test": 20}
 CONTROL_BUCKETS = ("unseen_elegans", "other_unseen_congener", "other_fish", "nonfish")
@@ -196,7 +197,8 @@ def audit_naso_field_manifest(manifest, plan, rationale):
                 errors["wrong_column_count"] += 1
                 continue
             row = {key: value.strip() for key, value in raw.items()}
-            problems = _validate(row, targets, split_options=FIELD_SPLITS)
+            problems = _validate(row, targets, split_options=FIELD_SPLITS,
+                                 exclusion_reasons=FIELD_EXCLUSION_REASONS)
             if row["modality"] != "underwater":
                 problems.append("field_only_modality_required")
             if row["duplicate_group"] and not HEX64.fullmatch(row["duplicate_group"]):
