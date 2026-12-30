@@ -36,12 +36,15 @@ relatório. A ausência de uma correspondência não reidentifica vouchers.
 Somente arquivos JSONL diretos, regulares, na pasta explícita `knowledge`;
 sem recursão, links (abertura POSIX no-follow), leitura de pastas `historical`, `rank-evidence`
 ou `knowledge-cc-by-sa`. O ledger explícito é o único JSON de autoridade
-lido. Registros com `inference_eligible:false`, afirmações taxonômicas
+lido. Autoridade, citação e data devem corresponder exatamente ao ledger
+WoRMS; cada mapeamento deve ter a proveniência REST WoRMS de nome e
+classificação correspondente. O hash sozinho não certifica a autoridade. Registros com `inference_eligible:false`, afirmações taxonômicas
 provisórias/de rank diferente, mapeamento não exato ou declaração de licença
 não reconhecida são excluídos e contados uma única vez, nessa ordem, após os
 filtros da consulta. Contagens de exclusão incluem nomes nominais associados
 ao alvo no ledger (incluindo aliases bloqueados). Não há modo de promoção.
-A verificação de licença é conservadora, da declaração factual existente,
+A verificação de licença rejeita variantes restritivas NC, ND e SA mesmo em
+declarações mistas; é conservadora, da declaração factual existente,
 e não uma nova auditoria jurídica; registros não reconhecidos podem exigir
 revisão humana.
 

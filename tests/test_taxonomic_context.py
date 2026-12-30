@@ -9,12 +9,15 @@ import tempfile
 import unittest
 
 from finder_audit import taxonomic_context as context
+from finder_audit.taxonomic_reconcile import SPECIES_LEDGER_AUTHORITY, _ledger_citation
 
 
 def mapping(report, name="Example alpha", source_id=10, target=10, status="accepted"):
     return {"report": report, "name_in_source": name, "aphia_id_in_source": source_id,
             "accepted_name": "Example alpha" if target == 10 else "Example beta",
-            "accepted_aphia_id": target, "status": status}
+            "accepted_aphia_id": target, "status": status,
+            "name_source": f"https://www.marinespecies.org/rest/AphiaRecordByAphiaID/{source_id}",
+            "source": f"https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/{target}"}
 
 
 def fact(character_id="body_depth", name="Example alpha", **updates):
@@ -39,8 +42,8 @@ class ContextTests(unittest.TestCase):
         self.ledger = self.root / "taxonomy.json"
         self.payload = {
             "schema_version": "1.0", "retrieved_on": "2026-12-27",
-            "authority": "World Register of Marine Species (WoRMS), synthetic test",
-            "citation": "Synthetic ledger; not WoRMS data",
+            "authority": SPECIES_LEDGER_AUTHORITY,
+            "citation": _ledger_citation("2026-12-27"),
             "nodes_by_aphia_id": {"10": {"rank": "species", "name": "Example alpha"},
                                   "11": {"rank": "species", "name": "Example beta"},
                                   "12": {"rank": "genus", "name": "Example"}},
@@ -72,6 +75,7 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(page["pagination"]["total_matches"], 2)
         self.assertEqual(page["pagination"]["next_offset"], 1)
         self.assertEqual(page["records"][0]["fact"], first)
+        self.assertNotIn("inference_eligible", page["records"][0]["fact"])
         self.assertEqual(page["excluded"]["identity_not_exact"], 1)
         following = self.query(limit=1, offset=1)
         self.assertEqual(following["records"][0]["fact"], second)
@@ -130,6 +134,59 @@ class ContextTests(unittest.TestCase):
         for kwargs in ({"limit": 0}, {"limit": 201}, {"offset": -1}, {"modality": "photo"}):
             with self.assertRaises(ValueError):
                 self.query(**kwargs)
+
+    def test_wrong_authority_or_mapping_provenance_is_blocked_even_when_repinned(self):
+        self.write("KEY-1-data.jsonl", fact())
+        original = copy.deepcopy(self.payload)
+        for field, value in (
+            ("authority", SPECIES_LEDGER_AUTHORITY + "; CAS"),
+            ("authority", "Catalog of Fishes plus World Register of Marine Species (WoRMS)"),
+            ("citation", _ledger_citation("2026-12-28")),
+            ("citation", _ledger_citation("2026-12-27").replace("marinespecies.org", "example.invalid")),
+            ("retrieved_on", "2026-12-28"),
+        ):
+            with self.subTest(field=field, value=value):
+                self.payload = copy.deepcopy(original)
+                self.payload[field] = value
+                self.pin()
+                with self.assertRaises(ValueError):
+                    self.query()
+        for field, value in (
+            ("name_source", "https://example.invalid/rest/AphiaRecordByAphiaID/10"),
+            ("name_source", "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/11"),
+            ("name_source", "https://www.marinespecies.org/foreign/10"),
+            ("source", "https://www.marinespecies.org.example.invalid/rest/AphiaClassificationByAphiaID/10"),
+            ("source", "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/11"),
+            ("source", "https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/10?foreign=true"),
+            ("accepted_name", "Example gamma"),
+            ("aphia_id_in_source", 11),
+        ):
+            with self.subTest(field=field, value=value):
+                self.payload = copy.deepcopy(original)
+                self.payload["species_mappings"][0][field] = value
+                self.pin()
+                with self.assertRaises(ValueError):
+                    self.query()
+        self.payload = copy.deepcopy(original)
+        self.payload["species_mappings"][2]["name_source"] = "https://example.invalid/alias"
+        self.pin()
+        with self.assertRaises(ValueError):
+            self.query()
+
+    def test_restrictive_license_declarations_not_promoted(self):
+        denied = [
+            "CC BY-NC 4.0", "CC BY–ND 4.0", "CC-BY-SA-4.0",
+            "CC BYNCND4.0", "CC BY NC SA", "CC BY 4.0; CC-BY-ND 3.0",
+            "Public Domain; CC BY-SA 4.0", "CC BY (NonCommercial)",
+            "CC BY 4.0; No Derivatives", "CC BY (ShareAlike)",
+            "CC BY 4.0; https://creativecommons.org/licenses/by-nc/4.0/",
+        ]
+        for license in denied:
+            with self.subTest(license=license):
+                self.assertFalse(context._license_allowed(license))
+        for license in ("CC BY 4.0", "CC-BY-3.0-AU", "CC0-1.0", "Public Domain",
+                        "CC BY 3.0 AU (texto; imagens excluídas)"):
+            self.assertTrue(context._license_allowed(license))
 
     def test_malformed_fact_fails_closed_and_module_cli_is_path_free(self):
         self.write("KEY-1-data.jsonl", fact(source={}))

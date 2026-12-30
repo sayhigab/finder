@@ -9,7 +9,9 @@ from pathlib import Path
 import re
 import stat
 
-from .taxonomic_reconcile import MAX_LEDGER, HEX64, _load, _unique, _invalid_constant
+from .taxonomic_reconcile import (MAX_LEDGER, HEX64, SPECIES_LEDGER_AUTHORITY,
+                                  _load, _unique, _invalid_constant, _ledger_citation,
+                                  _worms_name_source, _worms_lineage_source)
 
 
 SCHEMA = "finder-taxonomic-context-v1"
@@ -46,12 +48,12 @@ def _ledger(path, digest, target):
     _need(isinstance(digest, str) and HEX64.fullmatch(digest), "Exact ledger SHA-256 required")
     payload, actual = _load(path, MAX_LEDGER, digest)
     _need(payload.get("schema_version") == "1.0"
-          and _text(payload.get("authority"))
-          and "World Register of Marine Species (WoRMS)" in payload["authority"]
-          and _text(payload.get("citation")), "WoRMS species ledger required")
+          and payload.get("authority") == SPECIES_LEDGER_AUTHORITY, "WoRMS species ledger required")
     snapshot = payload.get("retrieved_on")
     _need(isinstance(snapshot, str) and date.fromisoformat(snapshot).isoformat() == snapshot,
           "Invalid authority snapshot")
+    _need(payload.get("citation") == _ledger_citation(snapshot),
+          "Invalid WoRMS ledger citation")
     nodes = payload.get("nodes_by_aphia_id")
     mappings = payload.get("species_mappings")
     _need(isinstance(nodes, dict) and isinstance(mappings, list)
@@ -66,7 +68,19 @@ def _ledger(path, digest, target):
     for rec in mappings:
         _need(isinstance(rec, dict) and _text(rec.get("report"))
               and _text(rec.get("name_in_source")) and _text(rec.get("status"))
-              and _id(rec.get("accepted_aphia_id")), "Invalid source mappings")
+              and _id(rec.get("accepted_aphia_id")) and _id(rec.get("aphia_id_in_source")),
+              "Invalid source mappings")
+        accepted_id = rec["accepted_aphia_id"]
+        source_id = rec["aphia_id_in_source"]
+        accepted_node = nodes.get(str(accepted_id))
+        _need(isinstance(accepted_node, dict) and accepted_node.get("rank") == "species"
+              and _text(accepted_node.get("name")) and accepted_node["name"] == rec.get("accepted_name")
+              and _worms_name_source(rec.get("name_source"), source_id)
+              and _worms_lineage_source(rec.get("source"), accepted_id),
+              "Invalid WoRMS nominal mapping provenance")
+        if rec["status"] == "accepted":
+            _need(source_id == accepted_id and rec["name_in_source"] == rec["accepted_name"],
+                  "Accepted mapping is not an exact identity")
         index[(rec["report"], rec["name_in_source"])].append(rec)
         if rec["accepted_aphia_id"] == target:
             _need(rec.get("accepted_name") == name, "Contradictory target accepted name")
@@ -104,9 +118,15 @@ def _license_allowed(value):
     if not _text(value):
         return False
     normalized = re.sub(r"[-_]+", " ", value.casefold())
-    if re.search(r"\bcc\s*by\s*(?:nc\s*)?sa\b", normalized):
-        return False
-    if re.match(r"^cc\s*by\s*(?:nc|nd|sa)\b", normalized):
+    # Reject explicit restrictive variants anywhere in the declaration, even
+    # if another permissive declaration precedes them. Normalise separators
+    # (including Unicode punctuation) and detect compact/hyphenated CC tokens.
+    restriction = re.sub(r"[^a-z0-9]+", " ", value.casefold())
+    if (re.search(r"\b(?:cc\s*)?by\s*(?:nc|nd|sa)(?:\s*(?:nc|nd|sa))*"
+                  r"(?=\b|[0-9])", restriction)
+            or re.search(r"\b(?:non\s*commercial|no\s*derivatives?|"
+                         r"no\s*derivs?|share\s*alike)\b", restriction)
+            or re.search(r"\b(?:nc|nd|sa)\b", restriction)):
         return False
     return bool(re.match(r"^(?:cc\s*0\b|cc\s*by(?:\s|[0-9]|$)"
                          r"|public domain\b|pd\b|domínio público\b|no copyright\b"
