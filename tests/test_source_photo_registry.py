@@ -122,6 +122,23 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(out["states"],{"quarantined":4})
         self.assertEqual(out["quarantine_reasons"]["voucher_capture_or_label_conflict"],2)
 
+    def test_tiff_school_and_source_series_not_focal(self):
+        a,b=self.row(1),self.row(2)
+        buf=io.BytesIO()
+        Image.new("RGB",(4,3),(7,2,4)).save(buf,"TIFF")
+        raw=buf.getvalue()
+        a.update(file="article.tif",sha256=self.put("article.tif",raw),bytes=len(raw),
+                 modality="controlled_fresh",source_event="shared study, focal unknown")
+        b.update(modality="natural_underwater_school_context",source_event=a["source_event"])
+        status,out=self.run_cli(self.flags([a,b]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"candidate":1,"contextual_candidate":1})
+        self.assertEqual(out["unique_development_assets"],2)
+        self.assertEqual(out["unique_candidate_or_reviewed_assets"],1)
+        self.assertEqual(out["unique_contextual_assets"],1)
+        self.assertEqual(out["shared_source_event_labels"],1)
+        self.assertEqual(out["known_focal_capture_groups"],0)
+
     def test_no_heldout_and_wrong_pin_or_original(self):
         a=self.row()
         self.assertEqual(self.run_cli(self.flags([a],usage="test"))[0],2)

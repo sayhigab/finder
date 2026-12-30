@@ -18,7 +18,7 @@ arquivos regulares 0600, sem links simbólicos ou hardlinks. Não misture
 dados reservados nessa pasta. Somente basenames. Dados originais, licenças,
 créditos e manifestos permanecem privados. Os arquivos de imagem já precisam
 estar presentes; o programa confere SHA-256 e tamanho, inspeciona integridade
-e dimensões JPEG/PNG de quadro único, sem converter ou regravar a imagem.
+e dimensões JPEG/PNG/TIFF de quadro único, sem converter ou regravar a imagem.
 Limite por imagem 32 MiB/40 megapixels (guard existente); até 4096 registros
 e 16 MiB de JSON por banco. Nenhuma declaração de qualidade visual ou
 individualidade decorre da verificação de formato.
@@ -45,7 +45,7 @@ dados reais nem autorização.
   `document_sha256`, `document_page`, `panel` todos null.
   Foto em artigo: `asset_url` null, `document_url` HTTPS, SHA-256 do PDF,
   número da página (base 1) e `panel` localizador textual exato; SHA do JPEG
-  ou PNG permanece separado do SHA do PDF. A CLI não baixa o PDF nem
+  PNG ou TIFF permanece separado do SHA do PDF. A CLI não baixa o PDF nem
   autentica sua correspondência; o responsável documenta a extração.
 - `photo_credit` atribuição exata ou null se desconhecida (quarentena).
   `license` identificador, `license_url` canônica e `license_evidence`
@@ -64,7 +64,8 @@ dados reais nem autorização.
   identificador taxonômico ou referência privada (ou null), `basis`
   article_label/museum_label/community_label/source_label_only/unknown.
   Não é uma identificação nova, não há resolução taxonômica online.
-- `modality`: natural_underwater, controlled_preserved, controlled_fresh,
+- `modality`: natural_underwater, natural_underwater_school_context,
+  controlled_preserved, controlled_fresh,
   controlled_live, landed ou unknown. Não inferir estágio, preservação,
   localização ou condição pela espécie ou por uma fotografia ambígua.
 - `source_event`, `voucher` (texto privado exato incluindo coleção,
@@ -117,10 +118,17 @@ discordantes ou uma ponte de direitos/qualidade não esclarecidos
 quarentena o grupo inteiro. Entre duplicatas compatíveis, o menor
 record_id é representante determinístico. Fotos diferentes de uma
 mesma captura podem permanecer como dois ativos, não como duas capturas.
+Mesma descrição exata de série em source_event (por exemplo, mesmo estudo,
+autor e sítio) é contada como um rótulo de evento compartilhado, sem
+implicar que dois focais distintos sejam capturas independentes.
 Grupos HMAC de captura conhecidos são contados separadamente; ausência
 de grupo não prova independência.
 
-Estados derivados: candidate, dev_visual_reviewed, duplicate, quarantined.
+Estados derivados: candidate, dev_visual_reviewed, contextual_candidate,
+contextual_visual_reviewed, duplicate, quarantined. Um cardume/contexto
+multi-peixe é conservado no banco mas contado separadamente, fora do
+suporte de focais. TIFF é aceito somente como original de acervo, sem
+conversão para uma entrada de encoder.
 O stdout fornece somente contagens, motivos agregados e SHA do snapshot;
 nenhum ID, URL, observador, coordenada, anotação ou imagem. Não publica
 manifesto/arquivo nem converte registro em ativo de modelo. Este é um

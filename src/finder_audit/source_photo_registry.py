@@ -26,7 +26,8 @@ LICENSES = {f"CC-BY-{ver}": f"https://creativecommons.org/licenses/by/{ver}/"
 LICENSES.update({"CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
                  "PDM-1.0": "https://creativecommons.org/publicdomain/mark/1.0/",
                  "PD": None})
-MODALITIES = ("natural_underwater", "controlled_preserved", "controlled_fresh",
+MODALITIES = ("natural_underwater", "natural_underwater_school_context",
+              "controlled_preserved", "controlled_fresh",
               "controlled_live", "landed", "unknown")
 FIELDS = ("record_id", "file", "sha256", "bytes", "source_page", "asset_url",
           "document_url", "document_sha256", "document_page", "panel",
@@ -134,7 +135,7 @@ def image_info(raw):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         with Image.open(io.BytesIO(raw)) as im:
-            if (im.format not in ("JPEG", "PNG") or getattr(im, "n_frames", 1) != 1
+            if (im.format not in ("JPEG", "PNG", "TIFF") or getattr(im, "n_frames", 1) != 1
                     or not 0 < im.width * im.height <= h.MAX_IMAGE_PIXELS):
                 fail("Unsupported or oversized photo")
             info = {"format": im.format, "width": im.width, "height": im.height}
@@ -243,6 +244,8 @@ def summarize(fd, rows):
         for row in group:
             token = row["record_id"]
             state = ("duplicate" if token != representative else
+                     ("contextual_visual_reviewed" if row["reviews"] else "contextual_candidate")
+                     if row["modality"] == "natural_underwater_school_context" else
                      "dev_visual_reviewed" if row["reviews"] else "candidate")
             audit[token] = {"state": state, "reasons": [], "image": infos[token],
                             "representative": representative}
@@ -314,10 +317,19 @@ def run(args):
             fail("Registry readback mismatch")
         active = [row for row in rows if audit[row["record_id"]]["state"] in
                   ("candidate", "dev_visual_reviewed")]
+        contextual = [row for row in rows if audit[row["record_id"]]["state"] in
+                      ("contextual_candidate", "contextual_visual_reviewed")]
+        retained = active + contextual
+        source_events = Counter(x["source_event"] for x in retained if x["source_event"] is not None)
         return {"registry_sha256": h._digest(raw), "records": len(rows),
                 "states": dict(Counter(x["state"] for x in audit.values())),
                 "quarantine_reasons": dict(Counter(r for x in audit.values() for r in x["reasons"])),
                 "unique_candidate_or_reviewed_assets": len(active),
+                "unique_contextual_assets": len(contextual),
+                "unique_development_assets": len(retained),
+                "declared_source_event_labels": len(source_events),
+                "shared_source_event_labels": sum(n > 1 for n in source_events.values()),
+                "assets_without_source_event": sum(x["source_event"] is None for x in retained),
                 "known_focal_capture_groups": len({x["capture_group"] for x in active if x["capture_group"]}),
                 "assets_without_capture_group": sum(x["capture_group"] is None for x in active)}
 
