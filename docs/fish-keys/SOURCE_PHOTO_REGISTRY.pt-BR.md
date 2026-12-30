@@ -114,7 +114,8 @@ Agrupamento transitivo por SHA exato, URL de mídia exata ou documento
 idêntico+page+panel, e HMAC de duplicata declarado; não afirma igualdade de
 pixels, resolução de aliases, near-duplicates ou indivíduos distintos.
 Mesma mídia com bytes divergentes, metadados de rótulo/licença/crédito
-discordantes ou uma ponte de direitos/qualidade não esclarecidos
+discordantes (inclusive modalidade), identidades focais incompatíveis
+ou uma ponte de direitos/qualidade não esclarecidos
 quarentena o grupo inteiro. Entre duplicatas compatíveis, o menor
 record_id é representante determinístico. Fotos diferentes de uma
 mesma captura podem permanecer como dois ativos, não como duas capturas.

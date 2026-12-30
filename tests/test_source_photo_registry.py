@@ -111,6 +111,19 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(status,0,out)
         self.assertEqual(out["quarantine_reasons"]["capture_label_conflict"],2)
 
+    def test_duplicate_focal_and_modality_conflict(self):
+        a=self.row()
+        b=copy.deepcopy(a);b.update(record_id="alias",capture_group="b"*64)
+        a["capture_group"]="a"*64
+        status,out=self.run_cli(self.flags([a,b]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["quarantine_reasons"]["duplicate_focal_identity_conflict"],2)
+        b["capture_group"]=a["capture_group"]
+        b["modality"]="natural_underwater_school_context"
+        status,out=self.run_cli(self.flags([a,b],"other.json"))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["quarantine_reasons"]["duplicate_metadata_conflict"],2)
+
     def test_unsupported_unknown_and_voucher(self):
         a,b,c,d=self.row(1),self.row(2),self.row(3),self.row(4)
         a["rights_state"]="unknown"

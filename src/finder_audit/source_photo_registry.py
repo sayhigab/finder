@@ -155,7 +155,7 @@ def facts(row):
     # Taxonomic references can differ without a label disagreement. Keep all
     # declarations, compare only the stated name/rank, explicit rights & credit.
     return (row["taxon"]["name"], row["taxon"]["rank"], row["license"],
-            row["license_url"], row["photo_credit"])
+            row["license_url"], row["photo_credit"], row["modality"])
 
 
 def summarize(fd, rows):
@@ -228,6 +228,10 @@ def summarize(fd, rows):
         if len({facts(x) for x in group}) > 1:
             for x in group:
                 reasons[x["record_id"]].add("duplicate_metadata_conflict")
+        if (len({x["capture_group"] for x in group if x["capture_group"] is not None}) > 1
+                or len({x["voucher"] for x in group if x["voucher"] is not None}) > 1):
+            for x in group:
+                reasons[x["record_id"]].add("duplicate_focal_identity_conflict")
         if any(len(z) > 1 for z in same_locators.values()):
             for x in group:
                 reasons[x["record_id"]].add("source_asset_bytes_conflict")
