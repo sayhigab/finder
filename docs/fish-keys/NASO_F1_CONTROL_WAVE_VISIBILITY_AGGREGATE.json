@@ -1,0 +1,159 @@
+{
+  "schema": "finder_naso_f1_control_wave_visibility_aggregate_v1",
+  "source_metadata_roles": {
+    "other_naso": 8,
+    "other_fish": 8,
+    "potential_nonfish": 8
+  },
+  "selection": "recent candidates, four per validation/test witness bank per role, unique observer proxy across waves, not final split",
+  "images": 24,
+  "readers": 2,
+  "field_visibility": {
+    "whole_lateral": {
+      "A": {
+        "O": 3,
+        "N": 8,
+        "I": 13
+      },
+      "B": {
+        "O": 3,
+        "N": 13,
+        "I": 8
+      },
+      "joint_O": 3,
+      "exact": 19
+    },
+    "head_profile": {
+      "A": {
+        "O": 9,
+        "N": 0,
+        "I": 15
+      },
+      "B": {
+        "O": 10,
+        "N": 0,
+        "I": 14
+      },
+      "joint_O": 7,
+      "exact": 19
+    },
+    "flank_pattern": {
+      "A": {
+        "O": 10,
+        "N": 0,
+        "I": 14
+      },
+      "B": {
+        "O": 14,
+        "N": 0,
+        "I": 10
+      },
+      "joint_O": 10,
+      "exact": 20
+    },
+    "peduncle_plates": {
+      "A": {
+        "O": 1,
+        "N": 0,
+        "I": 23
+      },
+      "B": {
+        "O": 2,
+        "N": 0,
+        "I": 22
+      },
+      "joint_O": 1,
+      "exact": 23
+    },
+    "caudal_shape": {
+      "A": {
+        "O": 11,
+        "N": 0,
+        "I": 13
+      },
+      "B": {
+        "O": 14,
+        "N": 0,
+        "I": 10
+      },
+      "joint_O": 11,
+      "exact": 21
+    },
+    "dorsal_pigment": {
+      "A": {
+        "O": 10,
+        "N": 0,
+        "I": 14
+      },
+      "B": {
+        "O": 11,
+        "N": 0,
+        "I": 13
+      },
+      "joint_O": 9,
+      "exact": 21
+    },
+    "anal_pigment": {
+      "A": {
+        "O": 8,
+        "N": 0,
+        "I": 16
+      },
+      "B": {
+        "O": 7,
+        "N": 0,
+        "I": 17
+      },
+      "joint_O": 7,
+      "exact": 23
+    }
+  },
+  "agreement": {
+    "both_fish": 16,
+    "both_apparent_absence": 7,
+    "both_underwater": 21,
+    "both_underwater_nonfish_no_fish": 4,
+    "both_focal_other_fish": 8,
+    "both_naso_not_supported_fish": 3
+  },
+  "role_findings": {
+    "other_naso": {
+      "fish_visible_both": 8,
+      "focal_hypotheses_each": {
+        "Naso": 3,
+        "other_fish": 1,
+        "indeterminate": 4
+      }
+    },
+    "other_fish": {
+      "fish_visible_both": 8,
+      "focal_hypotheses_each": {
+        "other_fish": 7,
+        "indeterminate": 1
+      },
+      "reader_a_any_naso_possible": 6,
+      "reader_b_any_naso_uncertain": 4
+    },
+    "potential_nonfish": {
+      "focal_nonfish_both": 8,
+      "both_apparent_absence": 7,
+      "both_underwater_and_apparent_absence": 4
+    }
+  },
+  "masked_timestamp_review_copy_count": 1,
+  "originals_unchanged": true,
+  "no_confirmed_negative_labels": true,
+  "duplicate_screen_64": {
+    "unique_original_hashes": 64,
+    "unique_observer_proxies": 64,
+    "within_control_pairs": 276,
+    "cross_wave_pairs": 960,
+    "within_wave1_pairs": 780,
+    "dhash_phash_threshold_each": 6,
+    "union_candidates": 0,
+    "cross_stage_not_checked": true
+  },
+  "model_eligible": 0,
+  "training_occurred": false,
+  "accuracy_measured": false
+}
