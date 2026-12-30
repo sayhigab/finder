@@ -134,3 +134,26 @@ padrão e a falha segura do argumento experimental sem pesos. Não foi feita
 nova execução com pesos ou fotos reais nesta implementação. O ensaio prévio
 separado nas fotos já vistas não demonstra identificação independente,
 e não constitui validação científica ou critério de seleção do método.
+
+### Replay real da opção experimental — 30/12/2026
+
+Depois da implementação e revisão, o responsável pela integração executou
+novamente o CLI com `--experimental-regions`, os mesmos 32 originais verificados,
+manifesto privado pinado e os pesos genéricos oficiais. Os quatro resultados de
+referência foram reproduzidos sem mudança. A extensão não fez treinamento;
+nenhum pixel novo ou conjunto independente foi aberto.
+
+| Comparação fixa | Correspondências / consultas | Micro | Macro |
+|---|---:|---:|---:|
+| CLS genérico (referência) | 18/28 | 64,29% | 61,11% |
+| Três regiões diretas | 20/28 | 71,43% | 69,44% |
+| Máximo direto/reverso | 20/28 | 71,43% | 69,44% |
+| CLS + regiões, peso igual | 18/28 | 64,29% | 61,11% |
+
+O replay corresponde exatamente ao ensaio de desenvolvimento anterior. Os dois
+acertos adicionais no mesmo acervo são evidência exploratória para uma hipótese
+de representação por posição, **não** melhoria confirmada de generalização,
+reconhecimento de estruturas anatômicas, seleção do método final ou validação
+do piloto de espécies brasileiras. A hipótese e a referência precisam ser
+comparadas prospectivamente quando houver dados independentes; não escolher
+um método com base no futuro teste cego.
