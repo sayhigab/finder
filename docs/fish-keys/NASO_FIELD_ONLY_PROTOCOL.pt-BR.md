@@ -44,3 +44,5 @@ Modelo: head próprio CPU sobre backbone leve congelado com licença exata dos p
 - [Inspeção cega de 18 fotos de campo](NASO_STAGE2_BLIND_VISIBILITY.pt-BR.md): 17 aparentemente subaquáticas; somente cinco contornos laterais O/O. Estudo qualitativo, não teste.
 - [Reservatório de controles negativos](NASO_FIELD_NEGATIVE_CONTROLS_PREFLIGHT.pt-BR.md): fontes candidatas a outros peixes e cenas sem peixe; integração conjunta no grafo e revisão visual antes de congelar o split.
 - [Escolha preliminar de backbone](NASO_F1_BACKBONE_DECISION.pt-BR.md): DINOv2-S/14 genérico com cabeça própria, CPU, pesos ainda não adquiridos; data de captura posterior à publicação para reduzir contaminação no teste.
+
+- [Interface offline de cabeça F1 não validada](NASO_F1_OFFLINE_HEAD.pt-BR.md): contrato numérico local, DINOv2 genérico fixado e abstenção obrigatória; nenhum peso real, treino ou acurácia publicável.
