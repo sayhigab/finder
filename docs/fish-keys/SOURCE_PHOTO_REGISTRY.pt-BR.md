@@ -43,10 +43,31 @@ dados reais nem autorização.
 - `source_page` HTTPS da página que sustenta origem/rótulo. Foto de coleção
   ou mídia direta: `asset_url` HTTPS exata, `document_url`,
   `document_sha256`, `document_page`, `panel` todos null.
-  Foto em artigo: `asset_url` null, `document_url` HTTPS, SHA-256 do PDF,
-  número da página (base 1) e `panel` localizador textual exato; SHA do JPEG
-  PNG ou TIFF permanece separado do SHA do PDF. A CLI não baixa o PDF nem
-  autentica sua correspondência; o responsável documenta a extração.
+  Foto em artigo: `asset_url` null, `document_url` HTTPS, SHA-256 do
+  contêiner documental exato, número da página (base 1) e `panel` localizador
+  textual exato; SHA do arquivo extraído JPEG, PNG ou TIFF permanece separado
+  do SHA do contêiner. A CLI não baixa o contêiner nem autentica sua
+  correspondência; o responsável documenta a extração.
+
+  O contêiner pode ser o PDF do artigo **ou uma placa JPEG/PNG oficial
+  publicada pelo próprio artigo**, quando a URL da placa e a autorização de
+  cada painel foram verificadas. No segundo caso, `document_url` é a URL
+  exata da placa, `document_sha256` é o hash dos bytes dessa placa (não o
+  hash do PDF), `document_page:1` é a única página lógica do contêiner.
+  Declare explicitamente o formato, número/letra da figura, retângulo de
+  recorte em pixels na placa original e transformação em `panel`, por
+  exemplo `JPEG Fig 4D xyxy=(0,0,120,80) half-open; crop RGB to PNG, no resize`.
+  O exemplo é fictício. Mantenha a descrição canônica idêntica para o mesmo
+  painel/recorte; não invente URL própria para o recorte, nem use um hash
+  JPEG/PNG com URL do PDF como se fossem os mesmos bytes. Preserve a placa
+  original, dimensões e registro de extração em armazenamento privado.
+  Identificação editorial existente no painel deve ser conservada, não
+  apagada para simulá-lo como material cego. Se um painel tiver diferentes
+  extrações ou descrições, conserve a relação de duplicata conhecida, não
+  as conte como novos focais. Dois painéis da mesma placa podem ser dois
+  ativos documentais, mas a placa compartilhada não demonstra duas capturas
+  independentes; declare `source_event` compartilhado quando pertinente e
+  `capture_group:null` quando a identidade focal é desconhecida.
 - `photo_credit` atribuição exata ou null se desconhecida (quarentena).
   `license` identificador, `license_url` canônica e `license_evidence`
   descrição privada da prova de direitos da imagem individual,
@@ -111,7 +132,7 @@ armazenamento autorizado durável; um snapshot sem originais não é acervo
 validado.
 
 Agrupamento transitivo por SHA exato, URL de mídia exata ou documento
-idêntico+page+panel, e HMAC de duplicata declarado; não afirma igualdade de
+idêntico+page+panel (PDF ou placa oficial JPEG/PNG), e HMAC de duplicata declarado; não afirma igualdade de
 pixels, resolução de aliases, near-duplicates ou indivíduos distintos.
 Mesma mídia com bytes divergentes, metadados de rótulo/licença/crédito
 discordantes (inclusive modalidade), identidades focais incompatíveis
