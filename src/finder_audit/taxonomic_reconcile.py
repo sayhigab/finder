@@ -7,9 +7,12 @@ import json
 from pathlib import Path
 import re
 import stat
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 AUTHORITY = "WoRMS"
+SPECIES_LEDGER_AUTHORITY = "World Register of Marine Species (WoRMS), individual factual identifiers and parent relationships verified by public REST queries"
+RANK_LEDGER_AUTHORITY = "World Register of Marine Species (WoRMS) REST; selected lookups only"
+WORMS_REST = "https://www.marinespecies.org/rest/"
 SCHEMA = "finder-taxonomic-reconcile-v1"
 OUTPUT_RANKS = ("species", "genus", "family", "order")
 RANK_ORDER = ("superdomain", "kingdom", "phylum", "subphylum", "infraphylum",
@@ -51,14 +54,53 @@ def _texts(values, *, required=False):
             and len(values) <= MAX_ENTRIES and all(_text(v) for v in values))
 
 
-def _https(value):
+def _ledger_citation(snapshot):
+    return (f"WoRMS Editorial Board ({snapshot[:4]}). World Register of Marine Species. "
+            f"Available from https://www.marinespecies.org at VLIZ. Accessed {snapshot}. "
+            "https://doi.org/10.14284/170")
+
+
+def _worms_name_source(value, source_id):
+    """Validate the recorded query form, not its result or synonym inference.
+
+    A name-query can legitimately be the original name rather than the later
+    accepted name in the crosswalk. IDs in direct-record queries must match.
+    """
     try:
+        if not _text(value) or any(c.isspace() or ord(c)<32 for c in value):
+            return False
         u = urlsplit(value)
-        return (_text(value) and u.scheme == "https" and bool(u.hostname)
-                and u.username is None and u.password is None
-                and not any(c.isspace() or ord(c)<32 for c in value))
-    except (TypeError, ValueError):
+        if u.scheme != "https" or u.netloc != "www.marinespecies.org" or u.fragment:
+            return False
+        if u.path == f"/rest/AphiaRecordByAphiaID/{source_id}":
+            return not u.query
+        query = parse_qs(u.query, keep_blank_values=True, strict_parsing=True)
+        if query.pop("like", None) != ["false"] or query.pop("marine_only", None) not in (["true"], ["false"]):
+            return False
+
+        def query_name(name):
+            return (_text(name, 240) and name == name.strip() and name not in (".", "..")
+                    and not any(c in name for c in "/\\?#") and not any(ord(c)<32 for c in name))
+
+        if u.path == "/rest/AphiaRecordsByNames":
+            names = query.pop("scientificnames[]", [])
+            return not query and 0 < len(names) <= MAX_ENTRIES and all(query_name(x) for x in names)
+        prefix = "/rest/AphiaRecordsByName/"
+        return (u.path.startswith(prefix) and not query and query_name(unquote(u.path[len(prefix):])))
+    except (TypeError, ValueError, UnicodeError):
         return False
+
+
+def _worms_lineage_source(value, accepted_id):
+    return value == f"{WORMS_REST}AphiaClassificationByAphiaID/{accepted_id}"
+
+
+def _supplement_citation(citation, when, snapshot):
+    prefix = (f"WoRMS Editorial Board ({when[:4]}), World Register of Marine Species, "
+              "VLIZ, DOI 10.14284/170.")
+    return (_text(citation) and citation.startswith(prefix)
+            and f"queries on {when} " in citation
+            and f"frozen {snapshot} lineage" in citation)
 
 
 def _unique(pairs):
@@ -113,10 +155,11 @@ class WoRMSLedger:
                            "rank_ledger_citation": ranks.get("citation"),
                            "authority_difference_notes": species.get("authority_difference"),
                            "authorities_merged":False}
-        for ledger in (species,ranks):
+        for ledger, authority_label in ((species, SPECIES_LEDGER_AUTHORITY), (ranks, RANK_LEDGER_AUTHORITY)):
             _require(ledger.get("schema_version")=="1.0" and ledger.get("retrieved_on")==self.snapshot
-                     and _text(ledger.get("authority")) and "World Register of Marine Species (WoRMS)" in ledger["authority"]
-                     and _text(ledger.get("citation")), "Mixed or unsupported authority snapshots")
+                     and ledger.get("authority")==authority_label
+                     and ledger.get("citation")==_ledger_citation(self.snapshot),
+                     "Mixed or unsupported authority snapshots")
             nodes = ledger.get("nodes_by_aphia_id")
             _require(isinstance(nodes,dict) and nodes, "Missing authority nodes")
             for raw,node in nodes.items():
@@ -157,7 +200,8 @@ class WoRMSLedger:
                          and _text(source_rank,80) and _texts(reports,required=True)
                          and self.nodes[target]["name"]==rec.get("accepted_name")
                          and self.nodes[target]["rank"]==accepted_rank
-                         and _https(rec.get("name_source")) and _https(lineage_url),
+                         and _worms_name_source(rec.get("name_source"), source_id)
+                         and _worms_lineage_source(lineage_url, target),
                          "Invalid mapping to accepted lineage")
                 if not is_species:
                     _require(rec.get("inference_eligible") is False,
@@ -193,7 +237,8 @@ class WoRMSLedger:
             raise ReconcileError("Invalid supplemental record date") from None
         _require(supplement["schema"]=="finder-worms-direct-accepted-supplement-v1"
                  and supplement["authority"]==AUTHORITY and supplement["lineage_snapshot"]==self.snapshot
-                 and _text(supplement["citation"]) and isinstance(supplement["records"],list)
+                 and _supplement_citation(supplement["citation"], when, self.snapshot)
+                 and isinstance(supplement["records"],list)
                  and 0<len(supplement["records"])<=MAX_ENTRIES, "Invalid accepted-status supplement")
         _require("accepted_status_supplement" not in self.provenance, "Supplement already loaded")
         seen=set();staged={}
@@ -203,7 +248,7 @@ class WoRMSLedger:
             key=self.resolve({k:record[k] for k in ("aphia_id","accepted_name","rank")},direct=False)
             _require(key not in seen and record["status"]=="accepted"
                      and _id(record["valid_aphia_id"]) and record["valid_aphia_id"]==key
-                     and record["source"]==f"https://www.marinespecies.org/rest/AphiaRecordByAphiaID/{key}"
+                     and record["source"]==f"{WORMS_REST}AphiaRecordByAphiaID/{key}"
                      and record["parent_relationship_revalidated"] is False,
                      "Supplement must verify direct accepted status without changing frozen lineage")
             seen.add(key)

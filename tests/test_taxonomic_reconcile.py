@@ -25,21 +25,23 @@ def ref(i):
 def record(i, species=False):
     rank,name,_=NODES[i]
     row={"name_in_source":name,"accepted_name":name,"accepted_aphia_id":i,
-         "name_source":"https://example.invalid/name"}
+         "name_source":f"https://www.marinespecies.org/rest/AphiaRecordByAphiaID/{i}"}
     if species:
-        return dict(row,aphia_id_in_source=i,status="accepted",report="TEST",source="https://example.invalid/lineage")
+        return dict(row,aphia_id_in_source=i,status="accepted",report="TEST",source=f"https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/{i}")
     return dict(row,source_aphia_id=i,source_rank=rank,accepted_rank=rank,nomenclatural_status="accepted",
-                reports=["TEST"],lineage_source="https://example.invalid/lineage",inference_eligible=False)
+                reports=["TEST"],lineage_source=f"https://www.marinespecies.org/rest/AphiaClassificationByAphiaID/{i}",inference_eligible=False)
 def ledgers():
     common={"schema_version":"1.0","retrieved_on":"2026-12-27",
-            "authority":"World Register of Marine Species (WoRMS) synthetic test fixture only",
-            "citation":"Synthetic fixture, not WoRMS data",
+            "citation":t._ledger_citation("2026-12-27"),
             "nodes_by_aphia_id":{str(i):{"rank":r,"name":n,"parent_id":p} for i,(r,n,p) in NODES.items()}}
     s=copy.deepcopy(common)
+    s["authority"]=t.SPECIES_LEDGER_AUTHORITY
     s["species_mappings"]=[record(i,True) for i in (7,8,9,11)]
-    historical=dict(record(7,True),name_in_source="Historical alpha old",aphia_id_in_source=99,status="historical_combination")
+    historical=dict(record(7,True),name_in_source="Historical alpha old",aphia_id_in_source=99,status="historical_combination",
+                    name_source="https://www.marinespecies.org/rest/AphiaRecordByAphiaID/99")
     s["species_mappings"].append(historical)
     r=copy.deepcopy(common)
+    r["authority"]=t.RANK_LEDGER_AUTHORITY
     r["rank_mappings"]=[record(i) for i in (2,3,4,5,6,10)]
     return s,r
 def request(candidates=(7,8), observations=()):
@@ -169,6 +171,93 @@ class ReconcileTests(unittest.TestCase):
         x=request();x["candidates"][0]["aphia_id"]=99
         with self.assertRaises(t.ReconcileError):t.reconcile(x,self.ledger)
 
+    def test_authority_labels_and_citations_fail_closed(self):
+        variants = (
+            ("authority", "Catalog of Fishes merged with World Register of Marine Species (WoRMS)"),
+            ("authority", "World Register of Marine Species (WoRMS) unofficial mirror"),
+            ("authority", t.SPECIES_LEDGER_AUTHORITY),
+            ("citation", "A non-WoRMS authority"),
+            ("citation", t._ledger_citation("2026-12-28")),
+        )
+        for field,value in variants:
+            with self.subTest(field=field,value=value):
+                r=copy.deepcopy(self.ranks);r[field]=value
+                with self.assertRaises(t.ReconcileError):
+                    t.WoRMSLedger(self.species,r,"a"*64,"b"*64)
+        s=copy.deepcopy(self.species);r=copy.deepcopy(self.ranks)
+        s["citation"]=r["citation"]=t._ledger_citation("2026-12-28")
+        with self.assertRaises(t.ReconcileError):
+            t.WoRMSLedger(s,r,"a"*64,"b"*64)
+
+    def test_worms_reference_paths_and_ids_fail_closed(self):
+        base="https://www.marinespecies.org/rest/"
+        bad_name=(
+            "https://example.invalid/rest/AphiaRecordByAphiaID/2",
+            "https://www.marinespecies.org.example.invalid/rest/AphiaRecordByAphiaID/2",
+            "https://wrong@www.marinespecies.org/rest/AphiaRecordByAphiaID/2",
+            base+"AphiaRecordByAphiaID/3",
+            base+"AphiaRecordByAphiaID/2?other=true",
+            base+"AphiaRecordsByNames?scientificnames%5B%5D=&like=false&marine_only=false",
+            base+"AphiaRecordsByNames?scientificnames%5B%5D=Test&like=true&marine_only=false",
+            base+"AphiaRecordsByName/%2Fwrong?like=false&marine_only=true",
+            base+"AphiaRecordsByName/Test?like=false&marine_only=true&redirect=wrong",
+            base+"otherEndpoint?like=false&marine_only=false",
+        )
+        bad_lineage=(
+            "https://example.invalid/rest/AphiaClassificationByAphiaID/2",
+            base+"AphiaClassificationByAphiaID/3",
+            base+"AphiaClassificationByAphiaID/2?other=true",
+            base+"AphiaRecordByAphiaID/2",
+        )
+        for field,values in (("name_source",bad_name),("lineage_source",bad_lineage)):
+            for value in values:
+                with self.subTest(field=field,value=value):
+                    r=copy.deepcopy(self.ranks);r["rank_mappings"][0][field]=value
+                    with self.assertRaises(t.ReconcileError):
+                        t.WoRMSLedger(self.species,r,"a"*64,"b"*64)
+
+    def test_worms_accepted_name_query_forms(self):
+        base="https://www.marinespecies.org/rest/"
+        # Source name may differ from the accepted name; exact lineage ID is
+        # still enforced. These are fictional query values, not live lookups.
+        for url in (
+                base+"AphiaRecordsByName/Original%20name?like=false&marine_only=true",
+                base+"AphiaRecordsByName/Original%20name?like=false&marine_only=false",
+                base+"AphiaRecordsByNames?scientificnames%5B%5D=Original+name&scientificnames%5B%5D=Other&like=false&marine_only=false"):
+            with self.subTest(url=url):
+                r=copy.deepcopy(self.ranks);r["rank_mappings"][0]["name_source"]=url
+                t.WoRMSLedger(self.species,r,"a"*64,"b"*64)
+
+    def test_supplement_authority_date_citation_and_source(self):
+        q={"schema":"finder-worms-direct-accepted-supplement-v1","authority":"WoRMS",
+           "retrieved_on":"2026-12-30","lineage_snapshot":"2026-12-27",
+           "citation":"WoRMS Editorial Board (2026), World Register of Marine Species, VLIZ, DOI 10.14284/170. Synthetic queries on 2026-12-30 with frozen 2026-12-27 lineage only.",
+           "records":[dict(ref(3),status="accepted",valid_aphia_id=3,
+                           source="https://www.marinespecies.org/rest/AphiaRecordByAphiaID/3",
+                           parent_relationship_revalidated=False)]}
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"supplement"
+            for field,value in (("authority","WoRMS + CAS"),
+                                ("retrieved_on","2026-12-31"),
+                                ("lineage_snapshot","2026-12-28"),
+                                ("citation","Unknown authority"),
+                                ("source","https://example.invalid/rest/AphiaRecordByAphiaID/3"),
+                                ("source","https://www.marinespecies.org/rest/AphiaRecordByAphiaID/4")):
+                with self.subTest(field=field,value=value):
+                    bad=copy.deepcopy(q)
+                    if field=="source":
+                        bad["records"][0][field]=value
+                    else:
+                        bad[field]=value
+                    p.write_text(json.dumps(bad))
+                    with self.assertRaises(t.ReconcileError):
+                        self.ledger.add_accepted_supplement(p,hashlib.sha256(p.read_bytes()).hexdigest())
+                    self.assertNotIn("accepted_status_supplement",self.ledger.provenance)
+                    self.assertEqual(self.ledger.accepted_supplement.get(3,[]),[])
+            p.write_text(json.dumps(q))
+            self.ledger.add_accepted_supplement(p,hashlib.sha256(p.read_bytes()).hexdigest())
+            self.assertEqual(self.ledger.provenance["accepted_status_supplement"]["retrieved_on"],"2026-12-30")
+
     def test_cli_and_pinned_ledger(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);s=root/"s";r=root/"r";q=root/"q"
@@ -181,6 +270,13 @@ class ReconcileTests(unittest.TestCase):
             self.assertEqual(json.loads(p.stdout)["identification_status"],"abstain")
             s.write_text(s.read_text()+" ")
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+            bad=copy.deepcopy(self.species);bad["authority"]="PRIVATE_TEST_MARKER World Register of Marine Species (WoRMS)"
+            s.write_text(json.dumps(bad))
+            cmd[cmd.index("--species-sha256")+1]=sha(s)
+            p=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(p.returncode,2)
+            self.assertEqual(p.stdout,"")
+            self.assertNotIn("PRIVATE_TEST_MARKER",p.stderr)
 
 
 class RealLedgerChainOnly(unittest.TestCase):
