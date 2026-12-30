@@ -88,8 +88,10 @@ def _outside_git(*paths: Path) -> None:
     for path in paths:
         for ancestor in (path, *path.parents):
             marker = ancestor / ".git"
-            if marker.exists() or marker.is_symlink():
-                raise ReviewError("Private index, images and output must be outside Git worktrees.")
+            if (marker.exists() or marker.is_symlink() or
+                    ((ancestor / "HEAD").is_file() and (ancestor / "objects").is_dir()
+                     and (ancestor / "refs").is_dir())):
+                raise ReviewError("Private index, images and output must be outside Git repositories.")
 
 
 def _read_regular(path: Path, limit: int, *, dir_fd: int | None = None) -> bytes:
@@ -228,6 +230,9 @@ def generate(index: Path, images: Path, output: Path) -> int:
     _outside_git(index.parent, images, output.parent)
     if not images.is_dir() or not output.parent.is_dir():
         raise ReviewError("Expected an image directory and existing output parent.")
+    parent_info = output.parent.stat()
+    if parent_info.st_uid != os.geteuid() or stat.S_IMODE(parent_info.st_mode) & 0o077:
+        raise ReviewError("Output parent must already be owner-only and owned by the current user.")
     if output.exists():
         raise ReviewError("Output directory must not already exist.")
     if output == images or images in output.parents:
@@ -291,6 +296,7 @@ Refreshing or closing this page loses unsaved entries.</p>
 <p><strong>O</strong> = sufficient visible detail for that specific feature;
 <strong>N</strong> = region not visible, cropped, occluded or whole lateral view not available;
 <strong>I</strong> = ambiguous, blurred, dark, or unassessable. If no fish is recognizable, mark all seven fields I.
+When a feature is N/I, record its state as indeterminate or leave it blank; never invent a state.
 Do not infer behind masks. Describe the visible color, not presumed live color. Distinguish apparent absence
 from uncertainty; do not infer absence from failure to identify. Do not pool features from different fish.
 Taxonomic hypotheses are optional, provisional and not expert validation. No label or evidence of training eligibility is assigned.</p>

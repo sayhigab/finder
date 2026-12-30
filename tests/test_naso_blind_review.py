@@ -145,6 +145,14 @@ class BlindReviewTests(unittest.TestCase):
             generate(self.index, self.images, tree / "private")
         self.assertFalse((tree / "private").exists())
 
+    def test_shared_output_parent_rejected(self):
+        public = self.root / "public"
+        public.mkdir(mode=0o755)
+        public.chmod(0o755)
+        with self.assertRaises(ReviewError):
+            generate(self.index, self.images, public / "review")
+        self.assertFalse((public / "review").exists())
+
     def test_unindexed_file_never_copied(self):
         (self.images / "PRIVATE_UNINDEXED.jpg").write_bytes(b"sentinel")
         generate(self.index, self.images, self.output)

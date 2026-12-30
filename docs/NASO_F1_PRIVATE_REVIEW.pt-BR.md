@@ -31,7 +31,7 @@ do PNG cego; não utilizar o hash abaixo para imagens reais):
 
 Instale as dependências do projeto previamente; execute em uma máquina sob
 controle do responsável e com a rede desabilitada, se desejado. O destino deve
-ser novo, separado da pasta de imagens, fora de Git e de sincronizadores.
+ser novo, em um diretório pai existente e exclusivo do usuário (0700, do próprio usuário), separado da pasta de imagens, fora de Git e de sincronizadores.
 Exemplo de caminho **ilustrativo**, não referente a acervo real:
 
 ```sh
