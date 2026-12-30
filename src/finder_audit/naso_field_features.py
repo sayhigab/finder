@@ -26,6 +26,7 @@ APPROVAL_SCHEMA = "finder-naso-field-feature-stage-approval-v1"
 MAX_INDEX = 16 * 1024 * 1024
 MAX_APPROVAL = 64_000
 MAX_OUTPUT = f.MAX_FEATURES
+MAX_FEATURE_ROWS = 4096
 VIEWS = ("full_frame", "fish_only", "background_only")
 SOURCE_REVIEW_FIELDS = ("schema", "plan_sha256", "rationale_sha256",
                         "manifest_sha256", "evidence_sha256", "assets",
@@ -141,6 +142,7 @@ class PrivateTree:
         parent, name = self._parent(relative)
         temporary = ".finder-feature-" + secrets.token_hex(16)
         created = False
+        published = False
         try:
             fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                          0o600, dir_fd=parent)
@@ -152,10 +154,13 @@ class PrivateTree:
             # link() cannot replace an existing file, including symlinks.
             os.link(temporary, name, src_dir_fd=parent, dst_dir_fd=parent,
                     follow_symlinks=False)
+            published = True
             os.unlink(temporary, dir_fd=parent)
             created = False
             os.fsync(parent)
         except OSError:
+            if published:
+                os.unlink(name, dir_fd=parent)
             raise _error() from None
         finally:
             if created:
@@ -206,6 +211,8 @@ def _selected(rows, att, split):
         selected[token] = (row, record, views)
     if not selected:
         raise h.NasoFieldError("Requested split has no prereviewed representatives")
+    if sum(len(entry[2]) for entry in selected.values()) > MAX_FEATURE_ROWS:
+        raise h.NasoFieldError("Requested split exceeds bounded feature row count")
     return selected
 
 
@@ -277,7 +284,8 @@ def _prepare(tree, *, split, plan, rationale, manifest, source_review, source_re
 def _feature(vector):
     a = np.asarray(vector)
     if (a.shape != (h.FEATURES,) or a.dtype.kind not in "fiu"
-            or not np.isfinite(a).all() or (np.abs(a) > h.MAX_NUMERIC).any()):
+            or not np.isfinite(a).all() or (a > h.MAX_NUMERIC).any()
+            or (a < -h.MAX_NUMERIC).any()):
         raise h.NasoFieldError("Invalid encoder feature")
     return a.astype(np.float64).tolist()
 
