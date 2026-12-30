@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import stat
 import subprocess
@@ -87,6 +88,58 @@ class BlindReviewTests(unittest.TestCase):
         self.assertNotIn("fetch(", html)
         for row in self.rows:
             self.assertNotIn(row["sha256"], html)
+
+    @unittest.skipUnless(shutil.which("node"), "optional local JavaScript runtime")
+    def test_inline_navigation_and_draft_download_logic(self):
+        generate(self.index, self.images, self.output)
+        html = (self.output / "index.html").read_text()
+        script = html.split("<script>", 1)[1].split("</script>", 1)[0]
+        # Minimal DOM stand-in tests state transitions and draft serialization,
+        # not browser rendering, CSP enforcement, or real download permissions.
+        harness = r"""
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const fs = require("node:fs");
+const nodes = new Map();
+class El {
+  constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; }
+  set id(id) { nodes.set(id,this); }
+  append(...children) { this.children.push(...children); }
+  replaceChildren() { this.children = []; }
+  addEventListener(type,fn) { this.handlers[type] = fn; }
+  click() { if(this.handlers.click) this.handlers.click(); }
+}
+const document = {
+  getElementById: id => {if(!nodes.has(id)) nodes.set(id,new El("base")); return nodes.get(id);},
+  createElement: tag => new El(tag)
+};
+let downloaded, confirmed = false;
+const window = {confirm: () => confirmed};
+const URL = {createObjectURL: blob => {downloaded = blob; return "blob:synthetic";},revokeObjectURL: () => {}};
+vm.runInNewContext(fs.readFileSync(0,"utf8"),{document,window,URL,Blob,setTimeout:fn=>fn()});
+let get = id => document.getElementById(id);
+assert.equal(get("imageid").textContent,"0123456789abcdef");
+assert.equal(get("photo").src,"images/0123456789abcdef.png");
+get("field-whole_lateral").value="O"; get("field-whole_lateral").handlers.input();
+get("field-note").value="Synthetic note"; get("field-note").handlers.input();
+get("next").click();
+assert.equal(get("imageid").textContent,"abcdef0123456789");
+get("field-head_profile").value="I";get("field-head_profile").handlers.input();
+get("prev").click();
+assert.equal(get("field-whole_lateral").value,"O");
+assert.equal(get("field-note").value,"Synthetic note");
+get("download").click();assert.equal(downloaded,undefined);
+confirmed=true;get("download").click();
+(async()=> {
+  const rows=(await downloaded.text()).trim().split("\n").map(JSON.parse);
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].whole_lateral,"O"); assert.equal(rows[1].head_profile,"I");
+  assert.equal(rows[0].review_status,"draft"); assert.equal(rows[1].review_status,"draft");
+})().catch(error=>{console.error(error);process.exitCode=1;});
+"""
+        result = subprocess.run(["node", "-e", harness], input=script, text=True,
+                                capture_output=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_wrong_digest_rolls_back(self):
         self.rows[1]["sha256"] = "b" * 64
