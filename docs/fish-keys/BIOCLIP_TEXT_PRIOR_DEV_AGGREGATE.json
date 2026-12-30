@@ -1,0 +1,85 @@
+{
+  "boxes_sha256": "d47a5a2bb3873a33f7730c5deb4b2a2cfbea082a5f12f0b8e54f9c3e3585b16b",
+  "closed_candidate_list_not_unknown_rejection": true,
+  "comparisons": {
+    "acanthurus": {
+      "crop": {
+        "binomial": {
+          "nominal_distractor": {
+            "nominal_agreements": 1,
+            "queries": 1
+          },
+          "nominal_target": {
+            "nominal_agreements": 6,
+            "queries": 12
+          }
+        },
+        "photo_template": {
+          "nominal_distractor": {
+            "nominal_agreements": 1,
+            "queries": 1
+          },
+          "nominal_target": {
+            "nominal_agreements": 6,
+            "queries": 12
+          }
+        }
+      },
+      "whole": {
+        "binomial": {
+          "nominal_distractor": {
+            "nominal_agreements": 1,
+            "queries": 1
+          },
+          "nominal_target": {
+            "nominal_agreements": 8,
+            "queries": 12
+          }
+        },
+        "photo_template": {
+          "nominal_distractor": {
+            "nominal_agreements": 1,
+            "queries": 1
+          },
+          "nominal_target": {
+            "nominal_agreements": 8,
+            "queries": 12
+          }
+        }
+      }
+    },
+    "naso": {
+      "previously_frozen_crop": {
+        "binomial": {
+          "nominal_voucher": {
+            "nominal_agreements": 3,
+            "queries": 32
+          }
+        },
+        "photo_template": {
+          "nominal_voucher": {
+            "nominal_agreements": 9,
+            "queries": 32
+          }
+        }
+      }
+    }
+  },
+  "confidence": null,
+  "independence_certified": false,
+  "model": {
+    "config_sha256": "86d418d7046fa9212ab70eb7cb3deeef02be46f39d7948bad5dc7649f8277208",
+    "id": "imageomics/bioclip",
+    "revision": "ce901ab3c6a913f9e9ef94ce6d27761069f4f01c",
+    "weight_sha256": "e380384f0c30d425d8c6c40f24471f9dd497fbdfa734a89c461a94aee95f0ef4"
+  },
+  "model_eligible": false,
+  "naso_manifest_sha256": "9de87e627294f1889a4ffb92709259a5a4d617ca48c55ec250b0b3e13157c789",
+  "plan_sha256": "248f474ce1e627564b0bb41898e54661c281241593fb43c4b821704ecd1f8e21",
+  "pretraining_overlap_unknown": true,
+  "registry_sha256": "eb588df38253af7be11a929869c0de70135c78aba28e26f44f3fbdb6e22d54e0",
+  "schema": "finder-bioclip-zero-shot-dev-comparison-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
