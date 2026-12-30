@@ -22,4 +22,6 @@ O=caráter observável; N=região oculta/fora de quadro (não ausência anatômi
 
 Triagem de duplicatas dentro da onda de 24 (276 pares) e cruzada com 40 candidatos anteriores (960 pares), usando os PNGs sem carimbo mascarado, dHash64/pHash64, limiar seis bits: nenhum candidato. São 64 originais com hashes distintos e 64 observadores proxy distintos. A comparação com material controlado ainda não foi feita; imagens transformadas podem escapar à triagem.
 
+Proveniência: oito controles de outros *Naso* foram revalidados por seis consultas oficiais iNaturalist, tokens HMAC e IDs de foto exatos, concordância comunitária igual a um e zero desacordos em todos os oito. Os 16 outros peixes/potenciais não peixes foram conferidos **offline** quanto à origem dos campos do manifesto conjunto, não por nova consulta: cinco com uma, nove com duas e dois com três concordâncias, zero desacordos registrados no snapshot. Os tipos de evidência permanecem separados; URLs de observação foram recuperadas/confirmadas estruturalmente para todos os 24, mas isso não valida rótulo ou ausência no quadro.
+
 Zero controles/modelos promovidos, zero treino e zero acurácia. Próximo requisito: revisão explícita de proveniência, direito, negativos e captura, com o mesmo protocolo para todos os exemplos. [Agregados](NASO_F1_CONTROL_WAVE_VISIBILITY_AGGREGATE.json).
