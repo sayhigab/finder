@@ -4138,3 +4138,7 @@ Relatórios e síntese mantidos somente nesta branch científica. [Estratégia g
 
 - [Etapa 1: fotografias controladas — pré-viabilidade documental](NASO_STAGE1_METADATA_PREFLIGHT.pt-BR.md): 32 cópias FDA com direitos conferidos, de uma mesma colaboração; não constituem um conjunto independente de treino/teste.
 - [Etapa 2: fotografias subaquáticas — pré-viabilidade documental](NASO_STAGE2_METADATA_PREFLIGHT.pt-BR.md): 1.814 observações no filtro inicial do iNaturalist, 1.800 no filtro estrito; metadados não equivalem a rótulo, modalidade ou fotografia validada.
+
+### Piloto prioritário da costa brasileira — Acanthurus (30/12/2026)
+
+O desenvolvimento passa a validar gêneros costeiros brasileiros de forma incremental, com o motor e a hierarquia compartilhados. [Pré-triagem de Acanthurus](ACANTHURUS_BR_METADATA_PREFLIGHT.pt-BR.md): 104 observações iNaturalist brasileiras, 161 IDs de fotos com códigos de licença candidatos; *A. bahianus* ainda limita o suporte independente. Nenhuma imagem admitida ou acurácia medida. Piloto Naso preservado separadamente.
