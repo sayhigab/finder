@@ -1,0 +1,147 @@
+{
+  "schema": "finder_naso_f1_wave1_visibility_aggregate_v1",
+  "selection": "40 deterministic pseudonymous asset-hash candidates, eight each five metadata species, recent as of 2024-01-01, metadata proxy observers unique; not final sample or partition",
+  "images_reviewed": 40,
+  "license_codes": {
+    "cc-by": 32,
+    "cc0": 8
+  },
+  "exact_original_hash_unique": 40,
+  "metadata_unique_observer_proxies": 40,
+  "reader_fields": {
+    "whole_lateral": {
+      "reader_a": {
+        "O": 10,
+        "N": 24,
+        "I": 6
+      },
+      "reader_b": {
+        "O": 9,
+        "N": 25,
+        "I": 6
+      },
+      "joint_O": 9,
+      "exact_agreement": 39
+    },
+    "head_profile": {
+      "reader_a": {
+        "O": 18,
+        "N": 1,
+        "I": 21
+      },
+      "reader_b": {
+        "O": 19,
+        "N": 1,
+        "I": 20
+      },
+      "joint_O": 17,
+      "exact_agreement": 37
+    },
+    "flank_pattern": {
+      "reader_a": {
+        "O": 26,
+        "N": 0,
+        "I": 14
+      },
+      "reader_b": {
+        "O": 30,
+        "N": 0,
+        "I": 10
+      },
+      "joint_O": 26,
+      "exact_agreement": 36
+    },
+    "peduncle_plates": {
+      "reader_a": {
+        "O": 12,
+        "N": 1,
+        "I": 27
+      },
+      "reader_b": {
+        "O": 7,
+        "N": 1,
+        "I": 32
+      },
+      "joint_O": 7,
+      "exact_agreement": 35
+    },
+    "caudal_shape": {
+      "reader_a": {
+        "O": 22,
+        "N": 1,
+        "I": 17
+      },
+      "reader_b": {
+        "O": 29,
+        "N": 1,
+        "I": 10
+      },
+      "joint_O": 22,
+      "exact_agreement": 33
+    },
+    "dorsal_pigment": {
+      "reader_a": {
+        "O": 24,
+        "N": 0,
+        "I": 16
+      },
+      "reader_b": {
+        "O": 23,
+        "N": 0,
+        "I": 17
+      },
+      "joint_O": 23,
+      "exact_agreement": 39
+    },
+    "anal_pigment": {
+      "reader_a": {
+        "O": 12,
+        "N": 2,
+        "I": 26
+      },
+      "reader_b": {
+        "O": 13,
+        "N": 3,
+        "I": 24
+      },
+      "joint_O": 12,
+      "exact_agreement": 38
+    }
+  },
+  "domains": {
+    "both_underwater": 39,
+    "both_non_underwater": 1
+  },
+  "quality": {
+    "reader_a": {
+      "good": 12,
+      "limited": 22,
+      "unsuitable": 6
+    },
+    "reader_b": {
+      "good": 7,
+      "limited": 28,
+      "unsuitable": 5
+    },
+    "both_good": 7
+  },
+  "both_single_clear": 36,
+  "identifying_text_flagged": 0,
+  "visual_hypotheses": {
+    "same_normalized_hypothesis": 35,
+    "same_species_level_hypothesis_including_cf": 18,
+    "not_ground_truth": true
+  },
+  "within_wave_duplicate_screen": {
+    "pairs": 780,
+    "dhash64_threshold": 6,
+    "phash64_threshold": 6,
+    "union_candidates": 0,
+    "cross_stage_not_checked": true,
+    "not_proof_of_no_duplicates": true
+  },
+  "source_label_truth_verified": false,
+  "model_eligible_count": 0,
+  "training_occurred": false,
+  "empirical_accuracy_measured": false
+}
