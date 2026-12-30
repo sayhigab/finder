@@ -2,6 +2,8 @@
 import builtins
 import copy
 import hashlib
+import io
+import warnings
 import json
 import os
 from pathlib import Path
@@ -241,6 +243,36 @@ class NasoFieldHeadTests(unittest.TestCase):
         Image.new("RGB", (30, 60), (30, 50, 90)).save(jpg, exif=exif)
         self.assertEqual(f._decode_rgb(jpg).size, (60, 30))
         self.assertEqual(f.preprocess_image(jpg).shape, (1, 3, 224, 224))
+
+    def test_hidden_alpha_and_rgb_trns_pixels_blocked(self):
+        rgba=Image.new("RGBA",(2,1))
+        rgba.putdata([(250,1,2,0),(3,4,5,255)])
+        # A blind convert("RGB") would expose the fully hidden first pixel.
+        self.assertEqual(rgba.convert("RGB").getpixel((0,0)),(250,1,2))
+        for image,options in ((rgba,{}),(Image.new("RGBA",(2,1),(1,2,3,255)),{}),
+                              (Image.new("LA",(2,1),(90,0)),{}),
+                              (Image.new("RGB",(2,1),(250,1,2)),{"transparency":(250,1,2)}),
+                              (Image.new("P",(2,1)),{})):
+            stream=io.BytesIO();image.save(stream,format="PNG",**options)
+            with self.subTest(mode=image.mode,options=options):
+                with self.assertRaises(f.NasoFieldError):
+                    f.preprocess_image_bytes(stream.getvalue())
+        opaque=Image.new("RGB",(2,1),(250,1,2));stream=io.BytesIO();opaque.save(stream,format="PNG")
+        self.assertEqual(f._decode_rgb_bytes(stream.getvalue()).getpixel((0,0)),(250,1,2))
+
+    def test_invalid_exif_and_warnings_do_not_leak_metadata(self):
+        jpg=self.root/"PRIVATE_INVALID_ORIENTATION.jpg"
+        exif=Image.Exif();exif[274]=9
+        Image.new("RGB",(12,8),(1,2,3)).save(jpg,exif=exif)
+        with self.assertRaises(f.NasoFieldError):
+            f.preprocess_image(jpg)
+        def malformed(_):
+            warnings.warn("PRIVATE_SYNTHETIC_METADATA_WARNING",UserWarning)
+        with warnings.catch_warnings(record=True) as captured, patch.object(f.ImageOps,"exif_transpose",side_effect=malformed):
+            with self.assertRaises(f.NasoFieldError) as error:
+                f.preprocess_image(self.image_path)
+        self.assertEqual(captured,[])
+        self.assertNotIn("PRIVATE_",str(error.exception))
 
     def test_letterbox_preserves_synthetic_extremities_and_padding(self):
         # Extremely wide, different ends; no crop or stretch to square.

@@ -337,7 +337,7 @@ def _decode_rgb_bytes(data):
         raise NasoFieldError("Invalid image bytes")
     try:
         with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            warnings.simplefilter("error")
             with Image.open(io.BytesIO(data)) as image:
                 if (image.format not in {"JPEG", "PNG"}
                         or getattr(image, "n_frames", 1) != 1
@@ -345,11 +345,19 @@ def _decode_rgb_bytes(data):
                     raise NasoFieldError("Image must be a bounded single-frame JPEG or PNG")
                 image.verify()
             with Image.open(io.BytesIO(data)) as image:
-                image = ImageOps.exif_transpose(image)
-                image.load()
-                return image.convert("RGB")
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError,
-            Image.DecompressionBombWarning):
+                # Human review sees the opaque RGB frame. Dropping alpha via
+                # convert("RGB") would expose RGB samples hidden by alpha=0
+                # (or PNG tRNS); never promote such pixels into the encoder.
+                if image.mode != "RGB" or "transparency" in image.info:
+                    raise NasoFieldError("Image must be opaque RGB")
+                orientation = image.getexif().get(274, 1)
+                if type(orientation) is not int or not 1 <= orientation <= 8:
+                    raise NasoFieldError("Invalid image EXIF orientation")
+                oriented = ImageOps.exif_transpose(image)
+                oriented.load()
+                return Image.frombytes("RGB", oriented.size, oriented.tobytes())
+    except (OSError, SyntaxError, ValueError, TypeError, OverflowError, Warning,
+            Image.DecompressionBombError):
         raise NasoFieldError("Invalid, unsafe or unsupported bounded image") from None
 
 
