@@ -1,5 +1,6 @@
 """Synthetic contract tests only, no real images, outputs or scientific metrics."""
 import copy
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
@@ -113,6 +114,16 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNotNone(result["metrics"]["macro_top1"]["component_bootstrap_95"])
         self.assertEqual(set(result["confusion_counts"]),set(map(str,self.targets)))
 
+        self.assertNotIn("closed_set_baselines",cal)
+        baseline = result["closed_set_baselines"]
+        expected_train = Counter(str(r["aphia_id"]) for r in self.f.rows
+                                 if r["split"]=="train" and self.assets[r["asset_id"]]["primary_for_capture"])
+        self.assertEqual(baseline["training_target_counts"],dict(expected_train))
+        self.assertEqual(baseline["test_target_count"],result["metrics"]["global_top1"]["denominator"])
+        self.assertEqual(baseline["test_representative_count"],result["test_representatives"])
+        self.assertEqual(baseline["uniform"]["expected_global_top1"],1/len(self.targets))
+        self.assertTrue(all(rate["value"]==1 for rate in baseline["negative_false_acceptance"].values()))
+
     def test_elegans_other_controls_separate_and_failure_blocks(self):
         changed = copy.deepcopy(self.validation_data)
         for r in changed["rows"]:
@@ -202,6 +213,77 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNone(ev._wilson(0,0))
         self.assertGreater(ev._wilson(0,10)[1], .1)
         self.assertLess(ev._wilson(0,35)[1], .1)
+
+    def test_closed_reference_rule_is_train_only_and_numeric_tie(self):
+        targets = (19, 3)
+        self.assertEqual(ev._closed_baseline_rule([19,3,19,3],targets),(3,{"3":2,"19":2}))
+        self.assertEqual(ev._closed_baseline_rule([3,19,19],targets),(19,{"3":1,"19":2}))
+        with self.assertRaises(h.NasoFieldError):
+            ev._closed_baseline_rule([3,3],targets)
+        with self.assertRaises(h.NasoFieldError):
+            ev._closed_baseline_rule([19,3,111],targets)
+
+    def test_closed_baselines_use_all_target_captures_even_head_abstentions(self):
+        targets = (3,19)
+        # The train majority is 19 even though most test targets are 3.
+        # A closed reference accepts every row, independent of head margins,
+        # predictions, number of paired views, or abundance in heldout data.
+        rule = ev._closed_baseline_rule([3,19,19,19],targets)
+        buckets = ["3"]*9 + ["19"]*2 + ["unseen_elegans"]*3 + ["other_unseen_congener"]*4 + ["other_fish"]*5 + ["nonfish"]*6
+        rows = [{"bucket":k,"views":{"full_frame":("19",0.0),"fish_only":("3",1200.0)}} for k in buckets]
+        result = ev._closed_baseline_report(rule,rows,targets)
+        majority = result["majority"]
+        self.assertEqual(majority["prediction_aphia_id"],19)
+        self.assertEqual(majority["global_top1"],{"numerator":2,"denominator":11,"value":2/11})
+        self.assertEqual(majority["macro_top1"],{"value":.5,"target_class_count":2})
+        self.assertEqual(result["target_coverage"],{"numerator":11,"denominator":11,"value":1.0})
+        self.assertEqual(result["target_abstentions"],0)
+        self.assertEqual(majority["per_target_top1"]["3"]["denominator"],9)
+        self.assertEqual(result["uniform"]["expected_macro_top1"],.5)
+        self.assertEqual(result["uniform"]["expected_global_top1"],.5)
+        self.assertEqual(result["uniform"]["kind"],"analytical_expectation_not_empirical")
+        self.assertFalse(result["uniform"]["random_predictions_generated"])
+        for key,count in zip(ev.CONTROL_BUCKETS,(3,4,5,6)):
+            self.assertEqual(result["negative_false_acceptance"][key],
+                             {"numerator":count,"denominator":count,"value":1.0})
+        self.assertFalse(result["scientific_validation"])
+        self.assertFalse(result["release_authorized"])
+        self.assertEqual(result,ev._closed_baseline_report(rule,[{"bucket":k} for k in reversed(buckets)],targets))
+        with self.assertRaises(h.NasoFieldError):
+            ev._closed_baseline_report(rule,[r for r in rows if r["bucket"]!="nonfish"],targets)
+        with self.assertRaises(h.NasoFieldError):
+            ev._closed_baseline_report(rule,rows+[{"bucket":"unexpected"}],targets)
+
+    def test_baseline_report_never_computed_before_test_gate(self):
+        cal=ev.calibrate(**self.val_args)
+        self.assertNotIn("closed_set_baselines",cal)
+        args=self.stage_args("test",self.test_data,dump(self.calibration,cal),approval_effective=False)
+        with patch.object(ev,"_closed_baseline_report",side_effect=AssertionError("no baseline test inspection")):
+            with self.assertRaises(h.NasoFieldError):
+                ev.evaluate(**args)
+        changed = copy.deepcopy(self.test_data)
+        changed["rows"].pop()
+        args=self.stage_args("test",changed,digest(self.calibration))
+        with patch.object(ev,"_closed_baseline_report",side_effect=AssertionError("unverified test representatives")):
+            with self.assertRaises(h.NasoFieldError):
+                ev.evaluate(**args)
+
+    def test_cli_test_baselines_stay_private(self):
+        cal=ev.calibrate(**self.val_args)
+        args=self.stage_args("test",self.test_data,dump(self.calibration,cal))
+        path=self.root/"test-report.json"
+        flags=[]
+        for k,v in args.items():
+            flags.extend(("--"+k.replace("_","-"),str(v)))
+        cmd=[sys.executable,"-m","finder_audit.naso_field_eval","test",*flags,"--private-output",str(path)]
+        p=subprocess.run(cmd,capture_output=True,text=True)
+        self.assertEqual(p.returncode,0,p.stderr)
+        self.assertEqual(set(json.loads(p.stdout)),{"status","scientific_validation","release_authorized"})
+        self.assertEqual(path.stat().st_mode & 0o777,0o600)
+        result=json.loads(path.read_text())
+        self.assertEqual(result["closed_set_baselines"]["test_representative_count"],result["test_representatives"])
+        self.assertNotIn(self.f.rows[0]["asset_id"],path.read_text())
+        self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
 
     def test_cli_calibration_private_new_output(self):
         path=self.root/"cal.json"

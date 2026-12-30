@@ -103,6 +103,7 @@ def _context(*, plan, rationale, manifest, review, review_sha256, evidence,
     group = dict(zip(rows, components))
     primary = {rec["asset_id"]: rec for rec in att["assets"] if rec["primary_for_capture"]}
     return {"targets": targets, "model": model, "rows": rows, "primary": primary,
+            "train_labels": tuple(label for label, _ in train_primary.values()),
             "group": group, "audit": audit, "receipt_sha256": receipt_sha256,
             "head_sha256": rec["head_sha256"], "review_sha256": review_sha256}
 
@@ -437,9 +438,84 @@ def _test_report(rows, targets, threshold, audit):
             "limitation": "Numerical estimates under declared groups; external scientific review and release are separate."}
 
 
+def _closed_baseline_rule(train_labels, targets):
+    """Freeze the majority reference using reviewed TRAIN targets only."""
+    counts = Counter(train_labels)
+    if (len(targets) < 2 or len(set(targets)) != len(targets)
+            or any(type(k) is not int or k <= 0 for k in targets)
+            or set(counts) != set(targets)):
+        raise h.NasoFieldError("Closed baseline training target coverage differs from registration")
+    majority = min(targets, key=lambda k: (-counts[k], k))
+    return majority, {str(k): counts[k] for k in sorted(targets)}
+
+
+def _closed_baseline_report(rule, rows, targets):
+    """Aggregate the same test captures, with no use of decisions or margins.
+
+    Called only after the existing test gate and exact heldout row validation.
+    The uniform reference is analytical expectation, not sampled predictions.
+    """
+    majority, training_counts = rule
+    ids = tuple(map(str, targets))
+    totals = Counter(row["bucket"] for row in rows)
+    if set(totals) != set(ids) | set(CONTROL_BUCKETS):
+        raise h.NasoFieldError("Closed baseline missing target/control test bucket")
+    n = sum(totals[k] for k in ids)
+    chance = 1 / len(ids)
+    predicted = str(majority)
+
+    def rate(num, den):
+        return {"numerator": num, "denominator": den, "value": num / den}
+
+    # These deliberately naive closed-set references always select a target,
+    # so both accept every control and every target (including events on
+    # which the fitted head abstains). They have no learned rejection rule.
+    per_class = {k: rate(totals[k] if k == predicted else 0, totals[k]) for k in ids}
+    return {
+        "schema": "finder-naso-field-closed-baselines-v1",
+        "status": "diagnostic_only_unvalidated",
+        "training_basis": "reviewed_training_target_primary_captures_only",
+        "training_target_counts": training_counts,
+        "test_basis": "same_reviewed_primary_captures_as_head_full_frame",
+        "test_target_count": n,
+        "test_representative_count": len(rows),
+        "target_class_count": len(ids),
+        "acceptance_policy": "always_accept_all_targets_and_controls",
+        "target_coverage": rate(n, n),
+        "target_abstentions": 0,
+        "negative_false_acceptance": {k: rate(totals[k], totals[k]) for k in CONTROL_BUCKETS},
+        "majority": {
+            "prediction_aphia_id": majority,
+            "tie_break": "lowest_numeric_aphia_id",
+            "global_top1": rate(totals[predicted], n),
+            "macro_top1": {"value": sum(v["value"] for v in per_class.values()) / len(ids),
+                           "target_class_count": len(ids)},
+            "per_target_top1": per_class,
+        },
+        "uniform": {
+            "kind": "analytical_expectation_not_empirical",
+            "expected_global_top1": chance,
+            "expected_macro_top1": chance,
+            "expected_per_target_top1": {k: chance for k in ids},
+            "random_predictions_generated": False,
+        },
+        "diagnostic_only": True,
+        "scientific_validation": False,
+        "release_authorized": False,
+        "limitations": [
+            "Closed-set references always accept; the false acceptance rates are diagnostic, not threshold criteria.",
+            "The uniform values are mathematical expectations, not outcomes of random predictions.",
+            "Do not use this report to select targets, thresholds, or partitions; shape/pigment descriptor baseline remains unvalidated.",
+        ],
+    }
+
+
 def evaluate(*, approval, approval_sha256, approval_evidence, features,
              calibration, calibration_sha256, **common):
     ctx = _context(**common)
+    # The majority rule is fixed from reviewed TRAIN representatives before
+    # opening any test features; never use it to select a calibration.
+    baseline_rule = _closed_baseline_rule(ctx["train_labels"], ctx["targets"])
     # Freeze verified calibration and stage approval *before opening test
     # features*. Do not use validation feature input or select any threshold.
     cal = _frozen_calibration(calibration, calibration_sha256, ctx)
@@ -450,6 +526,7 @@ def evaluate(*, approval, approval_sha256, approval_evidence, features,
                             "test features"), "test", ctx)
     result = _test_report(rows, ctx["targets"], cal["selection"]["threshold"], ctx["audit"])
     result["evaluation_spec"] = EVAL_SPEC
+    result["closed_set_baselines"] = _closed_baseline_report(baseline_rule, rows, ctx["targets"])
     return result
 
 
