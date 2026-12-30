@@ -1,0 +1,31 @@
+# Construtor local de cabeça F1 — somente treino, sem validação
+
+**Prontidão de engenharia, não autorização de treino.** O protocolo de campo F1 e o gate anterior de transferência controlado→campo continuam distintos. Nenhum dado ou peso real foi usado neste desenvolvimento. Não há acurácia observada, classes finais, calibração, autorização de aquisição ou publicação de artefato. Testes sintéticos exercitam apenas contratos de software.
+
+O novo módulo `finder_audit.naso_field_fit` combina descritores congelados de dimensão 384 com StandardScaler e regressão logística multinomial (lbfgs, C=1, tolerância 1e-6, máximo 1000 iterações, seed 0, uma thread). Não há ajuste de encoder, seleção de hiperparâmetros por resultado ou fallback automático. O ambiente local requer dependências opcionais `demo` já instaladas (scikit-learn, SciPy, threadpoolctl e NumPy); nada é instalado automaticamente. Os parâmetros e versões exatas dessas quatro bibliotecas devem constar no registro privado antes do fit. Reprodutibilidade é limitada ao ambiente numérico correspondente; não é uma promessa de identidade binária em hardware diferente.
+
+## Entradas privadas (não publicar)
+
+- Plano e justificativa: contrato existente F1, 3–4 AphiaIDs candidatos, justificativa com hash pré-registrado.
+- Manifesto CSV de campo existente: todos os pisos e estratos, controles retidos, zero cruzamento de componentes/splits. Rótulos duplamente verificados e direitos verificados conforme contrato, revisão de quadro inteiro verificada para todas as entradas incluídas e três vistas verificadas dos peixes de teste.
+- Relatório de evidências externo: arquivo privado produzido por revisão real independente, incluindo revisão de direitos, rótulos, modalidade; hashes exatos; busca/reconciliação de todos os quase duplicados (incluindo dentro dos splits e contra etapa controlada); máscaras e seleção prospectiva de representante por captura. O construtor apenas lê e vincula seus bytes, sem interpretá-los como prova. Não cria, autentica nem verifica a verdade do relatório.
+- Atestação JSON privada de revisão, com SHA-256 fornecido separadamente pelo responsável que revisou os dados. Campos exatos: `schema` = `finder-naso-field-private-review-v1`; `plan_sha256`, `rationale_sha256`, `manifest_sha256`, `evidence_sha256`, `features_sha256` calculados dos bytes finais; `fit_spec` exatamente conforme constante do módulo; `runtime_versions` mapa de versões locais exatas para `numpy`, `scikit-learn`, `scipy`, `threadpoolctl`. Seis flags booleanas verdadeiras somente após revisão efetiva: `pixel_rights_label_review_complete`, `exact_duplicates_review_complete`, `near_duplicates_review_complete`, `cross_stage_duplicate_review_complete`, `paired_test_views_review_complete`, `representatives_selected_before_model_output`. Não gerar atestação fictícia para liberar treino. Um hash não demonstra autoria ou veracidade; requer controle externo da aprovação.
+- Lista `assets` na atestação: uma entrada por ativo incluído no manifesto, sem omissões. Campos exatos `asset_id` (HMAC privado existente), `original_sha256`, `full_frame_sha256`, `fish_only_sha256`, `background_only_sha256`, `primary_for_capture` (booleano). Vistas peixe/fundo obrigatórias e distintas para teste de peixes; nulas fora desse estrato neste contrato. Original pode ser igual ao quadro inteiro da própria entrada; nenhum hash exato de imagem/vista pode aparecer em dois ativos incluídos. Exatamente um representante por captura em cada split, escolhido prospectivamente, sem promoção automática de frames secundários. Atestação não substitui comparação de pixels/agrupamento realizado externamente.
+- JSON de features estritamente **apenas representantes de treino dos alvos**, não controles nem validação/teste. Campos superiores exatos `schema` = `finder-naso-field-train-features-v1`, `backbone`, `backbone_revision`, `backbone_sha256`, `preprocess`, `feature_dimension` (todos iguais às constantes do encoder offline), `rows`. Cada linha tem exatamente `asset_id`, `split` = `train`, `aphia_id` inteiro, `image_sha256` igual ao quadro inteiro revisado e `feature` (384 números finitos). Nenhuma linha de avaliação, extra, faltante, duplicada ou rótulo divergente é aceita. O SHA das features vincula bytes ao registro, mas não prova que o encoder realmente os produziu: obtenção/auditoria externa sob o encoder fixado é indispensável.
+
+## Uso futuro, após gate externo real
+
+```bash
+python -m finder_audit.naso_field_fit \
+  --plan PRIVATE_PLAN.json --rationale PRIVATE_RATIONALE.json \
+  --manifest PRIVATE_MANIFEST.csv --review PRIVATE_REVIEW.json \
+  --review-sha256 SHA256_INDEPENDENTEMENTE_FIXADO \
+  --evidence PRIVATE_REVIEW_EVIDENCE --features PRIVATE_TRAIN_FEATURES.json \
+  --private-output NOVO_DIRETORIO_PRIVADO
+```
+
+O caminho de saída deve ser novo. O comando usa modo privado no POSIX, não sobrescreve arquivos, e não publica ou envia nenhum artefato. No Windows, confirme ACL local antes de executar. O arquivo `head.json` contém apenas parâmetros numéricos derivados do treino e esquema de inferência existente. Trate-o como privado até decidir uma política de publicação; mesmo coeficientes agregados podem revelar informação de treino. `receipt.json` vincula hashes de plano, justificativa, manifesto, revisão, evidência, features, cabeça e versões. Também é privado. A saída padrão só contém total de representantes, número de alvos, estado e indicadores explícitos de ausência de validação; não inclui IDs, URLs, imagens, rótulos individuais ou descritores.
+
+O scaler e a regressão são ajustados unicamente aos representantes de treino, em ordem determinística de HMAC. Validação e teste não entram no fit. Falha de convergência ou contrato impede resultado. A cabeça tem estado `unvalidated_training_only` e limiar nulo; a interface de inferência existente sempre abstém. Não há probabilidades calibradas ou identificação. Não é uma autorização de treino emitida por software: complete auditoria real por pessoas antes de construir atestação.
+
+Calibração, avaliação intocada por grupos, pares quadro/peixe/fundo, controles, desafios de sítios compartilhados e intervalos continuam etapas separadas. Ausência de suporte ou problema de viés deve permanecer explicitamente não demonstrado.
