@@ -196,7 +196,14 @@ def main(argv=None):
     naso_witness.add_argument("--private-manifest",type=Path)
     naso_witness.add_argument("--hmac-key",type=Path)
     naso_witness.add_argument("--output",required=True,type=Path)
+    from .naso_field_head import add_arguments as add_field_head_args
+    naso_head=subs.add_parser("naso-field-head",help="Offline unvalidated Naso F1 score inspection; always abstains")
+    add_field_head_args(naso_head)
     args=p.parse_args(argv)
+    if args.command=="naso-field-head":
+        from .naso_field_head import run_cli
+        run_cli(naso_head,args)
+        return
     if args.command=="export-mlflow":
         from .mlflow_export import export_mlflow
         ids=export_mlflow(args.run,args.store)
