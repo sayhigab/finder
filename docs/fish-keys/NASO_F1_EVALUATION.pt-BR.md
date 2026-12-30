@@ -37,3 +37,12 @@ Só após registrar e congelar o resultado de calibração viável, aprovar o te
 ## Limitações e liberação
 
 Testes de software usam somente fixtures sintéticas e não são métricas de identificação. Nenhuma avaliação real foi realizada aqui. O resultado `test_evaluated_unvalidated` não é autorização de release, não prova robustez anatômica, não valida transferência e não altera a cabeça. Não declarar acurácia científica apenas por atingir metas pontuais, nem mesmo por intervalos sob grupos declarados: revisão científica externa deve confirmar desenho, suporte real, direitos, identidade, temporalidade, controles, vieses e independência. Qualquer mudança posterior do critério exige novo plano e teste independente.
+
+
+### Referências fechadas uniforme e majoritária (diagnóstico, não critérios)
+
+O comando de teste existente, somente após calibração congelada, aprovação específica e conferência da cobertura/hash dos representantes de teste, inclui `closed_set_baselines` no mesmo arquivo privado. A frequência majoritária é determinada antes de abrir features de teste, contando exclusivamente os representantes primários de capturas-alvo de treino já revisados; o empate favorece o menor AphiaID numérico registrado. Não se usam features, logits, validação, classe de controle, frames alternativos ou abundância de teste para definir essa referência.
+
+Os dois referenciais sempre aceitam qualquer entrada como uma espécie-alvo: cobertura 100% dos alvos, zero abstenções e falsa aceitação 100% separadamente em cada um dos quatro estratos de controle. Esses valores são consequências da construção fechada, não resultados de um detector de desconhecidos ou limites permitidos. A majoritária computa Top-1 global e macro sobre os mesmos representantes alvos de teste, incluindo os casos de abstenção do head no denominador, sem contar as vistas derivadas; a macro dá igual peso a cada classe. A uniforme informa somente a esperança analítica Top-1 global/macro `1/K`, não realiza sorteios nem relata acertos empíricos. As contagens e denominadores ficam no resultado privado, sem qualquer alteração a `EVAL_SPEC`, limiar ou escolha de classes. A rotina de calibração não calcula nem retorna estes resultados.
+
+Ainda não há resultado científico de referência sobre um conjunto elegível. Descritores simples de forma/pigmento são uma lacuna separada: dependem de anotações validadas, comparáveis e específicas por modalidade; não se fabricam rótulos a partir da base de literatura. Sem liberação, sem métricas de identificação reais e sem seleção retrospectiva.
