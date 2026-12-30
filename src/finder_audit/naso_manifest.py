@@ -35,8 +35,9 @@ TARGET_MIN = {("controlled", "train"): 20,
               ("controlled", "test"): 20,
               ("underwater", "test"): 20}
 CONTROL_KINDS = ("unseen_congener", "other_fish", "nonfish")
-ALLOWED_LICENSES = frozenset({"CC0-1.0", "CC-BY-4.0", "CC-BY-3.0",
-                              "CC-BY-3.0-AU", "PDM-1.0", "PD"})
+ALLOWED_LICENSES = frozenset({"CC0-1.0", "CC-BY-1.0", "CC-BY-2.0", "CC-BY-2.5",
+                              "CC-BY-3.0", "CC-BY-3.0-AU", "CC-BY-4.0",
+                              "PDM-1.0", "PD"})
 EXCLUSION_REASONS = frozenset({
     "license_unknown_or_restricted", "label_ambiguous_or_unverified",
     "modality_unsuitable", "identity_or_source_unknown", "duplicate",

@@ -92,6 +92,47 @@ class NasoManifestTests(unittest.TestCase):
         self.assertIn("label_not_doubly_verified", report["validation_errors"])
         self.assertIn("invalid_rights_evidence_url", report["validation_errors"])
 
+    def test_accepts_exact_legacy_attribution_licenses_not_restrictive_variants(self):
+        for license_id in ("CC-BY-1.0", "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0",
+                           "CC-BY-3.0-AU", "CC-BY-4.0", "CC0-1.0", "PDM-1.0", "PD"):
+            with self.subTest(license_id=license_id):
+                row = make_row(1)
+                row["license"] = license_id
+                report = self.audit([row])
+                self.assertTrue(report["metadata_contract_ok"])
+                self.assertEqual(report["included_valid_rows"], 1)
+        for license_id in ("CC-BY-SA-2.0", "CC-BY-NC-2.5", "CC-BY-ND-1.0",
+                           "CC-BY-2.5-SA", "CC BY 2.0", "CC-BY"):
+            with self.subTest(license_id=license_id):
+                row = make_row(1)
+                row["license"] = license_id
+                report = self.audit([row])
+                self.assertIn("rights_not_explicitly_eligible", report["validation_errors"])
+                self.assertEqual(report["included_valid_rows"], 0)
+
+    def test_cli_private_malformed_fields_in_report_and_run(self):
+        row = make_row(1)
+        row.update(asset_id="PRIVATE_ASSET_VALUE", capture_group="PRIVATE_GROUP_VALUE",
+                   license="PRIVATE_LICENSE_VALUE", accepted_name="PRIVATE_LABEL_VALUE",
+                   photo_source_url="PRIVATE_URL_VALUE", attribution="PRIVATE_ATTRIBUTION_VALUE")
+        self.audit([row])
+        out = self.root / "malformed-run"
+        src = str(Path(__file__).resolve().parents[1]/"src")
+        env = dict(os.environ, PYTHONPATH=src)
+        subprocess.run([sys.executable,"-m","finder_audit","naso-manifest",
+                        "--manifest",str(self.manifest),"--plan",str(self.plan),"--output",str(out)],
+                        env=env,cwd=self.root,check=True,capture_output=True)
+        report = json.loads((out/"naso_manifest.json").read_text())
+        run = json.loads((out/"run.json").read_text())
+        self.assertEqual(report["metadata_gate"],"blocked")
+        self.assertEqual(run["status"],"FINISHED")
+        self.assertIn("asset_id_not_hmac",report["validation_errors"])
+        self.assertIn("invalid_capture_group",report["validation_errors"])
+        self.assertIn("accepted_name_mismatch",report["validation_errors"])
+        combined = json.dumps(report) + json.dumps(run)
+        self.assertNotIn("PRIVATE_",combined)
+        self.assertNotIn(str(self.root),combined)
+
     def test_unknown_excluded_not_negative_training_evidence(self):
         row = make_row(1)
         row.update(disposition="excluded", split="", license="", label_review="",
