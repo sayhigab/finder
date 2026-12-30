@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from datetime import date
 from pathlib import Path
+import re
 
 from .naso_manifest import (CONTROL_KINDS, EXCLUSION_REASONS, FIELDS as BASE_FIELDS,
                             HASH_FIELDS, HEX64, TARGET_MIN, STAGES, _https, _validate)
@@ -110,6 +111,25 @@ def _row_errors(row):
     return errors
 
 
+# The official Open Data README documents one photo ID with six size
+# variants in this exact S3 namespace. The iNaturalist Photo model constructs
+# URLs from the same ID and recognises JPEG. Keep this deliberately narrow:
+# no generic host/path normalization, decoding, queries or fragments.
+# https://github.com/inaturalist/inaturalist-open-data/blob/dcb73862746c5ee1958121450febd41a89a1398a/README.md
+# https://github.com/inaturalist/inaturalist/blob/34e593b6a6ea27d144cb0f6ef523e10c72077e63/app/models/photo.rb
+_INAT_OPEN_JPEG = re.compile(
+    r"https://inaturalist-open-data\.s3\.amazonaws\.com/photos/"
+    r"([1-9][0-9]*)/(?:original|large|medium|small|thumb|square)\.(?:jpg|jpeg)"
+)
+
+
+def _media_identity(locator):
+    """Internal linkage key, never a public locator or a deduced asset ID."""
+    match = _INAT_OPEN_JPEG.fullmatch(locator)
+    # A tuple is a separate namespace from literal URLs, not an emitted ID.
+    return ("inat-open-photo", match[1]) if match else locator
+
+
 def _partition(row):
     return (row["modality"], row["split"]) if row["disposition"] == "included" else None
 
@@ -155,14 +175,19 @@ def audit_acanthurus_manifest(manifest, plan):
         if row["photo_source_url"] and row["source_group"]:
             locator_sources[row["photo_source_url"]].add(row["source_group"])
     locator_conflict = sum(len(groups) > 1 for groups in locator_sources.values())
-    media_included = Counter(r["media_asset_url"] for r in rows if _partition(r) is not None)
+    # Collapse only documented iNaturalist variants and preserve exact equality
+    # for every other locator. Use the same identity for all three checks,
+    # including linkage through valid excluded records. Keep original rows.
+    media_rows = [dict(r, media_asset_url=_media_identity(r["media_asset_url"]))
+                  for r in rows]
+    media_included = Counter(r["media_asset_url"] for r in media_rows if _partition(r) is not None)
     media_repeated = sum(n > 1 for n in media_included.values())
     media_captures = defaultdict(set)
-    for row in rows:
+    for row in media_rows:
         if row["media_asset_url"] and row["capture_group"]:
             media_captures[row["media_asset_url"]].add(row["capture_group"])
     media_capture_conflict = sum(len(groups) > 1 for groups in media_captures.values())
-    components, graph = _group_components(rows, group_fields=(*GROUP_FIELDS, "photo_source_url", "media_asset_url"),
+    components, graph = _group_components(media_rows, group_fields=(*GROUP_FIELDS, "photo_source_url", "media_asset_url"),
                                            partition_key=_partition)
     risky = {c for r, c in zip(rows, components) if r["exposure_status"] != "not_previously_viewed"}
     known = [r for r in rows if r["exposure_origin"] == "visibility_wave1"]
@@ -257,7 +282,7 @@ def audit_acanthurus_manifest(manifest, plan):
         "limitations": [
             "HMAC-shaped declarations, distinct cohorts and graph components do not prove identity or sampling independence.",
             "Exact shared source URLs are conservative linkage evidence, not pixel deduplication or canonicalized URL identity.",
-            "Media-specific URLs are curator declarations; exact equality detects reuse but different URLs, mirrors, edits or transforms may still show the same image.",
+            "Media-specific URLs are curator declarations; exact equality and documented iNaturalist Open Data JPEG size variants detect reuse, but other URLs, hosts, query strings, mirrors, edits or transforms may still show the same image.",
             "Nine exposure entries do not prove actual correspondence to the known wave; verify the private mapping and HMACs.",
             "Date cutoff is for field rows only and does not establish absence of pretraining contamination.",
             "Controls have separate accepted taxon counts; pooled type support is not proof of each congener contrast.",

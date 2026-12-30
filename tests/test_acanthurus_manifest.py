@@ -12,6 +12,7 @@ import unittest
 
 from finder_audit.acanthurus_manifest import (
     FIELDS, GROUP_FIELDS, TARGETS, TAXONOMY, TARGET_MIN, audit_acanthurus_manifest,
+    _media_identity,
 )
 
 
@@ -270,6 +271,120 @@ class AcanthurusManifestTests(unittest.TestCase):
         result = self.audit(known + [a,b,bridge])
         self.assertEqual(result["included_valid_rows"], 1)
         self.assertEqual(result["prior_exposure"]["linked_risk_included_rows"][0]["rows"], 1)
+
+    def test_inat_variant_alias_blocks_complete_gate_and_cli_without_leak(self):
+        records = full_rows()
+        a, b = records[9:11]
+        private_id = "98765432101234"  # synthetic, not a retrieved observation or photo
+        base = f"https://inaturalist-open-data.s3.amazonaws.com/photos/{private_id}/"
+        a["media_asset_url"], b["media_asset_url"] = base + "medium.jpg", base + "original.jpg"
+        self.assertNotEqual(a["photo_source_url"], b["photo_source_url"])
+        self.assertNotEqual(a["capture_group"], b["capture_group"])
+        result = self.audit(records)
+        self.assertEqual(result["media_locators_repeated_among_included_rows"], 1)
+        self.assertEqual(result["media_locators_with_multiple_capture_groups"], 1)
+        self.assertEqual(result["metadata_gate"], "blocked")
+        self.assertFalse(result["metadata_contract_ok"])
+        out = self.root / "inat-alias-cli"
+        src = str(Path(__file__).resolve().parents[1] / "src")
+        proc = subprocess.run([sys.executable, "-m", "finder_audit", "acanthurus-manifest",
+                               "--manifest", str(self.manifest), "--plan", str(self.plan),
+                               "--output", str(out)], env=dict(os.environ, PYTHONPATH=src),
+                              cwd=self.root, check=True, capture_output=True)
+        report = (out / "acanthurus_manifest.json").read_text()
+        self.assertEqual(json.loads(report)["metadata_gate"], "blocked")
+        output = report + (out / "run.json").read_text() + proc.stdout.decode() + proc.stderr.decode()
+        for private in (private_id, base, a["asset_id"], b["capture_group"], str(self.root)):
+            self.assertNotIn(private, output)
+        b["capture_group"] = a["capture_group"]
+        result = self.audit(records)
+        self.assertEqual(result["media_locators_repeated_among_included_rows"], 1)
+        self.assertEqual(result["media_locators_with_multiple_capture_groups"], 0)
+        self.assertFalse(result["metadata_contract_ok"])
+
+    def test_inat_variants_link_cross_partition_excluded_and_exposure(self):
+        host = "https://inaturalist-open-data.s3.amazonaws.com/photos/"
+        known = wave()
+        a, b = row(1, split="test"), row(2, split="train")
+        a["media_asset_url"] = host + "1234567890123/medium.jpg"
+        bridge = row(3, split="excluded-bridge")
+        bridge.update(disposition="excluded", split="", exclusion_reason="other_reviewed",
+                      media_asset_url=host + "1234567890123/thumb.jpeg",
+                      source_group="", cohort_group=b["cohort_group"], capture_group="")
+        result = self.audit(known + [a, b, bridge])
+        self.assertEqual(result["declared_group_graph"]["cross_partition_components"], 1)
+        self.assertFalse(result["metadata_contract_ok"])
+        # An excluded record with a capture group must also contribute to conflicts.
+        bridge["capture_group"] = b["capture_group"]
+        self.assertEqual(self.audit(known + [a, b, bridge])[
+            "media_locators_with_multiple_capture_groups"], 1)
+        # The same graph path must carry risk even with distinct URL suffixes.
+        known[0]["media_asset_url"] = host + "2234567890123/square.jpg"
+        bridge["media_asset_url"] = host + "2234567890123/original.jpeg"
+        bridge["capture_group"] = ""
+        result = self.audit(known + [a, b, bridge])
+        self.assertEqual(result["included_valid_rows"], 1)
+        self.assertEqual(result["prior_exposure"]["linked_risk_included_rows"][0]["rows"], 1)
+        self.assertFalse(result["metadata_contract_ok"])
+        # Direct cross-partition reuse must be counted as well.
+        b["media_asset_url"] = host + "1234567890123/large.jpg"
+        result = self.audit(known + [a, b])
+        self.assertEqual(result["declared_group_graph"]["cross_partition_group_counts"]["media_asset_url"], 1)
+        self.assertEqual(result["declared_group_graph"]["cross_partition_components"], 1)
+
+    def test_inat_identity_only_exact_documented_jpeg_namespace(self):
+        host = "https://inaturalist-open-data.s3.amazonaws.com"
+        base = host + "/photos/1234567890123/"
+        key = _media_identity(base + "medium.jpg")
+        for variant in ("original", "large", "medium", "small", "thumb", "square"):
+            for ext in ("jpg", "jpeg"):
+                with self.subTest(variant=variant, ext=ext):
+                    self.assertEqual(_media_identity(base + variant + "." + ext), key)
+        merely_distinct = [
+            host + "/photos/1234567890124/original.jpg",
+            base + "original.jpg?versionId=other",
+            base + "original.jpg#fragment",
+            base + "original.jpg?",
+            base + "original.jpg#",
+            base + "ORIGINAL.jpg",
+            base + "medium.JPG",
+            base + "medium.png",
+            base + "custom.jpg",
+            base + "medium.jpg/extra",
+            host + "/photos/01234567890123/original.jpg",
+            host + "/photos/0/original.jpg",
+            host + "/photos/+1234567890123/original.jpg",
+            host + "/photos/%31234567890123/original.jpg",
+            host + "/photos/١٢٣/original.jpg",
+            host + "/photos//1234567890123/original.jpg",
+            host + "/photos/1234567890123/../original.jpg",
+            host + ":443/photos/1234567890123/original.jpg",
+            host + ".evil.invalid/photos/1234567890123/original.jpg",
+            "https://evil.invalid/" + base + "original.jpg",
+            "https://static.inaturalist.org/photos/1234567890123/original.jpg",
+            "https://www.inaturalist.org/observations/1234567890123",
+            "https://www.inaturalist.org/photos/1234567890123",
+            "https://s3.amazonaws.com/inaturalist-open-data/photos/1234567890123/original.jpg",
+            "https://INATURALIST-OPEN-DATA.s3.amazonaws.com/photos/1234567890123/original.jpg",
+            "https://inaturalist-open-data.s3.amazonaws.com@evil.invalid/photos/1234567890123/original.jpg",
+        ]
+        for candidate in merely_distinct:
+            with self.subTest(candidate=candidate):
+                self.assertNotEqual(_media_identity(candidate), key)
+        # The first has a different valid photo ID, all other URLs remain literal.
+        for candidate in merely_distinct[1:]:
+            self.assertEqual(_media_identity(candidate), candidate)
+        self.assertEqual(_media_identity(""), "")
+        a, b = row(1), row(2)
+        a["media_asset_url"], b["media_asset_url"] = base + "medium.jpg", base + "original.jpg?versionId=other"
+        result = self.audit(wave() + [a, b])
+        self.assertEqual(result["media_locators_repeated_among_included_rows"], 0)
+        self.assertEqual(result["media_locators_with_multiple_capture_groups"], 0)
+        # Literal equality remains protected even outside the alias namespace.
+        a["media_asset_url"] = b["media_asset_url"]
+        result = self.audit(wave() + [a, b])
+        self.assertEqual(result["media_locators_repeated_among_included_rows"], 1)
+        self.assertEqual(result["media_locators_with_multiple_capture_groups"], 1)
 
     def test_media_locator_migration_is_fail_closed(self):
         records = full_rows()
