@@ -61,3 +61,17 @@ o encoder só porque superou a contagem neste experimento.
 Resultado agregado: ACANTHURUS_BR_BIOCLIP_DEV_AGGREGATE.json. Nenhum
 dado privado, foto, score por foto, pesos de modelo ou código de
 carregamento não auditado é publicado neste commit.
+
+### Reprodução pelo CLI integrado
+
+O comando reutilizável `finder_audit.source_photo_bioclip`, descrito em
+[SOURCE_PHOTO_BIOCLIP_DEV.pt-BR.md](SOURCE_PHOTO_BIOCLIP_DEV.pt-BR.md), foi
+executado pelo responsável sobre exatamente os mesmos originais, manifesto e
+pesos fixados, com ambos os modelos em sequência no mesmo processo offline.
+O resultado reproduziu as quatro contagens anteriores (11/12, 8/12 para
+BioCLIP; 7/12, 8/12 para DINOv2), incluindo 12 consultas suportadas e um
+controle na galeria. Duração total de 33,396 s no cloud CPU; não é desempenho
+medido no hardware do usuário. O JSON de replay agregado está em
+ACANTHURUS_BR_BIOCLIP_REPLAY_DEV_AGGREGATE.json. Não se trata de nova
+amostra, independência, calibração ou validação; comprova apenas a
+reprodutibilidade operacional da comparação pelo CLI.

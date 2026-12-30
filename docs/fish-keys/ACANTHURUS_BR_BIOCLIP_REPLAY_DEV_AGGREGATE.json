@@ -1,0 +1,61 @@
+{
+  "assets_without_box_review": 30,
+  "bioclip": {
+    "config_sha256": "86d418d7046fa9212ab70eb7cb3deeef02be46f39d7948bad5dc7649f8277208",
+    "feature_dimension": 512,
+    "name": "imageomics/bioclip",
+    "openclip_version": "2.32.0",
+    "revision": "ce901ab3c6a913f9e9ef94ce6d27761069f4f01c",
+    "torch_version": "2.6.0+cpu",
+    "torchvision_version": "0.21.0+cpu",
+    "weights_bytes": 598599013,
+    "weights_sha256": "e380384f0c30d425d8c6c40f24471f9dd497fbdfa734a89c461a94aee95f0ef4"
+  },
+  "boxes_sha256": "d47a5a2bb3873a33f7730c5deb4b2a2cfbea082a5f12f0b8e54f9c3e3585b16b",
+  "comparisons": {
+    "crop": {
+      "bioclip_frozen": {
+        "nominal_neighbor_hits": 8,
+        "supported_queries": 12
+      },
+      "dinov2_frozen": {
+        "nominal_neighbor_hits": 8,
+        "supported_queries": 12
+      }
+    },
+    "whole": {
+      "bioclip_frozen": {
+        "nominal_neighbor_hits": 11,
+        "supported_queries": 12
+      },
+      "dinov2_frozen": {
+        "nominal_neighbor_hits": 7,
+        "supported_queries": 12
+      }
+    }
+  },
+  "confidence": null,
+  "contextual_assets": 6,
+  "control_assets": 1,
+  "dinov2": {
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "name": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "eligible_registry_assets": 43,
+  "independence_certified": false,
+  "model_eligible": false,
+  "pretraining_overlap": "unknown_not_certified",
+  "queries_without_contrast": 0,
+  "queries_without_nominal_match": 0,
+  "registry_sha256": "eb588df38253af7be11a929869c0de70135c78aba28e26f44f3fbdb6e22d54e0",
+  "schema": "finder-source-photo-bioclip-aggregate-v1",
+  "scientific_validation": false,
+  "status": "previously_viewed_nominal_development_only",
+  "supported_queries": 12,
+  "target_assets": 12,
+  "training_performed": false,
+  "unsupported_queries": 0,
+  "usage": "development_only_not_independent"
+}
