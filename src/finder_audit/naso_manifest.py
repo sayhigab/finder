@@ -98,7 +98,8 @@ def _https(value):
         return False
 
 
-def _validate(row, targets, *, split_options=None, exclusion_reasons=None):
+def _validate(row, targets, *, split_options=None, exclusion_reasons=None,
+              taxonomy=NASO, genus="Naso"):
     """Return field-based reason codes only; never interpolate private values."""
     errors = []
     if not HEX64.fullmatch(row["asset_id"]):
@@ -146,12 +147,12 @@ def _validate(row, targets, *, split_options=None, exclusion_reasons=None):
             aphia = int(id_str)
             if kind == "target" and aphia not in targets:
                 errors.append("target_not_preregistered")
-            if kind == "unseen_congener" and (aphia not in NASO or aphia in targets):
+            if kind == "unseen_congener" and (aphia not in taxonomy or aphia in targets):
                 errors.append("invalid_unseen_congener")
-            if kind in ("target", "unseen_congener") and NASO.get(aphia) != row["accepted_name"]:
+            if kind in ("target", "unseen_congener") and taxonomy.get(aphia) != row["accepted_name"]:
                 errors.append("accepted_name_mismatch")
-            if kind == "other_fish" and (aphia in NASO
-                    or row["accepted_name"].startswith("Naso ")
+            if kind == "other_fish" and (aphia in taxonomy
+                    or row["accepted_name"].startswith(genus + " ")
                     or len(row["accepted_name"].split()) != 2):
                 errors.append("invalid_other_fish_label")
     if kind == "nonfish":

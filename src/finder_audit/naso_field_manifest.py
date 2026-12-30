@@ -99,7 +99,8 @@ def _row_bucket(row):
     return kind
 
 
-def _group_components(rows):
+def _group_components(rows, *, group_fields=GROUP_FIELDS,
+                      partition_key=lambda row: row["split"]):
     """Transitive graph of declared canonical groups; no assignments proposed."""
     parent = list(range(len(rows)))
     sizes = [1] * len(rows)
@@ -117,18 +118,22 @@ def _group_components(rows):
         parent[j] = i
         sizes[i] += sizes[j]
     first = {}
-    partitions = {field: defaultdict(set) for field in GROUP_FIELDS}
+    partitions = {field: defaultdict(set) for field in group_fields}
     for i, row in enumerate(rows):
-        for field in GROUP_FIELDS:
+        for field in group_fields:
             if row[field]:
                 key = (field, row[field])
                 union(i, first.setdefault(key, i))
-                partitions[field][row[field]].add(row["split"])
+                part = partition_key(row)
+                if part is not None:
+                    partitions[field][row[field]].add(part)
     components = [root(i) for i in range(len(rows))]
     splits = defaultdict(set)
     component_sizes = Counter(components)
     for row, component in zip(rows, components):
-        splits[component].add(row["split"])
+        part = partition_key(row)
+        if part is not None:
+            splits[component].add(part)
     return components, {
         "cross_partition_group_counts": {
             field: sum(len(parts) > 1 for parts in groups.values())
