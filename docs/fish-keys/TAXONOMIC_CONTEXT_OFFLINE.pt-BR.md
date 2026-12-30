@@ -75,3 +75,17 @@ Os dois registros bloqueados são a contagem lateral não sustentada de
 Os 60 retornáveis continuam literatura de escopo explicitado, não suporte
 de espécie, referência rotulada ou 60 fotos. Uma consulta vazia por caráter
 não é evidência de ausência anatômica.
+
+## Reexecução integrada: Acanthurus (30/12/2026)
+
+Duas consultas independentes sobre a revisão `57695277f49ef8211176884355de3e3df7d4dbb1`, com o mesmo ledger fixado acima, 933 arquivos JSONL/45.581 registros, hash de corpus `670d2639527e59a21c1e2b76c1526723af4cd42147f5260d68be763011b492ee`. A segunda leitura executou também cada filtro exato das seis modalidades, sem paginação.
+
+| AphiaID | Total retornável | Lateral | Lateral estendida | Calibrada | Macro | Exame | Larva | Explicitamente inelegíveis antes do suplemento |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 159578 (*A. bahianus*) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 4 |
+| 159580 (*A. chirurgus*) | 17 | 3 | 5 | 0 | 0 | 9 | 0 | 7 |
+| 159581 (*A. coeruleus*) | 25 | 4 | 11 | 0 | 0 | 10 | 0 | 11 |
+| 301914 (*A. tractus*) | 30 | 3 | 18 | 2 | 3 | 4 | 0 | 2 |
+| 126750 (*A. monroviae*) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Os 74 retornáveis vêm de KEY-1091, com flag de elegibilidade ausente — não afirmar que foram marcados `true`. O contexto é documental e `scientific_validation=false`. Não transformar dois registros de *bahianus* em perfil suficiente ou zero de *monroviae* em ausência anatômica. Após adicionar sete estados de um caso de campo moderno de [*monroviae*](reports/SUP-ACANTHURUS-MONROVIAE-DULCIC2025.pt-BR.md), a reexecução local mantém os totais retornáveis e exclui explicitamente os sete novos estados de *monroviae*. O corpus passa a 934 JSONL/45.588 registros, digest `fb4479abca13b09b791bbb930df0fc105c8a6367be47b757fb9ab2b123994e1b`. Não houve modelo, validação de espécie ou promote de elegibilidade.
