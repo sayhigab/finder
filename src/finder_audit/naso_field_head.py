@@ -265,8 +265,9 @@ def load_head(path, expected_sha256, plan, rationale):
     return NasoFieldHead(payload, targets, plan_sha, rationale_sha)
 
 
-def validate_backbone_config(path):
-    data = _read(path, MAX_CONFIG, "backbone config")
+def _validate_backbone_config_bytes(data):
+    if not isinstance(data, bytes) or not 0 < len(data) <= MAX_CONFIG:
+        raise NasoFieldError("Invalid backbone config bytes")
     config = _json(data, "backbone config")
     try:
         matches = _canonical(config) == _canonical(EXPECTED_CONFIG)
@@ -276,17 +277,32 @@ def validate_backbone_config(path):
         raise NasoFieldError("Backbone config does not match the exact pinned DINOv2-S/14 config")
 
 
-def verify_backbone_bytes(checkpoint):
-    data = _read(checkpoint, BACKBONE_BYTES, "pinned safetensors weights")
-    if len(data) != BACKBONE_BYTES or _digest(data) != BACKBONE_SHA256:
+def validate_backbone_config(path):
+    _validate_backbone_config_bytes(_read(path, MAX_CONFIG, "backbone config"))
+
+
+def _validate_backbone_weight_bytes(data):
+    if not isinstance(data, bytes) or len(data) != BACKBONE_BYTES or _digest(data) != BACKBONE_SHA256:
         raise NasoFieldError("Pinned DINOv2 safetensors size or SHA-256 mismatch")
     return data
 
 
+def verify_backbone_bytes(checkpoint):
+    return _validate_backbone_weight_bytes(
+        _read(checkpoint, BACKBONE_BYTES, "pinned safetensors weights"))
+
+
 def load_backbone(checkpoint, config_path):
     """Instantiate only the trusted built-in DINOv2 class, with local bytes."""
-    validate_backbone_config(config_path)
-    data = verify_backbone_bytes(checkpoint)
+    config_data = _read(config_path, MAX_CONFIG, "backbone config")
+    _validate_backbone_config_bytes(config_data)
+    return load_backbone_bytes(verify_backbone_bytes(checkpoint), config_data)
+
+
+def load_backbone_bytes(data, config_data):
+    """Load exact immutable local bytes without another path lookup."""
+    _validate_backbone_config_bytes(config_data)
+    _validate_backbone_weight_bytes(data)
     # Optional dependencies are never imported before local integrity checks.
     try:
         import torch
@@ -313,7 +329,12 @@ def load_backbone(checkpoint, config_path):
 
 
 def _decode_rgb(path):
-    data = _read(path, MAX_IMAGE_BYTES, "image")
+    return _decode_rgb_bytes(_read(path, MAX_IMAGE_BYTES, "image"))
+
+
+def _decode_rgb_bytes(data):
+    if not isinstance(data, bytes) or not 0 < len(data) <= MAX_IMAGE_BYTES:
+        raise NasoFieldError("Invalid image bytes")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
@@ -334,7 +355,11 @@ def _decode_rgb(path):
 
 def preprocess_image(path):
     """RGB, EXIF orientation, aspect-preserving letterbox; never center-crop."""
-    rgb = _decode_rgb(path)
+    return preprocess_image_bytes(_read(path, MAX_IMAGE_BYTES, "image"))
+
+
+def preprocess_image_bytes(data):
+    rgb = _decode_rgb_bytes(data)
     w, h = rgb.size
     scale = INPUT_SIZE / max(w, h)
     nw, nh = (max(1, min(INPUT_SIZE, round(d * scale))) for d in (w, h))
@@ -347,9 +372,18 @@ def preprocess_image(path):
 
 
 def encode_image(model, image):
+    return _encode_array(model, preprocess_image(image))
+
+
+def encode_image_bytes(model, data):
+    """Encode the exact immutable bytes verified by a caller."""
+    return _encode_array(model, preprocess_image_bytes(data))
+
+
+def _encode_array(model, pixels):
     import torch
 
-    x = torch.from_numpy(preprocess_image(image)).to(dtype=torch.float32, device="cpu")
+    x = torch.from_numpy(pixels).to(dtype=torch.float32, device="cpu")
     with torch.inference_mode():
         tokens = model(pixel_values=x).last_hidden_state
         if (tuple(tokens.shape) != (1, 257, FEATURES) or tokens.dtype != torch.float32
