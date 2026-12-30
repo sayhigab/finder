@@ -4131,3 +4131,8 @@ Continuar em novos códigos válidos do inventário e expandir perfis parciais. 
 **Verificação local deste lote (26/12/2026):** suíte do Finder executada sem treino: 307 testes, 18 ignorados; sem falhas. Validação documental não equivale a benchmark visual.
 
 Relatórios e síntese mantidos somente nesta branch científica. [Estratégia geral](../FISH_DICHOTOMOUS_KEYS.pt-BR.md) e [fundamentação do projeto](../FISH_RESEARCH_SCOPE.pt-BR.md). A licença do Finder não se estende automaticamente às fontes, bases e ilustrações de terceiros.
+
+### Piloto Naso — estudos de disponibilidade por modalidade
+
+- [Etapa 1: fotografias controladas — pré-viabilidade documental](NASO_STAGE1_METADATA_PREFLIGHT.pt-BR.md): 32 cópias FDA com direitos conferidos, de uma mesma colaboração; não constituem um conjunto independente de treino/teste.
+- [Etapa 2: fotografias subaquáticas — pré-viabilidade documental](NASO_STAGE2_METADATA_PREFLIGHT.pt-BR.md): 1.814 observações no filtro inicial do iNaturalist, 1.800 no filtro estrito; metadados não equivalem a rótulo, modalidade ou fotografia validada.
