@@ -1,0 +1,19 @@
+# Acanthurus — Guia ICMBio/Programa Monitora (2026)
+
+**30/12/2026. Auditoria documental de aquisição, não fonte de treinamento.**
+[Guia de identificação dos indicadores dos alvos globais do componente ambiente recifal, subprograma marinho e costeiro](https://www.gov.br/icmbio/pt-br/assuntos/monitoramento/conteudo/Materiais-de-Apoio/GuiadeIdentificaodosIndicadoresdosAlvosGlobais1.pdf). ICMBio, Programa Monitora, Brasília, 2026, ISBN 978-65-5693-235-4. Textos de Áthila Bertoncini e Maíra Borgonha; consultar ficha e créditos nas pp. 4–5.
+
+## Escopo e limites
+
+- A introdução (pp. 9–10) é explícita: trata-se de apoio ao reconhecimento de indicadores ecológicos, não de diagnóstico exaustivo de espécies. A oficina de seleção de 12 e 14 de junho de 2024 não é uma campanha de fotografia.
+- O capítulo de cirurgiões (pp. 22–23) inclui os três alvos nativos já aprovados pelo Finder (*A. bahianus*, *A. chirurgus*, *A. coeruleus*) e menciona o controle africano como excluído da contagem do indicador. Essa exclusão operacional não é prova de ausência no Brasil. O controle *A. tractus* não é tratado. O segundo leitor encontrou uma grafia incorreta do nome africano na p. 23, enquanto a referência na p. 124 usa *A. monroviae*; a extração indexada do primeiro leitor apresentou o nome normalizado. Não atualizar a taxonomia ou atribuir identificador a partir do texto editorial.
+- O quiz contém duas referências rotuladas aos alvos (F e S, gabarito p. 31; material nas pp. 28 e 30). Uma ocorrência gráfica não é um indivíduo confirmado, evento de aquisição ou amostra independente. As pranchetas (p. 112 em diante) são sínteses do material de campo, não novos conjuntos de registros. Não contar repetições do guia, quiz ou pranchetas como novas fotos.
+- A obra reúne representações anatômicas, dicas para reconhecimento e material fotográfico; não fornece dados individuais suficientes para definir observabilidade, idade, critérios morfométricos calibrados ou limites entre espécies. Não transformar as dicas de um indicador em regra discriminativa de espécie nem em anotação de imagens. Não extrair caracteres, medidas ou ilustrações para a base.
+
+## Direitos e rastreabilidade
+
+A p. 4 autoriza reprodução somente sem fins lucrativos, com citação do ICMBio. Não há autorização CC BY/CC0/domínio público para as imagens individuais. A autoria residual das fotografias é indicada nos créditos, mas não liga cada ativo a um voucher, exemplar, evento, data de captura, local específico, original ou licença individual. A publicação em 2026 não demonstra que os registros sejam recentes. A abrangência brasileira não estabelece país de cada fotografia nem independência em relação aos acervos já estudados.
+
+Leitura A: extração textual indexada do PDF oficial, frontispício, pp. 9–10, 22–23, quiz e seção de pranchetas; HEAD direto retornou HTTP 403. Leitura B: texto obtido diretamente do PDF oficial por outro leitor, sem consultar a análise A, sem renderizar ou extrair as imagens; confirmou licença, finalidade, os três alvos, controle excluído, quiz e limites de proveniência. O segundo leitor não examinou visualmente as pranchetas e seu texto não expõe os rótulos gráficos; portanto nenhuma confirmação independente de identidade ou contagem visual foi inferida. A comparação confirma a restrição e a finalidade documental, preservando a divergência de grafia. Não há SHA comum verificado entre as duas leituras.
+
+**Resultado:** zero imagens novas elegíveis; zero fatos estruturados derivados; nenhum dado bruto ou foto extraída. A obra é uma referência institucional contemporânea útil para localizar conhecimento e eventual acervo mediante permissão dos responsáveis, não um conjunto de dados permissivo. Manter a aquisição de originais vinculados e a avaliação brasileira independente como requisitos do piloto; não realizar contato externo sem autorização específica.
