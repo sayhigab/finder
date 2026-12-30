@@ -1,0 +1,51 @@
+{
+  "bioclip": {
+    "config_sha256": "86d418d7046fa9212ab70eb7cb3deeef02be46f39d7948bad5dc7649f8277208",
+    "revision": "ce901ab3c6a913f9e9ef94ce6d27761069f4f01c",
+    "weight_bytes": 598599013,
+    "weight_sha256": "e380384f0c30d425d8c6c40f24471f9dd497fbdfa734a89c461a94aee95f0ef4"
+  },
+  "confidence": null,
+  "controls_included": false,
+  "dinov2": {
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "elapsed_encoder_seconds": 20.248,
+  "exposure": "previously_viewed_declared",
+  "gallery_size_per_query": 31,
+  "independence_certified": false,
+  "manifest_sha256": "9de87e627294f1889a4ffb92709259a5a4d617ca48c55ec250b0b3e13157c789",
+  "max_rss_kib": 2288908,
+  "method": {
+    "bioclip_frozen": {
+      "hits": 14,
+      "macro": 0.462962962962963,
+      "micro": 0.5,
+      "n": 28
+    },
+    "dinov2_frozen": {
+      "hits": 18,
+      "macro": 0.6111111111111112,
+      "micro": 0.6428571428571429,
+      "n": 28
+    }
+  },
+  "model_eligible": false,
+  "nominal_labels": 13,
+  "paired_same_crop_before_scores": true,
+  "pretraining_overlap": "unknown_not_certified",
+  "protocol": "naso_controlled_same_source_dev_only",
+  "queries": 28,
+  "query_labels": 9,
+  "schema_version": 1,
+  "scientific_validation": false,
+  "single_contributor_source": true,
+  "source_scope": "same_source_declared",
+  "status": "same_source_preexposed_development_retrieval_no_training_no_scientific_validation",
+  "training_performed": false,
+  "uniform_gallery_expected": 0.07373271889400922,
+  "usage": "development_only",
+  "vouchers": 32
+}
