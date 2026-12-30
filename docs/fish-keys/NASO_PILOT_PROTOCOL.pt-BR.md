@@ -92,3 +92,5 @@ Na etapa externa, revisar uma máscara de peixe focal por original antes das inf
 
 - [32 fotografias controladas de voucher: observabilidade e concordância](NASO_STAGE1_BLIND_VISIBILITY.pt-BR.md), com [agregado JSON](NASO_STAGE1_VISIBILITY_AGGREGATE.json); insuficientes para treino/teste independentes.
 - [Busca suplementar global](NASO_STAGE1_SUPPLEMENTAL_PREFLIGHT.pt-BR.md) e [triagem iNaturalist de captura/cativeiro](NASO_STAGE1_INAT_CAPTURE_CAPTIVE_PREFLIGHT.pt-BR.md): novas fontes permanecem candidatas ou bloqueadas; nenhuma coorte quantitativa independente demonstrada.
+
+**Alternativa prospectiva independente:** [F1 exclusivamente subaquático](NASO_FIELD_ONLY_PROTOCOL.pt-BR.md) pode ser avaliado após a anatomia qualitativa controlada, sem mudar a transferência quantitativa ou os pisos deste protocolo. Nenhuma classe F1 fechada e nenhum treino aprovado por esse gate de metadados.
