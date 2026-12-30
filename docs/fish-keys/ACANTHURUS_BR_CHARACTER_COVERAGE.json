@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "purpose": "documentary character-to-visibility prerequisite crosswalk; no observations of character states or inference",
+  "inputs": {
+    "knowledge": {
+      "path": "knowledge/KEY-1091-ACANTHURIDAE.jsonl",
+      "sha256": "cb17f84ba8b1d44979d83a18af69cce69f22f7cdf161b3eb89fa6c21d52ee42b"
+    },
+    "wave": {
+      "path": "ACANTHURUS_BR_VISIBILITY_WAVE1_AGGREGATE.json",
+      "sha256": "07f515e9eeaa83e9c81559093d8ad6e741a1d2e28b9010754f312f96d8518224"
+    }
+  },
+  "wave_n": 9,
+  "model_eligible": 0,
+  "accuracy": null,
+  "state_annotations": 0,
+  "characters": {
+    "anal_margin_colour": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "anal_edge",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "margin_colour_and_lighting",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "anal_soft_rays": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "anal_ray_countability",
+      "joint_observable_region_count": 0,
+      "additional_requirement": "spines_and_soft_rays_distinguished",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 3,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "anal_spines": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "anal_ray_countability",
+      "joint_observable_region_count": 0,
+      "additional_requirement": "spines_and_soft_rays_distinguished",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 2,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "body_ground_colour": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "body_colour",
+      "joint_observable_region_count": 5,
+      "additional_requirement": "lighting_and_stage",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 2,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "body_pattern": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "flank_pattern",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "pattern_resolution_and_colour",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "body_profile": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "whole_lateral",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "outline_visible",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_base_colour": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "peduncle",
+      "joint_observable_region_count": 4,
+      "additional_requirement": "base_and_boundary_visible",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_dorsal_primary_rays": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_dorsal_secondary_rays": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_fin_shape": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "full_extended_caudal_contour_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_peduncle_colour": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "peduncle",
+      "joint_observable_region_count": 4,
+      "additional_requirement": "lighting_and_surface",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_posterior_margin_colour": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "caudal_posterior_edge",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "margin_colour_and_lighting",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 1,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_spine_colour": {
+      "observation_modalities": [
+        "macro_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "macro_detail_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_total_rays": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_ventral_primary_rays": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_ventral_secondary_rays": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "caudal_vertebrae": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "dorsal_fin_pattern": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "full_dorsal_surface_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "dorsal_margin_colour": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "dorsal_edge",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "margin_colour_and_lighting",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 1,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "dorsal_soft_rays": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "dorsal_ray_countability",
+      "joint_observable_region_count": 0,
+      "additional_requirement": "spines_and_soft_rays_distinguished",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 3,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "dorsal_spines": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": "dorsal_ray_countability",
+      "joint_observable_region_count": 0,
+      "additional_requirement": "spines_and_soft_rays_distinguished",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 2,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "gill_raker_count_published": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "hl_to_eye_diameter": {
+      "observation_modalities": [
+        "calibrated_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "calibrated_geometry_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "iris_colour": {
+      "observation_modalities": [
+        "macro_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "macro_detail_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "lower_jaw_teeth": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "pectoral_fin_colour": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "pectoral_surface_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "pectoral_rays": {
+      "observation_modalities": [
+        "extended_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "full_pectoral_rays_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 2,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "precaudal_vertebrae": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "scale_type": {
+      "observation_modalities": [
+        "macro_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "macro_detail_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "sl_to_caudal_concavity": {
+      "observation_modalities": [
+        "calibrated_lateral"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "calibrated_geometry_not_annotated",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "stomach_contents": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "stomach_wall": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "tooth_shape": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "upper_jaw_teeth": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 0,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "vertebral_count": {
+      "observation_modalities": [
+        "specimen_exam"
+      ],
+      "wave_field_prerequisite": null,
+      "joint_observable_region_count": null,
+      "additional_requirement": "specimen_exam_not_field_image",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 1,
+        "Acanthurus coeruleus": 1,
+        "Acanthurus tractus": 0,
+        "Acanthurus monroviae": 0
+      }
+    },
+    "vertical_body_bars": {
+      "observation_modalities": [
+        "lateral"
+      ],
+      "wave_field_prerequisite": "flank_pattern",
+      "joint_observable_region_count": 3,
+      "additional_requirement": "full_flank_contrast",
+      "state_not_observed_in_wave": true,
+      "documentary_rows_by_taxon": {
+        "Acanthurus bahianus": 0,
+        "Acanthurus chirurgus": 2,
+        "Acanthurus coeruleus": 0,
+        "Acanthurus tractus": 1,
+        "Acanthurus monroviae": 0
+      }
+    }
+  },
+  "taxa": {
+    "Acanthurus bahianus": {
+      "role": "target",
+      "documentary_rows": 2,
+      "distinct_character_ids": 2,
+      "row_counts_by_prerequisite": {
+        "region_prerequisite_available_in_some_wave": 2
+      }
+    },
+    "Acanthurus chirurgus": {
+      "role": "target",
+      "documentary_rows": 17,
+      "distinct_character_ids": 16,
+      "row_counts_by_prerequisite": {
+        "region_prerequisite_available_in_some_wave": 4,
+        "not_annotated_or_nonfield": 9,
+        "countability_zero_in_wave": 4
+      }
+    },
+    "Acanthurus coeruleus": {
+      "role": "target",
+      "documentary_rows": 25,
+      "distinct_character_ids": 18,
+      "row_counts_by_prerequisite": {
+        "countability_zero_in_wave": 10,
+        "region_prerequisite_available_in_some_wave": 4,
+        "not_annotated_or_nonfield": 11
+      }
+    },
+    "Acanthurus tractus": {
+      "role": "control",
+      "documentary_rows": 30,
+      "distinct_character_ids": 23,
+      "row_counts_by_prerequisite": {
+        "countability_zero_in_wave": 8,
+        "not_annotated_or_nonfield": 15,
+        "region_prerequisite_available_in_some_wave": 7
+      }
+    },
+    "Acanthurus monroviae": {
+      "role": "control",
+      "documentary_rows": 0,
+      "distinct_character_ids": 0,
+      "row_counts_by_prerequisite": {}
+    }
+  },
+  "contextual_rows_excluded": {
+    "SUP-ACANTHURUS-BRITO2019-ANOMALY.jsonl": 3,
+    "SUP-ACANTHURUS-FERNANDES2021-CYTOGENETICS.jsonl": 10,
+    "SUP-ACANTHURUS-YUKIMITSU2026-ABROLHOS.jsonl": 11
+  }
+}
