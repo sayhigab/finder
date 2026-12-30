@@ -84,3 +84,12 @@ O script não entrega nada a terceiros.
 
 Os testes usam exclusivamente imagens sintéticas e não leem acervos, resultados
 de revisores, fontes ou rótulos reais.
+
+A suíte inclui teste opcional em Node.js com um DOM mínimo simulado, verificando
+navegação, preservação de entradas durante a sessão, recusa de download sem
+confirmação e serialização JSONL. Isso não substitui uma execução em navegador
+real: o smoke test de Chromium não pôde iniciar porque o binário de execução
+estava ausente no ambiente de teste. Não houve tentativa de instalação,
+download ou acesso externo. Renderização, aplicação de CSP pelo navegador e
+permissões reais do arquivo baixado precisam ser verificadas localmente pelo
+responsável antes do uso com imagens privadas.
