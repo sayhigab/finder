@@ -6,9 +6,9 @@
 
 | Parte | Estado |
 |---|---|
-| Base de conhecimento | 45.557 fatos específicos documentais; [catálogo](README.pt-BR.md), [hierarquia](TAXONOMIC_HIERARCHY.pt-BR.md). Não são fotos. |
+| Base de conhecimento | 45.557 fatos específicos documentais (7.746 contextuais não elegíveis à inferência individual); [catálogo](README.pt-BR.md), [hierarquia](TAXONOMIC_HIERARCHY.pt-BR.md). Não são fotos. |
 | Etapa 1 — lateral controlada | 32 fotografias verificadas de uma única colaboração, até quatro por espécie; triagem [de visibilidade](NASO_STAGE1_BLIND_VISIBILITY.pt-BR.md), [fonte adicional](NASO_STAGE1_CONTROL_SOURCE_ADDENDUM.pt-BR.md). Treino/transferência bloqueados. |
-| Etapa 2 — campo | 40 fotos recentes e 24 controles em dupla revisão, [alvos](NASO_F1_WAVE1_VISIBILITY.pt-BR.md) e [controles](NASO_F1_CONTROL_WAVE_VISIBILITY.pt-BR.md). Nenhuma foto aprovada como verdade de referência. |
+| Etapa 2 — campo | 40 fotos recentes, 24 controles e 32 candidatas de desenvolvimento em dupla revisão, [alvos](NASO_F1_WAVE1_VISIBILITY.pt-BR.md), [controles](NASO_F1_CONTROL_WAVE_VISIBILITY.pt-BR.md), [desenvolvimento](NASO_F1_DEVELOPMENT_WAVE_VISIBILITY.pt-BR.md). Nenhuma das 96 aprovada como verdade de referência. |
 | Dados e divisão | [1.803 proxies, 1.492 retidos](NASO_F1_JOINT_TEMPORAL_WITNESS.pt-BR.md), não uma divisão real. [Sítios compartilhados](NASO_F1_SHARED_SITE_EXTERNAL_METADATA.pt-BR.md) insuficientes até antes do corte. |
 | Encoder | DINOv2-S/14 oficial [verificado em CPU](NASO_F1_DINOV2_REAL_SMOKE.pt-BR.md), só geometria sintética, 384 valores finitos. |
 | Cabeça própria, calibração e teste | Código preparado e testado com fixtures; nenhum peso especializado treinado ou resultado de espécie. |
