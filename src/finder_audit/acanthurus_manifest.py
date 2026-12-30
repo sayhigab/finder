@@ -17,7 +17,7 @@ TARGETS = frozenset({159578, 159580, 159581})
 CONGENERS = frozenset(TAXONOMY) - TARGETS
 GROUP_FIELDS = (*HASH_FIELDS, "cohort_group", "duplicate_group")
 FIELDS = (*BASE_FIELDS, "cohort_group", "duplicate_group", "capture_date",
-          "country_code", "exposure_status", "exposure_origin")
+          "country_code", "exposure_status", "exposure_origin", "media_asset_url")
 EXCLUSIONS = EXCLUSION_REASONS | {"prior_exposure", "exposure_unknown", "group_bridge_conflict"}
 KNOWN_WAVE_ORIGINALS = 9
 FIELD_DATE_MIN = "2024-01-01"
@@ -82,6 +82,10 @@ def _row_errors(row):
             code = "invalid_" + key
             if code not in errors:
                 errors.append(code)
+    # This is an independently reviewed, stable locator of the single media
+    # asset, not merely its evidence page. Do not infer it from the page.
+    if (required_groups or row["media_asset_url"]) and not _https(row["media_asset_url"]):
+        errors.append("invalid_media_asset_url")
     if not included:
         if row["photo_source_url"] and not _https(row["photo_source_url"]):
             errors.append("invalid_photo_source_url")
@@ -120,7 +124,7 @@ def audit_acanthurus_manifest(manifest, plan):
             reader = csv.DictReader(stream, strict=True)
             if (reader.fieldnames is None or len(reader.fieldnames) != len(FIELDS)
                     or set(reader.fieldnames) != set(FIELDS)):
-                raise ValueError("Invalid Acanthurus manifest schema")
+                raise ValueError("Invalid Acanthurus manifest schema v2: requires explicit media_asset_url column")
             for raw in reader:
                 rows_total += 1
                 if None in raw or any(v is None for v in raw.values()):
@@ -151,7 +155,14 @@ def audit_acanthurus_manifest(manifest, plan):
         if row["photo_source_url"] and row["source_group"]:
             locator_sources[row["photo_source_url"]].add(row["source_group"])
     locator_conflict = sum(len(groups) > 1 for groups in locator_sources.values())
-    components, graph = _group_components(rows, group_fields=(*GROUP_FIELDS, "photo_source_url"),
+    media_included = Counter(r["media_asset_url"] for r in rows if _partition(r) is not None)
+    media_repeated = sum(n > 1 for n in media_included.values())
+    media_captures = defaultdict(set)
+    for row in rows:
+        if row["media_asset_url"] and row["capture_group"]:
+            media_captures[row["media_asset_url"]].add(row["capture_group"])
+    media_capture_conflict = sum(len(groups) > 1 for groups in media_captures.values())
+    components, graph = _group_components(rows, group_fields=(*GROUP_FIELDS, "photo_source_url", "media_asset_url"),
                                            partition_key=_partition)
     risky = {c for r, c in zip(rows, components) if r["exposure_status"] != "not_previously_viewed"}
     known = [r for r in rows if r["exposure_origin"] == "visibility_wave1"]
@@ -208,7 +219,7 @@ def audit_acanthurus_manifest(manifest, plan):
     duplicate_conflict = sum(len(v) > 1 for v in duplicate_captures.values())
     known_complete = len(known) == KNOWN_WAVE_ORIGINALS
     contract_ok = (not errors and not conflict and not duplicate_conflict and
-                   not locator_conflict and not graph["cross_partition_components"] and not linked_risk and known_complete)
+                   not locator_conflict and not media_repeated and not media_capture_conflict and not graph["cross_partition_components"] and not linked_risk and known_complete)
     support_ok = all(x["passes_declared_support"] for x in support)
     stage_gates = {stage: "ready_for_private_pixel_review" if contract_ok and all(
         x["passes_declared_support"] for x in support if x["modality"] == stage
@@ -219,7 +230,7 @@ def audit_acanthurus_manifest(manifest, plan):
     matched = sum(all(r[f] == "verified" for f in ("full_frame_review", "fish_only_review",
                                                     "background_only_review")) for r in fish)
     return {
-        "schema_version": 1, "protocol": PROTOCOL, "taxonomy_snapshot": SNAPSHOT,
+        "schema_version": 2, "protocol": PROTOCOL, "taxonomy_snapshot": SNAPSHOT,
         "target_classes": [{"aphia_id": i, "accepted_name": TAXONOMY[i]} for i in sorted(TARGETS)],
         "rows_total": rows_total, "included_valid_rows": len(valid_included),
         "included_structurally_valid_before_exposure_linkage": len(valid_included) + sum(linked_risk.values()),
@@ -227,6 +238,8 @@ def audit_acanthurus_manifest(manifest, plan):
         "validation_errors": dict(sorted(errors.items())), "declared_group_graph": graph,
         "conflicting_capture_label_groups": conflict, "duplicate_groups_with_multiple_capture_ids": duplicate_conflict,
         "source_locators_with_multiple_source_groups": locator_conflict,
+        "media_locators_repeated_among_included_rows": media_repeated,
+        "media_locators_with_multiple_capture_groups": media_capture_conflict,
         "prior_exposure": {"known_wave_declared_originals": len(known),
             "known_wave_expected_originals": KNOWN_WAVE_ORIGINALS, "known_wave_count_complete": known_complete,
             "linked_risk_included_rows": [{"modality": stage, "split": split, "rows": n}
@@ -244,6 +257,7 @@ def audit_acanthurus_manifest(manifest, plan):
         "limitations": [
             "HMAC-shaped declarations, distinct cohorts and graph components do not prove identity or sampling independence.",
             "Exact shared source URLs are conservative linkage evidence, not pixel deduplication or canonicalized URL identity.",
+            "Media-specific URLs are curator declarations; exact equality detects reuse but different URLs, mirrors, edits or transforms may still show the same image.",
             "Nine exposure entries do not prove actual correspondence to the known wave; verify the private mapping and HMACs.",
             "Date cutoff is for field rows only and does not establish absence of pretraining contamination.",
             "Controls have separate accepted taxon counts; pooled type support is not proof of each congener contrast.",

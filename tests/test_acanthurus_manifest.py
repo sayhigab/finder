@@ -33,7 +33,7 @@ def row(i, modality="controlled", split="test", kind="target", aphia=159578):
         accepted_name="" if nonfish else TAXONOMY.get(aphia, "Synthetic fish"),
         label_review="verified_double", label_evidence_url="https://example.invalid/taxon",
         license="CC-BY-4.0", rights_review="verified", rights_evidence_url="https://example.invalid/rights",
-        photo_source_url=f"https://example.invalid/photos/{partition}/{cohort}", attribution="synthetic private attribution",
+        photo_source_url=f"https://example.invalid/photos/{partition}/{cohort}", media_asset_url=f"https://example.invalid/media/{unit}", attribution="synthetic private attribution",
         capture_group=token("capture-" + unit), source_group=token(f"source-{partition}-{cohort}"),
         photographer_group=token(f"photographer-{partition}-{person}"),
         site_group=token(f"site-{partition}-{cohort}"), cohort_group=token(f"cohort-{partition}-{cohort}"),
@@ -233,6 +233,59 @@ class AcanthurusManifestTests(unittest.TestCase):
         self.assertIn("invalid_photo_source_url", report["validation_errors"])
         self.assertFalse(report["metadata_contract_ok"])
 
+    def test_media_locator_blocks_reuse_across_pages_and_capture_ids(self):
+        records = full_rows()
+        a, b = records[9:11]
+        self.assertNotEqual(a["photo_source_url"], b["photo_source_url"])
+        self.assertNotEqual(a["capture_group"], b["capture_group"])
+        b["media_asset_url"] = a["media_asset_url"]
+        result = self.audit(records)
+        self.assertEqual(result["media_locators_repeated_among_included_rows"], 1)
+        self.assertEqual(result["media_locators_with_multiple_capture_groups"], 1)
+        self.assertEqual(result["metadata_gate"], "blocked")
+        self.assertNotIn(a["media_asset_url"], json.dumps(result))
+        out = self.root / "blocked"
+        src = str(Path(__file__).resolve().parents[1] / "src")
+        proc = subprocess.run([sys.executable, "-m", "finder_audit", "acanthurus-manifest",
+                               "--manifest", str(self.manifest), "--plan", str(self.plan),
+                               "--output", str(out)], env=dict(os.environ, PYTHONPATH=src),
+                              cwd=self.root, check=True, capture_output=True)
+        report = (out / "acanthurus_manifest.json").read_text()
+        self.assertEqual(json.loads(report)["metadata_gate"], "blocked")
+        self.assertNotIn(a["media_asset_url"], report + proc.stdout.decode())
+        b["capture_group"] = a["capture_group"]
+        self.assertEqual(self.audit(records)["media_locators_repeated_among_included_rows"], 1)
+
+    def test_media_locator_links_excluded_bridges_and_exposure(self):
+        known = wave()
+        a, b = row(1, split="test"), row(2, split="train")
+        bridge = row(3, split="excluded-bridge")
+        bridge.update(disposition="excluded", split="", exclusion_reason="other_reviewed",
+                      media_asset_url=a["media_asset_url"], source_group="",
+                      cohort_group=b["cohort_group"], capture_group="")
+        result = self.audit(known + [a,b,bridge])
+        self.assertEqual(result["declared_group_graph"]["cross_partition_components"], 1)
+        self.assertFalse(result["metadata_contract_ok"])
+        bridge["media_asset_url"] = known[0]["media_asset_url"]
+        result = self.audit(known + [a,b,bridge])
+        self.assertEqual(result["included_valid_rows"], 1)
+        self.assertEqual(result["prior_exposure"]["linked_risk_included_rows"][0]["rows"], 1)
+
+    def test_media_locator_migration_is_fail_closed(self):
+        records = full_rows()
+        old_fields = [f for f in FIELDS if f != "media_asset_url"]
+        with self.manifest.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=old_fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(records)
+        with self.assertRaisesRegex(ValueError, "schema v2"):
+            audit_acanthurus_manifest(self.manifest, self.plan)
+        records[0]["media_asset_url"] = ""
+        records[9]["media_asset_url"] = "http://example.invalid/media/a"
+        result = self.audit(records)
+        self.assertEqual(result["validation_errors"]["invalid_media_asset_url"], 2)
+        self.assertFalse(result["metadata_contract_ok"])
+
     def test_counts_capture_groups_and_connected_cohorts(self):
         rows = [row(i) for i in range(20)]
         for r in rows:
@@ -270,6 +323,6 @@ class AcanthurusManifestTests(unittest.TestCase):
         report = (out / "acanthurus_manifest.json").read_text()
         run = (out / "run.json").read_text()
         self.assertIn("acanthurus_manifest.json", json.loads(run)["artifacts"])
-        for value in (a["asset_id"], a["attribution"], a["photo_source_url"], str(self.root),
+        for value in (a["asset_id"], a["attribution"], a["photo_source_url"], a["media_asset_url"], str(self.root),
                       *[a[k] for k in GROUP_FIELDS]):
             self.assertNotIn(value, report + run + proc.stdout.decode())
