@@ -43,7 +43,8 @@ def _optional_text(value):
 def _number(value, unit):
     return (type(value) in (int, float) and 0 <= value <= 10**12
             and math.isfinite(value)
-            and (unit not in COUNT_UNITS or type(value) is int))
+            and (unit != "count" or type(value) is int)
+            and (unit != "scale_rows" or float(value * 2).is_integer()))
 
 
 def _request(obs):

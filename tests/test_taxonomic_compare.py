@@ -105,6 +105,18 @@ class ComparatorTests(unittest.TestCase):
                                      examination_confirmed=False))
         self.assertEqual(self.relations(observation(unit="count",denominator=None,value=0)),["within_documented_value"])
 
+    def test_scale_rows_preserve_documented_half_row_increments(self):
+        self.f.write("KEY-1-data.jsonl", fixture.fact(unit="scale_rows",min=7.5,max=8))
+        self.assertEqual(self.relations(observation(unit="scale_rows",denominator=None,value=7.5)),
+                         ["within_documented_value"])
+        self.assertEqual(self.relations(observation(unit="scale_rows",denominator=None,value=8.5)),
+                         ["outside_documented_value"])
+        with self.assertRaises(compare.ComparisonError):
+            self.compare(observation(unit="scale_rows",denominator=None,value=7.25))
+        self.f.write("KEY-1-data.jsonl", fixture.fact(unit="scale_rows",min=7.25,max=8))
+        self.assertEqual(self.relations(observation(unit="scale_rows",denominator=None,value=7.5)),
+                         ["not_comparable"])
+
     def test_method_and_ratio_denominator_must_be_explicit(self):
         self.f.write("KEY-1-data.jsonl",fixture.fact(unit="ratio",min=2,max=3),
                      fixture.fact(unit="ratio",min=2,max=3,denominator="body depth"),
