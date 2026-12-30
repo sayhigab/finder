@@ -216,6 +216,26 @@ class FeatureTests(unittest.TestCase):
                 x.extract(**self.args)
         self.assertFalse((self.root/self.args["output"]).exists())
 
+    def test_private_image_byte_equivalence_and_hardlink(self):
+        self.stage("train")
+        record=self.index["assets"][0]
+        full=self.root/record["full_frame"]
+        np.testing.assert_array_equal(h.preprocess_image(full),
+                                      h.preprocess_image_bytes(full.read_bytes()))
+        other=self.root/"train/other-link.png"
+        os.link(full,other)
+        self.blocked(before_model=False)
+
+    def test_wrong_output_split_and_stage_approval(self):
+        self.stage("train")
+        self.args["output"]="features/test.json"
+        self.blocked()
+        self.args["output"]="features/train.json"
+        self.approval["split"]="test"
+        self.write_json(self.args["approval"],self.approval)
+        self.args["approval_sha256"]=h._digest((self.root/self.args["approval"]).read_bytes())
+        self.blocked()
+
     def test_atomic_no_overwrite(self):
         self.stage("train")
         with x.PrivateTree(str(self.root)) as tree:

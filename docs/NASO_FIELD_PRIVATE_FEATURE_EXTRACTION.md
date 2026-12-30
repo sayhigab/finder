@@ -10,7 +10,7 @@ Estrutura privada externa a qualquer repositório, com diretórios owner-only e 
 - `metadata/`: plan, rationale, manifesto F1 CSV, revisão pré-extrator, evidência externa; `metadata/{split}/`: aprovação externa e índice da partição.
 - `encoder/`: config exata e pesos safetensors.
 - `train/`, `validation/`, `test/`: originais e views conforme índice da partição (sem obrigação de arquivos heldout no momento da extração train).
-- `features/`: destino pré-existente owner-only. Saída nova `.json` por invocação: publicação atômica, sem sobrescrever.
+- `features/`: destino pré-existente owner-only. Saída nova exata `features/{split}.json` por invocação: publicação atômica, sem sobrescrever.
 
 Os argumentos de arquivo são caminhos relativos canônicos sob `--private-root` absoluto (POSIX). Os paths de imagem começam pela partição exata. Não reutilizar arquivo entre diferentes assets/views (original e full frame podem compartilhar caminho somente se o digest coincidir). Diretórios Git ancestrais, links e permissões a terceiros são rejeitados. O extrator não recebe uma pasta genérica para varrer. Limites de 4.096 linhas de features e 64 MiB de JSON por invocação, além dos limites existentes de manifesto, imagem e pesos.
 

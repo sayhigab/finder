@@ -295,8 +295,9 @@ def extract(*, private_root, split, output, backbone, backbone_config, **metadat
     if split not in SPLITS:
         raise h.NasoFieldError("Unknown extraction split")
     # Prevent an output being confused with a split input.
-    if _parts(output)[0] != "features" or not output.endswith(".json"):
-        raise h.NasoFieldError("Output must be a new JSON under private features directory")
+    parts = _parts(output)
+    if parts != ["features", split + ".json"]:
+        raise h.NasoFieldError("Output must be the new private JSON for the requested split")
     # Metadata/config/index path roles prevent accidental heldout pixel reads
     # even when a caller supplies the wrong input path to a metadata option.
     for name in ("plan", "rationale", "manifest", "source_review", "evidence"):
