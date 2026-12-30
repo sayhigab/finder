@@ -175,6 +175,10 @@ def main(argv=None):
     for sub in (demo,run,position,scan,geometry,wilds,cct,camtrap,temporal,temporal_components,chronology,paired_events,paired_sequences,sequence_scores,microscopy,acquisition,sites,tiffs,tensors,micro_model,ablation,importer,cct_import,review):
         sub.add_argument("--output",required=True,type=Path)
         sub.add_argument("--seed",default=42,type=int)
+    naso=subs.add_parser("naso-manifest",help="Audit the private Naso preregistration and metadata; no images")
+    naso.add_argument("--manifest",required=True,type=Path)
+    naso.add_argument("--plan",required=True,type=Path)
+    naso.add_argument("--output",required=True,type=Path)
     args=p.parse_args(argv)
     if args.command=="export-mlflow":
         from .mlflow_export import export_mlflow
@@ -182,6 +186,17 @@ def main(argv=None):
         print(f"Local MLflow exports: {len(ids)} run(s); database: {args.store/'finder.db'}")
         return
     if args.output.exists(): p.error("Output already exists; choose a new directory")
+    if args.command=="naso-manifest":
+        from .naso_manifest import audit_naso_manifest
+        config={"command":args.command,"plan_sha256":file_sha256(args.plan)}
+        with record_run(args.output,config,manifest=args.manifest) as record:
+            result=audit_naso_manifest(args.manifest,args.plan)
+            if (file_sha256(args.manifest)!=record["manifest_sha256"]
+                    or file_sha256(args.plan)!=config["plan_sha256"]):
+                raise ValueError("Naso manifest or plan changed during audit")
+            (args.output/"naso_manifest.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+        print(f"Naso metadata gate: {result['metadata_gate']}; aggregate report written")
+        return
     if args.command=="candidate-support":
         from .candidate_support import audit_candidate_support
         from .metadata_report import write_metadata_report
