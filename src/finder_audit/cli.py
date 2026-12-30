@@ -199,7 +199,14 @@ def main(argv=None):
     from .naso_field_head import add_arguments as add_field_head_args
     naso_head=subs.add_parser("naso-field-head",help="Offline unvalidated Naso F1 score inspection; always abstains")
     add_field_head_args(naso_head)
+    from .taxonomic_context import add_arguments as add_taxonomic_context_args
+    taxonomic_context=subs.add_parser("taxonomic-context",help="Read-only documentary context for exact accepted species")
+    add_taxonomic_context_args(taxonomic_context)
     args=p.parse_args(argv)
+    if args.command=="taxonomic-context":
+        from .taxonomic_context import run_cli
+        run_cli(taxonomic_context,args)
+        return
     if args.command=="naso-field-head":
         from .naso_field_head import run_cli
         run_cli(naso_head,args)
