@@ -158,6 +158,52 @@ class NasoFieldWitnessTests(unittest.TestCase):
         self.assertEqual(rows,list(private_candidate_rows(g,a,b"k"*32)))
         self.assertNotEqual(rows[0]["observer_proxy_group"],next(private_candidate_rows(g,a,b"j"*32))["observer_proxy_group"])
 
+    def test_private_community_label_provenance_without_claiming_specialist(self):
+        # The first eligible occurrence still represents its capture proxy. Later
+        # stronger community counts must not upgrade that selected source.
+        raw=[obs(101+i,70001+i,"2026-01-01",[i+0.1,i+0.1]) for i in range(7)]
+        for row,value in zip(raw,(0,1,2,5,None,-1,True)):
+            if value is not None:
+                row["num_identification_agreements"]=value
+        repeated=obs(108,70001,"2026-01-01",[0.1,0.1])
+        repeated["num_identification_agreements"]=99
+        raw.append(repeated)
+        g=build_proxy_graph(snapshot(raw))
+        self.assertEqual(g.observed["capture_proxies"],7)
+        rows=list(private_candidate_rows(g,[0]*len(g.nodes),b"k"*32))
+        by_url={v["source_observation_url"]:v for v in rows}
+        expected=[(0,"below_two"),(1,"below_two"),(2,"at_least_two_reported"),
+                  (5,"at_least_two_reported"),(None,"unknown"),(None,"unknown"),(None,"unknown")]
+        for i,(count,flag) in enumerate(expected):
+            row=by_url[f"https://www.inaturalist.org/observations/{101+i}"]
+            self.assertEqual(row["num_identification_agreements"],count)
+            self.assertEqual(row["community_agreement_review_flag"],flag)
+            self.assertEqual(row["community_agreement_below_two_or_unknown"],flag!="at_least_two_reported")
+            self.assertTrue(row["community_taxon_matches"])
+            self.assertEqual(row["identification_disagreements"],0)
+            self.assertEqual(row["label_provenance"],"community_consensus_metadata_not_specialist")
+            self.assertEqual(row["label_review"],"pending")
+            self.assertFalse(row["model_eligible"])
+            for key in ("user","observer_id","community_taxon_id","observation_id","geojson","observed_on"):
+                self.assertNotIn(key,row)
+        self.assertNotIn("https://www.inaturalist.org/observations/108",by_url)
+
+    def test_community_agreement_metadata_does_not_change_graph_or_public_output(self):
+        raw=[obs(901,70001,"2026-01-01",[0.11,0.11]),obs(902,70002,"2026-01-02",[2.11,2.11])]
+        before=build_proxy_graph(snapshot(raw))
+        raw[0]["num_identification_agreements"]=123456
+        raw[1]["num_identification_agreements"]="PRIVATE_INVALID_AGREEMENT"
+        after=build_proxy_graph(snapshot(raw))
+        for key in ("proxies","nodes","edges","weights","observed","filtering_counts"):
+            self.assertEqual(getattr(before,key),getattr(after,key))
+        report,_,_=audit_witness(snapshot(raw))
+        public=json.dumps(report)
+        for prohibited in ("source_observation_url","num_identification_agreements",
+                           "community_taxon_matches","identification_disagreements",
+                           "community_agreement_review_flag","123456","PRIVATE_INVALID_AGREEMENT",
+                           "https://www.inaturalist.org/observations/901"):
+            self.assertNotIn(prohibited,public)
+
     @unittest.skipUnless(os.name=="posix","Private export POSIX only")
     def test_private_file_modes_reuse_key_no_overwrite(self):
         g=graph_fixture();a=assignment_fixture(g)

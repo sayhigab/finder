@@ -48,6 +48,11 @@ def _positive(value):
     return type(value) is int and value>0
 
 
+def _reported_count(value):
+    """A literal nonnegative API integer, not truth or an inferred count."""
+    return value if type(value) is int and value >= 0 else None
+
+
 def _mapping(x):
     return x if isinstance(x,dict) else {}
 
@@ -235,7 +240,10 @@ def build_proxy_graph(snapshot):
             p=min(eligible,key=lambda p:p["id"])
             representatives[proxy]={"observation_id":x["id"],"photo_id":p["id"],
                 "photo_url":p.get("url") if isinstance(p.get("url"),str) else None,
-                "photo_license_code":p["license_code"],"photo_attribution":p["attribution"]}
+                "photo_license_code":p["license_code"],"photo_attribution":p["attribution"],
+                "community_taxon_matches":t["id"]==x.get("community_taxon_id"),
+                "identification_disagreements":_reported_count(x.get("num_identification_disagreements")),
+                "num_identification_agreements":_reported_count(x.get("num_identification_agreements"))}
     C=sorted(set(rows))
     nodes=sorted({("u",x[1]) for x in C})+sorted({("c",x[3]) for x in C})
     ni={x:i for i,x in enumerate(nodes)}
@@ -468,8 +476,17 @@ def private_candidate_rows(g,a,key):
         ob=a[g.node_index[("u",user)]];cb=a[g.node_index[("c",cell)]];kind=_category(sp)
         split=SPLITS[ob//5] if ob==cb else ""
         reason="group_bridge_conflict" if ob!=cb else "control_assigned_train" if kind>=4 and split=="train" else ""
+        agreements=photo["num_identification_agreements"]
+        flag="unknown" if agreements is None else "below_two" if agreements<2 else "at_least_two_reported"
         yield {"schema":"naso_field_witness_private_candidate_v1","asset_id":_token(key,"photo",photo["photo_id"]),
             "observation_token":_token(key,"observation",photo["observation_id"]),
+            "source_observation_url":"https://www.inaturalist.org/observations/"+str(photo["observation_id"]),
+            "community_taxon_matches":photo["community_taxon_matches"],
+            "identification_disagreements":photo["identification_disagreements"],
+            "num_identification_agreements":agreements,
+            "community_agreement_review_flag":flag,
+            "community_agreement_below_two_or_unknown":agreements is None or agreements<2,
+            "label_provenance":"community_consensus_metadata_not_specialist",
             "observer_proxy_group":_token(key,"observer_proxy",user),"site_cell_proxy_group":_token(key,"site_cell_proxy",cell),
             "event_proxy_group":_token(key,"event_proxy",(user,d,cell)),"capture_proxy_group":_token(key,"capture_proxy",proxy),
             "observer_bank":ob,"cell_bank":cb,"witness_split":split,"proposed_split":split if not reason else "",
