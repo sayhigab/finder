@@ -33,7 +33,7 @@ def row(i, modality="controlled", split="test", kind="target", aphia=159578):
         accepted_name="" if nonfish else TAXONOMY.get(aphia, "Synthetic fish"),
         label_review="verified_double", label_evidence_url="https://example.invalid/taxon",
         license="CC-BY-4.0", rights_review="verified", rights_evidence_url="https://example.invalid/rights",
-        photo_source_url="https://example.invalid/photo", attribution="synthetic private attribution",
+        photo_source_url=f"https://example.invalid/photos/{partition}/{cohort}", attribution="synthetic private attribution",
         capture_group=token("capture-" + unit), source_group=token(f"source-{partition}-{cohort}"),
         photographer_group=token(f"photographer-{partition}-{person}"),
         site_group=token(f"site-{partition}-{cohort}"), cohort_group=token(f"cohort-{partition}-{cohort}"),
@@ -192,6 +192,46 @@ class AcanthurusManifestTests(unittest.TestCase):
         result = self.audit(wave() + [a,b,bridge])
         self.assertGreater(result["declared_group_graph"]["cross_partition_components"], 0)
         self.assertFalse(result["metadata_contract_ok"])
+
+    def test_shared_source_locator_cannot_inflate_sources(self):
+        rows = [row(i) for i in range(20)]
+        # Same collection page, conflicting source HMAC declarations, while all
+        # other group tokens and capture IDs remain independently shaped.
+        for record in rows:
+            record["photo_source_url"] = "https://example.invalid/private-shared-page"
+        result = self.audit(wave() + rows)
+        cell = next(x for x in result["support"] if x["modality"] == "controlled" and x["split"] == "test" and x["label"] == TAXONOMY[159578])
+        self.assertEqual(cell["distinct_declared_groups"]["source_group"], 2)
+        self.assertEqual(cell["declared_connected_components"], 1)
+        self.assertEqual(result["source_locators_with_multiple_source_groups"], 1)
+        self.assertFalse(result["metadata_contract_ok"])
+        self.assertNotIn("private-shared-page", json.dumps(result))
+
+    def test_shared_source_locator_bridges_excluded_rows(self):
+        a = row(1, split="test")
+        b = row(2, split="train")
+        bridge = row(3, split="excluded-bridge")
+        bridge.update(disposition="excluded", split="", exclusion_reason="other_reviewed",
+                      photo_source_url=a["photo_source_url"], source_group="",
+                      cohort_group=b["cohort_group"])
+        report = self.audit(wave() + [a, b, bridge])
+        self.assertEqual(report["source_locators_with_multiple_source_groups"], 0)
+        self.assertEqual(report["declared_group_graph"]["cross_partition_components"], 1)
+        self.assertFalse(report["metadata_contract_ok"])
+        bridge["photo_source_url"] = ""
+        self.assertEqual(self.audit(wave() + [a, b, bridge])["declared_group_graph"]["cross_partition_components"], 0)
+
+    def test_source_locator_links_prior_exposure_and_requires_https(self):
+        known = wave()
+        a = row(1)
+        a["photo_source_url"] = known[0]["photo_source_url"]
+        report = self.audit(known + [a])
+        self.assertEqual(report["included_valid_rows"], 0)
+        self.assertEqual(report["prior_exposure"]["linked_risk_included_rows"][0]["rows"], 1)
+        known[0]["photo_source_url"] = "http://example.invalid/private"
+        report = self.audit(known)
+        self.assertIn("invalid_photo_source_url", report["validation_errors"])
+        self.assertFalse(report["metadata_contract_ok"])
 
     def test_counts_capture_groups_and_connected_cohorts(self):
         rows = [row(i) for i in range(20)]

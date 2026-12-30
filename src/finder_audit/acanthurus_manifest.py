@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 from .naso_manifest import (CONTROL_KINDS, EXCLUSION_REASONS, FIELDS as BASE_FIELDS,
-                            HASH_FIELDS, HEX64, TARGET_MIN, STAGES, _validate)
+                            HASH_FIELDS, HEX64, TARGET_MIN, STAGES, _https, _validate)
 from .naso_field_manifest import _group_components, _private_json
 
 SNAPSHOT = "2026-12-30"
@@ -83,6 +83,8 @@ def _row_errors(row):
             if code not in errors:
                 errors.append(code)
     if not included:
+        if row["photo_source_url"] and not _https(row["photo_source_url"]):
+            errors.append("invalid_photo_source_url")
         return errors
     if not _date_valid(row["capture_date"]):
         errors.append("invalid_capture_date")
@@ -140,7 +142,16 @@ def audit_acanthurus_manifest(manifest, plan):
 
     # Include valid excluded rows in linkage so a bridge via excluded records
     # cannot disappear. Never count excluded records as eligible support.
-    components, graph = _group_components(rows, group_fields=GROUP_FIELDS,
+    # An exact shared source locator is evidence of potential common origin,
+    # even when the curator assigned different source HMACs. Legitimate
+    # multi-photo pages may share a locator, but must not inflate independent
+    # source counts or cross partitions. Never return the locator itself.
+    locator_sources = defaultdict(set)
+    for row in rows:
+        if row["photo_source_url"] and row["source_group"]:
+            locator_sources[row["photo_source_url"]].add(row["source_group"])
+    locator_conflict = sum(len(groups) > 1 for groups in locator_sources.values())
+    components, graph = _group_components(rows, group_fields=(*GROUP_FIELDS, "photo_source_url"),
                                            partition_key=_partition)
     risky = {c for r, c in zip(rows, components) if r["exposure_status"] != "not_previously_viewed"}
     known = [r for r in rows if r["exposure_origin"] == "visibility_wave1"]
@@ -197,7 +208,7 @@ def audit_acanthurus_manifest(manifest, plan):
     duplicate_conflict = sum(len(v) > 1 for v in duplicate_captures.values())
     known_complete = len(known) == KNOWN_WAVE_ORIGINALS
     contract_ok = (not errors and not conflict and not duplicate_conflict and
-                   not graph["cross_partition_components"] and not linked_risk and known_complete)
+                   not locator_conflict and not graph["cross_partition_components"] and not linked_risk and known_complete)
     support_ok = all(x["passes_declared_support"] for x in support)
     stage_gates = {stage: "ready_for_private_pixel_review" if contract_ok and all(
         x["passes_declared_support"] for x in support if x["modality"] == stage
@@ -215,6 +226,7 @@ def audit_acanthurus_manifest(manifest, plan):
         "excluded_valid_rows": sum(excluded.values()), "exclusion_counts": dict(sorted(excluded.items())),
         "validation_errors": dict(sorted(errors.items())), "declared_group_graph": graph,
         "conflicting_capture_label_groups": conflict, "duplicate_groups_with_multiple_capture_ids": duplicate_conflict,
+        "source_locators_with_multiple_source_groups": locator_conflict,
         "prior_exposure": {"known_wave_declared_originals": len(known),
             "known_wave_expected_originals": KNOWN_WAVE_ORIGINALS, "known_wave_count_complete": known_complete,
             "linked_risk_included_rows": [{"modality": stage, "split": split, "rows": n}
@@ -231,6 +243,7 @@ def audit_acanthurus_manifest(manifest, plan):
         "cross_stage_pixel_independence_verified": False, "congener_contrast_verified": False,
         "limitations": [
             "HMAC-shaped declarations, distinct cohorts and graph components do not prove identity or sampling independence.",
+            "Exact shared source URLs are conservative linkage evidence, not pixel deduplication or canonicalized URL identity.",
             "Nine exposure entries do not prove actual correspondence to the known wave; verify the private mapping and HMACs.",
             "Date cutoff is for field rows only and does not establish absence of pretraining contamination.",
             "Controls have separate accepted taxon counts; pooled type support is not proof of each congener contrast.",
