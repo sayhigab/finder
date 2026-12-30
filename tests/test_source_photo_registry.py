@@ -1,0 +1,152 @@
+"""Synthetic-only source-photo registry tests."""
+import contextlib
+import copy
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from PIL import Image
+
+from finder_audit import source_photo_registry as r
+
+
+class IntakeTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+
+    def put(self, name, raw):
+        p = self.root/name
+        p.write_bytes(raw)
+        p.chmod(0o600)
+        return r.h._digest(raw)
+
+    def image(self, i):
+        buf=io.BytesIO()
+        Image.new("RGB",(4,3),(i,2,3)).save(buf,"PNG")
+        return buf.getvalue()
+
+    def row(self, i=1):
+        raw=self.image(i)
+        sha=self.put(f"photo{i}.png",raw)
+        return {"record_id":f"r{i}","file":f"photo{i}.png","sha256":sha,"bytes":len(raw),
+                "source_page":"https://museum.invalid/source","asset_url":f"https://museum.invalid/asset{i}.png",
+                "document_url":None,"document_sha256":None,"document_page":None,"panel":None,
+                "photo_credit":"fixture credit","license":"CC-BY-4.0",
+                "license_url":"https://creativecommons.org/licenses/by/4.0/",
+                "license_evidence":"synthetic fixture only","rights_evidence_url":"https://museum.invalid/source",
+                "rights_state":"verified_declared","taxon":{"name":"Mugil liza","rank":"species",
+                    "reference":None,"basis":"museum_label"},"modality":"controlled_preserved",
+                "source_event":None,"voucher":None,"capture_group":None,"duplicate_group":None,"reviews":[]}
+
+    def flags(self, rows, output="registry.json", previous=None, usage=r.USAGE):
+        raw=(r.h._canonical({"schema":r.BATCH,"usage":usage,"rows":rows})+"\n").encode()
+        pin=self.put("batch.json",raw)
+        flags=["--private-root",str(self.root),"--batch","batch.json","--batch-sha256",pin,"--output",output]
+        if previous:
+            flags.extend(["--previous",previous,"--previous-sha256",r.h._digest((self.root/previous).read_bytes())])
+        return flags
+
+    def run_cli(self, flags):
+        out,err=io.StringIO(),io.StringIO()
+        with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):
+            status=r.main(flags)
+        return status,json.loads(out.getvalue()) if status==0 else err.getvalue()
+
+    def test_incremental_article_and_append_review_actual_cli(self):
+        a=self.row()
+        flags=self.flags([a])
+        status,out=self.run_cli(flags)
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"candidate":1})
+        self.assertEqual(out["assets_without_capture_group"],1)
+        rev=copy.deepcopy(a)
+        rev["reviews"].append({"reviewer":"blind-reader","method":"ai_assisted",
+                               "observations":"lateral silhouette","unknowns":["spine count","voucher"]})
+        b=self.row(2)
+        b.update(asset_url=None,document_url="https://journal.invalid/paper.pdf",
+                 document_sha256="a"*64,document_page=3,panel="5",
+                 taxon={"name":"Mugil liza","rank":"species","reference":"https://doi.org/10.0/example",
+                        "basis":"article_label"})
+        flags=self.flags([rev,b],"registry2.json","registry.json")
+        p=subprocess.run([sys.executable,"-m","finder_audit.source_photo_registry",*flags],
+                         capture_output=True,text=True,check=True)
+        out=json.loads(p.stdout)
+        self.assertEqual(out["states"],{"candidate":1,"dev_visual_reviewed":1})
+        self.assertEqual(out["records"],2)
+        self.assertFalse(out["model_eligible"])
+        self.assertNotIn("museum.invalid",p.stdout)
+        self.assertNotIn("blind-reader",p.stdout)
+        self.assertEqual((self.root/"registry2.json").stat().st_mode & 0o777,0o600)
+        self.assertEqual((self.root/"registry2.json").stat().st_nlink,1)
+
+    def test_bytes_duplicate_and_conflicting_license(self):
+        a=self.row()
+        b=copy.deepcopy(a);b.update(record_id="alias",asset_url="https://other.invalid/photo")
+        status,out=self.run_cli(self.flags([a,b]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"candidate":1,"duplicate":1})
+        c=copy.deepcopy(a);c.update(record_id="bad",license="CC-BY-NC-4.0",
+                                   license_url="https://creativecommons.org/licenses/by-nc/4.0/")
+        status,out=self.run_cli(self.flags([c],"next.json","registry.json"))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"quarantined":3})
+        self.assertEqual(out["quarantine_reasons"]["duplicate_metadata_conflict"],3)
+
+    def test_locator_conflict_and_capture_conflict(self):
+        a,b=self.row(1),self.row(2)
+        b["asset_url"]=a["asset_url"]
+        status,out=self.run_cli(self.flags([a,b]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["quarantine_reasons"]["source_asset_bytes_conflict"],2)
+        a,b=self.row(1),self.row(2)
+        a["capture_group"]=b["capture_group"]="b"*64
+        b["taxon"]["name"]="Mugil curema"
+        status,out=self.run_cli(self.flags([a,b],"other.json"))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["quarantine_reasons"]["capture_label_conflict"],2)
+
+    def test_unsupported_unknown_and_voucher(self):
+        a,b,c,d=self.row(1),self.row(2),self.row(3),self.row(4)
+        a["rights_state"]="unknown"
+        b["photo_credit"]=None
+        c["voucher"]=d["voucher"]="CAS:ICH:fixture"
+        c["capture_group"]="a"*64;d["capture_group"]="b"*64
+        status,out=self.run_cli(self.flags([a,b,c,d]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"quarantined":4})
+        self.assertEqual(out["quarantine_reasons"]["voucher_capture_or_label_conflict"],2)
+
+    def test_no_heldout_and_wrong_pin_or_original(self):
+        a=self.row()
+        self.assertEqual(self.run_cli(self.flags([a],usage="test"))[0],2)
+        flags=self.flags([a])
+        flags[flags.index("--batch-sha256")+1]="a"*64
+        self.assertEqual(self.run_cli(flags)[0],2)
+        flags=self.flags([a])
+        self.put(a["file"],b"wrong")
+        self.assertEqual(self.run_cli(flags)[0],2)
+
+    def test_immutability_and_no_overwrite(self):
+        a=self.row()
+        flags=self.flags([a])
+        self.assertEqual(self.run_cli(flags)[0],0)
+        self.assertEqual(self.run_cli(flags)[0],2)
+        a["photo_credit"]="other credit"
+        self.assertEqual(self.run_cli(self.flags([a],"next.json","registry.json"))[0],2)
+
+    def test_symlink(self):
+        a=self.row()
+        p=self.root/a["file"]
+        p.rename(self.root/"real.png")
+        p.symlink_to(self.root/"real.png")
+        self.assertEqual(self.run_cli(self.flags([a]))[0],2)
+
+
+if __name__=="__main__":
+    unittest.main()
