@@ -42,3 +42,12 @@ por classe consultada, referência uniforme pela frequência de galeria.
 Saída stdout agregada (sem labels, IDs, imagens, vetores ou caminhos).
 Nenhum score deve ser interpretado como acurácia de campo, probabilidade,
 calibração, confiança ou teste independente. Não modificar protocolo F1.
+
+Opcionalmente, adicionar `--backbone model.safetensors --backbone-config config.json`
+ao mesmo comando. Os dois arquivos precisam estar na mesma raiz privada com
+permissões owner-only; o loader existente exige bytes e configuração exatos do
+DINOv2-S/14 pinado (sem download, treino, Hub ou fallback). O encoder recebe
+o mesmo crop em PNG RGB em memória e usa o preprocessing congelado existente.
+Descritores CLS de 384 dimensões normalizados, CPU uma thread, sem acesso à rede
+via sockets Python durante a execução. A opção mantém status desenvolvimento;
+o teste sintético dessa integração usa encoder mock, não pesos reais.

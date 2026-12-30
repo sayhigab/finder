@@ -47,10 +47,10 @@ class DevRetrievalTests(unittest.TestCase):
     def call(self, pin=None):
         return d.run(self.root, "manifest.json", pin or self.manifest())
 
-    def cli(self, pin):
+    def cli(self, pin, *extra):
         return subprocess.run([sys.executable, "-m", "finder_audit.fish_dev_retrieval",
                                "--private-root", str(self.root), "--manifest", "manifest.json",
-                               "--manifest-sha256", pin],
+                               "--manifest-sha256", pin, *extra],
                               capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
 
     def test_actual_entry_point_aggregate_only(self):
@@ -111,6 +111,37 @@ class DevRetrievalTests(unittest.TestCase):
         self.assertEqual(r.stdout, "")
         self.assertNotIn("SECRET", r.stderr)
         self.assertNotIn(str(self.root), r.stderr)
+
+    def test_optional_encoder_without_weights_fails_closed(self):
+        pin = self.manifest()
+        for args in (("--backbone", "absent.safetensors"),
+                     ("--backbone", "absent.safetensors", "--backbone-config", "absent.json")):
+            result = self.cli(pin, *args)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+        with patch.object(d, "_load_dino") as load:
+            with self.assertRaises(h.NasoFieldError):
+                d.run(self.root, "manifest.json", pin, "manifest.json", "config.json")
+            load.assert_not_called()
+
+    def test_optional_encoder_mock_aggregate_and_network_guard(self):
+        pin = self.manifest()
+        model = object()
+        z = np.ones(h.FEATURES, dtype=np.float32)
+        def fake_encode(m, data):
+            self.assertIs(m, model)
+            self.assertTrue(data.startswith(b"\x89PNG"))
+            import socket
+            with self.assertRaises(RuntimeError):
+                socket.create_connection(("example.invalid", 80))
+            return z
+        with patch.object(d, "_load_dino", return_value=model), patch.object(h, "encode_image_bytes", side_effect=fake_encode):
+            out = d.run(self.root, "manifest.json", pin, "weights.safetensors", "config.json")
+        self.assertEqual(out["encoder"]["feature_dimension"], h.FEATURES)
+        self.assertIn("dinov2_frozen", out["method"])
+        self.assertEqual(out["method"]["dinov2_frozen"]["n"], 4)
+        self.assertFalse(out["scientific_validation"])
+        self.assertNotIn("SECRET", json.dumps(out))
 
     def test_link_permission_and_git_rejections(self):
         pin = self.manifest()

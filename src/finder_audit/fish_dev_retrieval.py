@@ -1,9 +1,11 @@
 """Frozen, same-source, previously-viewed development retrieval; never evaluation."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import json
 import math
 import sys
+import socket
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -132,18 +134,55 @@ def aggregate(rows, features, methods=METHODS):
             "method": methods_out}
 
 
-def run(root, manifest, pin):
+def _network_blocked(*args, **kwargs):
+    raise RuntimeError("Network disabled during frozen encoder operation")
+
+
+def _load_dino(fd, weights, config):
+    config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
+    data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
+    h._validate_backbone_config_bytes(config_data)
+    h._validate_backbone_weight_bytes(data)
+    import torch
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    return h.load_backbone_bytes(data, config_data)
+
+
+def _dino_descriptor(model, crop):
+    z = h.encode_image_bytes(model, v._png(crop))
+    if z.shape != (h.FEATURES,) or not np.isfinite(z).all() or np.linalg.norm(z) <= 0:
+        raise h.NasoFieldError("Invalid frozen development descriptor")
+    return unit(z)
+
+
+def run(root, manifest, pin, weights=None, config=None):
     with v._root_fd(root) as fd:
         raw = v._private_read(fd, manifest, MAX_MANIFEST, "development manifest")
         v._pin(raw, pin, "development manifest")
         rows = manifest_rows(raw)
-        if manifest in {r["file"] for r in rows}:
-            raise h.NasoFieldError("Manifest cannot double as an image")
+        if (weights is None) != (config is None):
+            raise h.NasoFieldError("Both pinned local encoder files required")
+        ancillary = [manifest] if weights is None else [manifest, v._name(weights), v._name(config)]
+        if len(set(ancillary)) != len(ancillary) or set(ancillary) & {r["file"] for r in rows}:
+            raise h.NasoFieldError("Ancillary and image files must be distinct")
         features = []
-        for row in rows:
-            raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development image")
-            features.append(descriptors(crop_image(raw, row)))
-    return aggregate(rows, features)
+        # Explicitly prohibit Python socket connections while frozen encoder
+        # executes, in addition to its local byte-only loader.
+        with patch.object(socket.socket, "connect", _network_blocked), patch.object(socket, "create_connection", _network_blocked):
+            model = None if weights is None else _load_dino(fd, weights, config)
+            for row in rows:
+                raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development image")
+                crop = crop_image(raw, row)
+                f = descriptors(crop)
+                if model is not None:
+                    f["dinov2_frozen"] = _dino_descriptor(model, crop)
+                features.append(f)
+    result = aggregate(rows, features, METHODS if weights is None else (*METHODS, "dinov2_frozen"))
+    if weights is not None:
+        result["encoder"] = {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
+                             "feature_dimension": h.FEATURES, "frozen": True}
+    return result
 
 
 def main(argv=None):
@@ -151,10 +190,12 @@ def main(argv=None):
     p.add_argument("--private-root", type=Path, required=True)
     p.add_argument("--manifest", required=True, help="simple basename in owner-only private root")
     p.add_argument("--manifest-sha256", required=True, help="SHA-256 pin fixed before scores")
+    p.add_argument("--backbone", help="optional exact pinned DINOv2 safetensors basename")
+    p.add_argument("--backbone-config", help="optional exact pinned DINOv2 config basename")
     a = p.parse_args(argv)
     try:
-        result = run(a.private_root, a.manifest, a.manifest_sha256)
-    except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError):
+        result = run(a.private_root, a.manifest, a.manifest_sha256, a.backbone, a.backbone_config)
+    except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError, ImportError):
         print("Development retrieval blocked: invalid declarations, private paths, hashes or crop.",
               file=sys.stderr)
         return 2
