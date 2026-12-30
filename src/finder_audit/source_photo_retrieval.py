@@ -129,6 +129,26 @@ def aggregate(rows, features, methods):
             "comparisons": result}
 
 
+def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary):
+    for name in ancillary:
+        v._name(name)
+    obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
+    if set(ancillary) & {x["file"] for x in obj["rows"]}:
+        r.fail("Ancillary files cannot be photo files")
+    # Registry dispositions are not trusted solely because the file was pinned.
+    audit = r.summarize(fd, obj["rows"])
+    if h._canonical(audit) != h._canonical(obj["audit"]):
+        r.fail("Registry audit differs from its originals")
+    eligible = {x["record_id"]: x for x in obj["rows"]
+                if x["modality"] in MODALITIES and x["taxon"]["rank"] == "species"
+                and x["taxon"]["name"] in LABELS and audit[x["record_id"]]["state"] in STATES}
+    raw = v._private_read(fd, boxes_file, d.MAX_MANIFEST, "source box manifest")
+    v._pin(raw, boxes_pin, "source box manifest")
+    boxes = boxes_manifest(raw, registry_pin, eligible)
+    rows = [eligible[k] for k in sorted(boxes)]
+    return obj, rows, boxes, len(eligible)
+
+
 def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, config=None):
     if (weights is None) != (config is None):
         r.fail("Both pinned local encoder files required")
@@ -136,22 +156,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct input basenames required")
     with v._root_fd(root) as fd:
-        for name in ancillary:
-            v._name(name)
-        obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
-        if set(ancillary) & {x["file"] for x in obj["rows"]}:
-            r.fail("Ancillary files cannot be photo files")
-        # Registry dispositions are not trusted solely because the file was pinned.
-        audit = r.summarize(fd, obj["rows"])
-        if h._canonical(audit) != h._canonical(obj["audit"]):
-            r.fail("Registry audit differs from its originals")
-        eligible = {x["record_id"]: x for x in obj["rows"]
-                    if x["modality"] in MODALITIES and x["taxon"]["rank"] == "species"
-                    and x["taxon"]["name"] in LABELS and audit[x["record_id"]]["state"] in STATES}
-        raw = v._private_read(fd, boxes_file, d.MAX_MANIFEST, "source box manifest")
-        v._pin(raw, boxes_pin, "source box manifest")
-        boxes = boxes_manifest(raw, registry_pin, eligible)
-        rows = [eligible[k] for k in sorted(boxes)]
+        _, rows, boxes, eligible_count = reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
         features = []
         encoder = None
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
@@ -191,8 +196,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "encoder": encoder,
-            "eligible_registry_assets": len(eligible),
-            "assets_without_box_review": len(eligible)-len(rows),
+            "eligible_registry_assets": eligible_count,
+            "assets_without_box_review": eligible_count-len(rows),
             "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
             **aggregate(rows, features, methods)}
 

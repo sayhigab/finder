@@ -1,0 +1,156 @@
+"""Synthetic-only nominal query tests, no real source photo access."""
+import contextlib
+import io
+import json
+from unittest.mock import patch
+from types import SimpleNamespace
+import sys
+import unittest
+
+import numpy as np
+from PIL import Image
+
+from finder_audit import source_photo_query as q
+import test_source_photo_retrieval as fixture
+
+
+class QueryTest(unittest.TestCase):
+    # Reuse the original registry fixture constructors without inheriting its tests.
+    setUp = fixture.RetrievalTest.setUp
+    put = fixture.RetrievalTest.put
+    jsonfile = fixture.RetrievalTest.jsonfile
+    row = fixture.RetrievalTest.row
+    box = fixture.RetrievalTest.box
+    setup_case = fixture.RetrievalTest.setup_case
+
+    def fixture(self, rows, known=None, boxes=None):
+        f, _, _ = self.setup_case(rows, boxes)
+        if known is None:
+            buf = io.BytesIO()
+            Image.new("RGB",(400,250),(25,33,42)).save(buf,"PNG")
+            raw = buf.getvalue()
+        else:
+            raw = (self.root/known["file"]).read_bytes()
+        pin = self.put("query.png", raw)
+        cfg = self.put("config.json", b"synthetic config")
+        self.put("weights.safetensors", b"synthetic weights")
+        f += ["--query","query.png","--query-sha256",pin,
+              "--backbone","weights.safetensors","--backbone-config","config.json",
+              "--usage",q.r.USAGE]
+        return f, cfg
+
+    def call(self, flags, cfg, good=True):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        def vector(model, im):
+            self.assertIsNotNone(model)
+            return np.ones(3)/np.sqrt(3)
+        torch = SimpleNamespace(set_num_threads=lambda n: None, set_num_interop_threads=lambda n: None)
+        with patch.object(q,"CONFIG_SHA256",cfg), patch.object(q.h,"_validate_backbone_config_bytes"), \
+                patch.object(q.h,"_validate_backbone_weight_bytes"), \
+                patch.object(q.h,"load_backbone_bytes",return_value=object()) as load, \
+                patch.object(q.d,"_dino_descriptor",side_effect=vector) as encode, \
+                patch.dict(sys.modules,{"torch":torch}), \
+                contextlib.redirect_stdout(stdout),contextlib.redirect_stderr(stderr):
+            status=q.main(flags)
+        self.assertEqual(status,0 if good else 2,stderr.getvalue())
+        for secret in ("private1","museum.invalid","Private Credit","query.png","photo1.png"):
+            self.assertNotIn(secret,stdout.getvalue()+stderr.getvalue())
+        return (json.loads(stdout.getvalue()) if good else stderr.getvalue(), load.call_count, encode.call_count)
+
+    def base(self):
+        return [self.row(1),self.row(2),self.row(3,"chirurgus"),self.row(4,"chirurgus")]
+
+    def test_no_control_still_abstains_with_nominal_suggestions(self):
+        f,cfg=self.fixture(self.base())
+        out,load,encode=self.call(f,cfg)
+        self.assertEqual(out["status"],"abstain")
+        self.assertTrue(out["control_missing"])
+        self.assertEqual(out["reason"],"unknown_rejection_not_validated")
+        self.assertEqual(out["origin"],"unknown_not_certified")
+        self.assertEqual(out["supported_target_taxa"],2)
+        self.assertEqual(len(out["candidates"]),2)
+        self.assertEqual(load,1); self.assertEqual(encode,5)
+        for row in out["candidates"]:
+            self.assertEqual(set(row),{"taxon_name","rank","role"})
+        for key in ("model_eligible","training_performed","scientific_validation","independence_certified"):
+            self.assertFalse(out[key])
+        self.assertIsNone(out["confidence"])
+        self.assertNotIn("prediction",out)
+
+    def test_crop_comparison_and_control(self):
+        rows=self.base()+[self.row(5,"tractus")]
+        f,cfg=self.fixture(rows)
+        f += ["--top-k","4","--query-box","100","100","900","900"]
+        out,_,encode=self.call(f,cfg)
+        self.assertFalse(out["control_missing"])
+        self.assertEqual(out["view_rule"],"whole_and_manual_crop_equal_weight")
+        self.assertEqual(encode,12)
+        self.assertEqual(len(out["candidates"]),3)
+        self.assertTrue(any(x["role"]=="control_distractor" for x in out["candidates"]))
+
+    def test_pin_tamper_and_invalid_crop(self):
+        f,cfg=self.fixture(self.base())
+        bad=f.copy();bad[bad.index("--query-sha256")+1]="a"*64
+        self.assertEqual(self.call(bad,cfg,False)[1:],(0,0))
+        bad=f+["--query-box","0","0","100","100"]
+        self.assertEqual(self.call(bad,cfg,False)[1:],(0,0))
+        self.assertEqual(self.call(f,"b"*64,False)[1:],(0,0))
+        bad=f.copy();bad[bad.index("--boxes-sha256")+1]="c"*64
+        self.assertEqual(self.call(bad,cfg,False)[1:],(0,0))
+
+    def test_exact_source_excluded_and_no_support(self):
+        rows=self.base()+[self.row(5,"tractus")]
+        # Query is identical to row 1, also excludes row 2 by author.
+        rows[1]["photo_credit"]="PRIVATE  CREDIT 1"
+        f,cfg=self.fixture(rows,known=rows[0])
+        out,load,encode=self.call(f,cfg)
+        self.assertEqual(out["origin"],"known_bytes_source_groups_excluded")
+        self.assertEqual(out["excluded_gallery_assets"],2)
+        self.assertEqual(out["supported_target_taxa"],1)
+        self.assertEqual(out["reason"],"insufficient_gallery_support")
+        self.assertEqual(out["candidates"],[])
+        self.assertEqual((load,encode),(0,0))
+
+    def test_known_event_missing_and_unknown_ref_provenance(self):
+        rows=self.base()
+        rows[0]["source_event"]=None
+        f,cfg=self.fixture(rows,known=rows[0])
+        out,_,encode=self.call(f,cfg)
+        self.assertEqual(out["origin"],"known_bytes_provenance_missing")
+        self.assertEqual(out["candidates"],[])
+        self.assertEqual(encode,0)
+        f,cfg=self.fixture(rows)
+        out,_,encode=self.call(f,cfg)
+        self.assertEqual(out["origin"],"unknown_not_certified")
+        self.assertEqual(out["excluded_gallery_assets"],1)
+        self.assertEqual(out["candidates"],[])
+        self.assertEqual(encode,0)
+
+    def test_transitive_digital_group_and_shared_event(self):
+        a,b,c,d=self.base()
+        # Digital link via otherwise unselected row; different bytes and source
+        # locators cannot escape an explicitly declared duplicate link.
+        a["duplicate_group"]=b["duplicate_group"]="a"*64
+        b["capture_group"]=c["capture_group"]="b"*64
+        d["source_event"]=c["source_event"]
+        related=q.known_related([a,b,c,d],a["sha256"])
+        self.assertEqual({x["record_id"] for x in related},{x["record_id"] for x in (a,b,c)})
+        filtered,origin=q.filter_gallery([a,b,c,d],[d],a["sha256"])
+        self.assertEqual(filtered,[])
+        self.assertEqual(origin,"known_bytes_source_groups_excluded")
+
+    def test_rank_uses_best_same_reference_and_topk(self):
+        rows=self.base()
+        query={"whole":np.array([1.,0.]),"crop":np.array([1.,0.])}
+        # Label A has one strong whole but weak crop; label B's same-reference
+        # average wins. Mixing different references would falsely favor label A.
+        features=[{"whole":np.array([1.,0.]),"crop":np.array([0.,1.])},
+                  {"whole":np.array([0.,1.]),"crop":np.array([1.,0.])},
+                  {"whole":np.array([.8,.6]),"crop":np.array([.8,.6])},
+                  {"whole":np.array([0.,1.]),"crop":np.array([0.,1.])}]
+        result=q.rank_nominal(query,rows,features,1)
+        self.assertEqual(result,[{"taxon_name":"Acanthurus chirurgus","rank":"species","role":"target_nominal"}])
+
+
+if __name__=="__main__":
+    unittest.main()

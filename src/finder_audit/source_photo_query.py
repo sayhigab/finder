@@ -1,0 +1,186 @@
+"""Offline nominal suggestions from previously-viewed source photos; always abstains."""
+import argparse
+import json
+from pathlib import Path
+import socket
+import sys
+from unittest.mock import patch
+
+import numpy as np
+
+from . import fish_dev_retrieval as d
+from . import naso_field_head as h
+from . import naso_field_views as v
+from . import source_photo_registry as r
+from . import source_photo_retrieval as s
+
+CONFIG_SHA256 = "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d"
+MIN_TARGET_LABELS = 2
+MAX_K = 4
+
+
+def query_crop(im, box):
+    if box is None:
+        return None
+    if (not isinstance(box, (tuple, list)) or len(box) != 4
+            or any(type(x) is not int for x in box)
+            or not (0 <= box[0] < box[2] <= 1000 and 0 <= box[1] < box[3] <= 1000)
+            or s.area(box) < 50_000):
+        r.fail("Invalid normalized manual query box")
+    return s.crop_image(im, box)
+
+
+def known_related(rows, query_pin):
+    # Join declared digital identities transitively across the entire registry,
+    # including excluded and quarantined rows. No missing identity is invented.
+    parent = list(range(len(rows)))
+    seen = {}
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, row in enumerate(rows):
+        keys = [("sha", row["sha256"]), r.locator(row)]
+        for field in ("duplicate_group", "capture_group", "voucher"):
+            if row[field] is not None:
+                keys.append((field, row[field]))
+        for key in keys:
+            if key in seen:
+                parent[find(i)] = find(seen[key])
+            else:
+                seen[key] = i
+    matching = {find(i) for i, row in enumerate(rows) if row["sha256"] == query_pin}
+    return [row for i, row in enumerate(rows) if find(i) in matching]
+
+
+def filter_gallery(all_rows, gallery, query_pin):
+    known = known_related(all_rows, query_pin)
+    if known and any(row["source_event"] is None or row["photo_credit"] is None for row in known):
+        return [], "known_bytes_provenance_missing"
+    excluded_ids = {row["record_id"] for row in known}
+    events = {row["source_event"] for row in known}
+    credits = {s.norm(row["photo_credit"]) for row in known}
+    result = [row for row in gallery
+              if row["sha256"] != query_pin and row["record_id"] not in excluded_ids
+              and row["source_event"] is not None and row["photo_credit"] is not None
+              and row["source_event"] not in events and s.norm(row["photo_credit"]) not in credits]
+    return result, ("known_bytes_source_groups_excluded" if known else "unknown_not_certified")
+
+
+def supported_gallery(rows):
+    # Two differently credited/event-declared references per target taxon.
+    # Not a claim of independent capture or statistically sufficient coverage.
+    targets = set()
+    for label in s.TARGETS:
+        group = [row for row in rows if row["taxon"]["name"] == label]
+        if any(s.allowed(a, b) for i, a in enumerate(group) for b in group[i+1:]):
+            targets.add(label)
+    target_rows = [row for row in rows if row["taxon"]["name"] in targets]
+    controls = [row for row in rows if row["taxon"]["name"] == s.CONTROL
+                and any(s.allowed(row, other) for other in target_rows)]
+    return target_rows + controls, len(targets), len(controls)
+
+
+def rank_nominal(query, rows, features, top_k):
+    # Score is private cosine geometry, not a probability or confidence.
+    # If a manual query crop exists, average two views of the SAME reference.
+    best = {}
+    for row, f in zip(rows, features):
+        score = float(np.dot(query["whole"], f["whole"]))
+        if "crop" in query:
+            score = .5 * (score + float(np.dot(query["crop"], f["crop"])))
+        if not np.isfinite(score):
+            r.fail("Invalid similarity")
+        label = row["taxon"]["name"]
+        key = (-score, row["sha256"])
+        if label not in best or key < best[label]:
+            best[label] = key
+    labels = sorted(best, key=lambda label: (*best[label], label))[:top_k]
+    return [{"taxon_name": label, "rank": "species",
+             "role": "control_distractor" if label == s.CONTROL else "target_nominal"}
+            for label in labels]
+
+
+def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
+        weights, config, usage, top_k=3, query_box=None):
+    if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= MAX_K:
+        r.fail("Explicit development usage and bounded candidate count required")
+    ancillary = [registry, boxes_file, weights, config]
+    if len(set(ancillary)) != len(ancillary) or query_file in ancillary:
+        r.fail("Distinct ancillary files required")
+    with v._root_fd(root) as fd:
+        obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        raw = v._private_read(fd, query_file, h.MAX_IMAGE_BYTES, "development query")
+        v._pin(raw, query_pin, "development query")
+        query_im = v._image(raw)
+        crop = query_crop(query_im, query_box)
+        filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)
+        selected, n_targets, n_controls = supported_gallery(filtered)
+        enough = n_targets >= MIN_TARGET_LABELS
+        candidates = []
+        with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
+            config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
+            v._pin(config_data, CONFIG_SHA256, "encoder config")
+            weight_data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
+            h._validate_backbone_config_bytes(config_data)
+            h._validate_backbone_weight_bytes(weight_data)
+            if enough:
+                import torch
+                torch.set_num_threads(1)
+                torch.set_num_interop_threads(1)
+                model = h.load_backbone_bytes(weight_data, config_data)
+                q = {"whole": d._dino_descriptor(model, query_im)}
+                if crop is not None:
+                    q["crop"] = d._dino_descriptor(model, crop)
+                features = []
+                for row in selected:
+                    raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development original")
+                    if len(raw) != row["bytes"] or h._digest(raw) != row["sha256"]:
+                        r.fail("Development original bytes mismatch")
+                    im = v._image(raw)
+                    feat = {"whole": d._dino_descriptor(model, im)}
+                    # Check the approved crop geometry even in whole-only mode.
+                    approved = s.crop_image(im, boxes[row["record_id"]])
+                    if crop is not None:
+                        feat["crop"] = d._dino_descriptor(model, approved)
+                    features.append(feat)
+                candidates = rank_nominal(q, selected, features, top_k)
+    return {"schema": "finder-source-photo-query-v1", "status": "abstain",
+            "reason": ("unknown_rejection_not_validated" if enough and not n_controls else
+                       "unvalidated_nominal_suggestions" if enough else "insufficient_gallery_support"),
+            "usage": r.USAGE, "model_eligible": False, "training_performed": False,
+            "scientific_validation": False, "independence_certified": False, "confidence": None,
+            "origin": origin, "view_rule": "whole_only" if crop is None else "whole_and_manual_crop_equal_weight",
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
+                        "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
+            "reviewed_gallery_assets": len(gallery), "excluded_gallery_assets": len(gallery)-len(filtered),
+            "supported_target_taxa": n_targets, "control_reference_assets": n_controls,
+            "control_missing": not bool(n_controls),
+            "candidate_reference_assets": len(selected), "candidates": candidates}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--private-root", type=Path, required=True)
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "query", "query-sha256",
+                 "backbone", "backbone-config"):
+        p.add_argument("--"+name, required=True)
+    p.add_argument("--usage", choices=[r.USAGE], required=True)
+    p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
+    p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
+    a = p.parse_args(argv)
+    try:
+        result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
+                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box)
+    except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
+            ImportError, KeyError, Warning, SyntaxError):
+        print("Development query blocked: invalid private inputs, pins, crop, or local encoder.", file=sys.stderr)
+        return 2
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
