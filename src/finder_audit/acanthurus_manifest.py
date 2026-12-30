@@ -61,6 +61,14 @@ def _row_errors(row):
         errors.append("invalid_exposure_declaration")
     if included and status != "not_previously_viewed":
         errors.append("prior_exposure_or_unknown_not_eligible")
+    if origin == "visibility_wave1" and (
+            row["modality"] != "underwater" or row["country_code"] != "BR"
+            or not _date_valid(row["capture_date"])
+            or row["capture_date"] >= FIELD_DATE_MIN):
+        # The documented wave was Brazilian, underwater, and historical.
+        # Its declared count alone still cannot prove correspondence to the
+        # private original-to-group mapping.
+        errors.append("known_wave_scope_mismatch")
     if not included:
         if status == "previously_viewed" and row["exclusion_reason"] != "prior_exposure":
             errors.append("prior_exposure_exclusion_required")

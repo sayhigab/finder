@@ -51,7 +51,8 @@ def wave():
     for i in range(9):
         r = row(i, "underwater", "wave", "nonfish", 0)
         r.update(disposition="excluded", split="", exclusion_reason="prior_exposure",
-                 exposure_status="previously_viewed", exposure_origin="visibility_wave1")
+                 exposure_status="previously_viewed", exposure_origin="visibility_wave1",
+                 capture_date="2023-12-31")
         result.append(r)
     return result
 
@@ -103,6 +104,17 @@ class AcanthurusManifestTests(unittest.TestCase):
         self.assertTrue(report["metadata_contract_ok"])
         self.assertFalse(report["prior_exposure"]["private_mapping_verified"])
         self.assertEqual(report["metadata_gate"], "blocked")
+
+    def test_wave_requires_documented_brazilian_historical_underwater_scope(self):
+        for field, value in (("modality", "controlled"), ("country_code", "US"),
+                             ("capture_date", "2024-01-01"), ("capture_date", "")):
+            with self.subTest(field=field, value=value):
+                records = wave()
+                records[0][field] = value
+                result = self.audit(records)
+                self.assertIn("known_wave_scope_mismatch", result["validation_errors"])
+                self.assertFalse(result["prior_exposure"]["known_wave_count_complete"])
+                self.assertEqual(result["metadata_gate"], "blocked")
 
     def test_full_synthetic_support_and_stage_sequence(self):
         rows = full_rows()
