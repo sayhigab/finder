@@ -45,7 +45,15 @@ tem identificação na legenda, mas o repositório informa direitos
 reservados salvo exceção; não foi baixada. A foto de *bahianus* da Bahia
 em Apêndice II, p.156 do [livro depositado em Zenodo](https://zenodo.org/records/14889104)
 tem crédito a C. Sampaio, sem licença individual confirmada (metadados
-não acessíveis). Nenhuma aquisição desse livro. Preferir figura aberta
+não acessíveis no registro do livro). A consulta posterior ao [DataCite do
+capítulo separado](https://api.datacite.org/dois/10.5281/zenodo.14920170)
+identificou CC BY 4.0 explícito para `ICTIOFAUNA COSTEIRA – TELEÓSTEOS`,
+coassinado pelo fotógrafo C. Sampaio, enquanto o DataCite do livro
+não lista direitos. O arquivo oficial do capítulo no
+[Zenodo](https://zenodo.org/records/14920170) (MD5
+`36a30a70039c45f5474392aaf8606487`) retornou HTTP 403; não verificamos
+os bytes, a correspondência do painel ou exceções individuais. Nenhuma
+aquisição do capítulo ou do livro. Preferir figura aberta
 identificada a imagens de direitos incertos, mas reservar as duas
 referências documentais para eventual fonte aberta legítima.
 
