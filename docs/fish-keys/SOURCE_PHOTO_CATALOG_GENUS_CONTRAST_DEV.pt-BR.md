@@ -13,11 +13,11 @@ JSON UTF-8, no máximo 1 MiB, chaves exatas e sem duplicatas:
 
 - `schema`: `finder-finite-genus-catalog-v1`.
 - `usage`: `development_only_not_independent`.
-- `catalog_note`: texto não branco, até 500 caracteres; não vai ao modelo ou saída.
+- `catalog_note`: texto imprimível não branco, até 500 caracteres; não vai ao modelo ou saída.
 - `genera`: 1–512 objetos, ordem lexicográfica estrita por `name`. Cada objeto
   contém exatamente `name`, `aphia_id`, `family_name`, `family_aphia_id`,
   `source_checklists`, `predeclared_contrast`. Nomes científicos nominais de
-  gênero/família devem corresponder ao padrão ASCII `[A-Z][a-z]+`, e IDs
+  gênero/família devem corresponder ao padrão ASCII `[A-Z][a-z]+`, até 80 caracteres, e IDs
   são inteiros positivos (não booleanos). IDs de gênero únicos, relação
   biunívoca nome↔ID para famílias; nenhum ID compartilhado entre ranks.
   `source_checklists` é uma lista ordenada, sem duplicatas, limitada às

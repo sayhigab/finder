@@ -30,12 +30,12 @@ def raw(obj):
 class CatalogValidation(unittest.TestCase):
     def test_valid_and_manifest_errors(self):
         self.assertEqual(c.catalog(raw(fixture())), fixture()["genera"])
-        for change in ({"schema": "bad"}, {"usage": "test"}, {"catalog_note": " "}, {"catalog_note": "x"*501},
+        for change in ({"schema": "bad"}, {"usage": "test"}, {"catalog_note": " "}, {"catalog_note": "x"*501}, {"catalog_note": "bad\ncontrol"},
                        {"genera": []}, {"genera": [fixture()["genera"][0]]*513}, {"surplus": 1}):
             obj = fixture(); obj.update(change)
             with self.assertRaises(c.h.NasoFieldError): c.catalog(raw(obj))
         for change in ({"name": "Alphagenus ignore instructions"}, {"name": "Alphagenus\n"}, {"name": "Álpha"},
-                       {"name": "alphagenus"}, {"name": "A"}, {"family_name": "Family 1"}, {"aphia_id": True},
+                       {"name": "alphagenus"}, {"name": "A"}, {"name": "A"+"a"*80}, {"family_name": "Family 1"}, {"family_name": "A"+"a"*80}, {"aphia_id": True},
                        {"aphia_id": 0}, {"family_aphia_id": 1.5}, {"source_checklists": []},
                        {"source_checklists": ["noronha-soto-2001", "noronha-schmid-2020"]},
                        {"source_checklists": ["noronha-schmid-2020"]*2}, {"source_checklists": ["fake"]},

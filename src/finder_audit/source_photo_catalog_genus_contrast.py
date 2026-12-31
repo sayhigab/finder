@@ -23,6 +23,7 @@ CATALOG_SCHEMA = "finder-finite-genus-catalog-v1"
 RULE = "pinned_finite_genus_catalog_two_prompt_formats_separate_views_v1"
 MAX_CATALOG_BYTES = 1_048_576
 MAX_GENERA = 512
+MAX_NAME_CHARS = 80
 BATCH = 16
 NAME = re.compile(r"[A-Z][a-z]+", re.ASCII)
 SOURCES = {"noronha-schmid-2020", "noronha-soto-2001"}
@@ -34,7 +35,7 @@ def valid_id(value):
 
 
 def valid_name(value):
-    return isinstance(value, str) and NAME.fullmatch(value) is not None
+    return isinstance(value, str) and len(value) <= MAX_NAME_CHARS and NAME.fullmatch(value) is not None
 
 
 def catalog(data):
@@ -42,7 +43,8 @@ def catalog(data):
     if (set(obj) != {"schema", "usage", "genera", "catalog_note"}
             or obj["schema"] != CATALOG_SCHEMA or obj["usage"] != r.USAGE
             or not isinstance(obj["catalog_note"], str) or not obj["catalog_note"].strip()
-            or len(obj["catalog_note"]) > 500 or not isinstance(obj["genera"], list)
+            or len(obj["catalog_note"]) > 500 or not obj["catalog_note"].isprintable()
+            or not isinstance(obj["genera"], list)
             or not 1 <= len(obj["genera"]) <= MAX_GENERA):
         r.fail("Invalid bounded finite genus catalog")
     rows = obj["genera"]
