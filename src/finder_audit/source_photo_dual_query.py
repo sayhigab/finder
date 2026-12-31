@@ -53,7 +53,7 @@ def agreement(dino, bio):
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
         dino_weights, dino_config, bio_weights, bio_config, usage, top_k=3, query_box=None,
-        gallery_cache=None, gallery_cache_sha256=None, copy_guard="off"):
+        gallery_cache=None, gallery_cache_sha256=None, copy_guard="off", input_bytes=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     if (gallery_cache is None) != (gallery_cache_sha256 is None):
@@ -67,8 +67,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
         cached = None if gallery_cache is None else cache.load_cache(
             fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes)
-        raw = v._private_read(fd, query_file, h.MAX_IMAGE_BYTES, "development query")
-        v._pin(raw, query_pin, "development query")
+        raw, query_pin = q.query_input(fd, query_file, query_pin, input_bytes)
         query_image = v._image(raw)
         crop = q.query_crop(query_image, query_box)
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
@@ -130,7 +129,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "query", "query-sha256",
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256",
                  "dino-weights", "dino-config", "bioclip-weights", "bioclip-config"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
@@ -138,12 +137,13 @@ def main(argv=None):
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     parser.add_argument("--gallery-cache")
     parser.add_argument("--gallery-cache-sha256")
-    parser.add_argument("--copy-guard", choices=guard.MODES, default="off")
+    q.add_query_arguments(parser)
     a = parser.parse_args(argv)
     try:
+        raw, copy_guard = q.query_arguments(parser, a)
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
                      a.query, a.query_sha256, a.dino_weights, a.dino_config, a.bioclip_weights,
-                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256, a.copy_guard)
+                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256, copy_guard, raw)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Dual development query blocked: invalid private inputs, pins, crop, or exact local CPU encoders.",

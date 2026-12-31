@@ -3,12 +3,14 @@ import contextlib
 import io
 import json
 import socket
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
 from finder_audit import source_photo_dual_query as u
+from finder_audit import source_photo_candidate_context as context
 import test_source_photo_query as fixture
 
 
@@ -68,6 +70,26 @@ class DualQueryTest(unittest.TestCase):
         return (json.loads(out.getvalue()) if good else err.getvalue(),rt.call_count,bio_load.call_count,
                 bio.call_count,dino_load.call_count,dino.call_count)
 
+    def test_stdin_flows_through_real_json_context_without_query_file(self):
+        flags,pins=self.make(self.base())
+        path=self.root/"query.png"
+        raw=path.read_bytes()
+        path.unlink()
+        for option in ("--query","--query-sha256"):
+            idx=flags.index(option)
+            del flags[idx:idx+2]
+        flags += ["--query-stdin","--copy-guard","off"]
+        before=set(self.root.iterdir())
+        fake=SimpleNamespace(buffer=io.BytesIO(raw),isatty=lambda:False)
+        with patch.object(u.sys,"stdin",fake):
+            out,*_=self.call(flags,pins)
+        self.assertEqual(context.nominal_names(out),["Acanthurus bahianus","Acanthurus chirurgus"])
+        self.assertEqual(set(self.root.iterdir()),before)
+        self.assertNotIn("query_sha256",out)
+        fake=SimpleNamespace(buffer=io.BytesIO(raw),isatty=lambda:False)
+        with patch.object(u.sys,"stdin",fake):
+            self.call(flags+["--query-sha256","a"*64],pins,good=False)
+
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps
         rows = self.base()
@@ -87,6 +109,7 @@ class DualQueryTest(unittest.TestCase):
         self.assertEqual(out["status"], "abstain")
         self.assertFalse(out["independence_certified"])
         self.assertEqual(out["candidates"], {"dinov2_frozen": [], "bioclip_frozen": []})
+        self.assertEqual(context.nominal_names(out), [])
 
     def test_disagreement_separate_lists_no_scores(self):
         flags,pins=self.make(self.base())
@@ -99,6 +122,7 @@ class DualQueryTest(unittest.TestCase):
         self.assertEqual(out["candidates"]["dinov2_frozen"][0]["taxon_name"],"Acanthurus bahianus")
         self.assertEqual(out["candidates"]["bioclip_frozen"][0]["taxon_name"],"Acanthurus chirurgus")
         self.assertEqual(out["agreement"],{"status":"top_nominal_different","shared_nominal_candidates_count":2})
+        self.assertEqual(context.nominal_names(out), ["Acanthurus bahianus", "Acanthurus chirurgus"])
         for result in out["candidates"].values():
             self.assertEqual(len(result),2)
             for item in result:self.assertEqual(set(item),{"taxon_name","rank","role"})

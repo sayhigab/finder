@@ -60,6 +60,41 @@ class QueryTest(unittest.TestCase):
     def base(self):
         return [self.row(1),self.row(2),self.row(3,"chirurgus"),self.row(4,"chirurgus")]
 
+    def test_stdin_query_without_pin_no_file_write(self):
+        rows=self.base()
+        flags,cfg=self.fixture(rows,known=rows[0])
+        query_path=self.root/"query.png"
+        raw=query_path.read_bytes()
+        query_path.unlink()
+        for option in ("--query","--query-sha256"):
+            idx=flags.index(option)
+            del flags[idx:idx+2]
+        flags += ["--query-stdin","--copy-guard","off"]
+        fake=SimpleNamespace(buffer=io.BytesIO(raw),isatty=lambda:False)
+        before=set(self.root.iterdir())
+        with patch.object(q.sys,"stdin",fake):
+            out,_,_=self.call(flags,cfg)
+        self.assertEqual(out["origin"],"known_bytes_source_groups_excluded")
+        self.assertEqual(set(self.root.iterdir()),before)
+        self.assertNotIn("query_sha256",out)
+        for bad in (b"",b"invalid image",raw):
+            fake=SimpleNamespace(buffer=io.BytesIO(bad),isatty=lambda:False)
+            with patch.object(q.sys,"stdin",fake):
+                self.call(flags+["--query-sha256","a"*64],cfg,False)
+
+    def test_stdin_defaults_to_geometry_guard_and_bounded_read(self):
+        import argparse
+        parser=argparse.ArgumentParser()
+        q.add_query_arguments(parser)
+        fake=SimpleNamespace(buffer=io.BytesIO(b"raw"),isatty=lambda:False)
+        with patch.object(q.sys,"stdin",fake):
+            raw,mode=q.query_arguments(parser,parser.parse_args(["--query-stdin"]))
+        self.assertEqual((raw,mode),(b"raw","hash_geometry"))
+        fake=SimpleNamespace(buffer=io.BytesIO(b"abcd"),isatty=lambda:False)
+        with patch.object(q.h,"MAX_IMAGE_BYTES",3),patch.object(q.sys,"stdin",fake):
+            with self.assertRaises(q.h.NasoFieldError):
+                q.query_arguments(parser,parser.parse_args(["--query-stdin"]))
+
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps
         rows = self.base()

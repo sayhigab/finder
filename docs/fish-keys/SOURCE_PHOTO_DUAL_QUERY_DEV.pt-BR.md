@@ -51,6 +51,28 @@ novas, download, rede, Hub ou instalação/fallback automáticos. Encoders
 são alocados em sequência e não gravam vetores. Falha de qualquer encoder
 bloqueia toda a resposta com exit 2 e erro genérico; não há lista parcial.
 
+## Entrada direta da sua foto, sem copiar para o banco
+
+No comando acima substitua `--query query.jpg --query-sha256 "$QUERY_SHA256"`
+por `--query-stdin` e acrescente `< /caminho/minha-foto.jpg` ao final da
+linha (shell POSIX). Os demais arquivos privados e os pins verificados de
+registro, caixas e pesos continuam obrigatórios. Funciona com uma única
+foto JPEG/PNG RGB opaca de até 32 MiB, delimitada pelo fim do stream,
+usando o decodificador e orientação EXIF existentes. A foto é lida somente
+em memória, não copiada para a galeria, não transmitida nem incluída na
+saída. Sem `--query-sha256` o hash dos bytes recebidos é calculado localmente
+para exclusões de proveniência; não é atestado independente. Se fornecido,
+o pin precisa coincidir. Esta entrada de desenvolvimento não é um modo de
+treino ou teste científico.
+
+Na entrada stdin, o padrão é `--copy-guard hash_geometry` para proteger
+contra cópias transformadas. Requer o extra `geometry`; se indisponível
+a consulta falha sem fallback. Pode selecionar expressamente `hash`
+(com cobertura menor), ou `off` somente para reprodução histórica.
+O fluxo original por arquivo privado exige pin e mantém o padrão
+histórico `off`. Em ambos, o resultado continua uma abstenção com
+eventuais pistas nominais, nunca uma identificação validada.
+
 ## Guarda opcional de cópias digitais
 
 Para uma nova consulta, acrescente `--copy-guard hash_geometry` (extra
@@ -59,7 +81,7 @@ Para uma nova consulta, acrescente `--copy-guard hash_geometry` (extra
 mas menos sensíveis a recortes. Com candidato, a consulta se abstém sem
 listas de pistas (`digital_copy_candidate_review_required`); não altera
 rótulos nem confirma duplicata. Sem candidato, ainda não há prova de
-independência. O modo histórico `off`, padrão para reproduções anteriores,
+independência. O modo histórico `off`, padrão na entrada por arquivo privado,
 retorna `copy_screen.status: not_run`. A guarda tem orçamento de 128
 referências selecionadas e não faz fallback automático.
 

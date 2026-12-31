@@ -112,8 +112,52 @@ def rank_nominal(query, rows, features, top_k):
             for label in labels]
 
 
+def query_input(fd, filename, pin, input_bytes=None):
+    if input_bytes is None:
+        if filename is None or pin is None:
+            r.fail("Pinned private query basename required")
+        raw = v._private_read(fd, filename, h.MAX_IMAGE_BYTES, "development query")
+    else:
+        if filename is not None or type(input_bytes) is not bytes or not 0 < len(input_bytes) <= h.MAX_IMAGE_BYTES:
+            r.fail("A single bounded query byte stream is required")
+        raw = input_bytes
+        # A computed pin describes the bytes received in this development
+        # query, not an independent acquisition attestation.
+        if pin is None:
+            pin = h._digest(raw)
+    v._pin(raw, pin, "development query")
+    return raw, pin
+
+
+def query_arguments(parser, args):
+    """Read stdin only when explicitly requested, never write a query file."""
+    if args.query_stdin:
+        if sys.stdin.isatty():
+            parser.error("Provide one JPEG or PNG through binary stdin")
+        raw = sys.stdin.buffer.read(h.MAX_IMAGE_BYTES + 1)
+        if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
+            r.fail("A single bounded query byte stream is required")
+        mode = args.copy_guard if args.copy_guard is not None else "hash_geometry"
+    else:
+        if args.query_sha256 is None:
+            parser.error("--query requires --query-sha256")
+        raw = None
+        mode = args.copy_guard if args.copy_guard is not None else "off"
+    return raw, mode
+
+
+def add_query_arguments(parser):
+    query = parser.add_mutually_exclusive_group(required=True)
+    query.add_argument("--query", help="Private-root photo basename; pin required")
+    query.add_argument("--query-stdin", action="store_true",
+                       help="Read one local JPEG/PNG from stdin; no query file written")
+    parser.add_argument("--query-sha256", help="Required file pin; optional independent stdin pin")
+    parser.add_argument("--copy-guard", choices=guard.MODES,
+                        help="Defaults to hash_geometry for stdin, off for legacy file queries")
+
+
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
-        weights, config, usage, top_k=3, query_box=None, copy_guard="off"):
+        weights, config, usage, top_k=3, query_box=None, copy_guard="off", input_bytes=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     ancillary = [registry, boxes_file, weights, config]
@@ -121,8 +165,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         r.fail("Distinct ancillary files required")
     with v._root_fd(root) as fd:
         obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
-        raw = v._private_read(fd, query_file, h.MAX_IMAGE_BYTES, "development query")
-        v._pin(raw, query_pin, "development query")
+        raw, query_pin = query_input(fd, query_file, query_pin, input_bytes)
         query_im = v._image(raw)
         crop = query_crop(query_im, query_box)
         filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)
@@ -177,17 +220,18 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "query", "query-sha256",
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256",
                  "backbone", "backbone-config"):
         p.add_argument("--"+name, required=True)
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
-    p.add_argument("--copy-guard", choices=guard.MODES, default="off")
+    add_query_arguments(p)
     a = p.parse_args(argv)
     try:
+        raw, copy_guard = query_arguments(p, a)
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, a.copy_guard)
+                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, copy_guard, raw)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Development query blocked: invalid private inputs, pins, crop, or local encoder.", file=sys.stderr)
