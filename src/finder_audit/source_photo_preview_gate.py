@@ -87,6 +87,29 @@ def flags():
             "original_quality_verified": False}
 
 
+def evaluate(fd, rows):
+    counts, selected = Counter(), []
+    for row in rows:
+        data = v._private_read(fd, row["preview_file"], h.MAX_IMAGE_BYTES, "development preview")
+        if len(data) != row["preview_bytes"]:
+            r.fail("Preview byte count mismatch")
+        v._pin(data, row["preview_sha256"], "development preview")
+        try:
+            im = v._image(data)
+        except h.NasoFieldError:
+            reason, box = "quarantine_invalid_image", None
+        else:
+            reason, box = assess(im, row["reviews"])
+        counts[reason] += 1
+        if box is not None:
+            selected.append({"record_id": row["record_id"], "preview_sha256": row["preview_sha256"], "box": box})
+    return counts, selected
+
+
+def selection_manifest(pin, selected):
+    return {"schema": SELECTION, "manifest_sha256": pin, "rule": RULE, **flags(), "rows": selected}
+
+
 def run(root, file, pin, usage, output=None):
     if usage != r.USAGE:
         r.fail("Explicit development usage required")
@@ -98,24 +121,9 @@ def run(root, file, pin, usage, output=None):
         if file in files or (output is not None and (v._name(output) in files or output == file
                                                     or v._exists_at(fd, output))):
             r.fail("Preview manifest/output must be distinct and output absent")
-        counts, selected = Counter(), []
-        for row in rows:
-            data = v._private_read(fd, row["preview_file"], h.MAX_IMAGE_BYTES, "development preview")
-            if len(data) != row["preview_bytes"]:
-                r.fail("Preview byte count mismatch")
-            v._pin(data, row["preview_sha256"], "development preview")
-            try:
-                im = v._image(data)
-            except h.NasoFieldError:
-                reason, box = "quarantine_invalid_image", None
-            else:
-                reason, box = assess(im, row["reviews"])
-            counts[reason] += 1
-            if box is not None:
-                selected.append({"record_id": row["record_id"], "preview_sha256": row["preview_sha256"], "box": box})
+        counts, selected = evaluate(fd, rows)
         if output is not None:
-            selection = {"schema": SELECTION, "manifest_sha256": pin, "rule": RULE,
-                         **flags(), "rows": selected}
+            selection = selection_manifest(pin, selected)
             r.output_file(fd, output, (h._canonical(selection)+"\n").encode("utf-8"))
     return {"schema": SCHEMA, "manifest_sha256": pin, "rule": RULE, **flags(),
             "reviewed_previews": len(rows), "accepted_previews": len(selected),
