@@ -85,16 +85,18 @@ Três campanhas em Fernando de Noronha (2017, 2018, 2019); o artigo relata
 registra *A. coeruleus* TMaxN 8 em dois vídeos rebocados e um perfil vertical;
 *A. chirurgus* TMaxN 21 em um vídeo de suporte do transdutor. *A. bahianus*
 não aparece nessa tabela. TMaxN é uma soma de máximos por intervalo de
-observação, não quantidade de fotografias, e a discussão usa outra contagem
-para *chirurgus*; não igualar as duas medidas nem somá-las. Os métodos não
+observação, não quantidade de fotografias. A discussão informa 11
+indivíduos de *chirurgus* em um vídeo, enquanto a tabela informa TMaxN 21;
+a relação entre as duas contagens não é reconciliada, e não as somamos. Os métodos não
 confirmam identidade entre frames.
 
 A declaração de disponibilidade especifica anotações, dados oceanográficos
 e acústica degradada. O [registro DataCite/SEANOE 10.17882/76019](https://doi.org/10.17882/76019)
 confirma CC BY 4.0 no dataset de observações; página do repositório retornou
 503 na consulta direta, sem inventário disponível. Não atribuir licença das
-anotações ao vídeo bruto nem presumir que ele esteja publicado. Nenhum
-arquivo de vídeo ou grupo adicional elegível foi confirmado. É pista
+anotações ao vídeo bruto nem presumir que ele esteja publicado. Uma segunda leitura documental independente confirmou tabela, divergência,
+direitos e o HTTP 503, sem acessar pixels. Nenhum arquivo de vídeo ou
+grupo adicional elegível foi confirmado. É pista
 bibliográfica, não solução imediata do déficit B.
 
 ## 3. Portais e buscas pelo nome
