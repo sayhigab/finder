@@ -77,7 +77,7 @@ def supported_gallery(rows, all_rows=None):
     # Two differently credited/event-declared references per target taxon.
     # They must also belong to distinct declared transitive components.
     # This is not a claim of independent capture or sufficient coverage.
-    mapping = c.components(rows if all_rows is None else all_rows)
+    mapping = c.components(rows if all_rows is None else all_rows, c.CURRENT_POLICY)
     def distinct(a, b):
         return (s.allowed(a,b) and
                 mapping[a["record_id"]] != mapping[b["record_id"]])

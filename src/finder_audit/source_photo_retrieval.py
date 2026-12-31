@@ -102,11 +102,11 @@ def allowed(a, b):
 # Compare only outside the complete declared provenance component, including
 # excluded and held registry rows. Missing event/credit on any member of the
 # query component prevents a defensible leave-component-out comparison.
-COMPARISON_RULE = "leave_declared_provenance_component_out_v1"
+COMPARISON_RULE = "leave_declared_provenance_component_out_v2"
 
 
 def comparison_support(rows, all_rows):
-    mapping = c.components(all_rows)
+    mapping = c.components(all_rows, c.CURRENT_POLICY)
     if any(row["record_id"] not in mapping for row in rows):
         r.fail("Comparison rows must belong to the complete registry")
     incomplete = {mapping[row["record_id"]] for row in all_rows

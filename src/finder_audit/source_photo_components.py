@@ -7,10 +7,16 @@ all registry rows before eligibility filtering, so excluded or held rows
 cannot hide bridges. Missing values are never synthesized as identities.
 """
 from collections import Counter, defaultdict
+import re
 
 from . import source_photo_registry as r
+from . import api_photo_intake as a
 
-POLICIES = ("digital", "event", "provenance")
+CURRENT_POLICY = "provenance_explicit"
+POLICIES = ("digital", "event", "provenance", CURRENT_POLICY)
+# Recognize only the literal iNaturalist CC BY attribution wrapper observed
+# in pinned API exports; do not parse arbitrary copyright or author strings.
+INAT_CREDIT = re.compile(r"\(c\) (.+), some rights reserved \(CC BY\)")
 
 
 def normalized_credit(value):
@@ -24,19 +30,37 @@ def link_keys(row, policy):
         r.fail("Unknown source-photo component policy")
     keys=[("sha",row["sha256"]),r.locator(row)]
     fields=["duplicate_group"]
-    if policy in ("event","provenance"):
+    if policy in ("event", "provenance", CURRENT_POLICY):
         fields.extend(("capture_group","voucher","source_event"))
-    if policy=="provenance":
+    if policy in ("provenance", CURRENT_POLICY):
         fields.extend(("photo_credit","document_sha256"))
     for field in fields:
         value=row.get(field)
         if value is not None:
             keys.append((field,normalized_credit(value) if field=="photo_credit" else value))
+    if policy == CURRENT_POLICY:
+        # Exact, platform-scoped source IDs, never inferred from filenames.
+        observation = a.observation_id(row.get("source_page"))
+        if observation is not None:
+            keys.append(("inat_observation", observation))
+        photo = a.photo_parts(row.get("asset_url"))
+        if photo is not None:
+            keys.append(("inat_photo", photo[0]))
+            credit = row.get("photo_credit")
+            if credit is not None:
+                wrapped = INAT_CREDIT.fullmatch(credit)
+                name = wrapped[1] if wrapped else credit
+                # A matching display name is only a conservative exclusion
+                # proxy, not proof of identity or authenticated authorship.
+                keys.append(("inat_display_credit", normalized_credit(name)))
     return keys
 
 
-def components(rows, policy="provenance"):
-    """Private mapping from declared record IDs to opaque component ordinals."""
+def components(rows, policy=CURRENT_POLICY):
+    """Private mapping from declared record IDs to opaque component ordinals.
+
+    Explicit policy "provenance" preserves v1 for historical reproduction.
+    """
     rows=list(rows)
     if policy not in POLICIES or len(rows)>r.MAX_ROWS:
         r.fail("Invalid bounded source-photo component population")
@@ -59,9 +83,9 @@ def components(rows, policy="provenance"):
     return {token:root(i) for i,token in enumerate(tokens)}
 
 
-def related(rows, query_pin):
+def related(rows, query_pin, policy=CURRENT_POLICY):
     """Return the complete declared provenance component(s) for known bytes."""
-    mapping=components(rows)
+    mapping=components(rows, policy)
     matched={mapping[row["record_id"]] for row in rows if row["sha256"]==query_pin}
     return [row for row in rows if mapping[row["record_id"]] in matched]
 

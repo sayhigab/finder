@@ -60,6 +60,19 @@ class QueryTest(unittest.TestCase):
     def base(self):
         return [self.row(1),self.row(2),self.row(3,"chirurgus"),self.row(4,"chirurgus")]
 
+    def test_explicit_provenance_excludes_credit_alias_in_query_and_support(self):
+        rows = self.base()
+        a, b = rows[:2]
+        a["photo_credit"] = "Synthetic Photographer"
+        b["photo_credit"] = "(c) Synthetic Photographer, some rights reserved (CC BY)"
+        a["asset_url"] = "https://inaturalist-open-data.s3.amazonaws.com/photos/201/original.jpg"
+        b["asset_url"] = "https://inaturalist-open-data.s3.amazonaws.com/photos/202/original.jpg"
+        selected, origin = q.filter_gallery(rows, rows, a["sha256"])
+        self.assertEqual(selected, rows[2:])
+        self.assertEqual(origin, "known_bytes_source_groups_excluded")
+        selected, targets, controls = q.supported_gallery(rows, rows)
+        self.assertEqual((selected, targets, controls), (rows[2:], 1, 0))
+
     def test_stdin_query_without_pin_no_file_write(self):
         rows=self.base()
         flags,cfg=self.fixture(rows,known=rows[0])
