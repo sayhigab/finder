@@ -119,3 +119,14 @@ metadados de licenças, registros, saídas e script do ensaio. A figura original
 não é publicada; não há nomes pessoais de observadores, IDs ou coordenadas
 no agregado público. Não declarar a meta de 80% sem teste independente no
 nível de espécie.
+
+### Interface experimental
+
+O [comando de contraste finito](SOURCE_PHOTO_GENUS_CONTRAST_DEV.pt-BR.md)
+implementa o mesmo protocolo em consulta local arbitrária. Execução real
+no peixe focal NOAA e em uma referência já vista da galeria, com as vistas
+inteira e recorte manual: as quatro combinações de imagem/vista, nos dois
+formatos, reproduziram integralmente a ordem nominal dos dez gêneros no
+ensaio congelado (oito listas, 80 posições). Todas permaneceram em
+abstenção, sem ID, rank sustentado, confiança, caminho ou hash da consulta
+na saída. Essa é verificação do fluxo executável, não teste científico.
