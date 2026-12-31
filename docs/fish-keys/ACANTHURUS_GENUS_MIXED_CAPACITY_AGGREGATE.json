@@ -1,0 +1,149 @@
+{
+  "cell_remaining": {
+    "FP/Acanthurus": {
+      "corroborated_observer_proxies": 10,
+      "metadata_observer_proxies": 10
+    },
+    "FP/Naso": {
+      "corroborated_observer_proxies": 4,
+      "metadata_observer_proxies": 4
+    },
+    "FP/Zebrasoma": {
+      "corroborated_observer_proxies": 5,
+      "metadata_observer_proxies": 5
+    },
+    "GBR/Acanthurus": {
+      "corroborated_observer_proxies": 22,
+      "metadata_observer_proxies": 22
+    },
+    "GBR/Naso": {
+      "corroborated_observer_proxies": 18,
+      "metadata_observer_proxies": 18
+    },
+    "GBR/Zebrasoma": {
+      "corroborated_observer_proxies": 15,
+      "metadata_observer_proxies": 15
+    },
+    "HI/Acanthurus": {
+      "corroborated_observer_proxies": 35,
+      "metadata_observer_proxies": 35
+    },
+    "HI/Naso": {
+      "corroborated_observer_proxies": 17,
+      "metadata_observer_proxies": 17
+    },
+    "HI/Zebrasoma": {
+      "corroborated_observer_proxies": 13,
+      "metadata_observer_proxies": 13
+    },
+    "ID/Acanthurus": {
+      "corroborated_observer_proxies": 26,
+      "metadata_observer_proxies": 26
+    },
+    "ID/Naso": {
+      "corroborated_observer_proxies": 22,
+      "metadata_observer_proxies": 22
+    },
+    "ID/Zebrasoma": {
+      "corroborated_observer_proxies": 19,
+      "metadata_observer_proxies": 19
+    }
+  },
+  "checked_utc": "2026-12-31T22:17:51.708020+00:00",
+  "current_observer_groups_removed": 41,
+  "current_photo_id_collisions": 3,
+  "current_shared_observation_ids": 0,
+  "designs": {
+    "mixed_min_0_per_region_per_role": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 4,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 4,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "after_known_exclusion_and_corroboration": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 4,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 4,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 45,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 45,
+        "slots": 90,
+        "structurally_feasible": true
+      }
+    },
+    "mixed_min_1_per_region_per_role": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "after_known_exclusion_and_corroboration": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 4,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 4,
+        "slots": 90,
+        "structurally_feasible": true
+      }
+    },
+    "mixed_min_2_per_region_per_role": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "after_known_exclusion_and_corroboration": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      }
+    }
+  },
+  "geographic_transfer_test": false,
+  "image_pixels_fetched": false,
+  "independence_certified": false,
+  "known_observer_proxies": 95,
+  "known_source_photo_ids": 117,
+  "metadata_only": true,
+  "prior_exposure_exclusions_complete": false,
+  "remaining_distinct_corroborated_observer_proxies": 94,
+  "remaining_distinct_observer_proxies": 94,
+  "schema": "finder-rank-mixed-capacity-preflight-v1",
+  "source_exposure_counts": {
+    "acanthurus_registry_rows": 97,
+    "acanthurus_resolved_photo_observation_pairs": 58,
+    "all_resolved_observations": 111,
+    "commons_linked_rows": 6,
+    "gbif_exact_inat_rows": 19,
+    "inat_direct_rows": 39,
+    "naso_acquired_rows": 53,
+    "other_unresolved_source_rows": 33,
+    "prior_observer_metadata_mismatches": 0
+  },
+  "split_created": false
+}

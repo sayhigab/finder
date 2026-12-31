@@ -111,3 +111,5 @@ permanece incompleta. Esta comparação não muda o piloto de espécies
 brasileiras nem demonstra ≥80% top-1 em teste independente.
 
 [Resultado agregado](ACANTHURUS_GENUS_KNOWN_EXPOSURE_AGGREGATE.json).
+
+**Adendo 22:17 UTC:** [desenho misto após ampliar a exclusão de exposição conhecida](ACANTHURUS_GENUS_MIXED_CAPACITY_20261231.pt-BR.md) recupera estruturalmente 90/90 vagas com mínimo de uma vaga por região/gênero/papel e folga de dois, sem demonstrar independência. A exposição antiga de 18 fotos Naso ainda exige recuperação conservadora; não houve seleção.
