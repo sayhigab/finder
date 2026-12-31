@@ -1,0 +1,103 @@
+{
+  "confidence": null,
+  "decision": "Retain existing whole/focal crop alternatives; neither mask is default. MobileSAM quality superior to GrabCut on exposed subset but no nominal retrieval improvement over focal crop, extra CPU and failed anatomy retention.",
+  "gallery_references": 15,
+  "independence_certified": false,
+  "mask_quality_reviews": {
+    "grabcut": {
+      "any_reader_background_leak": 7,
+      "any_reader_foreground_loss": 9,
+      "both_acceptable": 3,
+      "exact_state_agreement": 13,
+      "median_mask_fraction_within_focal_box": 0.6084,
+      "median_operation_elapsed_s": 1.135,
+      "operations_completed": 15,
+      "reader_a_counts": {
+        "acceptable": 3,
+        "background_leak": 5,
+        "both": 2,
+        "foreground_loss": 5
+      },
+      "reader_b_counts": {
+        "acceptable": 3,
+        "background_leak": 3,
+        "both": 3,
+        "foreground_loss": 6
+      },
+      "total_operation_elapsed_s": 19.82
+    },
+    "mobilesam": {
+      "any_reader_background_leak": 2,
+      "any_reader_foreground_loss": 4,
+      "both_acceptable": 10,
+      "exact_state_agreement": 14,
+      "median_mask_fraction_within_focal_box": 0.5884,
+      "median_operation_elapsed_s": 2.091,
+      "operations_completed": 15,
+      "reader_a_counts": {
+        "acceptable": 10,
+        "background_leak": 1,
+        "both": 1,
+        "foreground_loss": 3
+      },
+      "reader_b_counts": {
+        "acceptable": 11,
+        "background_leak": 1,
+        "both": 1,
+        "foreground_loss": 2
+      },
+      "total_operation_elapsed_s": 31.3
+    }
+  },
+  "masked_retrieval_development": {
+    "common_control_assets": 1,
+    "common_target_assets": 9,
+    "comparisons": {
+      "focal": {
+        "bioclip": {
+          "nominal_neighbor_hits": 7,
+          "supported_queries": 9
+        },
+        "dinov2": {
+          "nominal_neighbor_hits": 7,
+          "supported_queries": 9
+        }
+      },
+      "masked": {
+        "bioclip": {
+          "nominal_neighbor_hits": 7,
+          "supported_queries": 9
+        },
+        "dinov2": {
+          "nominal_neighbor_hits": 7,
+          "supported_queries": 9
+        }
+      },
+      "whole": {
+        "bioclip": {
+          "nominal_neighbor_hits": 8,
+          "supported_queries": 9
+        },
+        "dinov2": {
+          "nominal_neighbor_hits": 5,
+          "supported_queries": 9
+        }
+      }
+    },
+    "confidence": null,
+    "independence_certified": false,
+    "model_eligible": false,
+    "plan_sha256": "e6643c26a11d31467dcaa9af6db61297c8d90033c5c390955732d5451f7d60b2",
+    "previously_viewed_gallery_assets": 15,
+    "schema": "finder-development-masked-retrieval-v1",
+    "scientific_validation": false,
+    "supported_queries": 9,
+    "training_performed": false,
+    "two_reader_mask_accepted": 10
+  },
+  "model_eligible": false,
+  "schema": "finder-foreground-masking-comparison-dev-v1",
+  "scientific_validation": false,
+  "segmentation_ground_truth_available": false,
+  "training_performed": false
+}
