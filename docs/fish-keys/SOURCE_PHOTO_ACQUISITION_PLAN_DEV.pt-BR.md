@@ -99,3 +99,7 @@ três candidatos previamente selecionados a partir de quatro grupos proxy
 conferiu os registros e os papéis, sem novo download. O stdout não contém
 grupos ou identificadores. A regra é agnóstica à espécie e pode ser usada
 no próximo lote prospectivo antes de baixar qualquer original.
+
+### Compatibilidade com a triagem de modalidade V2
+
+A seleção fornecida deve reproduzir exatamente a versão do [manifesto de preview](SOURCE_PHOTO_PREVIEW_GATE_DEV.pt-BR.md). Para a seleção v2, a recomputação verifica primeiro as duas declarações positivas sobre ambiente natural subaquático, condição aparentemente íntegra e ausência de manuseio visível, antes da geometria. A saída de prioridade privada e o agregado indicam o schema v2 e alvo, com `modality_verified: false`. Um arquivo de seleção re-pinando o schema v1 de um manifesto v2 é inválido. O v1 legado preserva saída histórica e não estabelece modalidade.

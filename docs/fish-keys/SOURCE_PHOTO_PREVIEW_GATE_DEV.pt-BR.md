@@ -74,3 +74,29 @@ nem prova de independência; conservar a custódia privada. Não usar holdout ne
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_preview_gate.py -v
 ```
+
+## V2: modalidade natural subaquática explícita
+
+O [lote exploratório de oito originais Diodon](DIODON_EXPLORATORY_DEVELOPMENT_WAVE1_20261231.pt-BR.md) confirmou que direitos individuais, rótulo comunitário e resolução não bastam: todos estavam emersos/manuseados ou deteriorados. A geometria da foto pode ser boa mesmo quando a modalidade é inadequada.
+
+Para novos previews de campo natural, use o schema `finder-source-photo-preview-gate-v2`. Cada uma das duas declarações deve incluir, além dos cinco campos anteriores:
+
+- `environment`: `natural_underwater`, `controlled`, `emersed_uncontrolled`, `unknown`.
+- `condition`: `apparently_intact`, `deteriorated_or_remains`, `unknown`.
+- `handling`: `none_observed`, `held_or_handled`, `unknown`.
+
+A modalidade é apenas aparente, e ausência de manuseio visível não garante ausência de manipulação. O estado aparentemente íntegro não confirma vida. O gate requer concordância positiva das duas leituras em ambiente natural subaquático, condição aparentemente íntegra e nenhum manuseio observado; qualquer divergência ou desconhecido produz contexto, sem seleção do original. Esses motivos antecedem geometria depois da checagem de leitores distintos; em seguida mantemos o v1 de marcador, focal, pose, caixa e resolução sem alterar limites. O v1 legado continua reproduzível e só mede geometria/focalidade, não modalidade. Não usar v1 como atestado de foto subaquática.
+
+A saída v2 usa schema `finder-source-photo-preview-selection-v2`, inclui o alvo `natural_underwater`, `modality_verified: false` e a regra declarativa `two_declarations_intact_no_handling_observed`. O [planejamento de aquisição](SOURCE_PHOTO_ACQUISITION_PLAN_DEV.pt-BR.md) reproduz o mesmo schema e seleção, não admite rebaixamento silencioso para v1. Os direitos, condição real, rótulo taxonômico, independência e qualidade do original permanecem não comprovados pelo gate.
+
+### Replay em material real de desenvolvimento já visto (31/12/2026)
+
+| Origem de controle | Prévia(s) | Aceitas | Contexto por ambiente |
+|---|---:|---:|---:|
+| Diodon onda1, negativa de modalidade previamente observada | 8 | 0 | 8 |
+| Naso, três primeiras anteriormente aceitas em geometria | 3 | 3 | 0 |
+| Acanthurus, duas primeiras da galeria natural já exposta sem direitos retidos | 2 | 2 | 0 |
+
+As oito declarações negativas foram transcritas das duas revisões independentes originais. Para os cinco controles positivos, duas novas leituras visuais separadas confirmaram ambiente aparentemente natural subaquático, condição aparentemente íntegra e nenhum manuseio observável; caixas das leituras de geometria anteriores foram preservadas, sem escolher novos recortes por resultado. Um peixe do Naso tinha indivíduos ao fundo junto à cauda e a foto Acanthurus mais suave manteve o focal aparente. Não se abriram reservas nem imagens sob retenção. [Agregado versionado](SOURCE_PHOTO_PREVIEW_MODALITY_V2_DEV_AGGREGATE.json).
+
+É um replay funcional de regras em treze fotos já expostas, controles escolhidos de forma didática e declaração por leitores assistidos por IA, não um classificador de modalidade treinado ou validado. Os 5 positivos pertencem a fontes/táxons diferentes dos 8 negativos, não são amostra representativa nem medida de sensibilidade/especificidade. O gate evita baixar automaticamente um original com prévia manifestamente incompatível quando as declarações de modalidade foram registradas; não prevê sozinho a condição de uma imagem nova.
