@@ -157,7 +157,20 @@ class PartsTest(unittest.TestCase):
         self.assertEqual(out["comparisons"],{})
         self.assertEqual((load,encode),(0,0))
         rows[0]["source_event"]=None
-        self.assertEqual(p.query_support(rows)[0],[])
+        self.assertEqual(p.query_support(rows, rows)[0],[])
+
+    def test_hidden_bridge_outside_region_subset(self):
+        rows=self.base()+[self.row(5,"tractus")]
+        rows[4]["photo_credit"]=rows[0]["photo_credit"]
+        rows[4]["source_event"]=rows[1]["source_event"]
+        flags,cfg=self.setup_regions(rows,reviews=[self.review(x) for x in rows[:4]])
+        out,load,encode=self.call(flags,cfg)
+        self.assertEqual(out["comparison_rule"],p.s.COMPARISON_RULE)
+        self.assertEqual(out["supported_queries"],2)
+        self.assertEqual(out["supported_target_taxa"],1)
+        self.assertEqual(out["status"],"abstain")
+        self.assertEqual(out["comparisons"],{})
+        self.assertEqual((load,encode),(0,0))
 
     def test_fixed_weights_same_neighbor(self):
         a={"focal":np.array([1.,0.]),"caudal_posterior":np.array([1.,0.]),"dorsal_margin":np.array([1.,0.])}

@@ -10,6 +10,7 @@ import numpy as np
 
 from . import fish_dev_retrieval as d
 from . import source_photo_registry as r
+from . import source_photo_components as c
 from . import naso_field_head as h
 from . import naso_field_views as v
 
@@ -98,19 +99,38 @@ def allowed(a, b):
             and norm(a["photo_credit"]) != norm(b["photo_credit"]))
 
 
-def aggregate(rows, features, methods):
+# Compare only outside the complete declared provenance component, including
+# excluded and held registry rows. Missing event/credit on any member of the
+# query component prevents a defensible leave-component-out comparison.
+COMPARISON_RULE = "leave_declared_provenance_component_out_v1"
+
+
+def comparison_support(rows, all_rows):
+    mapping = c.components(all_rows)
+    if any(row["record_id"] not in mapping for row in rows):
+        r.fail("Comparison rows must belong to the complete registry")
+    incomplete = {mapping[row["record_id"]] for row in all_rows
+                  if row["source_event"] is None or row["photo_credit"] is None}
     supported, no_match, no_contrast = [], 0, 0
     for i, q in enumerate(rows):
         label = q["taxon"]["name"]
         if label not in TARGETS:
             continue
-        gallery = [j for j, item in enumerate(rows) if allowed(q, item)]
+        group = mapping[q["record_id"]]
+        gallery = [] if group in incomplete else [
+            j for j, item in enumerate(rows)
+            if allowed(q, item) and mapping[item["record_id"]] != group]
         same = any(rows[j]["taxon"]["name"] == label for j in gallery)
         other = any(rows[j]["taxon"]["name"] != label for j in gallery)
         no_match += not same
         no_contrast += not other
         if same and other:
             supported.append((i, gallery))
+    return supported, no_match, no_contrast
+
+
+def aggregate(rows, features, methods, all_rows):
+    supported, no_match, no_contrast = comparison_support(rows, all_rows)
     result = {}
     for view in ("whole", "crop"):
         result[view] = {}
@@ -156,7 +176,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct input basenames required")
     with v._root_fd(root) as fd:
-        _, rows, boxes, eligible_count = reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        obj, rows, boxes, eligible_count = reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
         features = []
         encoder = None
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
@@ -198,7 +218,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
             "eligible_registry_assets": eligible_count,
             "assets_without_box_review": eligible_count-len(rows),
             "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
-            **aggregate(rows, features, methods)}
+            "comparison_rule": COMPARISON_RULE,
+            **aggregate(rows, features, methods, obj["rows"])}
 
 
 def main(argv=None):

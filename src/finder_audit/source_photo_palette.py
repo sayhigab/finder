@@ -77,9 +77,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        rows, boxes, regions, counts = p.reviewed_regions(
+        obj, rows, boxes, regions, counts = p.reviewed_regions(
             fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
-        supported, no_match, no_contrast = p.query_support(rows)
+        supported, no_match, no_contrast = p.query_support(rows, obj["rows"])
         labels = len({rows[i]["taxon"]["name"] for i, _ in supported})
         enough = labels >= 2 and bool(supported)
         result = {}
@@ -104,7 +104,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "biological_colour_confirmation": False, "descriptor_rule": RULE,
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
-            **counts, "common_target_assets": target_count, "common_control_assets": len(rows)-target_count,
+            "comparison_rule": s.COMPARISON_RULE, **counts, "common_target_assets": target_count, "common_control_assets": len(rows)-target_count,
             "supported_target_taxa": labels, "supported_queries": len(supported),
             "unsupported_queries": target_count-len(supported), "queries_without_nominal_match": no_match,
             "queries_without_contrast": no_contrast, "comparisons": result}

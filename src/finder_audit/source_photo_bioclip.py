@@ -112,7 +112,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, us
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        _, rows, boxes, eligible_count = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        obj, rows, boxes, eligible_count = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
         features = [{"whole": {}, "crop": {}} for _ in rows]
         with patch.object(socket.socket, "connect", d._network_blocked), \
                 patch.object(socket.socket, "connect_ex", d._network_blocked), \
@@ -155,7 +155,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, us
             "eligible_registry_assets": eligible_count,
             "assets_without_box_review": eligible_count-len(rows),
             "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
-            **s.aggregate(rows, features, methods)}
+            "comparison_rule": s.COMPARISON_RULE,
+            **s.aggregate(rows, features, methods, obj["rows"])}
 
 
 def main(argv=None):

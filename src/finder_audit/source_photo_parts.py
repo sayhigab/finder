@@ -94,20 +94,8 @@ def read_focal(fd, row, box):
     return s.crop_image(v._image(raw), box)
 
 
-def query_support(rows):
-    supported, missing_match, missing_contrast = [], 0, 0
-    for i, q in enumerate(rows):
-        label = q["taxon"]["name"]
-        if label not in s.TARGETS:
-            continue
-        gallery = [j for j, row in enumerate(rows) if s.allowed(q, row)]
-        same = any(rows[j]["taxon"]["name"] == label for j in gallery)
-        other = any(rows[j]["taxon"]["name"] != label for j in gallery)
-        missing_match += not same
-        missing_contrast += not other
-        if same and other:
-            supported.append((i, gallery))
-    return supported, missing_match, missing_contrast
+def query_support(rows, all_rows):
+    return s.comparison_support(rows, all_rows)
 
 
 def similarity(a, b, method):
@@ -134,7 +122,7 @@ def compare(rows, features, supported, *, methods=METHODS, similarity_fn=similar
 
 
 def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary):
-    _, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+    obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
     raw = v._private_read(fd, regions_file, d.MAX_MANIFEST, "development region manifest")
     v._pin(raw, regions_pin, "development region manifest")
     regions, missing, unusable = read_regions(raw, registry_pin, boxes_pin, gallery)
@@ -150,7 +138,7 @@ def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_
             pixel_floor += 1
             continue
         rows.append(row)
-    return rows, boxes, regions, {"reviewed_focal_assets": len(gallery),
+    return obj, rows, boxes, regions, {"reviewed_focal_assets": len(gallery),
                                   "missing_region_reviews": missing,
                                   "unusable_region_reviews": unusable,
                                   "below_region_pixel_floor": pixel_floor}
@@ -164,9 +152,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        rows, boxes, regions, counts = reviewed_regions(
+        obj, rows, boxes, regions, counts = reviewed_regions(
             fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
-        supported, no_match, no_contrast = query_support(rows)
+        supported, no_match, no_contrast = query_support(rows, obj["rows"])
         labels = len({rows[i]["taxon"]["name"] for i, _ in supported})
         enough = labels >= 2 and bool(supported)
         result = {}
@@ -201,7 +189,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
             "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                         "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
-            **counts,
+            "comparison_rule": s.COMPARISON_RULE, **counts,
             "common_target_assets": n_targets, "common_control_assets": len(rows)-n_targets,
             "supported_target_taxa": labels, "supported_queries": len(supported),
             "unsupported_queries": n_targets-len(supported), "queries_without_nominal_match": no_match,

@@ -108,13 +108,35 @@ class RetrievalTest(unittest.TestCase):
         c["source_event"]=a["source_event"]
         f,_,_=self.setup_case([a,b,c,d])
         out=self.cli(f)
-        # b and c still have each other, but a has no nominal match.
-        self.assertEqual(out["supported_queries"],2)
-        self.assertEqual(out["queries_without_nominal_match"],1)
+        # a bridges b and c, so all three are in one declared component.
+        self.assertEqual(out["supported_queries"],0)
+        self.assertEqual(out["queries_without_nominal_match"],3)
         f,_,_=self.setup_case([a,b])
         out=self.cli(f)
         self.assertEqual(out["supported_queries"],0)
         self.assertEqual(out["queries_without_contrast"],2)
+
+    def test_hidden_bridge_without_box_blocks_nominal_support(self):
+        a,b,control,bridge=self.row(1),self.row(2),self.row(3,"tractus"),self.row(4)
+        bridge["photo_credit"]=a["photo_credit"]
+        bridge["source_event"]=b["source_event"]
+        f,_,_=self.setup_case([a,b,control,bridge],[self.box(x) for x in (a,b,control)])
+        out=self.cli(f)
+        self.assertEqual(out["comparison_rule"],s.COMPARISON_RULE)
+        self.assertEqual(out["supported_queries"],0)
+        self.assertEqual(out["queries_without_nominal_match"],2)
+
+    def test_incomplete_query_component_blocks_support(self):
+        a,b,control,bridge=self.row(1),self.row(2),self.row(3,"tractus"),self.row(4)
+        bridge["photo_credit"]=a["photo_credit"]
+        bridge["source_event"]=None
+        f,_,_=self.setup_case([a,b,control,bridge],[self.box(x) for x in (a,b,control)])
+        out=self.cli(f)
+        # a cannot be a query because the connected source is incomplete;
+        # b retains a as a distinct declared reference with known event/credit.
+        self.assertEqual(out["supported_queries"],1)
+        self.assertEqual(out["queries_without_nominal_match"],1)
+        self.assertEqual(out["queries_without_contrast"],1)
 
     def test_unknown_event_blocks_pair(self):
         a,b,c = self.row(1),self.row(2),self.row(3,"tractus")

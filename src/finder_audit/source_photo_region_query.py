@@ -101,10 +101,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        rows, boxes, regions, counts = p.reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin,
+        obj, rows, boxes, regions, counts = p.reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin,
                                                            regions_file, regions_pin, ancillary)
-        # Same exact registry pin; previous call audited all originals.
-        obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
         raw = v._private_read(fd, review_file, d.MAX_MANIFEST, "challenge region review")
         v._pin(raw, review_pin, "challenge region review")
         query_row, query_box, query_regions = query_review(raw, obj, registry_pin, boxes, boxes_pin, regions_pin, region_policy)

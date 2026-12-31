@@ -90,7 +90,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        rows, boxes, regions, _ = p.reviewed_regions(
+        _, rows, boxes, regions, _ = p.reviewed_regions(
             fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
         if token not in boxes:
             r.fail("Record is not an approved focal development reference")

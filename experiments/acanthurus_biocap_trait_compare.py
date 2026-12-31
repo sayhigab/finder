@@ -86,7 +86,7 @@ def compare(a):
         if set(held) & set(boxes):
             r.fail("Held asset still present")
         hold.require_all_linked_gallery_held(obj["rows"], held, set(boxes))
-        rows, boxes1, regions, _ = p.reviewed_regions(fd, a.registry, a.registry_sha256,
+        _, rows, boxes1, regions, _ = p.reviewed_regions(fd, a.registry, a.registry_sha256,
                                                         a.boxes, a.boxes_sha256,
                                                         a.regions, a.regions_sha256, ancillary)
         if boxes1 != boxes:

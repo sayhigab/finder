@@ -66,26 +66,22 @@ def load_biocap(fd):
     return torch, model, transform
 
 
-def compare(rows, features):
-    # Identical leave-credit/event-out 1NN rule as the existing comparison;
+def compare(rows, features, all_rows):
+    # Identical leave-component-out rule for nearest and centroid;
     # add normalized class-centroid comparator, with no parameter fitting.
-    out = {"nearest": s.aggregate(rows, features, METHODS),
+    supported, _, _ = s.comparison_support(rows, all_rows)
+    out = {"nearest": s.aggregate(rows, features, METHODS, all_rows),
            "centroid": {}}
     for view in VIEWS:
         out["centroid"][view] = {}
         for method in METHODS:
             total = Counter()
             successes = Counter()
-            for i, q in enumerate(rows):
-                label = q["taxon"]["name"]
-                if label not in s.TARGETS:
-                    continue
+            for i, gallery in supported:
+                label = rows[i]["taxon"]["name"]
                 grouped = defaultdict(list)
-                for j, item in enumerate(rows):
-                    if s.allowed(q, item):
-                        grouped[item["taxon"]["name"]].append(features[j][view][method])
-                if label not in grouped or len(grouped) < 2:
-                    continue
+                for j in gallery:
+                    grouped[rows[j]["taxon"]["name"]].append(features[j][view][method])
                 scores = {}
                 for name, vectors in grouped.items():
                     centroid = np.mean(vectors, axis=0, dtype=np.float64)
@@ -133,7 +129,7 @@ def run(a):
             b.extract(fd, rows, boxes, features, "biocap_frozen",
                       lambda image: b.descriptor(torch, model, transform, image))
         elapsed = time.monotonic() - start
-        result = compare(rows, features)
+        result = compare(rows, features, obj["rows"])
     return {"schema": "finder-acanthurus-biocap-dev-v1",
             "usage": r.USAGE, "pretraining_overlap": "unknown_not_certified",
             "previously_viewed": True, "identification": None, "confidence": None,
@@ -141,6 +137,7 @@ def run(a):
             "scientific_validation": False, "independence_certified": False,
             "registry_sha256": a.registry_sha256, "boxes_sha256": a.boxes_sha256,
             "holds_sha256": a.holds_sha256, "cache_sha256": a.cache_sha256,
+            "comparison_rule": s.COMPARISON_RULE,
             "gallery_count": len(rows), "held_registry_count": len(held),
             "biocap": {"model": BIOCAP, "revision": REVISION,
                        "weights_sha256": WEIGHTS, "config_sha256": CONFIG,
