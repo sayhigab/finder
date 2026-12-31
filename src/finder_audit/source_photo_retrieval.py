@@ -149,22 +149,50 @@ def aggregate(rows, features, methods, all_rows):
             "comparisons": result}
 
 
-def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary):
+def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
+                     hold_file=None, hold_pin=None, *, allow_held_boxes=False, query_pin=None):
+    if (hold_file is None) != (hold_pin is None) or (allow_held_boxes and hold_file is None):
+        r.fail("Both rights hold manifest and pin required")
+    if hold_file is not None and (hold_file not in ancillary or hold_file in (registry, boxes_file)):
+        r.fail("Distinct rights hold manifest required")
     for name in ancillary:
         v._name(name)
     obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
     if set(ancillary) & {x["file"] for x in obj["rows"]}:
         r.fail("Ancillary files cannot be photo files")
-    # Registry dispositions are not trusted solely because the file was pinned.
-    audit = r.summarize(fd, obj["rows"])
+    reached, held, inspections = set(), {}, {}
+    if hold_file is not None:
+        # Local import avoids the existing retrieval/rights-filter dependency
+        # cycle. Bind the hold before opening any source image.
+        from . import source_photo_rights_hold as rights
+        raw = v._private_read(fd, hold_file, rights.MAX_JSON, "rights hold manifest")
+        v._pin(raw, hold_pin, "rights hold manifest")
+        held = rights.read_holds(raw, registry_pin, obj["rows"])
+        reached = rights.linked_digital_tokens(obj["rows"], held)
+        if query_pin is not None and any(x["record_id"] in reached and x["sha256"] == query_pin for x in obj["rows"]):
+            r.fail("Query matches a declared held digital identity")
+        if not isinstance(obj["audit"], dict):
+            r.fail("Malformed historical registry audit")
+        for token in reached:
+            prior = obj["audit"].get(token)
+            r.keys(prior, ("state", "reasons", "image", "representative"))
+            inspections[token] = prior["image"]
+    # All original bytes are still verified. Historical image inspections
+    # are reused ONLY for held identities, never for a visual candidate.
+    audit = r.summarize(fd, obj["rows"], historical_inspections=inspections)
     if h._canonical(audit) != h._canonical(obj["audit"]):
         r.fail("Registry audit differs from its originals")
     eligible = {x["record_id"]: x for x in obj["rows"]
-                if x["modality"] in MODALITIES and x["taxon"]["rank"] == "species"
+                if (allow_held_boxes or x["record_id"] not in reached)
+                and x["modality"] in MODALITIES and x["taxon"]["rank"] == "species"
                 and x["taxon"]["name"] in LABELS and audit[x["record_id"]]["state"] in STATES}
     raw = v._private_read(fd, boxes_file, d.MAX_MANIFEST, "source box manifest")
     v._pin(raw, boxes_pin, "source box manifest")
     boxes = boxes_manifest(raw, registry_pin, eligible)
+    if allow_held_boxes:
+        # Only the offline metadata filter may admit held box declarations
+        # so it can remove them. No inference caller may use this mode.
+        rights.require_all_linked_gallery_held(obj["rows"], held, set(boxes))
     rows = [eligible[k] for k in sorted(boxes)]
     return obj, rows, boxes, len(eligible)
 

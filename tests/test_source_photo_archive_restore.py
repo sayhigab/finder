@@ -95,6 +95,22 @@ class RestoreTest(unittest.TestCase):
             self.assertEqual((dest/name).stat().st_nlink,1)
         self.call(flags,2);self.assertEqual({p.name for p in dest.iterdir()},expected)
 
+    def test_held_archive_asset_is_hashed_but_not_opened_as_image(self):
+        flags,obj,dest=self.make_case()
+        held=obj["originals"][1]["sha256"]
+        inspected=[]
+        real=x.r.image_info
+        def spy(raw):
+            pin=x.h._digest(raw)
+            self.assertNotEqual(pin,held)
+            inspected.append(pin)
+            return real(raw)
+        with patch.object(x.r,"image_info",side_effect=spy):
+            result=self.call(flags)
+        self.assertEqual(result["held_registry_records"],1)
+        self.assertEqual(inspected,[obj["originals"][0]["sha256"]])
+        self.assertEqual(x.h._digest((dest/obj["originals"][1]["file"]).read_bytes()),held)
+
     def test_malformed_zip_and_hold_failure_leave_empty_output(self):
         for variant in ("missing","tampered","traversal","duplicate","symlink","held","alias"):
             with self.subTest(variant=variant):

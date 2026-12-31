@@ -165,7 +165,8 @@ def restore_archives(input_fd, stage_fd, archives, originals, written):
 def audit(stage_fd,obj,registry):
     reg,boxes,holds=(obj[kind] for kind in ("registry","boxes","holds"))
     validated,gallery,regions,_=s.reviewed_gallery(stage_fd,reg["file"],reg["sha256"],boxes["file"],boxes["sha256"],
-                                                    [reg["file"],boxes["file"],holds["file"]])
+                                                    [reg["file"],boxes["file"],holds["file"]],
+                                                    holds["file"],holds["sha256"])
     if h._canonical(validated)!=h._canonical(registry):r.fail("Restored registry changed during audit")
     raw=v._private_read(stage_fd,holds["file"],rights.MAX_JSON,"restored rights hold")
     v._pin(raw,holds["sha256"],"restored rights hold")

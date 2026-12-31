@@ -10,6 +10,7 @@ from . import naso_field_head as h
 from . import naso_field_views as v
 from . import source_photo_registry as r
 from . import source_photo_retrieval as s
+from . import source_photo_provenance_leads as leads
 
 SCHEMA = "finder-source-photo-rights-hold-v1"
 RESULT_SCHEMA = "finder-source-photo-rights-hold-result-v1"
@@ -39,15 +40,18 @@ def read_holds(raw, registry_pin, registry_rows):
     return selected
 
 
-def require_all_linked_gallery_held(rows, held, boxed):
+def linked_digital_tokens(rows, held):
     # Exact digital identity only, not photographer/capture/site/video guesses.
-    # Refuse silently leaving a known same-asset gallery representative when
-    # the explicit hold mentions only a duplicate or quarantined alias.
     by_key = defaultdict(set)
     links = {}
     for row in rows:
         token = row["record_id"]
         keys = [("sha", row["sha256"]), r.locator(row)]
+        # A recognized iNaturalist photo ID identifies the same source asset
+        # across CDN sizes. Observation ID, credit and capture are broader
+        # than one photo and do not propagate an asset-level rights hold.
+        for pid in {leads.photo_id(row.get("asset_url")), leads.photo_id(row.get("source_page"))} - {None}:
+            keys.append(("inat_photo", pid))
         if row["duplicate_group"] is not None:
             keys.append(("declared_duplicate", row["duplicate_group"]))
         links[token] = keys
@@ -64,7 +68,13 @@ def require_all_linked_gallery_held(rows, held, boxed):
             for other in by_key[key] - reached:
                 reached.add(other)
                 pending.append(other)
-    if (reached & boxed) - set(held):
+    return reached
+
+
+def require_all_linked_gallery_held(rows, held, boxed):
+    # Refuse silently leaving a known same-asset gallery representative when
+    # the explicit hold mentions only a duplicate or quarantined alias.
+    if (linked_digital_tokens(rows, held) & boxed) - set(held):
         r.fail("Explicit hold required for linked digital gallery aliases")
 
 
@@ -77,7 +87,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, hold_file, hold_pin
             v._name(name)
         if v._exists_at(fd, output):
             r.fail("Filtered boxes output already exists")
-        obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        obj, gallery, boxes, _ = s.reviewed_gallery(
+            fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
+            hold_file, hold_pin, allow_held_boxes=True)
         raw = v._private_read(fd, hold_file, MAX_JSON, "rights hold manifest")
         v._pin(raw, hold_pin, "rights hold manifest")
         held = read_holds(raw, registry_pin, obj["rows"])

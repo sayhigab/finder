@@ -158,7 +158,14 @@ def facts(row):
             row["license_url"], row["photo_credit"], row["modality"])
 
 
-def summarize(fd, rows):
+def summarize(fd, rows, *, historical_inspections=None):
+    # A current rights hold may preserve a historical format inspection.
+    # The exact bytes are still hashed, but must not be opened as an image.
+    # Only callers that have enforced a pinned hold and excluded its digital
+    # identity closure from every current visual use may supply this map.
+    historical_inspections = {} if historical_inspections is None else historical_inspections
+    if not isinstance(historical_inspections, dict) or not set(historical_inspections) <= {x["record_id"] for x in rows}:
+        fail("Invalid historical inspection scope")
     reasons, infos = defaultdict(set), {}
     for row in rows:
         token = row["record_id"]
@@ -173,10 +180,23 @@ def summarize(fd, rows):
             reasons[token].add("credit_unknown")
         # Validate bytes/format only after rights declaration passes.
         if not reasons[token]:
-            try:
-                infos[token] = image_info(raw)
-            except (OSError, ValueError, RuntimeError, Warning, SyntaxError, Image.DecompressionBombError):
-                reasons[token].add("unsupported_or_invalid_image")
+            if token in historical_inspections:
+                info = historical_inspections[token]
+                if info is None:
+                    reasons[token].add("unsupported_or_invalid_image")
+                else:
+                    keys(info, ("format", "width", "height"))
+                    if (info["format"] not in ("JPEG", "PNG", "TIFF")
+                            or type(info["width"]) is not int or type(info["height"]) is not int
+                            or info["width"] <= 0 or info["height"] <= 0
+                            or info["width"] * info["height"] > h.MAX_IMAGE_PIXELS):
+                        fail("Malformed frozen historical format inspection")
+                    infos[token] = info
+            else:
+                try:
+                    infos[token] = image_info(raw)
+                except (OSError, ValueError, RuntimeError, Warning, SyntaxError, Image.DecompressionBombError):
+                    reasons[token].add("unsupported_or_invalid_image")
         if row["taxon"]["rank"] == "unknown":
             reasons[token].add("source_taxon_unknown")
     # Transitive digital duplicates by exact bytes, exact source locator, and

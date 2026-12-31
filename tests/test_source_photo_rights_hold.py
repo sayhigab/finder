@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from finder_audit import source_photo_rights_hold as h
 import test_source_photo_retrieval as fixture
@@ -85,6 +86,71 @@ class HoldTest(unittest.TestCase):
         b=self.row(2);bad=self.box(a);bad["readings"][1]["visible_label_or_marker"]=True
         flags,_,_=self.flags([a,b],[self.hold(a)],boxes=[bad]);self.call(flags,2)
         self.assertFalse((self.root/"filtered.json").exists())
+
+    def test_operational_hold_blocks_alias_and_reuses_only_held_historical_inspections(self):
+        a,b,c,d=(self.row(i) for i in range(1,5))
+        a["duplicate_group"]=b["duplicate_group"]="f"*64
+        b["photo_credit"]=a["photo_credit"]
+        flags,_,manifest=self.flags([a,b,c,d],[self.hold(b)],boxes=[self.box(c),self.box(d)])
+        stale=self.jsonfile("stale.json",{**manifest,"rows":[self.box(a),self.box(c)]})
+        reg_pin=flags[flags.index("--registry-sha256")+1]
+        box_pin=flags[flags.index("--boxes-sha256")+1]
+        hold_pin=flags[flags.index("--holds-sha256")+1]
+        blocked={a["sha256"],b["sha256"]}
+        inspect=h.r.image_info
+        observed=[]
+        def spy(raw):
+            pin=h.h._digest(raw)
+            if pin in blocked:
+                raise AssertionError("Held digital alias was inspected")
+            observed.append(pin)
+            return inspect(raw)
+        with h.v._root_fd(self.root) as fd, patch.object(h.r,"image_info",side_effect=spy):
+            _,gallery,_,_=h.s.reviewed_gallery(fd,"registry.json",reg_pin,"boxes.json",box_pin,
+                ["registry.json","boxes.json","hold.json"],"hold.json",hold_pin)
+            self.assertEqual({x["record_id"] for x in gallery},{c["record_id"],d["record_id"]})
+            self.assertEqual(set(observed),{c["sha256"],d["sha256"]})
+            observed.clear()
+            with self.assertRaises(h.h.NasoFieldError):
+                h.s.reviewed_gallery(fd,"registry.json",reg_pin,"boxes.json",box_pin,
+                    ["registry.json","boxes.json","hold.json"],"hold.json","a"*64)
+            self.assertEqual(observed,[])
+            with self.assertRaises(h.h.NasoFieldError):
+                h.s.reviewed_gallery(fd,"registry.json",reg_pin,"boxes.json",box_pin,
+                    ["registry.json","boxes.json","hold.json"],"hold.json",hold_pin,query_pin=a["sha256"])
+            self.assertEqual(observed,[])
+            # The stale manifest still has a valid historical representative,
+            # but operational input must refuse this same digital component.
+            with self.assertRaises(h.h.NasoFieldError):
+                h.s.reviewed_gallery(fd,"registry.json",reg_pin,"stale.json",stale,
+                    ["registry.json","stale.json","hold.json"],"hold.json",hold_pin)
+        self.assertTrue(set(observed)<= {c["sha256"],d["sha256"]})
+
+    def test_held_original_hash_is_still_verified_without_image_inspection(self):
+        a,b=self.row(1),self.row(2)
+        flags,_,_=self.flags([a,b],[self.hold(a)],boxes=[self.box(b)])
+        reg_pin=flags[flags.index("--registry-sha256")+1]
+        box_pin=flags[flags.index("--boxes-sha256")+1]
+        hold_pin=flags[flags.index("--holds-sha256")+1]
+        self.put(a["file"],b"tampered held source")
+        with h.v._root_fd(self.root) as fd, patch.object(h.r,"image_info") as inspect:
+            with self.assertRaises(h.h.NasoFieldError):
+                h.s.reviewed_gallery(fd,"registry.json",reg_pin,"boxes.json",box_pin,
+                    ["registry.json","boxes.json","hold.json"],"hold.json",hold_pin)
+            inspect.assert_not_called()
+
+    def test_hold_propagates_known_photo_size_not_whole_observation(self):
+        a,b,c=(self.row(i) for i in range(1,4))
+        for row in (a,b,c):
+            row["source_page"]="https://www.inaturalist.org/observations/55"
+        a["asset_url"]="https://inaturalist-open-data.s3.amazonaws.com/photos/201/original.jpg"
+        b["asset_url"]="https://inaturalist-open-data.s3.amazonaws.com/photos/201/medium.jpg"
+        c["asset_url"]="https://inaturalist-open-data.s3.amazonaws.com/photos/202/original.jpg"
+        self.assertEqual(h.linked_digital_tokens([a,b,c],{a["record_id"]}),
+                         {a["record_id"],b["record_id"]})
+        with self.assertRaises(h.h.NasoFieldError):
+            h.require_all_linked_gallery_held([a,b,c],{a["record_id"]},{b["record_id"]})
+        h.require_all_linked_gallery_held([a,b,c],{a["record_id"]},{c["record_id"]})
 
     def test_linked_digital_alias_must_be_explicitly_held(self):
         # Test the guard in isolation: historical registry already suppresses
