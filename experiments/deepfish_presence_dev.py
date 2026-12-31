@@ -110,7 +110,7 @@ def verify_archive(stream):
     s = os.fstat(stream.fileno())
     if not stat.S_ISREG(s.st_mode) or s.st_size != ARCHIVE_BYTES or s.st_mode & 0o077:
         raise ValueError("Require owner-only exact-size pinned archive")
-    if hashlib.file_digest(stream, "sha256").hexdigest() != ARCHIVE_SHA:
+    if focal.h._stream_sha256(stream) != ARCHIVE_SHA:
         raise ValueError("Archive digest mismatch")
     stream.seek(0)
 

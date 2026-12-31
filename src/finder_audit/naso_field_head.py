@@ -95,6 +95,14 @@ def _digest(contents):
     return hashlib.sha256(contents).hexdigest()
 
 
+def _stream_sha256(stream):
+    """Hash the remaining bytes in bounded chunks (Python 3.10+)."""
+    digest = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        digest.update(block)
+    return digest.hexdigest()
+
+
 def _sha(value):
     return isinstance(value, str) and HEX64.fullmatch(value) is not None
 

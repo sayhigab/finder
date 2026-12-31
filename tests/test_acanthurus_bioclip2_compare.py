@@ -60,3 +60,16 @@ class BioCLIP2ComparisonTest(unittest.TestCase):
                         pass
             finally:
                 os.close(fd)
+
+    def test_stream_hash_portable_and_bounded(self):
+        import io
+        payload=b"prefix"+b"x"*(2*1024*1024+13)
+        class Bounded(io.BytesIO):
+            def read(self,n=-1):
+                if n<0 or n>1024*1024:
+                    raise AssertionError("unbounded read")
+                return super().read(n)
+        stream=Bounded(payload)
+        stream.seek(6)
+        with patch.object(hashlib,"file_digest",None,create=True):
+            self.assertEqual(a.h._stream_sha256(stream),hashlib.sha256(payload[6:]).hexdigest())

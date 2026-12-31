@@ -101,7 +101,7 @@ def load_detector(model_dir, threads, include_score=False):
         if not path.is_file() or path.is_symlink():
             r.fail("Invalid local model file")
         with path.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != pin:
+            if h._stream_sha256(stream) != pin:
                 r.fail("Model file pin mismatch")
     torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)

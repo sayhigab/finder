@@ -2,7 +2,6 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-import hashlib
 import importlib.metadata
 import json
 import os
@@ -48,7 +47,7 @@ def verified_weight_file(fd):
         if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size!=WEIGHTS_BYTES:
             r.fail("Invalid BioCLIP 2 weight file")
         identity=lambda f:(f.st_dev,f.st_ino,f.st_size,f.st_mtime_ns,f.st_ctime_ns,f.st_nlink)
-        if hashlib.file_digest(stream,"sha256").hexdigest()!=WEIGHTS or identity(st)!=identity(os.fstat(stream.fileno())):
+        if h._stream_sha256(stream)!=WEIGHTS or identity(st)!=identity(os.fstat(stream.fileno())):
             r.fail("BioCLIP 2 weight pin mismatch")
         # Linux fd path is the already-validated file, not a second lookup of
         # the supplied filename. No fallback path if unavailable.
