@@ -1,0 +1,66 @@
+{
+  "classification_csv_counts": {
+    "test.csv": 19884,
+    "train.csv": 15906,
+    "val.csv": 3976
+  },
+  "classification_header_counts": {
+    "empty": 22357,
+    "valid": 17409
+  },
+  "event_independence_certified": false,
+  "exact_selected_duplicates": 0,
+  "independent_visual_label_review": false,
+  "labels_from_published_folders_and_csv": true,
+  "median_detection_seconds": 8.194792675500025,
+  "model_eligible": false,
+  "model_revision": "2a1560802f8cf3c408fec9b809d705f56a2f7146",
+  "model_weight_sha256": "c4a566429e6b2c015abacb53087bf673260486c369a84e626e9b09fe57ca316d",
+  "pretraining_overlap_excluded": false,
+  "prompt": "fish",
+  "raw_scores_not_calibrated": true,
+  "results": {
+    "descriptive_pooled_pairwise_auc": 0.8753462603878116,
+    "habitat_pairs": 19,
+    "nonempty_proposals": {
+      "empty": 19,
+      "valid": 19
+    },
+    "pooled_pair_comparisons": 361,
+    "positive_equal_within_habitat": 0,
+    "positive_greater_within_habitat": 17,
+    "score_ranges": {
+      "empty": {
+        "inputs": 19,
+        "maximum": 0.4778769910335541,
+        "median": 0.16212017834186554,
+        "minimum": 0.014904431067407131,
+        "scored": 19
+      },
+      "valid": {
+        "inputs": 19,
+        "maximum": 0.5501500964164734,
+        "median": 0.40368393063545227,
+        "minimum": 0.13775819540023804,
+        "scored": 19
+      }
+    }
+  },
+  "rule": "one_fixed_hash_frame_per_habitat_and_published_class_v1",
+  "schema": "finder-deepfish-presence-dev-v1",
+  "scientific_validation": false,
+  "source_bytes": 7621627392,
+  "source_license": "CC-BY-4.0",
+  "source_revision": "6a1b1ade8b3afc5db828bcebb277fbd211972a5c",
+  "source_sha256": "8acabb8a314fa8eb45fa9cc6829c84bdc127b1f8f605f2e152304e98b6dbb46c",
+  "species_prediction": false,
+  "threshold_selected": false,
+  "total_source_habitats": 20,
+  "training_performed": false,
+  "usage": "development_only_not_independent",
+  "versions": {
+    "threads": 4,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3"
+  }
+}
