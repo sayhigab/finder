@@ -19,6 +19,8 @@ CELLS=(("BR","Acanthurus",55382,6878),("BR","Abudefduf",48312,6878),
        ("BR","Stegastes",49306,6878),("BR","Chaetodon",47317,6878),
        ("BR","Pomacanthus",49258,6878),("HI","Acanthurus",55382,11),
        ("HI","Naso",52453,11),("HI","Zebrasoma",49642,11))
+GBR_CELLS=(("GBR","Acanthurus",55382,131021),("GBR","Naso",52453,131021),
+           ("GBR","Zebrasoma",49642,131021))
 START="2024-01-01"
 AS_OF="2026-12-31"
 MAX_ROWS=600
@@ -183,14 +185,14 @@ def summarize(cells, snapshots):
             "model_eligible":False,"training_performed":False}
 
 
-def run(verbose=False):
+def run(verbose=False, cells=CELLS):
     snapshots={}
     def paced(cell,page,size,order):
         # Conservative serial pace; failures remain failures, never zero.
         result=fetch(cell,page,size,order)
         time.sleep(1.1)
         return result
-    for cell in CELLS:
+    for cell in cells:
         label="/".join(cell[:2])
         if verbose:
             print("Metadata only:",label,file=sys.stderr,flush=True)
@@ -201,15 +203,17 @@ def run(verbose=False):
         snapshots[label]=first
         if verbose:
             print("Reconciled observation count:",len(first),file=sys.stderr,flush=True)
-    return summarize(CELLS,snapshots)
+    return summarize(cells,snapshots)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verbose",action="store_true",help="Print only aggregate cell progress to stderr")
+    parser.add_argument("--region-set",choices=("initial","gbr"),default="initial",
+                        help="Fixed initial BR/HI screen or separate GBR contrast; not a geographic model rule")
     args=parser.parse_args()
     try:
-        result=run(args.verbose)
+        result=run(args.verbose,CELLS if args.region_set=="initial" else GBR_CELLS)
     except (ValueError,TypeError,KeyError,OSError,urllib.error.URLError,RuntimeError):
         print("Rank metadata feasibility blocked: unstable or invalid public response; no partial counts.",file=sys.stderr)
         sys.exit(2)

@@ -1,5 +1,6 @@
 """Metadata-only rank preflight: synthetic pages, no API or media access."""
 import unittest
+from unittest.mock import patch
 
 from experiments import inat_rank_group_preflight as x
 
@@ -59,6 +60,21 @@ class RankPreflightTest(unittest.TestCase):
             x.scan(x.CELLS[0],lambda cell,page,size,order:{"total_results":3,"results":rows[:1]},2,"asc")
         with self.assertRaises(ValueError):
             x.scan(x.CELLS[0],lambda cell,page,size,order:{"total_results":601,"results":[]},100,"asc")
+
+    def test_fixed_gbr_region_set_runs_only_same_family_cells(self):
+        names={"Acanthurus":"Acanthurus triostegus","Naso":"Naso unicornis","Zebrasoma":"Zebrasoma velifer"}
+        calls=[]
+        def fetch(cell,page,size,order):
+            calls.append((cell,page,size,order))
+            index=x.GBR_CELLS.index(cell)
+            row=observation(10+index,20+index,30+index,genus=cell[1],tid=cell[2],place=cell[3],name=names[cell[1]])
+            return {"total_results":1,"results":[row]}
+        with patch.object(x,"fetch",side_effect=fetch),patch.object(x.time,"sleep"):
+            out=x.run(cells=x.GBR_CELLS)
+        self.assertEqual({c[0] for c in calls},set(x.GBR_CELLS))
+        self.assertEqual(len(calls),6)
+        self.assertEqual(set(out["cells"]),{"GBR/Acanthurus","GBR/Naso","GBR/Zebrasoma"})
+        self.assertEqual(out["strata_separately"]["GBR"]["distinct_observers"],3)
 
     def test_matching_finds_augmenting_path_not_greedy(self):
         self.assertEqual(x.match_capacity({"a":{1,2},"b":{1}},1),2)
