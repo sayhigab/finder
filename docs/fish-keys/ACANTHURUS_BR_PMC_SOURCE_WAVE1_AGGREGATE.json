@@ -1,0 +1,89 @@
+{
+  "schema": "finder-acanthurus-pmc-source-wave1-v1",
+  "usage": "development_only_not_independent",
+  "queries": {
+    "bahianus": 52,
+    "chirurgus": 51,
+    "coeruleus": 55
+  },
+  "source_license_candidates": {
+    "cc_by": 87,
+    "cc0": 6,
+    "excluded_cc_by_nc_nd": 5,
+    "excluded_cc_by_nc": 1,
+    "excluded_unknown": 2
+  },
+  "screen_counts": {
+    "articles": 101,
+    "metadata_license_candidate": 93,
+    "xml_screened": 87,
+    "figures_screened": 650,
+    "caption_candidates": 29,
+    "articles_with_caption_candidates": 15,
+    "metadata_license_excluded": 8,
+    "xml_unavailable_or_invalid": 6
+  },
+  "xml_failures": {
+    "http_500": 4,
+    "timeout": 2
+  },
+  "caption_dispositions": {
+    "other_nonphoto_caption": 20,
+    "new_acquired_panel_figures": 2,
+    "already_catalogued_controlled_photos": 2,
+    "historical_caribbean_label_excluded": 1,
+    "schematic_thumbnails_excluded": 2,
+    "map_not_visually_inspected": 1,
+    "fluorescent_larval_different_modality": 1
+  },
+  "new_catalogued_panels": [
+    {
+      "doi": "10.1007/s00248-024-02423-x",
+      "panel": "1A",
+      "taxon": "Acanthurus chirurgus",
+      "modality": "unknown",
+      "geography": "Brazilian study context, exact specimen/photo event not linked",
+      "declared_license": "CC-BY-4.0",
+      "dedup": {
+        "held_excluded": 1,
+        "records_compared": 84,
+        "view_pairs": 224,
+        "dhash_le8": 0,
+        "phash_le8": 0,
+        "exact": 0,
+        "min_dhash": 14,
+        "min_phash": 16
+      }
+    },
+    {
+      "doi": "10.1038/s41598-019-49126-9",
+      "panel": "1f",
+      "taxon": "Acanthurus coeruleus",
+      "modality": "natural_underwater",
+      "geography": "Bonaire, external reference",
+      "declared_license": "CC-BY-4.0",
+      "dedup": {
+        "held_excluded": 1,
+        "records_compared": 84,
+        "view_pairs": 224,
+        "dhash_le8": 0,
+        "phash_le8": 0,
+        "exact": 0,
+        "min_dhash": 18,
+        "min_phash": 22,
+        "new_panel_cross_min_dhash": 30,
+        "new_panel_cross_min_phash": 30
+      }
+    }
+  ],
+  "operational_registry_unchanged": 85,
+  "operational_gallery_unchanged": 14,
+  "supplemental_dev_registry_records": 2,
+  "capture_groups_certified": 0,
+  "source_event_groups_certified": 0,
+  "training_performed": false,
+  "scientific_validation": false,
+  "independence_certified": false,
+  "model_eligible": false,
+  "confidence": null
+}
