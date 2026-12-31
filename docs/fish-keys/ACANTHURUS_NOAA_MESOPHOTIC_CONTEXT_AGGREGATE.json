@@ -1,0 +1,79 @@
+{
+  "schema": "finder-acanthurus-noaa-mesophotic-context-v1",
+  "usage": "development_context_only_not_independent",
+  "noaa_tracking": {
+    "genus_rows": 781,
+    "genus_source_files": 10,
+    "genus_inventory_groups": 8,
+    "coeruleus_rows": 61,
+    "coeruleus_source_files": 4,
+    "coeruleus_inventory_groups": 4,
+    "species_other_named_labels": 0
+  },
+  "coeruleus_raw_verified": {
+    "frames_annotated": 61,
+    "tracks": 5,
+    "joined_distinct_stations": 5,
+    "years": [
+      2018,
+      2019
+    ],
+    "annotators": 1,
+    "selected_frames": 5,
+    "pixels_recovered": 5,
+    "selection": "largest annotated bounding box per station/video/track; tie earliest frame then filename; before pixels",
+    "bbox_dimensions": [
+      [
+        147,
+        105
+      ],
+      [
+        48,
+        39
+      ],
+      [
+        91,
+        49
+      ],
+      [
+        70,
+        104
+      ],
+      [
+        82,
+        80
+      ]
+    ],
+    "mean_rgb_spreads": [
+      0.0,
+      0.493,
+      2.05,
+      1.632,
+      2.497
+    ],
+    "visible_diagnostic_species_character_confirmed": 0,
+    "exact_hash_match_to_bank16_or_pmc": 0,
+    "near_duplicate_review_not_done": true
+  },
+  "mesophotic": {
+    "doi": "10.3390/d14090760",
+    "figure": 8,
+    "full_png_dimensions": [
+      2206,
+      2661
+    ],
+    "contextual_source_figures": 1,
+    "relevant_scene_frames": 2,
+    "nominal_target_labels": 3,
+    "isolated_diagnostic_species_photos": 0
+  },
+  "bank16_operational_unchanged": 85,
+  "pmc_satellite_unchanged": 2,
+  "gallery_unchanged": 14,
+  "new_contextual_assets": 6,
+  "new_species_eligible_assets": 0,
+  "scientific_validation": false,
+  "independence_certified": false,
+  "training_performed": false,
+  "model_eligible": false
+}
