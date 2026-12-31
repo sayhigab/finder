@@ -1,0 +1,114 @@
+{
+  "Brazilian_pilot_changed": false,
+  "combined": {
+    "always_abstained": true,
+    "gallery_by_nominal_species": {
+      "Naso lituratus": 2,
+      "Naso unicornis": 3
+    },
+    "nominal": {
+      "crop": {
+        "by_source_label": {
+          "Naso lituratus": {
+            "bioclip_1nn": 2,
+            "bioclip_centroid": 0,
+            "bioclip_text_binomial": 2,
+            "bioclip_text_lineage": 2,
+            "dinov2_1nn": 1,
+            "dinov2_centroid": 1
+          },
+          "Naso unicornis": {
+            "bioclip_1nn": 4,
+            "bioclip_centroid": 4,
+            "bioclip_text_binomial": 4,
+            "bioclip_text_lineage": 4,
+            "dinov2_1nn": 4,
+            "dinov2_centroid": 4
+          }
+        },
+        "n": 6,
+        "nominal_matches": {
+          "bioclip_1nn": 6,
+          "bioclip_centroid": 4,
+          "bioclip_text_binomial": 6,
+          "bioclip_text_lineage": 6,
+          "dinov2_1nn": 5,
+          "dinov2_centroid": 5
+        }
+      },
+      "whole": {
+        "by_source_label": {
+          "Naso lituratus": {
+            "bioclip_1nn": 2,
+            "bioclip_centroid": 2,
+            "bioclip_text_binomial": 2,
+            "bioclip_text_lineage": 2,
+            "dinov2_1nn": 2,
+            "dinov2_centroid": 2
+          },
+          "Naso unicornis": {
+            "bioclip_1nn": 4,
+            "bioclip_centroid": 4,
+            "bioclip_text_binomial": 4,
+            "bioclip_text_lineage": 4,
+            "dinov2_1nn": 4,
+            "dinov2_centroid": 4
+          }
+        },
+        "n": 6,
+        "nominal_matches": {
+          "bioclip_1nn": 6,
+          "bioclip_centroid": 6,
+          "bioclip_text_binomial": 6,
+          "bioclip_text_lineage": 6,
+          "dinov2_1nn": 6,
+          "dinov2_centroid": 6
+        }
+      }
+    },
+    "queries_by_nominal_species": {
+      "Naso lituratus": 2,
+      "Naso unicornis": 4
+    },
+    "timing": {
+      "bioclip_features_text_seconds": 14.848,
+      "dinov2_features_seconds": 13.093
+    }
+  },
+  "confidence": null,
+  "decision": "Source quality pre-screen reduces unnecessary original downloads, preserve scientific gates. Technical closed two-species cohort, no trained classifier or validated identification. Naso not Brazilian pilot.",
+  "identified_taxon": null,
+  "independence_certified": false,
+  "pins": {
+    "combined_corrected_plan": "0da2f35a01a361321c6d40f18e57aad5a3ecf8e0d9f0ea59fdb593a3bb9e2e03",
+    "private_result": "44b5351f3b8087ff0a6126d4a9d1c02c9b2ff5241d4c1adf78b25b00a646e037",
+    "wave1_plan": "2089978b73a983039f02686f44aeb34c5e83d1c0d99a2ac18c8a737c32f68323",
+    "wave1_review": "884b737fe497d3ff1a56842427675cfccfba9d01e5a104b12de449efa5bad05b",
+    "wave2_original_plan": "903a427ea651550f13302e6bb3158e1fd3098c619e46224d9d249742a7739dad",
+    "wave2_preview_plan": "e35722f4bdb368e7b98fc250d2c9f4b263f304e6c4f4c337205d0500cc6329fb",
+    "wave2_review": "d288d1a43d980e62e97218c88a503de3cfe010fbc07d4dd14acb5aeb404fd1a6"
+  },
+  "schema": "finder-naso-quality-first-combined-dev-aggregate-v1",
+  "scientific_validation": false,
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "unknown_rejection_validated": false,
+  "usage": "development_only_not_independent",
+  "wave1": {
+    "original_bytes": 22415853,
+    "originals": 12,
+    "scored": false,
+    "strict_rgba_excluded": 1,
+    "strict_usable": 3,
+    "visual_dual_focal": 4
+  },
+  "wave2": {
+    "dual_preview_geometry_pass": 10,
+    "final_usable": 8,
+    "licensed_previews": 23,
+    "original_bytes": 9690496,
+    "originals": 10,
+    "preview_bytes": 9387577,
+    "scored": false
+  }
+}
