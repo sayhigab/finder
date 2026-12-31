@@ -1,0 +1,275 @@
+{
+  "allowed_pairs": 156,
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "comparison_rule": "leave_declared_provenance_component_out_v1",
+  "encoder_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "encoder_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "gallery_assets": 14,
+  "held_digital_records_excluded": 1,
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "model_eligible": false,
+  "no_contrast": 0,
+  "no_nominal_match": 0,
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "results": {
+    "crop": {
+      "dinov2_gray": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.9947371631860733,
+          "minimum_same_image_feature_similarity": 0.9884515404701233,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 1.0000000049670537,
+          "minimum_same_image_feature_similarity": 0.9999998807907104,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000049670537,
+          "minimum_same_image_feature_similarity": 0.9999998807907104,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9967173983653387,
+          "minimum_same_image_feature_similarity": 0.9929492473602295,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        }
+      },
+      "dinov2_rgb": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.9965189745028814,
+          "minimum_same_image_feature_similarity": 0.9930351376533508,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 10
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.9236300985018412,
+          "minimum_same_image_feature_similarity": 0.8738411068916321,
+          "nominal_matches": 9,
+          "queries": 12,
+          "top_nominal_same_as_original": 11
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000198682149,
+          "minimum_same_image_feature_similarity": 1.0,
+          "nominal_matches": 9,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9823167274395624,
+          "minimum_same_image_feature_similarity": 0.9648965001106262,
+          "nominal_matches": 9,
+          "queries": 12,
+          "top_nominal_same_as_original": 11
+        }
+      },
+      "hog_shape": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.9957243301749324,
+          "minimum_same_image_feature_similarity": 0.9842356576676892,
+          "nominal_matches": 6,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.9934726738865228,
+          "minimum_same_image_feature_similarity": 0.9763785965016685,
+          "nominal_matches": 6,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 0.9999999999999999,
+          "minimum_same_image_feature_similarity": 0.9999999999999998,
+          "nominal_matches": 6,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9955305861521274,
+          "minimum_same_image_feature_similarity": 0.9879391575024459,
+          "nominal_matches": 6,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        }
+      },
+      "rgb_histogram": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.7516140933435222,
+          "minimum_same_image_feature_similarity": 0.5857030264988,
+          "nominal_matches": 1,
+          "queries": 12,
+          "top_nominal_same_as_original": 3
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.8844706909665775,
+          "minimum_same_image_feature_similarity": 0.6233240539333795,
+          "nominal_matches": 2,
+          "queries": 12,
+          "top_nominal_same_as_original": 4
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000000000002,
+          "minimum_same_image_feature_similarity": 1.0,
+          "nominal_matches": 4,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9078359562398822,
+          "minimum_same_image_feature_similarity": 0.813971800960499,
+          "nominal_matches": 3,
+          "queries": 12,
+          "top_nominal_same_as_original": 3
+        }
+      }
+    },
+    "whole": {
+      "dinov2_gray": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.994772290190061,
+          "minimum_same_image_feature_similarity": 0.9895582795143127,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 1.0000000099341075,
+          "minimum_same_image_feature_similarity": 0.9999998807907104,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000099341075,
+          "minimum_same_image_feature_similarity": 0.9999998807907104,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9956148018439611,
+          "minimum_same_image_feature_similarity": 0.98785400390625,
+          "nominal_matches": 8,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        }
+      },
+      "dinov2_rgb": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.996564065416654,
+          "minimum_same_image_feature_similarity": 0.9940747022628784,
+          "nominal_matches": 10,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.9166603237390518,
+          "minimum_same_image_feature_similarity": 0.8334895372390747,
+          "nominal_matches": 9,
+          "queries": 12,
+          "top_nominal_same_as_original": 8
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000099341075,
+          "minimum_same_image_feature_similarity": 0.9999999403953552,
+          "nominal_matches": 10,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9782942533493042,
+          "minimum_same_image_feature_similarity": 0.9650517702102661,
+          "nominal_matches": 9,
+          "queries": 12,
+          "top_nominal_same_as_original": 11
+        }
+      },
+      "hog_shape": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.9945469861480445,
+          "minimum_same_image_feature_similarity": 0.962547707306513,
+          "nominal_matches": 3,
+          "queries": 12,
+          "top_nominal_same_as_original": 11
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.9904820921451547,
+          "minimum_same_image_feature_similarity": 0.9413581426422925,
+          "nominal_matches": 4,
+          "queries": 12,
+          "top_nominal_same_as_original": 10
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 0.9999999999999999,
+          "minimum_same_image_feature_similarity": 0.9999999999999998,
+          "nominal_matches": 4,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.9943838889092318,
+          "minimum_same_image_feature_similarity": 0.9651246879319225,
+          "nominal_matches": 4,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        }
+      },
+      "rgb_histogram": {
+        "dim_all_65pct": {
+          "mean_same_image_feature_similarity": 0.7108599504896371,
+          "minimum_same_image_feature_similarity": 0.5154830505027541,
+          "nominal_matches": 1,
+          "queries": 12,
+          "top_nominal_same_as_original": 5
+        },
+        "grayscale": {
+          "mean_same_image_feature_similarity": 0.8743305727408931,
+          "minimum_same_image_feature_similarity": 0.37718420557471316,
+          "nominal_matches": 4,
+          "queries": 12,
+          "top_nominal_same_as_original": 8
+        },
+        "original": {
+          "mean_same_image_feature_similarity": 1.0000000000000002,
+          "minimum_same_image_feature_similarity": 1.0,
+          "nominal_matches": 3,
+          "queries": 12,
+          "top_nominal_same_as_original": 12
+        },
+        "red55_green85_blue100": {
+          "mean_same_image_feature_similarity": 0.874306763116036,
+          "minimum_same_image_feature_similarity": 0.7585637913283263,
+          "nominal_matches": 1,
+          "queries": 12,
+          "top_nominal_same_as_original": 5
+        }
+      }
+    }
+  },
+  "rule": "fixed_red_attenuation_dim_and_grayscale_query_only_v1",
+  "same_queries_not_independent": true,
+  "schema": "finder-source-photo-color-stress-v1",
+  "scientific_validation": false,
+  "species_prediction": false,
+  "supported_queries": 12,
+  "synthetic_transforms_not_biological_variation": true,
+  "total_feature_seconds": 98.37990164600069,
+  "training_performed": false,
+  "usage": "development_only_not_independent",
+  "versions": {
+    "threads": 1,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3"
+  }
+}
