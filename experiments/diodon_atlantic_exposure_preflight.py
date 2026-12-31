@@ -20,7 +20,8 @@ PLACES={'FL':{21},'Bahamas':{7313},'Bermuda':{8638},'PR':{6848},'ABC':{10408,836
 NORTH={'FL','Bahamas','Bermuda'}
 SOUTH={'PR','ABC'}
 
-def scan(cell,size,order,get=pair.fetch):
+def scan(cell,size,order,get=pair.fetch,places_map=None):
+    places_map=PLACES if places_map is None else places_map
     groups={};out={};expected=None;last=None
     for page in range(1,pair.MAX_ROWS//size+2):
         obj=get(cell,page,size,order);n=obj.get('total_results');rs=obj.get('results')
@@ -29,7 +30,7 @@ def scan(cell,size,order,get=pair.fetch):
         for raw in rs:
             row,_=pair.project(cell,raw);oid=row[0]
             if oid in out or (last is not None and ((order=='asc' and oid<=last) or (order=='desc' and oid>=last))):raise ValueError('unordered source identity')
-            places=set(raw.get('place_ids') or []);labels=tuple(k for k,v in PLACES.items() if places&v)
+            places=set(raw.get('place_ids') or []);labels=tuple(k for k,v in places_map.items() if places&v)
             out[oid]=row;groups[oid]=labels;last=oid
         if len(out)==n:return out,groups
         if len(out)>n or len(rs)!=size:raise ValueError('incomplete source metadata')
