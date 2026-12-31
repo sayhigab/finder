@@ -24,7 +24,7 @@ def unit(i):
 
 class GenusTests(unittest.TestCase):
     def test_fixed_tokenizer_and_vector_checks(self):
-        self.assertEqual(g.GENERA, ("Acanthurus", "Abudefduf", "Chaetodon", "Haemulon", "Halichoeres",
+        self.assertEqual(g.GENERA, ("Abudefduf", "Acanthurus", "Chaetodon", "Haemulon", "Halichoeres",
                                    "Mugil", "Naso", "Scarus", "Sparisoma", "Stegastes"))
         self.assertEqual(g.PROMPTS, g.GENERA + tuple("a photo of "+x for x in g.GENERA))
         class Tokens:
@@ -63,9 +63,9 @@ class GenusTests(unittest.TestCase):
     def test_nominal_rank_and_exact_ties(self):
         text = np.stack([unit(i) for i in range(10)])
         ranking = g.nominal_ranking(unit(1), text)
-        self.assertEqual(ranking[0], {"genus": "Abudefduf", "position": 1})
+        self.assertEqual(ranking[0], {"genus": "Acanthurus", "position": 1})
         self.assertEqual({x["position"] for x in ranking[1:]}, {2})
-        self.assertEqual([x["genus"] for x in ranking[1:]], sorted(set(g.GENERA)-{"Abudefduf"}))
+        self.assertEqual([x["genus"] for x in ranking[1:]], sorted(set(g.GENERA)-{"Acanthurus"}))
         self.assertEqual({x["position"] for x in g.nominal_ranking(unit(10), text)}, {1})
         for bad in (unit(1).astype(np.float64), np.zeros(g.b.FEATURES, dtype=np.float32),
                     np.full(g.b.FEATURES, np.nan, dtype=np.float32)):

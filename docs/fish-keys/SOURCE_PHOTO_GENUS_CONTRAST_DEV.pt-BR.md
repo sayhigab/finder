@@ -6,7 +6,7 @@ BioCLIP congelado (ViT-B/16), sem treinamento, galeria, lookup taxonômico,
 metadados de rótulo, prompts livres, rede ou download automático. A abundância e
 sobreposição de gêneros no pré-treino continuam desconhecidas.
 
-O conjunto explícito, fixado antes dos resultados, é: **Acanthurus, Abudefduf,
+O conjunto explícito, fixado antes dos resultados, é: **Abudefduf, Acanthurus,
 Chaetodon, Haemulon, Halichoeres, Mugil, Naso, Scarus, Sparisoma, Stegastes**.
 Para cada gênero `G`, as duas entradas de texto são exatamente `G` e
 `a photo of G` (sem pontuação adicional). O tokenizer BPE local do OpenCLIP

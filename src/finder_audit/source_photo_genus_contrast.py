@@ -18,7 +18,7 @@ from . import source_photo_query as q
 from . import source_photo_registry as r
 
 SCHEMA = "finder-source-photo-genus-contrast-v1"
-GENERA = ("Acanthurus", "Abudefduf", "Chaetodon", "Haemulon", "Halichoeres",
+GENERA = ("Abudefduf", "Acanthurus", "Chaetodon", "Haemulon", "Halichoeres",
           "Mugil", "Naso", "Scarus", "Sparisoma", "Stegastes")
 FORMATS = ("{genus}", "a photo of {genus}")
 PROMPTS = tuple(fmt.format(genus=g) for fmt in FORMATS for g in GENERA)
