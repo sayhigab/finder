@@ -1,0 +1,128 @@
+{
+  "article_doi": "10.1590/1982-0224-2022-0032",
+  "catalog_results": {
+    "L": {
+      "candidate_count": 127,
+      "status": "abstain",
+      "views": [
+        {
+          "top": [
+            {
+              "family": "Mugilidae",
+              "format": "{genus}",
+              "genus": "Mugil"
+            },
+            {
+              "family": "Balistidae",
+              "format": "a photo of {genus}",
+              "genus": "Balistes"
+            }
+          ],
+          "view": "whole"
+        }
+      ]
+    },
+    "R": {
+      "candidate_count": 127,
+      "status": "abstain",
+      "views": [
+        {
+          "top": [
+            {
+              "family": "Balistidae",
+              "format": "{genus}",
+              "genus": "Melichthys"
+            },
+            {
+              "family": "Haemulidae",
+              "format": "a photo of {genus}",
+              "genus": "Anisotremus"
+            }
+          ],
+          "view": "whole"
+        },
+        {
+          "top": [
+            {
+              "family": "Labridae",
+              "format": "{genus}",
+              "genus": "Scarus"
+            },
+            {
+              "family": "Pomacanthidae",
+              "format": "a photo of {genus}",
+              "genus": "Holacanthus"
+            }
+          ],
+          "view": "manual_crop"
+        }
+      ]
+    }
+  },
+  "dual_results": {
+    "L": {
+      "agreement": "top_nominal_same",
+      "gallery_assets": 14,
+      "status": "abstain",
+      "top": {
+        "bioclip_frozen": "Acanthurus bahianus",
+        "dinov2_frozen": "Acanthurus bahianus"
+      },
+      "view_rule": "whole_only"
+    },
+    "R": {
+      "agreement": "top_nominal_different",
+      "gallery_assets": 14,
+      "status": "abstain",
+      "top": {
+        "bioclip_frozen": "Acanthurus bahianus",
+        "dinov2_frozen": "Acanthurus coeruleus"
+      },
+      "view_rule": "whole_and_manual_crop_equal_weight"
+    }
+  },
+  "farofa": {
+    "additional_eligible_groups": 0,
+    "bahianus_in_table3": false,
+    "chirurgus_video_count_by_type": {
+      "TS": 1
+    },
+    "coeruleus_video_count_by_type": {
+      "TV": 2,
+      "VP": 1
+    },
+    "dataset_doi": "10.17882/76019",
+    "observations_license": "CC BY 4.0",
+    "raw_video_verified": false
+  },
+  "figshare_doi": "10.6084/m9.figshare.21340630.v1",
+  "focal_acanthurus": 0,
+  "focal_external": 1,
+  "independence_certified": false,
+  "model_eligible": false,
+  "operational_gallery_assets": 14,
+  "panels": 2,
+  "published_plate_sha256": "aab7ecd9220683eeca4e902df99afcb2aaf50fa8e88acc31b9726010f70c1ee5",
+  "publisher_plate_bytes": 1039487,
+  "registry_unchanged": 82,
+  "schema": "finder-machado-farofa-source-development-v1",
+  "scientific_validation": false,
+  "screen": {
+    "comparisons": 165,
+    "dhash_le6": 0,
+    "exact_candidates": 0,
+    "focal_box_iou": 0.9891357421875,
+    "independence_certified": false,
+    "normalized_union_box": [
+      345,
+      75,
+      854,
+      901
+    ],
+    "old_screenable": 82,
+    "old_unscreenable": 0,
+    "phash_le6": 0,
+    "training_performed": false
+  },
+  "training_performed": false
+}
