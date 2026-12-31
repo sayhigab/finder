@@ -255,3 +255,61 @@ cópia anterior/digitalmente relacionada, que não houve exposição durante
 o desenvolvimento, ou que os dados satisfaçam a independência do
 protocolo. Continuam indispensáveis conferência de originais e
 proveniência, deduplicação e separação de grupos.
+
+## Verificar uma margem em conjunto, sem consumir imagens
+
+31/12/2026 21:29 UTC. A hipótese de GBR apenas para calibração e Havaí
+apenas para teste tinha 90 vagas estruturais e nenhuma margem no Havaí.
+Também não sabíamos se observadores se repetiam entre regiões. A próxima
+comparação usou a Polinésia Francesa (iNaturalist place 6748), já examinada
+nominalmente como alternativa de região recifal externa, sem escolher por
+escore de modelo. A comparação é para estudo técnico de **gênero** entre
+Acanthurus, Naso e Zebrasoma da mesma família, nunca um substituto para o
+piloto de espécies brasileiras.
+
+O comando `PYTHONPATH=src:. python -m experiments.rank_joint_strata_preflight`
+consulta metadados completos dos nove estratos duas vezes, em ordens e
+paginação independentes, com os mesmos filtros prospectivos. As duas ordens
+concordaram. Nenhuma foto foi selecionada ou aberta. Excluímos observações
+que compartilham uma mídia com outra observação (dois IDs de foto no
+conjunto, nenhum ID de observação compartilhado entre estratos). Os grupos
+são proxies de observador, não garantias de identidade/independência biológica.
+
+| Região | Observadores distintos globais na região | Acanthurus (obs / observadores) | Naso (obs / observadores) | Zebrasoma (obs / observadores) |
+|---|---:|---:|---:|---:|
+| Havaí | 60 | 437 / 51 | 142 / 35 | 100 / 31 |
+| Grande Barreira de Corais | 33 | 98 / 28 | 68 / 25 | 53 / 19 |
+| Polinésia Francesa | 14 | 90 / 13 | 21 / 6 | 28 / 8 |
+
+O conjunto possui 105 observadores distintos, dois compartilhados entre
+Havaí e Polinésia Francesa, nenhum entre GBR e as outras. Uma pessoa pode
+preencher, no máximo, uma vaga no conjunto inteiro, ainda que tenha
+observações em gêneros/regiões distintos. Atribuímos vagas por emparelhamento
+bipartido e conferimos a condição de Hall em todos os subconjuntos de
+estratos. A menor folga é a quantidade de vizinhos distintos menos vagas no
+subconjunto mais restrito; folga de 3 significa que até três exclusões
+arbitrárias de observadores preservam a existência de uma atribuição
+**estrutural**, não que todos os seus eventos sejam cientificamente válidos.
+Nenhum ID de observador ou atribuição individual é publicado.
+
+| Desenho (vagas por gênero) | Vagas possíveis / necessárias | Menor folga |
+|---|---:|---:|
+| Havaí 20 teste, GBR 10 calibração | 90 / 90 | 0 |
+| Havaí 15 + Polinésia 5 teste, GBR 10 calibração | 89 / 90 | -1 |
+| Havaí 18 + Polinésia 2 teste, GBR 10 calibração | 90 / 90 | 3 |
+
+**Decisão condicionada:** o terceiro desenho é a melhor estrutura dentre os
+três comparados, por menor fragilidade a exclusões (não por acerto de
+modelo). Ele não fornece uma comparação estatística entre as regiões de
+teste: dois slots por gênero na Polinésia são apenas margem adicional. O
+próximo filtro é verificar a exposição prévia das fontes e grupos, licença
+individual, identidade, modalidade, data de captura e evento; qualquer
+redução que inviabilize as vagas exige outra investigação, não relaxamento
+retroativo. A região não deve ser atributo de entrada da classificação.
+Não se sobrepõe deliberadamente às reservas de espécie de Acanthurus/Naso;
+exclusão exata de toda exposição anterior ainda precisa ser comprovada
+antes de fixar amostras. Nenhuma escolha individual, split, treino ou
+calibração foi executada. A meta de ≥80% top-1 em espécies com teste
+independente continua não demonstrada.
+
+[Resultado agregado dos três desenhos](ACANTHURUS_GENUS_GROUP_JOINT_FEASIBILITY_AGGREGATE.json).
