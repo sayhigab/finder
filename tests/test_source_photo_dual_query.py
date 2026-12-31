@@ -90,6 +90,40 @@ class DualQueryTest(unittest.TestCase):
         with patch.object(u.sys,"stdin",fake):
             self.call(flags+["--query-sha256","a"*64],pins,good=False)
 
+    def test_current_hold_applied_before_encoder_and_copy_screen(self):
+        from finder_audit import source_photo_rights_hold as rights
+        rows=self.base()+[self.row(5)]
+        held=rows[-1]
+        flags,pins=self.make(rows)
+        reg_pin=flags[flags.index("--registry-sha256")+1]
+        hold_obj={"schema":rights.SCHEMA,"usage":u.r.USAGE,"registry_sha256":reg_pin,
+                  "holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+                            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],
+                            "note":"Fixture hold"}]}
+        hold_pin=self.jsonfile("hold.json",hold_obj)
+        flags += ["--holds","hold.json","--holds-sha256",hold_pin]
+        old_inspect=u.r.image_info
+        def spy(raw):
+            self.assertNotEqual(u.h._digest(raw),held["sha256"])
+            return old_inspect(raw)
+        with patch.object(u.r,"image_info",side_effect=spy),patch.object(u.guard,"screen",wraps=u.guard.screen) as screen:
+            _,*calls=self.call(flags,pins,good=False)
+            self.assertEqual(calls,[0,0,0,0,0])
+            screen.assert_not_called()
+            boxpath=self.root/"boxes.json"
+            box_obj=json.loads(boxpath.read_bytes())
+            box_obj["rows"]=[x for x in box_obj["rows"] if x["record_id"]!=held["record_id"]]
+            flags[flags.index("--boxes-sha256")+1]=self.jsonfile("boxes.json",box_obj)
+            out,*calls=self.call(flags,pins)
+            self.assertEqual(out["reviewed_gallery_assets"],4)
+            self.assertEqual(calls,[1,1,5,1,5])
+            saved_sha=flags[flags.index("--query-sha256")+1]
+            raw=(self.root/held["file"]).read_bytes()
+            flags[flags.index("--query-sha256")+1]=self.put("query.png",raw)
+            _,*calls=self.call(flags,pins,good=False)
+            self.assertEqual(calls,[0,0,0,0,0])
+            self.assertNotEqual(saved_sha,held["sha256"])
+
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps
         rows = self.base()

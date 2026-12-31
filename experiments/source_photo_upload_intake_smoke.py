@@ -71,10 +71,10 @@ def run(bank, b_archive, cd_archive):
                      "--usage",upload.r.USAGE,"--private-root","/nonexistent-finder-dev",
                      "--focal","context_only","--pose","unknown","--marker","unknown",
                      "--query-sha256",row["sha256"]]
-                for key in ("registry","boxes","dino-weights","dino-config","bioclip-weights",
+                for key in ("registry","boxes","holds","dino-weights","dino-config","bioclip-weights",
                             "bioclip-config","knowledge","species-ledger"):
                     cmd+=["--"+key,"nonexistent"]
-                for key in ("registry-sha256","boxes-sha256","ledger-sha256","corpus-sha256"):
+                for key in ("registry-sha256","boxes-sha256","holds-sha256","ledger-sha256","corpus-sha256"):
                     cmd+=["--"+key,"0"*64]
                 out=subprocess.run(cmd,input=raw,capture_output=True,timeout=30)
                 if out.returncode!=0 or out.stderr:

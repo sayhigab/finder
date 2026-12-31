@@ -53,21 +53,28 @@ def agreement(dino, bio):
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
         dino_weights, dino_config, bio_weights, bio_config, usage, top_k=3, query_box=None,
-        gallery_cache=None, gallery_cache_sha256=None, copy_guard="off", input_bytes=None):
+        gallery_cache=None, gallery_cache_sha256=None, copy_guard="off", input_bytes=None,
+        holds_file=None, holds_pin=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     if (gallery_cache is None) != (gallery_cache_sha256 is None):
         r.fail("Both gallery cache and independent pin required")
+    if (holds_file is None) != (holds_pin is None):
+        r.fail("Both rights hold manifest and independent pin required")
     ancillary = [registry, boxes_file, dino_weights, dino_config, bio_weights, bio_config]
+    if holds_file is not None:
+        ancillary.append(holds_file)
     if gallery_cache is not None:
         ancillary.append(cache.cache_name(gallery_cache))
     if len(set(ancillary)) != len(ancillary) or query_file in ancillary:
         r.fail("Distinct ancillary files required")
     with v._root_fd(root) as fd:
-        obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        raw, query_pin = q.query_input(fd, query_file, query_pin, input_bytes)
+        obj, gallery, boxes, _ = s.reviewed_gallery(
+            fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
+            holds_file, holds_pin, query_pin=query_pin)
         cached = None if gallery_cache is None else cache.load_cache(
             fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes)
-        raw, query_pin = q.query_input(fd, query_file, query_pin, input_bytes)
         query_image = v._image(raw)
         crop = q.query_crop(query_image, query_box)
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
@@ -137,13 +144,16 @@ def main(argv=None):
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     parser.add_argument("--gallery-cache")
     parser.add_argument("--gallery-cache-sha256")
+    parser.add_argument("--holds", help="Optional current rights hold manifest")
+    parser.add_argument("--holds-sha256")
     q.add_query_arguments(parser)
     a = parser.parse_args(argv)
     try:
         raw, copy_guard = q.query_arguments(parser, a)
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
                      a.query, a.query_sha256, a.dino_weights, a.dino_config, a.bioclip_weights,
-                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256, copy_guard, raw)
+                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256, copy_guard, raw,
+                     a.holds, a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Dual development query blocked: invalid private inputs, pins, crop, or exact local CPU encoders.",

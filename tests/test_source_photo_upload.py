@@ -26,6 +26,7 @@ class UploadTest(unittest.TestCase):
         self.corpus([fixture.fact("Acanthurus bahianus")])
         return dict(root=self.private, registry="registry.json", registry_pin="a"*64,
                     boxes="boxes.json", boxes_pin="b"*64,
+                    holds_file="hold.json", holds_pin="c"*64,
                     dino_weights="model.safetensors", dino_config="config.json",
                     bio_weights="bio.bin", bio_config="bio.json",
                     knowledge=self.knowledge, ledger=self.ledger,
@@ -51,6 +52,8 @@ class UploadTest(unittest.TestCase):
                     self.assertIsNone(out["query"])
                     self.assertIsNone(out["documentary_context"])
                     self.assertFalse(out["intake"]["fish_presence_verified"])
+                    self.assertFalse(out["intake"]["declared_rights_hold_checked"])
+                    self.assertIsNone(out["intake"]["rights_hold_manifest_sha256"])
             query.assert_not_called()
             ctx.assert_not_called()
 
@@ -67,9 +70,12 @@ class UploadTest(unittest.TestCase):
         with patch.object(u.dual,"run",return_value=receipt) as infer:
             out=u.run(raw,"unambiguous","oblique","absent",(100,100,900,900),**opt)
         args=infer.call_args.args
-        self.assertEqual(args[-2:],("hash_geometry",raw))
+        self.assertEqual(args[-4:],("hash_geometry",raw,opt["holds_file"],opt["holds_pin"]))
         self.assertIsNone(args[5])
         self.assertEqual(out["intake"]["status"],"declaration_passed")
+        self.assertTrue(out["intake"]["declared_rights_hold_checked"])
+        self.assertEqual(out["intake"]["rights_hold_manifest_sha256"],opt["holds_pin"])
+        self.assertFalse(out["intake"]["rights_authority_certified"])
         self.assertEqual(out["query"],receipt)
         ctx=out["documentary_context"]
         self.assertEqual(ctx["status"],"abstain")
@@ -118,7 +124,8 @@ class UploadTest(unittest.TestCase):
         opt=self.options()
         flags=["--private-root",str(self.private),"--registry",opt["registry"],
                "--registry-sha256",opt["registry_pin"],"--boxes",opt["boxes"],
-               "--boxes-sha256",opt["boxes_pin"],"--dino-weights",opt["dino_weights"],
+               "--boxes-sha256",opt["boxes_pin"],"--holds",opt["holds_file"],"--holds-sha256",opt["holds_pin"],
+               "--dino-weights",opt["dino_weights"],
                "--dino-config",opt["dino_config"],"--bioclip-weights",opt["bio_weights"],
                "--bioclip-config",opt["bio_config"],"--knowledge",str(self.knowledge),
                "--species-ledger",str(self.ledger),"--ledger-sha256",self.ledger_pin,

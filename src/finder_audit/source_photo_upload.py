@@ -44,11 +44,14 @@ def assess(raw, focal, pose, marker, box):
 
 
 def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
-        boxes, boxes_pin, dino_weights, dino_config, bio_weights, bio_config,
+        boxes, boxes_pin, holds_file, holds_pin, dino_weights, dino_config, bio_weights, bio_config,
         knowledge, ledger, ledger_pin, corpus_pin, usage, query_pin=None,
         gallery_cache=None, gallery_cache_pin=None, top_k=3):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
+    v._name(holds_file)
+    if not h._sha(holds_pin):
+        r.fail("Pinned current rights hold manifest required")
     if query_pin is not None:
         if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
             r.fail("One bounded image required")
@@ -62,7 +65,7 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         query = dual.run(root, registry, registry_pin, boxes, boxes_pin, None, query_pin,
                          dino_weights, dino_config, bio_weights, bio_config,
                          usage, top_k, box, gallery_cache, gallery_cache_pin,
-                         "hash_geometry", raw)
+                         "hash_geometry", raw, holds_file, holds_pin)
         receipt = (json.dumps(query, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
         documentary = context.from_receipt_bytes(
             receipt, h._digest(receipt), knowledge, ledger, ledger_pin, corpus_pin)
@@ -75,14 +78,16 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
             "intake": {"status": "declaration_passed" if passed else "review_required",
                        "reason": reason, "review_source": "single_operator_declaration_not_authenticated",
                        "fish_presence_verified": False, "focal_identity_verified": False,
-                       "geometry_rule": "manual_oriented_box_area5_min160x90"},
+                       "geometry_rule": "manual_oriented_box_area5_min160x90",
+                       "rights_hold_manifest_sha256": holds_pin if passed else None,
+                       "declared_rights_hold_checked": passed, "rights_authority_certified": False},
             "query": query, "documentary_context": documentary}
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256",
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "holds", "holds-sha256",
                  "dino-weights", "dino-config", "bioclip-weights", "bioclip-config",
                  "ledger-sha256", "corpus-sha256"):
         p.add_argument("--"+name, required=True)
@@ -104,7 +109,8 @@ def main(argv=None):
         raw = sys.stdin.buffer.read(h.MAX_IMAGE_BYTES + 1)
         out = run(raw, a.focal, a.pose, a.marker, a.query_box, root=a.private_root,
                   registry=a.registry, registry_pin=a.registry_sha256, boxes=a.boxes,
-                  boxes_pin=a.boxes_sha256, dino_weights=a.dino_weights, dino_config=a.dino_config,
+                  boxes_pin=a.boxes_sha256, holds_file=a.holds, holds_pin=a.holds_sha256,
+                  dino_weights=a.dino_weights, dino_config=a.dino_config,
                   bio_weights=a.bioclip_weights, bio_config=a.bioclip_config,
                   knowledge=a.knowledge, ledger=a.species_ledger, ledger_pin=a.ledger_sha256,
                   corpus_pin=a.corpus_sha256, usage=a.usage, query_pin=a.query_sha256,
