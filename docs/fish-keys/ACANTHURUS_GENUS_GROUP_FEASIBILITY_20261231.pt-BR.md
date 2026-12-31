@@ -313,3 +313,5 @@ calibração foi executada. A meta de ≥80% top-1 em espécies com teste
 independente continua não demonstrada.
 
 [Resultado agregado dos três desenhos](ACANTHURUS_GENUS_GROUP_JOINT_FEASIBILITY_AGGREGATE.json).
+
+**Adendo 21:48 UTC:** a exclusão de 53 observadores de desenvolvimento previamente expostos mostrou que nenhum dos três desenhos anteriores continua viável. As alternativas incluindo Indonésia também não atingem 90 vagas após a exclusão. Ver [auditoria de exposição conhecida e nova comparação](ACANTHURUS_GENUS_KNOWN_EXPOSURE_20261231.pt-BR.md), antes de qualquer seleção de imagens.

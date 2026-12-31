@@ -1,0 +1,286 @@
+{
+  "after_regional_observer_proxies": {
+    "FP": 12,
+    "GBR": 26,
+    "HI": 40,
+    "ID": 32
+  },
+  "before_regional_observer_proxies": {
+    "FP": 14,
+    "GBR": 33,
+    "HI": 60,
+    "ID": 38
+  },
+  "by_cell": {
+    "FP/Acanthurus": {
+      "known_observer_groups_removed": 2,
+      "nominal_observations": 111,
+      "observer_day_proxies": 50,
+      "observer_proxies": 13,
+      "remaining_observer_proxies": 11,
+      "strict_metadata_observations": 90,
+      "strict_photos": 116
+    },
+    "FP/Naso": {
+      "known_observer_groups_removed": 2,
+      "nominal_observations": 30,
+      "observer_day_proxies": 10,
+      "observer_proxies": 6,
+      "remaining_observer_proxies": 4,
+      "strict_metadata_observations": 21,
+      "strict_photos": 29
+    },
+    "FP/Zebrasoma": {
+      "known_observer_groups_removed": 2,
+      "nominal_observations": 37,
+      "observer_day_proxies": 20,
+      "observer_proxies": 8,
+      "remaining_observer_proxies": 6,
+      "strict_metadata_observations": 28,
+      "strict_photos": 39
+    },
+    "GBR/Acanthurus": {
+      "known_observer_groups_removed": 5,
+      "nominal_observations": 101,
+      "observer_day_proxies": 53,
+      "observer_proxies": 28,
+      "remaining_observer_proxies": 23,
+      "strict_metadata_observations": 98,
+      "strict_photos": 148
+    },
+    "GBR/Naso": {
+      "known_observer_groups_removed": 6,
+      "nominal_observations": 73,
+      "observer_day_proxies": 34,
+      "observer_proxies": 25,
+      "remaining_observer_proxies": 19,
+      "strict_metadata_observations": 68,
+      "strict_photos": 113
+    },
+    "GBR/Zebrasoma": {
+      "known_observer_groups_removed": 3,
+      "nominal_observations": 54,
+      "observer_day_proxies": 25,
+      "observer_proxies": 19,
+      "remaining_observer_proxies": 16,
+      "strict_metadata_observations": 53,
+      "strict_photos": 71
+    },
+    "HI/Acanthurus": {
+      "known_observer_groups_removed": 13,
+      "nominal_observations": 480,
+      "observer_day_proxies": 160,
+      "observer_proxies": 51,
+      "remaining_observer_proxies": 38,
+      "strict_metadata_observations": 437,
+      "strict_photos": 565
+    },
+    "HI/Naso": {
+      "known_observer_groups_removed": 15,
+      "nominal_observations": 158,
+      "observer_day_proxies": 90,
+      "observer_proxies": 35,
+      "remaining_observer_proxies": 20,
+      "strict_metadata_observations": 142,
+      "strict_photos": 184
+    },
+    "HI/Zebrasoma": {
+      "known_observer_groups_removed": 15,
+      "nominal_observations": 110,
+      "observer_day_proxies": 55,
+      "observer_proxies": 31,
+      "remaining_observer_proxies": 16,
+      "strict_metadata_observations": 100,
+      "strict_photos": 138
+    },
+    "ID/Acanthurus": {
+      "known_observer_groups_removed": 6,
+      "nominal_observations": 353,
+      "observer_day_proxies": 158,
+      "observer_proxies": 35,
+      "remaining_observer_proxies": 29,
+      "strict_metadata_observations": 348,
+      "strict_photos": 469
+    },
+    "ID/Naso": {
+      "known_observer_groups_removed": 6,
+      "nominal_observations": 181,
+      "observer_day_proxies": 101,
+      "observer_proxies": 31,
+      "remaining_observer_proxies": 25,
+      "strict_metadata_observations": 176,
+      "strict_photos": 229
+    },
+    "ID/Zebrasoma": {
+      "known_observer_groups_removed": 4,
+      "nominal_observations": 124,
+      "observer_day_proxies": 77,
+      "observer_proxies": 25,
+      "remaining_observer_proxies": 21,
+      "strict_metadata_observations": 119,
+      "strict_photos": 137
+    }
+  },
+  "checked_utc": "2026-12-31T21:48:13.600038+00:00",
+  "current_cross_observation_photo_id_collisions": 3,
+  "current_observer_groups_removed": 33,
+  "current_shared_observation_ids": 0,
+  "designs": {
+    "HI10_ID10_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 85,
+        "minimum_hall_slack": -5,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 3,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 3,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "quota_per_genus_by_region": {
+        "GBR": 10,
+        "HI": 10,
+        "ID": 10
+      }
+    },
+    "HI15_FP5_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 76,
+        "minimum_hall_slack": -14,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "quota_per_genus_by_region": {
+        "FP": 5,
+        "GBR": 10,
+        "HI": 15
+      }
+    },
+    "HI18_FP2_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 72,
+        "minimum_hall_slack": -18,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 3,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 3,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "quota_per_genus_by_region": {
+        "FP": 2,
+        "GBR": 10,
+        "HI": 18
+      }
+    },
+    "HI20_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 66,
+        "minimum_hall_slack": -24,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 0,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 0,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "quota_per_genus_by_region": {
+        "GBR": 10,
+        "HI": 20
+      }
+    },
+    "HI8_ID10_FP2_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 85,
+        "minimum_hall_slack": -5,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 3,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 3,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "quota_per_genus_by_region": {
+        "FP": 2,
+        "GBR": 10,
+        "HI": 8,
+        "ID": 10
+      }
+    },
+    "ID20_GBR10": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 55,
+        "minimum_hall_slack": -35,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 66,
+        "minimum_hall_slack": -24,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "quota_per_genus_by_region": {
+        "GBR": 10,
+        "ID": 20
+      }
+    },
+    "ID20_GBR8_FP2": {
+      "after_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 61,
+        "minimum_hall_slack": -29,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "before_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 68,
+        "minimum_hall_slack": -22,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "quota_per_genus_by_region": {
+        "FP": 2,
+        "GBR": 8,
+        "ID": 20
+      }
+    }
+  },
+  "image_pixels_fetched": false,
+  "independence_certified": false,
+  "metadata_only": true,
+  "prior_acquired_metadata_records": 53,
+  "prior_exposure_exclusions_complete": false,
+  "prior_observer_metadata_mismatches": 0,
+  "prior_observer_proxies": 53,
+  "prior_resolved_observations": 53,
+  "schema": "finder-rank-known-exposure-preflight-v1",
+  "split_created": false
+}
