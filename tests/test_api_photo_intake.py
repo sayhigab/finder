@@ -142,6 +142,25 @@ class ApiPhotoIntake(unittest.TestCase):
             p = plan(); p["prior"][k] = [val]
             self.assertFalse(a.build(p, [g], [i])[0])
 
+    def test_any_previously_seen_photo_excludes_entire_observation(self):
+        g, i = pair(101, 201, 301)
+        g2, i2 = pair(101, 202, 301)
+        g["media"].extend(g2["media"]); i["photos"].extend(i2["photos"])
+        p = plan(); p["prior"]["photo_ids"] = [201]
+        for only_inat in (False, True):
+            with self.subTest(only_inat=only_inat):
+                if only_inat:
+                    g["media"] = g2["media"]
+                    # Even an otherwise ineligible photo must preserve exposure.
+                    i["photos"][0]["license_code"] = "cc-by-nc"
+                rows, report = a.build(p, [g], [i])
+                self.assertEqual(rows, [])
+                self.assertEqual(report["reasons"]["prior_photo_in_observation"], 1)
+        # Provenance may be present only on the other mirror.
+        g, i = pair(101, 201, 301)
+        g["media"].extend(g2["media"]); i["photos"] = i2["photos"]
+        self.assertEqual(a.build(p, [g], [i])[0], [])
+
     def test_diversity_deterministic_no_forced_distribution(self):
         pairs = [pair(101, 201, 301), pair(102, 202, 301), pair(103, 203, 302),
                  pair(104, 204, 303)]

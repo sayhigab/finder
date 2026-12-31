@@ -177,6 +177,13 @@ def build(p, gbif, inat):
         if oid in seen_obs:
             reason["prior_observation"] += 1
             continue
+        # A different photograph of a previously exposed observation is not
+        # novel. Even a disputed/otherwise ineligible link is provenance
+        # evidence that must not disappear via the per-photo eligibility gate.
+        if any(pid in seen_photo for row, source in ((g, "gbif"), (i, "inat"))
+               for pid in photo_identifiers(row, source)):
+            reason["prior_photo_in_observation"] += 1
+            continue
         if not positive(g.get("key")) or any(observation_id(g[k]) != oid
                     for k in ("references",) if g.get(k) is not None):
             reason["conflicting_observation_link"] += 1
