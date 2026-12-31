@@ -53,3 +53,7 @@ Reprodução: `PYTHONPATH=src:. python -m experiments.coastal_species_pair_prefl
 Os 125 processos holocanthus têm BIN nominal ACK7928; 42 de 45 hystrix têm AAB0446, três sem BIN. Ausência de BIN compartilhado entre estas duas consultas não verifica a espécie do peixe nem exclui conflito com outros congêneres. Não inferir que os sete pares com créditos são todos laterais; rótulo lateral não confirma conteúdo da fotografia. Ambas consultas especificamente brasileiras retornaram zero processos e zero registros GBIF desse dataset, não zero espécimes no Brasil. O conjunto de referência potencial suporta inspeção posterior de mídias de ambas as espécies, separada de campo; não é benchmark nem prova de independência dos projetos de origem. Nenhum pixel foi baixado.
 
 Reprodução: `PYTHONPATH=src:. python -m experiments.diodon_bold_pair_preflight`. [Resultado agregado BOLD](DIODON_BOLD_PAIR_PREFLIGHT_AGGREGATE.json).
+
+**Atualização:** o [contraste geográfico e exclusão de exposição](DIODON_ATLANTIC_EXPOSURE_20261231.pt-BR.md) preservaram 60/60 vagas globais, folga 77, mas apenas 15/60 nos lugares atlânticos selecionados. Nenhum teste ou partição liberado.
+
+A [checagem ampliada de congêneres](DIODON_ATLANTIC_EXPOSURE_20261231.pt-BR.md#conflitos-de-bin-nos-candidatos-de-referência-bold) constatou ACK7928 também em liturosus e AAB0446 também em eydouxii: bloqueada promoção automática de rótulos pelo BIN.

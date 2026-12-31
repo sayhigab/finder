@@ -1,0 +1,61 @@
+{
+  "automatic_positive_labels_allowed": false,
+  "checked_utc": "2026-12-31T22:38:09.622810+00:00",
+  "measurement": "nominal specimen summary, not specimen identity confirmation",
+  "model_eligible": false,
+  "nominal_summary": {
+    "Atopomycterus bocagei": {
+      "bins": {},
+      "specimens": 0
+    },
+    "Diodon bocagei": {
+      "bins": {},
+      "specimens": 0
+    },
+    "Diodon eydouxii": {
+      "bins": {
+        "BOLD:AAB0446": 1
+      },
+      "specimens": 1
+    },
+    "Diodon holocanthus": {
+      "bins": {
+        "BOLD:ACK7928": 125
+      },
+      "specimens": 125
+    },
+    "Diodon hystrix": {
+      "bins": {
+        "BOLD:AAB0446": 42
+      },
+      "specimens": 45
+    },
+    "Diodon liturosus": {
+      "bins": {
+        "BOLD:AAD9999": 15,
+        "BOLD:ACK7928": 3
+      },
+      "specimens": 18
+    },
+    "Diodon nicthemerus": {
+      "bins": {
+        "BOLD:AAL1018": 5
+      },
+      "specimens": 6
+    }
+  },
+  "pixels_fetched": false,
+  "schema": "finder-diodon-congener-bin-preflight-v1",
+  "targets_overlap_with_other_names": {
+    "Diodon holocanthus": {
+      "Diodon liturosus": [
+        "BOLD:ACK7928"
+      ]
+    },
+    "Diodon hystrix": {
+      "Diodon eydouxii": [
+        "BOLD:AAB0446"
+      ]
+    }
+  }
+}

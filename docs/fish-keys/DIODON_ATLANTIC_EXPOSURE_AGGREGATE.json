@@ -1,0 +1,89 @@
+{
+  "capture_independence_certified": false,
+  "checked_utc": "2026-12-31T22:37:45.946963+00:00",
+  "geographic_transfer_test": false,
+  "global_after_known_exclusion": {
+    "arbitrary_observer_removals_guaranteed_by_bound": 77,
+    "maximum_matched": 60,
+    "minimum_hall_slack": 77,
+    "slots": 60,
+    "structurally_feasible": true
+  },
+  "global_before": {
+    "arbitrary_observer_removals_guaranteed_by_bound": 94,
+    "maximum_matched": 60,
+    "minimum_hall_slack": 94,
+    "slots": 60,
+    "structurally_feasible": true
+  },
+  "known_prior_global_pair_exclusion_complete": false,
+  "known_prior_observer_groups_excluded_from_global_pair": 42,
+  "metadata_only": true,
+  "observation_id_collisions": 0,
+  "observer_proxies_by_place": {
+    "Diodon holocanthus": {
+      "ABC": 4,
+      "BR": 0,
+      "Bahamas": 0,
+      "Bermuda": 0,
+      "FL": 5,
+      "PR": 1
+    },
+    "Diodon hystrix": {
+      "ABC": 7,
+      "BR": 0,
+      "Bahamas": 1,
+      "Bermuda": 0,
+      "FL": 1,
+      "PR": 1
+    }
+  },
+  "photo_id_collisions": 0,
+  "pixels_fetched": false,
+  "schema": "finder-diodon-atlantic-exposure-preflight-v1",
+  "scientific_validation": false,
+  "selected_atlantic_north_south_mixed_each_role_after_exclusion": {
+    "arbitrary_observer_removals_guaranteed_by_bound": null,
+    "maximum_matched": 15,
+    "minimum_hall_slack": -45,
+    "slots": 60,
+    "structurally_feasible": false
+  },
+  "selected_atlantic_places_after_exclusion": {
+    "arbitrary_observer_removals_guaranteed_by_bound": null,
+    "maximum_matched": 15,
+    "minimum_hall_slack": -45,
+    "slots": 60,
+    "structurally_feasible": false
+  },
+  "selected_atlantic_places_without_BR_after_exclusion": {
+    "arbitrary_observer_removals_guaranteed_by_bound": null,
+    "maximum_matched": 15,
+    "minimum_hall_slack": -45,
+    "slots": 60,
+    "structurally_feasible": false
+  },
+  "split_created": false,
+  "verified_place_ids": {
+    "ABC": [
+      8359,
+      8360,
+      10408
+    ],
+    "BR": [
+      6878
+    ],
+    "Bahamas": [
+      7313
+    ],
+    "Bermuda": [
+      8638
+    ],
+    "FL": [
+      21
+    ],
+    "PR": [
+      6848
+    ]
+  }
+}
