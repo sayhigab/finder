@@ -44,3 +44,5 @@ Uma nova consulta [BOLD summary](https://portal.boldsystems.org/api/) para os ci
 Um BIN não é confirmação taxonômica de um indivíduo. Esses conflitos tornam automática a quarentena de qualquer inferência de identidade baseada apenas no BIN, inclusive os pares potenciais de mídia com licenças e créditos. Não atribuir os sete pares de direitos a positivos de desenvolvimento sem avaliação independente da identidade e conceito taxonômico. A foto documentária pode ainda ser útil para estudar ambiguidades se validada sua procedência, mas isso não valida a classe. Não foram obtidos pixels.
 
 Reprodução: `PYTHONPATH=src:. python -m experiments.diodon_congener_bin_preflight`. [Agregado](DIODON_CONGENER_BIN_PREFLIGHT_AGGREGATE.json).
+
+[Comparação de lugares globais e balanceamento exato](DIODON_COOCCURRENCE_PREFLIGHT_20261231.pt-BR.md): global continua com 60/60 vagas após nova retenção; localidades escolhidas e balanceamento não sustentam 60/60.

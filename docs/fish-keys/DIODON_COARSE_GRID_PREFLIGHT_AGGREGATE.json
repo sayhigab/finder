@@ -1,0 +1,98 @@
+{
+  "australia_groups_additionally_held": 5,
+  "checked_utc": "2026-12-31T22:49:17.471237+00:00",
+  "geographic_transfer_test": false,
+  "grid_designs": {
+    "30x15_degrees": {
+      "balanced_pooled": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 0,
+        "observer_proxy_population": 152,
+        "require_both_roles": false,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "balanced_three_cells_both_roles": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 3,
+        "observer_proxy_population": 152,
+        "require_both_roles": true,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "balanced_two_cells_both_roles": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 2,
+        "observer_proxy_population": 152,
+        "require_both_roles": true,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "observer_proxies_in_shared_cells_per_species": {
+        "Diodon holocanthus": 84,
+        "Diodon hystrix": 95
+      },
+      "occupied_cells_per_species": {
+        "Diodon holocanthus": 19,
+        "Diodon hystrix": 18
+      },
+      "shared_cell_count": 13
+    },
+    "60x30_degrees": {
+      "balanced_pooled": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 0,
+        "observer_proxy_population": 165,
+        "require_both_roles": false,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "balanced_three_cells_both_roles": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 3,
+        "observer_proxy_population": 165,
+        "require_both_roles": true,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "balanced_two_cells_both_roles": {
+        "equal_per_species_per_place_per_role": true,
+        "maximum_matched": 60,
+        "minimum_region_condition_infeasible": false,
+        "minimum_regions": 2,
+        "observer_proxy_population": 165,
+        "require_both_roles": true,
+        "slots": 60,
+        "structurally_feasible": true
+      },
+      "observer_proxies_in_shared_cells_per_species": {
+        "Diodon holocanthus": 96,
+        "Diodon hystrix": 97
+      },
+      "occupied_cells_per_species": {
+        "Diodon holocanthus": 12,
+        "Diodon hystrix": 11
+      },
+      "shared_cell_count": 9
+    }
+  },
+  "metadata_only": true,
+  "observation_collisions": 0,
+  "photo_collisions": 0,
+  "pixels_fetched": false,
+  "prior_exposure_complete": false,
+  "prior_groups_removed": 42,
+  "schema": "finder-diodon-coarse-grid-preflight-v1",
+  "scientific_validation": false,
+  "split_created": false
+}
