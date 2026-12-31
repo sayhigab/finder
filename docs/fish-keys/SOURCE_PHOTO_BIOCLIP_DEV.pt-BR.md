@@ -74,7 +74,9 @@ fixa, sem retune. Os vetores de imagem têm 512 dimensões.
 O CLI recompõe o audit do registro, exige originais com bytes/pins verificados,
 caixas de foco aprovadas e reusa o agregador de recuperação anterior. Compara
 whole e crop separadamente, usa o mesmo cosseno e desempate por SHA, exclui
-pares de SHA/evento/crédito iguais ou proveniência ausente. Uma consulta só
+pares de SHA/evento/crédito iguais ou proveniência ausente e toda componente
+transitiva declarada da consulta no registro completo, incluindo pontes
+fora da galeria (`leave_declared_provenance_component_out_v1`). Uma consulta só
 tem suporte nominal quando resta outro exemplo da classe e contraclasse.
 Controle `A. tractus` é distrator, não consulta-alvo. Não há teste independente,
 a população é de desenvolvimento. A saída contém contagens agregadas de

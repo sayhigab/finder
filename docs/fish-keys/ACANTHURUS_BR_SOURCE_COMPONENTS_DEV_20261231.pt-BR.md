@@ -79,3 +79,34 @@ do registro, suspensão e caixas previamente revisados, sem abrir
 originais. Ele não certifica novamente a integridade dos pixels
 nem muda partições. Reproduzir com o mesmo registro, caixas e hold
 pinados e `--usage development_only_not_independent`.
+
+
+### Fechamento da mesma lacuna nos ensaios retrospectivos
+
+A comparação retrospectiva de vizinhos ainda aplicava apenas a exclusão
+direta por SHA/evento/crédito, mesmo depois da correção das consultas.
+Agora recuperação DINOv2, BioCLIP, BioCAP (vizinho e centroide),
+comparação regional e paletas compartilham
+`leave_declared_provenance_component_out_v1`. A componente é calculada antes
+da seleção das caixas focais/regiões, no registro completo.
+Ponte fora do subconjunto e componente de consulta com origem incompleta
+não podem criar suporte nominal artificial. Os modelos, descritores e
+limiares não foram modificados.
+
+Restauramos os 85 originais com pins verificados e abrimos os recortes
+previstos. Comparamos os conjuntos ordenados de vizinhos permitidos pela
+regra anterior e pela nova:
+
+| Conjunto | Fotos | Consultas-alvo suportadas, antes/depois | Pares permitidos para consultas suportadas, antes/depois |
+|---|---:|---:|---:|
+| Focal | 14 | 12/12 | 156/156 |
+| Regiões visíveis | 6 | 3/3 | 15/15 |
+
+Os conjuntos e sua ordem são idênticos neste snapshot, não apenas as
+contagens. Releitura dos vetores float32 existentes, vinculados a originais
+e caixas pinadas (sem executar novamente os encoders), confirma a
+recuperação nominal focal: DINOv2 inteiro 10/12, recorte 9/12; BioCLIP
+inteiro 10/12, recorte 7/12. Isso é desenvolvimento previamente visto;
+não é acurácia independente nem razão para escolher um encoder. O novo
+teste de regressão sintético demonstra a mudança concreta quando um
+registro fora das caixas/regiões une duas referências antes admitidas.

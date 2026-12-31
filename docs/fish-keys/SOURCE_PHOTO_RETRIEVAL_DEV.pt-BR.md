@@ -83,7 +83,13 @@ independentes. O controle é apenas distrator.
 
 Para cada consulta-alvo com caixas aprovadas, excluem-se da galeria o mesmo SHA,
 um evento-fonte não nulo literalmente igual e crédito fotográfico igual após
-casefold e colapso de espaços. Pares com evento ou crédito ausentes em qualquer lado também são excluídos.
+casefold e colapso de espaços. Desde 31/12 UTC, a regra
+`leave_declared_provenance_component_out_v1` exclui toda a componente
+transitiva de proveniência (incluindo voucher, captura e documento) calculada
+no registro completo, mesmo por pontes fora da galeria. Pares com evento
+ou crédito ausentes em qualquer lado também são excluídos, e uma consulta
+com evento/crédito ausente em qualquer registro da sua componente não tem
+suporte.
 Empates usam SHA lexicográfico. Uma consulta precisa de pelo menos um vizinho
 nominal da mesma espécie e um de outra classe; sem ambos é contabilizada como
 sem suporte, não pontuada ou imputada. Contagens das duas causas podem se

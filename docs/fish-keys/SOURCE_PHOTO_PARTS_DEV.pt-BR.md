@@ -88,7 +88,10 @@ Cada combinação usa o MESMO vizinho candidato em todas as regiões, nunca
 combina melhores vizinhos de fotos diferentes. O desempate usa SHA lexical.
 Todas as alternativas usam exatamente os mesmos originais com regiões
 aprovadas e filtros de exclusão já fixados no ensaio focal: imagem SHA igual,
-evento-fonte igual, crédito normalizado igual, evento/crédito ausente.
+evento-fonte igual, crédito normalizado igual, evento/crédito ausente, e toda
+componente de proveniência transitiva da consulta no registro completo
+(`leave_declared_provenance_component_out_v1`). Uma ponte fora do subconjunto
+regional não é descartada do cálculo.
 Não pressupõe que essas declarações garantam independência.
 
 A consulta-alvo precisa de pelo menos um vizinho nominal da mesma espécie

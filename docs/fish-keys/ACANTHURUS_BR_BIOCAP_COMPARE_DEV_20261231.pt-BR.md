@@ -90,3 +90,12 @@ nem atingimento da meta de 80%. O
 denominadores, contagens e pins de desenvolvimento, sem fotos, embeddings,
 IDs de ativos ou observadores. Os modelos seguem sob suas respectivas
 licenças; nenhum peso foi publicado.
+
+
+**Revisão do filtro (31/12 UTC):** o vizinho e o centroide usam agora
+a mesma seleção de componentes de proveniência transitivas, inclusive
+registros fora da galeria, em vez de apenas crédito/evento direto.
+No snapshot original, os conjuntos ordenados de vizinhos permaneceram
+idênticos ([verificação](ACANTHURUS_BR_SOURCE_COMPONENTS_DEV_20261231.pt-BR.md)).
+Nenhum novo score BioCAP foi calculado; os números acima continuam sendo
+o ensaio previamente visto, não validação.

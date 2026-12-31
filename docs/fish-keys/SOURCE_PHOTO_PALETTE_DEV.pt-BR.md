@@ -64,7 +64,9 @@ basenames distintos e hashes independentes de todos os manifestos e originais.
 Mantém IoU, área e pisos de pixels (focal 160×90; cada região 50×30).
 Ausência, desacordo, marca e região abaixo de piso excluem a foto de **todas**
 as alternativas, sem imputação. Reusa a seleção/crop e o filtro de
-SHA/evento/crédito do comparador anatômico (incluindo ausência de proveniência).
+SHA/evento/crédito do comparador anatômico (incluindo ausência de proveniência
+e componentes transitivas no registro completo, mesmo fora do subconjunto
+com regiões, `leave_declared_provenance_component_out_v1`).
 
 Exemplo (variáveis com pins dos seus manifestos, nenhum peso necessário):
 
