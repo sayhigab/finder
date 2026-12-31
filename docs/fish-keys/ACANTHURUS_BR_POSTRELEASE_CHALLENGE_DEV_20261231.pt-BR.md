@@ -98,3 +98,30 @@ elegíveis. A galeria continua de 14, sem novas classes e sem
 treinamento. A [saída agregada](ACANTHURUS_BR_POSTRELEASE_CHALLENGE_DEV_AGGREGATE.json)
 preserva a descrição, critérios, contagens e limitações sem imagens ou
 identificadores de pessoas.
+
+## Ablação de vista focal, desenvolvimento retrospectivo
+
+As duas consultas aceitas acima já tinham duas caixas focais declaradas por
+leitores cegos antes das primeiras pontuações. Depois da consulta whole-only,
+congelou-se uma comparação adicional sem escolher nova foto ou ajustar recorte:
+exata união das duas caixas pela regra existente (IoU ≥ 0,70, área ≥ 5%, piso
+160×90 pixels), média igual de vista inteira e recorte do mesmo vizinho.
+O registro, as 14 referências, todos os pins e pesos permaneceram inalterados.
+O novo plano foi fixado antes da segunda execução; não se trata de teste novo
+ou independente, pois a primeira execução e os rótulos já eram conhecidos.
+
+| Encoder | Whole-only | Whole + recorte | Alterações do primeiro rótulo nominal |
+|---|---:|---:|---:|
+| DINOv2 | 1/2 | 0/2 | 2/2 |
+| BioCLIP | 1/2 | 2/2 | 1/2 |
+
+Ambos discordam nas duas consultas em ambas as configurações; todas as saídas
+permanecem `abstain`, sem confiança. No primeiro caso, a sugestão correta pelo
+rótulo nominal trocou de encoder; no segundo, BioCLIP conservou o rótulo e
+DINOv2 mudou para o controle. Recorte pode ajudar um encoder e prejudicar outro;
+não escolher por imagem a configuração que coincide com o rótulo já conhecido.
+O resultado não justifica promoção de uma configuração nem limiar de certeza.
+Usar estudo prospectivo maior, com qualidade e vistas pré-declaradas, para
+medir estabilidade; não incorporar consultas à galeria.
+
+[Agregado da ablação](ACANTHURUS_BR_CHALLENGE_CROP_ABLATION_DEV_AGGREGATE.json).
