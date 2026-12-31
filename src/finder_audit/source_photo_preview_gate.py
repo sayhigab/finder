@@ -11,16 +11,21 @@ from . import source_photo_registry as r
 from . import source_photo_retrieval as s
 
 SCHEMA = "finder-source-photo-preview-gate-v1"
+SCHEMA_V2 = "finder-source-photo-preview-gate-v2"
 SELECTION = "finder-source-photo-preview-selection-v1"
+SELECTION_V2 = "finder-source-photo-preview-selection-v2"
 MAX_ROWS = 512
 MAX_JSON = 2 * 1024 * 1024
 RULE = s.RULE
+ENVIRONMENT = ("natural_underwater", "controlled", "emersed_uncontrolled", "unknown")
+CONDITION = ("apparently_intact", "deteriorated_or_remains", "unknown")
+HANDLING = ("none_observed", "held_or_handled", "unknown")
 
 
 def manifest(raw):
     obj = h._json(raw, "preview gate manifest")
     r.keys(obj, ("schema", "usage", "rows"))
-    if (obj["schema"] != SCHEMA or obj["usage"] != r.USAGE
+    if (obj["schema"] not in (SCHEMA, SCHEMA_V2) or obj["usage"] != r.USAGE
             or not isinstance(obj["rows"], list) or not 1 <= len(obj["rows"]) <= MAX_ROWS):
         r.fail("Invalid bounded development preview manifest")
     seen = [set(), set(), set()]
@@ -37,11 +42,15 @@ def manifest(raw):
         if not isinstance(row["reviews"], list) or len(row["reviews"]) != 2:
             r.fail("Exactly two preview reviews required")
         for review in row["reviews"]:
-            r.keys(review, ("reviewer", "focal", "pose", "box", "visible_label_or_marker"))
+            base = ("reviewer", "focal", "pose", "box", "visible_label_or_marker")
+            r.keys(review, base if obj["schema"] == SCHEMA else base + ("environment", "condition", "handling"))
             if (not r.text(review["reviewer"], 120) or review["focal"] not in ("unambiguous", "context_only")
                     or review["pose"] not in ("lateral", "oblique", "other", "unknown")
                     or type(review["visible_label_or_marker"]) is not bool):
                 r.fail("Invalid preview review declaration")
+            if obj["schema"] == SCHEMA_V2 and (review["environment"] not in ENVIRONMENT
+                    or review["condition"] not in CONDITION or review["handling"] not in HANDLING):
+                r.fail("Invalid natural-underwater modality declaration")
             box = review["box"]
             if box is not None and (not isinstance(box, list) or len(box) != 4
                     or any(type(x) is not int for x in box)
@@ -54,6 +63,18 @@ def assess(im, reviews):
     # A fixed primary reason, not multiple-counted or a biological verdict.
     if s.norm(reviews[0]["reviewer"]) == s.norm(reviews[1]["reviewer"]):
         return "quarantine_same_reviewer", None
+    # V2 explicitly separates environmental modality/condition from pose
+    # and focus. Intact-looking does not establish that an animal was alive.
+    # Ambiguous or incomplete visual information fails closed.
+    if any("environment" in x for x in reviews):
+        if not all(set(("environment", "condition", "handling")) <= set(x) for x in reviews):
+            r.fail("Inconsistent natural-underwater modality declarations")
+        if any(x["environment"] != "natural_underwater" for x in reviews):
+            return "context_environment", None
+        if any(x["condition"] != "apparently_intact" for x in reviews):
+            return "context_condition", None
+        if any(x["handling"] != "none_observed" for x in reviews):
+            return "context_handling", None
     if any(x["visible_label_or_marker"] for x in reviews):
         return "quarantine_marker", None
     if any(x["focal"] != "unambiguous" for x in reviews):
@@ -63,7 +84,10 @@ def assess(im, reviews):
     if any(x["box"] is None for x in reviews):
         return "context_missing_box", None
     try:
-        box = s.union_boxes(reviews)
+        # The geometry validator retains its exact legacy schema. Forward
+        # only geometry declarations after the V2 modality gate has passed.
+        geometry_fields=("reviewer","focal","pose","box","visible_label_or_marker")
+        box = s.union_boxes([{k:x[k] for k in geometry_fields} for x in reviews])
     except h.NasoFieldError as exc:
         if str(exc) == "Box agreement below fixed floor":
             return "context_iou", None
@@ -106,8 +130,13 @@ def evaluate(fd, rows):
     return counts, selected
 
 
-def selection_manifest(pin, selected):
-    return {"schema": SELECTION, "manifest_sha256": pin, "rule": RULE, **flags(), "rows": selected}
+def selection_manifest(pin, selected, schema=SCHEMA):
+    if schema not in (SCHEMA,SCHEMA_V2):r.fail("Unknown preview gate selection schema")
+    result={"schema": SELECTION if schema==SCHEMA else SELECTION_V2, "manifest_sha256": pin, "rule": RULE, **flags(), "rows": selected}
+    if schema==SCHEMA_V2:
+        result.update(target_modality="natural_underwater",modality_verified=False,
+                      apparent_modality_gate="two_declarations_intact_no_handling_observed")
+    return result
 
 
 def run(root, file, pin, usage, output=None):
@@ -117,19 +146,24 @@ def run(root, file, pin, usage, output=None):
         raw = v._private_read(fd, file, MAX_JSON, "preview manifest")
         v._pin(raw, pin, "preview manifest")
         rows = manifest(raw)
+        schema = h._json(raw, "preview gate manifest")["schema"]
         files = {row["preview_file"] for row in rows}
         if file in files or (output is not None and (v._name(output) in files or output == file
                                                     or v._exists_at(fd, output))):
             r.fail("Preview manifest/output must be distinct and output absent")
         counts, selected = evaluate(fd, rows)
         if output is not None:
-            selection = selection_manifest(pin, selected)
+            selection = selection_manifest(pin, selected,schema)
             r.output_file(fd, output, (h._canonical(selection)+"\n").encode("utf-8"))
-    return {"schema": SCHEMA, "manifest_sha256": pin, "rule": RULE, **flags(),
+    result = {"schema": schema, "manifest_sha256": pin, "rule": RULE, **flags(),
             "reviewed_previews": len(rows), "accepted_previews": len(selected),
             "context_previews": sum(n for reason,n in counts.items() if reason.startswith("context_")),
             "quarantined_previews": sum(n for reason,n in counts.items() if reason.startswith("quarantine_")),
             "primary_reason_counts": dict(counts), "private_selection_written": output is not None}
+    if schema==SCHEMA_V2:
+        result.update(target_modality="natural_underwater",modality_verified=False,
+                      apparent_modality_gate="two_declarations_intact_no_handling_observed")
+    return result
 
 
 class Parser(argparse.ArgumentParser):

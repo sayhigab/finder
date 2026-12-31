@@ -69,6 +69,7 @@ def run(root, preview_file, preview_pin, selection_file, selection_pin, plan_fil
         raw = v._private_read(fd, preview_file, p.MAX_JSON, "preview gate manifest")
         v._pin(raw, preview_pin, "preview gate manifest")
         preview_rows = p.manifest(raw)
+        gate_schema = h._json(raw, "preview gate manifest")["schema"]
         if set(names) & {row["preview_file"] for row in preview_rows}:
             r.fail("Ancillary files must be distinct from preview assets")
         raw = v._private_read(fd, plan_file, p.MAX_JSON, "acquisition plan")
@@ -78,7 +79,7 @@ def run(root, preview_file, preview_pin, selection_file, selection_pin, plan_fil
         v._pin(raw, selection_pin, "preview selection")
         supplied = h._json(raw, "preview selection")
         _, accepted = p.evaluate(fd, preview_rows)
-        expected = p.selection_manifest(preview_pin, accepted)
+        expected = p.selection_manifest(preview_pin, accepted,gate_schema)
         # Canonical serialized equality rejects extra/missing fields, altered
         # rows, order, flags and bool/int aliases, not merely matching IDs.
         if h._canonical(supplied) != h._canonical(expected):
@@ -87,16 +88,21 @@ def run(root, preview_file, preview_pin, selection_file, selection_pin, plan_fil
         binds = {"preview_manifest_sha256": preview_pin, "preview_selection_sha256": selection_pin,
                  "plan_sha256": plan_pin}
         private = {"schema": OUTPUT_SCHEMA, "rule": RULE, **binds, **flags(), "rows": selected}
+        if gate_schema==p.SCHEMA_V2:
+            private.update(preview_gate_schema=gate_schema,target_modality="natural_underwater",modality_verified=False)
         data = (h._canonical(private)+"\n").encode("utf-8")
         if len(data) > p.MAX_JSON:
             r.fail("Acquisition priority output exceeds bound")
         r.output_file(fd, output, data)
     selected_roles = Counter(row["role"] for row in selected)
-    return {"schema": RESULT_SCHEMA, "rule": RULE, **binds, **flags(), "output_sha256": h._digest(data),
+    result = {"schema": RESULT_SCHEMA, "rule": RULE, **binds, **flags(), "output_sha256": h._digest(data),
             "reviewed_previews": len(preview_rows), "accepted_previews": len(accepted), "declared_groups": len(groups),
             "selected_original_candidates": len(selected), "same_group_candidates_not_selected": len(accepted)-len(selected),
             "groups_without_accepted_preview": len(groups)-len(selected),
             "selected_role_counts": {role: selected_roles[role] for role in ROLES}}
+    if gate_schema==p.SCHEMA_V2:
+        result.update(preview_gate_schema=gate_schema,target_modality="natural_underwater",modality_verified=False)
+    return result
 
 
 class Parser(argparse.ArgumentParser):
