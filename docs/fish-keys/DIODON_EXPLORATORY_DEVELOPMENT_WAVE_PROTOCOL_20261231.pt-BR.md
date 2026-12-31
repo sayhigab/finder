@@ -28,3 +28,5 @@ Nenhum score será calculado nesta etapa. A amostra permitirá verificar se há 
 Reprodução: `PYTHONPATH=src:. python -m experiments.diodon_development_intake_plan --archives <diretório-privado> --private-output <arquivo-privado>`, depois `PYTHONPATH=src:. python -m experiments.diodon_development_intake_acquire --plan <arquivo-privado> --sha256 <pin>`. O segundo comando não escolhe novos candidatos e só salva em pasta privada. SciPy MILP opcional à experiência de capacidade, não dependência do motor.
 
 **Congelamento anterior à aquisição:** 8/8 candidatos, 8 observadores distintos, duas células compartilhadas; capacidade futura 60/60 tanto antes (152 proxies) quanto após excluir a onda (144). SHA-256 do manifesto privado `467acfe5d761479e9320f70f9a6360962db377f4b0516e23c2f3c700e7072b1a`. [Agregado](DIODON_EXPLORATORY_DEVELOPMENT_PLAN_AGGREGATE.json). Nenhum pixel aberto.
+
+**Resultado da onda:** [oito originais adquiridos e revisados](DIODON_EXPLORATORY_DEVELOPMENT_WAVE1_20261231.pt-BR.md), zero fotos subaquáticas ordinárias verificáveis. A prioridade por dimensão não resolve modalidade.
