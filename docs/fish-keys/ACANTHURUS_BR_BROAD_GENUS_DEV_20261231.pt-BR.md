@@ -113,3 +113,17 @@ identificação final: amostras independentes, calibração de rejeição por ra
 cobertura de gêneros e espécies, controle de grupos e revisão biológica. Os
 resultados e nomes nominalmente coincidentes são diagnóstico da arquitetura,
 não a meta de 80% de acerto de espécie.
+
+### Verificação executável
+
+O [comando de catálogo pinado](SOURCE_PHOTO_CATALOG_GENUS_CONTRAST_DEV.pt-BR.md)
+aceita a entrada JSON factual acima, com SHA-256 independente, sem transformar
+as relações do catálogo em identificação. A entrada foi validada e instalada
+na raiz privada para duas consultas reais (focal NOAA externo e uma
+referência *Acanthurus* previamente vista; quadro inteiro e recorte).
+Os dois formatos de texto reproduziram as oito listas completas de 127
+posições do ensaio congelado (1.016 posições), com as famílias documentais
+correspondentes ao catálogo. Todas as saídas mantiveram abstenção e rank
+sustentado, identificação e confiança nulos. Um teste adicional vincula a
+procedência publicada ao SHA do catálogo e verifica IDs, fontes e linhagem
+consistentes. A reprodução comprova execução, não desempenho científico.
