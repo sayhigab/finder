@@ -136,7 +136,7 @@ def _coverage(cv2, points, size):
     return float(cv2.contourArea(cv2.convexHull(points)))/(size[0]*size[1])
 
 
-def match_features(a,b,cv2,matcher):
+def _match_features_support(a,b,cv2,matcher):
     if a.descriptors is None or b.descriptors is None:
         return None
     forward=_ratio_matches(matcher,a.descriptors,b.descriptors)
@@ -170,8 +170,47 @@ def match_features(a,b,cv2,matcher):
     cov_a,cov_b=_coverage(cv2,left[selected],a.size),_coverage(cv2,right[selected],b.size)
     if min(cov_a,cov_b)<MIN_COVERAGE:
         return None
-    return {"mutual_matches":len(pairs),"inliers":count,"inlier_fraction":fraction,
-            "first_coverage":cov_a,"second_coverage":cov_b}
+    stats={"mutual_matches":len(pairs),"inliers":count,"inlier_fraction":fraction,
+           "first_coverage":cov_a,"second_coverage":cov_b}
+    return stats,left[selected],right[selected]
+
+
+def match_features(a,b,cv2,matcher):
+    result=_match_features_support(a,b,cv2,matcher)
+    return None if result is None else result[0]
+
+
+def match_support_regions(a,b,cv2,matcher,*,first_regions=(),second_regions=()):
+    """Count candidate inlier centers in declared regions; no coordinates exported.
+
+    This is a separate diagnostic of an unmasked (or explicitly prepared)
+    feature pair, not a change to candidate criteria or automatic rejection.
+    A shared caption can explain a geometric candidate without proving that
+    the depicted subjects match. Empty regions count zero; overlapping
+    rectangles never count a point twice.
+    """
+    first=normalize_regions(first_regions)
+    second=normalize_regions(second_regions)
+    result=_match_features_support(a,b,cv2,matcher)
+    if result is None:
+        return None
+    stats,left,right=result
+
+    def membership(points,size,regions):
+        normalized=points/np.asarray(size,dtype=np.float64)
+        inside=np.zeros(len(points),dtype=bool)
+        for x0,y0,x1,y1 in regions:
+            inside|=((normalized[:,0]>=x0)&(normalized[:,0]<x1)&
+                      (normalized[:,1]>=y0)&(normalized[:,1]<y1))
+        return inside
+
+    left_inside=membership(left,a.size,first)
+    right_inside=membership(right,b.size,second)
+    return {"statistics":stats,
+            "first_region_inliers":int(left_inside.sum()),
+            "second_region_inliers":int(right_inside.sum()),
+            "both_region_inliers":int((left_inside&right_inside).sum()),
+            "either_region_inliers":int((left_inside|right_inside).sum())}
 
 
 def geometric_candidates(samples, *, max_pairs=10_000, max_matches=1000, exclude_regions=()):

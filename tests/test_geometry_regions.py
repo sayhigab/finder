@@ -12,7 +12,8 @@ from types import SimpleNamespace
 from PIL import Image, ImageDraw
 import numpy as np
 from finder_audit.core import Sample
-from finder_audit.geometric_duplicates import geometric_candidates, normalize_regions, features, _safe_keypoint
+from finder_audit.geometric_duplicates import (geometric_candidates, normalize_regions,
+    features, _safe_keypoint, match_features, match_support_regions)
 from finder_audit.dataset_scan import scan_geometry
 from finder_audit.review import summarize_review
 
@@ -104,6 +105,32 @@ class RegionTests(unittest.TestCase):
         self.assertIsNotNone(a.descriptors)
         self.assertTrue(np.array_equal(a.descriptors,b.descriptors))
         self.assertTrue(np.array_equal(a.points,b.points))
+
+    def test_candidate_region_support_is_diagnostic_only(self):
+        detector=cv2.SIFT_create(nfeatures=256)
+        matcher=cv2.BFMatcher(cv2.NORM_L2)
+        a,b=[features(s.path,cv2,detector) for s in self.rows[:2]]
+        raw=match_features(a,b,cv2,matcher)
+        self.assertIsNotNone(raw)
+        diag=match_support_regions(a,b,cv2,matcher,
+            first_regions=[REGION],second_regions=[REGION])
+        self.assertEqual(diag["statistics"],raw)
+        self.assertGreater(diag["both_region_inliers"],0)
+        self.assertEqual(diag["both_region_inliers"],raw["inliers"])
+        self.assertEqual(diag["either_region_inliers"],raw["inliers"])
+        no_region=match_support_regions(a,b,cv2,matcher)
+        self.assertEqual(no_region["both_region_inliers"],0)
+        self.assertEqual(no_region["statistics"],raw)
+        ma=features(self.rows[0].path,cv2,detector,[REGION])
+        mc=features(self.rows[2].path,cv2,detector,[REGION])
+        real=match_support_regions(ma,mc,cv2,matcher,
+            first_regions=[REGION],second_regions=[REGION])
+        self.assertIsNotNone(real)
+        self.assertEqual(real["either_region_inliers"],0)
+        self.assertEqual(set(diag),{"statistics","first_region_inliers",
+            "second_region_inliers","both_region_inliers","either_region_inliers"})
+        with self.assertRaises(ValueError):
+            match_support_regions(a,b,cv2,matcher,first_regions=[(0,0,1,1)])
 
     def test_cli_provenance_and_review(self):
         manifest=self.root/"manifest.csv"
