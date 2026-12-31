@@ -100,3 +100,26 @@ interface seja uma autorização. A dúvida permanece aberta sem contato externo
 - Usar somente a versão filtrada nas próximas experiências. Os resultados
   históricos com 15 referências continuam identificados como históricos.
   Nenhum treino, benchmark científico ou alegação de acurácia foi produzido.
+
+## Verificação na operação atual (31/12/2026)
+
+O filtro anteriormente produzia caixas sem ativos em hold, porém o
+leitor da galeria não exigia o manifesto atual e podia reabrir o arquivo
+para verificar o formato histórico. O novo fluxo integrado requer os
+pares `--holds` e `--holds-sha256`. O SHA dos bytes em custódia continua
+verificado; para holds e aliases vinculados, a auditoria usa exclusivamente
+a inspeção de formato registrada no snapshot pinado, sem abrir os bytes
+como imagem. Demais ativos são verificados novamente. Atribuições,
+registro e metadados históricos não são apagados. A relação digital
+conservadora inclui SHA, localizador exato, HMAC declarado e o mesmo ID
+explícito de foto iNaturalist em URLs reconhecidas (inclusive tamanhos
+CDN); não se estende ao mesmo observador, evento, voucher ou observação
+com fotos distintas. O filtro offline pode ler a declaração de caixa
+antiga para removê-la; qualquer consulta operacional bloqueia se ainda
+houver um ativo em hold ou alias escolhido. Esse bloqueio não confirma
+violação de direitos ou duplicação digital. A restauração de arquivos
+privados também evita a nova inspeção visual da mídia em hold.
+
+O hold continua sendo uma declaração conservadora do curador, não
+verificação jurídica independente. Não distribuir pixels, não promover
+ativos nem interpretar ausência de hold como prova de direitos.

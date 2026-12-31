@@ -13,7 +13,7 @@ Três alternativas: (1) manter duas chamadas e avisar apenas na documentação;
 para presença/aprovação; (3) integrar revisão declarada, consulta e contexto
 em uma chamada de desenvolvimento, recusando pistas sem evidência focal.
 Escolhemos a terceira. Sem nova dependência obrigatória, limiar aprendido
-ou alteração dos dois comandos históricos.
+ou alteração do comportamento histórico dos dois comandos anteriores.
 
 ## Como usar
 
@@ -26,6 +26,7 @@ PYTHONPATH=src python -m finder_audit.source_photo_upload \
   --private-root /caminho/privado \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds holds.json --holds-sha256 "$HOLDS_SHA256" \
   --dino-weights dino.safetensors --dino-config dino-config.json \
   --bioclip-weights bioclip.bin --bioclip-config bioclip-config.json \
   --knowledge docs/fish-keys/knowledge \
@@ -57,7 +58,16 @@ ou espécie. Não invente declarações para liberar a consulta.
 
 Quando a geometria declarada passa, a consulta dual é executada com uma
 caixa manual, a guarda obrigatória `hash_geometry` (extra `geometry`,
-sem fallback) e os mesmos filtros de direitos/procedência da galeria.
+sem fallback) e os mesmos filtros de procedência da galeria. O manifesto
+atual declarado de holds e seu pin são obrigatórios, mesmo se a lista
+for vazia após revisão. O comando verifica o manifesto antes de inspecionar
+imagens da fonte. Caixas obsoletas que incluam um ativo em hold ou alias
+digital da mesma foto bloqueiam toda a consulta. O registro histórico
+preserva esses vínculos e seus metadados de inspeção congelados; bytes
+são verificados, mas não se abre o ativo em hold como imagem para
+reanalisar formato, geometria ou vetores. A consulta por SHA conhecido em
+hold também é recusada pelo motor antes da inferência; a declaração de
+direitos não é uma certificação jurídica.
 Os dois modelos são os oficiais congelados, não um classificador
 treinado pelo Finder. O recibo dual exato é transmitido em memória ao
 leitor documental, com verificação de tamanho, SHA e estrutura; não se
@@ -71,9 +81,12 @@ e `documentary_context` separados. Todo resultado permanece `abstain`,
 sem táxon identificado, sem rank suportado e sem probabilidade. A
 documentação da espécie não afirma que o Finder observou seus caracteres
 na foto. Esta não é uma interface de classificação validada nem uma
-aprovação de imagens de treino/teste. Os comandos antigos permanecem
-disponíveis para reproduções históricas sem esse novo gate; não os
-confundir com o fluxo de entrada recomendado.
+aprovação de imagens de treino/teste. O intake informa
+`declared_rights_hold_checked` e o pin somente quando o motor efetivamente
+verifica o hold; uma decisão focal anterior mantém o campo false e pin
+null. Os comandos antigos permanecem disponíveis para reproduções
+históricas sem esse novo gate; não os confundir com o fluxo de entrada
+recomendado.
 
 ## Testes e replay do intake (31/12/2026 UTC)
 
@@ -100,8 +113,9 @@ PYTHONPATH=src:. python -m experiments.source_photo_upload_intake_smoke \
 ```
 
 [Agregado de replay](ACANTHURUS_UPLOAD_INTAKE_DEV_AGGREGATE.json).
-A cadeia dual/documental subjacente já foi
-[executada com modelos reais](ACANTHURUS_BR_STDIN_CONTEXT_DEV_20261231.pt-BR.md);
-neste novo comando a fase aceita ainda precisa de repetição integral
-com os pesos locais restaurados. Nenhuma nova foto, modelo treinado,
-teste independente ou medida de 80% foi produzida.
+A cadeia anterior foi [executada com modelos reais](ACANTHURUS_BR_STDIN_CONTEXT_DEV_20261231.pt-BR.md).
+O novo comando integrado também foi executado integralmente com os pesos
+pinados, incluindo o controle de cópia e a verificação de não inspeção do
+ativo em hold: [replay real da entrada](ACANTHURUS_UPLOAD_REAL_DEV_20261231.pt-BR.md).
+Nenhuma nova foto, modelo treinado, teste independente ou medida de 80%
+foi produzida.

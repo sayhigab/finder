@@ -87,3 +87,9 @@ bloqueios antes de usar a galeria em qualquer comando futuro.
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_archive_restore.py -v
 ```
+
+A auditoria atual valida o manifesto pinado de hold antes de inspecionar
+imagens da fonte. Os bytes de ativos em hold e aliases continuam
+verificados por tamanho e SHA; para eles, a inspeção de formato do
+registro histórico pinado é preservada sem abrir o arquivo como imagem.
+As caixas restauradas não podem incluir nenhuma identidade em hold.

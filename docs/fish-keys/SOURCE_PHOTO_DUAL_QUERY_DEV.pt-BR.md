@@ -80,6 +80,13 @@ O fluxo original por arquivo privado exige pin e mantém o padrão
 histórico `off`. Em ambos, o resultado continua uma abstenção com
 eventuais pistas nominais, nunca uma identificação validada.
 
+O fluxo integrado exige o manifesto atual de holds. Na consulta dual
+histórica independente, `--holds holds.json --holds-sha256 "$HOLDS_SHA256"`
+ativa a mesma proteção: vínculo ao registro, exclusão de aliases digitais
+e recusa de caixas antigas com mídia em hold. Sem esse par, o comportamento
+anterior é preservado para reproduções históricas, não como verificação
+atual de direitos. A entrada integrada é a recomendada para novas consultas.
+
 ## Guarda opcional de cópias digitais
 
 Para uma nova consulta, acrescente `--copy-guard hash_geometry` (extra
