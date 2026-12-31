@@ -105,3 +105,34 @@ identificação, confiança, rejeição de desconhecidos ou validação científ
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_region_query.py -v
 ```
+
+## Alternativa explícita: região caudal isolada
+
+`--region-policy caudal_only` é **opt-in**, não fallback. A política padrão
+`both` é invariável (mesmo conjunto, validações, métodos e saída). Documentar
+e congelar a escolha de política, parâmetros, hashes, desafios e critérios
+antes de executar/inspecionar resultados da **nova alternativa**; a CLI não
+autentica a data de pré-registro. Esta alternativa pode ser formulada após
+revisão de visibilidade dorsal e não implica que resultados anteriores eram
+cegos. Não ativá-la automaticamente após conhecer scores. `--region-policy
+both` equivale à omissão do parâmetro.
+
+O modo `caudal_only` usa **exatamente** a mesma galeria conjunta (aprovada
+para caudal *e* dorsal), com os mesmos vínculos, exclusões e pisos de suporte.
+Não admite referências novas por aceitar somente a cauda. Na consulta, apenas
+a declaração caudal é usada; a dorsal pode estar ausente, nula ou inutilizável.
+Caudal ausente/inutilizável, focal inválida ou apoio de controle insuficiente
+continuam bloqueando pontuação. Focal e caudal seguem mesmas caixas e pisos.
+
+Três comparações fixas (não combinar vizinhos diferentes):
+
+- `dinov2_focal`: corpo focal;
+- `dinov2_caudal_only`: margem posterior caudal;
+- `dinov2_body_caudal_hybrid`: 50% focal + 50% caudal do mesmo vizinho.
+
+Apenas duas vistas são codificadas por foto neste modo; a dorsal não é usada
+na afinidade. Output inclui `region_policy: caudal_only` e regra
+`external_challenge_fixed_joint_gallery_focal_caudal_hybrid_v1`; mesmos
+campos de abstinência e nenhuma probabilidade, confiança ou confirmação de
+caráter biológico. É uma hipótese de representação visual, não uma regra
+universal de identificação taxonômica. Não alterar pesos/métodos após scores.
