@@ -1,0 +1,43 @@
+{
+  "schema": "finder-datacite-voucher-aggregate-v1",
+  "date_utc": "2026-12-31",
+  "query": {
+    "resource_types": ["Image", "Audiovisual"],
+    "doi_counts": {"bahianus": 24, "chirurgus": 12, "coeruleus": 14},
+    "distinct_doi_strings": 34,
+    "counts_are_assets": false
+  },
+  "source": {
+    "article_doi": "10.1590/1982-0224-20180038",
+    "figure_concept_doi": "10.5281/zenodo.3667999",
+    "figure_version_doi": "10.5281/zenodo.3668000",
+    "figure": "13D",
+    "species": "Acanthurus chirurgus",
+    "voucher": "MPEG 35178",
+    "total_length_mm": 85,
+    "rights": "CC-BY-4.0",
+    "brazilian_specimen": true,
+    "individual_event_confirmed": false,
+    "modality": "captured_specimen",
+    "raw_figure_sha256": "d5106733e87e05d51c9361f20bfc354e992191a43c47da1b8156f57ce19a90dd",
+    "dedup_only_crop_sha256": "b58b5d4e2bb803cd1c13700a61a81c294c4e8bc13eda5611cbd2d62ea72966a1",
+    "marker_in_crop": true,
+    "adjacent_specimen_in_crop": true,
+    "gallery_eligible": false,
+    "independent_test_eligible": false
+  },
+  "dedup": {
+    "original_bank_images_screened": 84,
+    "bank_pairs": 294,
+    "pmc_panel_pairs": 6,
+    "exact_sha_hits": 0,
+    "threshold_8_perceptual_hits": 0,
+    "negative_hash_screen_certifies_independence": false
+  },
+  "new_voucher_linked_candidates": 1,
+  "new_eligible_gallery_photos": 0,
+  "new_independent_samples": 0,
+  "operational_gallery_count": 14,
+  "training_performed": false,
+  "scientific_validation": false
+}
