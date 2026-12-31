@@ -47,3 +47,25 @@ pinados separadamente, e devem passar seus próprios gates. A recuperação
 não reativa imagens em hold, não altera pesos, não aumenta o número de
 referências, não adiciona suporte independente e não mede acurácia. O banco
 segue restrito a desenvolvimento.
+
+## Retomada do motor depois da recuperação
+
+No ambiente que reiniciou, as dependências opcionais e pesos também
+estavam ausentes. Restauramos os dois encoders dos **mesmos releases
+oficiais pinados** (DINOv2-small e BioCLIP, quatro SHA-256 conferidos), e
+recriamos um runtime CPU isolado. As oito versões verificadas pelo cache
+coincidiram com o snapshot anterior: Python, NumPy, Pillow, PyTorch,
+torchvision, OpenCLIP, Transformers e safetensors. O cache anterior foi
+copiado separadamente, pelo pin exato; o próprio CLI verificou a sua
+ligação com o registro, as caixas, descritores e runtime. Nenhum peso
+é distribuído pelo Finder.
+
+Uma consulta pré-exposta, idêntica à prova anterior, foi repetida
+em modo offline e com a galeria restaurada. O dicionário JSON da
+resposta foi **integralmente igual** à resposta arquivada anterior,
+sem campos divergentes: 13 referências candidatas (das 14), status
+de abstenção, sem confiança nem identificação confirmada. Isso comprova
+retomada operacional após a perda da área temporária, **não** uma nova
+amostra, validação ou melhora de acurácia. O próximo ensaio deve usar
+material novo, com qualidade e fonte verificadas, e não pontuar de novo
+essa mesma fotografia.
