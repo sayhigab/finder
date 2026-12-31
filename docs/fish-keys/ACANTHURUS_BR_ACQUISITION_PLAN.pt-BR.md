@@ -20,6 +20,20 @@ O corte de campo a partir de 2024 é cenário conservador prospectivo para reduz
 
 ## 2. Quais fontes priorizar
 
+**Atualização de execução (31/12/2026):** priorizar descoberta autônoma
+de imagens públicas em artigos, acervos e APIs, em vez de solicitar a
+cada curador/pesquisador. Os contatos abaixo são apenas rotas históricas
+de planejamento, não etapas obrigatórias nem instrução de envio. O
+[teste comparativo de estratégias](ACANTHURUS_BR_STRATEGY_DECISION_20261230.pt-BR.md)
+orienta a seleção pelo ganho real de amostras, procedência e custo.
+A [auditoria speciesLink/MCZ](ACANTHURUS_BR_SPECIESLINK_MEDIA_AUDIT_20261231.pt-BR.md)
+mostrou por que até índices científicos podem ligar fotos de um inseto
+a um peixe com o mesmo número: para museus, exigir o identificador
+completo (instituição + coleção + catálogo), vínculo individual da
+mídia no catálogo original e verificação de que a imagem é do peixe;
+não admitir pela correspondência numérica isolada nem pela licença.
+Livros, etiquetas e mídia incompatível não são fotos de indivíduos.
+
 - Controlada: autores da [morfometria de Abrolhos](reports/SUP-ACANTHURUS-YUKIMITSU2026-ABROLHOS.pt-BR.md) têm vínculo direto com os 46 exemplares; verificar se existem originais laterais por indivíduo, data, condição, referência de identificação, licenças de cada arquivo e possível colaboração em novos exemplares. Esse acervo sozinho não resolve 150 capturas, mesmo no cenário mais favorável.
 - Campo: [ReefRUV-UFSC](https://reefruv.ufsc.br/) oferece uma rota potencial para 2025/2026 (Noronha e ilhas SC); a [auditoria de campo](ACANTHURUS_BR_FIELD_SOURCE_AUDIT.pt-BR.md) confirma trabalhos prévios com vídeos de alvos no Brasil e limites da disponibilização. Solicitar somente números agregados e condições de acesso/uso primeiro, após autorização. Não assumir a existência de vídeos de cada alvo em SC ou a licença dos recentes.
 - Independência: [Projeto Conservação Recifal, Pereira et al.](https://doi.org/10.1590/1982-0224-2021-0071) e [Schmid et al.](https://doi.org/10.1590/1676-0611-BN-2020-1014) possuem exemplos de imagem dos alvos, mas identidade focal, vínculo com mídia original e direitos precisam ser confirmados; em Schmid há conflito de legenda/tabela para *bahianus/chirurgus*. Podem ser coortes distintas se a origem for documentada. Pedidos externos só após autorização, sem envio de arquivo privado.
