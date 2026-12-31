@@ -73,3 +73,33 @@ permanece padrão; não há fallback automático. Motivo biológico e operaciona
 caracteres caudais são relevantes para B/T e foram mais reprodutíveis
 nesta leitura; isso não confirma vantagem de identificação. A comparação
 é adicional e retrospectiva, não protocolo científico validado.
+
+Executamos a política `caudal_only` explicitamente em todas as cinco
+consultas (plano separado congelado antes do cálculo). Três consultas
+passaram o filtro caudal; duas não produziram ranking. O conjunto candidato
+nas três aproveitáveis é idêntico entre métodos (seis referências, sem
+vínculo de crédito declarado) e não mudou em relação à opção conjunta.
+
+| Consulta com caudal utilizável | Corpo focal | Caudal isolada | Corpo/caudal |
+|---|---|---|---|
+| Nova B 2 | *A. bahianus* | *A. coeruleus* | *A. bahianus* |
+| B anterior | *A. tractus* | *A. tractus* | *A. tractus* |
+| C anterior | *A. tractus* | *A. tractus* | *A. tractus* |
+
+Concordância nominal corpo 1/3, caudal 0/3, híbrido 1/3. A primeira foto já
+havia confundido os dois encoders em recuperação fechada da galeria maior;
+aqui a galeria é menor e diferente, portanto não atribuímos a mudança à
+cauda. Dentro do mesmo conjunto, caudal isolada piorou a pista nominal e
+não melhorou nenhum caso. Não promover nenhum desses métodos a predição
+final nem escolher peso, limiar ou caixas a partir desses três exemplos.
+As cinco respostas em ambas as políticas foram abstenção, identificação e
+confiança nulas. Comparação técnica em rótulos de fonte, não acurácia.
+
+**Decisão:** a informação anatômica é importante, porém utilizar a caixa de
+uma região como único descritor não resolveu a distinção B/T. Manter o
+modo regional como comparador de desenvolvimento e requerer evidência
+observável independente. O próximo avanço deve aumentar a consistência
+de uma definição anatômica de margem em imagens novas, e examinar a
+viabilidade de localizadores/contornos em vez de caixas vagas. Não reduzir
+a regra de IoU nem reinterpretar essas cinco fotos como validação. Nenhum
+novo treino, grupo independente ou alteração de galeria.

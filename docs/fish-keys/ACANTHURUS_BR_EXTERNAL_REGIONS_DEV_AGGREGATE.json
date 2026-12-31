@@ -1,0 +1,90 @@
+{
+  "both_region_queries_ranked": 0,
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "caudal_only_queries_ranked": 3,
+  "gallery_changed": false,
+  "independence_certified": false,
+  "joint_region_gallery_assets": 6,
+  "model_eligible": false,
+  "nominal_hits_on_three_ranked": {
+    "dinov2_body_caudal_hybrid": 1,
+    "dinov2_caudal_only": 0,
+    "dinov2_focal": 1
+  },
+  "operational_gallery_assets": 14,
+  "queries": [
+    {
+      "both_region_reason": "query_region_unusable",
+      "candidate_reference_assets": 5,
+      "caudal_nominal_top": {},
+      "caudal_reason": "query_region_unusable",
+      "confidence": null,
+      "query": 1,
+      "same_finite_gallery": true,
+      "source_nominal": "Acanthurus bahianus",
+      "status": "abstain"
+    },
+    {
+      "both_region_reason": "query_region_unusable",
+      "candidate_reference_assets": 6,
+      "caudal_nominal_top": {
+        "dinov2_body_caudal_hybrid": "Acanthurus bahianus",
+        "dinov2_caudal_only": "Acanthurus coeruleus",
+        "dinov2_focal": "Acanthurus bahianus"
+      },
+      "caudal_reason": "unvalidated_nominal_suggestions",
+      "confidence": null,
+      "query": 2,
+      "same_finite_gallery": true,
+      "source_nominal": "Acanthurus bahianus",
+      "status": "abstain"
+    },
+    {
+      "both_region_reason": "query_region_unusable",
+      "candidate_reference_assets": 6,
+      "caudal_nominal_top": {},
+      "caudal_reason": "query_region_unusable",
+      "confidence": null,
+      "query": 3,
+      "same_finite_gallery": true,
+      "source_nominal": "Acanthurus bahianus",
+      "status": "abstain"
+    },
+    {
+      "both_region_reason": "query_region_unusable",
+      "candidate_reference_assets": 6,
+      "caudal_nominal_top": {
+        "dinov2_body_caudal_hybrid": "Acanthurus tractus",
+        "dinov2_caudal_only": "Acanthurus tractus",
+        "dinov2_focal": "Acanthurus tractus"
+      },
+      "caudal_reason": "unvalidated_nominal_suggestions",
+      "confidence": null,
+      "query": 4,
+      "same_finite_gallery": true,
+      "source_nominal": "Acanthurus bahianus",
+      "status": "abstain"
+    },
+    {
+      "both_region_reason": "query_region_unusable",
+      "candidate_reference_assets": 6,
+      "caudal_nominal_top": {
+        "dinov2_body_caudal_hybrid": "Acanthurus tractus",
+        "dinov2_caudal_only": "Acanthurus tractus",
+        "dinov2_focal": "Acanthurus tractus"
+      },
+      "caudal_reason": "unvalidated_nominal_suggestions",
+      "confidence": null,
+      "query": 5,
+      "same_finite_gallery": true,
+      "source_nominal": "Acanthurus coeruleus",
+      "status": "abstain"
+    }
+  ],
+  "region_cmp_plan_sha256": "8ee5b8059e8a7f73d45644bb6941ac5269907951275b19f912d95c3f3812358b",
+  "regions_sha256": "8326bf2a5798ba53cb317a075e303603038c8d97df717649e9bcfcc42da41307",
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "schema": "finder-external-regional-development-v1",
+  "scientific_validation": false,
+  "training_performed": false
+}
