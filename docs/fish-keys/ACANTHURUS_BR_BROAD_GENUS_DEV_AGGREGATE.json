@@ -1,0 +1,142 @@
+{
+  "candidate_families": 69,
+  "candidate_genera": 127,
+  "catalog_sha256": "3150fc861b6517271e00a82a03daca067fa2e927594c72daaafa5432e642ed0a",
+  "confidence": null,
+  "contrast_only_genera": 3,
+  "identified_taxon": null,
+  "images": 20,
+  "independence_certified": false,
+  "no_rank_output": true,
+  "nominal": {
+    "context_outside_genus_whole": {
+      "n": 4,
+      "prompt_formats": {
+        "bare": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 2,
+          "genus_nominal_source_match": 2,
+          "old_ten_complete_nominal_order_match": 4
+        },
+        "photo": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 1,
+          "family_direct_mapped_agree": 1,
+          "family_direct_nominal_source_match": 1,
+          "family_mapped_from_genus_nominal_source_match": 3,
+          "genus_nominal_source_match": 3,
+          "old_ten_complete_nominal_order_match": 4
+        }
+      }
+    },
+    "focal_outside_genus_crop": {
+      "n": 1,
+      "prompt_formats": {
+        "bare": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 1,
+          "genus_nominal_source_match": 1,
+          "old_ten_complete_nominal_order_match": 1
+        },
+        "photo": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 1,
+          "genus_nominal_source_match": 1,
+          "old_ten_complete_nominal_order_match": 1
+        }
+      }
+    },
+    "focal_outside_genus_whole": {
+      "n": 1,
+      "prompt_formats": {
+        "bare": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 1,
+          "genus_nominal_source_match": 1,
+          "old_ten_complete_nominal_order_match": 1
+        },
+        "photo": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 1,
+          "genus_nominal_source_match": 1,
+          "old_ten_complete_nominal_order_match": 1
+        }
+      }
+    },
+    "gallery_reference_crop": {
+      "n": 15,
+      "prompt_formats": {
+        "bare": {
+          "acanthurus_top": 0,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 1,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 0,
+          "genus_nominal_source_match": 0,
+          "old_ten_complete_nominal_order_match": 15
+        },
+        "photo": {
+          "acanthurus_top": 6,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 0,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 7,
+          "genus_nominal_source_match": 6,
+          "old_ten_complete_nominal_order_match": 15
+        }
+      }
+    },
+    "gallery_reference_whole": {
+      "n": 15,
+      "prompt_formats": {
+        "bare": {
+          "acanthurus_top": 4,
+          "both_family_nominal_source_match": 0,
+          "family_direct_mapped_agree": 2,
+          "family_direct_nominal_source_match": 0,
+          "family_mapped_from_genus_nominal_source_match": 5,
+          "genus_nominal_source_match": 4,
+          "old_ten_complete_nominal_order_match": 15
+        },
+        "photo": {
+          "acanthurus_top": 14,
+          "both_family_nominal_source_match": 1,
+          "family_direct_mapped_agree": 1,
+          "family_direct_nominal_source_match": 1,
+          "family_mapped_from_genus_nominal_source_match": 15,
+          "genus_nominal_source_match": 14,
+          "old_ten_complete_nominal_order_match": 15
+        }
+      }
+    }
+  },
+  "note": "Finite nonindependent development contrasts only, not confidence, genus/family/species accuracy or unknown rejection. Nominal mapped family is contextual ancestor, not a classifier. All outputs abstain.",
+  "plan_sha256": "552a5fdf6b62e58518c18260fcb8d6bcac5778866a5805997802114a45cc76cd",
+  "private_result_sha256": "36fadb55ed0cb9a4dd5775de5285bd8dd8d4736d175401291483b8fbe15026bd",
+  "schema": "finder-finite-broad-genus-dev-aggregate-v1",
+  "scientific_validation": false,
+  "source_supported_genera_tokens_after_nomenclatural_mapping": 124,
+  "supported_taxonomic_rank": null,
+  "timing": {
+    "text_encoding_seconds": 29.476
+  },
+  "training_performed": false,
+  "unknown_rejection_validated": false,
+  "usage": "development_only_not_independent",
+  "views": 36
+}

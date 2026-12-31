@@ -61,3 +61,55 @@ e Froese & Pauly (eds.), FishBase conforme as citações retornadas pelo
 serviço. Consulta em 31/12/2026 UTC. As licenças das fontes continuam
 aplicáveis ao arquivo, não são transferidas para MIT. IDs e relações são
 contexto documental, nunca autorização para confirmação de espécie.
+
+## Comparação real antes de escolher componente
+
+Usamos exatamente as 20 fotos do desafio anterior: 15 referências de
+*Acanthurus* antes vistas, 4 contextos brasileiros fora do gênero e um
+focal institucional NOAA caribenho fora do gênero. Os rótulos são de fonte,
+não especialistas independentes; as quatro fotos contextuais não têm focal
+inequívoco. Mesmas vistas, mesmos vetores de referência verificados, mesmo
+BioCLIP original pinado, execução local CPU e tokenizer BPE 77. Nada de
+seleção por acerto: duas listas (127 gêneros e 69 famílias) fixas antes de
+pontuar. Dois formatos: `nome` e `a photo of {nome}`, texto em lotes fixos
+de 16, cosseno L2 normalizado, sem softmax ou limiar. Cada vista separada.
+Textos dos 392 prompts (2 × (127+69)) gerados em 29,476 s neste computador
+cloud; não é latência garantida no computador do usuário. Foram 36 vistas
+(15 inteiras + 15 recortes + 4 contextos + focal NOAA em duas vistas), com
+dois formatos: 72 listas restringidas aos dez candidatos antigos; todas
+reproduziram a ordem nominal anterior
+sem ajustar nada. A família por gênero é mapeamento documental de seu
+ancestral, distinto de contraste de texto direto no nível família.
+
+| Desenvolvimento, vista | N | Gênero nominal coincidente com fonte, bare / photo | Família direta, bare / photo | Família documental do gênero topo, bare / photo |
+|---|---:|---:|---:|---:|
+| Referências *Acanthurus*, inteira | 15 | 4 / 14 | 0 / 1 | 5 / 15 |
+| Referências *Acanthurus*, focal | 15 | 0 / 6 | 0 / 0 | 0 / 7 |
+| Contextos externos BR, inteira | 4 | 2 / 3 | 0 / 1 | 2 / 3 |
+| Focal NOAA externo, inteira | 1 | 1 / 1 | 0 / 0 | 1 / 1 |
+| Focal NOAA externo, recorte | 1 | 1 / 1 | 0 / 0 | 1 / 1 |
+
+Em todos os cinco quadros externos, nenhum dos formatos colocou *Acanthurus*
+no topo também na lista ampliada. Nas 15 referências, a primeira posição do
+formato `a photo of` permaneceu 14/15 ao ampliar de 10 para 127 gêneros,
+mas a vista focal caiu de 8 para 6. O gênero alternativo *Naso* tem família
+Acanthuridae na mesma autoridade: por isso o mapeamento nominal da família
+pode coincidir mesmo com erro nominal de gênero. O contraste direto da
+família falhou nas referências quase sempre: só 1/15 com a vista inteira e
+formato `a photo of`; a concordância direta/mapeada foi só 1/15 nesse caso.
+Não interpretar o 15/15 nominal mapeado como acurácia independente de
+família ou identificação correta: as referências são preexpostas, todos os
+rótulos pertencem ao mesmo gênero de referência e candidatos ausentes da
+lista podem alterar a saída.
+
+**Escolha de engenharia:** testar contraste ampliável por gênero e anexar
+família documental versionada a cada candidato, sem um classificador direto
+de famílias por nome (não mostrou vantagem). Não promover família ou gênero
+como `supported_rank`; uma lista finita sempre produz algum topo e a
+coincidência de família não é confirmação. Comparar em desenvolvimento mais
+adiante texto taxonômico de linhagem e protótipos de espécie agregados para
+avaliar o encadeamento, com plano antes de resultados. Para qualquer
+identificação final: amostras independentes, calibração de rejeição por rank,
+cobertura de gêneros e espécies, controle de grupos e revisão biológica. Os
+resultados e nomes nominalmente coincidentes são diagnóstico da arquitetura,
+não a meta de 80% de acerto de espécie.
