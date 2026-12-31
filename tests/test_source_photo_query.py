@@ -139,6 +139,36 @@ class QueryTest(unittest.TestCase):
         self.assertEqual(filtered,[])
         self.assertEqual(origin,"known_bytes_source_groups_excluded")
 
+    def test_transitive_credit_event_document_bridge_excludes_gallery(self):
+        a,b,c,d=self.base()
+        e=self.row(5,"tractus")
+        # Other rows may be contextual or rights-held; the graph must be
+        # built before selection, not just from the gallery.
+        b["photo_credit"]="  PRIVATE  CREDIT 1 "
+        c["source_event"]=b["source_event"]
+        for row,panel in ((c,"A"),(d,"B")):
+            row.update(asset_url=None,document_url="https://museum.invalid/figure.pdf",
+                       document_sha256="d"*64,document_page=1,panel=panel)
+        selected,origin=q.filter_gallery([a,b,c,d,e],[d,e],a["sha256"])
+        self.assertEqual(selected,[e])
+        self.assertEqual(origin,"known_bytes_source_groups_excluded")
+        # Missing identity on a bridge must not become a clean singleton.
+        b["source_event"]=None
+        selected,origin=q.filter_gallery([a,b,c,d,e],[d,e],a["sha256"])
+        self.assertEqual(selected,[])
+        self.assertEqual(origin,"known_bytes_provenance_missing")
+
+    def test_two_nominal_references_do_not_supply_support_via_hidden_bridge(self):
+        a,b,c,d=self.base()
+        bridge=self.row(8,"tractus")
+        bridge["photo_credit"]=a["photo_credit"]
+        bridge["source_event"]=b["source_event"]
+        selected,n_targets,_=q.supported_gallery([a,b,c,d],[a,b,c,d,bridge])
+        self.assertEqual(n_targets,1)
+        self.assertNotIn(a,selected)
+        self.assertNotIn(b,selected)
+        self.assertEqual(q.supported_gallery([a,b,c,d])[1],2)
+
     def test_rank_uses_best_same_reference_and_topk(self):
         rows=self.base()
         query={"whole":np.array([1.,0.]),"crop":np.array([1.,0.])}

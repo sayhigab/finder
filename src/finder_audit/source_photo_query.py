@@ -13,6 +13,7 @@ from . import naso_field_head as h
 from . import naso_field_views as v
 from . import source_photo_registry as r
 from . import source_photo_retrieval as s
+from . import source_photo_components as c
 
 CONFIG_SHA256 = "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d"
 MIN_TARGET_LABELS = 2
@@ -55,7 +56,10 @@ def known_related(rows, query_pin):
 
 
 def filter_gallery(all_rows, gallery, query_pin):
-    known = known_related(all_rows, query_pin)
+    # The old one-hop event/credit exclusion could miss a bridge through
+    # another registry row. Join the full declared provenance component,
+    # including a common document and excluded/held/contextual records.
+    known = c.related(all_rows, query_pin)
     if known and any(row["source_event"] is None or row["photo_credit"] is None for row in known):
         return [], "known_bytes_provenance_missing"
     excluded_ids = {row["record_id"] for row in known}
@@ -68,17 +72,22 @@ def filter_gallery(all_rows, gallery, query_pin):
     return result, ("known_bytes_source_groups_excluded" if known else "unknown_not_certified")
 
 
-def supported_gallery(rows):
+def supported_gallery(rows, all_rows=None):
     # Two differently credited/event-declared references per target taxon.
-    # Not a claim of independent capture or statistically sufficient coverage.
+    # They must also belong to distinct declared transitive components.
+    # This is not a claim of independent capture or sufficient coverage.
+    mapping = c.components(rows if all_rows is None else all_rows)
+    def distinct(a, b):
+        return (s.allowed(a,b) and
+                mapping[a["record_id"]] != mapping[b["record_id"]])
     targets = set()
     for label in s.TARGETS:
         group = [row for row in rows if row["taxon"]["name"] == label]
-        if any(s.allowed(a, b) for i, a in enumerate(group) for b in group[i+1:]):
+        if any(distinct(a, b) for i, a in enumerate(group) for b in group[i+1:]):
             targets.add(label)
     target_rows = [row for row in rows if row["taxon"]["name"] in targets]
     controls = [row for row in rows if row["taxon"]["name"] == s.CONTROL
-                and any(s.allowed(row, other) for other in target_rows)]
+                and any(distinct(row, other) for other in target_rows)]
     return target_rows + controls, len(targets), len(controls)
 
 
@@ -116,7 +125,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         query_im = v._image(raw)
         crop = query_crop(query_im, query_box)
         filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)
-        selected, n_targets, n_controls = supported_gallery(filtered)
+        selected, n_targets, n_controls = supported_gallery(filtered, obj["rows"])
         enough = n_targets >= MIN_TARGET_LABELS
         candidates = []
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):

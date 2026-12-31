@@ -71,7 +71,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         query_image = v._image(raw)
         crop = q.query_crop(query_image, query_box)
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
-        selected, n_targets, n_controls = q.supported_gallery(filtered)
+        selected, n_targets, n_controls = q.supported_gallery(filtered, obj["rows"])
         enough = n_targets >= q.MIN_TARGET_LABELS
         candidates = {"dinov2_frozen": [], "bioclip_frozen": []}
         with patch.object(socket.socket, "connect", d._network_blocked), \
