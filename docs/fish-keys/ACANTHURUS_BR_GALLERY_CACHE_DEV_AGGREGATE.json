@@ -1,0 +1,58 @@
+{
+  "all_abstain": true,
+  "boxes_sha256": "ec2a81ec3dd3ab69d13a9cc157e003c3cc1b4d19f8505f13c3393c9b931f5e16",
+  "cache_bytes": 531889,
+  "cache_sha256": "435a13f4dd7a8c913ae89ecca6e442540f3f3d4050cee6db21c725d2d2182dae",
+  "confidence": null,
+  "incorrect_pin_failed_closed": true,
+  "independence_certified": false,
+  "measurement_limits": "previously viewed, 2 queries, 2 views, one process per condition, not randomized controlled runtime comparison, uncontrolled OS cache/cloud load; hardware not target desktop",
+  "model_eligible": false,
+  "query_results": [
+    {
+      "cpu_s": 10.313,
+      "elapsed_s": 9.499,
+      "full_output_equal": true,
+      "observed_wall_speedup": 2.73,
+      "peak_rss_mib": 2157.8,
+      "query_ordinal": 1,
+      "uncached_wall_s": 25.914,
+      "view": "whole"
+    },
+    {
+      "cpu_s": 9.314,
+      "elapsed_s": 8.511,
+      "full_output_equal": true,
+      "observed_wall_speedup": 4.45,
+      "peak_rss_mib": 2159.3,
+      "query_ordinal": 1,
+      "uncached_wall_s": 37.853,
+      "view": "whole_crop"
+    },
+    {
+      "cpu_s": 9.477,
+      "elapsed_s": 8.728,
+      "full_output_equal": true,
+      "observed_wall_speedup": 4.29,
+      "peak_rss_mib": 2155.8,
+      "query_ordinal": 2,
+      "uncached_wall_s": 37.441,
+      "view": "whole_crop"
+    },
+    {
+      "cpu_s": 8.407,
+      "elapsed_s": 7.659,
+      "full_output_equal": true,
+      "observed_wall_speedup": 3.56,
+      "peak_rss_mib": 2154.5,
+      "query_ordinal": 2,
+      "uncached_wall_s": 27.253,
+      "view": "whole"
+    }
+  ],
+  "references": 14,
+  "registry_sha256": "a56fcfb9cbef515c13750657ec460073b261788065e1bfb8f89abf460dab54e1",
+  "schema": "finder-development-cache-real-v1",
+  "scientific_validation": false,
+  "training_performed": false
+}
