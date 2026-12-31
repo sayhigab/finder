@@ -1,0 +1,69 @@
+{
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "entrypoint": "dual_and_documentary_context",
+  "gallery_references": 14,
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "independence_certified": false,
+  "model_eligible": false,
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "results": {
+    "mirrored_gallery_copy": {
+      "candidate_count": 0,
+      "copy_screen": {
+        "candidate_reference_assets": 1,
+        "compared_reference_assets": 14,
+        "confirmed_duplicates": false,
+        "geometry_candidates": 1,
+        "geometry_featureless_pairs": 0,
+        "hash_candidates": 1,
+        "independence_certified": false,
+        "mode": "hash_geometry",
+        "status": "review_required"
+      },
+      "documentary_context": {
+        "candidate_count": 0,
+        "character_slots": 0,
+        "observations_in_query": 0,
+        "reason_preserved": true,
+        "source_statements": 0
+      },
+      "origin": "unknown_not_certified",
+      "query_file_created": false,
+      "reason": "digital_copy_candidate_review_required",
+      "seconds": 6.423,
+      "selected_reference_count": 0,
+      "status": "abstain"
+    },
+    "previously_viewed_nongallery": {
+      "candidate_count": 4,
+      "copy_screen": {
+        "candidate_reference_assets": 0,
+        "compared_reference_assets": 14,
+        "confirmed_duplicates": false,
+        "geometry_candidates": 0,
+        "geometry_featureless_pairs": 0,
+        "hash_candidates": 0,
+        "independence_certified": false,
+        "mode": "hash_geometry",
+        "status": "no_candidates"
+      },
+      "documentary_context": {
+        "candidate_count": 4,
+        "character_slots": 48,
+        "observations_in_query": 0,
+        "reason_preserved": true,
+        "source_statements": 22
+      },
+      "origin": "known_bytes_source_groups_excluded",
+      "query_file_created": false,
+      "reason": "unknown_rejection_not_validated",
+      "seconds": 31.511,
+      "selected_reference_count": 14,
+      "status": "abstain"
+    }
+  },
+  "scene_selection": "first_sha_supported_reviewed_non_gallery_and_first_sha_gallery_mirror",
+  "scientific_validation": false,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
