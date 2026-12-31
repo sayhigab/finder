@@ -1,0 +1,120 @@
+{
+  "comparison_rule": "leave_declared_provenance_component_out_v2",
+  "confidence": null,
+  "encoder": {
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "name": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "runtime": {
+      "numpy": "2.3.5",
+      "pillow": "13.0.0",
+      "python": "3.12.16",
+      "safetensors": "0.5.3",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.48.3"
+    },
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "frozen_script_sha256": "ec77224eede0cd9856c3da8409a96f220fef9a42dadeb66131a04e14d414bcfc",
+  "gallery_cache_sha256": "536f172ecf85c5009c89a0546fbb6b669776fe30f749b165d0013c67ca86dabd",
+  "gallery_rows": 14,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "model_eligible": false,
+  "non_timing_outputs_equal": true,
+  "outside_fish_absence_verified": false,
+  "outside_geometry_counts": {
+    "eligible": 13,
+    "no_valid_outside_strip": 1
+  },
+  "outside_rule": {
+    "margin_normalized": 50,
+    "min_area_normalized": 100000,
+    "min_pixels": [
+      160,
+      90
+    ],
+    "tie_order": [
+      "top",
+      "bottom",
+      "left",
+      "right"
+    ]
+  },
+  "paired_comparisons": {
+    "crop_to_crop": {
+      "agreement_with_whole_to_whole": 8,
+      "nominal_hits": 9,
+      "supported_queries": 11
+    },
+    "outside_to_outside": {
+      "agreement_with_whole_to_whole": 3,
+      "nominal_hits": 2,
+      "supported_queries": 11
+    },
+    "outside_to_whole": {
+      "agreement_with_whole_to_whole": 2,
+      "nominal_hits": 3,
+      "supported_queries": 11
+    },
+    "whole_to_whole": {
+      "agreement_with_whole_to_whole": 11,
+      "nominal_hits": 8,
+      "supported_queries": 11
+    }
+  },
+  "paired_gallery_nominal_labels": {
+    "Acanthurus bahianus": 3,
+    "Acanthurus chirurgus": 4,
+    "Acanthurus coeruleus": 4,
+    "Acanthurus tractus": 2
+  },
+  "preview_review": {
+    "ambiguous": 2,
+    "independent_review": false,
+    "method": "single_ai_assisted_anonymous_contact_sheet_before_scores",
+    "no_obvious_fish_in_preview": 7,
+    "visible_fish_or_parts": 4
+  },
+  "queries_without_contrast": 0,
+  "queries_without_nominal_match": 0,
+  "registry_rows": 85,
+  "repeated_elapsed_seconds": [
+    8.572,
+    8.275
+  ],
+  "rights_hold_not_decoded": 1,
+  "schema": "finder-outside-focal-dev-v1",
+  "scientific_validation": false,
+  "secondary_no_obvious_fish_preview": {
+    "paired_comparisons": {
+      "crop_to_crop": {
+        "agreement_with_whole_to_whole": 1,
+        "nominal_hits": 2,
+        "supported_queries": 4
+      },
+      "outside_to_outside": {
+        "agreement_with_whole_to_whole": 1,
+        "nominal_hits": 1,
+        "supported_queries": 4
+      },
+      "outside_to_whole": {
+        "agreement_with_whole_to_whole": 2,
+        "nominal_hits": 2,
+        "supported_queries": 4
+      },
+      "whole_to_whole": {
+        "agreement_with_whole_to_whole": 4,
+        "nominal_hits": 3,
+        "supported_queries": 4
+      }
+    },
+    "queries_without_contrast": 0,
+    "queries_without_nominal_match": 1,
+    "supported_queries": 4
+  },
+  "status": "abstain",
+  "supported_queries": 11,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
