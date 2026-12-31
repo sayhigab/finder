@@ -107,8 +107,11 @@ além dos pins de entrada. Identificadores e atribuições ficam **fora de Git**
    na revisão futura.
 6. Cópias exatas de páginas repetidas são deduplicadas, snapshots
    conflitantes para a mesma observação e foto compartilhada por IDs de
-   observação diferentes não são aproveitados. Excluem-se observações e
-   fotos já conhecidas. Para cada observação inédita, retém no máximo a
+   observação diferentes não são aproveitados. Exclui-se toda observação
+   previamente conhecida, inclusive quando apenas uma de suas fotos tem
+   ID previamente exposto num dos espelhos (mesmo que outra foto passe
+   todos os gates). Não tratar outra vista como nova exposição. No plano v1,
+   para cada observação inédita, retém no máximo a
    menor foto por ID que passa os gates. Seleciona primeiro observadores
    com menor contagem histórica+selecionada, depois ID de observação e
    foto como desempate estável. Não força classe, região fina ou número
@@ -123,6 +126,35 @@ continuam autorizados, fixar bytes SHA-256 e verificar visualmente indivíduo
 focal, texto/arte editorial, pose, contexto, qualidade, possíveis duplicatas
 e atributos observáveis antes de usar o registro de fotos já existente.
 Não transfira a saída diretamente para treino, calibração ou teste.
+
+## Política opcional v2: dimensões declaradas e diversidade de observadores
+
+Para aquisição limitada de desenvolvimento, declare `schema` como
+`finder-api-photo-intake-plan-v2` no mesmo plano. O v1 preserva o critério
+original de menor ID e fila por observador. O v2 não muda a exigência de
+identidade/país/data/direitos nem abre imagens. Acrescenta:
+
+- dimensões originais declaradas: ambos os lados pelo menos 400 px,
+  inteiros positivos, até 40 milhões de pixels por imagem;
+- `hidden:false`, `flags:[]` explícitos e criador GBIF não vazio;
+- por observação inédita, maior área declarada entre mídias que passam
+  todos os gates; desempate pelo menor ID de foto;
+- por par observador/espécie, no máximo uma observação nesta onda,
+  escolhendo a maior área declarada com mesmos desempates (em seguida,
+  menor ID de observação). Aplica-se a fila histórica de diversidade e
+  limite global aos candidatos restantes, sem forçar distribuição por classe.
+
+A saída privada usa `finder-api-photo-candidates-v2`, inclui
+`declared_original_dimensions`, e o agregado informa a regra,
+`dimensions_verified:false`, cap por par e número de proxies observador-dia.
+Nenhuma dimensão de pixels, focal, espécie ou independência foi verificada
+por esse critério; não é possível presumir que uma foto maior seja melhor.
+Use o v2 como prioridade de **download de desenvolvimento**, não para
+selecionar ou consumir teste independente, nem para autorizar treino. O
+limite por observador/espécie vale apenas dentro de uma onda. Para coortes
+sucessivas, manter exposição, observações e contagens históricas reais.
+O [replay histórico](ACANTHURUS_HISTORICAL_INTAKE_POLICY_REPLAY_20261231.pt-BR.md)
+compara as duas políticas em metadados já consultados, sem abrir novos pixels.
 
 ## Documentação das fontes
 

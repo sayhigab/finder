@@ -1,0 +1,150 @@
+{
+  "as_of": "2023-12-31",
+  "independence_certified": false,
+  "model_eligible": false,
+  "new_independent_images": 0,
+  "new_photos_acquired": 0,
+  "previous_historical_selection_photo_count": 13,
+  "private_archive_readback_verified": true,
+  "retrospective": true,
+  "same_observation_v2_larger_equal_smaller": [
+    1,
+    8,
+    0
+  ],
+  "schema": "finder-historical-intake-policy-replay-dev-v1",
+  "snapshot_gbif_rows_by_taxon": {
+    "Acanthurus bahianus": 32,
+    "Acanthurus chirurgus": 47,
+    "Acanthurus coeruleus": 76
+  },
+  "snapshot_inat_rows_by_taxon": {
+    "Acanthurus bahianus": 10,
+    "Acanthurus chirurgus": 14,
+    "Acanthurus coeruleus": 15
+  },
+  "training_performed": false,
+  "v1": {
+    "max_selected_per_observer_species": 7,
+    "median_declared_pixel_area": 2795520,
+    "minimized_snapshot_aggregate": {
+      "candidate_sha256": "240f24e665586ad60d6a84d93851fba3519b7e81a9176d804880b59ff72974ca",
+      "crosschecked_observations": 27,
+      "gbif_rows": 155,
+      "inat_rows": 39,
+      "independence_certified": false,
+      "model_eligible": false,
+      "reasons": {
+        "additional_photos_same_observation": 12,
+        "missing_or_conflicting_observation_snapshot": 117,
+        "prior_observation": 1,
+        "prior_photo_in_observation": 10
+      },
+      "schema": "finder-api-photo-aggregate-v1",
+      "scientific_validation": false,
+      "selected": 27,
+      "selected_new_observers": 0,
+      "selected_observers": 6,
+      "training_performed": false,
+      "usage": "development_only_not_independent"
+    },
+    "nominal_selected_by_species": {
+      "Acanthurus bahianus": 4,
+      "Acanthurus chirurgus": 11,
+      "Acanthurus coeruleus": 12
+    },
+    "previous_historical_selection_observation_overlap": 11,
+    "previous_historical_selection_photo_overlap": 10,
+    "raw_snapshot_aggregate": {
+      "candidate_sha256": "92f5705b35ecb81996dbea66867415214c72d813c599a4353a52b941a8ef4e84",
+      "crosschecked_observations": 27,
+      "gbif_rows": 155,
+      "inat_rows": 39,
+      "independence_certified": false,
+      "model_eligible": false,
+      "reasons": {
+        "additional_photos_same_observation": 12,
+        "missing_or_conflicting_observation_snapshot": 117,
+        "prior_observation": 1,
+        "prior_photo_in_observation": 10
+      },
+      "schema": "finder-api-photo-aggregate-v1",
+      "scientific_validation": false,
+      "selected": 27,
+      "selected_new_observers": 0,
+      "selected_observers": 6,
+      "training_performed": false,
+      "usage": "development_only_not_independent"
+    },
+    "same_rows_and_audit_after_minimization": true,
+    "selected_observer_day_proxies": 15
+  },
+  "v2": {
+    "max_selected_per_observer_species": 1,
+    "median_declared_pixel_area": 2797568,
+    "minimized_snapshot_aggregate": {
+      "candidate_sha256": "4d90e11ab1847e915d7e5a3eb6b8f296d71e398c6e25d3ee4f56bf2769900179",
+      "crosschecked_observations": 27,
+      "dimensions_verified": false,
+      "gbif_rows": 155,
+      "inat_rows": 39,
+      "independence_certified": false,
+      "max_per_observer_species_this_wave": 1,
+      "minimum_declared_side_pixels": 400,
+      "model_eligible": false,
+      "reasons": {
+        "additional_observations_same_observer_species": 18,
+        "additional_photos_same_observation": 12,
+        "missing_or_conflicting_observation_snapshot": 117,
+        "prior_observation": 1,
+        "prior_photo_in_observation": 10
+      },
+      "schema": "finder-api-photo-aggregate-v1",
+      "scientific_validation": false,
+      "selected": 9,
+      "selected_new_observers": 0,
+      "selected_observer_day_proxies": 8,
+      "selected_observers": 6,
+      "selection_rule": "largest_original_per_observation_then_observer_species_v1",
+      "training_performed": false,
+      "usage": "development_only_not_independent"
+    },
+    "nominal_selected_by_species": {
+      "Acanthurus bahianus": 2,
+      "Acanthurus chirurgus": 4,
+      "Acanthurus coeruleus": 3
+    },
+    "previous_historical_selection_observation_overlap": 9,
+    "previous_historical_selection_photo_overlap": 9,
+    "raw_snapshot_aggregate": {
+      "candidate_sha256": "60b2abd00a4bf546dec6bb24da7699206fa082ab32bf3ade661ed8d727a77e05",
+      "crosschecked_observations": 27,
+      "dimensions_verified": false,
+      "gbif_rows": 155,
+      "inat_rows": 39,
+      "independence_certified": false,
+      "max_per_observer_species_this_wave": 1,
+      "minimum_declared_side_pixels": 400,
+      "model_eligible": false,
+      "reasons": {
+        "additional_observations_same_observer_species": 18,
+        "additional_photos_same_observation": 12,
+        "missing_or_conflicting_observation_snapshot": 117,
+        "prior_observation": 1,
+        "prior_photo_in_observation": 10
+      },
+      "schema": "finder-api-photo-aggregate-v1",
+      "scientific_validation": false,
+      "selected": 9,
+      "selected_new_observers": 0,
+      "selected_observer_day_proxies": 8,
+      "selected_observers": 6,
+      "selection_rule": "largest_original_per_observation_then_observer_species_v1",
+      "training_performed": false,
+      "usage": "development_only_not_independent"
+    },
+    "same_rows_and_audit_after_minimization": true,
+    "selected_observer_day_proxies": 8
+  },
+  "v2_novel_photo_locators_over_previous_historical_selections": 0
+}
