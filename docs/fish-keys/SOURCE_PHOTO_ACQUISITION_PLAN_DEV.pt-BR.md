@@ -83,3 +83,19 @@ original; não promover automaticamente esta lista a banco de treinamento.
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_acquisition_plan.py -v
 ```
+
+## Reprodução em lote real brasileiro, 31/12/2026 UTC
+
+O [lote de cinco previews de *A. bahianus*](ACANTHURUS_BR_QUALITY_FIRST_DEV_20261231.pt-BR.md)
+foi reprocessado offline depois da aquisição já documentada. Os grupos
+autor-dia e papéis foram extraídos do plano original de desenvolvimento,
+fixado antes de inspecionar pixels; o novo envelope JSON do planejador
+foi vinculado posteriormente ao manifesto de revisão e usa HMACs privados.
+Não é alegação de que o novo envelope existia antes da aquisição, nem
+autenticação de datas pelo software. O resultado reproduziu os mesmos
+três candidatos previamente selecionados a partir de quatro grupos proxy
+(um grupo sem preview aceito); todos com papel `challenge`, nenhum
+`gallery`. Duas execuções deram exatamente os mesmos bytes; a leitura
+conferiu os registros e os papéis, sem novo download. O stdout não contém
+grupos ou identificadores. A regra é agnóstica à espécie e pode ser usada
+no próximo lote prospectivo antes de baixar qualquer original.
