@@ -47,8 +47,7 @@ def runtime():
             or torch.version.hip is not None or open_clip.__version__ != OPENCLIP_VERSION
             or torchvision.__version__ != VISION_VERSION):
         r.fail("Exact local CPU BioCLIP runtime required")
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
+    d.configure_cpu_threads(torch)
     return torch, open_clip
 
 

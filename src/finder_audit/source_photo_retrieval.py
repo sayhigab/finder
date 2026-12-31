@@ -173,8 +173,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
                            "config_sha256": h._digest(config_data)}
                 if rows:
                     import torch
-                    torch.set_num_threads(1)
-                    torch.set_num_interop_threads(1)
+                    d.configure_cpu_threads(torch)
                     model = h.load_backbone_bytes(weight_data, config_data)
             for row in rows:
                 raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development original")

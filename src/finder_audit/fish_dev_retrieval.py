@@ -155,14 +155,32 @@ def _network_blocked(*args, **kwargs):
     raise RuntimeError("Network disabled during frozen encoder operation")
 
 
+def configure_cpu_threads(torch):
+    """Enforce the existing one-thread CPU policy idempotently.
+
+    PyTorch allows setting inter-op threads only once, before parallel work
+    starts. A repeated offline query may reuse an already compliant runtime.
+    If the existing process cannot establish that policy, fail instead of
+    silently accepting a different thread configuration.
+    """
+    try:
+        if torch.get_num_threads() != 1:
+            torch.set_num_threads(1)
+        if torch.get_num_interop_threads() != 1:
+            torch.set_num_interop_threads(1)
+        if torch.get_num_threads() != 1 or torch.get_num_interop_threads() != 1:
+            raise h.NasoFieldError("Exact single-thread CPU runtime required")
+    except RuntimeError as exc:
+        raise h.NasoFieldError("Exact single-thread CPU runtime unavailable") from exc
+
+
 def _load_dino(fd, weights, config):
     config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
     data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
     h._validate_backbone_config_bytes(config_data)
     h._validate_backbone_weight_bytes(data)
     import torch
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
+    configure_cpu_threads(torch)
     return h.load_backbone_bytes(data, config_data)
 
 

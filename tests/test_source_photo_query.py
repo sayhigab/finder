@@ -44,7 +44,7 @@ class QueryTest(unittest.TestCase):
         def vector(model, im):
             self.assertIsNotNone(model)
             return np.ones(3)/np.sqrt(3)
-        torch = SimpleNamespace(set_num_threads=lambda n: None, set_num_interop_threads=lambda n: None)
+        torch = SimpleNamespace(get_num_threads=lambda: 1, get_num_interop_threads=lambda: 1, set_num_threads=lambda n: None, set_num_interop_threads=lambda n: None)
         with patch.object(q,"CONFIG_SHA256",cfg), patch.object(q.h,"_validate_backbone_config_bytes"), \
                 patch.object(q.h,"_validate_backbone_weight_bytes"), \
                 patch.object(q.h,"load_backbone_bytes",return_value=object()) as load, \

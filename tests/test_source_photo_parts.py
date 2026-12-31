@@ -56,7 +56,7 @@ class PartsTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 socket.create_connection(("127.0.0.1",1))
             return np.ones(3)/np.sqrt(3)
-        torch=SimpleNamespace(set_num_threads=lambda n: None,set_num_interop_threads=lambda n:None)
+        torch=SimpleNamespace(get_num_threads=lambda: 1,get_num_interop_threads=lambda: 1,set_num_threads=lambda n: None,set_num_interop_threads=lambda n:None)
         with patch.object(p,"CONFIG_SHA256",cfg),patch.object(p.h,"_validate_backbone_config_bytes"),\
                 patch.object(p.h,"_validate_backbone_weight_bytes"),\
                 patch.object(p.h,"load_backbone_bytes",return_value=object()) as load,\

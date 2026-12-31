@@ -127,8 +127,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             h._validate_backbone_weight_bytes(weight_data)
             if enough:
                 import torch
-                torch.set_num_threads(1)
-                torch.set_num_interop_threads(1)
+                d.configure_cpu_threads(torch)
                 model = h.load_backbone_bytes(weight_data, config_data)
                 q = {"whole": d._dino_descriptor(model, query_im)}
                 if crop is not None:

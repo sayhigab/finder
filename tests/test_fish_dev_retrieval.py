@@ -20,6 +20,46 @@ from finder_audit import naso_field_head as h
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class CPUThreadPolicyTests(unittest.TestCase):
+    class Runtime:
+        def __init__(self, intra=4, inter=4, initialized=False, ignore=False):
+            self.intra, self.inter = intra, inter
+            self.initialized, self.ignore = initialized, ignore
+            self.calls = []
+
+        def get_num_threads(self): return self.intra
+        def get_num_interop_threads(self): return self.inter
+        def set_num_threads(self, n):
+            self.calls.append(("intra", n))
+            if not self.ignore: self.intra = n
+        def set_num_interop_threads(self, n):
+            if self.initialized:
+                raise RuntimeError("parallel work already started")
+            self.calls.append(("inter", n))
+            if not self.ignore: self.inter = n
+            self.initialized = True
+
+    def test_repeat_runtime_does_not_reset_interop(self):
+        torch = self.Runtime()
+        d.configure_cpu_threads(torch)
+        d.configure_cpu_threads(torch)
+        self.assertEqual(torch.calls, [("intra", 1), ("inter", 1)])
+        self.assertEqual((torch.get_num_threads(), torch.get_num_interop_threads()), (1, 1))
+
+    def test_already_compliant_runtime_can_be_reused(self):
+        torch = self.Runtime(intra=1, inter=1, initialized=True)
+        d.configure_cpu_threads(torch)
+        self.assertEqual(torch.calls, [])
+
+    def test_incompatible_started_runtime_fails(self):
+        with self.assertRaises(h.NasoFieldError):
+            d.configure_cpu_threads(self.Runtime(intra=1, inter=3, initialized=True))
+
+    def test_ignored_setting_fails(self):
+        with self.assertRaises(h.NasoFieldError):
+            d.configure_cpu_threads(self.Runtime(ignore=True))
+
+
 class DevRetrievalTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
