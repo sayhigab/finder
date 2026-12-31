@@ -1,0 +1,68 @@
+{
+  "candidate_pairs": {
+    "hash_original": 0,
+    "hash_transform": 0,
+    "sift": 1,
+    "sift_with_mirror": 1
+  },
+  "confidence": null,
+  "decode_or_size_excluded": 2,
+  "decoded": 82,
+  "explicit_holds": 1,
+  "featureless_originals": 0,
+  "geometry_algorithm": "sift_homography_v1",
+  "hash_threshold": 6,
+  "held_and_linked_excluded": 1,
+  "independence_certified": false,
+  "model_eligible": false,
+  "opencv_version": "4.12.0",
+  "original_pairs": 3321,
+  "other_rights_excluded": 0,
+  "registry_rows": 85,
+  "schema": "finder-fish-copy-development-v1",
+  "scientific_validation": false,
+  "seconds": {
+    "extraction": 149.31,
+    "original_pairs": 10.862,
+    "synthetic_pairs": 52.864
+  },
+  "species_accuracy": null,
+  "status": "development_digital_copy_candidates",
+  "synthetic_origins": 12,
+  "synthetic_pairs_per_transform": 12,
+  "synthetic_same_source_hits": {
+    "crop_offcenter": {
+      "hash_original": 0,
+      "hash_transform": 0,
+      "sift": 11,
+      "sift_with_mirror": 11
+    },
+    "crop_rotate_jpeg": {
+      "hash_original": 0,
+      "hash_transform": 0,
+      "sift": 10,
+      "sift_with_mirror": 10
+    },
+    "jpeg_resize": {
+      "hash_original": 12,
+      "hash_transform": 12,
+      "sift": 11,
+      "sift_with_mirror": 11
+    },
+    "mirror": {
+      "hash_original": 0,
+      "hash_transform": 12,
+      "sift": 3,
+      "sift_with_mirror": 11
+    },
+    "rotate90": {
+      "hash_original": 0,
+      "hash_transform": 12,
+      "sift": 11,
+      "sift_with_mirror": 11
+    }
+  },
+  "training_performed": false,
+  "union_candidate_pairs": 1,
+  "usage": "development_only_not_independent"
+}
