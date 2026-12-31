@@ -104,4 +104,58 @@ class RegionQueryTest(unittest.TestCase):
             self.assertEqual(calls,[0,0])
             if results:self.assertEqual(results[0]["comparisons"],{})
 
+    def repin_review(self, flags, obj):
+        flags[flags.index("--query-review-sha256")+1]=self.jsonfile("query-review.json",obj)
+
+    def test_caudal_explicit_opt_in_and_same_joint_gallery(self):
+        flags,cfg,obj=self.case()
+        both,*_=self.call(flags,cfg)
+        explicit,*_=self.call(flags+["--region-policy","both"],cfg)
+        self.assertEqual(both,explicit)
+        self.assertNotIn("region_policy",both[0])
+        obj["regions"]["dorsal_margin"]=None
+        self.repin_review(flags,obj)
+        result,*calls=self.call(flags,cfg)
+        self.assertEqual(calls,[0,0]);self.assertEqual(result[0]["comparisons"],{})
+        caudal,*calls=self.call(flags+["--region-policy","caudal_only"],cfg)
+        self.assertEqual(calls,[1,8]) # query plus same three gallery rows, two views each
+        out=caudal[0]
+        self.assertEqual(out["region_policy"],"caudal_only")
+        self.assertEqual(out["rule"],x.CAUDAL_RULE)
+        self.assertEqual(set(out["comparisons"]),set(x.CAUDAL_METHODS))
+        self.assertEqual(out["available_nominal_taxa"],both[0]["available_nominal_taxa"])
+        self.assertEqual(out["excluded_related_gallery_assets"],both[0]["excluded_related_gallery_assets"])
+        self.assertEqual(out["control_reference_assets"],1)
+        self.assertEqual(out["status"],"abstain")
+        self.assertIsNone(out["identified_taxon"])
+        # Removing the dorsal key is also explicitly admissible only here.
+        obj["regions"].pop("dorsal_margin");self.repin_review(flags,obj)
+        self.assertEqual(self.call(flags,cfg,2)[1:],(0,0))
+        self.assertEqual(self.call(flags+["--region-policy","caudal_only"],cfg)[1:],(1,8))
+        # A gallery record without agreed dorsal is NOT added by this mode.
+        gallery=json.loads((self.root/"regions.json").read_bytes())
+        gallery["rows"][-1]["regions"]["dorsal_margin"]=None
+        pin=self.jsonfile("regions.json",gallery)
+        flags[flags.index("--regions-sha256")+1]=pin
+        obj["regions_sha256"]=pin;self.repin_review(flags,obj)
+        result,*calls=self.call(flags+["--region-policy","caudal_only"],cfg)
+        self.assertEqual(calls,[0,0]);self.assertEqual(result[0]["control_reference_assets"],0)
+        self.assertEqual(result[0]["comparisons"],{})
+
+    def test_tail_missing_or_unusable_no_model_and_fixed_hybrid(self):
+        for variant in ("missing","marker","pixel"):
+            flags,cfg,obj=self.case()
+            if variant=="missing":obj["regions"].pop("caudal_posterior")
+            elif variant=="marker":obj["regions"]["caudal_posterior"][0]["visible_label_or_marker"]=True
+            else:
+                for reading in obj["regions"]["caudal_posterior"]:reading["box"]=[0,0,100,200]
+            self.repin_review(flags,obj)
+            result,*calls=self.call(flags+["--region-policy","caudal_only"],cfg)
+            self.assertEqual(calls,[0,0]);self.assertEqual(result[0]["comparisons"],{})
+        a={"focal":np.array([1.,0.]),"caudal_posterior":np.array([1.,0.])}
+        b={"focal":np.array([1.,0.]),"caudal_posterior":np.array([0.,1.])}
+        self.assertEqual(x.affinity(a,b,"dinov2_focal"),1.)
+        self.assertEqual(x.affinity(a,b,"dinov2_caudal_only"),0.)
+        self.assertEqual(x.affinity(a,b,"dinov2_body_caudal_hybrid"),.5)
+
 if __name__ == "__main__":unittest.main()
