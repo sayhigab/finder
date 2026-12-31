@@ -1,0 +1,66 @@
+{
+  "boxes_sha256": "ec2a81ec3dd3ab69d13a9cc157e003c3cc1b4d19f8505f13c3393c9b931f5e16",
+  "confidence": null,
+  "dates_declared_not_verified_capture": true,
+  "exclusion_count": 2,
+  "gallery_count": 14,
+  "independence_certified": false,
+  "metadata_selection_stats": {
+    "bahianus": {
+      "metadata_candidates": 2,
+      "new_credit_names": 0,
+      "unique_credit_names": 1
+    },
+    "chirurgus": {
+      "metadata_candidates": 33,
+      "new_credit_names": 0,
+      "unique_credit_names": 3
+    },
+    "coeruleus": {
+      "metadata_candidates": 13,
+      "new_credit_names": 0,
+      "unique_credit_names": 1
+    }
+  },
+  "model_eligible": false,
+  "plan_sha256": "fbbdbf0c63af7d7ac44a61cd087b30c3a018ba2e8dbe385bd10dbb7fddec66e3",
+  "pretraining_overlap_unknown": true,
+  "qc": {
+    "bank_assets_screened": 54,
+    "bank_unsupported": 2,
+    "candidate_pairs": 0,
+    "challenge_assets": 4,
+    "exact_byte_checks": 56,
+    "independence_certified": false,
+    "query_bank_pairs": 216,
+    "query_query_pairs": 6,
+    "same_fixed_transforms": "mirrored, rot90/180/270, center80, raw-pair and both raw-to-transform directions",
+    "threshold": 6
+  },
+  "query_count": 2,
+  "query_results": [
+    {
+      "agreement": "top_nominal_different",
+      "excluded_gallery_assets": 0,
+      "nominal_source": "Acanthurus bahianus",
+      "status": "abstain",
+      "top_bioclip": "Acanthurus tractus",
+      "top_dino": "Acanthurus bahianus"
+    },
+    {
+      "agreement": "top_nominal_different",
+      "excluded_gallery_assets": 0,
+      "nominal_source": "Acanthurus coeruleus",
+      "status": "abstain",
+      "top_bioclip": "Acanthurus coeruleus",
+      "top_dino": "Acanthurus chirurgus"
+    }
+  ],
+  "registry_sha256": "a56fcfb9cbef515c13750657ec460073b261788065e1bfb8f89abf460dab54e1",
+  "schema": "finder-acanthurus-postrelease-nominal-challenge-dev-v1",
+  "scientific_validation": false,
+  "selection_count": 4,
+  "source_weight_release": "2023-11-28",
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
