@@ -82,7 +82,9 @@ def assess(im, reviews):
 def flags():
     return {"usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False,
-            "source_labels_created": False, "original_acquisition_performed": False}
+            "source_labels_created": False, "original_acquisition_performed": False,
+            "review_status": "externally_declared_not_authenticated", "rights_verified": False,
+            "original_quality_verified": False}
 
 
 def run(root, file, pin, usage, output=None):
@@ -122,8 +124,13 @@ def run(root, file, pin, usage, output=None):
             "primary_reason_counts": dict(counts), "private_selection_written": output is not None}
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        super().error("Invalid development preview gate arguments")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = Parser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--manifest-sha256", required=True)

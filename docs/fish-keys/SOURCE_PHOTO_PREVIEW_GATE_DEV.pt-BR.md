@@ -37,8 +37,8 @@ IDs, nomes de arquivo e SHA individual únicos. `focal` = `unambiguous` ou
 `context_only`; `pose` = `lateral`, `oblique`, `other` ou `unknown`; `box` =
 `null` ou quatro inteiros 0–1000 válidos na orientação EXIF. Toda flag de
 marcação é booleana explícita. Cada linha deve ter exatamente duas declarações.
-Bytes e SHA devem corresponder mesmo se a foto não for adequada. Um arquivo
-malformado/inseguro, tamanho ou pin incorreto bloqueia antes de qualquer saída;
+Bytes e SHA devem corresponder mesmo se a foto não for adequada. Manifesto
+malformado, arquivo de entrada inseguro, tamanho ou pin incorreto bloqueiam antes de qualquer saída;
 preview autenticado que não decodifica em JPEG/PNG RGB opaco é quarentenado,
 sem conversão de alfa ou reparo de EXIF. Não use resultados como atestado de
 visibilidade por máquina: a revisão é humana e declarativa.
@@ -64,8 +64,11 @@ regra e flags de desenvolvimento. A seleção privada, criada exclusivamente e
 sem sobrescrita, contém somente registros aceitos (`record_id`,
 `preview_sha256`, `box`), schema `finder-source-photo-preview-selection-v1`,
 regra, pin e flags de desenvolvimento; nenhum caminho, URL ou rótulo.
-A seleção não constitui autorização para baixar, nem licença, nem prova de
-independência; conservar a custódia privada. Não usar holdout neste processo.
+Ambas as saídas declaram `review_status: externally_declared_not_authenticated`,
+`rights_verified: false` e `original_quality_verified: false`. Revisão humana,
+direitos na fonte e qualidade do original exigem verificações posteriores
+obrigatórias; a seleção não constitui autorização para baixar, nem licença,
+nem prova de independência; conservar a custódia privada. Não usar holdout neste processo.
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests \

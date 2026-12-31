@@ -64,6 +64,10 @@ class PreviewTest(unittest.TestCase):
         self.assertEqual(dest.stat().st_mode&0o777,0o600)
         self.assertEqual(selection["rows"],[{"record_id":rows[0]["record_id"],"preview_sha256":rows[0]["preview_sha256"],"box":[100,100,900,900]}])
         self.assertFalse(selection["model_eligible"])
+        for item in (result, selection):
+            self.assertEqual(item["review_status"], "externally_declared_not_authenticated")
+            self.assertFalse(item["rights_verified"])
+            self.assertFalse(item["original_quality_verified"])
         before=dest.read_bytes();self.call(flags,2);self.assertEqual(dest.read_bytes(),before)
 
     def test_iou_area_pixel_and_actual_opacity(self):
@@ -72,6 +76,14 @@ class PreviewTest(unittest.TestCase):
         result=self.call(self.flags(rows))
         self.assertEqual(result["accepted_previews"],0)
         self.assertEqual(result["primary_reason_counts"],dict.fromkeys(["context_iou","context_area","context_pixel_floor","quarantine_invalid_image"],1))
+
+    def test_parser_errors_do_not_echo_private_tokens(self):
+        err=io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+            p.main(self.flags([self.row(1)])+["--private-secret-token", "private-sensitive-value"])
+        self.assertEqual(cm.exception.code, 2)
+        self.assertNotIn("private-secret-token", err.getvalue())
+        self.assertNotIn("private-sensitive-value", err.getvalue())
 
     def test_duplicates_schema_pin_and_tamper_fail_closed(self):
         for key in ("record_id","preview_file","preview_sha256"):
