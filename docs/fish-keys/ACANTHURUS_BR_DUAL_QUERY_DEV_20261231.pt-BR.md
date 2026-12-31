@@ -42,3 +42,22 @@ Não se escolhe entre os encoders com base nestas quatro fotos. A avaliação
 independente com autores, eventos, classes e direitos adequados continua
 necessária. O arquivo agregado `ACANTHURUS_BR_DUAL_QUERY_DEV_AGGREGATE.json`
 não contém fotos, identificadores de ativos ou scores individuais.
+
+## Contexto documental anexado à consulta
+
+A consulta real que confundiu B/T foi usada como entrada do novo
+[SOURCE_PHOTO_CANDIDATE_CONTEXT](SOURCE_PHOTO_CANDIDATE_CONTEXT.pt-BR.md).
+O módulo preservou a união alfabética dos quatro candidatos, o pin
+do resultado e a taxonomia WoRMS e corpus verificados. Recuperou 22 fatos
+categóricos no perfil de visibilidade lateral/lateral estendida
+(2 B, 4 D, 5 C e 11 T), sem inferir uma única característica da foto.
+O exemplo mais útil à confusão é a margem posterior da cauda e a da
+dorsal: Bernal & Rocha 2011 separa as descrições nominais do
+*A. bahianus* (amarelo caudal, laranja a vermelho dorsal) de
+*A. tractus* (branca/azul caudal, azul clara/branca dorsal).
+Esses são fatos documentais com escopo, fonte e licença registrados,
+não observações feitas pelo programa. A ausência de descrição explícita
+é sempre desconhecida; nenhum carácter é preenchido automaticamente.
+A resposta permaneceu `abstain`; o corpus não confirma qual peixe está
+na foto. A integração já fornece ao usuário critérios concretos para
+inspecionar, sem converter a concordância dos modelos em identificação.
