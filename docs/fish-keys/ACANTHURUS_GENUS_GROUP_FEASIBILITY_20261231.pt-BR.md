@@ -167,7 +167,7 @@ taxa de acerto. O trabalho brasileiro continua prioritário, e mesmo um
 eventual acerto de gênero não conta para a meta de espécie independente.
 
 [Agregado](ACANTHURUS_GENUS_GROUP_FEASIBILITY_AGGREGATE.json) e
-[script](../../experiments/inat_rank_group_preflight.py), versão final
+[script da execução inicial](https://github.com/sayhigab/finder/blob/2a824bbdf8a126372fa6068f5d744ac7978bbacc/experiments/inat_rank_group_preflight.py), versão
 SHA-256 `6c49c5007c412ae7ca560e7927149f31fd5ca16be2f05b0582ef0ab0fd55338e`.
 Reexecutar a consulta pública opcionalmente com `--verbose`, que exibe
 somente os nomes das células e contagens agregadas; dados vivos podem
@@ -182,3 +182,76 @@ identificador repetido, grupo/ID de foto compartilhado e solução de
 matching em vez de uma alocação gulosa. Nenhuma imagem foi baixada,
 nenhum observador contatado, nenhum treinamento realizado e nenhuma
 identificação ou taxa de desempenho medida.
+
+## Rota alternativa de calibração externa — comparação de metadados
+
+Sem usar o desempenho de modelos, comparamos os três gêneros da mesma
+família em outros recortes marinhos: Grande Barreira de Coral (place
+131021, Great Barrier Reef World Heritage Site), Polinésia Francesa
+(6748) e Queensland (7308). Os últimos dois são alternativas, não
+adicionados ao Havaí por simples soma. Counts nominais com os mesmos
+filtros de pesquisa/corte/licença:
+
+| Recorte | Acanthurus | Naso | Zebrasoma |
+|---|---:|---:|---:|
+| Grande Barreira de Coral | 101 | 73 | 54 |
+| Polinésia Francesa | 111 | 30 | 37 |
+| Queensland | 64 | 18 | 13 |
+
+Queensland não necessariamente inclui as observações offshore; não
+somar Queensland com a Grande Barreira sem resolver aliases. Polinésia
+Francesa tem pouco suporte nominal em Naso; Queensland em Naso e
+Zebrasoma. A Grande Barreira tem maior margem nominal para os três
+gêneros, por isso executamos nela a mesma triagem de grupos, sem
+olhar nenhuma foto. Páginas em ordens opostas e tamanhos 100/50
+concordaram:
+
+| Gênero GBR | Observações estritas | Mídias declaradas | Observadores | Proxies observador-dia |
+|---|---:|---:|---:|---:|
+| Acanthurus | 98 | 148 | 28 | 53 |
+| Naso | 68 | 113 | 25 | 34 |
+| Zebrasoma | 53 | 71 | 19 | 25 |
+
+O mesmo teste de capacidade com um observador por slot encontra
+33/60 (20 por célula) ou 33/90 (30 por célula); não é uma coorte
+de teste completa. Porém, sob essa política conservadora, as contagens
+já implicam capacidade teórica de 10 slots por gênero para uma
+calibração **separada**: cada conjunto tem ao menos 10 observadores,
+cada par tem união de ao menos 25, e os três têm 33 em conjunto.
+Essa consequência do critério de matching usa somente as cardinalidades,
+não seleciona dados nem comprova a qualidade da calibração. O possível
+teste havaiano continua sem margem de exclusão e a interseção de
+observadores/procedência entre GBR e Havaí não foi verificada. Não
+somar as capacidades ou abrir imagens para ensaio sem separação de
+exposição; ambas as regiões são apenas técnicas, não validação brasileira.
+
+[Agregado GBR](ACANTHURUS_GENUS_GROUP_GBR_FEASIBILITY_AGGREGATE.json).
+O mesmo procedimento é reproduzível com
+`python -m experiments.inat_rank_group_preflight --region-set gbr --verbose`
+na raiz do repositório com `PYTHONPATH=src:.`; a nova opção só fixa
+a lista alternativa de três células, sem alterar filtros ou algoritmo.
+O [script atualizado](../../experiments/inat_rank_group_preflight.py)
+tem SHA-256 `d66c991949b6e373ae42471e38c85c19a03510188f88168ff1c94b674ba1ae77`;
+teste sintético adicional cobre as três células fixas da opção GBR.
+
+## Cronologia dos encoders exatos e corte de campo
+
+A revisão atual de BioCLIP tem data de 26/02/2026, porém isso não significa
+treino naquele ano. A API oficial do Hugging Face mostra que o arquivo
+`open_clip_pytorch_model.bin` com **exatamente o SHA-256 pinado**
+`e380384f0c30d425d8c6c40f24471f9dd497fbdfa734a89c461a94aee95f0ef4`
+e 598.599.013 bytes já está presente na
+[revisão de 28/11/2023](https://huggingface.co/imageomics/bioclip/tree/a14378a4117a27bb592ce902ee9158361654ac2d)
+e na [revisão MIT de 07/12/2023](https://huggingface.co/imageomics/bioclip/tree/484209d8e97a4b0bc850392a7b69043022b80d0a).
+O upload anterior de 19/10/2023 tem bytes e SHA diferentes e não foi
+tratado como a mesma versão. DINOv2-small, SHA
+`ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1`,
+88.249.960 bytes, já consta na
+[revisão de 06/09/2023](https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056).
+A existência pública dos **bytes de peso** em 2023 sustenta investigar
+fotos com data de captura a partir de 2024 sem depender da data do
+README. Não confirma que a data comunitária é autêntica, que não existe
+cópia anterior/digitalmente relacionada, que não houve exposição durante
+o desenvolvimento, ou que os dados satisfaçam a independência do
+protocolo. Continuam indispensáveis conferência de originais e
+proveniência, deduplicação e separação de grupos.

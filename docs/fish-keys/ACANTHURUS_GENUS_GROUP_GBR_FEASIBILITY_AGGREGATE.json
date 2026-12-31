@@ -1,0 +1,90 @@
+{
+  "cell_quota_20_test_slots": 60,
+  "cell_quota_30_calibration_plus_test_slots": 90,
+  "cells": {
+    "GBR/Acanthurus": {
+      "at_least_one_other_current_matching_identifier": 98,
+      "at_least_two_other_current_matching_identifiers": 17,
+      "distinct_observers": 28,
+      "exact_active_species_research_wild_agreed": 100,
+      "nominal_observations": 101,
+      "nominal_species_counts": {
+        "Acanthurus albipectoralis": 1,
+        "Acanthurus blochii": 10,
+        "Acanthurus grammoptilus": 2,
+        "Acanthurus lineatus": 28,
+        "Acanthurus nigricans": 3,
+        "Acanthurus nigricauda": 7,
+        "Acanthurus nigrofuscus": 9,
+        "Acanthurus olivaceus": 1,
+        "Acanthurus pyroferus": 2,
+        "Acanthurus thompsoni": 1,
+        "Acanthurus triostegus": 19,
+        "Acanthurus xanthopterus": 15
+      },
+      "observer_day_proxies": 53,
+      "strict_photo_metadata_assets": 148,
+      "strict_photo_metadata_observations": 98
+    },
+    "GBR/Naso": {
+      "at_least_one_other_current_matching_identifier": 68,
+      "at_least_two_other_current_matching_identifiers": 11,
+      "distinct_observers": 25,
+      "exact_active_species_research_wild_agreed": 73,
+      "nominal_observations": 73,
+      "nominal_species_counts": {
+        "Naso annulatus": 2,
+        "Naso brachycentron": 3,
+        "Naso brevirostris": 20,
+        "Naso lituratus": 26,
+        "Naso tonganus": 2,
+        "Naso unicornis": 15
+      },
+      "observer_day_proxies": 34,
+      "strict_photo_metadata_assets": 113,
+      "strict_photo_metadata_observations": 68
+    },
+    "GBR/Zebrasoma": {
+      "at_least_one_other_current_matching_identifier": 53,
+      "at_least_two_other_current_matching_identifiers": 7,
+      "distinct_observers": 19,
+      "exact_active_species_research_wild_agreed": 54,
+      "nominal_observations": 54,
+      "nominal_species_counts": {
+        "Zebrasoma scopas": 16,
+        "Zebrasoma velifer": 37
+      },
+      "observer_day_proxies": 25,
+      "strict_photo_metadata_assets": 71,
+      "strict_photo_metadata_observations": 53
+    }
+  },
+  "distinct_observers_across_cells": 33,
+  "event_site_independence_verified": false,
+  "matched_slots_20_distinct_observer_policy": 33,
+  "matched_slots_30_distinct_observer_policy": 33,
+  "metadata_only": true,
+  "model_eligible": false,
+  "observation_ids_in_multiple_cells": 0,
+  "photo_pixels_accessed": false,
+  "prior_exposure_exclusion_completed": false,
+  "query_end": "2026-12-31",
+  "query_start": "2024-01-01",
+  "repeated_photo_ids_across_observations": 0,
+  "schema": "finder-rank-group-metadata-preflight-v1",
+  "scientific_validation": false,
+  "source_rights_verified": false,
+  "strata_separately": {
+    "GBR": {
+      "cell_count": 3,
+      "distinct_observers": 33,
+      "matched_20_of": 60,
+      "matched_20_slots": 33,
+      "matched_30_of": 90,
+      "matched_30_slots": 33
+    }
+  },
+  "taxonomic_expertise_verified": false,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
