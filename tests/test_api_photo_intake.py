@@ -176,6 +176,62 @@ class ApiPhotoIntake(unittest.TestCase):
         self.assertEqual(out["reasons"]["additional_photos_same_observation"], 1)
         self.assertEqual((rows, out), a.build(p, list(reversed(gs)), list(reversed(ins))))
 
+    def test_v2_size_first_and_observer_species_cap(self):
+        # V2's deterministic policy is fixed before pixels are inspected.
+        def sized(oid, pid, uid, w, ht, tax=TAX):
+            g, i = pair(oid, pid, uid)
+            g.update(speciesKey=tax["gbif_species_key"], taxonKey=tax["gbif_species_key"], species=tax["name"])
+            i["taxon"].update(id=tax["inat_taxon_id"], name=tax["name"])
+            i["community_taxon_id"] = tax["inat_taxon_id"]
+            i["photos"][0].update(original_dimensions={"width": w, "height": ht}, hidden=False, flags=[])
+            return g, i
+        tax2 = {"name": "Examplea alia", "gbif_species_key": 13, "inat_taxon_id": 346}
+        g, i = sized(101, 201, 301, 500, 600)
+        g2, i2 = sized(101, 202, 301, 1000, 1000)
+        g["media"] += g2["media"]; i["photos"] += i2["photos"]
+        # Same observer and species, equal areas: lower photo ID wins even
+        # if the later observation comes first in input order.
+        pairs = [(g, i), sized(102, 200, 301, 1250, 800), sized(103, 204, 302, 700, 500),
+                 sized(104, 205, 301, 800, 800, tax2)]
+        gs, ins = zip(*pairs); p = plan(); p["taxa"] = [TAX, tax2]; p["schema"] = a.PLAN_V2
+        rows, summary = a.build(p, gs, ins)
+        self.assertEqual([x["photo_id"] for x in rows], [200, 204, 205])
+        self.assertEqual(summary["crosschecked_observations"], 4)
+        self.assertEqual(summary["reasons"]["additional_observations_same_observer_species"], 1)
+        self.assertEqual(summary["reasons"]["additional_photos_same_observation"], 1)
+        self.assertEqual(summary["selected_observer_day_proxies"], 2)
+        self.assertEqual(rows[0]["declared_original_dimensions"], {"width": 1250, "height": 800})
+        self.assertFalse(summary["dimensions_verified"])
+        self.assertFalse(rows[0]["model_eligible"])
+        self.assertEqual((rows, summary), a.build(p, list(reversed(gs)), list(reversed(ins))))
+        p["schema"] = a.PLAN
+        legacy, _ = a.build(p, gs, ins)
+        self.assertEqual(len(legacy), 4)
+        self.assertIn(201, [x["photo_id"] for x in legacy])
+        self.assertNotIn("declared_original_dimensions", legacy[0])
+
+    def test_v2_strict_metadata_quality_not_pixels(self):
+        p = plan(); p["schema"] = a.PLAN_V2
+        cases = [("original_dimensions", None, "insufficient_or_invalid_declared_original_dimensions"),
+                 ("original_dimensions", {"width": 399, "height": 1000}, "insufficient_or_invalid_declared_original_dimensions"),
+                 ("original_dimensions", {"width": True, "height": 1000}, "insufficient_or_invalid_declared_original_dimensions"),
+                 ("original_dimensions", {"width": 100000, "height": 100000}, "insufficient_or_invalid_declared_original_dimensions"),
+                 ("hidden", True, "photo_hidden_flagged_or_status_unknown"),
+                 ("hidden", None, "photo_hidden_flagged_or_status_unknown"),
+                 ("flags", ["review"], "photo_hidden_flagged_or_status_unknown"),
+                 ("flags", None, "photo_hidden_flagged_or_status_unknown")]
+        for key, value, reason in cases:
+            with self.subTest(key=key, value=value):
+                g, i = pair(); i["photos"][0].update(original_dimensions={"width": 400, "height": 400}, hidden=False, flags=[])
+                i["photos"][0][key] = value
+                rows, summary = a.build(p, [g], [i]); self.assertEqual(rows, [])
+                self.assertEqual(summary["reasons"][reason], 1)
+        g, i = pair(); i["photos"][0].update(original_dimensions={"width": 400, "height": 400}, hidden=False, flags=[])
+        self.assertEqual(len(a.build(p, [g], [i])[0]), 1)
+        g["media"][0]["creator"] = None
+        rows, summary = a.build(p, [g], [i]); self.assertFalse(rows)
+        self.assertEqual(summary["reasons"]["gbif_creator_required_by_v2"], 1)
+
     def test_cli_private_pins_atomic_and_repeat(self):
         # Existing helper rejects filesystem Git markers. Tests use owner-only non-Git parent.
         with tempfile.TemporaryDirectory() as d:
@@ -203,6 +259,19 @@ class ApiPhotoIntake(unittest.TestCase):
             self.assertEqual(json.loads(raw)["rows"][0]["photo_id"], 201)
             self.assertEqual(subprocess.run(cmd, env=env, capture_output=True).returncode, 2)
             self.assertEqual((root / "candidates.json").read_bytes(), raw)
+            # Same private CLI with explicit V2 plan and distinct output.
+            i["photos"][0].update(original_dimensions={"width": 800, "height": 500}, hidden=False, flags=[])
+            p["schema"] = a.PLAN_V2
+            p["inat_pages"] = [put("inat.json", {"results": [i]})]
+            cmd[cmd.index("--plan-sha256") + 1] = put("plan.json", p)["sha256"]
+            cmd[-1] = "candidates-v2.json"
+            result = subprocess.run(cmd, env=env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            private = json.loads((root / "candidates-v2.json").read_bytes())
+            self.assertEqual(private["schema"], a.OUTPUT_V2)
+            self.assertEqual(private["rows"][0]["declared_original_dimensions"], {"width": 800, "height": 500})
+            self.assertNotIn("photo_id", result.stdout)
+            self.assertFalse(json.loads(result.stdout)["dimensions_verified"])
             # Corrupt a pinned raw blob, never write a replacement output.
             put("inat.json", {"results": []})
             cmd[-1] = "bad.json"

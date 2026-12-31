@@ -15,6 +15,10 @@ from .acanthurus_manifest import COUNTRIES
 
 PLAN = "finder-api-photo-intake-plan-v1"
 OUTPUT = "finder-api-photo-candidates-v1"
+PLAN_V2 = "finder-api-photo-intake-plan-v2"
+OUTPUT_V2 = "finder-api-photo-candidates-v2"
+QUALITY_RULE = "largest_original_per_observation_then_observer_species_v1"
+MIN_ORIGINAL_SIDE = 400
 DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 USAGE = registry.USAGE
 MAX_PAGES = 128
@@ -78,7 +82,7 @@ def read_plan(fd, filename, pin):
     p = h._json(raw, "intake plan")
     registry.keys(p, ("schema", "usage", "country_code", "inat_country_place_id", "as_of",
                       "taxa", "gbif_pages", "inat_pages", "prior", "limit"))
-    require(p["schema"] == PLAN and p["usage"] == USAGE and p["country_code"] in COUNTRIES
+    require(p["schema"] in (PLAN, PLAN_V2) and p["usage"] == USAGE and p["country_code"] in COUNTRIES
             and positive(p["inat_country_place_id"])
             and (p["country_code"] != "BR" or p["inat_country_place_id"] == 6878) and calendar_day(p["as_of"]) == p["as_of"]
             and isinstance(p["as_of"], str) and len(p["as_of"]) == 10
@@ -150,6 +154,7 @@ def photo_identifiers(row, source):
 
 def build(p, gbif, inat):
     reason = Counter()
+    quality_first = p["schema"] == PLAN_V2
     targets = {t["gbif_species_key"]: t for t in p["taxa"]}
     seen_photo, seen_obs = set(p["prior"]["photo_ids"]), set(p["prior"]["observation_ids"])
     # Ignore other datasets (including collection accession/register images).
@@ -276,6 +281,22 @@ def build(p, gbif, inat):
             if creator is not None and not registry.text(creator):
                 reason["gbif_creator_invalid"] += 1
                 continue
+            declared_dims = None
+            if quality_first:
+                dims = ph.get("original_dimensions")
+                if (not isinstance(dims, dict) or not positive(dims.get("width"))
+                        or not positive(dims.get("height"))
+                        or min(dims["width"], dims["height"]) < MIN_ORIGINAL_SIDE
+                        or dims["width"] * dims["height"] > h.MAX_IMAGE_PIXELS):
+                    reason["insufficient_or_invalid_declared_original_dimensions"] += 1
+                    continue
+                if ph.get("hidden") is not False or ph.get("flags") != []:
+                    reason["photo_hidden_flagged_or_status_unknown"] += 1
+                    continue
+                if not registry.text(creator):
+                    reason["gbif_creator_required_by_v2"] += 1
+                    continue
+                declared_dims = {"width": dims["width"], "height": dims["height"]}
             valid.append({"photo_id": pid, "observation_id": oid, "observer_id": uid,
                           "gbif_occurrence_key": g["key"], "dataset_key": DATASET,
                           "taxon": tax, "country_code": p["country_code"], "observed_on": i_day,
@@ -288,10 +309,22 @@ def build(p, gbif, inat):
                           "photo_attribution": ph["attribution"], "gbif_media_creator": creator,
                           "capture_group": None, "duplicate_group": None,
                           "modality": "unknown", "visual_review": "pending",
-                          "model_eligible": False})
+                          "model_eligible": False,
+                          **({"declared_original_dimensions": declared_dims} if quality_first else {})})
         if valid:
+            if quality_first:
+                valid.sort(key=quality_key)
             candidates.append(valid[0])
             reason["additional_photos_same_observation"] += len(valid) - 1
+    # V2 caps per observer/species within this wave before the usual diversity
+    # queue. Size is a declared metadata proxy, not measured image quality.
+    crosschecked_count = len(candidates)
+    if quality_first:
+        best = {}
+        for row in sorted(candidates, key=quality_key):
+            best.setdefault((row["observer_id"], row["taxon"]["name"]), row)
+        reason["additional_observations_same_observer_species"] += len(candidates) - len(best)
+        candidates = sorted(best.values(), key=lambda row: row["observation_id"])
     # Round-robin by smallest historical+selected observer count, then stable IDs.
     # No per-species quota or forced equal class support; observation != capture.
     counts = Counter({int(k): n for k, n in p["prior"]["observer_counts"].items()})
@@ -311,13 +344,25 @@ def build(p, gbif, inat):
             heapq.heappush(heap, (counts[uid], row["observation_id"], row["photo_id"], uid))
     reason["not_selected_limit"] += len(candidates) - len(selected)
     summary = {"gbif_rows": len(gbif), "inat_rows": len(inat),
-               "crosschecked_observations": len(candidates),
+               "crosschecked_observations": crosschecked_count,
                "selected": len(selected),
                "selected_observers": len({x["observer_id"] for x in selected}),
                "selected_new_observers": len({x["observer_id"] for x in selected
                                               if str(x["observer_id"]) not in p["prior"]["observer_counts"]}),
                "reasons": dict(sorted((k, n) for k, n in reason.items() if n))}
+    if quality_first:
+        summary.update({"selection_rule": QUALITY_RULE,
+                        "dimensions_verified": False,
+                        "minimum_declared_side_pixels": MIN_ORIGINAL_SIDE,
+                        "max_per_observer_species_this_wave": 1,
+                        "selected_observer_day_proxies": len({(x["observer_id"], x["observed_on"])
+                                                               for x in selected})})
     return selected, summary
+
+
+def quality_key(row):
+    dims = row["declared_original_dimensions"]
+    return -dims["width"] * dims["height"], row["photo_id"], row["observation_id"]
 
 
 def run(args):
@@ -329,7 +374,7 @@ def run(args):
         require(len(set(nam)) == len(nam) and not v._exists_at(fd, args.output))
         gbif, inat = load_pages(fd, p["gbif_pages"]), load_pages(fd, p["inat_pages"])
         rows, summary = build(p, gbif, inat)
-        obj = {"schema": OUTPUT, "usage": USAGE, "plan_sha256": args.plan_sha256,
+        obj = {"schema": OUTPUT_V2 if p["schema"] == PLAN_V2 else OUTPUT, "usage": USAGE, "plan_sha256": args.plan_sha256,
                "input_pins": {"gbif_pages": p["gbif_pages"], "inat_pages": p["inat_pages"]},
                "rows": rows, "audit": summary, "model_eligible": False,
                "scientific_validation": False, "independence_certified": False}
