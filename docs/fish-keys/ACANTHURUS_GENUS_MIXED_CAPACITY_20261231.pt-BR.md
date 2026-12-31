@@ -84,3 +84,5 @@ treinar ou alegar sucesso científico. A meta ≥80% top-1 independente por
 espécie brasileira não foi demonstrada.
 
 [Resultado agregado](ACANTHURUS_GENUS_MIXED_CAPACITY_AGGREGATE.json).
+
+**Atualização:** a [revisão da exposição e resolução de 800 px](ACANTHURUS_GENUS_QUALITY_EXPOSURE_20261231.pt-BR.md) tornou os três desenhos inviáveis (89/90); nenhuma partição foi liberada.

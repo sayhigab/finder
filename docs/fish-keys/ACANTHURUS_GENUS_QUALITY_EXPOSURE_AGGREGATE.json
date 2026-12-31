@@ -1,0 +1,140 @@
+{
+  "additional_current_groups_excluded": 2,
+  "checked_utc": "2026-12-31T22:26:51.929122+00:00",
+  "designs": {
+    "mixed_min_0_per_region_per_role": {
+      "after_800px_gate": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "after_reconstructed_exposure_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "prior_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 4,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 4,
+        "slots": 90,
+        "structurally_feasible": true
+      }
+    },
+    "mixed_min_1_per_region_per_role": {
+      "after_800px_gate": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "after_reconstructed_exposure_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      },
+      "prior_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": 2,
+        "maximum_matched": 90,
+        "minimum_hall_slack": 2,
+        "slots": 90,
+        "structurally_feasible": true
+      }
+    },
+    "mixed_min_2_per_region_per_role": {
+      "after_800px_gate": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "after_reconstructed_exposure_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      },
+      "prior_known_exclusion": {
+        "arbitrary_observer_removals_guaranteed_by_bound": null,
+        "maximum_matched": 89,
+        "minimum_hall_slack": -1,
+        "slots": 90,
+        "structurally_feasible": false
+      }
+    }
+  },
+  "geographic_transfer_test": false,
+  "image_pixels_fetched": false,
+  "independence_certified": false,
+  "known_base_observers": 95,
+  "known_observers_with_reconstructed_leads": 111,
+  "metadata_only": true,
+  "minimum_original_minor_dimension": 800,
+  "observer_proxies_after_800px_gate": 89,
+  "observer_proxies_after_reconstructed_exclusion": 92,
+  "observer_proxies_before_reconstructed_exclusion": 94,
+  "prior_exposure_exclusions_complete": false,
+  "reconstructed_exact_original_certified": false,
+  "reconstructed_lead_rows": 18,
+  "remaining_by_cell": {
+    "FP/Acanthurus": {
+      "after_800px_gate": 10,
+      "after_reconstructed_exclusion": 10
+    },
+    "FP/Naso": {
+      "after_800px_gate": 4,
+      "after_reconstructed_exclusion": 4
+    },
+    "FP/Zebrasoma": {
+      "after_800px_gate": 5,
+      "after_reconstructed_exclusion": 5
+    },
+    "GBR/Acanthurus": {
+      "after_800px_gate": 20,
+      "after_reconstructed_exclusion": 21
+    },
+    "GBR/Naso": {
+      "after_800px_gate": 16,
+      "after_reconstructed_exclusion": 17
+    },
+    "GBR/Zebrasoma": {
+      "after_800px_gate": 14,
+      "after_reconstructed_exclusion": 14
+    },
+    "HI/Acanthurus": {
+      "after_800px_gate": 33,
+      "after_reconstructed_exclusion": 35
+    },
+    "HI/Naso": {
+      "after_800px_gate": 14,
+      "after_reconstructed_exclusion": 17
+    },
+    "HI/Zebrasoma": {
+      "after_800px_gate": 12,
+      "after_reconstructed_exclusion": 13
+    },
+    "ID/Acanthurus": {
+      "after_800px_gate": 23,
+      "after_reconstructed_exclusion": 25
+    },
+    "ID/Naso": {
+      "after_800px_gate": 21,
+      "after_reconstructed_exclusion": 21
+    },
+    "ID/Zebrasoma": {
+      "after_800px_gate": 17,
+      "after_reconstructed_exclusion": 18
+    }
+  },
+  "schema": "finder-rank-quality-exposure-preflight-v1",
+  "split_created": false
+}
