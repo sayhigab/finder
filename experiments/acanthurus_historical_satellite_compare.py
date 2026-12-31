@@ -101,7 +101,9 @@ def rank_label(vector, rows, feats, method):
     return rows[j]["taxon"]["name"]
 
 
-def run(folder, weights, config):
+def run(folder, weights, config, policy="provenance"):
+    if policy not in ("provenance", components.CURRENT_POLICY):
+        raise ValueError("Unknown replay provenance policy")
     started = time.monotonic()
     # Read/archive only authorized pinned existing development assets.
     with ExitStack() as stack:
@@ -139,7 +141,7 @@ def run(folder, weights, config):
             raise ValueError("Pinned DINO runtime mismatch")
         cached = cache.parse_cache(raw_cache,CACHE,REG,BOX,runtime,gallery,boxes)
         # Do not load held pixels; only selected gallery and satellite bytes.
-        groups = components.components(registry_rows+satrows)
+        groups = components.components(registry_rows+satrows, policy)
         incomplete = {groups[x["record_id"]] for x in registry_rows+satrows if x["source_event"] is None or x["photo_credit"] is None}
         with patch.object(socket.socket,"connect",d._network_blocked), patch.object(socket.socket,"connect_ex",d._network_blocked),patch.object(socket,"create_connection",d._network_blocked):
             import torch
@@ -191,10 +193,11 @@ def run(folder, weights, config):
                 "bank16_registry":REG,"gallery_boxes":BOX,"gallery_cache":CACHE,"gallery_originals":len(gallery),"rights_hold_not_decoded":len(hold),"historical_satellite_queries":len(satrows),
                 "numerical_replay":{"predeclared_max_abs":CACHE_MAX_ABS,"predeclared_min_cosine":CACHE_MIN_COSINE,"actual_max_abs":max(deviations),"actual_min_cosine":min(cosines),"whole_reference_vectors":len(features)},
                 "review_strata":categories,"eligible_nominal_queries_by_source_label":dict(labels),"min_filtered_gallery":min(gallery_counts,default=0),"max_filtered_gallery":max(gallery_counts,default=0),
-                "candidate_comparison_rule":"whole_only_leave_declared_provenance_component_out_v1","gallery_promotion":False,"training_performed":False,"scientific_validation":False,"independence_certified":False,"model_eligible":False,"identified_taxon":None,"confidence":None,"status":"abstain","elapsed_seconds":round(time.monotonic()-started,3)}
+                "candidate_comparison_rule":"whole_only_leave_declared_provenance_component_out_v1" if policy == "provenance" else "whole_only_leave_declared_provenance_component_out_v2","gallery_promotion":False,"training_performed":False,"scientific_validation":False,"independence_certified":False,"model_eligible":False,"identified_taxon":None,"confidence":None,"status":"abstain","elapsed_seconds":round(time.monotonic()-started,3)}
 
 
 if __name__=="__main__":
-    if len(sys.argv)!=4:
-        raise SystemExit("Usage: script private_archive_folder pinned_weights pinned_config")
-    print(json.dumps(run(*map(Path,sys.argv[1:])),sort_keys=True,indent=2,allow_nan=False))
+    if len(sys.argv) not in (4, 5) or (len(sys.argv) == 5 and sys.argv[4] != "--explicit-provenance"):
+        raise SystemExit("Usage: script private_archive_folder pinned_weights pinned_config [--explicit-provenance]")
+    policy = components.CURRENT_POLICY if len(sys.argv) == 5 else "provenance"
+    print(json.dumps(run(*map(Path,sys.argv[1:4]), policy=policy),sort_keys=True,indent=2,allow_nan=False))
