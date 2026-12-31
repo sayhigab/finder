@@ -243,8 +243,20 @@ def documentary_context(name, provenance, records):
 
 
 def run(root, filename, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
-    need(sha(ledger_pin) and sha(corpus_pin))
     obj = private_query(root, filename, query_pin)
+    return _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin)
+
+
+def from_receipt_bytes(raw, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
+    """Consume the actual dual-query receipt in memory, with the same strict checks."""
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_QUERY and sha(query_pin)
+         and hashlib.sha256(raw).hexdigest() == query_pin)
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid_constant)
+    return _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin)
+
+
+def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
+    need(sha(ledger_pin) and sha(corpus_pin))
     names = nominal_names(obj)
     result = []
     for name in names or ["Acanthurus bahianus"]:

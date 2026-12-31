@@ -1,0 +1,133 @@
+"""Upload flow: real input geometry and documentary parser; synthetic model receipt."""
+import contextlib
+import io
+import json
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from PIL import Image
+
+from finder_audit import source_photo_upload as u
+import test_source_photo_candidate_context as fixture
+
+
+def image(size=(400,250)):
+    data = io.BytesIO()
+    Image.new("RGB", size, (55,80,100)).save(data, format="PNG")
+    return data.getvalue()
+
+
+class UploadTest(unittest.TestCase):
+    setUp = fixture.ContextTest.setUp
+    corpus = fixture.ContextTest.corpus
+
+    def options(self):
+        self.corpus([fixture.fact("Acanthurus bahianus")])
+        return dict(root=self.private, registry="registry.json", registry_pin="a"*64,
+                    boxes="boxes.json", boxes_pin="b"*64,
+                    dino_weights="model.safetensors", dino_config="config.json",
+                    bio_weights="bio.bin", bio_config="bio.json",
+                    knowledge=self.knowledge, ledger=self.ledger,
+                    ledger_pin=self.ledger_pin, corpus_pin=self.corpus_pin, usage=u.r.USAGE)
+
+    def test_missing_or_unsuitable_focal_blocks_before_models(self):
+        cases = [
+            ("unknown","unknown","unknown",None,"focal_unclear_or_unknown"),
+            ("context_only","lateral","absent",(0,0,1000,1000),"focal_unclear_or_unknown"),
+            ("unambiguous","other","absent",(0,0,1000,1000),"pose_inadequate_or_unknown"),
+            ("unambiguous","lateral","present",(0,0,1000,1000),"marker_present_or_unknown"),
+            ("unambiguous","lateral","absent",None,"manual_focal_box_required"),
+            ("unambiguous","lateral","absent",(0,0,100,100),"manual_focal_box_invalid_or_small"),
+            ("unambiguous","lateral","absent",(0,0,1000,200),"manual_focal_box_invalid_or_small"),
+        ]
+        opt = self.options()
+        with patch.object(u.dual,"run") as query, patch.object(u.context,"from_receipt_bytes") as ctx:
+            for focal,pose,marker,box,reason in cases:
+                with self.subTest(reason=reason):
+                    out=u.run(image(),focal,pose,marker,box,**opt)
+                    self.assertEqual(out["reason"],reason)
+                    self.assertEqual(out["status"],"abstain")
+                    self.assertIsNone(out["query"])
+                    self.assertIsNone(out["documentary_context"])
+                    self.assertFalse(out["intake"]["fish_presence_verified"])
+            query.assert_not_called()
+            ctx.assert_not_called()
+
+    def test_accepted_receipt_in_memory_no_query_file_and_no_claims(self):
+        opt=self.options()
+        before=set(self.private.iterdir())
+        receipt=fixture.dual()
+        receipt["view_rule"]="whole_and_manual_crop_equal_weight"
+        receipt["copy_screen"]={"mode":"hash_geometry","status":"no_candidates",
+            "compared_reference_assets":7,"hash_candidates":0,"geometry_candidates":0,
+            "geometry_featureless_pairs":0,"candidate_reference_assets":0,
+            "confirmed_duplicates":False,"independence_certified":False}
+        raw=image()
+        with patch.object(u.dual,"run",return_value=receipt) as infer:
+            out=u.run(raw,"unambiguous","oblique","absent",(100,100,900,900),**opt)
+        args=infer.call_args.args
+        self.assertEqual(args[-2:],("hash_geometry",raw))
+        self.assertIsNone(args[5])
+        self.assertEqual(out["intake"]["status"],"declaration_passed")
+        self.assertEqual(out["query"],receipt)
+        ctx=out["documentary_context"]
+        self.assertEqual(ctx["status"],"abstain")
+        self.assertEqual(len(ctx["candidates"]),4)
+        self.assertEqual(ctx["dual_query_sha256"],u.h._digest(
+            (json.dumps(receipt,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()))
+        self.assertTrue(all(c["observed_in_query_photo"] is None for row in ctx["candidates"] for c in row["characters"]))
+        self.assertIsNone(out["identified_taxon"])
+        self.assertFalse(out["scientific_validation"])
+        self.assertFalse(out["intake"]["focal_identity_verified"])
+        self.assertEqual(set(self.private.iterdir()),before)
+
+    def test_copy_candidate_remains_abstention_in_documentary_context(self):
+        opt=self.options()
+        receipt=fixture.dual()
+        receipt.update(reason="digital_copy_candidate_review_required",
+                       view_rule="whole_and_manual_crop_equal_weight",
+                       candidate_reference_assets=0,
+                       candidates={"dinov2_frozen":[],"bioclip_frozen":[]},
+                       agreement={"status":"not_applicable","shared_nominal_candidates_count":None})
+        receipt["copy_screen"]={"mode":"hash_geometry","status":"review_required",
+            "compared_reference_assets":7,"hash_candidates":1,"geometry_candidates":1,
+            "geometry_featureless_pairs":0,"candidate_reference_assets":1,
+            "confirmed_duplicates":False,"independence_certified":False}
+        with patch.object(u.dual,"run",return_value=receipt):
+            out=u.run(image(),"unambiguous","lateral","absent",(100,100,900,900),**opt)
+        self.assertEqual(out["reason"],"digital_copy_candidate_review_required")
+        self.assertEqual(out["documentary_context"]["candidates"],[])
+        self.assertEqual(out["documentary_context"]["copy_screen_status"],"review_required")
+        self.assertIsNone(out["identified_taxon"])
+
+    def test_invalid_input_and_receipt_pin_fail_closed(self):
+        opt=self.options()
+        with patch.object(u.dual,"run") as infer:
+            with self.assertRaises(u.h.NasoFieldError):
+                u.run(b"not an image","unknown","unknown","unknown",None,**opt)
+            with self.assertRaises(u.h.NasoFieldError):
+                u.run(image(),"unknown","unknown","unknown",None,query_pin="f"*64,**opt)
+            infer.assert_not_called()
+        receipt=json.dumps(fixture.dual()).encode()
+        with self.assertRaises(ValueError):
+            u.context.from_receipt_bytes(receipt,"f"*64,self.knowledge,self.ledger,
+                                        self.ledger_pin,self.corpus_pin)
+
+    def test_cli_default_abstention_no_private_paths_or_model_access(self):
+        opt=self.options()
+        flags=["--private-root",str(self.private),"--registry",opt["registry"],
+               "--registry-sha256",opt["registry_pin"],"--boxes",opt["boxes"],
+               "--boxes-sha256",opt["boxes_pin"],"--dino-weights",opt["dino_weights"],
+               "--dino-config",opt["dino_config"],"--bioclip-weights",opt["bio_weights"],
+               "--bioclip-config",opt["bio_config"],"--knowledge",str(self.knowledge),
+               "--species-ledger",str(self.ledger),"--ledger-sha256",self.ledger_pin,
+               "--corpus-sha256",self.corpus_pin,"--usage",u.r.USAGE]
+        stdout, stderr = io.StringIO(),io.StringIO()
+        with patch.object(u.sys,"stdin",SimpleNamespace(isatty=lambda:False,buffer=io.BytesIO(image()))), \
+                patch.object(u.dual,"run") as infer, contextlib.redirect_stdout(stdout),contextlib.redirect_stderr(stderr):
+            self.assertEqual(u.main(flags),0)
+        infer.assert_not_called()
+        self.assertEqual(json.loads(stdout.getvalue())["intake"]["status"],"review_required")
+        self.assertNotIn(str(self.private),stdout.getvalue()+stderr.getvalue())
+        self.assertNotIn("query_sha256",stdout.getvalue())
