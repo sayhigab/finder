@@ -122,15 +122,38 @@ def similarity(a, b, method):
     return result
 
 
-def compare(rows, features, supported):
+def compare(rows, features, supported, *, methods=METHODS, similarity_fn=similarity):
     result = {}
-    for method in METHODS:
+    for method in methods:
         hits = 0
         for i, gallery in supported:
-            j = min(gallery, key=lambda j: (-similarity(features[i], features[j], method), rows[j]["sha256"]))
+            j = min(gallery, key=lambda j: (-similarity_fn(features[i], features[j], method), rows[j]["sha256"]))
             hits += rows[i]["taxon"]["name"] == rows[j]["taxon"]["name"]
         result[method] = {"nominal_neighbor_hits": hits, "supported_queries": len(supported)}
     return result
+
+
+def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary):
+    _, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+    raw = v._private_read(fd, regions_file, d.MAX_MANIFEST, "development region manifest")
+    v._pin(raw, regions_pin, "development region manifest")
+    regions, missing, unusable = read_regions(raw, registry_pin, boxes_pin, gallery)
+    rows = []
+    pixel_floor = 0
+    # Determine the complete common set before any encoder or comparison.
+    for row in gallery:
+        token = row["record_id"]
+        if token not in regions:
+            continue
+        focal = read_focal(fd, row, boxes[token])
+        if any(crop_region(focal, regions[token][part]) is None for part in REGIONS):
+            pixel_floor += 1
+            continue
+        rows.append(row)
+    return rows, boxes, regions, {"reviewed_focal_assets": len(gallery),
+                                  "missing_region_reviews": missing,
+                                  "unusable_region_reviews": unusable,
+                                  "below_region_pixel_floor": pixel_floor}
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin,
@@ -141,22 +164,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        _, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
-        raw = v._private_read(fd, regions_file, d.MAX_MANIFEST, "development region manifest")
-        v._pin(raw, regions_pin, "development region manifest")
-        regions, missing, unusable = read_regions(raw, registry_pin, boxes_pin, gallery)
-        rows = []
-        pixel_floor = 0
-        # Determine the complete common set before any encoder or comparison.
-        for row in gallery:
-            token = row["record_id"]
-            if token not in regions:
-                continue
-            focal = read_focal(fd, row, boxes[token])
-            if any(crop_region(focal, regions[token][part]) is None for part in REGIONS):
-                pixel_floor += 1
-                continue
-            rows.append(row)
+        rows, boxes, regions, counts = reviewed_regions(
+            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
         supported, no_match, no_contrast = query_support(rows)
         labels = len({rows[i]["taxon"]["name"] for i, _ in supported})
         enough = labels >= 2 and bool(supported)
@@ -193,8 +202,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
             "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                         "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
-            "reviewed_focal_assets": len(gallery), "missing_region_reviews": missing,
-            "unusable_region_reviews": unusable, "below_region_pixel_floor": pixel_floor,
+            **counts,
             "common_target_assets": n_targets, "common_control_assets": len(rows)-n_targets,
             "supported_target_taxa": labels, "supported_queries": len(supported),
             "unsupported_queries": n_targets-len(supported), "queries_without_nominal_match": no_match,
