@@ -1,0 +1,163 @@
+{
+  "api_cc_by_or_cc0_photos": 21,
+  "api_observations": 10,
+  "archive_readback_verified": true,
+  "exact_existing_aliases": 1,
+  "excluded_known_observation_or_photo": 4,
+  "independence_certified": false,
+  "intake": {
+    "assets_without_capture_group": 5,
+    "assets_without_source_event": 0,
+    "confidence": null,
+    "declared_source_event_labels": 3,
+    "independence_certified": false,
+    "known_focal_capture_groups": 0,
+    "model_eligible": false,
+    "quarantine_reasons": {},
+    "records": 5,
+    "registry_sha256": "f0612a98d790f731c0e8c847a6f6fef05cd1f805583874cb366e38a949f9cc7e",
+    "review_status": "externally_declared_not_authenticated",
+    "schema": "finder-source-photo-aggregate-v1",
+    "scientific_validation": false,
+    "shared_source_event_labels": 1,
+    "states": {
+      "dev_visual_reviewed": 5
+    },
+    "training_performed": false,
+    "unique_candidate_or_reviewed_assets": 5,
+    "unique_contextual_assets": 0,
+    "unique_development_assets": 5,
+    "usage": "development_only_not_independent"
+  },
+  "known_operational_bank_originals": 85,
+  "metadata_crossbank": {
+    "bytes_verified": false,
+    "candidate_exact_digest_aliases": 0,
+    "candidate_locator_aliases": 0,
+    "candidate_locator_bytes_disagreements": 0,
+    "candidate_modality_disagreements": 0,
+    "candidate_requires_review": 0,
+    "candidate_rights_disagreements": 0,
+    "candidate_rows": 5,
+    "candidate_source_event_label_disagreements": 0,
+    "candidate_taxon_disagreements": 0,
+    "candidate_unmatched_by_this_screen": 5,
+    "independence_certified": false,
+    "metadata_only": true,
+    "model_eligible": false,
+    "reference_rows": 85,
+    "schema": "finder-source-photo-crossbank-v1",
+    "usage": "development_only_not_independent"
+  },
+  "metadata_period_end_inclusive": "2023-12-31",
+  "model_eligible": false,
+  "new_gallery_assets": 0,
+  "new_independent_test_assets": 0,
+  "new_satellite_focal_capture_groups": 0,
+  "new_satellite_observer_day_proxies": 3,
+  "new_satellite_observers": 3,
+  "new_satellite_originals": 5,
+  "operational_gallery_references": 14,
+  "pixel_crossbank": {
+    "bank16_frozen_focal_views": 14,
+    "bank16_original_metadata_count": 85,
+    "bank16_originals_decoded": 84,
+    "bank16_rights_holds_not_decoded": 1,
+    "independence_certified": false,
+    "internal_satellite_min_dhash": 24,
+    "internal_satellite_min_phash": 20,
+    "internal_satellite_pairs": 15,
+    "internal_satellite_union_candidates": 0,
+    "internal_satellite_view_pairs": 60,
+    "model_eligible": false,
+    "query_views": [
+      "whole",
+      "horizontal_mirror"
+    ],
+    "reference_views": [
+      "whole",
+      "existing_frozen_focal_box"
+    ],
+    "rows": [
+      {
+        "candidate_ordinal": 1,
+        "dhash_candidates_le8": 1,
+        "exact_sha_matches_all_registry_metadata": 1,
+        "min_dhash": 0,
+        "min_phash": 0,
+        "phash_candidates_le8": 1,
+        "union_candidates_le8": 1,
+        "view_pairs": 196
+      },
+      {
+        "candidate_ordinal": 2,
+        "dhash_candidates_le8": 0,
+        "exact_sha_matches_all_registry_metadata": 0,
+        "min_dhash": 20,
+        "min_phash": 18,
+        "phash_candidates_le8": 0,
+        "union_candidates_le8": 0,
+        "view_pairs": 196
+      },
+      {
+        "candidate_ordinal": 3,
+        "dhash_candidates_le8": 0,
+        "exact_sha_matches_all_registry_metadata": 0,
+        "min_dhash": 21,
+        "min_phash": 18,
+        "phash_candidates_le8": 0,
+        "union_candidates_le8": 0,
+        "view_pairs": 196
+      },
+      {
+        "candidate_ordinal": 4,
+        "dhash_candidates_le8": 0,
+        "exact_sha_matches_all_registry_metadata": 0,
+        "min_dhash": 20,
+        "min_phash": 22,
+        "phash_candidates_le8": 0,
+        "union_candidates_le8": 0,
+        "view_pairs": 196
+      },
+      {
+        "candidate_ordinal": 5,
+        "dhash_candidates_le8": 0,
+        "exact_sha_matches_all_registry_metadata": 0,
+        "min_dhash": 21,
+        "min_phash": 20,
+        "phash_candidates_le8": 0,
+        "union_candidates_le8": 0,
+        "view_pairs": 196
+      },
+      {
+        "candidate_ordinal": 6,
+        "dhash_candidates_le8": 0,
+        "exact_sha_matches_all_registry_metadata": 0,
+        "min_dhash": 19,
+        "min_phash": 20,
+        "phash_candidates_le8": 0,
+        "union_candidates_le8": 0,
+        "view_pairs": 196
+      }
+    ],
+    "satellite_originals_decoded": 6,
+    "schema": "finder.b.older.crossbank.dev.v1",
+    "threshold": 8
+  },
+  "raw_metadata_sha256": "6cfa276cdebaafe3a289c635ef4263f1398212af0d3bd9601a565ff226c7a6f6",
+  "schema": "finder-acanthurus-bahianus-old-development-v1",
+  "scientific_validation": false,
+  "selected_cc_by_4_confirmed_gbif_media": 6,
+  "selected_observations": 6,
+  "selected_observer_day_proxies": 4,
+  "selected_observers": 3,
+  "selected_original_dimensions_verified": 6,
+  "selection_sha256": "1590574ad54c9b632b721edd58d4f3af44694cda323e29fa31ef514270a2e3a7",
+  "source_event_proxies_not_crossbank_identity": true,
+  "training_performed": false,
+  "visual_quality_counts": {
+    "multiple_fish_surface_refraction": 2,
+    "single_focal_partial_oblique_or_occluded": 2,
+    "single_uncertain_oblique_surface_refraction": 1
+  }
+}
