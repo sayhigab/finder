@@ -1,0 +1,85 @@
+"""Synthetic image transformations; no models, data download or real labels."""
+import io
+import importlib.util
+import unittest
+from unittest.mock import patch
+import numpy as np
+from PIL import Image, ImageDraw, ImageOps
+from finder_audit import source_photo_query_copy_guard as c
+import test_source_photo_retrieval as fixture
+
+
+class CopyGuardTest(unittest.TestCase):
+    setUp = fixture.RetrievalTest.setUp
+    put = fixture.RetrievalTest.put
+
+    def image(self, seed):
+        rng = np.random.default_rng(seed)
+        return Image.fromarray(rng.integers(0, 256, (250, 400, 3), dtype=np.uint8))
+
+    def row(self, im, name):
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        raw = buf.getvalue()
+        return {"file": name, "bytes": len(raw), "sha256": self.put(name, raw)}
+
+    def test_transform_hashes_both_directions(self):
+        im = self.image(5)
+        a = c.fingerprints(im)
+        for variant in (ImageOps.mirror(im), im.transpose(Image.Transpose.ROTATE_90),
+                        im.crop((40, 25, 360, 225))):
+            b = c.fingerprints(variant)
+            self.assertTrue(c.hash_candidate(a, b))
+            self.assertTrue(c.hash_candidate(b, a))
+
+    def test_candidate_only_aggregate_no_identity_or_certification(self):
+        im = self.image(8)
+        rows = [self.row(im, "private.png"), self.row(self.image(9), "other.png")]
+        with c.v._root_fd(self.root) as fd:
+            result = c.screen(fd, ImageOps.mirror(im), rows, "hash")
+        self.assertEqual(result["status"], "review_required")
+        self.assertEqual(result["compared_reference_assets"], 2)
+        self.assertEqual(result["candidate_reference_assets"], 1)
+        self.assertFalse(result["confirmed_duplicates"])
+        self.assertFalse(result["independence_certified"])
+        self.assertNotIn("private", str(result))
+
+    def test_no_candidate_and_off_are_not_independence(self):
+        im = self.image(40)
+        rows = [self.row(self.image(12), "other.png")]
+        with c.v._root_fd(self.root) as fd:
+            for mode, status in (("off", "not_run"), ("hash", "no_candidates")):
+                result = c.screen(fd, im, rows, mode)
+                self.assertEqual(result["status"], status)
+                self.assertFalse(result["independence_certified"])
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "optional geometry extra")
+    def test_geometry_recovers_offcenter_transformed_copy_without_hash_gate(self):
+        rng = np.random.default_rng(17)
+        im = Image.new("RGB", (640, 480), (25, 34, 42))
+        draw = ImageDraw.Draw(im)
+        for _ in range(170):
+            x, y = (int(z) for z in rng.integers((5, 5), (600, 445)))
+            w, h = (int(z) for z in rng.integers(6, 36, 2))
+            color = tuple(int(z) for z in rng.integers(30, 255, 3))
+            draw.rectangle((x, y, x+w, y+h), fill=color)
+        query = ImageOps.mirror(im.crop((35, 30, 470, 340)))
+        row = self.row(im, "private.png")
+        with c.v._root_fd(self.root) as fd:
+            result = c.screen(fd, query, [row], "hash_geometry")
+        self.assertEqual(result["status"], "review_required")
+        self.assertEqual(result["geometry_candidates"], 1)
+        self.assertEqual(result["candidate_reference_assets"], 1)
+        self.assertFalse(result["independence_certified"])
+
+    def test_budget_pin_and_required_geometry_dependency(self):
+        im = self.image(8)
+        row = self.row(im, "private.png")
+        with c.v._root_fd(self.root) as fd:
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen(fd, im, [row] * (c.MAX_REFERENCES + 1), "hash")
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen(fd, im, [dict(row, sha256="a"*64)], "hash")
+            with patch.object(c.g, "_opencv", side_effect=RuntimeError("not installed")):
+                with self.assertRaises(RuntimeError):
+                    c.screen(fd, im, [row], "hash_geometry")
