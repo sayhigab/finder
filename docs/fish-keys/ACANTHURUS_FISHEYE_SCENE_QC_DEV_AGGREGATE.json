@@ -1,0 +1,52 @@
+{
+  "clips": 7,
+  "cross_clip_distinct_pairs_masked": 1,
+  "cross_clip_distinct_pairs_raw": 21,
+  "cross_clip_masked_only": 3,
+  "cross_clip_raw_all_inliers_in_both_regions": 150,
+  "cross_clip_raw_and_masked": 6,
+  "cross_clip_raw_majority_inliers_in_both_regions": 156,
+  "cross_clip_raw_only": 150,
+  "frames": 21,
+  "group_independence_certified": false,
+  "identity_certified": false,
+  "opencv_version": "4.12.0",
+  "pairs": {
+    "cross_clip": {
+      "exact_bytes": 0,
+      "masked": 9,
+      "pairs": 189,
+      "raw": 156
+    },
+    "same_clip": {
+      "exact_bytes": 0,
+      "masked": 21,
+      "pairs": 21,
+      "raw": 21
+    }
+  },
+  "regions_excluded": [
+    [
+      0.0,
+      0.0,
+      0.22,
+      0.08
+    ],
+    [
+      0.8,
+      0.0,
+      1.0,
+      0.25
+    ],
+    [
+      0.0,
+      0.84,
+      1.0,
+      1.0
+    ]
+  ],
+  "schema": "finder-video-scene-qc-development-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
