@@ -17,7 +17,12 @@ sem symlink/hardlink. Passe o SHA-256 desse JSON, não da foto.
 O pin garante identidade de bytes, **não** autentica que a execução dos
 encoders foi realizada. O módulo valida o esquema da entrada, abstain,
 flags negativas, confiança/táxon/rank nulos, listas, papéis, suporte e
-consistência da indicação de concordância. Nenhuma das listas admite
+consistência da indicação de concordância. Aceita tanto o v1 histórico sem
+`copy_screen` quanto o v1 que inclui a guarda de cópias, validando todos os
+campos e contagens do novo bloco. Se a consulta foi bloqueada por
+`digital_copy_candidate_review_required`, exige listas vazias, zero
+referências usadas no ranking e preserva o motivo; não recupera fatos de
+uma espécie que não foi sugerida. Nenhuma das listas admite
 nomes fora dos quatro táxons abaixo.
 
 Passe o ledger WoRMS e seu SHA independente, mais o SHA do corpus no formato
@@ -82,6 +87,9 @@ Todo candidato tem todos os IDs permitidos. Para cada caráter:
   **não** significa ausência biológica ou estado desconhecido da espécie
   em toda literatura.
 
+A resposta conserva `dual_query_reason` e `copy_screen_status`
+(`legacy_not_reported` quando o JSON antigo não possui a guarda), distinguindo
+consulta bloqueada de insuficiência de suporte.
 A resposta sempre contém `status: abstain`, identificação e rank
 suportado nulos, `confidence: null`, `inference_eligible: false` e as
 demais flags negativas de treino, modelo, independência, validação e

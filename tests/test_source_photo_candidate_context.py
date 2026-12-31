@@ -129,6 +129,53 @@ class ContextTest(unittest.TestCase):
         self.assertNotIn("never emit",json.dumps(out))
         self.assertEqual(out["candidates"][-1]["role"],"control_distractor")
 
+    def test_new_copy_screen_consistency_and_abstention(self):
+        self.corpus([fact("Acanthurus bahianus")])
+        obj=dual()
+        screen={"mode":"hash_geometry","status":"no_candidates","compared_reference_assets":7,
+                "hash_candidates":0,"geometry_candidates":0,"geometry_featureless_pairs":1,
+                "candidate_reference_assets":0,"confirmed_duplicates":False,"independence_certified":False}
+        obj["copy_screen"]=screen
+        out=self.cli(self.flags(obj))
+        self.assertEqual(len(out["candidates"]),4)
+        self.assertEqual(out["copy_screen_status"],"no_candidates")
+        blocked=copy.deepcopy(obj)
+        blocked["copy_screen"].update(status="review_required",hash_candidates=1,
+                                      geometry_candidates=1,candidate_reference_assets=1)
+        blocked.update(reason="digital_copy_candidate_review_required",candidate_reference_assets=0,
+                       candidates={"dinov2_frozen":[],"bioclip_frozen":[]},
+                       agreement={"status":"not_applicable","shared_nominal_candidates_count":None})
+        out=self.cli(self.flags(blocked))
+        self.assertEqual(out["candidates"],[])
+        self.assertEqual(out["dual_query_reason"], "digital_copy_candidate_review_required")
+        self.assertEqual(out["copy_screen_status"],"review_required")
+        for field,value in (("confirmed_duplicates",True),("independence_certified",True),
+                            ("compared_reference_assets",6),("candidate_reference_assets",0),
+                            ("geometry_candidates",2),("mode","off"),("status","no_candidates")):
+            mutant=copy.deepcopy(blocked)
+            mutant["copy_screen"][field]=value
+            with self.subTest(field=field):
+                self.cli(self.flags(mutant),False)
+        mutant=copy.deepcopy(blocked)
+        mutant["candidates"]=obj["candidates"]
+        self.cli(self.flags(mutant),False)
+        mutant=copy.deepcopy(blocked)
+        del mutant["copy_screen"]
+        self.cli(self.flags(mutant),False)
+
+    def test_legacy_and_explicit_off_are_distinct(self):
+        self.corpus([fact("Acanthurus bahianus")])
+        obj=dual()
+        out=self.cli(self.flags(obj))
+        self.assertEqual(out["copy_screen_status"],"legacy_not_reported")
+        obj["copy_screen"]={"mode":"off","status":"not_run","compared_reference_assets":0,
+                            "hash_candidates":0,"geometry_candidates":0,"geometry_featureless_pairs":0,
+                            "candidate_reference_assets":0,"confirmed_duplicates":False,"independence_certified":False}
+        out=self.cli(self.flags(obj))
+        self.assertEqual(out["copy_screen_status"],"not_run")
+        obj["copy_screen"]["hash_candidates"]=1
+        self.cli(self.flags(obj),False)
+
     def test_forbid_all_inference_flags_ranks_and_names(self):
         self.corpus([fact("Acanthurus bahianus")])
         for field,value in (("status","identified"),("model_eligible",True),("confidence",0),

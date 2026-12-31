@@ -93,8 +93,42 @@ def private_query(root, filename, pin):
     return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid_constant)
 
 
+COPY_SCREEN_FIELDS = ("mode", "status", "compared_reference_assets", "hash_candidates",
+                      "geometry_candidates", "geometry_featureless_pairs",
+                      "candidate_reference_assets", "confirmed_duplicates",
+                      "independence_certified")
+
+
+def validate_copy_screen(screen, selected, minimum, available):
+    # The only supported extension to legacy v1 input. Stay stdlib-only.
+    keys(screen, COPY_SCREEN_FIELDS)
+    mode, status = screen["mode"], screen["status"]
+    need(mode in ("off", "hash", "hash_geometry") and
+         screen["confirmed_duplicates"] is False and screen["independence_certified"] is False)
+    count_fields = COPY_SCREEN_FIELDS[2:7]
+    need(all(type(screen[x]) is int and 0 <= screen[x] <= 128 for x in count_fields))
+    compared, hashed, geometric, featureless, candidates = (screen[x] for x in count_fields)
+    need(max(hashed, geometric) <= candidates <= min(compared, hashed+geometric)
+         and geometric + featureless <= compared)
+    if mode == "off":
+        need(status == "not_run" and compared == hashed == geometric == featureless == candidates == 0)
+        return False
+    if mode == "hash":
+        need(geometric == featureless == 0)
+    expected = "review_required" if candidates else "no_candidates" if compared else "no_references"
+    need(status == expected and minimum <= compared <= available)
+    if candidates:
+        # The producer withholds the entire ranking pending review, without
+        # erasing support or claiming confirmed copies.
+        need(selected == 0)
+        return True
+    need(compared == selected)
+    return False
+
+
 def nominal_names(obj):
-    keys(obj, FIELDS)
+    need(isinstance(obj, dict))
+    keys(obj, (*FIELDS, "copy_screen") if "copy_screen" in obj else FIELDS)
     need(obj["schema"] == SCHEMA and obj["status"] == "abstain" and obj["usage"] == USAGE
          and obj["pretraining_overlap"] == "unknown_not_certified"
          and obj["origin"] in ("known_bytes_provenance_missing", "known_bytes_source_groups_excluded",
@@ -124,11 +158,18 @@ def nominal_names(obj):
     need(all(type(obj[x]) is int and 0 <= obj[x] <= 512 for x in counts))
     n = obj["supported_target_taxa"]
     controls = obj["control_reference_assets"]
+    available = obj["reviewed_gallery_assets"] - obj["excluded_gallery_assets"]
+    selected = obj["candidate_reference_assets"]
+    minimum = 2*n + controls
     need(n <= 3 and obj["control_missing"] is (controls == 0)
-         and 2*n + controls <= obj["candidate_reference_assets"]
-         <= obj["reviewed_gallery_assets"] - obj["excluded_gallery_assets"])
-    enough = n >= 2
-    need(obj["reason"] == ("unknown_rejection_not_validated" if enough else "insufficient_gallery_support"))
+         and 0 <= selected <= available and minimum <= available)
+    blocked = (validate_copy_screen(obj["copy_screen"], selected, minimum, available)
+               if "copy_screen" in obj else False)
+    if not blocked:
+        need(minimum <= selected)
+    enough = n >= 2 and not blocked
+    need(obj["reason"] == ("digital_copy_candidate_review_required" if blocked else
+                           "unknown_rejection_not_validated" if enough else "insufficient_gallery_support"))
     if obj["origin"] == "known_bytes_provenance_missing":
         need(n == controls == obj["candidate_reference_assets"] == 0
              and obj["excluded_gallery_assets"] == obj["reviewed_gallery_assets"])
@@ -219,6 +260,8 @@ def run(root, filename, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
             "independence_certified": False, "unknown_rejection_validated": False,
             "confidence": None, "identified_taxon": None, "supported_taxonomic_rank": None,
             "dual_query_sha256": query_pin, "ledger_sha256": ledger_pin, "corpus_sha256": corpus_pin,
+            "dual_query_reason": obj["reason"],
+            "copy_screen_status": obj["copy_screen"]["status"] if "copy_screen" in obj else "legacy_not_reported",
             "candidates": result,
             "limitations": ["Alphabetical union of nominal candidate lists, never an identification or ranking.",
                             "Facts are source-specific documentary statements, not observations of the query photo.",
