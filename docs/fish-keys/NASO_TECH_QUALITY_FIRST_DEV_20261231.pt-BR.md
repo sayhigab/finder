@@ -140,3 +140,16 @@ classificador treinado, precisamos de amostra suficiente, rótulo de
 identificação verificado, desenho agrupado prospectivo e calibração com
 rejeição dos desconhecidos. Não treinar ou promover informação com menos
 suporte para fabricar um número.
+
+### Contrato executável para repetir a triagem em outros gêneros
+
+O [comando offline de triagem de prévias](SOURCE_PHOTO_PREVIEW_GATE_DEV.pt-BR.md)
+permite reaplicar a regra, sem pesos ou rede, a um manifesto pinado de
+prévia RGB e duas declarações de revisão. Retorna contagens e uma seleção
+opcional privada, nunca rótulos ou autorização para usar o original. Rodado
+com as 23 prévias anônimas do lote 2: 10 aceitas, 13 contextuais, exatamente
+os mesmos dez IDs privados e caixas normalizadas da reconciliação anterior.
+O arquivo privado foi criado em modo 0600. Nenhuma aquisição, inferência,
+verificação de licença ou qualidade do original é declarada pela triagem;
+esses gates continuam necessários após a seleção. Não usar as proporções
+observadas como regra de validação de espécie.
