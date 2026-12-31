@@ -1,0 +1,154 @@
+{
+  "apparent_category_counts": {
+    "caudal_posterior_margin_colour": {
+      "other": 1,
+      "unknown": 2,
+      "warm_yellow_orange": 2
+    },
+    "dorsal_margin_colour": {
+      "unknown": 5
+    }
+  },
+  "apparently_agreed_but_uncertain_counts": {
+    "caudal_posterior_margin_colour": {
+      "other": 1,
+      "warm_yellow_orange": 2
+    },
+    "dorsal_margin_colour": {}
+  },
+  "biological_state_confirmed": false,
+  "comparison_ready_category_counts": {
+    "caudal_posterior_margin_colour": {
+      "unknown": 5
+    },
+    "dorsal_margin_colour": {
+      "unknown": 5
+    }
+  },
+  "comparison_scope": "apparent_underwater_hue_vs_documentary_literal_not_biological_state",
+  "confidence": null,
+  "corpus_sha256": "fb4479abca13b09b791bbb930df0fc105c8a6367be47b757fb9ab2b123994e1b",
+  "documentary_only": true,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "inference_eligible": false,
+  "ledger_sha256": "d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4",
+  "mapping_authority_certified": false,
+  "mapping_sha256": "38986aca675729c2a6f2d2494e91de1a2d4d1b8712feb6b5117403d2c8049c21",
+  "model_eligible": false,
+  "observation_count": 5,
+  "photo_geometry_verified": false,
+  "schema": "finder-apparent-colour-documentary-development-aggregate-v1",
+  "scientific_validation": false,
+  "status": "abstain",
+  "supported_taxonomic_rank": null,
+  "taxa": [
+    {
+      "characters": [
+        {
+          "absent_evidence_comparison": null,
+          "caution_status": "none_declared",
+          "character_id": "caudal_posterior_margin_colour",
+          "comparison_counts_by_record": [
+            {
+              "unavailable_or_uncertain": 5
+            }
+          ],
+          "retrieved_records": 1
+        },
+        {
+          "absent_evidence_comparison": null,
+          "caution_status": "externally_declared_not_authenticated",
+          "character_id": "dorsal_margin_colour",
+          "comparison_counts_by_record": [
+            {
+              "documentary_conflict_caution": 5
+            }
+          ],
+          "retrieved_records": 1
+        }
+      ],
+      "name": "Acanthurus bahianus"
+    },
+    {
+      "characters": [
+        {
+          "absent_evidence_comparison": null,
+          "caution_status": "none_declared",
+          "character_id": "caudal_posterior_margin_colour",
+          "comparison_counts_by_record": [
+            {
+              "unavailable_or_uncertain": 5
+            }
+          ],
+          "retrieved_records": 1
+        },
+        {
+          "absent_evidence_comparison": {
+            "unavailable_or_uncertain": 5
+          },
+          "caution_status": "none_declared",
+          "character_id": "dorsal_margin_colour",
+          "comparison_counts_by_record": [],
+          "retrieved_records": 0
+        }
+      ],
+      "name": "Acanthurus chirurgus"
+    },
+    {
+      "characters": [
+        {
+          "absent_evidence_comparison": {
+            "unavailable_or_uncertain": 5
+          },
+          "caution_status": "none_declared",
+          "character_id": "caudal_posterior_margin_colour",
+          "comparison_counts_by_record": [],
+          "retrieved_records": 0
+        },
+        {
+          "absent_evidence_comparison": {
+            "unavailable_or_uncertain": 5
+          },
+          "caution_status": "none_declared",
+          "character_id": "dorsal_margin_colour",
+          "comparison_counts_by_record": [],
+          "retrieved_records": 0
+        }
+      ],
+      "name": "Acanthurus coeruleus"
+    },
+    {
+      "characters": [
+        {
+          "absent_evidence_comparison": null,
+          "caution_status": "none_declared",
+          "character_id": "caudal_posterior_margin_colour",
+          "comparison_counts_by_record": [
+            {
+              "unavailable_or_uncertain": 5
+            },
+            {
+              "unavailable_or_uncertain": 5
+            }
+          ],
+          "retrieved_records": 2
+        },
+        {
+          "absent_evidence_comparison": null,
+          "caution_status": "externally_declared_not_authenticated",
+          "character_id": "dorsal_margin_colour",
+          "comparison_counts_by_record": [
+            {
+              "documentary_conflict_caution": 5
+            }
+          ],
+          "retrieved_records": 1
+        }
+      ],
+      "name": "Acanthurus tractus"
+    }
+  ],
+  "training_performed": false,
+  "unknown_rejection_validated": false
+}
