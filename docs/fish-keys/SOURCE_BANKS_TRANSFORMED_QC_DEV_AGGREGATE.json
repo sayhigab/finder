@@ -1,0 +1,40 @@
+{
+  "algorithms": [
+    "dhash64",
+    "phash64"
+  ],
+  "assets_checked_exact_bytes": 83,
+  "assets_screened": 81,
+  "complete_for_screened_assets": true,
+  "exact_original_sha_unique": 81,
+  "excluded_formats": [
+    "RGB TIFF",
+    "CMYK JPEG"
+  ],
+  "excluded_unsupported_format": 2,
+  "hash_comparisons": 71280,
+  "independence_certified": false,
+  "no_duplicate_claim": false,
+  "pair_count": {
+    "Acanthurus_bank": 1176,
+    "Naso_controlled": 496,
+    "cross_genus_banks": 1568
+  },
+  "raw_candidate_pairs": {
+    "Naso_controlled": 3
+  },
+  "schema": "finder-source-banks-near-duplicate-dev-v1",
+  "scientific_validation": false,
+  "threshold_hamming": 6,
+  "training_performed": false,
+  "transform_rule": "raw pair, raw vs one mirror/90/180/270 rotation/80 percent centered crop in both directions",
+  "transformed_candidate_pairs": {},
+  "union_candidate_pairs": 3,
+  "usage": "development_only_not_independent",
+  "visual_reconciliation": {
+    "digitally_distinct_candidate_pairs": 3,
+    "same_asset_repeated_across_pair_relationships_not_counted_twice": true,
+    "three_raw_candidates_reviewed_twice": true,
+    "unresolved_candidate_pairs": 0
+  }
+}
