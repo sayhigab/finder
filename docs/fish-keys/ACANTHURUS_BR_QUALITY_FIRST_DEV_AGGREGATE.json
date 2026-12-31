@@ -1,0 +1,128 @@
+{
+  "gallery_unchanged": true,
+  "independence_certified": false,
+  "metadata": {
+    "candidate_previews": 5,
+    "distinct_new_author_day_proxies": 4,
+    "distinct_prior_known_authors": 3,
+    "research_grade_observations": 19,
+    "strict_open_photo_rows": 36
+  },
+  "model_eligible": false,
+  "operational_gallery_assets": 14,
+  "original_dual_visual_accepted": 3,
+  "originals_downloaded": 3,
+  "originals_not_downloaded": 2,
+  "preview_gate": {
+    "accepted_previews": 3,
+    "context_previews": 2,
+    "independence_certified": false,
+    "manifest_sha256": "59a824e8c2b7bbcb2d31d772f2c76187c4989dabd525ac3891b2f58eac5207e0",
+    "model_eligible": false,
+    "original_acquisition_performed": false,
+    "original_quality_verified": false,
+    "primary_reason_counts": {
+      "accepted_preview": 3,
+      "context_focal": 2
+    },
+    "private_selection_written": true,
+    "quarantined_previews": 0,
+    "review_status": "externally_declared_not_authenticated",
+    "reviewed_previews": 5,
+    "rights_verified": false,
+    "rule": "exif_oriented_normalized_1000_union_iou70_area5_min160x90",
+    "schema": "finder-source-photo-preview-gate-v1",
+    "scientific_validation": false,
+    "source_labels_created": false,
+    "training_performed": false,
+    "usage": "development_only_not_independent"
+  },
+  "queries": [
+    {
+      "agreement": "top_nominal_same",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 1,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus bahianus",
+        "dinov2_frozen": "Acanthurus bahianus"
+      },
+      "view": "whole"
+    },
+    {
+      "agreement": "top_nominal_same",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 1,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus bahianus",
+        "dinov2_frozen": "Acanthurus bahianus"
+      },
+      "view": "combined"
+    },
+    {
+      "agreement": "top_nominal_same",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 2,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus tractus",
+        "dinov2_frozen": "Acanthurus tractus"
+      },
+      "view": "whole"
+    },
+    {
+      "agreement": "top_nominal_same",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 2,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus tractus",
+        "dinov2_frozen": "Acanthurus tractus"
+      },
+      "view": "combined"
+    },
+    {
+      "agreement": "top_nominal_different",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 3,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus coeruleus",
+        "dinov2_frozen": "Acanthurus tractus"
+      },
+      "view": "whole"
+    },
+    {
+      "agreement": "top_nominal_different",
+      "confidence": null,
+      "considered_gallery_assets": 13,
+      "excluded_same_credit_gallery_assets": 1,
+      "query": 3,
+      "status": "abstain",
+      "top_nominal": {
+        "bioclip_frozen": "Acanthurus chirurgus",
+        "dinov2_frozen": "Acanthurus tractus"
+      },
+      "view": "combined"
+    }
+  ],
+  "registry_records": 85,
+  "rights_hold_reapplied": true,
+  "schema": "finder-bahianus-quality-first-development-v1",
+  "scientific_validation": false,
+  "screen_exact_or_near_candidates": 0,
+  "screen_pairs": 255,
+  "supplementary_original_reviews_agree": 3,
+  "training_performed": false
+}
