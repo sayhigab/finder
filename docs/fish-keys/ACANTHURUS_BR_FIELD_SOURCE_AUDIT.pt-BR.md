@@ -85,3 +85,31 @@ No texto de novos registros (p.15), há dois relatos de *coeruleus* em SC, um ju
 Duas leituras independentes em 30/12/2026 das fichas públicas [*bahianus*](https://www.ecoregistros.org/folha/Acanthurus-bahianus), [*chirurgus*](https://www.ecoregistros.org/folha/Acanthurus-chirurgus) e [*coeruleus*](https://www.ecoregistros.org/folha/Acanthurus-coeruleus), incluindo a [galeria completa de *coeruleus*](https://www.ecoregistros.org/site_br/vermas.php?idtiporegistro=1&sp=9795), HTTP 200 na consulta direta do primeiro leitor. O filtro de país exigiu cadastro na segunda leitura; o recorte abaixo é manual pelo país exibido nas páginas públicas, sem contornar a restrição. Fichas globais declaram, respectivamente, 2, 5 e 15 fotografias; destas, 2, 4 e 6 declaram captura no Brasil. Das doze fotos brasileiras, cinco declaram captura a partir de 2024 (0/3/2). As cinco compartilham autor e localidade de captura, em três datas de março de 2025; não são cinco indivíduos ou coortes independentes. Sem comparar pixels ou vínculos de originais, não é possível excluir coincidência com outras bases. As fichas são contribuições comunitárias, não rótulos confirmados por dupla análise científica.
 
 Os [termos oficiais](https://www.ecoregistros.org/site/terminosycondiciones.php), itens 1, 2, 3, 6, 7 e 15, distinguem a autorização de publicação na plataforma de direitos de terceiros; o uso de material fotográfico exige autorização específica do respectivo autor. O site admite contribuições antes da moderação e tem exceções científicas à regra de animais em liberdade. Ausência de licença permissiva individual e de confirmação de direitos/identidade/modo de captura implica **zero fotos elegíveis**. Não incorporamos registros individuais, nomes de observadores, imagens ou caracteres diagnósticos; nenhuma mídia foi aberta ou baixada e nenhum contato externo realizado. Esta via não resolve a independência requerida e fica apenas como prospecção futura condicionada à autorização.
+
+### Abrolhos, Rolim et al. 2022: correspondência direta no GlobalArchive
+
+Em 31/12/2026, [Rolim et al. (2022)](https://doi.org/10.3389/fmars.2022.701244)
+e [Tabela S2, página PDF 9](https://public-pages-files-2025.frontiersin.org/articles/701244/file/data_sheet_1.pdf/701244_supplementary-materials_datasheets_1_pdf/2#page=9)
+foram consultados para testar uma fonte brasileira de vídeos, em vez de
+repetir uma busca geral por fotos. Dos 73 lançamentos analíticos de 30 min
+em março de 2017, os habitats tinham 16, 30 e 27 lançamentos. As frequências
+publicadas, convertidas ao inteiro compatível com cada denominador, dão
+34 lançamentos com detecção nominal de *A. bahianus* (6+20+8), 2 de
+*A. chirurgus* (0+2+0) e 25 de *A. coeruleus* (3+20+2). A soma de MaxN
+(117/2/105 nessa ordem) não é quantidade de fotografias nem de indivíduos
+independentes. Os autores usaram guia de 2005; nomes atuais exigiriam
+revisão. Uma campanha não satisfaria por si só o suporte por espécie.
+
+O [catálogo GlobalArchive 2.0, campanha 191](https://globalarchive.org/ui/main/campaigns/191/)
+identifica explicitamente `2017-03_PNMAbrolhosBrazil_stereo-BRUVs`, projeto
+Effectiveness of Marine Protected Areas, Brazil, curadoria da primeira
+autora, nome e mês compatíveis com o artigo. Metadados públicos: 90
+amostras, 87 com 22.895 anotações 2D; conjunto de texto legado EventMeasure,
+sem anotações 3D ou de comprimento registradas na página. O catálogo
+informa planejamento de 60 min e distância 200 m, contra protocolo de
+30 min e 250 m no artigo; não reconciliamos automaticamente o acervo bruto
+com as 73 amostras analisadas. O projeto declara anotações não compartilhadas
+publicamente; não se localizaram vídeos originais ou licença individual,
+apenas metadados de amostra. Nenhum login, solicitação ou acesso às
+anotações foi feito. A fonte fica documental, zero fotografias ou grupos
+novos elegíveis. Não confundir com o homônimo Houtman Abrolhos australiano.
