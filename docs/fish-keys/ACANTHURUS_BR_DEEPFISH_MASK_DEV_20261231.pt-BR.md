@@ -72,3 +72,46 @@ PYTHONPATH=src:. python -m experiments.deepfish_mask_dev \\
 ```
 
 Resultados somente após execução real.
+
+## Executado: 30 cenas reais, 16 máscaras positivas
+
+O arquivo integral foi readquirido após perda do workspace e conferido
+pelo SHA-256 dos autores. A seleção fixa aprovou todos os 30 pares
+imagem/máscara, 16 positivos e 14 vazios, nenhuma duplicata exata de
+imagem entre selecionadas e anteriores e nenhum prefixo literal
+anterior reutilizado. Máscaras binárias e dimensões compatíveis; não
+houve substituição. Snapshot privado de 4.775.100 bytes foi
+verificado e preservado, sem publicar mídia nem IDs.
+
+[Resultados agregados](ACANTHURUS_BR_DEEPFISH_MASK_DEV_AGGREGATE.json),
+PyTorch 2.6.0+cpu / Transformers 4.51.3, quatro threads,
+mediana 8,26 s por imagem (apenas inferência).
+
+| Método | IoU média caixa da união | IoU >=0,5 (16) | Cobertura média foreground | Cobertura >=90% (16) | Área média |
+|---|---:|---:|---:|---:|---:|
+| Integral | 0,0476 | 0 | 100% | 16 | 100% |
+| Centro 80% | 0,0638 | 0 | 89,80% | 12 | 64% |
+| OWLv2 | 0,7743 | 14 | 90,14% | 12 | 4,54% |
+
+O detector conseguiu uma caixa muito mais focal nessas cenas
+positivas, preservando em média 90,14% dos pixels anotados. Quatro de
+16 ficaram abaixo de 90% de cobertura, portanto não podemos
+presumir que estruturas taxonômicas importantes permaneçam. Área
+pequena e IoU alta não certificam retenção individual de nadadeira,
+cauda ou espécie. A máscara pode ser união de vários indivíduos.
+
+Nas vazias, **14/14 receberam caixas não vazias** novamente.
+Escores vazios 0,0504–0,3992 (mediana 0,1396); positivos
+0,2437–0,5862 (mediana 0,4632). Faixas sobrepostas, sem limiar
+selecionado. Não existe garantia de presença ao retornar uma caixa.
+Assim, o caminho promissor é usar propostas como auxílio opcional
+para localizar e comparar características, sem cortar de modo
+irreversível nem aceitar espécie ou presença automaticamente.
+Manter imagem inteira e possibilidade de abstenção. A etapa seguinte
+de identificação deve priorizar fontes e diagnóstico de Acanthurus
+em vez de acumular novos testes genéricos semelhantes.
+
+Nenhum resultado é acurácia de espécie. Rótulos/máscaras da fonte
+não tiveram uma segunda revisão visual independente; prefixos
+não são eventos comprovados, e sobreposição com pré-treino
+não pode ser excluída.

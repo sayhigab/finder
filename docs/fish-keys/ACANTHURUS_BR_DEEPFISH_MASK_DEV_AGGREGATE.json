@@ -1,0 +1,86 @@
+{
+  "event_independence_certified": false,
+  "exact_selected_image_duplicates": 0,
+  "median_detection_seconds": 8.262728231499977,
+  "model_eligible": false,
+  "model_revision": "2a1560802f8cf3c408fec9b809d705f56a2f7146",
+  "model_weight_sha256": "c4a566429e6b2c015abacb53087bf673260486c369a84e626e9b09fe57ca316d",
+  "nonempty_proposals": {
+    "empty": 14,
+    "valid": 16
+  },
+  "positive_mask_metrics": {
+    "center_80_percent": {
+      "foreground_coverage_at_least_0_9": 12,
+      "images": 16,
+      "iou_at_least_0_5": 0,
+      "mean_foreground_coverage": 0.8980184684403766,
+      "mean_proposal_area_fraction": 0.64,
+      "mean_union_bbox_iou": 0.06377054375098912,
+      "median_union_bbox_iou": 0.044972403785241824
+    },
+    "owlv2_top_proposal": {
+      "foreground_coverage_at_least_0_9": 12,
+      "images": 16,
+      "iou_at_least_0_5": 14,
+      "mean_foreground_coverage": 0.9014376173248003,
+      "mean_proposal_area_fraction": 0.04536162354292548,
+      "mean_union_bbox_iou": 0.7742520135218387,
+      "median_union_bbox_iou": 0.8626359416222802
+    },
+    "whole": {
+      "foreground_coverage_at_least_0_9": 16,
+      "images": 16,
+      "iou_at_least_0_5": 0,
+      "mean_foreground_coverage": 1.0,
+      "mean_proposal_area_fraction": 1.0,
+      "mean_union_bbox_iou": 0.047633764949845676,
+      "median_union_bbox_iou": 0.029436246141975306
+    }
+  },
+  "pretraining_overlap_excluded": false,
+  "prior_selected_prefix_overlap": 0,
+  "prompt": "fish",
+  "raw_scores": {
+    "empty": {
+      "inputs": 14,
+      "maximum": 0.3991971015930176,
+      "median": 0.13962049037218094,
+      "minimum": 0.050391387194395065,
+      "scored": 14
+    },
+    "valid": {
+      "inputs": 16,
+      "maximum": 0.5862416625022888,
+      "median": 0.46323056519031525,
+      "minimum": 0.2436520904302597,
+      "scored": 16
+    }
+  },
+  "raw_scores_not_calibrated": true,
+  "remaining_frame_counts": {
+    "empty": 140,
+    "valid": 139
+  },
+  "rule": "one_fixed_hash_frame_per_unused_literal_habitat_prefix_v1",
+  "schema": "finder-deepfish-mask-dev-v1",
+  "scientific_validation": false,
+  "selected_prefix_groups": {
+    "empty": 14,
+    "valid": 16
+  },
+  "source_labels_and_masks_not_independently_reviewed": true,
+  "source_license": "CC-BY-4.0",
+  "source_revision": "6a1b1ade8b3afc5db828bcebb277fbd211972a5c",
+  "source_sha256": "8acabb8a314fa8eb45fa9cc6829c84bdc127b1f8f605f2e152304e98b6dbb46c",
+  "species_prediction": false,
+  "threshold_selected": false,
+  "training_performed": false,
+  "union_mask_not_individual": true,
+  "usage": "development_only_not_independent",
+  "versions": {
+    "threads": 4,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3"
+  }
+}
