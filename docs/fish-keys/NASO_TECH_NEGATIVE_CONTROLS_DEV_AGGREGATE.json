@@ -1,0 +1,62 @@
+{
+  "accepted_other_genus_queries": 0,
+  "accepted_unseen_congener_queries": 2,
+  "gallery_references": 5,
+  "independence_certified": false,
+  "original_downloads_avoided": 10,
+  "plan_sha256": "3a15de9a88053efc3b966c300e888ac6b38ec874ffb8ed721fee4cd029301ad8",
+  "results": {
+    "crop": {
+      "actual_abstentions": 2,
+      "hypothetical_agreement_accepts": {
+        "1nn": 2,
+        "centroid": 1
+      },
+      "nominal_top_counts": {
+        "bioclip_1nn": {
+          "Naso unicornis": 2
+        },
+        "bioclip_centroid": {
+          "Naso unicornis": 2
+        },
+        "dinov2_1nn": {
+          "Naso unicornis": 2
+        },
+        "dinov2_centroid": {
+          "Naso lituratus": 1,
+          "Naso unicornis": 1
+        }
+      },
+      "queries": 2
+    },
+    "whole": {
+      "actual_abstentions": 2,
+      "hypothetical_agreement_accepts": {
+        "1nn": 2,
+        "centroid": 2
+      },
+      "nominal_top_counts": {
+        "bioclip_1nn": {
+          "Naso unicornis": 2
+        },
+        "bioclip_centroid": {
+          "Naso unicornis": 2
+        },
+        "dinov2_1nn": {
+          "Naso unicornis": 2
+        },
+        "dinov2_centroid": {
+          "Naso unicornis": 2
+        }
+      },
+      "queries": 2
+    }
+  },
+  "scientific_validation": false,
+  "timing_cloud_seconds": {
+    "bioclip_seconds": 12.06,
+    "dino_seconds": 8.594
+  },
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}

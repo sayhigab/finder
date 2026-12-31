@@ -72,3 +72,35 @@ Não é uma amostra para medir rejeição: só duas imagens nominais de um
 congênere sobreviveram. A motivação é averiguar **se um método fechado pode
 produzir concordância enganosa**, não estimar uma taxa populacional.
 Todos os originais permaneceram privados e fora de galeria/treino/teste.
+
+## Resultado dos encoders após congelar a seleção
+
+Restauramos byte a byte as mesmas cinco referências antigas (dois
+*N. lituratus*, três *N. unicornis*), nenhuma negativa na galeria. Plano
+original SHA-256 `0da2f35a01a361321c6d40f18e57aad5a3ecf8e0d9f0ea59fdb593a3bb9e2e03`.
+O novo plano experimental privado foi congelado antes de previews e
+scores; as duas caixas aceitas e a lista de consultas foram fixadas antes
+dos modelos. Os mesmos DINOv2 e BioCLIP congelados executaram localmente
+em CPU, sem rede, e os mesmos dois métodos: 1-NN e centroide L2; vistas
+inteira e focal. Não aprendemos limiar, não incluímos os nomes negativos
+no espaço fechado e não selecionamos modelos pelos resultados.
+
+| Método comparado | Inteiro: concordância errônea se aceita | Focal: concordância errônea se aceita |
+|---|---:|---:|
+| DINOv2 + BioCLIP 1-NN | 2/2 | 2/2 |
+| DINOv2 + BioCLIP centroide | 2/2 | 1/2 |
+| Abstenção explícita (saída experimental) | 0/2 identificados | 0/2 identificados |
+
+Ambas as imagens do congênere não representado receberam nominalmente
+*N. unicornis* dos quatro métodos de quadro inteiro. No recorte, só
+um centroide DINOv2 apontou *N. lituratus*, ainda fora do rótulo de fonte.
+O consenso fechado seria enganoso: dois encoders **podem concordar em
+um nome errado quando o nome correto não está na galeria**. Não chamar
+isso de taxa de falsa aceitação validada: os dois rótulos são de fonte
+comunitária, amostra pequena, sem negativos de outros gêneros e sem
+certificação independente. Toda saída experimental continua abstain,
+sem nome identificado, sem confiança, sem treino. A próxima etapa é
+obter controles adicionais realmente diversos e calibrar/avaliar
+prospectivamente a rejeição com positivos independentes, não transformar
+consenso em autorização para um nome. O contraste anterior positivo de
+duas espécies permanece desenvolvimento, sem alegação de 80%.
