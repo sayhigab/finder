@@ -33,3 +33,5 @@ Três alternativas para próximos candidatos sem reutilizar os oito observadores
 O arquivo privado preserva os oito observadores como exposição permanente. Nenhum positivo promovido a galeria, nenhum treino, calibrador, teste ou acurácia calculado. Acanthurus permanece o piloto aprovado.
  
 [Agregado aquisição](DIODON_EXPLORATORY_DEVELOPMENT_ACQUISITION_AGGREGATE.json) · [Agregado revisão digital](DIODON_EXPLORATORY_DEVELOPMENT_REVIEW_AGGREGATE.json). Reprodução revisão: PYTHONPATH=src:. python -m experiments.diodon_development_review_preflight --private-root <privado> --plan-sha256 <pin> --acquisition-sha256 <pin> --documentary-root <privado>.
+
+[Comparação das proxies de modalidade](DIODON_MODALITY_METADATA_PREFLIGHT_20261231.pt-BR.md): Alive ou texto positivo sem sinais negativos barrariam os oito casos desta onda e deixam 12/60 vagas potenciais; planejar próxima onda de desenvolvimento, não calibração/teste.
