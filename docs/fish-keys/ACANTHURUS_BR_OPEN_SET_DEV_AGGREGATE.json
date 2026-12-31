@@ -1,0 +1,126 @@
+{
+  "acquisition": {
+    "Brazil_community_source_context": 4,
+    "Brazil_focal_accepted": 0,
+    "Caribbean_NOAA_source_focal": 1,
+    "bank_count": 66,
+    "candidate_totals_by_species": [
+      137,
+      28,
+      17
+    ],
+    "gallery_count": 15,
+    "source_quality_focal_accepted": 1
+  },
+  "candidate_genera": [
+    "Abudefduf",
+    "Acanthurus",
+    "Chaetodon",
+    "Haemulon",
+    "Halichoeres",
+    "Mugil",
+    "Naso",
+    "Scarus",
+    "Sparisoma",
+    "Stegastes"
+  ],
+  "closed_gallery": {
+    "abstained": 6,
+    "both_top_nominal_acanthurus": 6,
+    "queries": 6,
+    "top_nominal_different": 6
+  },
+  "confidence": null,
+  "duplicate_screen": {
+    "exact_matches": 0,
+    "excluded_prior_formats": 2,
+    "hash_checks": 610,
+    "independence_certified": false,
+    "near_candidates": 0,
+    "new_assets": 5,
+    "pairs_screened": 305,
+    "prior_assets": 61,
+    "screenable_prior": 59,
+    "threshold": 6
+  },
+  "finite_text_contrast": {
+    "context_outside_genus_whole": {
+      "n": 4,
+      "nominal_top_acanthurus": {
+        "bare": 0,
+        "photo": 0
+      },
+      "nominal_top_matches_source_genus": {
+        "bare": 2,
+        "photo": 3
+      }
+    },
+    "focal_outside_genus_crop": {
+      "n": 1,
+      "nominal_top_acanthurus": {
+        "bare": 0,
+        "photo": 0
+      },
+      "nominal_top_matches_source_genus": {
+        "bare": 1,
+        "photo": 1
+      }
+    },
+    "focal_outside_genus_whole": {
+      "n": 1,
+      "nominal_top_acanthurus": {
+        "bare": 0,
+        "photo": 0
+      },
+      "nominal_top_matches_source_genus": {
+        "bare": 1,
+        "photo": 1
+      }
+    },
+    "gallery_reference_crop": {
+      "n": 15,
+      "nominal_top_acanthurus": {
+        "bare": 2,
+        "photo": 8
+      },
+      "nominal_top_matches_source_genus": {
+        "bare": 2,
+        "photo": 8
+      }
+    },
+    "gallery_reference_whole": {
+      "n": 15,
+      "nominal_top_acanthurus": {
+        "bare": 5,
+        "photo": 14
+      },
+      "nominal_top_matches_source_genus": {
+        "bare": 5,
+        "photo": 14
+      }
+    }
+  },
+  "identified_taxon": null,
+  "independence_certified": false,
+  "note": "Source-stated nominal matches in finite contrasts, not accuracy or open-set validation; all outputs abstain. No outside-genus admissions to gallery.",
+  "pins": {
+    "boxes": "73ea1000fcc952357f977ae9a0a1668865199c6fe37ed60cb478984cc72b37d8",
+    "cache": "16f7f9e786275d828b2bc39a09433e42d45b9958eebcb27d5cc89b36754efddb",
+    "genus_text_plan": "9d15e5e37e211cb178946020053b0dc6dabb50b2c46b0c58ecc345507ac3de44",
+    "institutional_plan": "6dd249c0085aaad537cc67753b4adcb875a472f48fe33d83156830a98c71f869",
+    "query_plan": "b35e0ebf2b9285197e121d699df18de4e0cac2c0d3157be4fdf61b235321a59c",
+    "query_private_results": "a9d8200fa6c97a0bd05fad019f66ddae5ee4bea7b5bed9566c3278575e1718bc",
+    "registry": "8956335152ce19bcf5862ae1ecd8215138f1d9aea5d4da9ff760509be210c8eb",
+    "selection_plan": "1b48fde51efee95e394308fa3364463e88092b63727f2e00956c85b33e99dc0f",
+    "text_private_results": "0c340fcf069919c4c45af3f9d77450ce2f42c7ba38b38034799e8e5c238e4a47"
+  },
+  "prompt_formats": {
+    "bare": "{genus}",
+    "photo": "a photo of {genus}"
+  },
+  "schema": "finder-closed-list-open-set-development-aggregate-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "unknown_rejection_validated": false,
+  "usage": "development_only_not_independent"
+}
