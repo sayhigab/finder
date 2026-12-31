@@ -53,6 +53,13 @@ bloqueia toda a resposta com exit 2 e erro genérico; não há lista parcial.
 
 ## Entrada direta da sua foto, sem copiar para o banco
 
+Para uma entrada nova com revisão focal declarada, guarda combinada
+obrigatória e contexto documental em memória, prefira o
+[comando integrado de desenvolvimento](SOURCE_PHOTO_UPLOAD_DEV.pt-BR.md).
+Ele bloqueia pistas quando o operador não declara um alvo inequívoco,
+sem afirmar que há verificação automática de presença.
+
+
 No comando acima substitua `--query query.jpg --query-sha256 "$QUERY_SHA256"`
 por `--query-stdin` e acrescente `< /caminho/minha-foto.jpg` ao final da
 linha (shell POSIX). Os demais arquivos privados e os pins verificados de
