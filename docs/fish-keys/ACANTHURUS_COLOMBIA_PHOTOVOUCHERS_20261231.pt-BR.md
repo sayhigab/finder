@@ -1,10 +1,11 @@
-# Novo acervo fotográfico documentado: Estapé et al. (2025)
+# Reavaliação e deduplicação do acervo Estapé et al. (2025)
 
 31/12/2026 UTC. A prioridade continua *Acanthurus* da costa brasileira.
 Comparamos (i) buscar fotografias diretamente em sites de autores e museus,
 (ii) buscar imagens em publicações científicas com suplemento de mídia
 **licenciado pelo próprio autor**, e (iii) usar agregadores de espécimes.
-A segunda via produziu três ativos reais de desenvolvimento desta vez;
+A segunda via recuperou três ativos reais de desenvolvimento, posteriormente
+confirmados como cópias exatas do banco existente;
 a primeira serve para encontrar originais, a terceira para conferir
 proveniência. Não alteramos classes, modalidade nem requisitos de teste.
 
@@ -62,10 +63,9 @@ O registro offline já implementado aceitou os três PNGs, seus hashes,
 direitos e referência documental após conferir o formato e os bytes:
 três `dev_visual_reviewed`, um rótulo de evento compartilhado, três
 focais sem grupo de captura, nenhuma quarentena automática. A revisão
-é declarada pelo agente, não por especialista independente. Banco
-satélite privado, sem mesclar com os 85 anteriores ou alegar que são
-únicos entre bancos. Ainda falta comparação de quase duplicatas entre
-bancos e confirmação individual de eventos. [Agregado sem imagens](ACANTHURUS_COLOMBIA_PHOTOVOUCHERS_DEV_AGGREGATE.json).
+é declarada pelo agente, não por especialista independente. Banco satélite privado, sem mesclar com os 85 anteriores. A comparação
+posterior confirmou que os três já estavam no banco 16; **zero novas
+fotografias únicas**. Os eventos individuais continuam sem confirmação. [Agregado sem imagens](ACANTHURUS_COLOMBIA_PHOTOVOUCHERS_DEV_AGGREGATE.json).
 
 ## Duas referências complementares, separadas
 
@@ -92,3 +92,37 @@ imagens sem origem por ativo (como WildFish, cujo card tem somente
 imagem/rótulo e texto de README vazio na consulta). Fonte institucional/GBIF
 alternativa para espécimes pode esclarecer identidade, não substitui
 fotografia. Sem treino, sem mudança de piloto e sem validação de 80%.
+
+
+## 31/12/2026: revisão cruzada efetivamente executada
+
+Restauramos os dois arquivos de originais do banco 16, o manifesto de
+restauração e as duas coleções de metadados por seus SHA-256 conhecidos.
+A nova ferramenta `python -m finder_audit.source_photo_crossbank --help`
+permite comparar dois registros privados fixados antes de integrar novas
+fotos, sem precisar decodificar ou publicar imagens, identificadores ou
+aplicar uma nova chave HMAC sobre os grupos antigos. O resultado real:
+85 registros de referência, 3 candidatos; 3 aliases por SHA-256 exato,
+0 pelo texto literal do localizador e 0 divergências no nome/rank nominal,
+licença declarada ou modalidade. A descrição do evento diverge nos três
+registros; isso **não** prova eventos distintos. Não há candidato novo.
+
+A segunda etapa verificou bytes e comparou dHash/pHash de 64 bits sobre
+84 originais (uma foto sob retenção de direitos não foi decodificada) e
+14 recortes focais congelados pela revisão anterior. Duas vistas de cada
+painel satélite (inteiro e espelho horizontal), 196 pares de vistas por
+painel, limiar 8: cada painel encontrou exatamente um candidato em ambos
+os hashes, distância mínima zero. Os três SHA-256 de arquivo correspondem
+integralmente a registros existentes; não são meras semelhanças. Entre
+as três imagens satélite, 12 pares de vistas, zero candidato até 8; isso
+não comprova independência de evento ou indivíduo. Controles positivos
+de identidade e espelho passaram. Os metadados de ambos os bancos são
+preservados, sem reescrever identidade ou rótulo de evento.
+
+Confira [agregado da verificação cruzada](ACANTHURUS_COLOMBIA_CROSSBANK_DEV_AGGREGATE.json).
+A contagem operacional permanece 85 originais, 14 referências de galeria
+previamente qualificadas, sem inclusão das três imagens Estapé na galeria.
+O filtro rápido de SHA/localizador deve preceder a coleta paralela, seguido
+de verificação perceptual e de procedência para quaisquer candidatos.
+Não inferir que uma imagem não coincidente por metadados é exclusiva,
+independente ou apta a treino. Nenhum resultado de identificação novo.
