@@ -14,6 +14,7 @@ from . import naso_field_views as v
 from . import source_photo_registry as r
 from . import source_photo_retrieval as s
 from . import source_photo_components as c
+from . import source_photo_query_copy_guard as guard
 
 CONFIG_SHA256 = "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d"
 MIN_TARGET_LABELS = 2
@@ -112,7 +113,7 @@ def rank_nominal(query, rows, features, top_k):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
-        weights, config, usage, top_k=3, query_box=None):
+        weights, config, usage, top_k=3, query_box=None, copy_guard="off"):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     ancillary = [registry, boxes_file, weights, config]
@@ -126,7 +127,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         crop = query_crop(query_im, query_box)
         filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)
         selected, n_targets, n_controls = supported_gallery(filtered, obj["rows"])
-        enough = n_targets >= MIN_TARGET_LABELS
+        copy_screen = guard.screen(fd, query_im, selected, copy_guard)
+        blocked_copy = copy_screen["status"] == "review_required"
+        enough = n_targets >= MIN_TARGET_LABELS and not blocked_copy
         candidates = []
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
             config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
@@ -155,7 +158,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                     features.append(feat)
                 candidates = rank_nominal(q, selected, features, top_k)
     return {"schema": "finder-source-photo-query-v1", "status": "abstain",
-            "reason": ("unknown_rejection_not_validated" if enough and not n_controls else
+            "reason": ("digital_copy_candidate_review_required" if blocked_copy else
+                       "unknown_rejection_not_validated" if enough and not n_controls else
                        "unvalidated_nominal_suggestions" if enough else "insufficient_gallery_support"),
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
@@ -166,7 +170,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             "reviewed_gallery_assets": len(gallery), "excluded_gallery_assets": len(gallery)-len(filtered),
             "supported_target_taxa": n_targets, "control_reference_assets": n_controls,
             "control_missing": not bool(n_controls),
-            "candidate_reference_assets": len(selected), "candidates": candidates}
+            "candidate_reference_assets": 0 if blocked_copy else len(selected),
+            "copy_screen": copy_screen, "candidates": candidates}
 
 
 def main(argv=None):
@@ -178,10 +183,11 @@ def main(argv=None):
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
+    p.add_argument("--copy-guard", choices=guard.MODES, default="off")
     a = p.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box)
+                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, a.copy_guard)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Development query blocked: invalid private inputs, pins, crop, or local encoder.", file=sys.stderr)

@@ -13,6 +13,7 @@ from . import naso_field_views as v
 from . import source_photo_bioclip as b
 from . import source_photo_gallery_cache as cache
 from . import source_photo_query as q
+from . import source_photo_query_copy_guard as guard
 from . import source_photo_registry as r
 from . import source_photo_retrieval as s
 
@@ -52,7 +53,7 @@ def agreement(dino, bio):
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
         dino_weights, dino_config, bio_weights, bio_config, usage, top_k=3, query_box=None,
-        gallery_cache=None, gallery_cache_sha256=None):
+        gallery_cache=None, gallery_cache_sha256=None, copy_guard="off"):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     if (gallery_cache is None) != (gallery_cache_sha256 is None):
@@ -72,7 +73,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         crop = q.query_crop(query_image, query_box)
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
         selected, n_targets, n_controls = q.supported_gallery(filtered, obj["rows"])
-        enough = n_targets >= q.MIN_TARGET_LABELS
+        copy_screen = guard.screen(fd, query_image, selected, copy_guard)
+        blocked_copy = copy_screen["status"] == "review_required"
+        enough = n_targets >= q.MIN_TARGET_LABELS and not blocked_copy
         candidates = {"dinov2_frozen": [], "bioclip_frozen": []}
         with patch.object(socket.socket, "connect", d._network_blocked), \
                 patch.object(socket.socket, "connect_ex", d._network_blocked), \
@@ -100,7 +103,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                     None if cached is None else [cached[row["record_id"]]["dinov2_frozen"] for row in selected])
                 del model
     return {"schema": "finder-source-photo-dual-query-v1", "status": "abstain",
-            "reason": "unknown_rejection_not_validated" if enough else "insufficient_gallery_support",
+            "reason": ("digital_copy_candidate_review_required" if blocked_copy else
+                       "unknown_rejection_not_validated" if enough else "insufficient_gallery_support"),
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "unknown_rejection_validated": False, "supported_taxonomic_rank": None,
@@ -116,7 +120,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                                    "openclip_version": b.OPENCLIP_VERSION, "torchvision_version": b.VISION_VERSION}},
             "reviewed_gallery_assets": len(gallery), "excluded_gallery_assets": len(gallery)-len(filtered),
             "supported_target_taxa": n_targets, "control_reference_assets": n_controls,
-            "control_missing": not bool(n_controls), "candidate_reference_assets": len(selected),
+            "control_missing": not bool(n_controls),
+            "candidate_reference_assets": 0 if blocked_copy else len(selected),
+            "copy_screen": copy_screen,
             "candidates": candidates,
             "agreement": agreement(candidates["dinov2_frozen"], candidates["bioclip_frozen"])}
 
@@ -132,11 +138,12 @@ def main(argv=None):
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     parser.add_argument("--gallery-cache")
     parser.add_argument("--gallery-cache-sha256")
+    parser.add_argument("--copy-guard", choices=guard.MODES, default="off")
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
                      a.query, a.query_sha256, a.dino_weights, a.dino_config, a.bioclip_weights,
-                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256)
+                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256, a.copy_guard)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Dual development query blocked: invalid private inputs, pins, crop, or exact local CPU encoders.",

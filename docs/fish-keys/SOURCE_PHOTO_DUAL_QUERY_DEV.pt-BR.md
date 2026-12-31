@@ -51,6 +51,18 @@ novas, download, rede, Hub ou instalação/fallback automáticos. Encoders
 são alocados em sequência e não gravam vetores. Falha de qualquer encoder
 bloqueia toda a resposta com exit 2 e erro genérico; não há lista parcial.
 
+## Guarda opcional de cópias digitais
+
+Para uma nova consulta, acrescente `--copy-guard hash_geometry` (extra
+`geometry`), recomendado após o [ensaio com fotos reais](ACANTHURUS_BR_QUERY_COPY_GUARD_DEV_20261231.pt-BR.md).
+`--copy-guard hash` usa apenas hashes globais transformados, mais rápidos
+mas menos sensíveis a recortes. Com candidato, a consulta se abstém sem
+listas de pistas (`digital_copy_candidate_review_required`); não altera
+rótulos nem confirma duplicata. Sem candidato, ainda não há prova de
+independência. O modo histórico `off`, padrão para reproduções anteriores,
+retorna `copy_screen.status: not_run`. A guarda tem orçamento de 128
+referências selecionadas e não faz fallback automático.
+
 ## Mesmo filtro, duas opiniões separadas
 
 Reusa a galeria aprovada por dupla revisão, o filtro de identidade (inclusive

@@ -68,6 +68,26 @@ class DualQueryTest(unittest.TestCase):
         return (json.loads(out.getvalue()) if good else err.getvalue(),rt.call_count,bio_load.call_count,
                 bio.call_count,dino_load.call_count,dino.call_count)
 
+    def test_copy_guard_withholds_nominal_suggestions(self):
+        from PIL import Image, ImageOps
+        rows = self.base()
+        flags, pins = self.make(rows)
+        with Image.open(self.root / rows[0]["file"]) as original:
+            buf = io.BytesIO()
+            ImageOps.mirror(original).save(buf, format="JPEG", quality=80)
+        pin = self.put("query.png", buf.getvalue())
+        self.assertNotEqual(pin, rows[0]["sha256"])
+        flags[flags.index("--query-sha256") + 1] = pin
+        out, *calls = self.call(flags + ["--copy-guard", "hash"], pins)
+        self.assertTrue(all(call == 0 for call in calls))
+        self.assertEqual(out["reason"], "digital_copy_candidate_review_required")
+        self.assertEqual(out["copy_screen"]["status"], "review_required")
+        self.assertGreaterEqual(out["copy_screen"]["candidate_reference_assets"], 1)
+        self.assertEqual(out["candidate_reference_assets"], 0)
+        self.assertEqual(out["status"], "abstain")
+        self.assertFalse(out["independence_certified"])
+        self.assertEqual(out["candidates"], {"dinov2_frozen": [], "bioclip_frozen": []})
+
     def test_disagreement_separate_lists_no_scores(self):
         flags,pins=self.make(self.base())
         out,rt,bl,bf,dl,df=self.call(flags,pins)

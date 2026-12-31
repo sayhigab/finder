@@ -50,6 +50,18 @@ vizinho. Não mistura vizinhos de vistas diferentes, não cria crop automaticame
 não escolhe uma vista por resultado. Seleciona o melhor vizinho por rótulo
 nominal e mostra no máximo top-k (1–4). Empates usam SHA lexicográfico e nome.
 
+## Guarda opcional de cópias digitais
+
+Para uma nova consulta, acrescente `--copy-guard hash_geometry` (extra
+`geometry`), recomendado após o [ensaio com fotos reais](ACANTHURUS_BR_QUERY_COPY_GUARD_DEV_20261231.pt-BR.md).
+`--copy-guard hash` usa apenas hashes globais transformados, mais rápidos
+mas menos sensíveis a recortes. Com candidato, a consulta se abstém sem
+listas de pistas (`digital_copy_candidate_review_required`); não altera
+rótulos nem confirma duplicata. Sem candidato, ainda não há prova de
+independência. O modo histórico `off`, padrão para reproduções anteriores,
+retorna `copy_screen.status: not_run`. A guarda tem orçamento de 128
+referências selecionadas e não faz fallback automático.
+
 ## Guardas e interpretação
 
 - Recalcula o audit do registro, verifica os hashes de originais e restringe à
