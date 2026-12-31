@@ -32,3 +32,16 @@ Após reinicialização, os dois arquivos privados BOLD e o replay natural V2 fo
 | Contrastes naturais Acanthurus/Naso e não naturais Diodon | 13 | 0 | cenário não controlado |
 
 O segundo motivo não prova que a etiqueta toca o peixe: retângulos são conservadores. Os dois exemplares aparentemente íntegros seriam candidatos a uma futura análise de silhueta, sem relaxar a regra vigente. Não existe controle positivo real admitido por este replay; somente fixtures sintéticas demonstraram a aceitação de caixa sem marcador ou com marcadores afastados. Zero de 17 **não é** sensibilidade, especificidade ou acurácia de modelo; foi execução funcional em prévias de desenvolvimento conhecidas. Nenhum artefato de treinamento, rótulo, imagem ou coordenada individual é publicado. Acanthurus permanece o piloto brasileiro; Naso é ensaio técnico separado. Resultado em `SOURCE_PHOTO_CONTROLLED_LATERAL_DEV_AGGREGATE.json`.
+
+## Seguimento: teste de viabilidade da silhueta
+
+As duas únicas prévias controladas aparentemente íntegras barradas por proximidade de marca foram escolhidas antes da nova anotação. Protocolo pinado `487b0c2ef917778ffca75083b1d329f3beaebe235f71f4b9cfea1cee956adc91`: duas delimitações independentes em polígonos simples com 12–35 vértices inteiros; IoU de caixa com a declaração anterior ≥0,70 por leitor, IoU das silhuetas ≥0,70, área de união ≥5%; raster nativo e dilatação quadrada da união de raio `ceil(max(largura,altura)*10/1000)+1` pixels. Todos os retângulos de marcas prévios são arredondados para fora; qualquer interseção impede. Sem máscara de saída, remoção de pixels ou score de espécie. As duas leituras são aproximações conservadoras, não segmentação rigorosa por pixel.
+
+| Prévia conhecida | IoU caixas mínimo | IoU silhuetas | Área união | Raio de proteção | Pixels de interseção com marca |
+|---|---:|---:|---:|---:|---:|
+| Acanthurus controlada BOLD | 0,977200 | 0,961651 | 26,17% | 12 px | 439 |
+| Naso controlada FDA | 0,985728 | 0,930766 | 52,10% | 6 px | 111 |
+
+Ambas superaram concordância geométrica, mas **0/2** passaram a proteção espacial. Um marcador sintético dentro da união protegida também foi rejeitado em ambas (checagem funcional trivial, não especificidade). Não reduzimos margem após observar as interseções nem deduzimos que marca de fato cobre o peixe: a proteção inclui incerteza da delimitação. Manifesto privado das duas leituras SHA-256 `31e1cf43a446f90a85133918a77c1c39d4d353b538f5db812079d159a848b9e8`. O ensaio está preservado com seu roteiro privado, sem exportar máscara ou pixels novos.
+
+**Decisão:** contorno manual mais trabalhoso não recuperou nenhuma foto sem comprometer o critério escolhido. Não integrar segmentação de marcadores apenas para ampliar o código. Priorizar fotografias controladas com margem real entre o animal e régua/texto (ou sem marca), e originais de maior resolução, com procedência/identificação verificada. A rota de máscara pode ser revisitada prospectivamente quando houver evidência de recuperação segura; a triagem estrita permanece. Não há resultado científico de espécie em nenhuma alternativa.
