@@ -73,7 +73,7 @@ segue [auditado separadamente](../ACANTHURUS_BR_FALCON2023_CONFLICT_AUDIT.pt-BR.
 
 ## 3. Resultado
 
-Registros do protólogo permanecem exclusivamente em `historical/`, com
+Os 19 registros do protólogo permanecem exclusivamente em `historical/`, com
 `inference_eligible:false`; distingui-se a errata da descrição original,
 e os valores explicitamente contestados são marcados em escopo. Não migrar
 contagens ou medidas de fonte restrita para `knowledge/`, nem somar
