@@ -62,7 +62,7 @@ os pares entre novos; zero igualdade exata, zero candidatos dHash/pHash
 em distância ≤6. Não certifica ausência de duplicatas ou indivíduos
 independentes. Banco principal: 85 arquivos, três novos alvos nominais
 somente de desafio. Galeria operacional preservada em 14 referências,
-B3/C5/D4/T2, com bloqueio B01 explicitamente reaplicado ao registro novo.
+B3/C4/D5/T2 (contagem corrigida pelo manifesto pinado, sem alterar ativos), com bloqueio B01 explicitamente reaplicado ao registro novo.
 Cache reconstruído; as 14 linhas de caixas e os descritores correspondem
 exatamente ao snapshot filtrado anterior. Não consultar o cache antigo.
 
