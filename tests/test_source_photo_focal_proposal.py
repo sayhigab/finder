@@ -17,6 +17,18 @@ class GeometryTest(unittest.TestCase):
         with self.assertRaises(a.h.NasoFieldError):
             a.normalize_box((0, float("nan"), 1, 2), 500, 250)
 
+    def test_reflection_and_synthetic_controls(self):
+        box = (100., 200., 300., 400.)
+        self.assertEqual(a.reflect(box),(700.,200.,900.,400.))
+        self.assertEqual(a.reflect(a.reflect(box)),box)
+        self.assertIsNone(a.reflect(None))
+        images = list(a.synthetic_no_fish())
+        self.assertEqual(len(images),4)
+        self.assertEqual([x.size for x in images],[(640,360),(360,640),(640,360),(360,640)])
+        self.assertEqual(a.score_range([None,0.1,0.8])["scored"],2)
+        with self.assertRaises(a.h.NasoFieldError):
+            a.score_range([float("inf")])
+
     def test_iou_and_coverage_distinguish_full_frame(self):
         ref = (250, 250, 750, 750)
         self.assertEqual(a.box_metrics(a.WHOLE, ref), (.25, 1., 1.))
@@ -35,11 +47,11 @@ class GateTest(unittest.TestCase):
     hold_entry = fixtures.CLIColorProfileTest.hold_entry
     flags = fixtures.CLIColorProfileTest.flags
 
-    def run_case(self, flags):
+    def run_case(self, flags, stress=False):
         options = dict(zip(flags[::2], flags[1::2]))
         return a.run(self.root,options["--registry"],options["--registry-sha256"],
                      options["--boxes"],options["--boxes-sha256"],
-                     options["--holds"],options["--holds-sha256"],a.r.USAGE,None,4)
+                     options["--holds"],options["--holds-sha256"],a.r.USAGE,None,4,stress=stress)
 
     def test_held_digital_alias_not_opened(self):
         held = self.row(1)
@@ -58,6 +70,20 @@ class GateTest(unittest.TestCase):
         self.assertEqual(result["methods"]["whole"]["images"],1)
         for key in ("species_prediction","automatic_acceptance","model_eligible","scientific_validation"):
             self.assertFalse(result[key])
+
+    def test_stress_flags_and_pairs_no_identity_output(self):
+        active = self.row(1)
+        flags = self.flags([active],[active],[])
+        calls = iter([(a.CENTER,.6), (a.CENTER,.7)] + [(None,.2)]*4)
+        with patch.object(a,"load_detector",return_value=(lambda im: next(calls),{"mock":True})):
+            result = self.run_case(flags,stress=True)
+        stress = result["stress"]
+        self.assertEqual(stress["paired_images"],1)
+        self.assertEqual(stress["paired_box_iou_mean"],1.)
+        self.assertEqual(stress["synthetic_no_fish_raw_scores"]["inputs"],4)
+        self.assertEqual(stress["synthetic_no_fish_nonempty_proposals"],0)
+        self.assertFalse(stress["threshold_selected"])
+        self.assertTrue(stress["raw_scores_not_calibrated"])
 
     def test_pin_mismatch_stops_before_loading_model(self):
         active = self.row(1)

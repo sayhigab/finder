@@ -12,6 +12,8 @@ import sys
 import time
 from unittest.mock import patch
 
+from PIL import Image, ImageOps, ImageDraw
+
 from finder_audit import naso_field_head as h
 from finder_audit import naso_field_views as v
 from finder_audit import source_photo_components as c
@@ -58,7 +60,37 @@ def aggregate(values):
             "mean_reference_coverage": statistics.mean(x[1] for x in values),
             "mean_area_fraction": statistics.mean(x[2] for x in values)}
 
-def load_detector(model_dir, threads):
+def reflect(box):
+    if box is None:
+        return None
+    return (1000.-box[2], box[1], 1000.-box[0], box[3])
+
+def synthetic_no_fish():
+    """Four deterministic non-photographic controls with no animal content."""
+    yield Image.new("RGB", (640, 360), (30, 30, 30))
+    yield Image.new("RGB", (360, 640), (127, 127, 127))
+    gradient = Image.new("RGB", (640, 360))
+    draw = ImageDraw.Draw(gradient)
+    for y in range(360):
+        draw.line((0, y, 639, y), fill=(0, 40+y//3, 90+y//3))
+    yield gradient
+    checker = Image.new("RGB", (360, 640), (30, 70, 90))
+    draw = ImageDraw.Draw(checker)
+    for y in range(0, 640, 40):
+        for x in range(0, 360, 40):
+            if (x//40+y//40)%2:
+                draw.rectangle((x,y,x+39,y+39), fill=(120,150,160))
+    yield checker
+
+def score_range(scores):
+    values = [x for x in scores if x is not None]
+    if any(not math.isfinite(x) or not 0 <= x <= 1 for x in values):
+        r.fail("Invalid raw detector score")
+    return {"inputs":len(scores), "scored":len(values),
+            "minimum":min(values,default=None), "maximum":max(values,default=None),
+            "median":statistics.median(values) if values else None}
+
+def load_detector(model_dir, threads, include_score=False):
     import torch
     import transformers
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
@@ -84,15 +116,16 @@ def load_detector(model_dir, threads):
                 result, threshold=0., target_sizes=[(im.height, im.width)])[0]
         scores = detections["scores"]
         if len(scores) == 0:
-            return None
+            return (None,None) if include_score else None
         index = int(scores.argmax())
-        return normalize_box(detections["boxes"][index].tolist(), im.width, im.height)
+        box = normalize_box(detections["boxes"][index].tolist(), im.width, im.height)
+        return (box,float(scores[index])) if include_score else box
     return detect, {"torch": torch.__version__, "transformers": transformers.__version__, "threads": threads}
 
 def _no_network(*args, **kwargs):
     raise RuntimeError("Offline development experiment")
 
-def run(root, registry, registry_pin, boxes_file, boxes_pin, holds_file, holds_pin, usage, model_dir, threads):
+def run(root, registry, registry_pin, boxes_file, boxes_pin, holds_file, holds_pin, usage, model_dir, threads, stress=False):
     if usage != r.USAGE or len({registry, boxes_file, holds_file}) != 3:
         r.fail("Explicit usage and distinct private manifests required")
     with v._root_fd(root) as fd:
@@ -132,9 +165,11 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, holds_file, holds_p
         vals = {"whole": [], "center_80_percent": [], "owlv2_top_proposal": []}
         seconds = []
         absent = 0
+        flipped_values, consistency, original_scores, flipped_scores, negative_scores = [], [], [], [], []
+        flip_absent = negative_proposals = 0
         with patch.object(socket.socket, "connect", _no_network), patch.object(socket, "create_connection", _no_network):
             t = time.perf_counter()
-            detect, versions = load_detector(model_dir, threads)
+            detect, versions = load_detector(model_dir, threads, include_score=True) if stress else load_detector(model_dir, threads)
             load_seconds = time.perf_counter()-t
             for token, truth in sorted(boxes.items()):
                 row = eligible[token]
@@ -144,12 +179,29 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, holds_file, holds_p
                 im = v._image(raw)
                 s.crop_image(im, truth) # enforce original reference geometry
                 t = time.perf_counter()
-                proposal = detect(im)
+                prediction = detect(im)
                 seconds.append(time.perf_counter()-t)
+                if stress:
+                    proposal, score = prediction
+                    original_scores.append(score)
+                    flipped, flipped_score = detect(ImageOps.mirror(im))
+                    mirrored_back = reflect(flipped)
+                    flipped_scores.append(flipped_score)
+                    flip_absent += mirrored_back is None
+                    flipped_values.append(box_metrics(mirrored_back, truth))
+                    consistency.append(box_metrics(mirrored_back, proposal)[0]
+                                       if proposal is not None else 0.)
+                else:
+                    proposal = prediction
                 absent += proposal is None
                 for method, box in (("whole",WHOLE), ("center_80_percent",CENTER), ("owlv2_top_proposal",proposal)):
                     vals[method].append(box_metrics(box, truth))
-    return {"schema":"finder-focal-proposal-dev-v1", "rule":RULE, "usage":usage,
+            if stress:
+                for im in synthetic_no_fish():
+                    proposal, score = detect(im)
+                    negative_proposals += proposal is not None
+                    negative_scores.append(score)
+    result = {"schema":"finder-focal-proposal-dev-v1", "rule":RULE, "usage":usage,
             "registry_sha256":registry_pin, "boxes_sha256":boxes_pin, "holds_sha256":holds_pin,
             "model_revision":REVISION, "model_weight_sha256":FILES["model.safetensors"],
             "prompt":"fish", "versions":versions, "held_digital_records_excluded":len(excluded),
@@ -158,19 +210,38 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, holds_file, holds_p
             "total_detection_seconds":sum(seconds), "automatic_acceptance":False,
             "species_prediction":False, "training_performed":False, "scientific_validation":False,
             "independence_certified":False, "model_eligible":False}
+    if stress:
+        orig_range = score_range(original_scores)
+        neg_range = score_range(negative_scores)
+        result["stress"] = {
+            "rule":"horizontal_flip_all_reviewed_plus_four_synthetic_no_fish_v1",
+            "paired_images":len(consistency),
+            "flipped_reference":aggregate(flipped_values),
+            "flipped_absent_proposals":flip_absent,
+            "paired_box_iou_mean":statistics.mean(consistency),
+            "paired_box_iou_median":statistics.median(consistency),
+            "paired_box_iou_at_least_0_5":sum(x>=.5 for x in consistency),
+            "original_raw_scores":orig_range, "flipped_raw_scores":score_range(flipped_scores),
+            "synthetic_no_fish_raw_scores":neg_range,
+            "synthetic_no_fish_nonempty_proposals":negative_proposals,
+            "synthetic_no_fish_not_independent_photos":True,
+            "raw_scores_not_calibrated":True,
+            "threshold_selected":False}
+    return result
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root",type=Path,required=True)
     p.add_argument("--model-dir",type=Path,required=True)
     p.add_argument("--threads",type=int,default=4)
+    p.add_argument("--stress-controls",action="store_true")
     for name in ("registry","registry-sha256","boxes","boxes-sha256","holds","holds-sha256"):
         p.add_argument("--"+name,required=True)
     p.add_argument("--usage",choices=[r.USAGE],required=True)
     a = p.parse_args(argv)
     try:
         output = run(a.private_root,a.registry,a.registry_sha256,a.boxes,a.boxes_sha256,
-                     a.holds,a.holds_sha256,a.usage,a.model_dir,a.threads)
+                     a.holds,a.holds_sha256,a.usage,a.model_dir,a.threads,stress=a.stress_controls)
     except (h.NasoFieldError, ValueError, TypeError, OSError, RuntimeError, KeyError, ImportError, ArithmeticError):
         print("Focal proposal blocked: invalid input or unavailable pinned model.",file=sys.stderr)
         return 2
