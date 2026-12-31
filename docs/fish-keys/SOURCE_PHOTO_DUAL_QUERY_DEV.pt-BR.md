@@ -105,3 +105,18 @@ até a concordância permanece abstain:
 O restante da saída é status, contagens e pins dos artefatos públicos/manifestos
 fixos. Não publica identidade, caminhos, imagens, pin da imagem de consulta,
 coordenadas nem escores. Não use a concordância como teste científico.
+
+### Repetição em processo local
+
+A política CPU permanece exatamente uma thread intra-op e uma inter-op.
+O runtime consulta a configuração atual antes de fixá-la: PyTorch não
+permite repetir indiscriminadamente `set_num_interop_threads` após o
+primeiro processamento. Se a configuração já é adequada, reutiliza-a;
+se não puder ser estabelecida e reconferida, a operação falha, sem aceitar
+outra política silenciosamente. Mesmas versões pinadas e sem downloads.
+No ensaio de 31/12/2026 UTC, duas consultas reais sequenciais no mesmo
+processo retornaram resultados integralmente iguais às duas execuções
+CLI separadas, ambas com abstenção. Quatro testes regressivos cobrem
+repetição, processo previamente conforme, falha em processo incompatível
+e setter que não aplica a política. Isso é verificação de execução,
+não acurácia, nem suporte a concorrência de modelos no mesmo processo.
