@@ -1,0 +1,194 @@
+{
+  "allowed_pairs": 156,
+  "baseline_cache_reused": true,
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "cache_sha256": "536f172ecf85c5009c89a0546fbb6b669776fe30f749b165d0013c67ca86dabd",
+  "comparison_rule": "leave_declared_provenance_component_out_v1",
+  "confidence": null,
+  "config_sha256": "1bf947e96e943fe50efd5c3e26c37f843a2fa3c358967719a68c8a6d17ce68c8",
+  "device": "cpu",
+  "feature_dimension": 768,
+  "gallery_count": 14,
+  "held_digital_records_excluded": 1,
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "identification": null,
+  "independence_certified": false,
+  "load_seconds_including_hash": 9.041695813999922,
+  "median_view_seconds": 1.886613620000162,
+  "model": "imageomics/bioclip-2",
+  "model_eligible": false,
+  "peak_rss_kib_linux_process": 3802040,
+  "pretraining_overlap": "unknown_not_certified",
+  "previously_viewed": true,
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "results": {
+    "crop": {
+      "bioclip2_frozen": {
+        "bahianus_to_tractus_centroid": 3,
+        "bahianus_to_tractus_nearest": 2,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 0,
+            "nearest_hits": 0,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 4,
+            "nearest_hits": 4,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 5,
+            "nearest_hits": 5,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 9,
+        "nearest_nominal_hits": 9,
+        "queries": 12
+      },
+      "bioclip_frozen": {
+        "bahianus_to_tractus_centroid": 0,
+        "bahianus_to_tractus_nearest": 0,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 1,
+            "nearest_hits": 1,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 3,
+            "nearest_hits": 2,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 4,
+            "nearest_hits": 4,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 8,
+        "nearest_nominal_hits": 7,
+        "queries": 12
+      },
+      "dinov2_frozen": {
+        "bahianus_to_tractus_centroid": 2,
+        "bahianus_to_tractus_nearest": 2,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 0,
+            "nearest_hits": 0,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 4,
+            "nearest_hits": 4,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 5,
+            "nearest_hits": 5,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 9,
+        "nearest_nominal_hits": 9,
+        "queries": 12
+      }
+    },
+    "whole": {
+      "bioclip2_frozen": {
+        "bahianus_to_tractus_centroid": 3,
+        "bahianus_to_tractus_nearest": 2,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 0,
+            "nearest_hits": 1,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 4,
+            "nearest_hits": 4,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 5,
+            "nearest_hits": 5,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 9,
+        "nearest_nominal_hits": 10,
+        "queries": 12
+      },
+      "bioclip_frozen": {
+        "bahianus_to_tractus_centroid": 2,
+        "bahianus_to_tractus_nearest": 0,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 0,
+            "nearest_hits": 2,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 4,
+            "nearest_hits": 3,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 5,
+            "nearest_hits": 5,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 9,
+        "nearest_nominal_hits": 10,
+        "queries": 12
+      },
+      "dinov2_frozen": {
+        "bahianus_to_tractus_centroid": 1,
+        "bahianus_to_tractus_nearest": 1,
+        "by_source_label": {
+          "Acanthurus bahianus": {
+            "centroid_hits": 0,
+            "nearest_hits": 2,
+            "queries": 3
+          },
+          "Acanthurus chirurgus": {
+            "centroid_hits": 3,
+            "nearest_hits": 3,
+            "queries": 4
+          },
+          "Acanthurus coeruleus": {
+            "centroid_hits": 5,
+            "nearest_hits": 5,
+            "queries": 5
+          }
+        },
+        "centroid_nominal_hits": 8,
+        "nearest_nominal_hits": 10,
+        "queries": 12
+      }
+    }
+  },
+  "revision": "2957b322090f9cb17ae72c71981c7218a28d81e0",
+  "runtime": {
+    "open_clip_torch": "2.32.0",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu"
+  },
+  "schema": "finder-acanthurus-bioclip2-dev-v1",
+  "scientific_validation": false,
+  "state_elements": 427616513,
+  "state_tensor_count": 446,
+  "status": "abstain",
+  "supported_queries": 12,
+  "threads": 1,
+  "total_view_seconds": 53.3155062940009,
+  "training_performed": false,
+  "usage": "development_only_not_independent",
+  "views_processed": 28,
+  "weights_bytes": 1710517724,
+  "weights_sha256": "b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef"
+}
