@@ -11,17 +11,22 @@ from . import fish_dev_retrieval as d
 from . import naso_field_head as h
 from . import naso_field_views as v
 from . import source_photo_bioclip as b
+from . import source_photo_gallery_cache as cache
 from . import source_photo_query as q
 from . import source_photo_registry as r
 from . import source_photo_retrieval as s
 
 
-def rank_encoder(fd, query_image, query_crop, rows, boxes, top_k, encode):
+def rank_encoder(fd, query_image, query_crop, rows, boxes, top_k, encode, cached_features=None):
     # Exactly the same whole/crop rule as the single-encoder query. Each
     # candidate is ranked by one encoder only; scores never leave this function.
     query = {"whole": encode(query_image)}
     if query_crop is not None:
         query["crop"] = encode(query_crop)
+    if cached_features is not None:
+        if len(cached_features) != len(rows):
+            r.fail("Incomplete cached gallery selection")
+        return q.rank_nominal(query, rows, cached_features, top_k)
     features = []
     for row in rows:
         raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development original")
@@ -46,14 +51,21 @@ def agreement(dino, bio):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
-        dino_weights, dino_config, bio_weights, bio_config, usage, top_k=3, query_box=None):
+        dino_weights, dino_config, bio_weights, bio_config, usage, top_k=3, query_box=None,
+        gallery_cache=None, gallery_cache_sha256=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
+    if (gallery_cache is None) != (gallery_cache_sha256 is None):
+        r.fail("Both gallery cache and independent pin required")
     ancillary = [registry, boxes_file, dino_weights, dino_config, bio_weights, bio_config]
+    if gallery_cache is not None:
+        ancillary.append(cache.cache_name(gallery_cache))
     if len(set(ancillary)) != len(ancillary) or query_file in ancillary:
         r.fail("Distinct ancillary files required")
     with v._root_fd(root) as fd:
         obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        cached = None if gallery_cache is None else cache.load_cache(
+            fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes)
         raw = v._private_read(fd, query_file, h.MAX_IMAGE_BYTES, "development query")
         v._pin(raw, query_pin, "development query")
         query_image = v._image(raw)
@@ -67,12 +79,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                 patch.object(socket, "create_connection", d._network_blocked):
             # Verify BOTH exact artifact pairs even if the gallery is small.
             # No import or decoding of a model until both pin checks succeed.
-            bio_data, bio_cfg = b.pinned_inputs(fd, bio_weights, bio_config)
-            config_data = v._private_read(fd, dino_config, h.MAX_CONFIG, "DINO config")
-            v._pin(config_data, q.CONFIG_SHA256, "DINO config")
-            weight_data = v._private_read(fd, dino_weights, h.BACKBONE_BYTES, "DINO weights")
-            h._validate_backbone_config_bytes(config_data)
-            h._validate_backbone_weight_bytes(weight_data)
+            bio_data, bio_cfg, weight_data, config_data = cache.pinned_models(
+                fd, dino_weights, dino_config, bio_weights, bio_config)
             if enough:
                 torch, open_clip = b.runtime()
                 # Serial allocation avoids retaining two full models. BioCLIP
@@ -81,13 +89,15 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                 del bio_data, bio_cfg
                 candidates["bioclip_frozen"] = rank_encoder(
                     fd, query_image, crop, selected, boxes, top_k,
-                    lambda image: b.descriptor(torch, model, transform, image))
+                    lambda image: b.descriptor(torch, model, transform, image),
+                    None if cached is None else [cached[row["record_id"]]["bioclip_frozen"] for row in selected])
                 del model, transform
                 model = h.load_backbone_bytes(weight_data, config_data)
                 del weight_data, config_data
                 candidates["dinov2_frozen"] = rank_encoder(
                     fd, query_image, crop, selected, boxes, top_k,
-                    lambda image: d._dino_descriptor(model, image))
+                    lambda image: d._dino_descriptor(model, image),
+                    None if cached is None else [cached[row["record_id"]]["dinov2_frozen"] for row in selected])
                 del model
     return {"schema": "finder-source-photo-dual-query-v1", "status": "abstain",
             "reason": "unknown_rejection_not_validated" if enough else "insufficient_gallery_support",
@@ -120,11 +130,13 @@ def main(argv=None):
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     parser.add_argument("--top-k", type=int, choices=range(1, q.MAX_K+1), default=3)
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
+    parser.add_argument("--gallery-cache")
+    parser.add_argument("--gallery-cache-sha256")
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
                      a.query, a.query_sha256, a.dino_weights, a.dino_config, a.bioclip_weights,
-                     a.bioclip_config, a.usage, a.top_k, a.query_box)
+                     a.bioclip_config, a.usage, a.top_k, a.query_box, a.gallery_cache, a.gallery_cache_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Dual development query blocked: invalid private inputs, pins, crop, or exact local CPU encoders.",
