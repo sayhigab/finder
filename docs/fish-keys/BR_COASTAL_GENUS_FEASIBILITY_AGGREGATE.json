@@ -1,0 +1,198 @@
+{
+  "schema": "finder-inat-genus-upper-bound-v1",
+  "source": "https://api.inaturalist.org/v1/observations/species_counts",
+  "query": {
+    "taxon_id": 47178,
+    "place_id": 6878,
+    "quality_grade": "research",
+    "captive": "false",
+    "photo_license": "cc-by,cc0",
+    "d1": "2024-01-01"
+  },
+  "nominal_floor": 20,
+  "total_taxa_reported": 368,
+  "candidate_species": 23,
+  "nominal_species_counts": [
+    {
+      "taxon_id": 49257,
+      "scientific_name": "Pomacanthus paru",
+      "nominal_observations": 23
+    },
+    {
+      "taxon_id": 49402,
+      "scientific_name": "Abudefduf saxatilis",
+      "nominal_observations": 89
+    },
+    {
+      "taxon_id": 49626,
+      "scientific_name": "Holocentrus adscensionis",
+      "nominal_observations": 23
+    },
+    {
+      "taxon_id": 49924,
+      "scientific_name": "Stegastes fuscus",
+      "nominal_observations": 39
+    },
+    {
+      "taxon_id": 49950,
+      "scientific_name": "Haemulon aurolineatum",
+      "nominal_observations": 23
+    },
+    {
+      "taxon_id": 52296,
+      "scientific_name": "Anisotremus surinamensis",
+      "nominal_observations": 20
+    },
+    {
+      "taxon_id": 55016,
+      "scientific_name": "Dactylopterus volitans",
+      "nominal_observations": 21
+    },
+    {
+      "taxon_id": 57377,
+      "scientific_name": "Sphoeroides greeleyi",
+      "nominal_observations": 25
+    },
+    {
+      "taxon_id": 62616,
+      "scientific_name": "Prochilodus lineatus",
+      "nominal_observations": 23
+    },
+    {
+      "taxon_id": 113984,
+      "scientific_name": "Thalassoma noronhanum",
+      "nominal_observations": 30
+    },
+    {
+      "taxon_id": 120226,
+      "scientific_name": "Pygocentrus nattereri",
+      "nominal_observations": 30
+    },
+    {
+      "taxon_id": 121195,
+      "scientific_name": "Acanthurus chirurgus",
+      "nominal_observations": 32
+    },
+    {
+      "taxon_id": 121196,
+      "scientific_name": "Acanthurus coeruleus",
+      "nominal_observations": 24
+    },
+    {
+      "taxon_id": 141741,
+      "scientific_name": "Brycon hilarii",
+      "nominal_observations": 25
+    },
+    {
+      "taxon_id": 147117,
+      "scientific_name": "Diplodus argenteus",
+      "nominal_observations": 29
+    },
+    {
+      "taxon_id": 173412,
+      "scientific_name": "Poecilia reticulata",
+      "nominal_observations": 31
+    },
+    {
+      "taxon_id": 179515,
+      "scientific_name": "Bathygobius soporator",
+      "nominal_observations": 26
+    },
+    {
+      "taxon_id": 196854,
+      "scientific_name": "Chilomycterus spinosus",
+      "nominal_observations": 39
+    },
+    {
+      "taxon_id": 363809,
+      "scientific_name": "Geophagus brasiliensis",
+      "nominal_observations": 26
+    },
+    {
+      "taxon_id": 446010,
+      "scientific_name": "Entomacrodus vomerinus",
+      "nominal_observations": 21
+    },
+    {
+      "taxon_id": 619544,
+      "scientific_name": "Poecilia vivipara",
+      "nominal_observations": 47
+    },
+    {
+      "taxon_id": 619698,
+      "scientific_name": "Stegastes rocasensis",
+      "nominal_observations": 24
+    },
+    {
+      "taxon_id": 1023724,
+      "scientific_name": "Stegastes variabilis",
+      "nominal_observations": 22
+    }
+  ],
+  "genera_with_2_plus_nominal_candidates": {
+    "Acanthurus": [
+      {
+        "taxon_id": 121195,
+        "scientific_name": "Acanthurus chirurgus",
+        "nominal_observations": 32
+      },
+      {
+        "taxon_id": 121196,
+        "scientific_name": "Acanthurus coeruleus",
+        "nominal_observations": 24
+      }
+    ],
+    "Poecilia": [
+      {
+        "taxon_id": 173412,
+        "scientific_name": "Poecilia reticulata",
+        "nominal_observations": 31
+      },
+      {
+        "taxon_id": 619544,
+        "scientific_name": "Poecilia vivipara",
+        "nominal_observations": 47
+      }
+    ],
+    "Stegastes": [
+      {
+        "taxon_id": 49924,
+        "scientific_name": "Stegastes fuscus",
+        "nominal_observations": 39
+      },
+      {
+        "taxon_id": 619698,
+        "scientific_name": "Stegastes rocasensis",
+        "nominal_observations": 24
+      },
+      {
+        "taxon_id": 1023724,
+        "scientific_name": "Stegastes variabilis",
+        "nominal_observations": 22
+      }
+    ]
+  },
+  "screen_complete_to_floor": true,
+  "source_checks": [
+    {
+      "prefix_rows": 200,
+      "last_prefix_count": 2,
+      "page_sha256": [
+        "eea0887dec02e08f628d4cd9ed8532f8320ddb08c7c5fe18aa190dfe598c8a2b"
+      ]
+    },
+    {
+      "prefix_rows": 50,
+      "last_prefix_count": 11,
+      "page_sha256": [
+        "92aad123220bd4fa6f16e427a408679a37f8d13727cae0e63d7096d817cc8c21"
+      ]
+    }
+  ],
+  "captures_verified": false,
+  "photo_rights_individually_verified": false,
+  "taxon_identity_verified": false,
+  "marine_scope_verified": false,
+  "model_eligible": false,
+  "independent_validation": false
+}
