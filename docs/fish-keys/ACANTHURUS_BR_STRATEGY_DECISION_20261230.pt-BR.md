@@ -43,3 +43,5 @@ Fontes diagnósticas institucionais: [H. aurolineatum](https://biogeodb.stri.si.
 ## Rota alternativa com vouchers e barcodes — 31/12
 
 [Triagem BOLD/GBIF e três fotos controladas](ACANTHURUS_BOLD_CONTROLLED_20261231.pt-BR.md): três mídias históricas de *chirurgus/coeruleus* nominal, com licença individual e dupla leitura visual, mas sem uso como referência de campo. Nenhuma mídia BOLD brasileira nas três espécies; a coincidência de BIN entre *bahianus* e *tractus* exige cautela e não autoriza redeterminação automática. A rota complementa documentação controlada, não resolve o teste independente de campo.
+
+[Triagem DeepScan](ACANTHURUS_DEEPSCAN_OVERLAP_20261231.pt-BR.md): 10/22 observações e 19/35 fotos brasileiras recentes de *coeruleus* coincidem em identidade de origem com a compilação, que não traz *bahianus*. Não constitui fonte independente; triagem sem acesso a pixels.
