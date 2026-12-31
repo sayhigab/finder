@@ -75,3 +75,28 @@ na custódia privada. Não usar resultados como corpus validado.
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_rights_hold.py -v
 ```
+
+## Aplicação real: galeria costeira Acanthurus, 31/12/2026 (UTC)
+
+Uma imagem juvenil de *A. bahianus* anteriormente admitida foi colocada
+preventivamente em bloqueio. O [registro original FishBase](https://www.fishbase.se/photos/ThumbnailsSummary.php?ID=68792)
+exibe `CC-BY` na linha da [foto individual](https://fishbase.se/photos/UploadedBy.php?autoctr=12043&win=uploaded),
+mas o destino do link dessa linha é CC BY-NC 4.0; a página individual contém
+uma declaração de reutilização com atribuição, sem identificar uma versão
+de licença. A [revisão histórica no Commons](https://commons.wikimedia.org/w/index.php?oldid=116859396&title=File:A._bahianus_juvenil.png)
+indica CC BY 3.0. Duas verificações documentais concordaram sobre a contradição;
+não se conclui que a licença seja inválida, nem se presume que um erro de
+interface seja uma autorização. A dúvida permanece aberta sem contato externo.
+
+- Registro privado preservado: 82 imagens/painéis; galeria anterior: 15.
+- Snapshot filtrado: 14 referências (3 *A. bahianus*, 5 *A. coeruleus*,
+  4 *A. chirurgus*, 2 *A. tractus* de controle). Conferência independente
+  confirmou que só a linha bloqueada foi removida. Nenhuma alteração às
+  14 referências remanescentes; cache recriado e comparado linha por linha.
+- Consulta real de desenvolvimento com os dois encoders congelados e o novo
+  cache: 14 referências consideradas, três espécies-alvo e dois controles;
+  `status=abstain`, `confidence=null`, `scientific_validation=false`.
+  Isso demonstra a execução do novo snapshot, não qualidade taxonômica.
+- Usar somente a versão filtrada nas próximas experiências. Os resultados
+  históricos com 15 referências continuam identificados como históricos.
+  Nenhum treino, benchmark científico ou alegação de acurácia foi produzido.
