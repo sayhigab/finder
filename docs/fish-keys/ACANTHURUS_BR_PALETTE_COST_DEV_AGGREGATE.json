@@ -1,0 +1,121 @@
+{
+  "biological_colour_confirmation": false,
+  "comparisons": {
+    "dinov2_body_region_hybrid": {
+      "nominal_neighbor_hits": 2,
+      "supported_queries": 5
+    },
+    "dinov2_focal": {
+      "nominal_neighbor_hits": 3,
+      "supported_queries": 5
+    },
+    "dinov2_region_equal": {
+      "nominal_neighbor_hits": 5,
+      "supported_queries": 5
+    },
+    "hsv_focal": {
+      "nominal_neighbor_hits": 3,
+      "supported_queries": 5
+    },
+    "hsv_regions_equal": {
+      "nominal_neighbor_hits": 3,
+      "supported_queries": 5
+    },
+    "rgb_chromaticity_focal": {
+      "nominal_neighbor_hits": 2,
+      "supported_queries": 5
+    },
+    "rgb_chromaticity_regions_equal": {
+      "nominal_neighbor_hits": 1,
+      "supported_queries": 5
+    }
+  },
+  "confidence": null,
+  "environment": {
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "platform": "Linux x86_64",
+    "python": "3.12.16",
+    "timing_limits": "single run per method and prior query; no cache reset, other cloud work may overlap; no desktop prediction",
+    "torch": "2.6.0+cpu"
+  },
+  "independence_certified": false,
+  "model_eligible": false,
+  "palette_descriptor_rule": "rgb8_hsv12x4x4_chroma12x12_zero_l1_bhattacharyya_v1",
+  "population": {
+    "below_region_pixel_floor": 0,
+    "boxes_sha256": "2816f353f8d5dce3da8ad8b9f4c713c7df801911f42b594212f9ec4d3adde007",
+    "common_control_assets": 1,
+    "common_target_assets": 6,
+    "queries_without_contrast": 0,
+    "queries_without_nominal_match": 1,
+    "regions_sha256": "044b48da10814473d3be97178f86a5af1d836793821702347c6d97e6a2b2faae",
+    "registry_sha256": "9ece3abbdd0a73c1a0d7b149cfc66e5addb61b43432d9541b69b9d08b1ee8e78",
+    "reviewed_focal_assets": 14,
+    "supported_queries": 5,
+    "supported_target_taxa": 2,
+    "unsupported_queries": 1,
+    "unusable_region_reviews": 7
+  },
+  "query_process_cost": {
+    "hardware": "cloud CPU, model identity not asserted; OS cache uncontrolled",
+    "repeated_preexposed_queries": true,
+    "results": [
+      {
+        "candidate_outcome_unchanged": true,
+        "cpu_s": 19.159,
+        "elapsed_s": 18.333,
+        "mode": "dino",
+        "peak_rss_mib": 590.9,
+        "query_ordinal": 1
+      },
+      {
+        "candidate_outcome_unchanged": true,
+        "cpu_s": 26.664,
+        "elapsed_s": 25.914,
+        "mode": "dual",
+        "peak_rss_mib": 2157.7,
+        "query_ordinal": 1
+      },
+      {
+        "candidate_outcome_unchanged": true,
+        "cpu_s": 27.826,
+        "elapsed_s": 27.253,
+        "mode": "dual",
+        "peak_rss_mib": 2153.8,
+        "query_ordinal": 2
+      },
+      {
+        "candidate_outcome_unchanged": true,
+        "cpu_s": 17.355,
+        "elapsed_s": 16.705,
+        "mode": "dino",
+        "peak_rss_mib": 583.5,
+        "query_ordinal": 2
+      }
+    ],
+    "schema": "finder-dev-cli-cost-preflight-v1",
+    "scientific_validation": false,
+    "threads": 1
+  },
+  "region_process_cost": [
+    {
+      "cpu_s": 1.66,
+      "elapsed_s": 1.045,
+      "mode": "palette",
+      "outcome_unchanged": true,
+      "peak_rss_mib": 96.5
+    },
+    {
+      "cpu_s": 10.537,
+      "elapsed_s": 9.941,
+      "mode": "parts",
+      "outcome_unchanged": true,
+      "peak_rss_mib": 564.6
+    }
+  ],
+  "schema": "finder-acanthurus-palette-v-dino-development-v1",
+  "scientific_validation": false,
+  "selection_changed_after_scores": false,
+  "training_performed": false
+}
