@@ -123,6 +123,19 @@ pontuar e sem confundir reflexos, fase cromática e ausência de evidência.
   voucher e revisão. Conservamos a foto, individualmente licenciada,
   apenas como referência histórica excluída. Ela não entra no número
   de 51 arquivos, nem na modalidade de fotos modernas de corpo íntegro.
+  **Reconsulta 31/12/2026:** o próprio [catálogo ictiológico MCUC](https://www.gbif.org/dataset/08a16f68-b1b7-4573-84ff-a79bf938aaab)
+  atualmente publica [ZOO.0000052](https://www.gbif.org/occurrence/6517458352)
+  como *Acanthurus bahianus*, Brasil, PRESERVED_SPECIMEN, preparo `fish herbaria`,
+  sem data de coleta e sem mídia anexada. A consulta direta por nome e
+  por número de catálogo retornou o mesmo registro, de uma coleção de 823
+  registros. Isso fortalece a identidade documental do inventário, mas
+  não prova que o arquivo Commons (cuja legenda não mostra o número moderno)
+  está ligado a esse registro, nem elimina a alteração do corpo conservado.
+  Ceríaco et al. 2023 ([DOI](https://doi.org/10.11646/zootaxa.5391.1.1))
+  revisaram os peixes históricos de Coimbra e Lisboa; o tratamento p. 67
+  foi localizado, mas o servidor Plazi retornou HTTP 500 quando solicitamos
+  seu conteúdo, portanto nenhuma nova leitura integral é declarada. A
+  foto permanece apenas histórica, fora da galeria e do teste.
 
 **Decisão:** DINOv2 continua baseline de desenvolvimento, sem treino e sem
 afirmação de acurácia. A próxima alternativa merece comparar informação
