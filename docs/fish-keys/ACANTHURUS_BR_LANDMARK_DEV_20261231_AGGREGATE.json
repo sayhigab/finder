@@ -1,0 +1,64 @@
+{
+  "anatomy_verified": false,
+  "baseline_rule": "focal_exif_crop_normalized_1000_union_iou70_area2_min50x30",
+  "confidence": null,
+  "focal_images": 1,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "manifest_sha256": "5f4cec6f4e1b0bc4d5de73d3937970eba54679aa3a12118229c5a8cd29d1d411",
+  "model_eligible": false,
+  "regions": {
+    "caudal_posterior": {
+      "all_three_landmarks_agreement": 1,
+      "baseline_box_agreement": 1,
+      "both_agree": 1,
+      "box_only_agrees": 0,
+      "landmark_reason_counts": {
+        "all_three_corresponding_points_within_threshold": 1
+      },
+      "landmarks_only_agree": 0,
+      "neither_agrees": 0,
+      "point_agreement_counts": {
+        "deepest_concavity": {
+          "within_threshold": 1
+        },
+        "dorsal_distal_tip": {
+          "within_threshold": 1
+        },
+        "ventral_distal_tip": {
+          "within_threshold": 1
+        }
+      }
+    },
+    "dorsal_margin": {
+      "all_three_landmarks_agreement": 0,
+      "baseline_box_agreement": 1,
+      "both_agree": 0,
+      "box_only_agrees": 1,
+      "landmark_reason_counts": {
+        "landmark_unavailable": 1
+      },
+      "landmarks_only_agree": 0,
+      "neither_agrees": 0,
+      "point_agreement_counts": {
+        "anterior_visible_free_edge": {
+          "unavailable_or_marked": 1
+        },
+        "outer_margin_x_midpoint": {
+          "unavailable_or_marked": 1
+        },
+        "posterior_visible_free_edge": {
+          "within_threshold": 1
+        }
+      }
+    }
+  },
+  "review_status": "externally_declared_not_authenticated",
+  "rule": "two_readers_focal_pixels_corresponding_distance_le_5pct_diagonal_v1",
+  "schema": "finder-source-photo-landmark-gate-v1",
+  "scientific_validation": false,
+  "status": "development_geometry_agreement_only",
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
