@@ -149,3 +149,8 @@ PYTHONPATH=src python experiments/fish_video_scene_qc.py \
 Defina `FRAMES_SHA` com o pin do manifesto previamente verificado. O
 CLI de comparação recebe apenas frames autorizados e o plano de região
 declarado; não decide licença nem elegibilidade biológica sozinho.
+
+Atualização de 01/01/2027: a [revisão temporal independente dupla](ACANTHURUS_FISHEYE_EVENT_WINDOW_20270101.pt-BR.md)
+reconferiu os mesmos sete clipes e não encontrou um alvo focal admissível
+nos cinco instantes predefinidos em torno dos eventos; títulos documentais
+foram mantidos separados. Não são sete novas amostras.
