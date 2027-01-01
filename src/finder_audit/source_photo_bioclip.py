@@ -154,7 +154,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, us
                         "weights_sha256": h.BACKBONE_SHA256, "config_sha256": DINO_CONFIG_SHA256},
             "eligible_registry_assets": eligible_count,
             "assets_without_box_review": eligible_count-len(rows),
-            "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
+            "contextual_assets": sum(x["modality"] in r.CONTEXT_MODALITIES for x in rows),
             "comparison_rule": s.COMPARISON_RULE,
             **s.aggregate(rows, features, methods, obj["rows"])}
 

@@ -102,6 +102,31 @@ class RetrievalTest(unittest.TestCase):
         self.assertEqual(out["boxes_sha256"],f[f.index("--boxes-sha256")+1])
         self.assertIsNone(out["encoder"])
 
+    def test_documentary_caption_never_eligible_even_with_two_boxes(self):
+        documentary = self.row(1, modality=s.r.UNLINKED_CONTEXT)
+        flags, registry, _ = self.setup_case([documentary], boxes=[])
+        self.assertEqual(registry["audit"][documentary["record_id"]]["state"], "contextual_visual_reviewed")
+        self.assertEqual(self.cli(flags)["eligible_registry_assets"], 0)
+        flags, _, _ = self.setup_case([documentary])
+        self.cli(flags, good=False)
+
+    def test_documentary_alias_cannot_enter_gallery_or_direct_query(self):
+        from unittest.mock import patch
+        documentary = self.row(1, modality=s.r.UNLINKED_CONTEXT)
+        alias = self.row(2)
+        # Two URL sizes of same previously catalogued digital asset.
+        documentary["asset_url"] = "https://inaturalist-open-data.s3.amazonaws.com/photos/3456/large.jpg"
+        alias["asset_url"] = "https://inaturalist-open-data.s3.amazonaws.com/photos/3456/original.jpg"
+        flags, _, _ = self.setup_case([documentary, alias], boxes=[])
+        rp=flags[flags.index("--registry-sha256")+1]
+        bp=flags[flags.index("--boxes-sha256")+1]
+        self.assertEqual(self.cli(flags)["eligible_registry_assets"], 0)
+        with s.v._root_fd(self.root) as fd, patch.object(s.r, "image_info", side_effect=AssertionError("no image inspection")):
+            for row in (documentary, alias):
+                with self.assertRaisesRegex(s.h.NasoFieldError, "without individual linkage"):
+                    s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,["registry.json","boxes.json"],
+                                       query_pin=row["sha256"])
+
     def test_same_credit_and_event_no_support(self):
         a,b,c,d=self.row(1), self.row(2), self.row(3), self.row(4,"tractus")
         b["photo_credit"]="PRIVATE  CREDIT 1"

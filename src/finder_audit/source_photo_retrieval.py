@@ -149,6 +149,12 @@ def aggregate(rows, features, methods, all_rows):
             "comparisons": result}
 
 
+def unlinked_context_tokens(rows):
+    from . import source_photo_rights_hold as rights
+    seeds = {row["record_id"] for row in rows if row["modality"] == r.UNLINKED_CONTEXT}
+    return rights.linked_digital_tokens(rows, seeds) if seeds else set()
+
+
 def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
                      hold_file=None, hold_pin=None, *, allow_held_boxes=False, query_pin=None):
     if (hold_file is None) != (hold_pin is None) or (allow_held_boxes and hold_file is None):
@@ -160,6 +166,12 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
     obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
     if set(ancillary) & {x["file"] for x in obj["rows"]}:
         r.fail("Ancillary files cannot be photo files")
+    # Documentary captions without individual linkage are never eligible
+    # for visual scoring, including direct query paths bypassing upload.
+    unlinked = unlinked_context_tokens(obj["rows"])
+    if query_pin is not None and any(row["record_id"] in unlinked and row["sha256"] == query_pin
+                                     for row in obj["rows"]):
+        r.fail("Query matches documentary context without individual linkage")
     reached, held, inspections = set(), {}, {}
     if hold_file is not None:
         # Local import avoids the existing retrieval/rights-filter dependency
@@ -184,6 +196,7 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
         r.fail("Registry audit differs from its originals")
     eligible = {x["record_id"]: x for x in obj["rows"]
                 if (allow_held_boxes or x["record_id"] not in reached)
+                and x["record_id"] not in unlinked
                 and x["modality"] in MODALITIES and x["taxon"]["rank"] == "species"
                 and x["taxon"]["name"] in LABELS and audit[x["record_id"]]["state"] in STATES}
     raw = v._private_read(fd, boxes_file, d.MAX_MANIFEST, "source box manifest")
@@ -245,7 +258,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "encoder": encoder,
             "eligible_registry_assets": eligible_count,
             "assets_without_box_review": eligible_count-len(rows),
-            "contextual_assets": sum(x["modality"] == "natural_underwater_school_context" for x in rows),
+            "contextual_assets": sum(x["modality"] in r.CONTEXT_MODALITIES for x in rows),
             "comparison_rule": COMPARISON_RULE,
             **aggregate(rows, features, methods, obj["rows"])}
 

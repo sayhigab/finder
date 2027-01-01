@@ -41,6 +41,7 @@ def query_review(raw, registry, registry_pin, boxes, boxes_pin, regions_pin, reg
     token = v._name(obj["record_id"])
     row = next((row for row in registry["rows"] if row["record_id"] == token), None)
     if (row is None or token in boxes or row["sha256"] != obj["original_sha256"]
+            or token in s.unlinked_context_tokens(registry["rows"])
             or row["modality"] not in s.MODALITIES or registry["audit"][token]["state"] not in s.STATES):
         r.fail("Challenge must bind a known eligible registry original outside all gallery boxes")
     focal = s.union_boxes(obj["focal_readings"])

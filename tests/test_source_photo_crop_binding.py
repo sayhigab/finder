@@ -15,13 +15,13 @@ class CropBindingTest(unittest.TestCase):
     corpus=fixture.UploadTest.corpus
     options=fixture.UploadTest.options
 
-    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False,digital_alias=False):
+    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False,digital_alias=False, context=False):
         opt=self.options()
         # Reuse the synthetic schema fixture without needing its image on disk.
         class RowFixture:
             root=self.private
             put=retrieval.RetrievalTest.put
-        row=retrieval.RetrievalTest.row(RowFixture(),1,modality="natural_underwater_school_context" if school else "natural_underwater")
+        row=retrieval.RetrievalTest.row(RowFixture(),1,modality=u.r.UNLINKED_CONTEXT if context else ("natural_underwater_school_context" if school else "natural_underwater"))
         row.update(sha256=u.h._digest(image),bytes=len(image))
         def put(name,obj):
             p=self.private/name; data=json.dumps(obj).encode();p.write_bytes(data);p.chmod(0o600)
@@ -113,6 +113,19 @@ class CropBindingTest(unittest.TestCase):
                     self.assertTrue(out["intake"]["query_rights_preflight_checked"])
                     self.assertIsNone(out["query"])
                 infer.assert_not_called()
+
+    def test_documentary_caption_cannot_be_overridden_by_operator(self):
+        source,crop=self.source([100,100,600,600])
+        opt=self.metadata(source,context=True)
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected image decode")), patch.object(u.dual,"run") as infer:
+            out=u.run(source,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
+            self.assertEqual(out["reason"],"source_scene_focal_unclear_or_contextual")
+            self.assertIsNone(out["query"])
+            infer.assert_not_called()
+        with patch.object(u.dual,"run") as infer:
+            out=self.run_bound(source,crop,[100,100,600,600],opt)
+            self.assertEqual(out["reason"],"source_scene_focal_unclear_or_contextual")
+            infer.assert_not_called()
 
     def test_unbound_invalid_hold_pin_prevents_decode(self):
         source,_=self.source([100,100,600,600]);opt=self.metadata(source)

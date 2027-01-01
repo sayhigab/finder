@@ -164,8 +164,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
     if len(set(ancillary)) != len(ancillary) or query_file in ancillary:
         r.fail("Distinct ancillary files required")
     with v._root_fd(root) as fd:
-        obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
         raw, query_pin = query_input(fd, query_file, query_pin, input_bytes)
+        obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin,
+                                                       ancillary, query_pin=query_pin)
         query_im = v._image(raw)
         crop = query_crop(query_im, query_box)
         filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)

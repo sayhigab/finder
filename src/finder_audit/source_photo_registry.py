@@ -26,7 +26,9 @@ LICENSES = {f"CC-BY-{ver}": f"https://creativecommons.org/licenses/by/{ver}/"
 LICENSES.update({"CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
                  "PDM-1.0": "https://creativecommons.org/publicdomain/mark/1.0/",
                  "PD": None})
-MODALITIES = ("natural_underwater", "natural_underwater_school_context",
+UNLINKED_CONTEXT = "natural_underwater_unlinked_context"
+CONTEXT_MODALITIES = frozenset(("natural_underwater_school_context", UNLINKED_CONTEXT))
+MODALITIES = ("natural_underwater", "natural_underwater_school_context", UNLINKED_CONTEXT,
               "controlled_preserved", "controlled_fresh",
               "controlled_live", "landed", "unknown")
 FIELDS = ("record_id", "file", "sha256", "bytes", "source_page", "asset_url",
@@ -269,7 +271,7 @@ def summarize(fd, rows, *, historical_inspections=None):
             token = row["record_id"]
             state = ("duplicate" if token != representative else
                      ("contextual_visual_reviewed" if row["reviews"] else "contextual_candidate")
-                     if row["modality"] == "natural_underwater_school_context" else
+                     if row["modality"] in CONTEXT_MODALITIES else
                      "dev_visual_reviewed" if row["reviews"] else "candidate")
             audit[token] = {"state": state, "reasons": [], "image": infos[token],
                             "representative": representative}

@@ -77,12 +77,12 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                 or not 0<len(raw)<=h.MAX_IMAGE_BYTES):
             r.fail("Complete bounded source crop provenance required")
         v._pin(source_raw,source_pin,"source original")
-        known_school=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,source_pin,h._digest(raw))
+        known_context=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,source_pin,h._digest(raw))
         query_preflight_checked = True
         source_size,crop_size,rect=binding.verify_pixels(raw,source_raw,source_pin,source_rect)
         source_status="exact_native_crop_verified"
         reason=assess(raw,focal,pose,marker,box)
-        if source_focal!="unambiguous" or known_school:
+        if source_focal!="unambiguous" or known_context:
             reason="source_scene_focal_unclear_or_contextual"
         elif reason=="declared_focal_geometry_pass":
             mapped=binding.map_focal(box,source_size,crop_size,rect)
@@ -100,9 +100,9 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
             # the exact input identity is checked against pinned metadata.
             # A rejected declaration needs neither metadata nor a decoder.
             actual_pin=h._digest(raw)
-            known_school=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,actual_pin,actual_pin)
+            known_context=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,actual_pin,actual_pin)
             query_preflight_checked=True
-            reason=("source_scene_focal_unclear_or_contextual" if known_school
+            reason=("source_scene_focal_unclear_or_contextual" if known_context
                     else assess(raw,focal,pose,marker,box))
     passed = reason == "declared_focal_geometry_pass"
     query = documentary = None
