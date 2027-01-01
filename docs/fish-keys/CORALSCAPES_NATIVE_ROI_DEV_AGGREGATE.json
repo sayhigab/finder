@@ -1,0 +1,129 @@
+{
+  "acquisition_sha256": "d049238ca50017f0d015319304fd4a576038512c9506991001abe493408c49c3",
+  "by_size_selection": {
+    "large": {
+      "box_fill": {
+        "empty_masks": 0,
+        "evaluated": 5,
+        "median_iou_empty_as_zero": 0.554752,
+        "passes": 0
+      },
+      "grabcut_global": {
+        "empty_masks": 4,
+        "evaluated": 5,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "grabcut_native_roi": {
+        "empty_masks": 1,
+        "evaluated": 5,
+        "median_iou_empty_as_zero": 0.821209,
+        "passes": 2
+      },
+      "mobilesam_global": {
+        "empty_masks": 0,
+        "evaluated": 5,
+        "median_iou_empty_as_zero": 0.781579,
+        "passes": 1
+      },
+      "mobilesam_native_roi": {
+        "empty_masks": 0,
+        "evaluated": 5,
+        "median_iou_empty_as_zero": 0.59707,
+        "passes": 1
+      }
+    },
+    "small": {
+      "box_fill": {
+        "empty_masks": 0,
+        "evaluated": 4,
+        "median_iou_empty_as_zero": 0.611578,
+        "passes": 1
+      },
+      "grabcut_global": {
+        "empty_masks": 4,
+        "evaluated": 4,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "grabcut_native_roi": {
+        "empty_masks": 4,
+        "evaluated": 4,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "mobilesam_global": {
+        "empty_masks": 0,
+        "evaluated": 4,
+        "median_iou_empty_as_zero": 0.459927,
+        "passes": 0
+      },
+      "mobilesam_native_roi": {
+        "empty_masks": 0,
+        "evaluated": 4,
+        "median_iou_empty_as_zero": 0.655633,
+        "passes": 0
+      }
+    }
+  },
+  "confidence": null,
+  "dataset_revision": "7adf51d7a4e9e62c0f8913977f17d5fc3a0e38a4",
+  "decoder_sha256": "6d0602745ee8f93e8c57d9f660d824fbfec1cfd600b9ee8a060638e076feb266",
+  "distinct_clip_name_proxies": 5,
+  "encoder_sha256": "69e5ab89f4aa8b10350e147dc33f3b280b6dcac1c9791cf315b818ecf2c984a3",
+  "evaluated_instances": 9,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "inference_eligible": false,
+  "methods": {
+    "box_fill": {
+      "empty_masks": 0,
+      "evaluated": 9,
+      "median_iou_empty_as_zero": 0.563025,
+      "passes": 1
+    },
+    "grabcut_global": {
+      "empty_masks": 8,
+      "evaluated": 9,
+      "median_iou_empty_as_zero": 0.0,
+      "passes": 0
+    },
+    "grabcut_native_roi": {
+      "empty_masks": 5,
+      "evaluated": 9,
+      "median_iou_empty_as_zero": 0.0,
+      "passes": 2
+    },
+    "mobilesam_global": {
+      "empty_masks": 0,
+      "evaluated": 9,
+      "median_iou_empty_as_zero": 0.555556,
+      "passes": 1
+    },
+    "mobilesam_native_roi": {
+      "empty_masks": 0,
+      "evaluated": 9,
+      "median_iou_empty_as_zero": 0.616822,
+      "passes": 1
+    }
+  },
+  "mobilesam_revision": "4d1aa89869b3e82cd7e60b0cee1725ce78d84a55",
+  "native_fish_instances_selected_views": 96,
+  "no_retained_views": 0,
+  "plan_sha256": "e70c560d1c2352b745e03966b7a6f87c3db7820abc16e583236866029eab6587",
+  "reference_box_oracle": true,
+  "retained_views": 5,
+  "schema": "finder-coralscapes-native-roi-dev-v1",
+  "scientific_species_validation": false,
+  "selected_area_range": [
+    67,
+    3630
+  ],
+  "selected_new_views": 5,
+  "selection_sha256": "b9234a853ba4cba857081db6a8a00336f2dc651442c818f3b710397521641298",
+  "site_labels_overlap_prior": true,
+  "status": "abstain",
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "usage": "development_external_generic_not_species"
+}
