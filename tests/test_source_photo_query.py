@@ -1,6 +1,7 @@
 """Synthetic-only nominal query tests, no real source photo access."""
 import contextlib
 import io
+import importlib.util
 import json
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -137,6 +138,38 @@ class QueryTest(unittest.TestCase):
         self.assertEqual(out["reviewed_gallery_assets"],4)
         self.assertEqual(out["status"],"abstain")
         self.assertEqual(out["rights_hold_manifest_sha256"],hp)
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "optional geometry extra")
+    def test_disputed_transformed_input_withholds_supported_gallery(self):
+        from PIL import ImageOps
+        from finder_audit import source_photo_rights_hold as rights
+        disputed=self.row(5,"tractus")
+        image=Image.fromarray(np.random.default_rng(92).integers(0,256,(250,400,3),dtype=np.uint8))
+        original=io.BytesIO();image.save(original,"PNG")
+        data=original.getvalue()
+        disputed.update(sha256=self.put(disputed["file"],data),bytes=len(data))
+        disputed["reviews"][0]["source_taxon_conflict"]=True
+        rows=self.base()
+        flags,cfg=self.fixture(rows+[disputed],boxes=[self.box(row) for row in rows])
+        raw=io.BytesIO();ImageOps.mirror(image).save(raw,"JPEG",quality=85)
+        flags[flags.index("--query-sha256")+1]=self.put("query.png",raw.getvalue())
+        rp=flags[flags.index("--registry-sha256")+1]
+        hp=self.jsonfile("holds.json",{"schema":rights.SCHEMA,"usage":q.r.USAGE,
+            "registry_sha256":rp,"holds":[]})
+        with patch.object(q.r,"image_info",wraps=q.r.image_info) as inspect:
+            self.call(flags+["--copy-guard","hash_geometry"],cfg,good=False)
+            inspect.assert_not_called()
+        for mode in ("off","hash"):
+            self.assertEqual(self.call(flags+["--holds","holds.json","--holds-sha256",hp,
+                   "--copy-guard",mode],cfg,good=False)[1:],(0,0))
+        out,*calls=self.call(flags+["--holds","holds.json","--holds-sha256",hp,
+                                   "--copy-guard","hash_geometry"],cfg)
+        self.assertEqual(calls,[0,0])
+        self.assertEqual(out["supported_target_taxa"],2)
+        self.assertEqual(out["copy_screen"]["status"],"no_candidates")
+        self.assertEqual(out["context_copy_screen"]["status"],"review_required")
+        self.assertEqual(out["candidate_reference_assets"],0)
+        self.assertEqual(out["candidates"],[])
 
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps

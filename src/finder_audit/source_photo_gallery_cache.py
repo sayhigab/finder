@@ -232,7 +232,7 @@ def main(argv=None):
                  "bioclip-weights", "bioclip-config", "output"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
-    parser.add_argument("--holds", help="Current rights hold manifest; required for documentary context")
+    parser.add_argument("--holds", help="Current rights hold manifest; required for contextual or disputed sources")
     parser.add_argument("--holds-sha256")
     a = parser.parse_args(argv)
     try:

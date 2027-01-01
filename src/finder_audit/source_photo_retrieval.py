@@ -176,11 +176,12 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
                                      for row in obj["rows"]):
         r.fail("Query matches documentary context without individual linkage")
     # Direct queries (with or without cache) and new gallery builds must
-    # use the same current hold gate for all contextual material. An old
+    # use the same current hold gate for contextual and disputed material. An old
     # historical aggregate without a query is not a current rights check.
     if (hold_file is None and (query_pin is not None or require_context_holds)
-            and any(row["modality"] in r.CONTEXT_MODALITIES for row in obj["rows"])):
-        r.fail("Current rights hold manifest required for documentary or school context")
+            and (any(row["modality"] in r.CONTEXT_MODALITIES for row in obj["rows"])
+                 or any(r.source_taxon_conflicts(obj["rows"])))):
+        r.fail("Current rights hold manifest required for contextual or disputed sources")
     reached, held, inspections = set(), {}, {}
     if hold_file is not None:
         # Local import avoids the existing retrieval/rights-filter dependency

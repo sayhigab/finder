@@ -149,7 +149,7 @@ def main(argv=None):
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     parser.add_argument("--gallery-cache")
     parser.add_argument("--gallery-cache-sha256")
-    parser.add_argument("--holds", help="Current rights hold manifest; required for documentary or school context")
+    parser.add_argument("--holds", help="Current rights hold manifest; required for contextual or disputed sources")
     parser.add_argument("--holds-sha256")
     q.add_query_arguments(parser)
     a = parser.parse_args(argv)

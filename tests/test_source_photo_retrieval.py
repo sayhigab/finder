@@ -237,8 +237,16 @@ class RetrievalTest(unittest.TestCase):
                 with self.assertRaisesRegex(s.h.NasoFieldError,"unresolved source taxon conflict"):
                     s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,
                                        ["registry.json","boxes.json"],query_pin=a["sha256"])
+            with patch.object(s.r,"summarize",side_effect=AssertionError("images inspected")):
+                with self.assertRaisesRegex(s.h.NasoFieldError,"Current rights hold"):
+                    s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,
+                                       ["registry.json","boxes.json"],query_pin=b["sha256"])
+            from finder_audit import source_photo_rights_hold as rights
+            hp=self.jsonfile("holds.json",{"schema":rights.SCHEMA,"usage":s.r.USAGE,
+                "registry_sha256":rp,"holds":[]})
             _,rows,_,_=s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,
-                                         ["registry.json","boxes.json"],query_pin=b["sha256"])
+                                         ["registry.json","boxes.json","holds.json"],
+                                         "holds.json",hp,query_pin=b["sha256"])
         self.assertEqual(rows,[b])
 
     def test_tamper_and_link(self):

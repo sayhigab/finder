@@ -238,7 +238,7 @@ def main(argv=None):
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
-    p.add_argument("--holds", help="Current rights hold manifest; required for documentary or school context")
+    p.add_argument("--holds", help="Current rights hold manifest; required for contextual or disputed sources")
     p.add_argument("--holds-sha256")
     add_query_arguments(p)
     a = p.parse_args(argv)

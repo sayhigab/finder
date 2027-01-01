@@ -108,33 +108,53 @@ def screen(fd, query, rows, mode):
 
 def screen_context(fd, query, registry, mode, hold_file=None, hold_pin=None, registry_pin=None,
                    *, gallery_rows=()):
-    """Screen remaining cleared contextual assets, including school scenes."""
+    """Screen cleared contextual and reviewer-disputed reference assets."""
     from . import source_photo_rights_hold as rights
     rows = registry["rows"]
     seeds = {row["record_id"] for row in rows if row["modality"] in r.CONTEXT_MODALITIES}
-    if not seeds:
+    direct, linked = r.source_taxon_conflicts(rows)
+    disputed = direct | linked
+    if not seeds and not disputed:
         return None
     if mode != "hash_geometry":
-        if any(row["modality"] == r.UNLINKED_CONTEXT for row in rows):
-            r.fail("Documentary context queries require the geometry copy screen")
+        if disputed or any(row["modality"] == r.UNLINKED_CONTEXT for row in rows):
+            r.fail("Documentary or disputed source queries require the geometry copy screen")
         # Preserve the historical school-only file-query modes. They have
         # no contextual copy-screen result and are not the upload workflow.
         return None
     if hold_file is None or hold_pin is None:
-        r.fail("Current rights hold manifest required for documentary context query")
+        r.fail("Current rights hold manifest required for contextual or disputed source query")
     raw = v._private_read(fd, hold_file, rights.MAX_JSON, "rights hold manifest")
     v._pin(raw, hold_pin, "rights hold manifest")
     held = rights.linked_digital_tokens(rows, rights.read_holds(raw, registry_pin, rows))
     contextual = rights.linked_digital_tokens(rows, seeds)
     already_compared = {row["record_id"] for row in gallery_rows}
+    # Do not treat a taxonomic quarantine as a license or a visual label.
+    # Other quarantine reasons (including rights/identity conflicts) do not
+    # qualify for this reference-only exemption. Propagate unclear declared
+    # rights over exact digital identities, not focal/campaign identities.
+    audit = registry["audit"]
+    unclear = {token for token, entry in audit.items()
+               if set(entry["reasons"]) & {"unsupported_or_mismatched_license",
+                                          "rights_not_cleared", "credit_unknown"}}
+    held |= rights.linked_digital_tokens(rows, unclear)
+    taxon_reasons = {"review_source_taxon_conflict", "linked_source_taxon_conflict",
+                     "duplicate_group_not_cleared"}
+    def eligible(row):
+        token = row["record_id"]
+        entry = audit[token]
+        contextual_clear = (token in contextual and entry["state"] in
+                            ("contextual_candidate", "contextual_visual_reviewed",
+                             "candidate", "dev_visual_reviewed"))
+        dispute_only = (token in disputed and entry["state"] == "quarantined"
+                        and bool(entry["reasons"]) and set(entry["reasons"]) <= taxon_reasons)
+        return (contextual_clear or dispute_only) and entry["image"] is not None
     # The registry has already been fully revalidated by reviewed_gallery.
     # Only cleared, image-decodable representatives are eligible; an alias
     # on hold must not be decoded even if its own declaration allows use.
-    reference = [row for row in rows if row["record_id"] in contextual
+    reference = [row for row in rows if eligible(row)
                  and row["record_id"] not in held
                  and row["record_id"] not in already_compared
                  and row["rights_state"] == "verified_declared"
-                 and registry["audit"][row["record_id"]]["state"] in
-                     ("contextual_candidate", "contextual_visual_reviewed", "candidate", "dev_visual_reviewed")
                  and registry["audit"][row["record_id"]]["image"]["format"] in ("JPEG", "PNG")]
     return screen(fd, query, reference, mode)

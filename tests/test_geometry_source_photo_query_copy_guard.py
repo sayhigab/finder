@@ -148,6 +148,78 @@ class CopyGuardTest(unittest.TestCase):
             self.assertEqual(result["status"],"no_references")
             self.assertEqual(result["compared_reference_assets"],0)
 
+    def test_disputed_source_requires_geometry_and_pinned_rights(self):
+        from finder_audit import source_photo_rights_hold as rights
+        import json
+        disputed, related, negative = [fixture.RetrievalTest.row(self,i) for i in (1,2,3)]
+        disputed["reviews"][0]["source_taxon_conflict"]=True
+        for source in (disputed,related):
+            source["capture_group"]="a"*64
+        # Same campaign is not a focal or digital identity.
+        negative["source_event"]=disputed["source_event"]
+        rows=[disputed,related,negative]
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,rows)
+        rp="a"*64
+        hp=self.put("holds.json",json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,
+            "registry_sha256":rp,"holds":[]}).encode())
+        registry={"rows":rows,"audit":audit}
+        with c.v._root_fd(self.root) as fd, patch.object(c,"screen") as screen:
+            for mode in ("off","hash"):
+                with self.assertRaises(c.h.NasoFieldError):
+                    c.screen_context(fd,self.image(1),registry,mode,"holds.json",hp,rp)
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen_context(fd,self.image(1),registry,"hash_geometry")
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen_context(fd,self.image(1),registry,"hash_geometry","holds.json","b"*64,rp)
+            screen.assert_not_called()
+            c.screen_context(fd,self.image(1),registry,"hash_geometry","holds.json",hp,rp)
+            self.assertEqual(screen.call_args.args[2],[disputed,related])
+
+    def test_disputed_screen_excludes_held_digital_alias_and_other_quarantines(self):
+        from finder_audit import source_photo_rights_hold as rights
+        import json
+        cleared, held, alias, unclear, unclear_alias = [fixture.RetrievalTest.row(self,i) for i in range(1,6)]
+        for row in (cleared,held,unclear):
+            row["reviews"][0]["source_taxon_conflict"]=True
+        # Exact platform photo ID is an offline metadata relationship only.
+        for a,b,pid in ((held,alias,101),(unclear,unclear_alias,102)):
+            a["asset_url"]=f"https://inaturalist-open-data.s3.amazonaws.com/photos/{pid}/large.jpg"
+            b["asset_url"]=f"https://inaturalist-open-data.s3.amazonaws.com/photos/{pid}/original.jpg"
+        unclear["rights_state"]="unknown"
+        rows=[cleared,held,alias,unclear,unclear_alias]
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,rows)
+        rp="a"*64
+        hp=self.put("holds.json",json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,
+            "registry_sha256":rp,"holds":[{"record_id":alias["record_id"],"original_sha256":alias["sha256"],
+            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],"note":"synthetic"}]}).encode())
+        registry={"rows":rows,"audit":audit}
+        with c.v._root_fd(self.root) as fd, patch.object(c,"screen") as screen:
+            c.screen_context(fd,self.image(1),registry,"hash_geometry","holds.json",hp,rp)
+            self.assertEqual(screen.call_args.args[2],[cleared])
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "optional geometry extra")
+    def test_mirrored_disputed_photo_screen_never_nominal(self):
+        from finder_audit import source_photo_rights_hold as rights
+        import json
+        source=fixture.RetrievalTest.row(self,1)
+        im=self.image(91)
+        source.update(self.row(im,source["file"]))
+        source["reviews"][0]["source_taxon_conflict"]=True
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,[source])
+        self.assertEqual(audit[source["record_id"]]["state"],"quarantined")
+        rp="a"*64
+        hp=self.put("holds.json",json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,
+            "registry_sha256":rp,"holds":[]}).encode())
+        with c.v._root_fd(self.root) as fd:
+            result=c.screen_context(fd,ImageOps.mirror(im),{"rows":[source],"audit":audit},
+                                    "hash_geometry","holds.json",hp,rp)
+        self.assertEqual(result["status"],"review_required")
+        self.assertEqual(result["compared_reference_assets"],1)
+        self.assertFalse(result["confirmed_duplicates"])
+
     def test_budget_pin_and_required_geometry_dependency(self):
         im = self.image(8)
         row = self.row(im, "private.png")
