@@ -1,0 +1,23 @@
+{
+ "plan":"Before running the index, fixed candidate queries from known primary-source records and distinct controls. Compare literal string lookup to DOI/URL normalization on documented sources; no claim of image identity, rights, prior reading completeness or biological validation. Do not select queries after results.",
+ "queries":[
+ {"query":"https://DX.DOI.ORG/10.1111/2041-210X.70149","expected":"review_lead"},
+ {"query":"doi:10.5061/DRYAD.MCVDNCKCP","expected":"review_lead"},
+ {"query":"https://www.fisheyecollaborative.org/fish-sounds/acanthurus-coeruleus#videos","expected":"review_lead"},
+ {"query":"https://vimeo.com/showcase/11585010?share=copy","expected":"review_lead"},
+ {"query":"https://doi.org/10.15560/17.6.1609#fig2","expected":"review_lead"},
+ {"query":"doi:10.1590/0001-3765201920190637","expected":"review_lead"},
+ {"query":"https://doi.org/10.1590/1982-0224-2021-0071","expected":"review_lead"},
+ {"query":"doi:10.1038/S41598-019-49126-9","expected":"review_lead"},
+ {"query":"https://doi.org/10.1371/journal.pone.0118180","expected":"review_lead"},
+ {"query":"https://www.ecoregistros.org/folha/Acanthurus-bahianus","expected":"review_lead"},
+ {"query":"https://github.com/fathomnet/fathomnet-open-data","expected":"review_lead"},
+ {"query":"https://ictiolab.wordpress.com/ciufes/pictures-and-copyrights/#gallery","expected":"review_lead"},
+ {"query":"https://doi.org/10.1111/oik.08784","expected":"distinct_control"},
+ {"query":"https://github.com/leomarameo7/FR_herbivore_fish","expected":"distinct_control"},
+ {"query":"https://doi.org/10.1111/2041-210x.701490","expected":"distinct_control"},
+ {"query":"https://vimeo.com/showcase/11585010?share=PRIVATE","expected":"distinct_control"},
+ {"query":"https://www.fisheyecollaborative.org/fish-sounds/acanthurus-nigrofuscus","expected":"distinct_control"},
+ {"query":"https://doi.org/10.15560/17.6.16090","expected":"distinct_control"}
+ ] 
+}

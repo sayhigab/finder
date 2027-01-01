@@ -26,6 +26,10 @@ cada curador/pesquisador. Os contatos abaixo são apenas rotas históricas
 de planejamento, não etapas obrigatórias nem instrução de envio. O
 [teste comparativo de estratégias](ACANTHURUS_BR_STRATEGY_DECISION_20261230.pt-BR.md)
 orienta a seleção pelo ganho real de amostras, procedência e custo.
+Antes de reabrir uma fonte, consultar o
+[índice local de menções](SOURCE_RESEARCH_LOOKUP_20270101.pt-BR.md)
+por DOI e URL e ler o registro retornado; uma menção não certifica
+identidade, acesso, direitos nem conclusão da revisão.
 A [auditoria speciesLink/MCZ](ACANTHURUS_BR_SPECIESLINK_MEDIA_AUDIT_20261231.pt-BR.md)
 mostrou por que até índices científicos podem ligar fotos de um inseto
 a um peixe com o mesmo número: para museus, exigir o identificador
