@@ -106,26 +106,35 @@ def screen(fd, query, rows, mode):
     return result
 
 
-def screen_context(fd, query, registry, mode, hold_file=None, hold_pin=None, registry_pin=None):
-    """Screen separately from nominal gallery; never compare rights-held pixels."""
+def screen_context(fd, query, registry, mode, hold_file=None, hold_pin=None, registry_pin=None,
+                   *, gallery_rows=()):
+    """Screen remaining cleared contextual assets, including school scenes."""
     from . import source_photo_rights_hold as rights
     rows = registry["rows"]
-    if not any(row["modality"] == r.UNLINKED_CONTEXT for row in rows):
+    seeds = {row["record_id"] for row in rows if row["modality"] in r.CONTEXT_MODALITIES}
+    if not seeds:
         return None
     if mode != "hash_geometry":
-        r.fail("Documentary context queries require the geometry copy screen")
+        if any(row["modality"] == r.UNLINKED_CONTEXT for row in rows):
+            r.fail("Documentary context queries require the geometry copy screen")
+        # Preserve the historical school-only file-query modes. They have
+        # no contextual copy-screen result and are not the upload workflow.
+        return None
     if hold_file is None or hold_pin is None:
         r.fail("Current rights hold manifest required for documentary context query")
     raw = v._private_read(fd, hold_file, rights.MAX_JSON, "rights hold manifest")
     v._pin(raw, hold_pin, "rights hold manifest")
     held = rights.linked_digital_tokens(rows, rights.read_holds(raw, registry_pin, rows))
+    contextual = rights.linked_digital_tokens(rows, seeds)
+    already_compared = {row["record_id"] for row in gallery_rows}
     # The registry has already been fully revalidated by reviewed_gallery.
     # Only cleared, image-decodable representatives are eligible; an alias
     # on hold must not be decoded even if its own declaration allows use.
-    reference = [row for row in rows if row["modality"] == r.UNLINKED_CONTEXT
+    reference = [row for row in rows if row["record_id"] in contextual
                  and row["record_id"] not in held
+                 and row["record_id"] not in already_compared
                  and row["rights_state"] == "verified_declared"
                  and registry["audit"][row["record_id"]]["state"] in
-                     ("contextual_candidate", "contextual_visual_reviewed")
+                     ("contextual_candidate", "contextual_visual_reviewed", "candidate", "dev_visual_reviewed")
                  and registry["audit"][row["record_id"]]["image"]["format"] in ("JPEG", "PNG")]
     return screen(fd, query, reference, mode)

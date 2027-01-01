@@ -96,6 +96,58 @@ class CopyGuardTest(unittest.TestCase):
             self.assertEqual(screen.call_count,1)
             self.assertEqual(screen.call_args.args[2],[b])
 
+    def test_school_context_selection_covers_aliases_without_double_comparing_gallery(self):
+        import json
+        from finder_audit import source_photo_rights_hold as rights
+        school = "natural_underwater_school_context"
+        a, b, held = [fixture.RetrievalTest.row(self,i,modality=school) for i in (1,2,3)]
+        alias, held_alias = [fixture.RetrievalTest.row(self,i) for i in (4,5)]
+        for source, other, photo_id in ((a,alias,101),(held,held_alias,102)):
+            source["asset_url"] = f"https://inaturalist-open-data.s3.amazonaws.com/photos/{photo_id}/large.jpg"
+            other["asset_url"] = f"https://inaturalist-open-data.s3.amazonaws.com/photos/{photo_id}/original.jpg"
+        rows=[a,b,held,alias,held_alias]
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,rows)
+        rp="a"*64
+        hp=self.put("holds.json",json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,
+            "registry_sha256":rp,"holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],"note":"synthetic"}]}).encode())
+        registry={"rows":rows,"audit":audit}
+        with c.v._root_fd(self.root) as fd, patch.object(c,"screen",return_value={"status":"no_candidates"}) as screen:
+            # Historical school-only query modes do not claim contextual screening.
+            for mode in ("off","hash"):
+                self.assertIsNone(c.screen_context(fd,self.image(6),registry,mode,"holds.json",hp,rp))
+            screen.assert_not_called()
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen_context(fd,self.image(6),registry,"hash_geometry")
+            c.screen_context(fd,self.image(6),registry,"hash_geometry","holds.json",hp,rp,gallery_rows=[b])
+            self.assertEqual(screen.call_count,1)
+            self.assertEqual(screen.call_args.args[2],[a,alias])
+
+    @unittest.skipUnless(importlib.util.find_spec("cv2"), "optional geometry extra")
+    def test_school_outside_gallery_copy_is_screened(self):
+        import json
+        from finder_audit import source_photo_rights_hold as rights
+        source=fixture.RetrievalTest.row(self,1,modality="natural_underwater_school_context")
+        im=self.image(91)
+        source.update(self.row(im,source["file"]))
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,[source])
+        rp="a"*64
+        hp=self.put("holds.json",json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,
+            "registry_sha256":rp,"holds":[]}).encode())
+        with c.v._root_fd(self.root) as fd:
+            registry={"rows":[source],"audit":audit}
+            result=c.screen_context(fd,ImageOps.mirror(im),registry,"hash_geometry","holds.json",hp,rp)
+            self.assertEqual(result["status"],"review_required")
+            self.assertEqual(result["compared_reference_assets"],1)
+            self.assertEqual(result["candidate_reference_assets"],1)
+            self.assertFalse(result["confirmed_duplicates"])
+            # The same already-screened gallery row must not be inspected twice.
+            result=c.screen_context(fd,im,registry,"hash_geometry","holds.json",hp,rp,gallery_rows=[source])
+            self.assertEqual(result["status"],"no_references")
+            self.assertEqual(result["compared_reference_assets"],0)
+
     def test_budget_pin_and_required_geometry_dependency(self):
         im = self.image(8)
         row = self.row(im, "private.png")

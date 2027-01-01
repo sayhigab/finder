@@ -80,7 +80,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
         selected, n_targets, n_controls = q.supported_gallery(filtered, obj["rows"])
         copy_screen = guard.screen(fd, query_image, selected, copy_guard)
-        context_screen = guard.screen_context(fd, query_image, obj, copy_guard, holds_file, holds_pin, registry_pin)
+        context_screen = guard.screen_context(fd, query_image, obj, copy_guard, holds_file, holds_pin, registry_pin,
+                                              gallery_rows=selected)
         blocked_copy = (copy_screen["status"] == "review_required" or
                         context_screen is not None and context_screen["status"] == "review_required")
         enough = n_targets >= q.MIN_TARGET_LABELS and not blocked_copy

@@ -76,6 +76,13 @@ e as listas vazias são preservados. Uma falha em qualquer fase impede
 saída parcial. O cache dual, se utilizado, continua exigindo os dois
 argumentos e pins prévios.
 
+O rastreio geométrico também inclui representantes contextualizados de
+cardumes/documentos que não entraram na seleção nominal, sem duplicar
+comparações da galeria e sem ler pixels de ativos em hold. Uma versão
+recomprimida ou reenquadrada de uma cena conhecida pode acionar revisão
+mesmo quando o SHA não é conhecido; não há garantia de detectar toda
+cópia nem de reconhecer a espécie.
+
 O envelope `finder-source-photo-upload-dev-v1` contém `intake`, `query`
 e `documentary_context` separados. Todo resultado permanece `abstain`,
 sem táxon identificado, sem rank suportado e sem probabilidade. A

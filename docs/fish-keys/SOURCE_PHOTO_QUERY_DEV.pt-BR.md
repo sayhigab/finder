@@ -95,6 +95,15 @@ independência. O modo histórico `off`, padrão na entrada por arquivo privado,
 retorna `copy_screen.status: not_run`. A guarda tem orçamento de 128
 referências selecionadas e não faz fallback automático.
 
+Em `hash_geometry`, o rastreio separado `context_copy_screen` inclui também
+fotografias de cardume ou contexto documental não selecionadas na galeria,
+inclusive representantes de aliases digitais declarados, com direitos
+verificados e sem hold. Cada referência já comparada na galeria é omitida
+desse segundo rastreio; o orçamento de 128 se aplica a cada rastreio.
+Qualquer candidatura bloqueia a lista nominal. Em registros somente com
+cardumes, `off`/`hash` preservam reproduções históricas, mas não pesquisam
+esse contexto; contexto documental sem identidade exige geometria.
+
 ## Guardas e interpretação
 
 - Recalcula o audit do registro, verifica os hashes de originais e restringe à
