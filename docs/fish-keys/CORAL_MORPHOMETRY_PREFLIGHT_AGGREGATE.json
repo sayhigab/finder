@@ -1,0 +1,152 @@
+{
+  "acanthuridae_ratio_integrity": {
+    "all_integer_columns": [
+      "CaudalAR",
+      "CaudalFL",
+      "CaudalPT",
+      "PectoAR"
+    ],
+    "body_head_5_blocked_by_these_checks": false,
+    "caudal_fl_outside_positive_unit_ratio": 26,
+    "corrected_values_inferred": false,
+    "full_13_biological_interpretation_blocked": true,
+    "rows": 26,
+    "suspect_columns": [
+      "CaudalAR",
+      "CaudalFL",
+      "CaudalPT",
+      "PectoAR"
+    ]
+  },
+  "body_head_ratio_names": [
+    "BodyAR",
+    "EyeP",
+    "EyeS",
+    "HeadD",
+    "HeadL"
+  ],
+  "brazilian_target_species_in_source": 0,
+  "identity_verified": false,
+  "model_eligible": false,
+  "pixels_verified": false,
+  "schema": "finder-coral-morphometry-preflight-v1",
+  "scientific_validation": false,
+  "scopes": {
+    "acanthurus_species": {
+      "different_label_pairs": 65,
+      "representations": {
+        "12_landmark_procrustes": {
+          "different_median": 0.069853,
+          "distance_order_concordance": 0.623669,
+          "same_median": 0.068131
+        },
+        "all_13_ratios": {
+          "different_median": 1.049363,
+          "distance_order_concordance": 0.466272,
+          "same_median": 1.185489
+        },
+        "body_head_5_ratios": {
+          "different_median": 1.025991,
+          "distance_order_concordance": 0.557396,
+          "same_median": 0.530172
+        }
+      },
+      "same_label_pairs": 13,
+      "source_label_counts": {
+        "Acanthurus lineatus": 5,
+        "Acanthurus maculiceps": 1,
+        "Acanthurus nigricans": 1,
+        "Acanthurus nigricauda": 2,
+        "Acanthurus nigrofuscus": 2,
+        "Acanthurus pyroferus": 2
+      },
+      "source_rows": 13
+    },
+    "all_acanthuridae_genus": {
+      "different_label_pairs": 219,
+      "representations": {
+        "12_landmark_procrustes": {
+          "different_median": 0.099242,
+          "distance_order_concordance": 0.816275,
+          "same_median": 0.065919
+        },
+        "all_13_ratios": {
+          "different_median": 1.509751,
+          "distance_order_concordance": 0.826958,
+          "same_median": 1.084717
+        },
+        "body_head_5_ratios": {
+          "different_median": 1.495826,
+          "distance_order_concordance": 0.722409,
+          "same_median": 1.097201
+        }
+      },
+      "same_label_pairs": 106,
+      "source_label_counts": {
+        "Acanthurus": 13,
+        "Ctenochaetus": 2,
+        "Naso": 4,
+        "Zebrasoma": 7
+      },
+      "source_rows": 26
+    },
+    "naso_species": {
+      "different_label_pairs": 5,
+      "representations": {
+        "12_landmark_procrustes": {
+          "different_median": 0.08891,
+          "distance_order_concordance": 0.6,
+          "same_median": 0.040887
+        },
+        "all_13_ratios": {
+          "different_median": 1.231598,
+          "distance_order_concordance": 1.0,
+          "same_median": 0.7019
+        },
+        "body_head_5_ratios": {
+          "different_median": 1.279383,
+          "distance_order_concordance": 0.6,
+          "same_median": 0.719769
+        }
+      },
+      "same_label_pairs": 1,
+      "source_label_counts": {
+        "Naso lituratus": 1,
+        "Naso unicornis": 2,
+        "Naso vlamingii": 1
+      },
+      "source_rows": 4
+    }
+  },
+  "source_families": {
+    "Acanthuridae": 26,
+    "Scaridae": 76,
+    "Siganidae": 10
+  },
+  "source_observed_species": 41,
+  "source_ratio_integrity": {
+    "all_integer_columns": [
+      "CaudalAR",
+      "CaudalFL",
+      "CaudalPT",
+      "PectoAR"
+    ],
+    "body_head_5_blocked_by_these_checks": false,
+    "caudal_fl_outside_positive_unit_ratio": 111,
+    "corrected_values_inferred": false,
+    "full_13_biological_interpretation_blocked": true,
+    "rows": 112,
+    "suspect_columns": [
+      "CaudalAR",
+      "CaudalFL",
+      "CaudalPT",
+      "PectoAR"
+    ]
+  },
+  "source_rows": 112,
+  "source_rows_not_confirmed_independent": true,
+  "source_sha256": "2f124aae9782d704862e16ac4edfc2bb6cab1f1d69340c133d32c21d4feeec00",
+  "standardization_rows": 26,
+  "standardization_scope": "companion Acanthuridae source rows; no prediction",
+  "training_performed": false
+}
