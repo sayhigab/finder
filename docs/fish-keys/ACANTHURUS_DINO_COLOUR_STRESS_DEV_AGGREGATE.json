@@ -1,0 +1,229 @@
+{
+  "accepted_species_identifications": 0,
+  "cohorts": {
+    "historical_mixed_gallery": {
+      "assets": 14,
+      "comparisons": {
+        "cyan": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.998214,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 12
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.996725,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 11
+          },
+          "rgb": {
+            "mean_self_cosine": 0.981804,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 9
+          }
+        },
+        "dark": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.995331,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 12
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.995838,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 10
+          },
+          "rgb": {
+            "mean_self_cosine": 0.99737,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 8
+          }
+        },
+        "neutral": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 12
+          },
+          "grayscale": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 12
+          },
+          "rgb": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 12
+          }
+        },
+        "warm": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.996474,
+            "nominal_neighbor_hits": 9,
+            "same_top_reference_as_neutral": 12
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.997807,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 11
+          },
+          "rgb": {
+            "mean_self_cosine": 0.97373,
+            "nominal_neighbor_hits": 8,
+            "same_top_reference_as_neutral": 7
+          }
+        }
+      },
+      "queries_without_contrast": 0,
+      "queries_without_nominal_match": 0,
+      "supported_queries": 12,
+      "supported_target_taxa": 3
+    },
+    "strict_natural_only": {
+      "assets": 8,
+      "comparisons": {
+        "cyan": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.998442,
+            "nominal_neighbor_hits": 4,
+            "same_top_reference_as_neutral": 5
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.996835,
+            "nominal_neighbor_hits": 3,
+            "same_top_reference_as_neutral": 4
+          },
+          "rgb": {
+            "mean_self_cosine": 0.983056,
+            "nominal_neighbor_hits": 5,
+            "same_top_reference_as_neutral": 5
+          }
+        },
+        "dark": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.995935,
+            "nominal_neighbor_hits": 4,
+            "same_top_reference_as_neutral": 5
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.996013,
+            "nominal_neighbor_hits": 3,
+            "same_top_reference_as_neutral": 4
+          },
+          "rgb": {
+            "mean_self_cosine": 0.997391,
+            "nominal_neighbor_hits": 5,
+            "same_top_reference_as_neutral": 5
+          }
+        },
+        "neutral": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 4,
+            "same_top_reference_as_neutral": 5
+          },
+          "grayscale": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 4,
+            "same_top_reference_as_neutral": 5
+          },
+          "rgb": {
+            "mean_self_cosine": 1.0,
+            "nominal_neighbor_hits": 5,
+            "same_top_reference_as_neutral": 5
+          }
+        },
+        "warm": {
+          "channel_mean_balance": {
+            "mean_self_cosine": 0.997127,
+            "nominal_neighbor_hits": 4,
+            "same_top_reference_as_neutral": 5
+          },
+          "grayscale": {
+            "mean_self_cosine": 0.997972,
+            "nominal_neighbor_hits": 3,
+            "same_top_reference_as_neutral": 4
+          },
+          "rgb": {
+            "mean_self_cosine": 0.974551,
+            "nominal_neighbor_hits": 5,
+            "same_top_reference_as_neutral": 5
+          }
+        }
+      },
+      "queries_without_contrast": 0,
+      "queries_without_nominal_match": 1,
+      "supported_queries": 5,
+      "supported_target_taxa": 2
+    }
+  },
+  "held_assets_not_decoded": 1,
+  "independent_accuracy": false,
+  "mata_archive_sha256": "b0e02b073ecdfb70d3d820a151d81865d480ead32e1cfba712eb149b33367471",
+  "model_eligible": false,
+  "original_physical_colour_certified": false,
+  "plan_sha256": "8b1f6c879fc6829781477cf8f8f5bdbc1c01b1f3c8dcec420cb83bd7ad59e35d",
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "schema": "finder-dino-colour-gain-replay-v1",
+  "source_groups_for_unknown": 1,
+  "training_performed": false,
+  "unknown_nominal_contrasts": [
+    {
+      "confidence": null,
+      "nominal_top_labels": {
+        "channel_mean_balance": {
+          "cyan": "Acanthurus chirurgus",
+          "dark": "Acanthurus chirurgus",
+          "neutral": "Acanthurus chirurgus",
+          "warm": "Acanthurus chirurgus"
+        },
+        "grayscale": {
+          "cyan": "Acanthurus coeruleus",
+          "dark": "Acanthurus coeruleus",
+          "neutral": "Acanthurus coeruleus",
+          "warm": "Acanthurus coeruleus"
+        },
+        "rgb": {
+          "cyan": "Acanthurus chirurgus",
+          "dark": "Acanthurus chirurgus",
+          "neutral": "Acanthurus chirurgus",
+          "warm": "Acanthurus bahianus"
+        }
+      },
+      "stable_label_across_gains": {
+        "channel_mean_balance": true,
+        "grayscale": true,
+        "rgb": false
+      },
+      "status": "abstain"
+    },
+    {
+      "confidence": null,
+      "nominal_top_labels": {
+        "channel_mean_balance": {
+          "cyan": "Acanthurus bahianus",
+          "dark": "Acanthurus bahianus",
+          "neutral": "Acanthurus bahianus",
+          "warm": "Acanthurus bahianus"
+        },
+        "grayscale": {
+          "cyan": "Acanthurus coeruleus",
+          "dark": "Acanthurus coeruleus",
+          "neutral": "Acanthurus coeruleus",
+          "warm": "Acanthurus coeruleus"
+        },
+        "rgb": {
+          "cyan": "Acanthurus coeruleus",
+          "dark": "Acanthurus coeruleus",
+          "neutral": "Acanthurus coeruleus",
+          "warm": "Acanthurus bahianus"
+        }
+      },
+      "stable_label_across_gains": {
+        "channel_mean_balance": true,
+        "grayscale": true,
+        "rgb": false
+      },
+      "status": "abstain"
+    }
+  ]
+}
