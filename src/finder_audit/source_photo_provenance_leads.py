@@ -12,13 +12,14 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from . import api_photo_intake as a
 from . import source_photo_registry as r
 
 SCHEMA = 'finder-source-photo-provenance-leads-v1'
 FIELDS = ('source_page', 'asset_url', 'document_url', 'document_sha256', 'document_page')
+PLOS_ONE_SUPPLEMENT = re.compile(r'10\.1371/journal\.pone\.[0-9]{7}\.s[0-9]{3}', re.ASCII | re.IGNORECASE)
 PHOTO_PAGE = re.compile(r'https://(?:www\.)?inaturalist\.org/photos/([1-9][0-9]{0,18})/?')
 
 
@@ -38,6 +39,37 @@ def commons_title(value):
             or u.query or u.fragment):
         return None
     return unquote(u.path.removeprefix('/wiki/')).replace('_', ' ')
+
+
+def supplement_doi(value):
+    """Recognize a PLOS ONE supplemental document locator, never a photo ID.
+
+    Only a specific supplementary object is recognized: article landing
+    pages, other publishers, storage URLs and extra query parameters are
+    deliberately left to literal URL/digest matching.
+    """
+    if not r.https(value):
+        return None
+    u = urlsplit(value)
+    if u.fragment:
+        return None
+    try:
+        if u.netloc in ('doi.org', 'dx.doi.org') and not u.query:
+            candidate = unquote(u.path.removeprefix('/'), errors='strict')
+        elif (u.netloc == 'journals.plos.org' and u.path == '/plosone/article/file'):
+            params = parse_qsl(u.query, strict_parsing=True, keep_blank_values=True,
+                               errors='strict', max_num_fields=2)
+            if len(params) != 2:
+                return None
+            query = dict(params)
+            if set(query) != {'type', 'id'} or query['type'] != 'supplementary':
+                return None
+            candidate = query['id']
+        else:
+            return None
+    except (UnicodeError, ValueError):
+        return None
+    return candidate.lower() if PLOS_ONE_SUPPLEMENT.fullmatch(candidate) else None
 
 
 class Links(HTMLParser):
@@ -107,6 +139,7 @@ def validate_leads(obj):
 def compare(reference, leads, snapshot=None):
     mirrors = commons_mirrors(reference, snapshot)
     direct_urls, direct_ids, mirror_ids, page_urls, page_digests = set(), set(), set(), set(), set()
+    supplement_pages = set()
     for row in reference:
         if row['asset_url'] is not None:
             direct_urls.add(row['asset_url'])
@@ -118,10 +151,13 @@ def compare(reference, leads, snapshot=None):
         if row['document_url'] is not None:
             page_urls.add((row['document_url'], row['document_page']))
             page_digests.add((row['document_sha256'], row['document_page']))
+            if (doi := supplement_doi(row['document_url'])) is not None:
+                supplement_pages.add((doi, row['document_page']))
     result = dict(reference_rows=len(reference), proposed_leads=len(leads),
                   commons_reference_pages_with_declared_original=len(mirrors),
                   identical_direct_asset_url_leads=0, direct_inat_photo_id_leads=0,
                   commons_declared_inat_mirror_leads=0, shared_document_page_leads=0,
+                  supplemental_doi_page_alias_leads=0,
                   leads_requiring_provenance_review=0, unmatched_by_this_screen=0)
     for lead in leads:
         ids = {photo_id(lead['asset_url']), photo_id(lead['source_page'])} - {None}
@@ -130,9 +166,12 @@ def compare(reference, leads, snapshot=None):
         mirror = bool(ids & mirror_ids)
         page = lead['document_url'] is not None and ((lead['document_url'], lead['document_page']) in page_urls
                 or (lead['document_sha256'] is not None and (lead['document_sha256'], lead['document_page']) in page_digests))
-        found = url or direct or mirror or page
+        doi = supplement_doi(lead['document_url'])
+        alias = not page and doi is not None and (doi, lead['document_page']) in supplement_pages
+        found = url or direct or mirror or page or alias
         for key, flag in [('identical_direct_asset_url_leads', url), ('direct_inat_photo_id_leads', direct),
                           ('commons_declared_inat_mirror_leads', mirror), ('shared_document_page_leads', page),
+                          ('supplemental_doi_page_alias_leads', alias),
                           ('leads_requiring_provenance_review', found), ('unmatched_by_this_screen', not found)]:
             result[key] += bool(flag)
     return {'schema': SCHEMA, 'usage': r.USAGE, 'metadata_only': True, 'bytes_verified': False,

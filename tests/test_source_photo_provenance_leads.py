@@ -58,6 +58,59 @@ class LeadsTest(unittest.TestCase):
         self.assertEqual(out['unmatched_by_this_screen'],1)
         self.assertFalse(out['model_eligible'])
 
+    def test_plos_supplement_alias_page_not_photo_identity(self):
+        doi = '10.1371/journal.pone.0118180.s001'
+        original = 'https://journals.plos.org/plosone/article/file?type=supplementary&id=' + doi
+        a = row('a'); a.update(asset_url=None, document_url=original,
+                               document_sha256='e'*64, document_page=32, panel='S.90')
+        lead = dict(source_page='https://doi.org/' + doi, asset_url=None,
+                    document_url='https://doi.org/' + doi, document_sha256=None, document_page=32)
+        other = [
+            lead,
+            {**lead, 'document_url': 'https://dx.doi.org/' + doi.upper()},
+            {**lead, 'document_url': 'https://doi.org/' + doi.replace('/', '%2F')},
+            {**lead, 'document_url': original.replace('type=supplementary&id=', 'id=') + '&type=supplementary'},
+            {**lead, 'document_url': original},
+        ]
+        result = p.compare([a], other)
+        self.assertEqual(result['supplemental_doi_page_alias_leads'], 4)
+        self.assertEqual(result['shared_document_page_leads'], 1)
+        self.assertEqual(result['leads_requiring_provenance_review'], 5)
+        self.assertFalse(result['confirmed_duplicates'])
+        self.assertFalse(result['model_eligible'])
+        # A reverse lookup is also supported; known bytes are not required.
+        self.assertEqual(p.compare([{**a,'document_url':lead['document_url']}],
+                                   [{**lead,'document_url':original}])['supplemental_doi_page_alias_leads'], 1)
+
+    def test_plos_alias_rejects_other_documents_and_ambiguous_links(self):
+        doi = '10.1371/journal.pone.0118180.s001'
+        original = 'https://journals.plos.org/plosone/article/file?type=supplementary&id=' + doi
+        a = row('a'); a.update(asset_url=None, document_url=original,
+                               document_sha256='e'*64, document_page=32, panel='S.90')
+        lead = dict(source_page='https://doi.org/' + doi, asset_url=None,
+                    document_url='https://doi.org/' + doi, document_sha256=None, document_page=32)
+        links = [
+            'https://doi.org/' + doi.removesuffix('.s001'),
+            'https://doi.org/' + doi.replace('.s001', '.s002'),
+            'https://doi.org/' + doi + '?version=2',
+            'https://doi.org/' + doi + '#page=32',
+            'https://doi.org.evil.invalid/' + doi,
+            'https://doi.org/' + doi.replace('/', '%252F'),
+            original + '&id=' + doi,
+            original + '&download=1',
+            original.replace('type=supplementary', 'type=printable'),
+            original.replace('/article/file?', '/article?'),
+            original.replace('journals.plos.org', 'journals.plos.org.evil.invalid'),
+            'https://unknown.invalid/' + doi,
+        ]
+        negatives = [{**lead, 'document_url': url} for url in links] + [
+            {**lead, 'document_page': 31},
+            {**lead, 'document_page': 33},
+        ]
+        out = p.compare([a], negatives)
+        self.assertEqual(out['unmatched_by_this_screen'], len(negatives))
+        self.assertFalse(out['independence_certified'])
+
     def test_cli_pins_fail_closed(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); inputs={'reference':dict(schema=r.REGISTRY,usage=r.USAGE,rows=[commons()],audit={}),
