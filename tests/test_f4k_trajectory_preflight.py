@@ -24,6 +24,11 @@ class F4KPreflightTests(unittest.TestCase):
         self.assertEqual(out["strategies"], replay_out["strategies"])
         self.assertFalse(out["model_eligible"])
 
+    def test_source_has_two_tracking_token_widths(self):
+        data = raw(["00000000001_00001,8", "123456789012_00002,14"])
+        out = f.run(data, f.digest(data))
+        self.assertEqual(out["trajectory_tokens"], 2)
+
     def test_bad_rows_and_digest(self):
         for lines in (["00000000001_00001,8", "00000000002_00001,8"],
                       ["00000000001_00000,8"], ["00000000001_00001,24"], ["bad,1"]):

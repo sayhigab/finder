@@ -19,7 +19,7 @@ WEIGHTS = (70, 15, 15)
 SEED = "finder-f4k-metadata-v1"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_ROWS = 100_000
-NAME = re.compile(r"([0-9]{11})_([0-9]{5})")
+NAME = re.compile(r"([0-9]{11,12})_([0-9]{5})")
 SCHEMA = "finder-f4k-trajectory-preflight-v1"
 
 
