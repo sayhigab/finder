@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 DOI = re.compile(r"(?<![A-Za-z0-9])10\.[0-9]{4,9}/[-._;()/+:A-Z0-9]+", re.I | re.ASCII)
 URL = re.compile(r"https?://[^\s<>\"'`]+", re.I)
+URL_START = re.compile(r"https?://", re.I)
 PATTERNS = ("ACANTHURUS*.md", "NASO*.md", "BR_COASTAL*.md", "SOURCE_PHOTO*.md",
             "reports/SUP-ACANTHURUS*.md", "reports/SUP-NASO*.md",
             "reviews/SUP-ACANTHURUS*.md", "reviews/SUP-NASO*.md")
@@ -65,15 +66,55 @@ def keys_from_url(value):
     return keys
 
 
+def source_tokens(line):
+    """Yield URL tokens and intervening prose without swallowing Markdown labels.
+
+    A destination preceded by ]( ends at its first unbalanced closing
+    parenthesis; balanced parentheses within the destination are retained.
+    A bare URL is unchanged, including a valid path/query colon. Never strip
+    a generic colon or remove the URL's query to make two sources match.
+    """
+    cursor = 0
+    for start in URL_START.finditer(line):
+        if start.start() < cursor:
+            continue
+        match = URL.match(line, start.start())
+        if match is None:
+            continue
+        end = match.end()
+        if line[max(0, start.start()-2):start.start()] == "](":
+            depth = 0
+            for i in range(start.end(), end):
+                if line[i] == "(":
+                    depth += 1
+                elif line[i] == ")":
+                    if depth == 0:
+                        end = i
+                        break
+                    depth -= 1
+        yield False, line[cursor:start.start()]
+        yield True, line[start.start():end]
+        cursor = end
+    yield False, line[cursor:]
+
+
 def source_keys(line):
     keys = set()
-    # URLs and standalone DOI mentions both contribute. A DOI-like path on
-    # another publisher's page is only a lead, never equivalence certification.
-    for m in URL.finditer(line):
-        keys.update(keys_from_url(m.group()))
-    for m in DOI.finditer(line):
-        if key := doi_key(m.group()):
-            keys.add(("doi", key))
+    # URLs and standalone DOI mentions both contribute. Process DOI tokens
+    # only inside the extracted URL or separate prose, so the Markdown
+    # delimiter and following punctuation never become part of a DOI.
+    for is_url, token in source_tokens(line):
+        if is_url:
+            keys.update(keys_from_url(token))
+            normalized = normalized_url(token)
+            if normalized and urlsplit(normalized).hostname in ("doi.org", "dx.doi.org"):
+                # Resolver URLs already use the full decoded DOI path above.
+                # Raw regex scanning can incorrectly index a prefix before a
+                # percent-encoded parentheses or append a query parameter.
+                continue
+        for m in DOI.finditer(token):
+            if key := doi_key(m.group()):
+                keys.add(("doi", key))
     return keys
 
 

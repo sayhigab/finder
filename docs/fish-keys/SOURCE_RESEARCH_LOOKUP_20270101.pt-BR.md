@@ -118,3 +118,42 @@ Foram examinados 193 documentos e 782 chaves públicas nessa revisão.
 O registro privado de comparação tinha 85 ativos, conferido pelo pin
 v16 existente. São exemplos de busca dirigidos, não amostra geral
 ou certificação da fonte. O manifesto não foi alterado.
+
+### Correção de delimitadores Markdown
+
+Uma nova procura pela página BaMBa mostrou falha real: a menção
+`[BaMBa](https://marinebiodiversity.lncc.br/):` aparecia na busca
+literal, mas a chave normalizada incluía incorretamente o fechamento
+do link e os dois-pontos. Remover todos os dois-pontos no fim de
+uma URL modificaria caminhos/parâmetros válidos; aceitar menções
+literais por prefixo confundiria fontes distintas. Em vez disso,
+o localizador identifica a fronteira da URL quando imediatamente
+precedida por `](`, respeitando parênteses equilibrados dentro
+do destino. Dois links consecutivos permanecem separados. URLs
+avulsas mantêm seus dois-pontos, caminho e parâmetros literais.
+Para URLs de resolvedor DOI, usa exclusivamente o caminho DOI
+completo decodificado, sem indexar por engano um prefixo antes
+de parênteses percent-encoded. Não trata um DOI com parâmetros
+adicionais como o resolvedor exato de artigo.
+
+Antes da correção, fixamos na árvore publicada
+`1b839b99beb8c29f9a563689206208a21ec9f4d0` os 42 destinos únicos
+após `](` e seguidos por `):` nos documentos abrangidos
+(regex `\]\((https?://[^\s()]+)\):`, uma consulta por primeira
+menção e a linha correspondente). Para cada destino, um controle
+distinto acrescentava `-finder-distinct-suffix` ao caminho,
+preservando query e fragmento. Plano SHA-256
+`236623c3ff61726bd7d82c1193918eed5e3b1c562b6c2aae057629dd070b54ae`.
+Não é uma estimativa de recuperação de toda a literatura.
+
+| Resultado dirigido | Antes | Depois |
+|---|---:|---:|
+| Destinos recuperados na linha exata | 4/42 | 42/42 |
+| Controles distintos sinalizados | 0/42 | 0/42 |
+
+194 documentos no snapshot. Saídas SHA-256
+`394e91892f9ef0bb596868528127b3056dba979b40d97770d676aaaa0744f0c9`
+e `791313e6e48a6019190afd2a8404d6404f23e82ea065e06609e2212c25cdbe96`.
+A CLI confirmou a menção BaMBa original e não retornou a URL
+espúria. Nenhum acesso de rede, imagem, mudança de fonte ou
+certificação científica ocorreu neste replay.

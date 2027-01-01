@@ -125,6 +125,34 @@ class FishSourceResearchIndexTest(unittest.TestCase):
                 for value in ("SECRET",str(private_root),pin,"secret.invalid"):
                     self.assertNotIn(value,proc.stderr)
 
+    def test_markdown_destinations_do_not_include_following_punctuation(self):
+        self.assertEqual(study.source_keys(
+            "[BaMBa](https://marinebiodiversity.lncc.br/): arquivo"),
+            {("url", "https://marinebiodiversity.lncc.br/")})
+        self.assertEqual(study.source_keys(
+            "[paper](https://doi.org/10.1234/abc(1)): text"),
+            {("url", "https://doi.org/10.1234/abc(1)"), ("doi", "10.1234/abc(1)")})
+        self.assertEqual(study.source_keys(
+            "[encoded](https://dx.doi.org/10.1234/ABC%281%29):"),
+            {("url", "https://dx.doi.org/10.1234/ABC%281%29"), ("doi", "10.1234/abc(1)")})
+        self.assertEqual(study.source_keys(
+            "[query](https://doi.org/10.1234/abc?x=1):"),
+            {("url", "https://doi.org/10.1234/abc?x=1")})
+        self.assertEqual(study.source_keys(
+            "[a](https://example.org/a)[b](https://example.org/b)"),
+            {("url", "https://example.org/a"), ("url", "https://example.org/b")})
+        self.assertEqual(study.source_keys(
+            "[true colon](https://example.org/path?x=v:):"),
+            {("url", "https://example.org/path?x=v:")})
+        self.assertEqual(study.source_keys("https://example.org/path:"),
+            {("url", "https://example.org/path:")})
+        self.assertNotEqual(study.query_keys("https://example.org/path?x=v:"),
+                            study.query_keys("https://example.org/path?x=v"))
+        self.assertEqual(study.source_keys(
+            "doi:10.1234/bare(1); [supplement](https://doi.org/10.1234/bare(1).s001):"),
+            {("doi", "10.1234/bare(1)"), ("url", "https://doi.org/10.1234/bare(1).s001"),
+             ("doi", "10.1234/bare(1).s001")})
+
     def test_different_paths_queries_and_suffixes_remain_distinct(self):
         self.assertNotEqual(study.query_keys("https://example.org/one"),
                             study.query_keys("https://example.org/two"))
