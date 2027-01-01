@@ -118,3 +118,6 @@ direitos declarados por mídia e recuperação dos JPEGs no servidor
 institucional. Duas passaram a triagem geométrica por dois leitores,
 mas uma tem rótulo histórico em conflito com a taxonomia moderna;
 nenhuma liberada para inferência, treino ou teste independente.
+
+**Seguimento, 1/1/2027 UTC:** [vinculação de material-tipo no MNHN](NASO_MNHN_TYPE_LINKAGE_20270101.pt-BR.md)
+verificou três fichas, mas somente dois grupos conservadores; nenhuma mídia recuperada.
