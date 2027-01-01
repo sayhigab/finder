@@ -23,13 +23,21 @@ PYTHONPATH=src python -m finder_audit.source_photo_gallery_cache \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds rights-hold.json --holds-sha256 "$RIGHTS_HOLD_SHA256" \
   --dino-weights model.safetensors --dino-config dino-config.json \
   --bioclip-weights bioclip.bin --bioclip-config bioclip-config.json \
   --output gallery-cache.json
 ```
 
-A build valida todos os originais e caixas, inclusive geometria/orientação,
-before encoding. Somente referências do `reviewed_gallery` são computadas:
+O manifesto de suspensão de direitos é obrigatório para registros com
+contexto documental ou de cardume. Use o mesmo manifesto
+atual e as caixas já filtradas que serão usados na consulta. O par de flags
+pode ser omitido somente na reprodução histórica sem esse contexto (nunca
+para ignorar uma suspensão conhecida). Uma caixa ainda vinculada a uma
+imagem suspensa é rejeitada; os bytes são conferidos, mas as imagens
+suspensas e seus aliases conhecidos não são decodificados nem codificados.
+A build valida todos os demais originais e caixas, inclusive geometria e
+orientação, antes da codificação. Somente referências do `reviewed_gallery` são computadas:
 foco inequívoco, duas caixas acordadas, modalidade/táxon permitidos,
 originais verificados. Não tem argumento de foto de consulta.
 Calcula vetores nas duas vistas, com os mesmos encoders/preprocessadores.
@@ -52,7 +60,8 @@ Contém:
 - schema `finder-source-photo-gallery-cache-v1`, usage
   `development_only_not_independent`, exposure `previously_viewed`,
   rule `frozen_gallery_whole_and_reviewed_crop_float32_json_v1`;
-- pins registry/boxes, regra de recorte focal, modelos/revisões/weights bytes
+- pins registry/boxes e, quando informado, rights_hold_manifest_sha256,
+  regra de recorte focal, modelos/revisões/weights bytes
   e respectivos SHA/config SHA, preprocessing e dimensões 384/512;
 - versões de Python, NumPy, Pillow, Torch, torchvision, OpenCLIP,
   transformers e safetensors do ambiente de construção;
@@ -89,6 +98,13 @@ Sem o par, o caminho sem cache permanece inalterado. Se o par for fornecido,
 verifica o cache e seus vínculos, todas as referências originais e as caixas
 atuais e ambos os pares de pesos/config antes de importar/carregar modelos;
 não usa vetores stale, não re-encoda silenciosamente se cache divergir.
+Registros com contexto documental ou de cardume também exigem o manifesto
+na consulta com cache. Se a consulta tiver manifesto de suspensão, o cache deve estar vinculado
+ao mesmo pin, mesmo quando o conjunto de caixas não mudou. Reconstrua em
+novo arquivo se o manifesto mudar ou o cache histórico não tiver esse pin.
+Não ignore a suspensão para reutilizar um cache antigo. A consulta sem
+cache, com o manifesto atual, permanece disponível enquanto a reconstrução
+é feita.
 Usa o mesmo filtro de identidade/transitividade/evento/crédito da consulta
 individual para selecionar apenas as referências válidas daquele query.
 As duas vistas aprovadas da galeria são reutilizadas; a foto de consulta
@@ -105,6 +121,26 @@ ID/caminho privado ou score é emitido por qualquer fluxo.
 Testes sintéticos com encoders simulados verificam igualdade da saída
 whole/crop, número de chamadas (apenas consulta no caminho cached),
 exclusões de origem e recusa de hash/schema/versão/crop/linha/vetor
-adulterados. Sem medição de tempo real por este módulo; o ganho esperado é
+adulterados. Regressão sintética adicional: a construção antes aceitava
+um registro documental sem manifesto e inspecionava imagens excluídas. Agora
+o comando exige o manifesto antes de decodificar, rejeita caixas suspensas,
+vincula o cache ao manifesto e preserva a igualdade das saídas com e sem
+cache; alteração do pin bloqueia antes dos encoders.
+Sem medição de tempo real por este módulo; o ganho esperado é
 apenas remover a codificação repetida das referências, não eliminar o
 custo fixo de carga, verificação e consulta.
+
+### Replay do snapshot bank16 (01/01/2027)
+
+No arquivo privado de metadados restaurado com SHA-256 verificado, o
+registro tinha 85 linhas, uma suspensão declarada e o cache histórico
+14 referências. Esse cache anterior não contém o pin do manifesto de
+suspensão. Repetição local somente dos metadados: o construtor recusa
+o registro sem manifesto antes da inspeção de qualquer imagem, e o
+parser recusa o cache histórico com a suspensão atual. Nenhum original
+fotográfico ou peso foi aberto nesta repetição; não se presume que o
+cache anterior codificou pixels suspensos. Não há novo cache real nesta
+etapa: reconstruir com os encoders originais, manifesto atual e caixas
+filtradas, ou consultar sem cache; não editar os vetores históricos
+para adicionar um pin retroativamente. Os testes de igualdade usam
+fixtures sintéticas, não um teste independente de espécies.
