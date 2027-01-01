@@ -50,3 +50,41 @@ pelo fluxo existente; verificar grupos de captura e eventos antes de
 qualquer split. O filtro não autoriza treinamento nem garante independência.
 Quatro regressões sintéticas passaram, incluindo metadados ambíguos,
 variante de tamanho e pin incorreto.
+
+## 01/01/2027: localizador de suplemento, não identidade da fotografia
+
+A recuperação dos dois painéis de [Pinheiro et al. 2015](ACANTHURUS_TRINDADE_DOCUMENTARY_REPLAY_20270101.pt-BR.md)
+mostrou que chegam links diferentes para o mesmo suplemento. Três maneiras
+de tratá-los: (1) igualdade literal, simples e conservadora, mas falha
+quando a referência vem pelo DOI; (2) equivalência limitada de localizadores
+com gramática documentada pelo próprio publicador e página explícita;
+(3) extrair um DOI genérico ou truncar o identificador do suplemento,
+o que misturaria artigo, suplementos diferentes e hospedagens arbitrárias.
+Adotamos (2) apenas para PLOS ONE: identificador completo de suplemento
+no resolvedor DOI ou no endpoint original `/plosone/article/file` com
+`type=supplementary` e `id` inequívocos. Sem buscas externas; não tenta
+normalizar S3, outros publicadores ou URLs desconhecidas. Preserva
+igualdade literal/digest e retorna contagem separada de aliases adicionais.
+
+Reexecução offline do banco16 pinado (85 registros, 20 pares de
+documento/página distintos):
+
+| Proposta | Literal/digest | Alias específico |
+|---|---:|---:|
+| Dois painéis, URL original PLOS | 2/2 | 0/2 |
+| Mesmos dois painéis, DOI real do suplemento | 0/2 | 2/2 |
+| Quatro variantes artificiais de codificação e ordem dos parâmetros | 0/4 | 4/4 |
+| Dez controles artificiais (artigo, outro suplemento, outra página, parâmetro extra, domínio estranho) | 0/10 | 0/10 |
+
+Os dois painéis ocupam **uma única página documental**, não são dois
+grupos independentes. Aliases são indícios de revisão, não prova de
+identidade do documento ou dos pixels. Não descartar outros painéis por
+terem o mesmo DOI e página. Sem novas imagens, treino ou validação
+científica. Duas reproduções idênticas do
+[agregado](SOURCE_SUPPLEMENT_LOCATOR_DEV_AGGREGATE.json),
+SHA-256 `e4c7e174419323eefe53bc8372e4455abd513ca0977325a950cca046d315a207`.
+
+```sh
+PYTHONPATH=src:. python -m experiments.source_photo_supplement_locator_replay \
+  /privado/Finder-Acanthurus-bank16-snapshot-metadata.zip
+```
