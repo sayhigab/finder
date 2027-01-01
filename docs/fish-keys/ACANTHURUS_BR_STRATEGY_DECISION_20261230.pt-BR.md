@@ -47,3 +47,5 @@ Fontes diagnósticas institucionais: [H. aurolineatum](https://biogeodb.stri.si.
 [Triagem DeepScan](ACANTHURUS_DEEPSCAN_OVERLAP_20261231.pt-BR.md): 10/22 observações e 19/35 fotos brasileiras recentes de *coeruleus* coincidem em identidade de origem com a compilação, que não traz *bahianus*. Não constitui fonte independente; triagem sem acesso a pixels.
 
 [Triagem Fishial](ACANTHURUS_FISHIAL_MODEL_PREFLIGHT_20261231.pt-BR.md): o classificador especializado não lista *bahianus*; o mapa de 775 rótulos diverge das versões anunciadas e a licença dos checkpoints não foi confirmada. Não importar corpus/pesos nem contar a API como validação independente.
+
+[NOAA SEAMAP, acervo primário atual](ACANTHURUS_NOAA_SEAMAP_20270101.pt-BR.md): cinco quadros novos de cinco rastros nominais de A. coeruleus no Golfo do México, vindos de 61 anotações; nenhuma vista adequada para reconhecimento em dupla leitura. Manter como controles documentais externos, não galeria ou validação brasileira.
