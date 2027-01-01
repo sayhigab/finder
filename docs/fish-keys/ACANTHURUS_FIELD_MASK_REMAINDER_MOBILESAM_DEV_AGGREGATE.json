@@ -1,0 +1,197 @@
+{
+  "anatomy_verified": false,
+  "cases": [
+    {
+      "algorithms_run": true,
+      "manual_aspect_difference": 0.003448,
+      "manual_gate": true,
+      "manual_iou": 0.970519,
+      "routes": {
+        "border_median": {
+          "iou_each_reader": [
+            0.62878,
+            0.628007
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.317823,
+            0.313294
+          ]
+        },
+        "grabcut_expanded": {
+          "iou_each_reader": [
+            0.978139,
+            0.973813
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.004831,
+            0.008296
+          ]
+        },
+        "grabcut_fixed": {
+          "iou_each_reader": [
+            0.97812,
+            0.973836
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.004831,
+            0.008296
+          ]
+        },
+        "mobilesam_expanded": {
+          "iou_each_reader": [
+            0.98078,
+            0.978082
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.001442,
+            0.004895
+          ]
+        },
+        "mobilesam_fixed": {
+          "iou_each_reader": [
+            0.980588,
+            0.97772
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.001442,
+            0.004895
+          ]
+        },
+        "white": {
+          "iou_each_reader": [
+            0.221264,
+            0.218837
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.761638,
+            0.755584
+          ]
+        }
+      }
+    },
+    {
+      "algorithms_run": false,
+      "manual_gate": false,
+      "reason": "outline_or_marker_unusable"
+    },
+    {
+      "algorithms_run": false,
+      "manual_gate": false,
+      "reason": "outline_or_marker_unusable"
+    },
+    {
+      "algorithms_run": true,
+      "manual_aspect_difference": 0.006689,
+      "manual_gate": true,
+      "manual_iou": 0.964273,
+      "routes": {
+        "border_median": {
+          "iou_each_reader": [
+            0.90131,
+            0.896728
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.008613,
+            0.015359
+          ]
+        },
+        "grabcut_expanded": {
+          "iou_each_reader": [
+            0.894958,
+            0.895053
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.040975,
+            0.047938
+          ]
+        },
+        "grabcut_fixed": {
+          "iou_each_reader": [
+            0.904782,
+            0.904841
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.001664,
+            0.008364
+          ]
+        },
+        "mobilesam_expanded": {
+          "iou_each_reader": [
+            0.970409,
+            0.96032
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.000299,
+            0.006388
+          ]
+        },
+        "mobilesam_fixed": {
+          "iou_each_reader": [
+            0.970241,
+            0.96039
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.001658,
+            0.008358
+          ]
+        },
+        "white": {
+          "iou_each_reader": [
+            0.13673,
+            0.137293
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.288206,
+            0.296823
+          ]
+        }
+      }
+    }
+  ],
+  "confidence": null,
+  "decoder_sha256": "6d0602745ee8f93e8c57d9f660d824fbfec1cfd600b9ee8a060638e076feb266",
+  "encoder_sha256": "69e5ab89f4aa8b10350e147dc33f3b280b6dcac1c9791cf315b818ecf2c984a3",
+  "evaluated_cases": 2,
+  "field_shape_descriptors_emitted": 0,
+  "field_views": 4,
+  "first_selection_sha256": "688338ddebb68c7e6047fc01a360bde0affc1832618c079867dc28d9eb48eec8",
+  "identified_taxon": null,
+  "independence_certified": false,
+  "inference_eligible": false,
+  "manual_gate_pass": 2,
+  "marker_clearance_declared_only": true,
+  "mobilesam_plan_sha256": "df247c04e8a9e60126706967101200aa3b1f0681075f622e05d5a708db8ac112",
+  "mobilesam_revision": "4d1aa89869b3e82cd7e60b0cee1725ce78d84a55",
+  "mobilesam_used": true,
+  "model_eligible": false,
+  "pass_counts": {
+    "border_median": 1,
+    "grabcut_expanded": 2,
+    "grabcut_fixed": 2,
+    "mobilesam_expanded": 2,
+    "mobilesam_fixed": 2,
+    "white": 0
+  },
+  "protocol_sha256": "78d45453dd14f10f2a85d2176ed27afb6283b83b5603e741c4c9596fbd338a09",
+  "readings_sha256": "f6b2e37211d1b4ed810dac70c786336eddf1a07cf20dc1e2d300e1b0511b0c1e",
+  "remainder_plan_sha256": "095c6b482bf76540ddeef02332cbc456a412c7930687af449280f79420519630",
+  "schema": "finder-field-mask-comparison-dev-v1",
+  "scientific_validation": false,
+  "selection_sha256": "f691dcb0365116a59ef4c00172107f3ed6e2b72484867bf09bf78bfcad6011e7",
+  "status": "abstain",
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}

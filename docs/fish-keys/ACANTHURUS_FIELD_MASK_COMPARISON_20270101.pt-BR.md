@@ -139,3 +139,5 @@ PYTHONPATH=src:. python -m unittest discover -s tests -p test_acanthurus_field_m
 [Agregado clássico](ACANTHURUS_FIELD_MASK_CLASSICAL_DEV_AGGREGATE.json)
 e [agregado com MobileSAM](ACANTHURUS_FIELD_MASK_MOBILESAM_DEV_AGGREGATE.json).
 Identificação/confiança/rank nulos; `abstain`.
+
+Continuação sem ajuste dos métodos: [quatro vistas restantes](ACANTHURUS_FIELD_MASK_REMAINDER_20270101.pt-BR.md).

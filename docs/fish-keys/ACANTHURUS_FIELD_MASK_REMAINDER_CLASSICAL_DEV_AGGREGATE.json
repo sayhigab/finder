@@ -1,0 +1,147 @@
+{
+  "anatomy_verified": false,
+  "cases": [
+    {
+      "algorithms_run": true,
+      "manual_aspect_difference": 0.003448,
+      "manual_gate": true,
+      "manual_iou": 0.970519,
+      "routes": {
+        "border_median": {
+          "iou_each_reader": [
+            0.62878,
+            0.628007
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.317823,
+            0.313294
+          ]
+        },
+        "grabcut_expanded": {
+          "iou_each_reader": [
+            0.978139,
+            0.973813
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.004831,
+            0.008296
+          ]
+        },
+        "grabcut_fixed": {
+          "iou_each_reader": [
+            0.97812,
+            0.973836
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.004831,
+            0.008296
+          ]
+        },
+        "white": {
+          "iou_each_reader": [
+            0.221264,
+            0.218837
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.761638,
+            0.755584
+          ]
+        }
+      }
+    },
+    {
+      "algorithms_run": false,
+      "manual_gate": false,
+      "reason": "outline_or_marker_unusable"
+    },
+    {
+      "algorithms_run": false,
+      "manual_gate": false,
+      "reason": "outline_or_marker_unusable"
+    },
+    {
+      "algorithms_run": true,
+      "manual_aspect_difference": 0.006689,
+      "manual_gate": true,
+      "manual_iou": 0.964273,
+      "routes": {
+        "border_median": {
+          "iou_each_reader": [
+            0.90131,
+            0.896728
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.008613,
+            0.015359
+          ]
+        },
+        "grabcut_expanded": {
+          "iou_each_reader": [
+            0.894958,
+            0.895053
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.040975,
+            0.047938
+          ]
+        },
+        "grabcut_fixed": {
+          "iou_each_reader": [
+            0.904782,
+            0.904841
+          ],
+          "pass": true,
+          "relative_aspect_difference_each_reader": [
+            0.001664,
+            0.008364
+          ]
+        },
+        "white": {
+          "iou_each_reader": [
+            0.13673,
+            0.137293
+          ],
+          "pass": false,
+          "relative_aspect_difference_each_reader": [
+            0.288206,
+            0.296823
+          ]
+        }
+      }
+    }
+  ],
+  "confidence": null,
+  "evaluated_cases": 2,
+  "field_shape_descriptors_emitted": 0,
+  "field_views": 4,
+  "first_selection_sha256": "688338ddebb68c7e6047fc01a360bde0affc1832618c079867dc28d9eb48eec8",
+  "identified_taxon": null,
+  "independence_certified": false,
+  "inference_eligible": false,
+  "manual_gate_pass": 2,
+  "marker_clearance_declared_only": true,
+  "mobilesam_used": false,
+  "model_eligible": false,
+  "pass_counts": {
+    "border_median": 1,
+    "grabcut_expanded": 2,
+    "grabcut_fixed": 2,
+    "white": 0
+  },
+  "protocol_sha256": "78d45453dd14f10f2a85d2176ed27afb6283b83b5603e741c4c9596fbd338a09",
+  "readings_sha256": "f6b2e37211d1b4ed810dac70c786336eddf1a07cf20dc1e2d300e1b0511b0c1e",
+  "remainder_plan_sha256": "095c6b482bf76540ddeef02332cbc456a412c7930687af449280f79420519630",
+  "schema": "finder-field-mask-comparison-dev-v1",
+  "scientific_validation": false,
+  "selection_sha256": "f691dcb0365116a59ef4c00172107f3ed6e2b72484867bf09bf78bfcad6011e7",
+  "status": "abstain",
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}
