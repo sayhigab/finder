@@ -130,3 +130,6 @@ prancha), sem mudança de galeria, sem treino, sem acurácia, sem experimento
 independente. Próximo passo: buscar fotos brasileiras com detalhe e
 identidade confiável; verificar novos catálogos e fontes independentes, sem
 extrapolar contagens nem baixar toda a base NOAA por rotina.
+
+O [replay retrospectivo de baixa visibilidade de 01/01/2027](ACANTHURUS_NOAA_LOW_VISIBILITY_20270101.pt-BR.md)
+executou cinco quadros e cinco recortes nativos no fluxo de upload; nenhum gerou identificação.

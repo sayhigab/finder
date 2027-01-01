@@ -1,0 +1,78 @@
+{
+  "confidence": null,
+  "counterfactual_all_three_views_same_top": 3,
+  "counterfactual_first_nominal_name_counts": {
+    "crop": {
+      "Acanthurus bahianus": 3,
+      "Acanthurus coeruleus": 2
+    },
+    "paired": {
+      "Acanthurus bahianus": 1,
+      "Acanthurus coeruleus": 4
+    },
+    "whole": {
+      "Acanthurus bahianus": 1,
+      "Acanthurus chirurgus": 1,
+      "Acanthurus coeruleus": 3
+    }
+  },
+  "encoder_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "encoder_runtime": {
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.16",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3"
+  },
+  "gallery_originals": 14,
+  "gallery_vector_replay": {
+    "max_abs": 0.0,
+    "min_cosine": 0.9999998807907104,
+    "vectors": 28
+  },
+  "geometry_screen_run": false,
+  "hash_pairs_per_view": 70,
+  "held_digest_only_or_not_read": 1,
+  "held_pixels_decoded": 0,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "model_eligible": false,
+  "native_crop_sizes": [
+    [
+      147,
+      105
+    ],
+    [
+      48,
+      39
+    ],
+    [
+      91,
+      49
+    ],
+    [
+      70,
+      104
+    ],
+    [
+      82,
+      80
+    ]
+  ],
+  "native_gate_reasons": {
+    "crop:manual_focal_box_invalid_or_small": 5,
+    "whole:manual_focal_box_invalid_or_small": 5
+  },
+  "query_frames": 5,
+  "ranker_calls_from_product_intake": 0,
+  "schema": "finder-noaa-low-visibility-replay-dev-v1",
+  "scientific_validation": false,
+  "source_labels_validated": false,
+  "training_performed": false,
+  "transformed_hash_candidates": {
+    "crop": 0,
+    "whole": 0
+  },
+  "usage": "development_only_not_independent"
+}
