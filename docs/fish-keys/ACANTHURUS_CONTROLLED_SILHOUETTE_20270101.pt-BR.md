@@ -112,3 +112,9 @@ PYTHONPATH=src:. python -m unittest discover -s tests -p test_acanthurus_control
 ```
 
 A saída permanece `abstain`, nome/confiança/rank nulos.
+
+**Continuação:** a [comparação de máscaras de campo orientadas por
+caixa](ACANTHURUS_FIELD_MASK_COMPARISON_20270101.pt-BR.md) testou
+GrabCut e MobileSAM localmente em duas vistas com contornos
+legíveis; duas outras permaneceram sem contorno de referência.
+Sem identificação de espécie.
