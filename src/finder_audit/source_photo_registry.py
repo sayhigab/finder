@@ -1,6 +1,6 @@
 """Private incremental development-only source-photo intake; no splits or scoring."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 import io
 import json
 import os
@@ -105,7 +105,13 @@ def check_row(row):
         fail("Invalid visual review list")
     reviewers = set()
     for rev in row["reviews"]:
-        keys(rev, ("reviewer", "method", "observations", "unknowns"))
+        review_fields = ("reviewer", "method", "observations", "unknowns")
+        if isinstance(rev, dict) and "source_taxon_conflict" in rev:
+            keys(rev, (*review_fields, "source_taxon_conflict"))
+            if rev["source_taxon_conflict"] is not True:
+                fail("Taxonomic conflict declaration must be literal true")
+        else:
+            keys(rev, review_fields)
         if (not text(rev["reviewer"], 120) or rev["reviewer"] in reviewers
                 or rev["method"] not in ("human", "ai_assisted")
                 or not text(rev["observations"], 4000)
@@ -160,6 +166,50 @@ def facts(row):
             row["license_url"], row["photo_credit"], row["modality"])
 
 
+def source_taxon_conflicts(rows):
+    """Append-only reviewer conflict declarations and their focal identity closure.
+
+    Never infer a replacement name. A shared campaign/credit is not a shared
+    individual. Missing markers are not declarations of taxonomic agreement.
+    """
+    direct = {row["record_id"] for row in rows
+              if any(rev.get("source_taxon_conflict") is True for rev in row["reviews"])}
+    if not direct:
+        return direct, set()
+    from . import source_photo_provenance_leads as leads
+    links, by_key = {}, defaultdict(set)
+    for row in rows:
+        token = row["record_id"]
+        keys_for_row = [("sha", row["sha256"]), locator(row)]
+        # Recognized exact photo IDs from already-pinned metadata only;
+        # never join an observation ID, fetch media, or guess an alias.
+        for photo in {leads.photo_id(row["asset_url"]), leads.photo_id(row["source_page"])} - {None}:
+            keys_for_row.append(("inat_photo", photo))
+        for field in ("duplicate_group", "capture_group", "voucher"):
+            if row[field] is not None:
+                keys_for_row.append((field, row[field]))
+        links[token] = keys_for_row
+        for key in keys_for_row:
+            by_key[key].add(token)
+    reached, used, pending = set(direct), set(), deque(direct)
+    while pending:
+        for key in links[pending.popleft()]:
+            if key in used:
+                continue
+            used.add(key)
+            for token in by_key[key] - reached:
+                reached.add(token)
+                pending.append(token)
+    return direct, reached - direct
+
+
+def reject_source_taxon_conflict(rows, *pins):
+    direct, linked = source_taxon_conflicts(rows)
+    disputed = direct | linked
+    if any(row["record_id"] in disputed and row["sha256"] in pins for row in rows):
+        fail("Query matches an unresolved source taxon conflict")
+
+
 def summarize(fd, rows, *, historical_inspections=None):
     # A current rights hold may preserve a historical format inspection.
     # The exact bytes are still hashed, but must not be opened as an image.
@@ -201,6 +251,11 @@ def summarize(fd, rows, *, historical_inspections=None):
                     reasons[token].add("unsupported_or_invalid_image")
         if row["taxon"]["rank"] == "unknown":
             reasons[token].add("source_taxon_unknown")
+    direct_conflicts, linked_conflicts = source_taxon_conflicts(rows)
+    for token in direct_conflicts:
+        reasons[token].add("review_source_taxon_conflict")
+    for token in linked_conflicts:
+        reasons[token].add("linked_source_taxon_conflict")
     # Transitive digital duplicates by exact bytes, exact source locator, and
     # explicit curator duplicate HMAC. A capture is not necessarily one photo.
     parent = list(range(len(rows)))

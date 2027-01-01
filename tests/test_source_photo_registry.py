@@ -155,6 +155,65 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(out["states"],{"quarantined":3})
         self.assertEqual(out["quarantine_reasons"]["duplicate_metadata_conflict"],3)
 
+    def test_taxon_conflict_append_only_and_focal_closure(self):
+        a, b, c, d = [self.row(i) for i in range(1, 5)]
+        # All four are from one campaign but only the first three share an
+        # explicitly declared focal chain. No campaign-wide quarantine.
+        for row in (a, b, c, d):
+            row["source_event"] = "same expedition"
+        a["duplicate_group"] = b["duplicate_group"] = "a"*64
+        b["capture_group"] = c["capture_group"] = "b"*64
+        status, out = self.run_cli(self.flags([a, b, c, d]))
+        self.assertEqual(status, 0, out)
+        self.assertEqual(out["states"], {"candidate": 3, "duplicate": 1})
+        conflict = copy.deepcopy(a)
+        conflict["reviews"].append({"reviewer":"reader-a","method":"ai_assisted",
+            "observations":"source identity conflicts with visible features",
+            "unknowns":["exact species"],"source_taxon_conflict":True})
+        status, out = self.run_cli(self.flags([conflict], "next.json", "registry.json"))
+        self.assertEqual(status, 0, out)
+        self.assertEqual(out["states"], {"quarantined": 3, "candidate":1})
+        self.assertEqual(out["quarantine_reasons"]["review_source_taxon_conflict"],1)
+        self.assertEqual(out["quarantine_reasons"]["linked_source_taxon_conflict"],2)
+        reg = json.loads((self.root/"next.json").read_bytes())
+        self.assertEqual(reg["rows"][0]["taxon"], a["taxon"])
+        for row in (a,b,c):
+            with self.assertRaisesRegex(r.h.NasoFieldError, "unresolved source taxon conflict"):
+                r.reject_source_taxon_conflict(reg["rows"], row["sha256"])
+        r.reject_source_taxon_conflict(reg["rows"], d["sha256"])
+        # A later compatible review cannot clear an unresolved declaration.
+        later = copy.deepcopy(conflict)
+        later["reviews"].append({"reviewer":"reader-b","method":"human",
+            "observations":"another interpretation","unknowns":["identity"]})
+        status, out = self.run_cli(self.flags([later], "later.json", "next.json"))
+        self.assertEqual(status, 0, out)
+        self.assertEqual(out["states"], {"quarantined":3,"candidate":1})
+        status, _ = self.run_cli(self.flags([a], "removed.json", "next.json"))
+        self.assertNotEqual(status, 0)
+
+    def test_taxon_conflict_flag_is_not_a_clearance(self):
+        a = self.row()
+        review={"reviewer":"reader-a","method":"ai_assisted",
+                "observations":"source taxon unclear","unknowns":["identity"]}
+        for value in (False, None, 1, "true"):
+            a["reviews"]=[dict(review, source_taxon_conflict=value)]
+            self.assertNotEqual(self.run_cli(self.flags([a]))[0], 0)
+        a["reviews"]=[review]
+        self.assertEqual(self.run_cli(self.flags([a]))[0], 0)
+
+    def test_taxon_conflict_links_recognized_photo_id_and_voucher_not_observation(self):
+        a,b,c,d=[self.row(i) for i in range(1,5)]
+        a["asset_url"]="https://inaturalist-open-data.s3.amazonaws.com/photos/42/original.jpg"
+        b["source_page"]="https://www.inaturalist.org/photos/42"
+        b["voucher"]=c["voucher"]="synthetic shared museum voucher"
+        a["source_page"]=d["source_page"]="https://www.inaturalist.org/observations/123"
+        a["reviews"]=[{"reviewer":"reader","method":"human",
+            "observations":"disputed source identification","unknowns":["identity"],
+            "source_taxon_conflict":True}]
+        status,out=self.run_cli(self.flags([a,b,c,d]))
+        self.assertEqual(status,0,out)
+        self.assertEqual(out["states"],{"quarantined":3,"candidate":1})
+
     def test_locator_conflict_and_capture_conflict(self):
         a,b=self.row(1),self.row(2)
         b["asset_url"]=a["asset_url"]
