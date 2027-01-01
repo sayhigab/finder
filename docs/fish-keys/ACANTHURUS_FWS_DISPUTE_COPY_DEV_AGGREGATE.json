@@ -1,0 +1,78 @@
+{
+  "boxes_sha256": "cd338456608d95cfeb7e3cdac0ca23abe897496030b6ebf643749760086812e8",
+  "cache_runtime_preconditions_stubbed": true,
+  "cached_equals_uncached": true,
+  "copy_screen_mocked": false,
+  "dino_dual_and_upload_blocked": true,
+  "documentary_candidates": 0,
+  "encoder_calls": 0,
+  "fixed_transform_results": [
+    {
+      "query": "whole",
+      "screen": {
+        "candidate_reference_assets": 1,
+        "compared_reference_assets": 1,
+        "confirmed_duplicates": false,
+        "geometry_candidates": 1,
+        "geometry_featureless_pairs": 0,
+        "hash_candidates": 1,
+        "independence_certified": false,
+        "mode": "hash_geometry",
+        "status": "review_required"
+      },
+      "sha256": "de4012d7fb5d24f28348575fa50067f89c970211ec2690932c75e5eaf1a18915",
+      "size": [
+        1008,
+        672
+      ]
+    },
+    {
+      "query": "crop_mirror",
+      "screen": {
+        "candidate_reference_assets": 1,
+        "compared_reference_assets": 1,
+        "confirmed_duplicates": false,
+        "geometry_candidates": 1,
+        "geometry_featureless_pairs": 0,
+        "hash_candidates": 0,
+        "independence_certified": false,
+        "mode": "hash_geometry",
+        "status": "review_required"
+      },
+      "sha256": "ef0cada0e54eea5870034c87ba8c6473f2db152601639dc59a129e4ba60796f8",
+      "size": [
+        1008,
+        657
+      ]
+    },
+    {
+      "query": "negative",
+      "screen": {
+        "candidate_reference_assets": 0,
+        "compared_reference_assets": 1,
+        "confirmed_duplicates": false,
+        "geometry_candidates": 0,
+        "geometry_featureless_pairs": 0,
+        "hash_candidates": 0,
+        "independence_certified": false,
+        "mode": "hash_geometry",
+        "status": "no_candidates"
+      },
+      "sha256": "7e4688a7b9cb95b269a31645f80409525841d690c23761f58c7138304005a92f",
+      "size": [
+        1008,
+        672
+      ]
+    }
+  ],
+  "holds_sha256": "509b2a9a6abfa63fb5885632f51c3e28e5cb798ddf8d2c25eb9cb7ad8aa1732a",
+  "independence_certified": false,
+  "model_artifact_preconditions_stubbed": true,
+  "model_eligible": false,
+  "nominal_gallery_assets": 0,
+  "registry_sha256": "4b2f20ae8a077a089f5b5a29feef904a8ee51e12d74ad40b00a59bbe192adb6e",
+  "schema": "finder-fws-disputed-copy-replay-dev-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}

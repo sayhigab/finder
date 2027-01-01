@@ -117,8 +117,15 @@ dados reais nem autorização.
   `linked_source_taxon_conflict`; o ativo não pode entrar na galeria nominal,
   e consultas com SHA conhecido de registro/alias retido ou com recorte
   nativo vinculado a ele são bloqueadas antes de decodificar a consulta.
-  A identificação de imagens transformadas não vinculadas permanece
-  incompleta. Não confundir esta retenção com conflito de licença.
+  Consultas contra registro com conflito declarado exigem o manifesto
+  corrente de direitos e `hash_geometry` (inclusive consultas diretas e
+  cache). O rastreio separado `context_copy_screen` considera também
+  referências em quarentena apenas por conflito taxonômico, sem as incluir
+  em galeria ou encoder. Retenções de direitos, seus aliases digitais e
+  outros conflitos não são elegíveis; um candidato gera abstinência,
+  nunca confirmação de duplicata. A identificação de outras transformações
+  não vinculadas continua incompleta. Não confundir retenção taxonômica
+  com conflito de licença.
   O caso real e o replay estão em
   [USFWS — conflito de rótulo](ACANTHURUS_FWS_PACIFIC_LABEL_CONFLICT_20270101.pt-BR.md).
 

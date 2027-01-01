@@ -119,3 +119,60 @@ do snapshot inicial e seguinte são
 `4b2f20ae8a077a089f5b5a29feef904a8ee51e12d74ad40b00a59bbe192adb6e`.
 Não há detecção automática de conflito nem garantia para outras versões
 digitais não vinculadas. Nenhum treino, ranking ou validação de espécie.
+
+### Replay de cópias transformadas sem vínculo declarado
+
+O bloqueio por SHA exato do snapshot anterior era insuficiente: no commit
+`7f59370f1e7c6da51d5d85db6d131c9f5c2b3cd4`, o rastreio de cópia de
+contexto retornava `None` para todas as consultas deste registro sem cena
+contextual. Comparamos (1) aceitar apenas a identidade exata, (2) ampliar
+o limiar de hash, sem evidência de melhor especificidade, e (3) rastrear
+separadamente as referências contestadas com os mesmos critérios fixados.
+A terceira opção não cria uma galeria e mantém os rótulos e direitos.
+Exige o manifesto de retenção corrente antes de inspecionar a galeria,
+não permite os modos `off` ou `hash` em consultas com conflito taxonômico
+declarado e conserva o orçamento de 128 referências do rastreio adicional.
+
+Antes de observar o resultado, fixamos as três consultas, sempre em
+memória, JPEG qualidade 85, sem metadados de captura, redimensionamento
+Lanczos. O primeiro original tem 6720×4480; o recorte assimétrico fixado
+em pixels é (420, 350, 5712, 3800), espelhado horizontalmente. O controle
+é a outra foto USFWS já revisada, da mesma campanha, não uma amostra
+independente. Não foi necessário baixar outra imagem.
+
+| Entrada | Dimensão | Referências antes/depois | Hash | Geometria | Resultado novo |
+|---|---|---:|---:|---:|---|
+| Striped, imagem inteira reencodada | 1008×672 | 0/1 | 1 | 1 | revisão |
+| Striped, recortada e espelhada | 1008×657 | 0/1 | 0 | 1 | revisão |
+| White-cheek, imagem inteira reencodada | 1008×672 | 0/1 | 0 | 0 | sem candidato |
+
+A variante de recorte confirma por que elevar o limiar global não é a
+solução escolhida. A referência em quarentena taxonômica continua fora
+da galeria, e apenas uma candidatura de cópia determina abstinência,
+não correção de espécie. Retenções de direito, aliases digitais
+vinculados e referências com outros conflitos não são decodificados
+pelo rastreio novo. O controle é outro peixe na campanha comum,
+não um teste de falsa aceitação do classificador.
+
+O [replay executável](../../experiments/acanthurus_fws_dispute_copy_replay.py)
+revalida os manifests e bytes privados do snapshot isolado da etapa
+anterior. O recorte passou pelos quatro fluxos (DINO, dual sem cache,
+dual com cache e upload com contexto documental); todos devolveram
+`digital_copy_candidate_review_required`, zero sugestões e zero
+chamadas a encoders. O recibo com cache vazio é idêntico ao sem cache.
+O teste isola somente os pré-requisitos de artefatos/runtime dos modelos,
+não os rastreios ou a leitura dos manifests. Não houve galeria nominal
+neste banco; o teste sintético adicional com duas classes suportadas
+verifica que o bloqueio também impede ranking que de outro modo seria
+permitido. O [agregado](ACANTHURUS_FWS_DISPUTE_COPY_DEV_AGGREGATE.json)
+registra os resultados exatos. Exemplo de reprodução (originais e
+manifests previamente restaurados em diretório privado fora de Git):
+
+```sh
+PYTHONPATH=src:. python experiments/acanthurus_fws_dispute_copy_replay.py \
+  /abs/private-fws-bank /abs/private-temp docs/fish-keys/knowledge
+```
+
+Sem ampliação de limiar, novo banco brasileiro, classificação visual
+validada ou alegação de acurácia; tampouco é garantia de cobertura de
+recortes arbitrários, baixa resolução ou imagens de outro evento.
