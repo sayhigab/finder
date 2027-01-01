@@ -52,3 +52,7 @@ como dados adicionais de *A. chirurgus*.
 não estado admissível ao motor inferencial. Comparar numericamente
 um fato de fonte não equivale a identificar ou excluir o táxon.
 A meta independente do Finder e o piloto brasileiro não mudam.
+
+O [replay do comparador existente](../ACANTHURUS_EVANS2017_DOCUMENTARY_REPLAY_20270101.pt-BR.md)
+confirma que os registros de caso não são promovidos e que nem a
+discrepância com uma contagem típica produz decisão de espécie.

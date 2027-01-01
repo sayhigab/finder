@@ -1,0 +1,130 @@
+{
+  "after_corpus_sha256": "e90ec351c83b1639290dedfb42b0610433a6131a154edbbb1e986e691f33a1f0",
+  "before_corpus_sha256": "fb4479abca13b09b791bbb930df0fc105c8a6367be47b757fb9ab2b123994e1b",
+  "comparisons": [
+    {
+      "character_id": "anal_spines",
+      "explicitly_ineligible": 1,
+      "is_counterfactual_modality": false,
+      "observation_modality": "specimen_exam",
+      "observed_value_from_publication": 5,
+      "records": [],
+      "taxonomic_inference_performed": false
+    },
+    {
+      "character_id": "anal_spines",
+      "explicitly_ineligible": 0,
+      "is_counterfactual_modality": true,
+      "observation_modality": "extended_lateral",
+      "observed_value_from_publication": 5,
+      "records": [
+        {
+          "max": null,
+          "min": null,
+          "relation": "outside_documented_value",
+          "source_scope_equivalence_verified": false,
+          "value": 3
+        }
+      ],
+      "taxonomic_inference_performed": false
+    },
+    {
+      "character_id": "anal_soft_rays",
+      "explicitly_ineligible": 1,
+      "is_counterfactual_modality": false,
+      "observation_modality": "specimen_exam",
+      "observed_value_from_publication": 21,
+      "records": [],
+      "taxonomic_inference_performed": false
+    },
+    {
+      "character_id": "anal_soft_rays",
+      "explicitly_ineligible": 0,
+      "is_counterfactual_modality": true,
+      "observation_modality": "extended_lateral",
+      "observed_value_from_publication": 21,
+      "records": [
+        {
+          "max": 23,
+          "min": 21,
+          "relation": "within_documented_value",
+          "source_scope_equivalence_verified": false,
+          "value": null
+        }
+      ],
+      "taxonomic_inference_performed": false
+    },
+    {
+      "character_id": "dorsal_soft_rays",
+      "explicitly_ineligible": 1,
+      "is_counterfactual_modality": false,
+      "observation_modality": "specimen_exam",
+      "observed_value_from_publication": 25,
+      "records": [],
+      "taxonomic_inference_performed": false
+    },
+    {
+      "character_id": "dorsal_soft_rays",
+      "explicitly_ineligible": 0,
+      "is_counterfactual_modality": true,
+      "observation_modality": "extended_lateral",
+      "observed_value_from_publication": 25,
+      "records": [
+        {
+          "max": 24,
+          "min": 23,
+          "relation": "outside_documented_value",
+          "source_scope_equivalence_verified": false,
+          "value": null
+        }
+      ],
+      "taxonomic_inference_performed": false
+    }
+  ],
+  "ledger_sha256": "d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4",
+  "model_eligible": false,
+  "new_context_only_rows": 7,
+  "photo_evaluated": false,
+  "queries": [
+    {
+      "character_id": "anal_spines",
+      "eligible_records": 1,
+      "eligible_records_unchanged": true,
+      "explicitly_ineligible_delta": 1,
+      "modality_filter": null
+    },
+    {
+      "character_id": "anal_spines",
+      "eligible_records": 0,
+      "eligible_records_unchanged": true,
+      "explicitly_ineligible_delta": 1,
+      "modality_filter": "specimen_exam"
+    },
+    {
+      "character_id": "anal_spines",
+      "eligible_records": 1,
+      "eligible_records_unchanged": true,
+      "explicitly_ineligible_delta": 0,
+      "modality_filter": "extended_lateral"
+    },
+    {
+      "character_id": "anal_soft_rays",
+      "eligible_records": 1,
+      "eligible_records_unchanged": true,
+      "explicitly_ineligible_delta": 0,
+      "modality_filter": "extended_lateral"
+    },
+    {
+      "character_id": "dorsal_soft_rays",
+      "eligible_records": 1,
+      "eligible_records_unchanged": true,
+      "explicitly_ineligible_delta": 0,
+      "modality_filter": "extended_lateral"
+    }
+  ],
+  "schema": "finder-evans2017-case-documentary-replay-v1",
+  "scientific_validation": false,
+  "species_predictions_accepted": 0,
+  "taxonomic_inference_performed": false,
+  "training_performed": false
+}
