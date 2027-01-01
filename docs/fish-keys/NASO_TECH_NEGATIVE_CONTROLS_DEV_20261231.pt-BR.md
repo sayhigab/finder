@@ -104,3 +104,12 @@ obter controles adicionais realmente diversos e calibrar/avaliar
 prospectivamente a rejeição com positivos independentes, não transformar
 consenso em autorização para um nome. O contraste anterior positivo de
 duas espécies permanece desenvolvimento, sem alegação de 80%.
+
+### Seguimento: fonte institucional externa
+
+[NOAA corl0234, Naso caesius](NASO_NOAA_CORL0234_CONTEXT_20270101.pt-BR.md)
+é uma nova referência publicada de campo com licença individual CC BY
+2.0, duas revisões cegas e identidade de espécie ainda nominal. Não
+a incorporamos aos controles avaliados acima: as regiões diagnósticas
+não são suficientemente resolvidas, e não há voucher ou individuação
+do evento. Nenhuma nova pontuação ou estimativa de falsa aceitação.
