@@ -11,6 +11,7 @@ from . import source_photo_query as q
 from . import naso_field_head as h
 from . import naso_field_views as v
 from . import source_photo_registry as r
+from . import source_photo_crop_binding as binding
 
 SCHEMA = "finder-source-photo-upload-dev-v1"
 FOCAL = ("unambiguous", "context_only", "unknown")
@@ -46,7 +47,8 @@ def assess(raw, focal, pose, marker, box):
 def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         boxes, boxes_pin, holds_file, holds_pin, dino_weights, dino_config, bio_weights, bio_config,
         knowledge, ledger, ledger_pin, corpus_pin, usage, query_pin=None,
-        gallery_cache=None, gallery_cache_pin=None, top_k=3):
+        gallery_cache=None, gallery_cache_pin=None, top_k=3,
+        source_raw=None, source_pin=None, source_rect=None, source_focal=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     v._name(holds_file)
@@ -56,16 +58,42 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
             r.fail("One bounded image required")
         v._pin(raw, query_pin, "development query")
-    reason = assess(raw, focal, pose, marker, box)
+    bound = any(x is not None for x in (source_raw, source_pin, source_rect, source_focal))
+    inference_raw, inference_pin, inference_box = raw, query_pin, box
+    source_status = "original_context_not_provided"
+    if bound:
+        if (any(x is None for x in (source_raw,source_pin,source_rect,source_focal))
+                or source_focal not in FOCAL or type(source_raw) is not bytes
+                or not 0<len(source_raw)<=h.MAX_IMAGE_BYTES or type(raw) is not bytes
+                or not 0<len(raw)<=h.MAX_IMAGE_BYTES):
+            r.fail("Complete bounded source crop provenance required")
+        v._pin(source_raw,source_pin,"source original")
+        known_school=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,source_pin,h._digest(raw))
+        source_size,crop_size,rect=binding.verify_pixels(raw,source_raw,source_pin,source_rect)
+        source_status="exact_native_crop_verified"
+        reason=assess(raw,focal,pose,marker,box)
+        if source_focal!="unambiguous" or known_school:
+            reason="source_scene_focal_unclear_or_contextual"
+        elif reason=="declared_focal_geometry_pass":
+            mapped=binding.map_focal(box,source_size,crop_size,rect)
+            if mapped is None:
+                reason="source_native_focal_geometry_invalid_or_small"
+            else:
+                reason=assess(source_raw,source_focal,pose,marker,mapped)
+                # The original source identity, rather than its new crop
+                # hash, is used for both retrieval and provenance exclusion.
+                inference_raw,inference_pin,inference_box=source_raw,source_pin,mapped
+    else:
+        reason=assess(raw,focal,pose,marker,box)
     passed = reason == "declared_focal_geometry_pass"
     query = documentary = None
     if passed:
         # No query or intermediate receipt is copied to the registry. No
         # historical/off switch here; the default copy guard is mandatory.
-        query = dual.run(root, registry, registry_pin, boxes, boxes_pin, None, query_pin,
+        query = dual.run(root, registry, registry_pin, boxes, boxes_pin, None, inference_pin,
                          dino_weights, dino_config, bio_weights, bio_config,
-                         usage, top_k, box, gallery_cache, gallery_cache_pin,
-                         "hash_geometry", raw, holds_file, holds_pin)
+                         usage, top_k, inference_box, gallery_cache, gallery_cache_pin,
+                         "hash_geometry", inference_raw, holds_file, holds_pin)
         receipt = (json.dumps(query, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
         documentary = context.from_receipt_bytes(
             receipt, h._digest(receipt), knowledge, ledger, ledger_pin, corpus_pin)
@@ -79,6 +107,8 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                        "reason": reason, "review_source": "single_operator_declaration_not_authenticated",
                        "fish_presence_verified": False, "focal_identity_verified": False,
                        "geometry_rule": "manual_oriented_box_area5_min160x90",
+                       "source_crop_provenance":source_status,
+                       "source_context_certified":False,
                        "rights_hold_manifest_sha256": holds_pin if passed else None,
                        "declared_rights_hold_checked": passed, "rights_authority_certified": False},
             "query": query, "documentary_context": documentary}
@@ -99,6 +129,10 @@ def main(argv=None):
     p.add_argument("--marker", choices=MARKER, default="unknown")
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     p.add_argument("--query-sha256", help="Optional independent pin for the stdin image")
+    p.add_argument("--source-file", help="Optional private original basename for an exact native crop on stdin")
+    p.add_argument("--source-sha256")
+    p.add_argument("--source-rect", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"), help="Half-open oriented native pixels")
+    p.add_argument("--source-focal", choices=FOCAL)
     p.add_argument("--gallery-cache")
     p.add_argument("--gallery-cache-sha256")
     p.add_argument("--top-k", type=int, choices=range(1,q.MAX_K+1), default=3)
@@ -107,6 +141,13 @@ def main(argv=None):
         if sys.stdin.isatty():
             p.error("Provide a single JPEG or PNG via binary stdin")
         raw = sys.stdin.buffer.read(h.MAX_IMAGE_BYTES + 1)
+        source_raw=None
+        source_args=(a.source_file,a.source_sha256,a.source_rect,a.source_focal)
+        if any(x is not None for x in source_args):
+            if any(x is None for x in source_args) or not h._sha(a.source_sha256):
+                r.fail("Complete source crop arguments required")
+            with v._root_fd(a.private_root) as fd:
+                source_raw=v._private_read(fd,a.source_file,h.MAX_IMAGE_BYTES,"source original")
         out = run(raw, a.focal, a.pose, a.marker, a.query_box, root=a.private_root,
                   registry=a.registry, registry_pin=a.registry_sha256, boxes=a.boxes,
                   boxes_pin=a.boxes_sha256, holds_file=a.holds, holds_pin=a.holds_sha256,
@@ -114,7 +155,8 @@ def main(argv=None):
                   bio_weights=a.bioclip_weights, bio_config=a.bioclip_config,
                   knowledge=a.knowledge, ledger=a.species_ledger, ledger_pin=a.ledger_sha256,
                   corpus_pin=a.corpus_sha256, usage=a.usage, query_pin=a.query_sha256,
-                  gallery_cache=a.gallery_cache, gallery_cache_pin=a.gallery_cache_sha256, top_k=a.top_k)
+                  gallery_cache=a.gallery_cache, gallery_cache_pin=a.gallery_cache_sha256, top_k=a.top_k,
+                  source_raw=source_raw,source_pin=a.source_sha256,source_rect=a.source_rect,source_focal=a.source_focal)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Development upload blocked: invalid input, local artifacts, or documentary receipt.", file=sys.stderr)
