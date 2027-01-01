@@ -129,3 +129,8 @@ origem/identificação de exemplares atuais com fotos de qualidade,
 evitando repetir lotes e fontes e mantendo condição do animal separada.
 A insuficiência do material brasileiro permanece; não substituímos
 Acanthurus pelo gênero técnico.
+
+**Seguimento (mesma data UTC):** [segunda onda SAIAB](NASO_SAIAB_WAVE2_CONTROLLED_20270101.pt-BR.md),
+quatro JPEGs adicionais e uma nova aprovação geométrica, agora com nome
+de identificador taxonômico atribuído no acervo. Não é liberação de
+classificador ou teste independente.
