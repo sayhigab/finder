@@ -49,3 +49,15 @@ Fontes diagnósticas institucionais: [H. aurolineatum](https://biogeodb.stri.si.
 [Triagem Fishial](ACANTHURUS_FISHIAL_MODEL_PREFLIGHT_20261231.pt-BR.md): o classificador especializado não lista *bahianus*; o mapa de 775 rótulos diverge das versões anunciadas e a licença dos checkpoints não foi confirmada. Não importar corpus/pesos nem contar a API como validação independente.
 
 [NOAA SEAMAP, acervo primário atual](ACANTHURUS_NOAA_SEAMAP_20270101.pt-BR.md): cinco quadros novos de cinco rastros nominais de A. coeruleus no Golfo do México, vindos de 61 anotações; nenhuma vista adequada para reconhecimento em dupla leitura. Manter como controles documentais externos, não galeria ou validação brasileira.
+
+## Proteção operacional contra cenas de origem compartilhada — 01/01/2027
+
+O [fluxo integrado de entrada de foto](SOURCE_PHOTO_UPLOAD_DEV.pt-BR.md)
+exige revisão focal declarada e rastreio geométrico. O banco16 privado
+restaurado contém 85 originais e 14 referências previamente vistas após
+holds, sendo 8 de modalidade estrita; não é teste independente. Uma
+[figura oficial NOAA](ACANTHURUS_FGB_SCHOOL_COPY_20270101.pt-BR.md)
+mostrou cena compartilhada com um cardume já registrado, omitido da
+busca nominal. A cobertura contextual ampliada reteve essa consulta na
+revisão em quatro caminhos de despacho; nenhuma execução de encoder ou
+novo grupo independente. A meta de 80% top-1 permanece não validada.
