@@ -28,10 +28,19 @@ PYTHONPATH=src python -m finder_audit.source_photo_query \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds holds.json --holds-sha256 "$HOLDS_SHA256" \
   --query query.jpg --query-sha256 "$QUERY_SHA256" \
   --backbone model.safetensors --backbone-config config.json \
-  --top-k 3
+  --copy-guard hash_geometry --top-k 3
 ```
+
+Para registros com contexto documental ou de cardume, o manifesto atual de
+suspensões de direitos e seu pin são obrigatórios, mesmo se a caixa já estiver
+filtrada e a consulta não usar cache. A recusa ocorre antes de inspeção ou
+decodificação; um manifesto válido exclui as identidades suspensas e seus aliases
+documentados. Sem contexto, omitir o par só é aceitável para reprodução
+histórica sem suspensão conhecida. Ver [o protocolo de bloqueio de direitos](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
+A consulta continua sem certificar a autoridade de direitos ou a independência.
 
 DINOv2-small congelado em CPU, revisão
 `ed25f3a31f01632728cabb09d1542f84ab7b0056`, pesos e configuração exatos

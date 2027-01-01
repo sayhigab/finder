@@ -29,10 +29,11 @@ PYTHONPATH=src python -m finder_audit.source_photo_dual_query \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds holds.json --holds-sha256 "$HOLDS_SHA256" \
   --query query.jpg --query-sha256 "$QUERY_SHA256" \
   --dino-weights model.safetensors --dino-config dino-config.json \
   --bioclip-weights bioclip.bin --bioclip-config bioclip-config.json \
-  --top-k 3
+  --copy-guard hash_geometry --top-k 3
 ```
 
 Opcional `--query-box 100 100 900 900` declara uma caixa manual normalizada
@@ -80,12 +81,13 @@ O fluxo original por arquivo privado exige pin e mantém o padrão
 histórico `off`. Em ambos, o resultado continua uma abstenção com
 eventuais pistas nominais, nunca uma identificação validada.
 
-O fluxo integrado exige o manifesto atual de holds. Na consulta dual
-histórica independente, `--holds holds.json --holds-sha256 "$HOLDS_SHA256"`
-ativa a mesma proteção: vínculo ao registro, exclusão de aliases digitais
-e recusa de caixas antigas com mídia em hold. Sem esse par, o comportamento
-anterior é preservado para reproduções históricas, não como verificação
-atual de direitos. A entrada integrada é a recomendada para novas consultas.
+O fluxo integrado exige o manifesto atual de holds. Nas consultas dual e
+DINO diretas, com ou sem cache, `--holds holds.json --holds-sha256 "$HOLDS_SHA256"`
+é obrigatório em registros com contexto documental ou de cardume. O vínculo
+ao registro, exclusão de aliases digitais e recusa de caixas antigas com
+mídia em hold ocorrem antes da decodificação. Sem contexto, o par pode ser
+omitido apenas na reprodução histórica sem suspensão conhecida, não como
+verificação atual de direitos. A entrada integrada é recomendada para novas consultas.
 
 ## Guarda opcional de cópias digitais
 

@@ -108,6 +108,35 @@ class QueryTest(unittest.TestCase):
             with self.assertRaises(q.h.NasoFieldError):
                 q.query_arguments(parser,parser.parse_args(["--query-stdin"]))
 
+    def test_school_context_requires_current_hold_before_any_decode(self):
+        from finder_audit import source_photo_rights_hold as rights
+        rows=self.base()+[self.row(5,modality="natural_underwater_school_context")]
+        held=rows[-1]
+        flags,cfg=self.fixture(rows,boxes=[self.box(row) for row in rows[:-1]])
+        with patch.object(q.r,"image_info",wraps=q.r.image_info) as inspect, \
+                patch.object(q.v,"_image",wraps=q.v._image) as decode:
+            self.assertEqual(self.call(flags,cfg,good=False)[1:],(0,0))
+            inspect.assert_not_called()
+            decode.assert_not_called()
+        hold={"schema":rights.SCHEMA,"usage":q.r.USAGE,
+              "registry_sha256":flags[flags.index("--registry-sha256")+1],
+              "holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+                        "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],
+                        "note":"Fixture hold"}]}
+        hp=self.jsonfile("hold.json",hold)
+        old_inspect,old_decode=q.r.image_info,q.v._image
+        def inspect(raw):
+            self.assertNotEqual(q.h._digest(raw),held["sha256"])
+            return old_inspect(raw)
+        def decode(raw):
+            self.assertNotEqual(q.h._digest(raw),held["sha256"])
+            return old_decode(raw)
+        with patch.object(q.r,"image_info",side_effect=inspect),patch.object(q.v,"_image",side_effect=decode):
+            out,*calls=self.call(flags+["--holds","hold.json","--holds-sha256",hp],cfg)
+        self.assertEqual(calls,[1,5])
+        self.assertEqual(out["reviewed_gallery_assets"],4)
+        self.assertEqual(out["status"],"abstain")
+
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps
         rows = self.base()

@@ -150,10 +150,38 @@ class CacheTest(unittest.TestCase):
         flags[flags.index("--boxes-sha256")+1]=self.jsonfile("boxes.json",boxes)
         with patch.object(c.r,"image_info",wraps=c.r.image_info) as inspect:
             self.assertEqual(self.call(c,self.builder_flags(flags),pins,False)[1:],(0,0,0,0,0))
+            # The same gate must hold with no cache at all.
+            self.assertEqual(self.call(u,flags,pins,False)[1:],(0,0,0,0,0))
             self.assertEqual(self.call(u,flags+["--gallery-cache","gallery-cache.json",
                 "--gallery-cache-sha256","a"*64],pins,False)[1:],(0,0,0,0,0))
             inspect.assert_not_called()
         self.assertFalse((self.root/"gallery-cache.json").exists())
+        # Supplying the current hold restores both paths without reading the
+        # held school-context image or encoding it into the cache.
+        from finder_audit import source_photo_rights_hold as rights
+        held=rows[-1]
+        hold_obj={"schema":rights.SCHEMA,"usage":c.r.USAGE,
+                  "registry_sha256":flags[flags.index("--registry-sha256")+1],
+                  "holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+                            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],
+                            "note":"Fixture hold"}]}
+        hold_flags=["--holds","hold.json","--holds-sha256",self.jsonfile("hold.json",hold_obj)]
+        inspect,decode=c.r.image_info,c.v._image
+        def inspect_spy(raw):
+            self.assertNotEqual(c.h._digest(raw),held["sha256"])
+            return inspect(raw)
+        def decode_spy(raw):
+            self.assertNotEqual(c.h._digest(raw),held["sha256"])
+            return decode(raw)
+        with patch.object(c.r,"image_info",side_effect=inspect_spy), \
+                patch.object(c.v,"_image",side_effect=decode_spy):
+            built,*_=self.call(c,self.builder_flags(flags)+hold_flags,pins)
+            uncached,*_=self.call(u,flags+hold_flags,pins)
+            cached,*_=self.call(u,flags+hold_flags+["--gallery-cache","gallery-cache.json",
+                              "--gallery-cache-sha256",built["cache_sha256"]],pins)
+        self.assertEqual(built["cached_reference_assets"],4)
+        self.assertEqual(uncached,cached)
+        self.assertEqual(uncached["status"],"abstain")
 
     def test_cache_builder_blocks_stale_held_gallery_box_before_encoding(self):
         from finder_audit import source_photo_rights_hold as rights

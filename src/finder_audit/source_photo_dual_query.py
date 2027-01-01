@@ -72,7 +72,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         raw, query_pin = q.query_input(fd, query_file, query_pin, input_bytes)
         obj, gallery, boxes, _ = s.reviewed_gallery(
             fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
-            holds_file, holds_pin, query_pin=query_pin, require_context_holds=gallery_cache is not None)
+            holds_file, holds_pin, query_pin=query_pin)
         cached = None if gallery_cache is None else cache.load_cache(
             fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes, holds_pin)
         query_image = v._image(raw)
@@ -147,7 +147,7 @@ def main(argv=None):
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     parser.add_argument("--gallery-cache")
     parser.add_argument("--gallery-cache-sha256")
-    parser.add_argument("--holds", help="Optional current rights hold manifest")
+    parser.add_argument("--holds", help="Current rights hold manifest; required for documentary or school context")
     parser.add_argument("--holds-sha256")
     q.add_query_arguments(parser)
     a = parser.parse_args(argv)
