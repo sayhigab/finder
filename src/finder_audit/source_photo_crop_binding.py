@@ -18,6 +18,7 @@ def source_policy(root, registry, registry_pin, hold_file, hold_pin, source_pin,
         linked = rights.linked_digital_tokens(obj["rows"], held)
         if any(row["record_id"] in linked and row["sha256"] in (source_pin,crop_pin) for row in obj["rows"]):
             r.fail("Source or crop matches a declared held digital identity")
+        r.reject_source_taxon_conflict(obj["rows"], source_pin, crop_pin)
         crop_ids={row["record_id"] for row in obj["rows"] if row["sha256"]==crop_pin}
         source_component={row["record_id"] for row in components.related(obj["rows"],source_pin)}
         if crop_ids-source_component:

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from PIL import Image, ImageDraw
 from finder_audit import source_photo_retrieval as s
@@ -220,6 +221,25 @@ class RetrievalTest(unittest.TestCase):
         for invalid in (b,c,d):
             f,_,_=self.setup_case([a,invalid],[self.box(invalid)])
             self.cli(f,False)
+
+    def test_disputed_taxon_is_ineligible_even_with_agreed_box_and_exact_query(self):
+        a,b=self.row(1),self.row(2)
+        a["reviews"][0]["source_taxon_conflict"]=True
+        flags,_,_=self.setup_case([a,b],[self.box(a)])
+        self.cli(flags,False)
+        flags,_,_=self.setup_case([a,b],[self.box(b)])
+        rp=flags[flags.index("--registry-sha256")+1]
+        bp=flags[flags.index("--boxes-sha256")+1]
+        with s.v._root_fd(self.root) as fd:
+            # A conflicting exact input blocks before any registry-image
+            # inspection; the undisputed unrelated asset remains eligible.
+            with patch.object(s.r,"summarize",side_effect=AssertionError("images inspected")):
+                with self.assertRaisesRegex(s.h.NasoFieldError,"unresolved source taxon conflict"):
+                    s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,
+                                       ["registry.json","boxes.json"],query_pin=a["sha256"])
+            _,rows,_,_=s.reviewed_gallery(fd,"registry.json",rp,"boxes.json",bp,
+                                         ["registry.json","boxes.json"],query_pin=b["sha256"])
+        self.assertEqual(rows,[b])
 
     def test_tamper_and_link(self):
         a=self.row(1)

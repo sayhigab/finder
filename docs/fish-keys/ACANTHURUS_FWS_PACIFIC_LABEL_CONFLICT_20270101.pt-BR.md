@@ -76,3 +76,46 @@ prova independência ou ausência em pré-treino. Nenhum treino ou ranking
 foi executado, nenhuma precisão calculada. A fonte institucional e uma
 licença clara são condições necessárias de aquisição, não validação do
 rótulo.
+
+## Da revisão documental à retenção operacional
+
+O problema foi reproduzido no registro incremental da versão
+`d2e2f6a229b6d171a354572af049ef26bedff358` com os mesmos dois originais
+e as duas revisões já realizadas. As observações livres mencionavam o
+conflito, mas a CLI registrou ambos como `dev_visual_reviewed`. Isso não
+os tornava exemplos de treino, mas o estado ativo não expressava a
+restrição científica do primeiro. Três alternativas: manter a imagem
+inteiramente fora do registro (perderia a rastreabilidade), inventar um
+segundo rótulo de fonte para gerar conflito (falsificaria a origem), ou
+anexar uma revisão com uma declaração estruturada de retenção. Escolhemos
+a terceira, sem modificar os rótulos ou as revisões anteriores.
+
+Replay de uma atualização normal da CLI `finder_audit.source_photo_registry`:
+o lote inicial continha os dois rótulos literais e duas revisões por
+imagem; o lote seguinte continha apenas o primeiro registro, acrescido da
+reconciliação `source_taxon_conflict: true`. O snapshot anterior foi
+revalidado pelos bytes originais e ficou intacto. Resultado:
+
+| Estado do banco isolado | Antes | Depois |
+|---|---:|---:|
+| Registros | 2 | 2 |
+| Desenvolvimento com revisão visual | 2 | 1 |
+| Quarentena por conflito de rótulo declarado | 0 | 1 |
+| Grupos focais individuais conhecidos | 0 | 0 |
+| Novas referências da galeria brasileira | 0 | 0 |
+
+Com o snapshot novo, o caminho comum de seleção de galeria abortou
+explicitamente a consulta pelo SHA do primeiro original antes de inspecionar
+imagens do registro. O preflight de upload abortou tanto o original quanto
+um vínculo declarado de recorte com essa origem antes da decodificação;
+nenhum modelo foi carregado. O segundo original não foi bloqueado pelo
+conflito do primeiro, apesar da campanha comum; continua candidato externo,
+não identificado ou validado. Testes sintéticos adicionais verificam
+propagação transitiva por identidade focal/digital, recusa de caixa
+nominal de ativo em quarentena, imutabilidade das revisões e bloqueio de
+valores falsos ou ambíguos. Os metadados do replay são privados; os pins
+do snapshot inicial e seguinte são
+`26e481eb1dbf1fcab21f91d7c2d10749d786c3fecbefbc4637723728404d3c56` e
+`4b2f20ae8a077a089f5b5a29feef904a8ee51e12d74ad40b00a59bbe192adb6e`.
+Não há detecção automática de conflito nem garantia para outras versões
+digitais não vinculadas. Nenhum treino, ranking ou validação de espécie.

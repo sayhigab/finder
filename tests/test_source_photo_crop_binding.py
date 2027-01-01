@@ -15,7 +15,7 @@ class CropBindingTest(unittest.TestCase):
     corpus=fixture.UploadTest.corpus
     options=fixture.UploadTest.options
 
-    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False,digital_alias=False, context=False):
+    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False,digital_alias=False, context=False, taxon_conflict=False):
         opt=self.options()
         # Reuse the synthetic schema fixture without needing its image on disk.
         class RowFixture:
@@ -23,6 +23,8 @@ class CropBindingTest(unittest.TestCase):
             put=retrieval.RetrievalTest.put
         row=retrieval.RetrievalTest.row(RowFixture(),1,modality=u.r.UNLINKED_CONTEXT if context else ("natural_underwater_school_context" if school else "natural_underwater"))
         row.update(sha256=u.h._digest(image),bytes=len(image))
+        if taxon_conflict:
+            row["reviews"][0]["source_taxon_conflict"]=True
         def put(name,obj):
             p=self.private/name; data=json.dumps(obj).encode();p.write_bytes(data);p.chmod(0o600)
             return u.h._digest(data)
@@ -83,6 +85,15 @@ class CropBindingTest(unittest.TestCase):
         rect=[100,100,600,600];source,crop=self.source(rect);opt=self.metadata(source,hold=True)
         with patch.object(u.v,"_image",side_effect=AssertionError("held image decoded")), patch.object(u.dual,"run") as infer:
             with self.assertRaises(u.h.NasoFieldError):self.run_bound(source,crop,rect,opt)
+        infer.assert_not_called()
+
+    def test_disputed_source_and_bound_crop_block_before_decode(self):
+        rect=[100,100,600,600];source,crop=self.source(rect);opt=self.metadata(source,taxon_conflict=True)
+        with patch.object(u.v,"_image",side_effect=AssertionError("disputed source decoded")), patch.object(u.dual,"run") as infer:
+            with self.assertRaisesRegex(u.h.NasoFieldError,"unresolved source taxon conflict"):
+                self.run_bound(source,crop,rect,opt)
+            with self.assertRaisesRegex(u.h.NasoFieldError,"unresolved source taxon conflict"):
+                u.run(source,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
         infer.assert_not_called()
 
     def test_registered_crop_component_cannot_disappear(self):

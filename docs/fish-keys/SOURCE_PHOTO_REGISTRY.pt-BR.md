@@ -101,7 +101,26 @@ dados reais nem autorização.
   de características/identidades que não se resolvem. Uma observação visual
   não equivale a identificação taxonômica experta, ausência de caráter ou
   independência entre pessoas. A CLI não autentica a revisão nem inventa
-  flags, lê somente a declaração externa.
+  flags, lê somente a declaração externa. Quando a reconciliação aponta
+  conflito concreto entre rótulo literal da fonte e evidência visual ou
+  taxonômica, a revisão pode acrescentar o campo opcional
+  `source_taxon_conflict: true`, descrevendo a evidência e a incerteza.
+  O campo é uma retenção explícita, não uma reidentificação; não existe
+  valor false/clearance. Ausência da marca em registros anteriores não
+  certifica concordância. Uma revisão posterior sem marca não remove a
+  anterior. A triagem mantém o nome literal e põe em quarentena o registro
+  e o fechamento transitivo das identidades digitais/focais declaradas
+  (SHA, localizador, ID exato de foto reconhecido nos metadados existentes,
+  grupo duplicata, grupo de captura e voucher).
+  Fotógrafo ou campanha compartilhados não bastam para marcar outro peixe.
+  Os motivos são `review_source_taxon_conflict` e
+  `linked_source_taxon_conflict`; o ativo não pode entrar na galeria nominal,
+  e consultas com SHA conhecido de registro/alias retido ou com recorte
+  nativo vinculado a ele são bloqueadas antes de decodificar a consulta.
+  A identificação de imagens transformadas não vinculadas permanece
+  incompleta. Não confundir esta retenção com conflito de licença.
+  O caso real e o replay estão em
+  [USFWS — conflito de rótulo](ACANTHURUS_FWS_PACIFIC_LABEL_CONFLICT_20270101.pt-BR.md).
 
 ## Registro e atualização
 

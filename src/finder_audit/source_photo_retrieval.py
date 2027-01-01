@@ -167,6 +167,8 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
     obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
     if set(ancillary) & {x["file"] for x in obj["rows"]}:
         r.fail("Ancillary files cannot be photo files")
+    if query_pin is not None:
+        r.reject_source_taxon_conflict(obj["rows"], query_pin)
     # Documentary captions without individual linkage are never eligible
     # for visual scoring, including direct query paths bypassing upload.
     unlinked = unlinked_context_tokens(obj["rows"])
