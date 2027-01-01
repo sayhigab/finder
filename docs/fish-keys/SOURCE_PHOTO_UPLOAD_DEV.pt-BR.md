@@ -84,7 +84,15 @@ na foto. Esta não é uma interface de classificação validada nem uma
 aprovação de imagens de treino/teste. O intake informa
 `declared_rights_hold_checked` e o pin somente quando o motor efetivamente
 verifica o hold; uma decisão focal anterior mantém o campo false e pin
-null. Os comandos antigos permanecem disponíveis para reproduções
+null. Desde 01/01/2027 UTC, o campo adicional
+`query_rights_preflight_checked` sinaliza a verificação das identidades
+digitais declaradas nos metadados pinados **antes** de abrir uma consulta
+com declaração favorável. A declaração insuficiente recusa sem decodificar,
+e não certifica os bytes como imagem válida. Uma identidade exata em hold
+é recusada; uma foto conhecida de cardume (ou alias digital declarado)
+recebe abstensão antes da decodificação, mesmo se o focal for declarado
+favorável. Veja o [replay real do gate](ACANTHURUS_UPLOAD_PREDECODE_20270101.pt-BR.md).
+Os comandos antigos permanecem disponíveis para reproduções
 históricas sem esse novo gate; não os confundir com o fluxo de entrada
 recomendado.
 
