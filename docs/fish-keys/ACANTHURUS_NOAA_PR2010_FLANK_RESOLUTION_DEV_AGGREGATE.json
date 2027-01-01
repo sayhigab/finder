@@ -1,0 +1,55 @@
+{
+  "biological_absence_inferred": false,
+  "confirmations_sha256": "563ca9c88b3bab4f3032885444513418742904e1fd145bfafe54022967e3e7fb",
+  "derivatives_not_independent": true,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "model_eligible": false,
+  "original_photos": 1,
+  "plan_sha256": "fa7be17e84505d7feca7493dff7867f73624764b6085a6c00e9e4197a92a68b2",
+  "readings_sha256": "c3dc187b502706d5a7c8fa66eb7f0ad5d19aa8b69b63146aff094a8043c6d9f4",
+  "scale_results": [
+    {
+      "dimensions": [
+        117,
+        77
+      ],
+      "fixed_method_flags": {
+        "profile_troughs": true,
+        "row_coherence": false,
+        "spectral_periodicity": false
+      },
+      "geometry_floor_pass": true,
+      "scale_percent": 100,
+      "two_reader_appearance": "visible_repeated_bands"
+    },
+    {
+      "dimensions": [
+        87,
+        57
+      ],
+      "fixed_method_flags": {
+        "profile_troughs": false,
+        "row_coherence": false,
+        "spectral_periodicity": false
+      },
+      "geometry_floor_pass": true,
+      "scale_percent": 75,
+      "two_reader_appearance": "visible_repeated_bands"
+    },
+    {
+      "dimensions": [
+        58,
+        38
+      ],
+      "fixed_method_flags": null,
+      "geometry_floor_pass": false,
+      "scale_percent": 50,
+      "two_reader_appearance": null
+    }
+  ],
+  "schema": "finder-flank-resolution-documentary-replay-v1",
+  "scientific_validation": false,
+  "source_rgb_sha256": "2e4c954ba3aab3e909f703e82f4894a363cb9b3fc06e2f03588dcf01b6593731",
+  "training_performed": false
+}
