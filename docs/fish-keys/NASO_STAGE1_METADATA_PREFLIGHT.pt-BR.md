@@ -111,3 +111,10 @@ Próximo passo controlado:
 Uma segunda verificação independente reproduziu a consulta GBIF (346 ocorrências, 99 menções laterais restritas, 187 registros de mídia individualmente licenciados como permissivos) e a consulta FDA (38 registros e contagens por espécie), verificou duas páginas FDA e conferiu a unicidade dos 32 vouchers e URLs da imagem no manifesto. Isso confirma a consistência documental da pré-viabilidade, não constitui revisão biológica independente dos pixels de cada exemplar. A revisão visual permanece pendente.
 
 Nenhuma imagem/arquivo de pesos foi baixado, nenhum modelo treinado ou avaliado, nenhuma coleta foi artificialmente criada, não houve gasto, contato com a instituição, mudança de repositório ou publicação de mídias.
+
+**Seguimento, 1/1/2027 UTC:** [aquisição e triagem real de quatro
+fotografias de vouchers SAIAB](NASO_SAIAB_CONTROLLED_PREVIEWS_20270101.pt-BR.md),
+direitos declarados por mídia e recuperação dos JPEGs no servidor
+institucional. Duas passaram a triagem geométrica por dois leitores,
+mas uma tem rótulo histórico em conflito com a taxonomia moderna;
+nenhuma liberada para inferência, treino ou teste independente.

@@ -45,3 +45,10 @@ As duas únicas prévias controladas aparentemente íntegras barradas por proxim
 Ambas superaram concordância geométrica, mas **0/2** passaram a proteção espacial. Um marcador sintético dentro da união protegida também foi rejeitado em ambas (checagem funcional trivial, não especificidade). Não reduzimos margem após observar as interseções nem deduzimos que marca de fato cobre o peixe: a proteção inclui incerteza da delimitação. Manifesto privado das duas leituras SHA-256 `31e1cf43a446f90a85133918a77c1c39d4d353b538f5db812079d159a848b9e8`. O ensaio está preservado com seu roteiro privado, sem exportar máscara ou pixels novos.
 
 **Decisão:** contorno manual mais trabalhoso não recuperou nenhuma foto sem comprometer o critério escolhido. Não integrar segmentação de marcadores apenas para ampliar o código. Priorizar fotografias controladas com margem real entre o animal e régua/texto (ou sem marca), e originais de maior resolução, com procedência/identificação verificada. A rota de máscara pode ser revisitada prospectivamente quando houver evidência de recuperação segura; a triagem estrita permanece. Não há resultado científico de espécie em nenhuma alternativa.
+
+**Seguimento, 1/1/2027 UTC:** a [triagem SAIAB em quatro fotos
+recuperadas do servidor institucional](NASO_SAIAB_CONTROLLED_PREVIEWS_20270101.pt-BR.md)
+mostrou dois exemplos reais que passaram a geometria sem modificar
+qualquer limiar ou mecanismo de marcadores. Isso não confirma
+identidade, condição de preservação, independência ou elegibilidade
+para treino; um rótulo histórico foi retido separadamente.
