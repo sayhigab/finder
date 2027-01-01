@@ -1,4 +1,4 @@
-"""Compare box-conditioned masks on four previously exposed field previews."""
+"""Compare box-conditioned masks on frozen batches of previously exposed field previews."""
 import argparse
 from contextlib import ExitStack
 from fractions import Fraction
@@ -21,12 +21,30 @@ from finder_audit import source_photo_rights_hold as holds
 
 PLAN="78d45453dd14f10f2a85d2176ed27afb6283b83b5603e741c4c9596fbd338a09"
 MODEL_PLAN="df247c04e8a9e60126706967101200aa3b1f0681075f622e05d5a708db8ac112"
+REMAINDER_PLAN="095c6b482bf76540ddeef02332cbc456a412c7930687af449280f79420519630"
+FIRST_SELECTION="688338ddebb68c7e6047fc01a360bde0affc1832618c079867dc28d9eb48eec8"
 ENCODER="69e5ab89f4aa8b10350e147dc33f3b280b6dcac1c9791cf315b818ecf2c984a3"
 DECODER="6d0602745ee8f93e8c57d9f660d824fbfec1cfd600b9ee8a060638e076feb266"
 REVISION="4d1aa89869b3e82cd7e60b0cee1725ce78d84a55"
 
 
-def load_field(folder, selection):
+def choose_field_rows(candidates, remainder=False):
+    """Freeze class-minimum wave one or *all* unused eligible wave two."""
+    if set(candidates)!=s.LABELS or any(not rs for rs in candidates.values()):
+        raise ValueError("Fixed nominal selection scope changed")
+    first=sorted((min(rs,key=lambda r:r["sha256"]) for rs in candidates.values()),
+                 key=lambda r:r["sha256"])
+    if not remainder:
+        return first
+    prior={r["sha256"] for r in first}
+    remaining=sorted((r for rs in candidates.values() for r in rs
+                      if r["sha256"] not in prior),key=lambda r:r["sha256"])
+    if len(remaining)!=4 or len({r["sha256"] for r in remaining})!=4:
+        raise ValueError("Fixed remaining eligible population changed")
+    return remaining
+
+
+def load_field(folder, selection, *, remainder=False):
     with ExitStack() as stack:
         archives={}
         for name,pin in ARCHIVES.items():
@@ -60,12 +78,20 @@ def load_field(folder, selection):
                     q["pose"]=="lateral" and q["visible_label_or_marker"] is False
                     for q in b["readings"])):
                 candidates.setdefault(r["taxon"]["name"],[]).append(r)
-        if set(candidates)!=s.LABELS or len(selection)!=4:
-            raise ValueError("Fixed nominal selection scope changed")
-        chosen=sorted((min(rs,key=lambda r:r["sha256"]) for rs in candidates.values()),key=lambda r:r["sha256"])
+        if len(selection)!=4:
+            raise ValueError("Fixed selection count changed")
+        chosen=choose_field_rows(candidates,remainder)
+        if remainder:
+            raw_first=(folder/"field-segmentation-selection-private.json").read_bytes()
+            if digest(raw_first)!=FIRST_SELECTION:
+                raise ValueError("First selection changed")
+            first=json.loads(raw_first)
+            if [r["sha256"] for r in choose_field_rows(candidates)]!=[
+                    d["original_sha256"] for d in first]:
+                raise ValueError("First selection no longer canonical")
         entries={x["file"]:x for x in json.loads(z.read("restore-snapshot.json"))["originals"]}
         previews={}
-        for i,(r,d) in enumerate(zip(chosen,selection),1):
+        for i,(r,d) in enumerate(zip(chosen,selection),5 if remainder else 1):
             key=f"Q{i:02d}";sp=entries[r["file"]]
             raw=archives[sp["archive"]].read(sp["entry"])
             if digest(raw)!=r["sha256"] or len(raw)!=r["bytes"]:
@@ -216,14 +242,21 @@ def main():
     p.add_argument("--selection-sha256",required=True)
     p.add_argument("--readings-sha256",required=True)
     p.add_argument("--mobilesam",action="store_true")
+    p.add_argument("--remainder",action="store_true",help="All four remaining eligible views; no tuning")
     a=p.parse_args();folder=a.private_folder
     if digest((folder/"field-segmentation-plan.json").read_bytes())!=PLAN:
         raise ValueError("Plan changed")
-    selected=(folder/"field-segmentation-selection-private.json").read_bytes()
-    read=(folder/"field-segmentation-readings-private.json").read_bytes()
+    if a.remainder:
+        if digest((folder/"field-wave2-plan.json").read_bytes())!=REMAINDER_PLAN:
+            raise ValueError("Remainder plan changed")
+        selected=(folder/"field-wave2-selection-private.json").read_bytes()
+        read=(folder/"field-wave2-readings-private.json").read_bytes()
+    else:
+        selected=(folder/"field-segmentation-selection-private.json").read_bytes()
+        read=(folder/"field-segmentation-readings-private.json").read_bytes()
     if digest(selected)!=a.selection_sha256 or digest(read)!=a.readings_sha256:
         raise ValueError("Private selection or reading changed")
-    previews=load_field(folder,json.loads(selected))
+    previews=load_field(folder,json.loads(selected),remainder=a.remainder)
     with patch.object(socket.socket,"connect",offline), patch.object(socket.socket,"connect_ex",offline), \
             patch.object(socket,"create_connection",offline):
         if a.mobilesam:
@@ -234,6 +267,8 @@ def main():
         result=evaluate(previews,json.loads(read),sam)
     result.update({"protocol_sha256":PLAN,"selection_sha256":a.selection_sha256,
                    "readings_sha256":a.readings_sha256})
+    if a.remainder:
+        result.update({"remainder_plan_sha256":REMAINDER_PLAN,"first_selection_sha256":FIRST_SELECTION})
     if a.mobilesam:
         result.update({"mobilesam_plan_sha256":MODEL_PLAN,"mobilesam_revision":REVISION,
                        "encoder_sha256":ENCODER,"decoder_sha256":DECODER})

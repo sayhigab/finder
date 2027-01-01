@@ -8,6 +8,18 @@ from PIL import Image, ImageDraw
 
 @unittest.skipUnless(importlib.util.find_spec("scipy") is not None, "Optional SciPy mask experiment")
 class FieldMaskComparisonTest(unittest.TestCase):
+    def test_remaining_population_canonical_and_no_score_selection(self):
+        from experiments.acanthurus_field_mask_comparison import choose_field_rows,s
+        rows={name:[{"sha256":f"{4*i+j:02d}","irrelevant_score":j}
+                    for j in (1,0)] for i,name in enumerate(sorted(s.LABELS))}
+        first=choose_field_rows(rows)
+        rest=choose_field_rows(rows,remainder=True)
+        self.assertEqual([r["sha256"] for r in first],["00","04","08","12"])
+        self.assertEqual([r["sha256"] for r in rest],["01","05","09","13"])
+        rows[next(iter(rows))].pop()
+        with self.assertRaises(ValueError):
+            choose_field_rows(rows,remainder=True)
+
     def test_expansion_clips_and_largest(self):
         from experiments.acanthurus_field_mask_comparison import expand,largest
         self.assertEqual(expand([1,2,41,42],(70,60)),[0,0,43,44])
