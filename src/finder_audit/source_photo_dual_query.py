@@ -80,7 +80,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)
         selected, n_targets, n_controls = q.supported_gallery(filtered, obj["rows"])
         copy_screen = guard.screen(fd, query_image, selected, copy_guard)
-        blocked_copy = copy_screen["status"] == "review_required"
+        context_screen = guard.screen_context(fd, query_image, obj, copy_guard, holds_file, holds_pin, registry_pin)
+        blocked_copy = (copy_screen["status"] == "review_required" or
+                        context_screen is not None and context_screen["status"] == "review_required")
         enough = n_targets >= q.MIN_TARGET_LABELS and not blocked_copy
         candidates = {"dinov2_frozen": [], "bioclip_frozen": []}
         with patch.object(socket.socket, "connect", d._network_blocked), \
@@ -129,6 +131,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             "control_missing": not bool(n_controls),
             "candidate_reference_assets": 0 if blocked_copy else len(selected),
             "copy_screen": copy_screen,
+            **({} if context_screen is None else {"context_copy_screen": context_screen}),
             "candidates": candidates,
             "agreement": agreement(candidates["dinov2_frozen"], candidates["bioclip_frozen"])}
 

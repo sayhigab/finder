@@ -104,3 +104,28 @@ def screen(fd, query, rows, mode):
     # No-candidate does not certify independence, e.g. crop, texture,
     # unrelated observation of same individual, or pretraining overlap.
     return result
+
+
+def screen_context(fd, query, registry, mode, hold_file=None, hold_pin=None, registry_pin=None):
+    """Screen separately from nominal gallery; never compare rights-held pixels."""
+    from . import source_photo_rights_hold as rights
+    rows = registry["rows"]
+    if not any(row["modality"] == r.UNLINKED_CONTEXT for row in rows):
+        return None
+    if mode != "hash_geometry":
+        r.fail("Documentary context queries require the geometry copy screen")
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest required for documentary context query")
+    raw = v._private_read(fd, hold_file, rights.MAX_JSON, "rights hold manifest")
+    v._pin(raw, hold_pin, "rights hold manifest")
+    held = rights.linked_digital_tokens(rows, rights.read_holds(raw, registry_pin, rows))
+    # The registry has already been fully revalidated by reviewed_gallery.
+    # Only cleared, image-decodable representatives are eligible; an alias
+    # on hold must not be decoded even if its own declaration allows use.
+    reference = [row for row in rows if row["modality"] == r.UNLINKED_CONTEXT
+                 and row["record_id"] not in held
+                 and row["rights_state"] == "verified_declared"
+                 and registry["audit"][row["record_id"]]["state"] in
+                     ("contextual_candidate", "contextual_visual_reviewed")
+                 and registry["audit"][row["record_id"]]["image"]["format"] in ("JPEG", "PNG")]
+    return screen(fd, query, reference, mode)

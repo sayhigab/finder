@@ -99,8 +99,8 @@ COPY_SCREEN_FIELDS = ("mode", "status", "compared_reference_assets", "hash_candi
                       "independence_certified")
 
 
-def validate_copy_screen(screen, selected, minimum, available):
-    # The only supported extension to legacy v1 input. Stay stdlib-only.
+def validate_copy_screen(screen, selected, minimum, available, withheld_by_context=False):
+    # Validate the gallery or separate documentary copy screen; stdlib-only.
     keys(screen, COPY_SCREEN_FIELDS)
     mode, status = screen["mode"], screen["status"]
     need(mode in ("off", "hash", "hash_geometry") and
@@ -122,13 +122,15 @@ def validate_copy_screen(screen, selected, minimum, available):
         # erasing support or claiming confirmed copies.
         need(selected == 0)
         return True
-    need(compared == selected)
+    need(selected == 0 if withheld_by_context else compared == selected)
     return False
 
 
 def nominal_names(obj):
     need(isinstance(obj, dict))
-    keys(obj, (*FIELDS, "copy_screen") if "copy_screen" in obj else FIELDS)
+    extension = tuple(k for k in ("copy_screen", "context_copy_screen") if k in obj)
+    keys(obj, (*FIELDS, *extension))
+    need("context_copy_screen" not in obj or "copy_screen" in obj)
     need(obj["schema"] == SCHEMA and obj["status"] == "abstain" and obj["usage"] == USAGE
          and obj["pretraining_overlap"] == "unknown_not_certified"
          and obj["origin"] in ("known_bytes_provenance_missing", "known_bytes_source_groups_excluded",
@@ -163,8 +165,19 @@ def nominal_names(obj):
     minimum = 2*n + controls
     need(n <= 3 and obj["control_missing"] is (controls == 0)
          and 0 <= selected <= available and minimum <= available)
-    blocked = (validate_copy_screen(obj["copy_screen"], selected, minimum, available)
-               if "copy_screen" in obj else False)
+    context_blocked = False
+    if "context_copy_screen" in obj:
+        cs = obj["context_copy_screen"]
+        need(isinstance(cs, dict) and isinstance(obj["copy_screen"], dict)
+             and cs.get("mode") == obj["copy_screen"].get("mode") == "hash_geometry")
+        need(type(cs.get("compared_reference_assets")) is int)
+        expected_selected = 0 if cs.get("status") == "review_required" else cs["compared_reference_assets"]
+        context_blocked = validate_copy_screen(cs, expected_selected, 0, 128)
+        if context_blocked:
+            need(selected == 0)
+    gallery_blocked = (validate_copy_screen(obj["copy_screen"], selected, minimum, available, context_blocked)
+                       if "copy_screen" in obj else False)
+    blocked = context_blocked or gallery_blocked
     if not blocked:
         need(minimum <= selected)
     enough = n >= 2 and not blocked
@@ -274,6 +287,8 @@ def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
             "dual_query_sha256": query_pin, "ledger_sha256": ledger_pin, "corpus_sha256": corpus_pin,
             "dual_query_reason": obj["reason"],
             "copy_screen_status": obj["copy_screen"]["status"] if "copy_screen" in obj else "legacy_not_reported",
+            **({"context_copy_screen_status":obj["context_copy_screen"]["status"]}
+               if "context_copy_screen" in obj else {}),
             "candidates": result,
             "limitations": ["Alphabetical union of nominal candidate lists, never an identification or ranking.",
                             "Facts are source-specific documentary statements, not observations of the query photo.",

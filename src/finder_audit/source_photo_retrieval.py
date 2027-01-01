@@ -172,6 +172,8 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
     if query_pin is not None and any(row["record_id"] in unlinked and row["sha256"] == query_pin
                                      for row in obj["rows"]):
         r.fail("Query matches documentary context without individual linkage")
+    if query_pin is not None and unlinked and hold_file is None:
+        r.fail("Current rights hold manifest required for documentary context query")
     reached, held, inspections = set(), {}, {}
     if hold_file is not None:
         # Local import avoids the existing retrieval/rights-filter dependency

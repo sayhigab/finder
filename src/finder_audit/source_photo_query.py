@@ -157,22 +157,29 @@ def add_query_arguments(parser):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
-        weights, config, usage, top_k=3, query_box=None, copy_guard="off", input_bytes=None):
+        weights, config, usage, top_k=3, query_box=None, copy_guard="off", input_bytes=None,
+        holds_file=None, holds_pin=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     ancillary = [registry, boxes_file, weights, config]
+    if (holds_file is None) != (holds_pin is None):
+        r.fail("Both rights hold manifest and independent pin required")
+    if holds_file is not None:
+        ancillary.append(holds_file)
     if len(set(ancillary)) != len(ancillary) or query_file in ancillary:
         r.fail("Distinct ancillary files required")
     with v._root_fd(root) as fd:
         raw, query_pin = query_input(fd, query_file, query_pin, input_bytes)
         obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin,
-                                                       ancillary, query_pin=query_pin)
+                                                     ancillary, holds_file, holds_pin, query_pin=query_pin)
         query_im = v._image(raw)
         crop = query_crop(query_im, query_box)
         filtered, origin = filter_gallery(obj["rows"], gallery, query_pin)
         selected, n_targets, n_controls = supported_gallery(filtered, obj["rows"])
         copy_screen = guard.screen(fd, query_im, selected, copy_guard)
-        blocked_copy = copy_screen["status"] == "review_required"
+        context_screen = guard.screen_context(fd, query_im, obj, copy_guard, holds_file, holds_pin, registry_pin)
+        blocked_copy = (copy_screen["status"] == "review_required" or
+                        context_screen is not None and context_screen["status"] == "review_required")
         enough = n_targets >= MIN_TARGET_LABELS and not blocked_copy
         candidates = []
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
@@ -215,7 +222,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             "supported_target_taxa": n_targets, "control_reference_assets": n_controls,
             "control_missing": not bool(n_controls),
             "candidate_reference_assets": 0 if blocked_copy else len(selected),
-            "copy_screen": copy_screen, "candidates": candidates}
+            "copy_screen": copy_screen,
+            **({} if context_screen is None else {"context_copy_screen": context_screen}),
+            "candidates": candidates}
 
 
 def main(argv=None):
@@ -227,12 +236,14 @@ def main(argv=None):
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
+    p.add_argument("--holds")
+    p.add_argument("--holds-sha256")
     add_query_arguments(p)
     a = p.parse_args(argv)
     try:
         raw, copy_guard = query_arguments(p, a)
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, copy_guard, raw)
+                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, copy_guard, raw, a.holds, a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Development query blocked: invalid private inputs, pins, crop, or local encoder.", file=sys.stderr)

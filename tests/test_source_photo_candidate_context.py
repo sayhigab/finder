@@ -163,6 +163,26 @@ class ContextTest(unittest.TestCase):
         del mutant["copy_screen"]
         self.cli(self.flags(mutant),False)
 
+    def test_context_copy_screen_blocks_when_gallery_does_not_match(self):
+        self.corpus([fact("Acanthurus bahianus")])
+        obj=dual()
+        obj["copy_screen"]={"mode":"hash_geometry","status":"no_candidates","compared_reference_assets":7,
+                            "hash_candidates":0,"geometry_candidates":0,"geometry_featureless_pairs":0,
+                            "candidate_reference_assets":0,"confirmed_duplicates":False,"independence_certified":False}
+        obj["context_copy_screen"]=dict(obj["copy_screen"],status="review_required",compared_reference_assets=2,
+                                       geometry_candidates=1,candidate_reference_assets=1)
+        obj.update(reason="digital_copy_candidate_review_required",candidate_reference_assets=0,
+                   candidates={"dinov2_frozen":[],"bioclip_frozen":[]},
+                   agreement={"status":"not_applicable","shared_nominal_candidates_count":None})
+        out=self.cli(self.flags(obj))
+        self.assertEqual(out["context_copy_screen_status"],"review_required")
+        self.assertEqual(out["copy_screen_status"],"no_candidates")
+        self.assertEqual(out["candidates"],[])
+        for key,val in (("mode","hash"),("candidate_reference_assets",0),("compared_reference_assets",0),
+                        ("independence_certified",True)):
+            mutant=copy.deepcopy(obj);mutant["context_copy_screen"][key]=val
+            self.cli(self.flags(mutant), False)
+
     def test_legacy_and_explicit_off_are_distinct(self):
         self.corpus([fact("Acanthurus bahianus")])
         obj=dual()

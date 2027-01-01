@@ -72,6 +72,30 @@ class CopyGuardTest(unittest.TestCase):
         self.assertEqual(result["candidate_reference_assets"], 1)
         self.assertFalse(result["independence_certified"])
 
+    def test_context_screen_requires_geometry_and_filters_rights_hold(self):
+        import json
+        from finder_audit import source_photo_rights_hold as rights
+        a=fixture.RetrievalTest.row(self,1,modality=c.r.UNLINKED_CONTEXT)
+        b=fixture.RetrievalTest.row(self,2,modality=c.r.UNLINKED_CONTEXT)
+        # Metadata binding is already reviewed; test selection, not fake geometry.
+        with c.v._root_fd(self.root) as fd:
+            audit=c.r.summarize(fd,[a,b])
+        registry={"rows":[a,b],"audit":audit}
+        rp="a"*64
+        raw=json.dumps({"schema":rights.SCHEMA,"usage":c.r.USAGE,"registry_sha256":rp,"holds":[
+            {"record_id":a["record_id"],"original_sha256":a["sha256"],"reason":"conflicting_license",
+             "evidence_urls":["https://museum.invalid/rights"],"note":"synthetic"}]}).encode()
+        hp=self.put("holds.json",raw)
+        with c.v._root_fd(self.root) as fd, patch.object(c,"screen",return_value={"status":"no_candidates"}) as screen:
+            for mode in ("off","hash"):
+                with self.assertRaises(c.h.NasoFieldError):
+                    c.screen_context(fd,self.image(77),registry,mode,"holds.json",hp,rp)
+            with self.assertRaises(c.h.NasoFieldError):
+                c.screen_context(fd,self.image(77),registry,"hash_geometry")
+            c.screen_context(fd,self.image(77),registry,"hash_geometry","holds.json",hp,rp)
+            self.assertEqual(screen.call_count,1)
+            self.assertEqual(screen.call_args.args[2],[b])
+
     def test_budget_pin_and_required_geometry_dependency(self):
         im = self.image(8)
         row = self.row(im, "private.png")
