@@ -95,6 +95,28 @@ def summarize(rows):
     return result
 
 
+def ratio_integrity(matrix):
+    """Source-definition checks, not an imputation or inferred transformation.
+
+    CaudalFL is medial ray / longest ray, so values greater than one violate
+    its published definition. All-integer values in usually continuous ratios
+    merit review, not automatic rescaling or assumed rank conversion.
+    """
+    values = np.asarray(matrix, dtype=float)
+    if values.ndim != 2 or values.shape[1] != len(TRAITS) or not len(values) or not np.isfinite(values).all():
+        raise ValueError("Invalid source ratio table")
+    integral = [k for i,k in enumerate(TRAITS) if np.all(values[:,i] == np.floor(values[:,i]))]
+    caudal = values[:, TRAITS.index("CaudalFL")]
+    invalid = int(np.sum((caudal <= 0) | (caudal > 1)))
+    suspect = sorted(set(integral) | ({"CaudalFL"} if invalid else set()))
+    return {"rows": len(values), "all_integer_columns": integral,
+            "caudal_fl_outside_positive_unit_ratio": invalid,
+            "suspect_columns": suspect,
+            "full_13_biological_interpretation_blocked": bool(suspect),
+            "body_head_5_blocked_by_these_checks": bool(set(BODY_ONLY) & set(suspect)),
+            "corrected_values_inferred": False}
+
+
 def run(path, expected_sha):
     with path.open("rb") as f:
         raw = f.read(MAX_BYTES + 1)
@@ -119,6 +141,8 @@ def run(path, expected_sha):
             "standardization_scope": "companion Acanthuridae source rows; no prediction",
             "standardization_rows": len(rows),
             "body_head_ratio_names": list(BODY_ONLY), "scopes": summarize(rows),
+            "source_ratio_integrity": ratio_integrity(traits[list(TRAITS)].to_numpy()),
+            "acanthuridae_ratio_integrity": ratio_integrity([r[2] for r in rows]),
             "source_rows_not_confirmed_independent": True, "pixels_verified": False,
             "identity_verified": False, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "brazilian_target_species_in_source": len(
