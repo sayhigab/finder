@@ -19,3 +19,32 @@ Os conjuntos [PELD Ilhas Oceânicas](https://www.gbif.org/dataset/08a6f25f-3517-
 ## Decisão
 
 A busca pelo nome em fontes sérias recupera documentação e posições fotográficas; as duas teses e o guia são mais úteis para localizar autoria e comparar conceitos do que uma busca por miniaturas sem contexto. A fonte de censo aberta não resolve a lacuna de mídia e não vale tratar registros como fotos. Para adquirir imagens, priorizar artigo ou acervo com mídia individual CC0/BY/PD e vínculo ao exemplar ou evento, como já foi possível em rodadas anteriores. Não baixar fotografias dessas fontes sob direitos não estabelecidos. Resultado desta passagem: zero novas fotos elegíveis confirmadas, não zero fotos existentes; galeria e testes inalterados. Sem previsão ou medição de acurácia.
+
+## 01/01/2027: fontes fotográficas caribenhas complementares
+
+- [Robertson et al. 2022, US Virgin Islands](https://doi.org/10.3897/zookeys.1103.83795):
+  Tabela 2 lista *A. chirurgus*, *A. coeruleus* e o controle *A. tractus*
+  na prancha S2. O artigo é CC BY4, mas o aviso específico do
+  [suplemento 1, p.119](https://pmc.ncbi.nlm.nih.gov/articles/PMC9848822/pdf/#page=41)
+  indica ODbL para o banco de pranchas. A [seção 2.4 da ODbL](https://opendatacommons.org/licenses/odbl/1-0/)
+  distingue os direitos do banco dos direitos das fotografias individuais.
+  Há múltiplos colaboradores fotográficos e os códigos de barra de uma
+  espécie na tabela não equivalem a vínculo de cada imagem a um exemplar.
+  O [corrigendum](https://doi.org/10.3897/zookeys.1112.87591) corrige a
+  identificação de outro gênero, sem demonstrar um erro nestes Acanthurus.
+  Não baixar o ZIP nem tratar a licença do artigo como autorização
+  inequívoca da mídia. Fonte de referência, não uma coorte brasileira.
+- [Zarco Perello et al. 2014, Madagascar Reef](https://doi.org/10.3897/BDJ.2.e1100):
+  material de *A. coeruleus* CIRR-285 (20/09/2007, México, quatro
+  indivíduos observados por amostragem fotográfica) não foi vinculado a um
+  painel diagnóstico nas legendas acessíveis; o registro de
+  *A. tractus* é de censo visual. O acervo [CIRR-Sisal](https://cc.sisal.unam.mx/ColeccionIctiologica/)
+  possui registros de exemplares de *A. coeruleus*
+  [732](https://cc.sisal.unam.mx/ColeccionIctiologica/InformacionDetallada.php?idRegistroBiologico=UNAM-CIRR-732)
+  e [762](https://cc.sisal.unam.mx/ColeccionIctiologica/InformacionDetallada.php?idRegistroBiologico=UNAM-CIRR-762),
+  com uso não comercial expressamente indicado. Não são o registro
+  fotográfico CIRR-285 nem quatro fotos elegíveis. Sem mídia adquirida.
+
+Ambas são pistas mais específicas do que resultados avulsos, mas não
+resolvem a condição de direitos e captura. Nenhum conjunto foi adicionado
+nem utilizado no ensaio de cor do banco16.
