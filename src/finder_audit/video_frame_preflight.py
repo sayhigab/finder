@@ -55,6 +55,50 @@ def sample_at(records, timebase, seconds):
     return indices
 
 
+def event_review_indices(pts, timebase, fps, start, end, offsets, document):
+    """Map explicit SS:FF codes to exact presentation indices, not timestamps.
+
+    This is a review plan, not a species annotation. End is inclusive as
+    declared by the caller. Integral, zero-based, constant frame rate only;
+    missing frames or a timecode that would need snapping fail closed.
+    The documentary frame is returned separately and must never be treated as
+    an event sample (for example, a title card containing the species name).
+    """
+    if type(fps) is not int or not 1 <= fps <= 100:
+        raise ValueError("Integral frame rate required")
+    if not isinstance(timebase, Fraction) or timebase <= 0:
+        raise ValueError("Positive rational timebase required")
+    if not isinstance(pts, (tuple, list)) or not 1 <= len(pts) <= MAX_FRAMES:
+        raise ValueError("Bounded presentation timeline required")
+    if any(type(p) is not int or p * timebase != Fraction(i, fps)
+           for i, p in enumerate(pts)):
+        raise ValueError("Exact zero-origin constant-rate timeline required")
+
+    def parse(code):
+        if not isinstance(code, str) or re.fullmatch(r"[0-9]{2}:[0-9]{2}", code) is None:
+            raise ValueError("Explicit SS:FF timecode required")
+        seconds, frame = (int(x) for x in code.split(":"))
+        if frame >= fps:
+            raise ValueError("Frame number outside this frame rate")
+        return seconds * fps + frame
+
+    a, b, title = parse(start), parse(end), parse(document)
+    if not 0 <= a <= b < len(pts) or not 0 <= title < len(pts):
+        raise ValueError("Event or document time outside timeline")
+    if (not isinstance(offsets, (tuple, list)) or not 1 <= len(offsets) <= 32
+            or any(type(o) is not int for o in offsets)
+            or sorted(set(offsets)) != list(offsets) or 0 not in offsets):
+        raise ValueError("Sorted unique integral offsets including zero required")
+    samples = [a + o for o in offsets]
+    if samples[0] < 0 or samples[-1] >= len(pts):
+        raise ValueError("Review sample outside timeline")
+    if title in samples or a <= title <= b:
+        raise ValueError("Document frame must stay separate from event")
+    return {"document_index": title, "event_start_index": a,
+            "event_end_index_inclusive": b, "review_indices": samples,
+            "samples_within_event": sum(a <= i <= b for i in samples)}
+
+
 def summarize(records, timebase, hashes):
     if len(hashes) != len(records) or not records or len(records)>MAX_FRAMES:
         raise ValueError('Decoded frame streams differ')
