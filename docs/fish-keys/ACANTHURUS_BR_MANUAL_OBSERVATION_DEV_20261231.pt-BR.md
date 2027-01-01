@@ -70,3 +70,56 @@ comparação deve investigar reprodutibilidade de marcos morfológicos em
 fotos novas e como obter dados observáveis explicitamente por condição,
 sem amostrar para maximizar uma métrica retrospectiva. Nenhuma alteração à
 galeria de 14, nenhum treinamento nem acurácia declarada.
+
+## Reprodução após atualização do corpus (1/1/2027 UTC)
+
+A ampliação documental pelo [caso merístico de Malta](ACANTHURUS_EVANS2017_DOCUMENTARY_REPLAY_20270101.pt-BR.md)
+não deve invalidar silenciosamente as cinco observações privadas nem
+autorizar uma mudança automática de pin. Comparamos três caminhos:
+reutilizar o mapa antigo (o CLI rejeitou), substituir seu hash sem
+revisão (inaceitável), ou reproduzir e verificar o conteúdo antes de
+reemitir o mapa (executado). Isso preserva os dados de desenvolvimento
+já obtidos, sem declarar validação visual.
+
+O arquivo privado original foi recuperado e todos os hashes declarados
+do arquivo foram conferidos. A versão anterior do corpus foi reconstruída
+em cópia isolada, omitindo exclusivamente
+`SUP-ACANTHURUS-EVANS2017-MALTA-CASE.jsonl`. Confirmou-se o pin
+anterior, 934 arquivos / 45.588 linhas, e o ledger permaneceu igual.
+O CLI com o mapa original reproduziu integralmente o JSON salvo.
+No corpus novo (935 arquivos / 45.595 linhas) o mapa antigo foi rejeitado
+com `Invalid bounded documentary mapping`.
+
+Para reemitir o mapa verificamos as consultas **completas** dos quatro
+táxons, com limite 200, zero deslocamento e sem página seguinte.
+As consultas anteriores coincidiram integralmente com o snapshot;
+na base nova, todos os registros retornados, incluindo arquivo, linha,
+digest, identidade, licença, escopo, literal e proveniência de autoridade,
+e a paginação, permaneceram iguais:
+
+| Espécie | Registros retornados (antes/depois) | Excluídos explicitamente (antes/depois) |
+|---|---:|---:|
+| A. bahianus | 2 / 2 | 4 / 4 |
+| A. chirurgus | 17 / 17 | 7 / 14 |
+| A. coeruleus | 25 / 25 | 11 / 11 |
+| A. tractus | 30 / 30 | 2 / 2 |
+
+Somente após essa igualdade exata, trocou-se o pin do corpus no mapa
+privado, sem editar qualquer outra declaração. A execução nova coincidiu
+com o JSON original em todos os campos, exceto os pins de corpus e mapa.
+Os seis registros utilizados (2/1/0/3) permanecem idênticos. As cinco
+observações continuam com estado comparável desconhecido em ambos os
+caracteres; saída `abstain`, identificação e confiança nulas.
+
+Pins SHA-256 do corpus: anterior
+`fb4479abca13b09b791bbb930df0fc105c8a6367be47b757fb9ab2b123994e1b`;
+atual
+`e90ec351c83b1639290dedfb42b0610433a6131a154edbbb1e986e691f33a1f0`.
+Ledger `d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4`.
+
+**Limite:** este procedimento verifica a estabilidade da comparação
+declarada, não autentica o mapa, as observações, suas fotos ou fontes.
+Se novos registros admissíveis, escopo, licença, identidade, linhas
+ou proveniência mudarem, é necessária revisão do mapa, não simples
+atualização do pin. Nenhuma nova foto, treino, teste independente ou
+acurácia foi obtida neste replay.
