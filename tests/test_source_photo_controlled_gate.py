@@ -73,6 +73,28 @@ class ControlledGateTest(unittest.TestCase):
             row=self.row(1);row['reviews'][0]['marker_status']=kind;row['reviews'][0]['marker_boxes']=boxes
             with self.assertRaises(g.h.NasoFieldError):self.run_rows([row],None)
 
+    def test_independent_condition_and_marker_guards(self):
+        # A known handled-documentary preview had both uncertain tail
+        # condition and a near-subject measurement tool. A forgotten marker
+        # must not turn that uncertain outline into an accepted preview, and
+        # assuming intactness must not bypass its spatial marker guard.
+        rows=[self.row(i) for i in range(1,4)]
+        for row in rows:
+            for review in row['reviews']:
+                review['condition']='unknown'
+                review['marker_boxes']=[[50,10,820,350]]
+        for review in rows[1]['reviews']:
+            review['marker_status']='none_visible';review['marker_boxes']=[]
+        for review in rows[2]['reviews']:
+            review['condition']='apparently_intact'
+        out=self.run_rows(rows)
+        self.assertEqual(out['primary_reason_counts'],
+                         {'context_condition':2,'quarantine_marker_near_focal':1})
+        self.assertEqual(out['accepted_previews'],0)
+        selection=json.loads((self.root/'selection.json').read_bytes())
+        self.assertEqual(selection['rows'],[])
+        self.assertFalse(selection['model_eligible'])
+
     def test_pixel_rounding_boundary(self):
         self.assertEqual(g.pixel_rect([1,1,999,999],(401,301)),(0,0,401,301))
         self.assertTrue(g.intersect_or_touch((0,0,10,10),(10,10,20,20)))
