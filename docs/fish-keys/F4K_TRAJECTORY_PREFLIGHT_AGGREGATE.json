@@ -1,0 +1,969 @@
+{
+  "camera_groups_verified": false,
+  "clusters": 23,
+  "identity_verified": false,
+  "largest_trajectory_rows": 92,
+  "metadata_only": true,
+  "model_eligible": false,
+  "multi_cluster_trajectory_tokens": 0,
+  "nominal_row_targets_pct": {
+    "test": 15,
+    "train": 70,
+    "validation": 15
+  },
+  "pixels_verified": false,
+  "rows": 27370,
+  "schema": "finder-f4k-trajectory-preflight-v1",
+  "scientific_validation": false,
+  "seed": "finder-f4k-metadata-v1",
+  "source_sha256": "c00365e97f7370afb39c52bc99074defd4a4f37da221c1df250148cc624c16fc",
+  "strategies": {
+    "row_hash": {
+      "clusters": {
+        "1": {
+          "rows": {
+            "test": 1783,
+            "train": 8581,
+            "validation": 1748
+          },
+          "rows_in_cross_split_tracks": 7986,
+          "tracks": {
+            "test": 1266,
+            "train": 3505,
+            "validation": 1224
+          }
+        },
+        "10": {
+          "rows": {
+            "test": 46,
+            "train": 209,
+            "validation": 44
+          },
+          "rows_in_cross_split_tracks": 261,
+          "tracks": {
+            "test": 32,
+            "train": 51,
+            "validation": 26
+          }
+        },
+        "11": {
+          "rows": {
+            "test": 15,
+            "train": 62,
+            "validation": 21
+          },
+          "rows_in_cross_split_tracks": 59,
+          "tracks": {
+            "test": 13,
+            "train": 29,
+            "validation": 18
+          }
+        },
+        "12": {
+          "rows": {
+            "test": 26,
+            "train": 103,
+            "validation": 18
+          },
+          "rows_in_cross_split_tracks": 126,
+          "tracks": {
+            "test": 12,
+            "train": 24,
+            "validation": 12
+          }
+        },
+        "13": {
+          "rows": {
+            "test": 36,
+            "train": 122,
+            "validation": 23
+          },
+          "rows_in_cross_split_tracks": 165,
+          "tracks": {
+            "test": 12,
+            "train": 25,
+            "validation": 12
+          }
+        },
+        "14": {
+          "rows": {
+            "test": 15,
+            "train": 66,
+            "validation": 9
+          },
+          "rows_in_cross_split_tracks": 57,
+          "tracks": {
+            "test": 10,
+            "train": 18,
+            "validation": 7
+          }
+        },
+        "15": {
+          "rows": {
+            "test": 8,
+            "train": 28,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 29,
+          "tracks": {
+            "test": 6,
+            "train": 16,
+            "validation": 3
+          }
+        },
+        "16": {
+          "rows": {
+            "test": 36,
+            "train": 140,
+            "validation": 30
+          },
+          "rows_in_cross_split_tracks": 193,
+          "tracks": {
+            "test": 10,
+            "train": 15,
+            "validation": 9
+          }
+        },
+        "17": {
+          "rows": {
+            "test": 11,
+            "train": 33,
+            "validation": 5
+          },
+          "rows_in_cross_split_tracks": 45,
+          "tracks": {
+            "test": 7,
+            "train": 7,
+            "validation": 4
+          }
+        },
+        "18": {
+          "rows": {
+            "test": 4,
+            "train": 46,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 49,
+          "tracks": {
+            "test": 3,
+            "train": 4,
+            "validation": 4
+          }
+        },
+        "19": {
+          "rows": {
+            "test": 3,
+            "train": 20,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 28,
+          "tracks": {
+            "test": 3,
+            "train": 6,
+            "validation": 4
+          }
+        },
+        "2": {
+          "rows": {
+            "test": 415,
+            "train": 1872,
+            "validation": 396
+          },
+          "rows_in_cross_split_tracks": 1471,
+          "tracks": {
+            "test": 345,
+            "train": 975,
+            "validation": 323
+          }
+        },
+        "20": {
+          "rows": {
+            "test": 1,
+            "train": 16,
+            "validation": 4
+          },
+          "rows_in_cross_split_tracks": 16,
+          "tracks": {
+            "test": 1,
+            "train": 6,
+            "validation": 2
+          }
+        },
+        "21": {
+          "rows": {
+            "test": 3,
+            "train": 11,
+            "validation": 2
+          },
+          "rows_in_cross_split_tracks": 10,
+          "tracks": {
+            "test": 3,
+            "train": 6,
+            "validation": 1
+          }
+        },
+        "22": {
+          "rows": {
+            "test": 5,
+            "train": 30,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 40,
+          "tracks": {
+            "test": 5,
+            "train": 6,
+            "validation": 4
+          }
+        },
+        "23": {
+          "rows": {
+            "test": 1,
+            "train": 20,
+            "validation": 4
+          },
+          "rows_in_cross_split_tracks": 23,
+          "tracks": {
+            "test": 1,
+            "train": 5,
+            "validation": 4
+          }
+        },
+        "3": {
+          "rows": {
+            "test": 571,
+            "train": 2448,
+            "validation": 574
+          },
+          "rows_in_cross_split_tracks": 2494,
+          "tracks": {
+            "test": 405,
+            "train": 988,
+            "validation": 376
+          }
+        },
+        "4": {
+          "rows": {
+            "test": 638,
+            "train": 2776,
+            "validation": 635
+          },
+          "rows_in_cross_split_tracks": 3181,
+          "tracks": {
+            "test": 359,
+            "train": 852,
+            "validation": 378
+          }
+        },
+        "5": {
+          "rows": {
+            "test": 354,
+            "train": 1833,
+            "validation": 347
+          },
+          "rows_in_cross_split_tracks": 2067,
+          "tracks": {
+            "test": 209,
+            "train": 491,
+            "validation": 208
+          }
+        },
+        "6": {
+          "rows": {
+            "test": 30,
+            "train": 141,
+            "validation": 19
+          },
+          "rows_in_cross_split_tracks": 120,
+          "tracks": {
+            "test": 23,
+            "train": 66,
+            "validation": 15
+          }
+        },
+        "7": {
+          "rows": {
+            "test": 78,
+            "train": 322,
+            "validation": 50
+          },
+          "rows_in_cross_split_tracks": 377,
+          "tracks": {
+            "test": 33,
+            "train": 64,
+            "validation": 22
+          }
+        },
+        "8": {
+          "rows": {
+            "test": 42,
+            "train": 144,
+            "validation": 32
+          },
+          "rows_in_cross_split_tracks": 159,
+          "tracks": {
+            "test": 22,
+            "train": 60,
+            "validation": 24
+          }
+        },
+        "9": {
+          "rows": {
+            "test": 42,
+            "train": 166,
+            "validation": 33
+          },
+          "rows_in_cross_split_tracks": 194,
+          "tracks": {
+            "test": 26,
+            "train": 49,
+            "validation": 27
+          }
+        }
+      },
+      "cross_split_tracks": 3101,
+      "rows_in_cross_split_tracks": 19150,
+      "rows_per_split": {
+        "test": 4163,
+        "train": 19189,
+        "validation": 4018
+      },
+      "tracks_per_split": {
+        "test": 2806,
+        "train": 7268,
+        "validation": 2707
+      }
+    },
+    "trajectory_class_balanced": {
+      "clusters": {
+        "1": {
+          "rows": {
+            "test": 1817,
+            "train": 8478,
+            "validation": 1817
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1162,
+            "train": 1916,
+            "validation": 1162
+          }
+        },
+        "10": {
+          "rows": {
+            "test": 45,
+            "train": 209,
+            "validation": 45
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 13,
+            "train": 26,
+            "validation": 14
+          }
+        },
+        "11": {
+          "rows": {
+            "test": 15,
+            "train": 68,
+            "validation": 15
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 11,
+            "train": 20,
+            "validation": 11
+          }
+        },
+        "12": {
+          "rows": {
+            "test": 22,
+            "train": 103,
+            "validation": 22
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 8,
+            "train": 12,
+            "validation": 8
+          }
+        },
+        "13": {
+          "rows": {
+            "test": 27,
+            "train": 127,
+            "validation": 27
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 7,
+            "train": 12,
+            "validation": 8
+          }
+        },
+        "14": {
+          "rows": {
+            "test": 13,
+            "train": 63,
+            "validation": 14
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 6,
+            "train": 11,
+            "validation": 6
+          }
+        },
+        "15": {
+          "rows": {
+            "test": 6,
+            "train": 30,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 4,
+            "train": 8,
+            "validation": 4
+          }
+        },
+        "16": {
+          "rows": {
+            "test": 31,
+            "train": 144,
+            "validation": 31
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 3,
+            "train": 8,
+            "validation": 4
+          }
+        },
+        "17": {
+          "rows": {
+            "test": 6,
+            "train": 34,
+            "validation": 9
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 5,
+            "validation": 2
+          }
+        },
+        "18": {
+          "rows": {
+            "test": 8,
+            "train": 41,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 2,
+            "train": 2,
+            "validation": 1
+          }
+        },
+        "19": {
+          "rows": {
+            "test": 5,
+            "train": 19,
+            "validation": 5
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 4,
+            "validation": 1
+          }
+        },
+        "2": {
+          "rows": {
+            "test": 403,
+            "train": 1878,
+            "validation": 402
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 310,
+            "train": 606,
+            "validation": 309
+          }
+        },
+        "20": {
+          "rows": {
+            "test": 3,
+            "train": 14,
+            "validation": 4
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 2,
+            "train": 3,
+            "validation": 1
+          }
+        },
+        "21": {
+          "rows": {
+            "test": 2,
+            "train": 11,
+            "validation": 3
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 2,
+            "train": 3,
+            "validation": 3
+          }
+        },
+        "22": {
+          "rows": {
+            "test": 6,
+            "train": 30,
+            "validation": 5
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 3,
+            "validation": 2
+          }
+        },
+        "23": {
+          "rows": {
+            "test": 3,
+            "train": 16,
+            "validation": 6
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 4,
+            "validation": 1
+          }
+        },
+        "3": {
+          "rows": {
+            "test": 539,
+            "train": 2515,
+            "validation": 539
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 314,
+            "train": 547,
+            "validation": 314
+          }
+        },
+        "4": {
+          "rows": {
+            "test": 607,
+            "train": 2834,
+            "validation": 608
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 292,
+            "train": 436,
+            "validation": 293
+          }
+        },
+        "5": {
+          "rows": {
+            "test": 380,
+            "train": 1774,
+            "validation": 380
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 148,
+            "train": 240,
+            "validation": 148
+          }
+        },
+        "6": {
+          "rows": {
+            "test": 28,
+            "train": 133,
+            "validation": 29
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 22,
+            "train": 34,
+            "validation": 23
+          }
+        },
+        "7": {
+          "rows": {
+            "test": 68,
+            "train": 315,
+            "validation": 67
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 22,
+            "train": 29,
+            "validation": 20
+          }
+        },
+        "8": {
+          "rows": {
+            "test": 33,
+            "train": 152,
+            "validation": 33
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 19,
+            "train": 33,
+            "validation": 19
+          }
+        },
+        "9": {
+          "rows": {
+            "test": 36,
+            "train": 169,
+            "validation": 36
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 15,
+            "train": 29,
+            "validation": 14
+          }
+        }
+      },
+      "cross_split_tracks": 0,
+      "rows_in_cross_split_tracks": 0,
+      "rows_per_split": {
+        "test": 4103,
+        "train": 19157,
+        "validation": 4110
+      },
+      "tracks_per_split": {
+        "test": 2366,
+        "train": 3991,
+        "validation": 2368
+      }
+    },
+    "trajectory_hash": {
+      "clusters": {
+        "1": {
+          "rows": {
+            "test": 1875,
+            "train": 8548,
+            "validation": 1689
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 659,
+            "train": 2976,
+            "validation": 605
+          }
+        },
+        "10": {
+          "rows": {
+            "test": 39,
+            "train": 204,
+            "validation": 56
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 9,
+            "train": 33,
+            "validation": 11
+          }
+        },
+        "11": {
+          "rows": {
+            "test": 7,
+            "train": 81,
+            "validation": 10
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 5,
+            "train": 33,
+            "validation": 4
+          }
+        },
+        "12": {
+          "rows": {
+            "test": 18,
+            "train": 99,
+            "validation": 30
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 4,
+            "train": 22,
+            "validation": 2
+          }
+        },
+        "13": {
+          "rows": {
+            "test": 76,
+            "train": 69,
+            "validation": 36
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 7,
+            "train": 15,
+            "validation": 5
+          }
+        },
+        "14": {
+          "rows": {
+            "test": 16,
+            "train": 67,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 3,
+            "train": 19,
+            "validation": 1
+          }
+        },
+        "15": {
+          "rows": {
+            "test": 7,
+            "train": 35,
+            "validation": 0
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 3,
+            "train": 13,
+            "validation": 0
+          }
+        },
+        "16": {
+          "rows": {
+            "test": 33,
+            "train": 166,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 2,
+            "train": 10,
+            "validation": 3
+          }
+        },
+        "17": {
+          "rows": {
+            "test": 14,
+            "train": 28,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 6,
+            "validation": 1
+          }
+        },
+        "18": {
+          "rows": {
+            "test": 0,
+            "train": 56,
+            "validation": 0
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 0,
+            "train": 5,
+            "validation": 0
+          }
+        },
+        "19": {
+          "rows": {
+            "test": 0,
+            "train": 22,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 0,
+            "train": 4,
+            "validation": 2
+          }
+        },
+        "2": {
+          "rows": {
+            "test": 378,
+            "train": 1867,
+            "validation": 438
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 173,
+            "train": 845,
+            "validation": 207
+          }
+        },
+        "20": {
+          "rows": {
+            "test": 12,
+            "train": 8,
+            "validation": 1
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 4,
+            "validation": 1
+          }
+        },
+        "21": {
+          "rows": {
+            "test": 1,
+            "train": 7,
+            "validation": 8
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 1,
+            "train": 6,
+            "validation": 1
+          }
+        },
+        "22": {
+          "rows": {
+            "test": 0,
+            "train": 41,
+            "validation": 0
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 0,
+            "train": 6,
+            "validation": 0
+          }
+        },
+        "23": {
+          "rows": {
+            "test": 0,
+            "train": 18,
+            "validation": 7
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 0,
+            "train": 4,
+            "validation": 2
+          }
+        },
+        "3": {
+          "rows": {
+            "test": 513,
+            "train": 2571,
+            "validation": 509
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 176,
+            "train": 805,
+            "validation": 194
+          }
+        },
+        "4": {
+          "rows": {
+            "test": 506,
+            "train": 2933,
+            "validation": 610
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 138,
+            "train": 742,
+            "validation": 141
+          }
+        },
+        "5": {
+          "rows": {
+            "test": 367,
+            "train": 1694,
+            "validation": 473
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 79,
+            "train": 367,
+            "validation": 90
+          }
+        },
+        "6": {
+          "rows": {
+            "test": 38,
+            "train": 123,
+            "validation": 29
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 8,
+            "train": 56,
+            "validation": 15
+          }
+        },
+        "7": {
+          "rows": {
+            "test": 38,
+            "train": 286,
+            "validation": 126
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 8,
+            "train": 51,
+            "validation": 12
+          }
+        },
+        "8": {
+          "rows": {
+            "test": 50,
+            "train": 153,
+            "validation": 15
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 12,
+            "train": 48,
+            "validation": 11
+          }
+        },
+        "9": {
+          "rows": {
+            "test": 22,
+            "train": 181,
+            "validation": 38
+          },
+          "rows_in_cross_split_tracks": 0,
+          "tracks": {
+            "test": 6,
+            "train": 42,
+            "validation": 10
+          }
+        }
+      },
+      "cross_split_tracks": 0,
+      "rows_in_cross_split_tracks": 0,
+      "rows_per_split": {
+        "test": 4010,
+        "train": 19257,
+        "validation": 4103
+      },
+      "tracks_per_split": {
+        "test": 1295,
+        "train": 6112,
+        "validation": 1318
+      }
+    }
+  },
+  "training_performed": false,
+  "trajectory_tokens": 8725
+}
