@@ -119,3 +119,26 @@ pinados, incluindo o controle de cópia e a verificação de não inspeção do
 ativo em hold: [replay real da entrada](ACANTHURUS_UPLOAD_REAL_DEV_20261231.pt-BR.md).
 Nenhuma nova foto, modelo treinado, teste independente ou medida de 80%
 foi produzida.
+
+## Recorte com original disponível
+
+Para um arquivo de recorte nativo, acrescente os quatro argumentos abaixo
+à chamada acima e envie o recorte via stdin (não o original). As coordenadas
+`--query-box` continuam relativas ao recorte; `--source-rect` é o retângulo
+original orientado por EXIF, em pixels inteiros semiabertos. Exemplo apenas
+ilustrativo, a ser substituído pelas coordenadas reais:
+
+```sh
+--source-file original.jpg --source-sha256 "$ORIGINAL_SHA256" \
+--source-rect 100 200 750 600 --source-focal unambiguous
+```
+
+`original.jpg` deve estar na raiz privada owner-only; SHA independente
+obrigatório. A declaração focal refere-se ao original, e em dúvida deve ser
+`context_only` ou `unknown`. O original e o recorte são conferidos por
+igualdade de pixels RGB, sem redimensionamento. Área e piso de pixels
+referem-se à imagem original; uma cena de cardume contextual conhecida
+continua bloqueada. O motor recebe a identidade do original, preservando
+a exclusão de procedência. O campo `source_crop_provenance` distingue
+recorte verificado de origem não fornecida. Nenhuma das opções autentica
+a declaração visual ou confirma espécie. [Ensaio real de dispatch](ACANTHURUS_BOUND_CROP_UPLOAD_20270101.pt-BR.md).

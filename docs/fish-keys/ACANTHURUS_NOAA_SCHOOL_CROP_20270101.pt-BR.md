@@ -23,7 +23,10 @@ O Flickr original apontado pela ficha não foi acessado. Direitos do arquivo
 individual são documentados pelo Commons; não presumimos domínio público
 por ser NOAA. [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 A legenda da foto inteira não identifica cada exemplar, não comprova voucher,
-e a origem é externa ao Brasil. Nada foi incluído no banco de referências.
+e a origem é externa ao Brasil. Nada foi incluído no banco de referências. A conferência posterior do
+snapshot bank16 demonstrou SHA-256 idêntico a uma foto contextual já
+registrada. Portanto, esta aquisição repetiu um ativo conhecido; não
+aumenta a contagem do banco. Veja a [correção e o fluxo vinculado](ACANTHURUS_BOUND_CROP_UPLOAD_20270101.pt-BR.md).
 
 ## Dupla leitura e ensaio real
 
