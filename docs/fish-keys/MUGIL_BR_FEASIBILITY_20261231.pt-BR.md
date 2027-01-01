@@ -50,3 +50,8 @@ prospectiva de Mugil e não promover as imagens desta fonte. O resultado
 mostra que buscar diretamente em artigo científico é uma boa rota **de
 prospecção** quando há auditoria do painel e fonte, mas não uma garantia
 de rótulo ou independência. Não afrouxar o gate de 80% em teste independente.
+
+**Atualização 1/1/2027:** [reprodução numérica de Silva et al. 2026](MUGIL_PUBLISHED_MORPHOMETRY_20270101.pt-BR.md)
+verificou os quatro exemplos publicados de forma, mas não confirmou
+independência, direitos das fotografias ou robustez diagnóstica.
+Mantém-se Acanthurus como prioridade sem promover Mugil.
