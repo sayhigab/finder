@@ -1,0 +1,22 @@
+Frozen technical stress plan, 2027-01-01 UTC.
+Sources: previously confirmed seven native flank crops (bank16, held asset excluded)
+and independent-origin documentary NOAA PR2010 Y native crop M (not a new blind
+test; previously exposed). Reproduce old gate and exact source pins before use.
+No new biological labels and no threshold selection. All 8 confirmed crops enter,
+with their original apparent-state groups only. Do not read uncertain crops.
+Compare fixed profile/coherence at zero alignment, row-independent trough support,
+and fixed five-slope coherence scan. Normalize full ROI luminance to 192x64.
+Artificial horizontal shifts across height: -24,-12,0,12,24 pixels top-to-bottom.
+Inverse scan uses the same five fixed slopes; signs are arbitrary and independent
+of fish names. Each output uses central x coordinates [30,162) before resizing
+to 192x64 using linear interpolation; no padded pixels. Two interpolation passes
+for nonzero stress and nonzero alignment, not algebraic cancellation.
+Existing residual, trough criteria unchanged. Independent row support at least
+3 troughs in at least 3 of 4 row groups. Scan OR of existing coherence flags;
+record multiple-testing risk. Report native original fixed method separately,
+all orientation results by source modality and stress, no per-image metadata.
+Stress derivatives inherit only original appearance group for bookkeeping, are
+not separately confirmed by readers and are not extra biological observations.
+No promotion, no taxon, no biological absence, no training, no inference.
+Check synthetic vertical, horizontal, single stripe and constant controls before
+real pixels are measured. Do not adjust parameters after seeing real results.
