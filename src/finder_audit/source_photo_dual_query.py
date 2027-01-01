@@ -72,9 +72,9 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
         raw, query_pin = q.query_input(fd, query_file, query_pin, input_bytes)
         obj, gallery, boxes, _ = s.reviewed_gallery(
             fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
-            holds_file, holds_pin, query_pin=query_pin)
+            holds_file, holds_pin, query_pin=query_pin, require_context_holds=gallery_cache is not None)
         cached = None if gallery_cache is None else cache.load_cache(
-            fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes)
+            fd, gallery_cache, gallery_cache_sha256, registry_pin, boxes_pin, gallery, boxes, holds_pin)
         query_image = v._image(raw)
         crop = q.query_crop(query_image, query_box)
         filtered, origin = q.filter_gallery(obj["rows"], gallery, query_pin)

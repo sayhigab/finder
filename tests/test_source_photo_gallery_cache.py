@@ -82,6 +82,98 @@ class CacheTest(unittest.TestCase):
         self.assertEqual(c.h._digest(path.read_bytes()),result["cache_sha256"])
         return flags,pins,result["cache_sha256"],json.loads(path.read_bytes())
 
+    def test_contextual_registry_cache_requires_current_rights_hold_before_decode(self):
+        from finder_audit import source_photo_rights_hold as rights
+        rows=self.base()+[self.row(5,modality=c.r.UNLINKED_CONTEXT)]
+        held=rows[-1]
+        flags,pins=self.make(rows)
+        boxes=json.loads((self.root/"boxes.json").read_bytes())
+        boxes["rows"]=[x for x in boxes["rows"] if x["record_id"]!=held["record_id"]]
+        flags[flags.index("--boxes-sha256")+1]=self.jsonfile("boxes.json",boxes)
+        flags0=self.builder_flags(flags)
+        # Existing query path requires the hold before decoding; cached build
+        # must not re-decode an excluded documentary asset without it.
+        with patch.object(c.r,"image_info",wraps=c.r.image_info) as inspect:
+            self.call(c,flags0,pins,False)
+            inspect.assert_not_called()
+        self.assertFalse((self.root/"gallery-cache.json").exists())
+        hold_obj={"schema":rights.SCHEMA,"usage":c.r.USAGE,
+                  "registry_sha256":flags[flags.index("--registry-sha256")+1],
+                  "holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+                            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],
+                            "note":"Fixture hold"}]}
+        hold_pin=self.jsonfile("hold.json",hold_obj)
+        hold_flags=["--holds","hold.json","--holds-sha256",hold_pin]
+        with patch.object(c.r,"image_info",wraps=c.r.image_info) as inspect:
+            for invalid in (hold_flags[:2],hold_flags[:-1]+["f"*64]):
+                self.assertEqual(self.call(c,flags0+invalid,pins,False)[1:],(0,0,0,0,0))
+            inspect.assert_not_called()
+        old_inspect=c.r.image_info
+        def spy(raw):
+            self.assertNotEqual(c.h._digest(raw),held["sha256"])
+            return old_inspect(raw)
+        with patch.object(c.r,"image_info",side_effect=spy):
+            result,*calls=self.call(c,flags0+hold_flags,pins)
+        self.assertEqual(result["cached_reference_assets"],4)
+        self.assertEqual(calls,[1,1,8,1,8])
+        self.assertEqual(result["rights_hold_manifest_sha256"],hold_pin)
+        obj=json.loads((self.root/"gallery-cache.json").read_bytes())
+        self.assertEqual(obj["rights_hold_manifest_sha256"],hold_pin)
+        self.assertNotIn(held["record_id"],[row["record_id"] for row in obj["rows"]])
+        self.assertFalse(result["scientific_validation"])
+        # A changed hold manifest must invalidate the cache even when the
+        # declared box population is unchanged.
+        old_pin=result["cache_sha256"]
+        cache_flags=["--gallery-cache","gallery-cache.json","--gallery-cache-sha256",old_pin]
+        # Copy geometry is independently tested; this fixture isolates the
+        # cache/rights binding even on systems without optional OpenCV.
+        with patch.object(c.r,"image_info",side_effect=spy), \
+                patch.object(u.guard,"screen",return_value={"status":"no_candidates"}):
+            uncached,*uncalls=self.call(u,flags+hold_flags+["--copy-guard","hash_geometry"],pins)
+            cached,*ccalls=self.call(u,flags+hold_flags+["--copy-guard","hash_geometry"]+cache_flags,pins)
+            self.assertEqual(uncached,cached)
+            self.assertEqual(uncalls,[1,1,5,1,5])
+            self.assertEqual(ccalls,[1,1,1,1,1])
+        hold_obj["holds"][0]["note"]="Revised fixture evidence"
+        new_hold_pin=self.jsonfile("hold.json",hold_obj)
+        new_hold_flags=["--holds","hold.json","--holds-sha256",new_hold_pin]
+        with patch.object(c.r,"image_info",side_effect=spy):
+            self.assertEqual(self.call(u,flags+new_hold_flags+
+                ["--gallery-cache","gallery-cache.json","--gallery-cache-sha256",old_pin],
+                pins,False)[1:],(0,0,0,0,0))
+
+    def test_school_context_cache_rejects_missing_hold_for_build_and_query(self):
+        rows=self.base()+[self.row(5,modality="natural_underwater_school_context")]
+        flags,pins=self.make(rows)
+        boxes=json.loads((self.root/"boxes.json").read_bytes())
+        boxes["rows"]=[x for x in boxes["rows"] if x["record_id"]!=rows[-1]["record_id"]]
+        flags[flags.index("--boxes-sha256")+1]=self.jsonfile("boxes.json",boxes)
+        with patch.object(c.r,"image_info",wraps=c.r.image_info) as inspect:
+            self.assertEqual(self.call(c,self.builder_flags(flags),pins,False)[1:],(0,0,0,0,0))
+            self.assertEqual(self.call(u,flags+["--gallery-cache","gallery-cache.json",
+                "--gallery-cache-sha256","a"*64],pins,False)[1:],(0,0,0,0,0))
+            inspect.assert_not_called()
+        self.assertFalse((self.root/"gallery-cache.json").exists())
+
+    def test_cache_builder_blocks_stale_held_gallery_box_before_encoding(self):
+        from finder_audit import source_photo_rights_hold as rights
+        rows=self.base()+[self.row(5)]
+        held=rows[-1]
+        flags,pins=self.make(rows)
+        hold_obj={"schema":rights.SCHEMA,"usage":c.r.USAGE,
+                  "registry_sha256":flags[flags.index("--registry-sha256")+1],
+                  "holds":[{"record_id":held["record_id"],"original_sha256":held["sha256"],
+                            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/rights"],
+                            "note":"Fixture hold"}]}
+        hold_flags=["--holds","hold.json","--holds-sha256",self.jsonfile("hold.json",hold_obj)]
+        original=c.r.image_info
+        def spy(raw):
+            self.assertNotEqual(c.h._digest(raw),held["sha256"])
+            return original(raw)
+        with patch.object(c.r,"image_info",side_effect=spy):
+            self.assertEqual(self.call(c,self.builder_flags(flags)+hold_flags,pins,False)[1:],(0,0,0,0,0))
+        self.assertFalse((self.root/"gallery-cache.json").exists())
+
     def test_exact_float32_round_trip_and_vector_rejection(self):
         vec=np.zeros(c.h.FEATURES,dtype=np.float32)
         vec[0]=1.;vec[1]=-0.

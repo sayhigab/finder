@@ -54,10 +54,11 @@ def dimensions():
     return {"dinov2_frozen": h.FEATURES, "bioclip_frozen": b.FEATURES}
 
 
-def metadata(registry_pin, boxes_pin, runtime_versions):
+def metadata(registry_pin, boxes_pin, runtime_versions, holds_pin=None):
     return {"schema": SCHEMA, "usage": r.USAGE, "exposure": "previously_viewed",
             "rule": RULE, "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
             "focal_crop_rule": s.RULE, "runtime_versions": runtime_versions,
+            **({} if holds_pin is None else {"rights_hold_manifest_sha256": holds_pin}),
             "encoders": {
                 "dinov2_frozen": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                                   "weights_sha256": h.BACKBONE_SHA256, "config_sha256": q.CONFIG_SHA256,
@@ -116,10 +117,10 @@ def encode_rows(rows, boxes, features):
     return result
 
 
-def parse_cache(raw, pin, registry_pin, boxes_pin, runtime_versions, rows, boxes):
+def parse_cache(raw, pin, registry_pin, boxes_pin, runtime_versions, rows, boxes, holds_pin=None):
     v._pin(raw, pin, "gallery cache")
     obj = h._json(raw, "gallery cache")
-    expected = metadata(registry_pin, boxes_pin, runtime_versions)
+    expected = metadata(registry_pin, boxes_pin, runtime_versions, holds_pin)
     r.keys(obj, (*expected, "rows"))
     if h._canonical({k: obj[k] for k in expected}) != h._canonical(expected):
         r.fail("Gallery cache binding mismatch")
@@ -157,27 +158,33 @@ def verify_crops(fd, rows, boxes):
         s.crop_image(v._image(raw), boxes[row["record_id"]])
 
 
-def load_cache(fd, name, pin, registry_pin, boxes_pin, rows, boxes):
+def load_cache(fd, name, pin, registry_pin, boxes_pin, rows, boxes, holds_pin=None):
     raw = v._private_read(fd, cache_name(name), MAX_CACHE, "gallery cache")
     # Validate the externally supplied cache hash before runtime preflight.
     v._pin(raw, pin, "gallery cache")
-    data = parse_cache(raw, pin, registry_pin, boxes_pin, versions(), rows, boxes)
+    data = parse_cache(raw, pin, registry_pin, boxes_pin, versions(), rows, boxes, holds_pin)
     verify_crops(fd, rows, boxes)
     return data
 
 
 def build(root, registry, registry_pin, boxes_file, boxes_pin, dino_weights, dino_config,
-          bio_weights, bio_config, output, usage):
+          bio_weights, bio_config, output, usage, holds_file=None, holds_pin=None):
     if usage != r.USAGE:
         r.fail("Explicit development usage required")
+    if (holds_file is None) != (holds_pin is None):
+        r.fail("Both rights hold manifest and independent pin required")
     output = cache_name(output)
     ancillary = [registry, boxes_file, dino_weights, dino_config, bio_weights, bio_config, output]
+    if holds_file is not None:
+        ancillary.append(holds_file)
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
         if v._exists_at(fd, output):
             r.fail("Gallery cache output already exists")
-        _, rows, boxes, eligible = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        _, rows, boxes, eligible = s.reviewed_gallery(
+            fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
+            holds_file, holds_pin, require_context_holds=True)
         # Fail before loading either model if any selected reference violates
         # geometry/opacity/bytes, even when it would later lack query support.
         verify_crops(fd, rows, boxes)
@@ -200,12 +207,12 @@ def build(root, registry, registry_pin, boxes_file, boxes_pin, dino_weights, din
                 b.extract(fd, rows, boxes, features, "dinov2_frozen",
                           lambda image: d._dino_descriptor(model, image))
                 del model
-        obj = {**metadata(registry_pin, boxes_pin, runtime_versions), "rows": encode_rows(rows, boxes, features)}
+        obj = {**metadata(registry_pin, boxes_pin, runtime_versions, holds_pin), "rows": encode_rows(rows, boxes, features)}
         raw = (h._canonical(obj) + "\n").encode("utf-8")
         if len(raw) > MAX_CACHE:
             r.fail("Gallery cache exceeds bound")
         pin = h._digest(raw)
-        parse_cache(raw, pin, registry_pin, boxes_pin, runtime_versions, rows, boxes)
+        parse_cache(raw, pin, registry_pin, boxes_pin, runtime_versions, rows, boxes, holds_pin)
         r.output_file(fd, output, raw)  # exclusive atomic publication within private root
         if v._private_read(fd, output, MAX_CACHE, "new gallery cache") != raw:
             r.fail("Gallery cache readback mismatch")
@@ -213,6 +220,7 @@ def build(root, registry, registry_pin, boxes_file, boxes_pin, dino_weights, din
             "status": "development_gallery_cache_only", "usage": r.USAGE,
             "cache_sha256": pin, "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
             "cached_reference_assets": len(rows), "assets_without_box_review": eligible-len(rows),
+            **({} if holds_pin is None else {"rights_hold_manifest_sha256": holds_pin}),
             "model_eligible": False, "training_performed": False, "scientific_validation": False,
             "independence_certified": False, "confidence": None}
 
@@ -224,10 +232,12 @@ def main(argv=None):
                  "bioclip-weights", "bioclip-config", "output"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
+    parser.add_argument("--holds", help="Current rights hold manifest; required for documentary context")
+    parser.add_argument("--holds-sha256")
     a = parser.parse_args(argv)
     try:
         result = build(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                       a.dino_weights, a.dino_config, a.bioclip_weights, a.bioclip_config, a.output, a.usage)
+                       a.dino_weights, a.dino_config, a.bioclip_weights, a.bioclip_config, a.output, a.usage, a.holds, a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError, ImportError,
             KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Gallery cache blocked: invalid private inputs, pins, vectors, or exact local CPU encoders.",

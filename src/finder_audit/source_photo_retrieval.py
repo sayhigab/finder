@@ -156,7 +156,8 @@ def unlinked_context_tokens(rows):
 
 
 def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
-                     hold_file=None, hold_pin=None, *, allow_held_boxes=False, query_pin=None):
+                     hold_file=None, hold_pin=None, *, allow_held_boxes=False, query_pin=None,
+                     require_context_holds=False):
     if (hold_file is None) != (hold_pin is None) or (allow_held_boxes and hold_file is None):
         r.fail("Both rights hold manifest and pin required")
     if hold_file is not None and (hold_file not in ancillary or hold_file in (registry, boxes_file)):
@@ -172,8 +173,10 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
     if query_pin is not None and any(row["record_id"] in unlinked and row["sha256"] == query_pin
                                      for row in obj["rows"]):
         r.fail("Query matches documentary context without individual linkage")
-    if query_pin is not None and unlinked and hold_file is None:
-        r.fail("Current rights hold manifest required for documentary context query")
+    if hold_file is None and ((query_pin is not None and unlinked) or
+                              (require_context_holds and any(row["modality"] in r.CONTEXT_MODALITIES
+                                                             for row in obj["rows"]))):
+        r.fail("Current rights hold manifest required for documentary context")
     reached, held, inspections = set(), {}, {}
     if hold_file is not None:
         # Local import avoids the existing retrieval/rights-filter dependency
