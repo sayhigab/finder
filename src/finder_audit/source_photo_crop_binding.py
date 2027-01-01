@@ -24,7 +24,10 @@ def source_policy(root, registry, registry_pin, hold_file, hold_pin, source_pin,
             r.fail("Registered crop identity is not linked to the declared source component")
         # An affirmative upload declaration must not erase the historical
         # context label of a known school photograph.
-        return any(row["sha256"] == source_pin and row["modality"] == "natural_underwater_school_context"
+        school_tokens={row["record_id"] for row in obj["rows"]
+                       if row["modality"] == "natural_underwater_school_context"}
+        school_aliases=rights.linked_digital_tokens(obj["rows"],school_tokens)
+        return any(row["sha256"] in (source_pin,crop_pin) and row["record_id"] in school_aliases
                    for row in obj["rows"])
 
 

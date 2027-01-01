@@ -10,6 +10,7 @@ from PIL import Image
 
 from finder_audit import source_photo_upload as u
 import test_source_photo_candidate_context as fixture
+import test_source_photo_retrieval as retrieval
 
 
 def image(size=(400,250)):
@@ -24,9 +25,19 @@ class UploadTest(unittest.TestCase):
 
     def options(self):
         self.corpus([fixture.fact("Acanthurus bahianus")])
-        return dict(root=self.private, registry="registry.json", registry_pin="a"*64,
+        class RowFixture:
+            root=self.private
+            put=retrieval.RetrievalTest.put
+        row=retrieval.RetrievalTest.row(RowFixture(),1)
+        def put(name,obj):
+            data=json.dumps(obj).encode(); p=self.private/name
+            p.write_bytes(data);p.chmod(0o600)
+            return u.h._digest(data)
+        rp=put("registry.json",{"schema":u.r.REGISTRY,"usage":u.r.USAGE,"rows":[row],"audit":{}})
+        hp=put("hold.json",{"schema":u.binding.rights.SCHEMA,"usage":u.r.USAGE,"registry_sha256":rp,"holds":[]})
+        return dict(root=self.private, registry="registry.json", registry_pin=rp,
                     boxes="boxes.json", boxes_pin="b"*64,
-                    holds_file="hold.json", holds_pin="c"*64,
+                    holds_file="hold.json", holds_pin=hp,
                     dino_weights="model.safetensors", dino_config="config.json",
                     bio_weights="bio.bin", bio_config="bio.json",
                     knowledge=self.knowledge, ledger=self.ledger,
@@ -74,6 +85,7 @@ class UploadTest(unittest.TestCase):
         self.assertIsNone(args[5])
         self.assertEqual(out["intake"]["status"],"declaration_passed")
         self.assertTrue(out["intake"]["declared_rights_hold_checked"])
+        self.assertTrue(out["intake"]["query_rights_preflight_checked"])
         self.assertEqual(out["intake"]["rights_hold_manifest_sha256"],opt["holds_pin"])
         self.assertFalse(out["intake"]["rights_authority_certified"])
         self.assertEqual(out["query"],receipt)
@@ -111,10 +123,17 @@ class UploadTest(unittest.TestCase):
         opt=self.options()
         with patch.object(u.dual,"run") as infer:
             with self.assertRaises(u.h.NasoFieldError):
-                u.run(b"not an image","unknown","unknown","unknown",None,**opt)
+                u.run(b"not an image","unambiguous","lateral","absent",(0,0,1000,1000),**opt)
             with self.assertRaises(u.h.NasoFieldError):
                 u.run(image(),"unknown","unknown","unknown",None,query_pin="f"*64,**opt)
             infer.assert_not_called()
+        # Undeclared/unknown geometry can safely abstain without inspecting
+        # bytes or opening registry metadata, even if the bytes are invalid.
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")), \
+                patch.object(u.binding,"source_policy",side_effect=AssertionError("unexpected metadata")):
+            unknown=u.run(b"not an image","unknown","unknown","unknown",None,**opt)
+        self.assertEqual(unknown["reason"],"focal_unclear_or_unknown")
+        self.assertFalse(unknown["intake"]["query_rights_preflight_checked"])
         receipt=json.dumps(fixture.dual()).encode()
         with self.assertRaises(ValueError):
             u.context.from_receipt_bytes(receipt,"f"*64,self.knowledge,self.ledger,

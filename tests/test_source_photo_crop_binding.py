@@ -15,7 +15,7 @@ class CropBindingTest(unittest.TestCase):
     corpus=fixture.UploadTest.corpus
     options=fixture.UploadTest.options
 
-    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False):
+    def metadata(self, image, *, school=False, hold=False,registered_crop=None,linked=False,digital_alias=False):
         opt=self.options()
         # Reuse the synthetic schema fixture without needing its image on disk.
         class RowFixture:
@@ -31,6 +31,7 @@ class CropBindingTest(unittest.TestCase):
             other=retrieval.RetrievalTest.row(RowFixture(),2)
             other.update(sha256=u.h._digest(registered_crop),bytes=len(registered_crop))
             if linked:other['source_event']=row['source_event']
+            if digital_alias:other['asset_url']=row['asset_url']
             rows.append(other)
         rp=put("registry.json",{"schema":u.r.REGISTRY,"usage":u.r.USAGE,"rows":rows,"audit":{}})
         held=[{"record_id":row['record_id'],"original_sha256":row['sha256'],"reason":"conflicting_license",
@@ -97,3 +98,38 @@ class CropBindingTest(unittest.TestCase):
         # Area is 4.999%; outward normalization could otherwise reach 5%.
         self.assertIsNone(b.map_focal([0,0,1000,1000],(1001,1000),(250,200),(1,1,251,201)))
         self.assertEqual(b.map_focal([0,0,1000,1000],(1000,1000),(250,200),(1,1,251,201)),(1,1,251,201))
+
+    def test_unbound_exact_held_and_known_context_block_before_decode(self):
+        source,_=self.source([100,100,600,600])
+        for school,held in ((False,True),(True,False)):
+            opt=self.metadata(source,school=school,hold=held)
+            with patch.object(u.v,"_image",side_effect=AssertionError("unexpected image decode")), patch.object(u.dual,"run") as infer:
+                if held:
+                    with self.assertRaises(u.h.NasoFieldError):
+                        u.run(source,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
+                else:
+                    out=u.run(source,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
+                    self.assertEqual(out["reason"],"source_scene_focal_unclear_or_contextual")
+                    self.assertTrue(out["intake"]["query_rights_preflight_checked"])
+                    self.assertIsNone(out["query"])
+                infer.assert_not_called()
+
+    def test_unbound_invalid_hold_pin_prevents_decode(self):
+        source,_=self.source([100,100,600,600]);opt=self.metadata(source)
+        opt["holds_pin"]="0"*64
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")):
+            with self.assertRaises(u.h.NasoFieldError):
+                u.run(source,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
+
+
+    def test_unbound_declared_same_asset_alias_not_a_context_escape(self):
+        source,crop=self.source([100,100,600,600])
+        opt=self.metadata(source,school=True,registered_crop=crop,digital_alias=True)
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")), patch.object(u.dual,"run") as infer:
+            out=u.run(crop,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)
+            self.assertEqual(out["reason"],"source_scene_focal_unclear_or_contextual")
+        infer.assert_not_called()
+        opt=self.metadata(source,hold=True,registered_crop=crop,digital_alias=True)
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")):
+            with self.assertRaises(u.h.NasoFieldError):
+                u.run(crop,"unambiguous","lateral","absent",[0,0,1000,1000],**opt)

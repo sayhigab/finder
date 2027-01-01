@@ -19,13 +19,10 @@ POSE = ("lateral", "oblique", "other", "unknown")
 MARKER = ("absent", "present", "unknown")
 
 
-def assess(raw, focal, pose, marker, box):
-    """Check a declared focal, not fish presence or the truth of the declaration."""
-    if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
-        r.fail("One bounded image required")
+def declaration_reason(focal, pose, marker, box):
+    """Refuse incomplete declarations without inspecting image content."""
     if focal not in FOCAL or pose not in POSE or marker not in MARKER:
         r.fail("Invalid focal declaration")
-    im = v._image(raw)
     if focal != "unambiguous":
         return "focal_unclear_or_unknown"
     if marker != "absent":
@@ -34,6 +31,17 @@ def assess(raw, focal, pose, marker, box):
         return "pose_inadequate_or_unknown"
     if box is None:
         return "manual_focal_box_required"
+    return None
+
+
+def assess(raw, focal, pose, marker, box):
+    """Check a declared focal, not fish presence or the truth of the declaration."""
+    if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
+        r.fail("One bounded image required")
+    reason = declaration_reason(focal, pose, marker, box)
+    if reason is not None:
+        return reason
+    im = v._image(raw)
     # Reuse the existing geometric rules, never infer a box from a score.
     try:
         q.query_crop(im, box)
@@ -54,13 +62,14 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
     v._name(holds_file)
     if not h._sha(holds_pin):
         r.fail("Pinned current rights hold manifest required")
+    if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
+        r.fail("One bounded image required")
     if query_pin is not None:
-        if type(raw) is not bytes or not 0 < len(raw) <= h.MAX_IMAGE_BYTES:
-            r.fail("One bounded image required")
         v._pin(raw, query_pin, "development query")
     bound = any(x is not None for x in (source_raw, source_pin, source_rect, source_focal))
     inference_raw, inference_pin, inference_box = raw, query_pin, box
     source_status = "original_context_not_provided"
+    query_preflight_checked = False
     if bound:
         if (any(x is None for x in (source_raw,source_pin,source_rect,source_focal))
                 or source_focal not in FOCAL or type(source_raw) is not bytes
@@ -69,6 +78,7 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
             r.fail("Complete bounded source crop provenance required")
         v._pin(source_raw,source_pin,"source original")
         known_school=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,source_pin,h._digest(raw))
+        query_preflight_checked = True
         source_size,crop_size,rect=binding.verify_pixels(raw,source_raw,source_pin,source_rect)
         source_status="exact_native_crop_verified"
         reason=assess(raw,focal,pose,marker,box)
@@ -84,7 +94,16 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                 # hash, is used for both retrieval and provenance exclusion.
                 inference_raw,inference_pin,inference_box=source_raw,source_pin,mapped
     else:
-        reason=assess(raw,focal,pose,marker,box)
+        reason=declaration_reason(focal,pose,marker,box)
+        if reason is None:
+            # A valid declaration authorizes geometry inspection only after
+            # the exact input identity is checked against pinned metadata.
+            # A rejected declaration needs neither metadata nor a decoder.
+            actual_pin=h._digest(raw)
+            known_school=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,actual_pin,actual_pin)
+            query_preflight_checked=True
+            reason=("source_scene_focal_unclear_or_contextual" if known_school
+                    else assess(raw,focal,pose,marker,box))
     passed = reason == "declared_focal_geometry_pass"
     query = documentary = None
     if passed:
@@ -110,7 +129,8 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                        "source_crop_provenance":source_status,
                        "source_context_certified":False,
                        "rights_hold_manifest_sha256": holds_pin if passed else None,
-                       "declared_rights_hold_checked": passed, "rights_authority_certified": False},
+                       "declared_rights_hold_checked": passed, "query_rights_preflight_checked":query_preflight_checked,
+                       "rights_authority_certified": False},
             "query": query, "documentary_context": documentary}
 
 
