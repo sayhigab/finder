@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 DOI = re.compile(r"(?<![A-Za-z0-9])10\.[0-9]{4,9}/[-._;()/+:A-Z0-9]+", re.I | re.ASCII)
 URL = re.compile(r"https?://[^\s<>\"'`]+", re.I)
-PATTERNS = ("ACANTHURUS*.md", "NASO*.md",
+PATTERNS = ("ACANTHURUS*.md", "NASO*.md", "BR_COASTAL*.md", "SOURCE_PHOTO*.md",
             "reports/SUP-ACANTHURUS*.md", "reports/SUP-NASO*.md",
             "reviews/SUP-ACANTHURUS*.md", "reviews/SUP-NASO*.md")
 
@@ -102,10 +102,39 @@ def documents(root):
     return files
 
 
-def lookup(root, queries):
+def private_counts(wanted, private_root, registry, registry_sha256):
+    # Lazy import preserves the dependency-free public lookup. Reuse the
+    # private manifest's guarded root, bounded parser and independent pin;
+    # never inspect the photo files or use the manifest audit/annotations.
+    try:
+        from finder_audit.naso_field_views import _root_fd
+        from finder_audit.source_photo_registry import read_input, REGISTRY
+        with _root_fd(private_root) as fd:
+            rows = read_input(fd, registry, registry_sha256, REGISTRY)["rows"]
+        counts = [0] * len(wanted)
+        for row in rows:
+            keys = set()
+            for value in (row["source_page"], row["document_url"],
+                          row["asset_url"], row["taxon"]["reference"]):
+                if value is not None:
+                    keys.update(source_keys(value))
+            for i, query in enumerate(wanted):
+                counts[i] += bool(keys & query)
+        return counts
+    except Exception:
+        # A parser/OS error may contain private values or paths. Never expose
+        # the original exception or traceback, including on pin failure.
+        raise ValueError("Private manifest lookup failed (check dependencies, root, schema and SHA-256 pin)") from None
+
+
+def lookup(root, queries, *, private_root=None, registry=None, registry_sha256=None):
     if not 1 <= len(queries) <= 100:
         raise ValueError("Expected 1–100 source queries")
     wanted = [query_keys(q) for q in queries]
+    supplied = tuple(value is not None for value in (private_root, registry, registry_sha256))
+    if any(supplied) and not all(supplied):
+        raise ValueError("Private lookup requires all three private manifest flags")
+    private = private_counts(wanted, private_root, registry, registry_sha256) if all(supplied) else None
     index, literal = defaultdict(set), defaultdict(set)
     files = documents(root)
     for path in files:
@@ -122,8 +151,11 @@ def lookup(root, queries):
         locations = set().union(*(index.get(k, set()) for k in keys))
         results.append({"query":query, "literal_mentions":sorted(literal[i]),
                         "normalized_source_mentions":sorted(locations),
-                        "review_lead":bool(locations)})
-    return {"schema":"finder-fish-research-source-lookup-v1",
+                        "review_lead":bool(locations) or (private is not None and private[i] > 0)})
+        if private is not None:
+            results[-1].update(private_registry_records=private[i],
+                               private_registry_review_lead=private[i] > 0)
+    return {"schema":"finder-fish-research-source-lookup-v2",
             "documents_scanned":len(files), "unique_source_keys":len(index),
             "source_review_lead_only":True, "source_accessed":False,
             "media_identity_certified":False, "licence_certified":False,
@@ -134,9 +166,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--docs-root", type=Path, required=True)
     parser.add_argument("--query", action="append", required=True)
+    parser.add_argument("--private-root", type=Path)
+    parser.add_argument("--registry")
+    parser.add_argument("--registry-sha256")
     args = parser.parse_args(argv)
-    print(json.dumps(lookup(args.docs_root, args.query), ensure_ascii=False,
-                     sort_keys=True, indent=2))
+    try:
+        result = lookup(args.docs_root, args.query, private_root=args.private_root,
+                        registry=args.registry, registry_sha256=args.registry_sha256)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":

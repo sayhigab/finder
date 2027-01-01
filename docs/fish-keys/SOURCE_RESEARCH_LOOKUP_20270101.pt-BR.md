@@ -23,7 +23,10 @@ novas fontes de indivíduos verificáveis.
 
 O [localizador offline](../../experiments/fish_source_research_index.py)
 examina os relatórios de Acanthurus/Naso e suplementos/revisões com
-prefixos correspondentes em `docs/fish-keys`. Retorna menções por arquivo
+prefixos correspondentes em `docs/fish-keys`. A versão v2 acrescenta
+somente `BR_COASTAL*.md` e `SOURCE_PHOTO*.md` na raiz documental,
+para localizar também triagens costeiras e históricas de fotos.
+Retorna menções públicas por arquivo
 e número de linha, sem reproduzir textos, abrir sites ou materializar
 mídia. Não normaliza o domínio inteiro, não remove parâmetros e não
 conflui o DOI de um suplemento com o do artigo. Não acessa iNaturalist
@@ -49,7 +52,7 @@ recall geral.
 | Referências conhecidas localizadas | 5/12 | 12/12 |
 | Controles distintos sinalizados | 0/6 | 0/6 |
 
-168 documentos, 737 chaves de fonte. Foram produzidas duas saídas
+No escopo v1 do ensaio histórico: 168 documentos, 737 chaves de fonte. Foram produzidas duas saídas
 idênticas pela CLI e conferidos os caminhos e números de linha.
 O DOI de Pinheiro 2015, por exemplo, não incorporou a linha dedicada
 exclusivamente ao suplemento `.s001`, que a busca de substring havia
@@ -66,6 +69,30 @@ PYTHONPATH=src:. python experiments/fish_source_research_index.py \
   --query 'https://www.fisheyecollaborative.org/fish-sounds/acanthurus-coeruleus#videos'
 ```
 
+Opcionalmente, a versão v2 aceita **todas** as seguintes três opções
+em conjunto: `--private-root` (diretório absoluto, exclusivo do dono e fora
+do Git), `--registry` (nome simples do manifesto existente) e
+`--registry-sha256` (SHA-256 independente do manifesto). A consulta local
+usa o parser e as proteções de leitura privadas já existentes; precisa
+das dependências do registro e de POSIX. Sem essas opções, a CLI pública
+continua funcionando apenas com a biblioteca padrão.
+
+Apenas os campos `source_page`, `document_url`, `asset_url` e
+`taxon.reference` entram na comparação exata de fontes. Para cada
+consulta, `private_registry_records` conta linhas distintas do manifesto,
+mesmo se vários campos coincidirem, e `private_registry_review_lead`
+indica presença. A flag geral `review_lead` inclui as pistas privadas
+quando a consulta opcional estiver ativa. A saída privada não contém
+caminhos, identificadores de registros, links adicionais nem conteúdo
+de campos privados. Erros da leitura privada não expõem seus detalhes.
+O nome do arquivo, o hash e o conteúdo privado não devem entrar no Git.
+As contagens são pistas de pesquisa, não certificados de direitos,
+identidade, capturas independentes ou ausência de duplicatas; também não
+significam que a mídia foi lida. Nenhuma imagem é aberta pela consulta.
+Sem o manifesto, ambos os novos campos ficam ausentes, não zerados.
+Os resultados públicos permanecem no mesmo formato, mas a identificação
+do esquema passa de v1 para v2 devido às mudanças de escopo e saída.
+
 Em cada novo ciclo, ao localizar uma fonte potencial, primeiro consultar
 seus identificadores exatos no índice, ler o registro encontrado e
 só então decidir se há evidência nova, se os direitos já foram recusados,
@@ -77,3 +104,17 @@ menções legitimamente, inclusive às duas pistas de Capitani.
 
 Nenhuma nova imagem elegível ou grupo independente foi criado pelo
 ensaio. A meta de 80% e o piloto brasileiro permanecem inalterados.
+
+### Verificação real da v2
+
+Em um novo ciclo, a v1 não encontrou a tese Mazzei (fora dos prefixos)
+nem o artigo Daros et al. 2012 (DOI 10.15560/8.3.349, já presente no
+banco privado). A v2 recuperou a primeira no relatório costeiro
+referenciado e **uma linha privada** para o DOI e a URL correspondente
+do segundo, sem imprimir a linha. Antes de documentar a nova fonte
+Butler 2024, o DOI 10.3389/fmars.2024.1329028 e o controle de sufixo
+10.15560/8.3.349.s1 deram zero menções e zero linhas privadas.
+Foram examinados 193 documentos e 782 chaves públicas nessa revisão.
+O registro privado de comparação tinha 85 ativos, conferido pelo pin
+v16 existente. São exemplos de busca dirigidos, não amostra geral
+ou certificação da fonte. O manifesto não foi alterado.
