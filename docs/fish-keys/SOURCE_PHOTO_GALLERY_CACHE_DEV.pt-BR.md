@@ -139,8 +139,47 @@ suspensão. Repetição local somente dos metadados: o construtor recusa
 o registro sem manifesto antes da inspeção de qualquer imagem, e o
 parser recusa o cache histórico com a suspensão atual. Nenhum original
 fotográfico ou peso foi aberto nesta repetição; não se presume que o
-cache anterior codificou pixels suspensos. Não há novo cache real nesta
-etapa: reconstruir com os encoders originais, manifesto atual e caixas
-filtradas, ou consultar sem cache; não editar os vetores históricos
+cache anterior codificou pixels suspensos. Nessa verificação inicial, ainda não havia novo cache real: era necessário
+reconstruir com os encoders originais, manifesto atual e caixas filtradas,
+ou consultar sem cache; não editar os vetores históricos
 para adicionar um pin retroativamente. Os testes de igualdade usam
 fixtures sintéticas, não um teste independente de espécies.
+
+### Reconstrução real e comparação local (mesmo dia)
+
+Depois, os 85 originais foram restaurados pelo manifesto de duas ZIPs
+pinadas; 14 referências permaneceram aprovadas, uma identidade em suspensão.
+As duas configurações e os pesos oficiais exatos (DINOv2 88.249.960 bytes,
+BioCLIP 598.599.013 bytes) foram verificados por SHA-256. O cache foi criado
+em 43,311 s, com as mesmas caixas filtradas e o pin do manifesto atual.
+O novo cache permanece privado e não contém originais nem pesos.
+
+No script [source_photo_cache_rights_replay.py](../../experiments/source_photo_cache_rights_replay.py),
+o primeiro exemplar previamente revisado na ordenação por SHA e ID, com
+suporte de dois alvos e um controle após exclusão de procedência, é
+selecionado sem consultar escores. Com recorte congelado, guarda
+hash/geometria e os dois encoders locais, comparar a consulta com e sem
+cache. A rede fica bloqueada; instrumentam-se verificações de formato e
+decodificações para não permitir nenhuma identidade em suspensão.
+
+| Reprodução | Sem cache | Com cache | JSON de saída |
+|---|---:|---:|---|
+| 1 | 42,622 s | 10,543 s | Idêntico |
+| 2 | 45,947 s | 11,005 s | Idêntico |
+
+Em cada execução, 252 verificações de formato, 68 decodificações de
+originais não suspensos, **zero** tentativas de abrir formato ou pixels
+da identidade em suspensão. Galeria 14, 13 referências após exclusão de
+origem, listas nominais não vazias e abstenção por rejeição aberta ainda
+não validada, confiança nula. Nenhuma consulta nova escrita no disco.
+A execução de ponta a ponta foi cerca de quatro vezes mais rápida nesta
+máquina e nesta única consulta histórica repetida; não é um benchmark
+independente de latência ou acurácia, nem comprovação de 80% de acerto.
+Ambiente CPU: Python 3.12.16, Torch 2.6.0+cpu, torchvision 0.21.0+cpu,
+OpenCLIP 2.32.0, Transformers 4.48.3, safetensors 0.5.3, NumPy 2.3.5,
+Pillow 13.0.0 e OpenCV 4.13.0.
+
+[Agregado real](SOURCE_PHOTO_CACHE_RIGHTS_REPLAY_DEV_AGGREGATE.json).
+Nenhuma imagem nova, classe, conhecimento taxonômico ou treinamento
+adicionado por esta correção. As duas execuções repetem o mesmo exemplar
+já visto; não expandem a população de validação.
