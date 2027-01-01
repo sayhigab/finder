@@ -1,0 +1,397 @@
+{
+  "bank16_registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "confirmed_duplicates": false,
+  "context_own_variants_geometry_flagged": 13,
+  "context_own_variants_hash_flagged": 10,
+  "context_own_variants_union_flagged": 13,
+  "context_references": 2,
+  "gallery_boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "gallery_only_variants_flagged": 0,
+  "gallery_references": 14,
+  "held_not_decoded": 1,
+  "independence_certified": false,
+  "model_eligible": false,
+  "negative_gallery_to_context_pairs": 28,
+  "negative_pair_candidates": {
+    "featureless": 0,
+    "geometry": 0,
+    "hash": 0,
+    "union": 0
+  },
+  "plan_sha256": "54f3845e5c46f6ec4f9ffa2f60d424cabb0844ae3abf0472eedaa4091fa64e46",
+  "rights_hold_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "runtime": {
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "pillow": "13.0.0"
+  },
+  "schema": "finder-noaa-unlinked-context-copy-replay-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "variants": [
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "jpeg65",
+      "variant_sha256": "98b4f4b68d882b0a95b8e2fc166dfdedbc0a152820976aa57666dda315446ab0"
+    },
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        768,
+        576
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "resize75",
+      "variant_sha256": "8c891968846a02523511ceff727794b09429e77fa4e5bbae2d798bcf48a721b5"
+    },
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "mirror",
+      "variant_sha256": "6425abf427a51e15e21793f790c467ca3fc80b591b9c9c9c55470c2d671e1d5d"
+    },
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        768,
+        1024
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "rotate90",
+      "variant_sha256": "472f13bcb36252215b447ee8c5bbc924e5494ebc8cbf1669590ae8e9ceb4a977"
+    },
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        819,
+        615
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "center80",
+      "variant_sha256": "49b1136543fe456ba73ba55b1f7fdd27021970e3beada15843e0ecd8df661328"
+    },
+    {
+      "context_ordinal": 1,
+      "dimensions": [
+        409,
+        307
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": false,
+        "union": true
+      },
+      "transformation": "center40",
+      "variant_sha256": "6379d3e11e3e7dd391591ecf457a0ccf53bffcb6004bea96e50994c8af3307e0"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        1024,
+        708
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "jpeg65",
+      "variant_sha256": "983e905ad26ce96e6fa65211c8d3621863df1ac50832887b733d61173ba26a18"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        768,
+        531
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "resize75",
+      "variant_sha256": "993932c7243e801ab5830b6880f53f943741e818952de2c1eaccca9bb89d7fff"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        1024,
+        708
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "mirror",
+      "variant_sha256": "06589984c2783f9e979659ccc018e12cbbcf758b6c92050ae4fb66ebb3d037e0"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        708,
+        1024
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "rotate90",
+      "variant_sha256": "eeddd537691a8aa52ef9a8daa7cd49b0905afe654c9bc6441f3cba0fd143ef8e"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        819,
+        567
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": true,
+        "union": true
+      },
+      "transformation": "center80",
+      "variant_sha256": "706b43a10d67bee2263d2d73566fb66cc6f69b80fd3af9b82835d1dac50eab63"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        409,
+        283
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": false,
+        "union": true
+      },
+      "transformation": "center40",
+      "variant_sha256": "0f550abd554768696b50c14660d4e787386850e4a0904bee45b9e15ab55bd708"
+    },
+    {
+      "context_ordinal": 2,
+      "dimensions": [
+        248,
+        283
+      ],
+      "exact_context_bytes": false,
+      "gallery": {
+        "featureless": 0,
+        "geometry": 0,
+        "hash": 0,
+        "union": 0
+      },
+      "other_context": {
+        "featureless": false,
+        "geometry": false,
+        "hash": false,
+        "union": false
+      },
+      "own_context": {
+        "featureless": false,
+        "geometry": true,
+        "hash": false,
+        "union": true
+      },
+      "transformation": "native_focal",
+      "variant_sha256": "72b967a558ce584dcf5692b47259103e68a81d61d35b9eaa9be90d7b53a2da6e"
+    }
+  ]
+}
