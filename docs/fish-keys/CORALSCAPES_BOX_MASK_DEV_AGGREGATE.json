@@ -1,0 +1,134 @@
+{
+  "acquisition_sha256": "74f3a0e14421f9ee6b6de15d64bfcd7e1ee1f4f5ff81dfcb8999e89e9340bbf3",
+  "by_size_selection": {
+    "large": {
+      "box_fill": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.533579,
+        "passes": 0
+      },
+      "grabcut_expanded": {
+        "empty_mask_count": 8,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "grabcut_fixed": {
+        "empty_mask_count": 8,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "mobilesam_expanded": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.716133,
+        "passes": 0
+      },
+      "mobilesam_fixed": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.744583,
+        "passes": 0
+      }
+    },
+    "small": {
+      "box_fill": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.551373,
+        "passes": 0
+      },
+      "grabcut_expanded": {
+        "empty_mask_count": 8,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "grabcut_fixed": {
+        "empty_mask_count": 8,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.0,
+        "passes": 0
+      },
+      "mobilesam_expanded": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.485601,
+        "passes": 0
+      },
+      "mobilesam_fixed": {
+        "empty_mask_count": 0,
+        "evaluated": 8,
+        "median_iou_empty_as_zero": 0.564569,
+        "passes": 0
+      }
+    }
+  },
+  "confidence": null,
+  "dataset_revision": "7adf51d7a4e9e62c0f8913977f17d5fc3a0e38a4",
+  "dataset_split_site_labels": 5,
+  "decoder_sha256": "6d0602745ee8f93e8c57d9f660d824fbfec1cfd600b9ee8a060638e076feb266",
+  "encoder_sha256": "69e5ab89f4aa8b10350e147dc33f3b280b6dcac1c9791cf315b818ecf2c984a3",
+  "evaluated_instances": 16,
+  "evaluated_site_labels": 5,
+  "identified_taxon": null,
+  "independence_certified": false,
+  "inference_eligible": false,
+  "metadata_sha256": "e5824f350bc40ecd4762f4d505f265f3984ecbcc8c1ff8890c09af325d25e45a",
+  "methods": {
+    "box_fill": {
+      "empty_mask_count": 0,
+      "evaluated": 16,
+      "median_iou_empty_as_zero": 0.551373,
+      "passes": 0
+    },
+    "grabcut_expanded": {
+      "empty_mask_count": 16,
+      "evaluated": 16,
+      "median_iou_empty_as_zero": 0.0,
+      "passes": 0
+    },
+    "grabcut_fixed": {
+      "empty_mask_count": 16,
+      "evaluated": 16,
+      "median_iou_empty_as_zero": 0.0,
+      "passes": 0
+    },
+    "mobilesam_expanded": {
+      "empty_mask_count": 0,
+      "evaluated": 16,
+      "median_iou_empty_as_zero": 0.585425,
+      "passes": 0
+    },
+    "mobilesam_fixed": {
+      "empty_mask_count": 0,
+      "evaluated": 16,
+      "median_iou_empty_as_zero": 0.660942,
+      "passes": 0
+    }
+  },
+  "mobilesam_revision": "4d1aa89869b3e82cd7e60b0cee1725ce78d84a55",
+  "native_fish_instances_selected_views": 108,
+  "plan_sha256": "32fefa8c766abfc1cf2e70f576c6718a21552ea6a17af80afa02af12c7097854",
+  "published_split_rows": 473,
+  "reference_box_oracle": true,
+  "resized_eligible_instances": 70,
+  "schema": "finder-coralscapes-conditional-mask-dev-v1",
+  "scientific_species_validation": false,
+  "selected_mask_area_px_range": [
+    64,
+    2181
+  ],
+  "selected_views": 10,
+  "selection_sha256": "53a1d7dcacc59c273a4da7704cff700fb58899164482b55b8068d2edd022c87f",
+  "split": "instances/test",
+  "status": "abstain",
+  "supported_taxonomic_rank": null,
+  "training_performed": false,
+  "uninstanced_class25_pixels_selected_views": 0,
+  "usage": "development_external_generic_not_species",
+  "views_with_retained_fish": 8,
+  "views_without_retained_fish": 2
+}
