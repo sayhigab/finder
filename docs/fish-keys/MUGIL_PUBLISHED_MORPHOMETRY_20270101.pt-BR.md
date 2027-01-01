@@ -121,3 +121,8 @@ Veja o [JSON agregado reproduzível](MUGIL_PUBLISHED_MORPHOMETRY_DEV_AGGREGATE.j
 Saída de desenvolvimento: `abstain`, identificação e confiança nulas.
 Nenhum original adquirido, nenhum peso, classificador ou métrica
 independente; não substitui o piloto Acanthurus.
+
+**Aplicação posterior em Acanthurus:** a [comparação de silhueta em duas
+fotos controladas e contenção em 14 fotos naturais](ACANTHURUS_CONTROLLED_SILHOUETTE_20270101.pt-BR.md)
+verificou contornos com dois leitores e constatou falha de transferência
+da segmentação simples para o campo. Sem classificação.
