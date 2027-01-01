@@ -1,0 +1,106 @@
+{
+  "accepted_species_identifications": 0,
+  "bank_decodable_assets": 82,
+  "contrast_plan_sha256": "10ecd30584537ac93df21b77807d0b7fe2920e860eea60b2b019d5854ec21d0b",
+  "copy_screen_blocked": false,
+  "gallery_rows": 14,
+  "gallery_rows_after_declared_credit_filter": 14,
+  "held_assets_not_decoded": 1,
+  "independence_certified": false,
+  "model_eligible": false,
+  "mutual_variant_copy_screen": {
+    "featureless_variant_pairs": 0,
+    "geometry_candidate_assets": 0,
+    "hash_candidate_assets": 0,
+    "reference_assets": 2
+  },
+  "nominal_contrasts": [
+    {
+      "all_methods_agree": true,
+      "confidence": null,
+      "nominal_top_labels": {
+        "chroma": "Acanthurus chirurgus",
+        "combined": "Acanthurus chirurgus",
+        "dino": "Acanthurus chirurgus"
+      },
+      "status": "abstain"
+    },
+    {
+      "all_methods_agree": false,
+      "confidence": null,
+      "nominal_top_labels": {
+        "chroma": "Acanthurus chirurgus",
+        "combined": "Acanthurus coeruleus",
+        "dino": "Acanthurus coeruleus"
+      },
+      "status": "abstain"
+    }
+  ],
+  "original_camera_bytes": false,
+  "panel_results": [
+    {
+      "bank": {
+        "featureless_variant_pairs": 0,
+        "geometry_candidate_assets": 0,
+        "hash_candidate_assets": 0,
+        "reference_assets": 82
+      },
+      "dimensions": [
+        633,
+        402
+      ],
+      "exact_bank_bytes": 0,
+      "focal_dimensions": [
+        562,
+        196
+      ],
+      "focal_iou": 0.988035,
+      "panel": "V",
+      "panel_marker_outside_union": true,
+      "panel_sha256": "291cc87e01c40a8ad4a9c2dcbdb827e867caa27ab6cb00e24b7d4abca2f1130f",
+      "prior_noaa": {
+        "featureless_variant_pairs": 0,
+        "geometry_candidate_assets": 0,
+        "hash_candidate_assets": 0,
+        "reference_assets": 5
+      }
+    },
+    {
+      "bank": {
+        "featureless_variant_pairs": 0,
+        "geometry_candidate_assets": 0,
+        "hash_candidate_assets": 0,
+        "reference_assets": 82
+      },
+      "dimensions": [
+        315,
+        215
+      ],
+      "exact_bank_bytes": 0,
+      "focal_dimensions": [
+        280,
+        104
+      ],
+      "focal_iou": 0.970261,
+      "panel": "W",
+      "panel_marker_outside_union": true,
+      "panel_sha256": "919c541a87254e66787d2935fe6dd1f6b1e4e981c78bba63a5b586f1a70ee26f",
+      "prior_noaa": {
+        "featureless_variant_pairs": 0,
+        "geometry_candidate_assets": 0,
+        "hash_candidate_assets": 0,
+        "reference_assets": 5
+      }
+    }
+  ],
+  "pdf_sha256": "5762148a869db503eaa50c835eb23e7e81f0a06df544737c6af8f91b36cf8fc5",
+  "plan_sha256": "9ab9da90b22ef07d57b0b95a3a8037046200642d98920f6ecf10505d26a8bb4f",
+  "prior_label_present": false,
+  "review_sha256": "10faee0033d2bc307ea3682ed56c812c24602a858ce3f8bc2f947846e19c2aa8",
+  "schema": "finder-mata-documentary-controls-v1",
+  "scientific_validation": false,
+  "source_groups": 1,
+  "source_nominal_label": "Acanthurus mata",
+  "training_performed": false,
+  "unsupported_nonheld_assets": 2
+}
