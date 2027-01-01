@@ -61,3 +61,12 @@ mostrou cena compartilhada com um cardume já registrado, omitido da
 busca nominal. A cobertura contextual ampliada reteve essa consulta na
 revisão em quatro caminhos de despacho; nenhuma execução de encoder ou
 novo grupo independente. A meta de 80% top-1 permanece não validada.
+
+A [verificação de dois originais USFWS](ACANTHURUS_FWS_PACIFIC_LABEL_CONFLICT_20270101.pt-BR.md)
+mostrou por que direitos por ativo e fonte institucional não bastam:
+num deles, o nome literal normaliza para *A. mata*, mas duas leituras
+visuais favorecem *A. lineatus*. Quarentena taxonômica, sem relabelar;
+o outro é um candidato externo a controle, com rótulo concordante,
+não validado. Os dois compartilham fonte, dia e fotógrafo; não aumentam
+a galeria ou o teste independente brasileiro. Zero sinal de cópia em
+167 comparações com o conjunto conhecido e entre as novas fotos.
