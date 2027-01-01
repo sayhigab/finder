@@ -1,0 +1,143 @@
+"""Offline look-up of previously mentioned fish research sources.
+
+Source-level review leads only: a mention is not a completed audit, and a
+matching DOI/page is not a photo match, a licence or an independent group.
+Do not use this tool to collect images or to resolve access restrictions.
+"""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit, urlunsplit
+
+
+DOI = re.compile(r"(?<![A-Za-z0-9])10\.[0-9]{4,9}/[-._;()/+:A-Z0-9]+", re.I | re.ASCII)
+URL = re.compile(r"https?://[^\s<>\"'`]+", re.I)
+PATTERNS = ("ACANTHURUS*.md", "NASO*.md",
+            "reports/SUP-ACANTHURUS*.md", "reports/SUP-NASO*.md",
+            "reviews/SUP-ACANTHURUS*.md", "reviews/SUP-NASO*.md")
+
+
+def trim_markup(s):
+    # Typical prose/Markdown closing punctuation, preserving balanced DOI
+    # parentheses and all URL path/query values otherwise.
+    s = s.rstrip(".,;")
+    while s.endswith(")") and s.count(")") > s.count("("):
+        s = s[:-1].rstrip(".,;")
+    while s.endswith("]") and s.count("]") > s.count("["):
+        s = s[:-1].rstrip(".,;")
+    return s
+
+
+def doi_key(value):
+    value = trim_markup(value)
+    return value.lower() if DOI.fullmatch(value) else None
+
+
+def normalized_url(value):
+    """Ignore only fragment, which is a locator inside the same document."""
+    try:
+        u = urlsplit(trim_markup(value))
+        if (u.scheme.lower() not in ("http", "https") or not u.hostname
+                or u.username is not None or u.password is not None
+                or u.port is not None):
+            return None
+        return urlunsplit((u.scheme.lower(), u.hostname.lower(), u.path or "/",
+                           u.query, ""))
+    except ValueError:
+        return None
+
+
+def keys_from_url(value):
+    url = normalized_url(value)
+    if url is None:
+        return set()
+    keys = {("url", url)}
+    u = urlsplit(url)
+    if u.hostname in ("doi.org", "dx.doi.org") and not u.query:
+        try:
+            candidate = unquote(u.path[1:], errors="strict")
+        except UnicodeError:
+            return keys
+        if doi := doi_key(candidate):
+            keys.add(("doi", doi))
+    return keys
+
+
+def source_keys(line):
+    keys = set()
+    # URLs and standalone DOI mentions both contribute. A DOI-like path on
+    # another publisher's page is only a lead, never equivalence certification.
+    for m in URL.finditer(line):
+        keys.update(keys_from_url(m.group()))
+    for m in DOI.finditer(line):
+        if key := doi_key(m.group()):
+            keys.add(("doi", key))
+    return keys
+
+
+def query_keys(query):
+    q = query.strip()
+    if q.lower().startswith(("https://", "http://")):
+        keys = keys_from_url(q)
+        if not keys:
+            raise ValueError("Invalid source URL")
+        # For DOI resolver URLs, only the entire DOI is the DOI lookup.
+        return keys
+    if q.lower().startswith("doi:"):
+        q = q[4:].strip()
+    if key := doi_key(q):
+        return {("doi", key)}
+    raise ValueError("Provide an exact DOI or a source URL")
+
+
+def documents(root):
+    if not root.is_dir():
+        raise ValueError("Missing public documentation directory")
+    files = sorted({p for pattern in PATTERNS for p in root.glob(pattern)
+                    if p.is_file() and not p.is_symlink()})
+    if not files:
+        raise ValueError("No pilot research documents found")
+    return files
+
+
+def lookup(root, queries):
+    if not 1 <= len(queries) <= 100:
+        raise ValueError("Expected 1–100 source queries")
+    wanted = [query_keys(q) for q in queries]
+    index, literal = defaultdict(set), defaultdict(set)
+    files = documents(root)
+    for path in files:
+        label = path.relative_to(root).as_posix()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            location = (label, number)
+            for key in source_keys(line):
+                index[key].add(location)
+            for i, q in enumerate(queries):
+                if q in line:
+                    literal[i].add(location)
+    results = []
+    for i, (query, keys) in enumerate(zip(queries, wanted)):
+        locations = set().union(*(index.get(k, set()) for k in keys))
+        results.append({"query":query, "literal_mentions":sorted(literal[i]),
+                        "normalized_source_mentions":sorted(locations),
+                        "review_lead":bool(locations)})
+    return {"schema":"finder-fish-research-source-lookup-v1",
+            "documents_scanned":len(files), "unique_source_keys":len(index),
+            "source_review_lead_only":True, "source_accessed":False,
+            "media_identity_certified":False, "licence_certified":False,
+            "independent_group_certified":False, "results":results}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--docs-root", type=Path, required=True)
+    parser.add_argument("--query", action="append", required=True)
+    args = parser.parse_args(argv)
+    print(json.dumps(lookup(args.docs_root, args.query), ensure_ascii=False,
+                     sort_keys=True, indent=2))
+
+
+if __name__ == "__main__":
+    main()
