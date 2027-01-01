@@ -1,0 +1,146 @@
+{
+  "comparison_plan_sha256": "e0d9db845e08bb4798081e3b11e3e3f51ab9db22de42526f21129ab992af86fd",
+  "confidence": null,
+  "copy_screen": {
+    "exact_candidates": 0,
+    "featureless_pairs": 0,
+    "geometry_candidates": 0,
+    "pairs": 65,
+    "transformed_hash_candidates": 0
+  },
+  "gallery_manifest_sha256": "9de87e627294f1889a4ffb92709259a5a4d617ca48c55ec250b0b3e13157c789",
+  "gallery_nominal_labels": 13,
+  "gallery_photos": 32,
+  "independence_certified": false,
+  "methods": {
+    "color": [
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "nominal_label_has_named_determiner": false,
+        "query": "Q1",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 3,
+          "top1_nominal_match": false
+        },
+        "whole_focal_top_nominal_agree": false
+      },
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 15,
+          "top1_nominal_match": false
+        },
+        "nominal_label_has_named_determiner": true,
+        "query": "Q2",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 14,
+          "top1_nominal_match": false
+        },
+        "whole_focal_top_nominal_agree": true
+      }
+    ],
+    "combined": [
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "nominal_label_has_named_determiner": false,
+        "query": "Q1",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "whole_focal_top_nominal_agree": true
+      },
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 14,
+          "top1_nominal_match": false
+        },
+        "nominal_label_has_named_determiner": true,
+        "query": "Q2",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 12,
+          "top1_nominal_match": false
+        },
+        "whole_focal_top_nominal_agree": false
+      }
+    ],
+    "dinov2_frozen": [
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 3,
+          "top1_nominal_match": false
+        },
+        "nominal_label_has_named_determiner": false,
+        "query": "Q1",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 2,
+          "top1_nominal_match": false
+        },
+        "whole_focal_top_nominal_agree": true
+      },
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "nominal_label_has_named_determiner": true,
+        "query": "Q2",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "whole_focal_top_nominal_agree": true
+      }
+    ],
+    "shape": [
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 6,
+          "top1_nominal_match": false
+        },
+        "nominal_label_has_named_determiner": false,
+        "query": "Q1",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 1,
+          "top1_nominal_match": true
+        },
+        "whole_focal_top_nominal_agree": false
+      },
+      {
+        "focal": {
+          "first_reference_with_source_nominal_label_rank": 12,
+          "top1_nominal_match": false
+        },
+        "nominal_label_has_named_determiner": true,
+        "query": "Q2",
+        "whole": {
+          "first_reference_with_source_nominal_label_rank": 11,
+          "top1_nominal_match": false
+        },
+        "whole_focal_top_nominal_agree": true
+      }
+    ]
+  },
+  "model_eligible": false,
+  "pretraining_overlap": "unknown",
+  "query_photographer_groups_declared": 1,
+  "query_photos": 2,
+  "runtime": {
+    "elapsed_encoder_seconds": 9.869,
+    "opencv": "4.14.0",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3"
+  },
+  "schema": "finder-naso-cross-source-nominal-development-v1",
+  "scientific_validation": false,
+  "species_predictions_accepted": 0,
+  "status": "nominal_development_ranks_only_abstain",
+  "training_performed": false,
+  "usage": "development_only_not_independent"
+}

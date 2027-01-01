@@ -83,3 +83,8 @@ Arquivos originais, créditos, leituras e planos congelados privadamente,
 com verificação de integridade. A fonte acrescenta um exemplo com
 identificação nominal atribuída à bancada de desenvolvimento, não uma
 classe válida ou uma nova coorte científica.
+
+**Seguimento:** [ensaio SAIAB → FDA com DINOv2 e descritores fixos](NASO_SAIAB_FDA_CROSS_SOURCE_DEV_20270101.pt-BR.md),
+duas consultas pré-revisadas contra 32 referências controladas.
+Correspondências nominais, nenhuma decisão de espécie e nenhuma
+medida de acurácia independente.
