@@ -182,6 +182,7 @@ class CacheTest(unittest.TestCase):
         self.assertEqual(built["cached_reference_assets"],4)
         self.assertEqual(uncached,cached)
         self.assertEqual(uncached["status"],"abstain")
+        self.assertEqual(uncached["rights_hold_manifest_sha256"],hold_flags[-1])
 
     def test_cache_builder_blocks_stale_held_gallery_box_before_encoding(self):
         from finder_audit import source_photo_rights_hold as rights

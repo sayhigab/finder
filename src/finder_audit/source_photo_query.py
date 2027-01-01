@@ -216,6 +216,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "origin": origin, "view_rule": "whole_only" if crop is None else "whole_and_manual_crop_equal_weight",
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            **({} if holds_pin is None else {"rights_hold_manifest_sha256": holds_pin}),
             "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                         "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
             "reviewed_gallery_assets": len(gallery), "excluded_gallery_assets": len(gallery)-len(filtered),

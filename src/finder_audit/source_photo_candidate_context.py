@@ -128,8 +128,11 @@ def validate_copy_screen(screen, selected, minimum, available, withheld_by_conte
 
 def nominal_names(obj):
     need(isinstance(obj, dict))
-    extension = tuple(k for k in ("copy_screen", "context_copy_screen") if k in obj)
+    extension = tuple(k for k in ("copy_screen", "context_copy_screen", "rights_hold_manifest_sha256") if k in obj)
     keys(obj, (*FIELDS, *extension))
+    # A reported pin binds the receipt to the declared input; it is not an
+    # attestation of rights and cannot prove the caller used the latest file.
+    need("rights_hold_manifest_sha256" not in obj or sha(obj["rights_hold_manifest_sha256"]))
     need("context_copy_screen" not in obj or "copy_screen" in obj)
     need(obj["schema"] == SCHEMA and obj["status"] == "abstain" and obj["usage"] == USAGE
          and obj["pretraining_overlap"] == "unknown_not_certified"
@@ -285,6 +288,8 @@ def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
             "independence_certified": False, "unknown_rejection_validated": False,
             "confidence": None, "identified_taxon": None, "supported_taxonomic_rank": None,
             "dual_query_sha256": query_pin, "ledger_sha256": ledger_pin, "corpus_sha256": corpus_pin,
+            **({"rights_hold_manifest_sha256": obj["rights_hold_manifest_sha256"]}
+               if "rights_hold_manifest_sha256" in obj else {}),
             "dual_query_reason": obj["reason"],
             "copy_screen_status": obj["copy_screen"]["status"] if "copy_screen" in obj else "legacy_not_reported",
             **({"context_copy_screen_status":obj["context_copy_screen"]["status"]}

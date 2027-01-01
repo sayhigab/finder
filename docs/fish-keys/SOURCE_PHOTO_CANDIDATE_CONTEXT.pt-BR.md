@@ -93,7 +93,11 @@ consulta bloqueada de insuficiência de suporte.
 A resposta sempre contém `status: abstain`, identificação e rank
 suportado nulos, `confidence: null`, `inference_eligible: false` e as
 demais flags negativas de treino, modelo, independência, validação e
-rejeição de desconhecido. Os únicos pins emitidos são os artefatos JSON
-de consulta documental, ledger e corpus. Não emite nomes de arquivo ou
+rejeição de desconhecido. Os pins emitidos são os artefatos JSON de consulta
+documental, ledger e corpus, e o SHA-256 do manifesto de suspensões se o
+recibo dual o reportar. Esse último campo é validado sintaticamente e
+preservado; não constitui atestado de direitos, nem uma confirmação de que
+o manifesto é o mais recente. Recibos históricos sem o campo são aceitos
+sem alegar que o manifesto foi usado. Não emite nomes de arquivo ou
 caminhos privados, IDs de fotos, rankings, scores, limiares diagnósticos
 ou medidas inventadas.

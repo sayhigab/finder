@@ -183,6 +183,22 @@ class ContextTest(unittest.TestCase):
             mutant=copy.deepcopy(obj);mutant["context_copy_screen"][key]=val
             self.cli(self.flags(mutant), False)
 
+    def test_optional_rights_manifest_pin_preserved_without_certification(self):
+        self.corpus([fact("Acanthurus bahianus")])
+        obj=dual()
+        legacy=self.cli(self.flags(obj))
+        self.assertNotIn("rights_hold_manifest_sha256",legacy)
+        pin="1"*64
+        obj["rights_hold_manifest_sha256"]=pin
+        out=self.cli(self.flags(obj))
+        self.assertEqual(out["rights_hold_manifest_sha256"],pin)
+        self.assertEqual(legacy["candidates"],out["candidates"])
+        self.assertFalse(out["scientific_validation"])
+        self.assertFalse(out["independence_certified"])
+        for invalid in (None, True, "1"*63, "Z"*64, {}):
+            obj["rights_hold_manifest_sha256"]=invalid
+            self.cli(self.flags(obj),False)
+
     def test_legacy_and_explicit_off_are_distinct(self):
         self.corpus([fact("Acanthurus bahianus")])
         obj=dual()

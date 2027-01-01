@@ -87,7 +87,10 @@ DINO diretas, com ou sem cache, `--holds holds.json --holds-sha256 "$HOLDS_SHA25
 ao registro, exclusão de aliases digitais e recusa de caixas antigas com
 mídia em hold ocorrem antes da decodificação. Sem contexto, o par pode ser
 omitido apenas na reprodução histórica sem suspensão conhecida, não como
-verificação atual de direitos. A entrada integrada é recomendada para novas consultas.
+verificação atual de direitos. Quando fornecido, o SHA-256 do manifesto
+verificado acompanha a resposta e seu contexto documental offline. Recibos
+históricos sem esse campo continuam legíveis, sem atestado de direitos. A
+entrada integrada é recomendada para novas consultas.
 
 ## Guarda opcional de cópias digitais
 

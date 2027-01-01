@@ -136,6 +136,7 @@ class QueryTest(unittest.TestCase):
         self.assertEqual(calls,[1,5])
         self.assertEqual(out["reviewed_gallery_assets"],4)
         self.assertEqual(out["status"],"abstain")
+        self.assertEqual(out["rights_hold_manifest_sha256"],hp)
 
     def test_copy_guard_withholds_nominal_suggestions(self):
         from PIL import Image, ImageOps

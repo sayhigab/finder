@@ -47,8 +47,10 @@ DINOv2-small congelado em CPU, revisão
 já documentados no protocolo. O comando exige os artefatos locais, sem rede
 nem fallback. A configuração deve ter SHA-256
 `1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d`.
-Os dois SHA do registro/caixas são emitidos, mas o pin da foto privada da
-consulta, IDs, URLs, caminhos, imagens e escores não são emitidos.
+Os SHA do registro/caixas e, quando fornecido e verificado, o do manifesto
+de suspensões são emitidos; o pin da foto privada da consulta, IDs, URLs,
+caminhos, imagens e escores não são emitidos. O pin do manifesto registra
+qual entrada foi usada, sem certificar a autoridade ou a atualidade dos direitos.
 
 Opcional: `--query-box 100 100 900 900` declara manualmente a caixa da consulta
 [x0,y0,x1,y1] com inteiros normalizados 0–1000 na orientação EXIF. A área mínima
