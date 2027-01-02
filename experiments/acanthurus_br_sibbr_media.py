@@ -107,7 +107,8 @@ def gbif_ids(tid):
 
 
 def aggregate(rows, source, bbox, gbif, name, tid):
-    out=Counter()
+    out=Counter({k:0 for k in ("unresolved_original","duplicate_original",
+        "index_resource_license_mismatch","strict_source_outside_bbox_and_gbif")})
     licenses=Counter()
     providers=Counter()
     media=set()

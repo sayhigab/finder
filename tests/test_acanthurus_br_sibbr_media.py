@@ -38,7 +38,7 @@ class TestSiBBr(unittest.TestCase):
         self.assertEqual(result["nc_index_with_permissive_source_photo"],1)
         self.assertEqual(result["strict_current_source_metadata"],1)
         self.assertEqual(result["gbif_original_overlap"],1)
-        self.assertNotIn("strict_source_outside_bbox_and_gbif",result)
+        self.assertEqual(result["strict_source_outside_bbox_and_gbif"],0)
 
     def test_non_source_index_not_promoted(self):
         row=index_row(raw_institutionCode="unverified institution")
