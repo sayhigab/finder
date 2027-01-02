@@ -1,0 +1,78 @@
+{
+  "annotation_images": 77689,
+  "annotations": 115295,
+  "anonymous_locations": 10,
+  "archive_index": {
+    "central_bytes": 10027751,
+    "central_offset": 7684906952,
+    "directories": 1,
+    "entries": 77740,
+    "files": 77739,
+    "linked_annotated_images": 77689,
+    "max_image_bytes": 321436,
+    "unannotated_files": 50,
+    "unmatched_or_duplicate_annotated": 0
+  },
+  "box_counts": {
+    "crab": 5285,
+    "fish": 56158,
+    "fish_or_crab": 5927,
+    "unknown": 620
+  },
+  "boxes_outside_bounds": 145,
+  "brazilian_independent_validation": false,
+  "filename_prefix_proxies": 859,
+  "image_label_counts": {
+    "crab": 4907,
+    "empty": 47305,
+    "fish": 22659,
+    "fish_or_crab": 2558,
+    "unknown": 260
+  },
+  "location_strata": 73,
+  "matched_fish_empty_group_counts_sorted": [
+    0,
+    2,
+    23,
+    31,
+    35,
+    40,
+    42,
+    48,
+    52,
+    76
+  ],
+  "overlap_counts": {
+    "fish_crab": {
+      "location_prefix_strata": 39,
+      "location_strata": 34,
+      "locations": 8,
+      "prefixes": 39
+    },
+    "fish_empty": {
+      "location_prefix_strata": 349,
+      "location_strata": 64,
+      "locations": 9,
+      "prefixes": 349
+    },
+    "fish_empty_crab": {
+      "location_prefix_strata": 36,
+      "location_strata": 34,
+      "locations": 8,
+      "prefixes": 36
+    }
+  },
+  "photo_pixels_accessed": false,
+  "presence_validation": false,
+  "schema": "finder-noaa-presence-metadata-preflight-v1",
+  "snapshot_pins": {
+    "annotations_json_sha256": "62dcf2bc8b3d7bd6cf7ce20e34072f530f96e8ee69067b20dd0d2541f9025d5e",
+    "annotations_zip_sha256": "d80d082c4b59a544392fe313d13b1e8855ad4c586a7a6c1e0a1e62bb7d6fbb65",
+    "central_directory_sha256": "b44abb392d3df5534d4c1f6a5a04ad4446db041bcd30cf7b6c534db7ef06c88d",
+    "media_zip_generation": "1661894553819126",
+    "media_zip_object_bytes": 7694934801,
+    "zip_tail_sha256": "a96e1e22424efbae7e41b7dec9ae234ef97d9e66e9a600492fc51f6265de9327"
+  },
+  "species_validation": false,
+  "training_performed": false
+}

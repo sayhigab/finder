@@ -1,0 +1,36 @@
+Finder: NOAA Puget Sound generic fish-presence developmental pilot
+Freeze before accessing any media pixels or model outputs.
+Scope: NOAA source labelled fish vs empty only; a binary generic presence
+probe and source-transfer limitations. No species classification, no
+Brazilian validation, no taxon training, no de-anonymization, no media
+redistribution, no replace Acanthurus. Snapshot pins from metadata preflight.
+The published randomized location labels are group proxies, not proven
+independent sites or cameras. Filename prefix rsplit('_',2)[0] is a proxy
+for recording; no temporal independence claim.
+Select locations with at least 20 mixed fish/empty groups, where a group
+is (location, filename prefix, habitat type, filter, visibility). Hash
+order canonical JSON with fixed domain finder-noaa-presence-v1. First four
+locations development, next two calibration, final two held. Choose 20
+groups/location ordered by SHA256 with domain group; one image per class
+per group by SHA256 domain image. Separate ignored weak/empty-only
+locations for descriptive controls only. Do not inspect actual locations.
+Crab controls optional/separate report: from up to three distinct mixed
+fish/empty/crab groups per location ordered by same group hash, one crab
+image selected by same image hash; not considered empty. Unknown and
+fish_or_crab excluded. Do not add replacements after viewing images.
+All chosen media acquired by exact-generation ranges under 1 MiB per image
+member; central metadata pin, ZIP stored only, local headers, CRC32, image
+byte SHA, dimensions, decoded image content type, and exact/near duplicate
+cross-location checks mandatory before any feature extraction. If invalid
+or near-duplicate crossing split, quarantine affected groups, report
+attrition, no resampling from viewed images. Do not access all 7.7 GB.
+Compare metadata-only/constant baseline, existing pinned DINOv2 CPU FP32
+embedding with simple L2-regularized logistic regression, and fixed
+generic detector baseline only if model license, runtime, and weights
+already verified. Use no taxon gallery. No model choice or tuning on held.
+Calibrate threshold with two calibration locations, report every held
+location separately, fish recall, empty specificity, balanced accuracy,
+and crab controls separately. Domain limitations (empty labels do not
+prove absence, repeated recordings, location proxy, NOAA environments
+not Brazilian). No release gate or accuracy claim until independently
+validated for deployment domain. No public media or source IDs.
