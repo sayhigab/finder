@@ -1,0 +1,105 @@
+{
+  "biological_independence_certified": false,
+  "ciufpb_dataverse": {
+    "dataset_license": "CC BY-NC-SA 4.0",
+    "file_count": 2,
+    "file_extensions": {
+      ".csv": 2
+    },
+    "pixels_downloaded": false,
+    "release": "2026-03-24T13:23:45Z",
+    "version": "2.6"
+  },
+  "direct_acanthurus_country_totals": {
+    "Austrália": 1,
+    "Brasil": 67,
+    "missing": 7
+  },
+  "direct_acanthurus_rows": 75,
+  "direct_acanthurus_species_literals": {
+    "bahianus": 24,
+    "chirurgos": 1,
+    "chirurgus": 26,
+    "coeruleus": 11,
+    "hepatus": 5,
+    "sp.": 7,
+    "triostegus": 1
+  },
+  "direct_csv_has_media_column": false,
+  "direct_dwc_and_csv_identifiers_names_country_agree": true,
+  "direct_dwc_has_media_column": false,
+  "direct_media_rights_certified": false,
+  "direct_teuthis_rows": 7,
+  "direct_teuthis_species_literals": {
+    "Teuthis bahianus": 6,
+    "Teuthis hepatus": 1
+  },
+  "per_target": {
+    "bahianus": {
+      "catalog_name_or_country_discrepancies": 0,
+      "direct_ethanol_positive_lots": 22,
+      "direct_ethanol_specimen_count_field_sum": 50,
+      "direct_literal_br_lots": 22,
+      "direct_literal_br_not_in_species_gbif_query": 7,
+      "direct_notes_with_photo_or_url_marker": 0,
+      "direct_skeleton_specimen_count_field_sum": 0,
+      "direct_year_2024_or_later": 0,
+      "direct_year_present": 16,
+      "direct_year_range": [
+        1944,
+        2013
+      ],
+      "eligible_new_photos": 0,
+      "exact_catalog_literal_country_agreement": 15,
+      "gbif_br_records": 18,
+      "gbif_not_in_either_direct_export": 0,
+      "gbif_records_with_media": 0,
+      "historical_name_catalog_correspondences_not_relabelled": 3
+    },
+    "chirurgus": {
+      "catalog_name_or_country_discrepancies": 1,
+      "direct_ethanol_positive_lots": 23,
+      "direct_ethanol_specimen_count_field_sum": 89,
+      "direct_literal_br_lots": 24,
+      "direct_literal_br_not_in_species_gbif_query": 12,
+      "direct_notes_with_photo_or_url_marker": 0,
+      "direct_skeleton_specimen_count_field_sum": 1,
+      "direct_year_2024_or_later": 0,
+      "direct_year_present": 16,
+      "direct_year_range": [
+        1958,
+        2023
+      ],
+      "eligible_new_photos": 0,
+      "exact_catalog_literal_country_agreement": 12,
+      "gbif_br_records": 13,
+      "gbif_not_in_either_direct_export": 0,
+      "gbif_records_with_media": 0,
+      "historical_name_catalog_correspondences_not_relabelled": 0
+    },
+    "coeruleus": {
+      "catalog_name_or_country_discrepancies": 0,
+      "direct_ethanol_positive_lots": 11,
+      "direct_ethanol_specimen_count_field_sum": 17,
+      "direct_literal_br_lots": 11,
+      "direct_literal_br_not_in_species_gbif_query": 5,
+      "direct_notes_with_photo_or_url_marker": 0,
+      "direct_skeleton_specimen_count_field_sum": 0,
+      "direct_year_2024_or_later": 0,
+      "direct_year_present": 9,
+      "direct_year_range": [
+        1944,
+        2002
+      ],
+      "eligible_new_photos": 0,
+      "exact_catalog_literal_country_agreement": 6,
+      "gbif_br_records": 6,
+      "gbif_not_in_either_direct_export": 0,
+      "gbif_records_with_media": 0,
+      "historical_name_catalog_correspondences_not_relabelled": 0
+    }
+  },
+  "pilot_photos_admitted": 0,
+  "schema": "finder-cardume-catalog-preflight-v1",
+  "training_performed": false
+}
