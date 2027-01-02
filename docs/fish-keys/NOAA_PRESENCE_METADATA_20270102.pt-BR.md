@@ -72,3 +72,7 @@ e [seleção](NOAA_PRESENCE_SELECTION_DEV_AGGREGATE.json).
 Código: experiments/noaa_presence_metadata.py e
 experiments/noaa_presence_select.py. Originais, IDs de mídia,
 localizações, recortes, pesos e vetores não incluídos.
+
+Retomada: [aquisição seletiva e checkpoint privado](NOAA_PRESENCE_ACQUISITION_20270102.pt-BR.md)
+concluíram a primeira restauração de 32 originais; os resultados de
+presença seguem pendentes.
