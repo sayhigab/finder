@@ -221,6 +221,11 @@ def nominal_names(obj):
 def complete_page(knowledge, ledger, ledger_pin, corpus_pin, name):
     target = NAMES[name]
     out = c.query(knowledge, ledger, ledger_pin, target, limit=c.MAX_LIMIT, offset=0)
+    return _validated_page(out, ledger_pin, corpus_pin, name)
+
+
+def _validated_page(out, ledger_pin, corpus_pin, name):
+    target = NAMES[name]
     provenance = out["authority_provenance"]
     page = out["pagination"]
     records = out["records"]
@@ -274,12 +279,14 @@ def from_receipt_bytes(raw, query_pin, knowledge, ledger, ledger_pin, corpus_pin
 def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
     need(sha(ledger_pin) and sha(corpus_pin))
     names = nominal_names(obj)
+    # Even an empty abstention checks the pins with a documentary query.
+    # A shared read does not share or relax any candidate's identity rules.
+    queried = names or ["Acanthurus bahianus"]
+    pages = c.query_many(knowledge, ledger, ledger_pin, [NAMES[name] for name in queried],
+                         limit=c.MAX_LIMIT, offset=0)
     result = []
-    for name in names or ["Acanthurus bahianus"]:
-        # Even an abstention with empty lists independently verifies ledger
-        # and corpus pins with a bounded documentary query. No unstated
-        # candidate or facts are emitted in that case.
-        provenance, rows = complete_page(knowledge, ledger, ledger_pin, corpus_pin, name)
+    for name in queried:
+        provenance, rows = _validated_page(pages[NAMES[name]], ledger_pin, corpus_pin, name)
         if names:
             result.append(documentary_context(name, provenance, rows))
     return {"schema": "finder-source-photo-candidate-context-v1", "status": "abstain",

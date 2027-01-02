@@ -21,6 +21,7 @@ MAX_TOTAL = 256 * 1024 * 1024
 MAX_ROWS = 200_000
 MAX_LINE = 64 * 1024
 MAX_LIMIT = 200
+MAX_TARGETS = 8
 OBSERVATIONS = ("lateral", "extended_lateral", "calibrated_lateral",
                 "macro_lateral", "specimen_exam", "laboratory_larva")
 KEY_STEM = re.compile(r"(KEY-[0-9]+)(?:-.+)?\Z")
@@ -44,7 +45,8 @@ def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def _ledger(path, digest, target):
+def _ledger_many(path, digest, targets):
+    """Validate one exact authority snapshot for every requested species."""
     _need(isinstance(digest, str) and HEX64.fullmatch(digest), "Exact ledger SHA-256 required")
     payload, actual = _load(path, MAX_LEDGER, digest)
     _need(payload.get("schema_version") == "1.0"
@@ -58,13 +60,15 @@ def _ledger(path, digest, target):
     mappings = payload.get("species_mappings")
     _need(isinstance(nodes, dict) and isinstance(mappings, list)
           and len(mappings) <= MAX_ROWS, "Invalid species ledger")
-    node = nodes.get(str(target))
-    _need(_id(target) and isinstance(node, dict) and node.get("rank") == "species"
-          and _text(node.get("name")), "Requested accepted species ID not found")
-    name = node["name"]
+    names = {}
+    for target in targets:
+        node = nodes.get(str(target))
+        _need(_id(target) and isinstance(node, dict) and node.get("rank") == "species"
+              and _text(node.get("name")), "Requested accepted species ID not found")
+        names[target] = node["name"]
     index = defaultdict(list)
-    target_names = {name}
-    direct = []
+    target_names = {target: {name} for target, name in names.items()}
+    verified = set()
     for rec in mappings:
         _need(isinstance(rec, dict) and _text(rec.get("report"))
               and _text(rec.get("name_in_source")) and _text(rec.get("status"))
@@ -82,17 +86,25 @@ def _ledger(path, digest, target):
             _need(source_id == accepted_id and rec["name_in_source"] == rec["accepted_name"],
                   "Accepted mapping is not an exact identity")
         index[(rec["report"], rec["name_in_source"])].append(rec)
-        if rec["accepted_aphia_id"] == target:
+        if accepted_id in names:
+            name = names[accepted_id]
             _need(rec.get("accepted_name") == name, "Contradictory target accepted name")
-            target_names.add(rec["name_in_source"])
-            if (rec["status"] == "accepted" and rec.get("aphia_id_in_source") == target
+            target_names[accepted_id].add(rec["name_in_source"])
+            if (rec["status"] == "accepted" and source_id == accepted_id
                     and rec["name_in_source"] == name):
-                direct.append(rec)
-    _need(direct, "No direct accepted-name verification for requested species")
-    return {"authority": payload["authority"], "snapshot": snapshot,
-            "citation": payload["citation"], "ledger_sha256": actual,
-            "license": payload.get("license"), "accepted_aphia_id": target,
-            "accepted_name": name, "rank": "species"}, index, target_names
+                verified.add(accepted_id)
+    _need(verified == set(targets), "No direct accepted-name verification for requested species")
+    provenances = {target: {"authority": payload["authority"], "snapshot": snapshot,
+                   "citation": payload["citation"], "ledger_sha256": actual,
+                   "license": payload.get("license"), "accepted_aphia_id": target,
+                   "accepted_name": name, "rank": "species"}
+                   for target, name in names.items()}
+    return provenances, index, target_names
+
+
+def _ledger(path, digest, target):
+    provenances, index, names = _ledger_many(path, digest, (target,))
+    return provenances[target], index, names[target]
 
 
 def _report(stem, index, name):
@@ -166,24 +178,40 @@ def _files(root):
     return files
 
 
-def query(knowledge, species_ledger, ledger_sha256, accepted_aphia_id, *,
-          character_id=None, modality=None, limit=50, offset=0):
-    """Return a bounded page of exact documentary records; never score a fish."""
+def query_many(knowledge, species_ledger, ledger_sha256, accepted_aphia_ids, *,
+               character_id=None, modality=None, limit=50, offset=0):
+    """Bounded documentary pages from one exact ledger and one corpus scan.
+
+    Every returned target retains independent exclusion counts, identity rules,
+    and pagination. No rank expansion, shared candidate score, or merged facts.
+    """
+    _need(isinstance(accepted_aphia_ids, (tuple, list))
+          and 1 <= len(accepted_aphia_ids) <= MAX_TARGETS
+          and all(_id(target) for target in accepted_aphia_ids)
+          and len(set(accepted_aphia_ids)) == len(accepted_aphia_ids),
+          "Invalid bounded list of unique accepted species IDs")
+    targets = tuple(accepted_aphia_ids)
     _need(type(limit) is int and 1 <= limit <= MAX_LIMIT
           and type(offset) is int and 0 <= offset <= MAX_ROWS, "Invalid pagination")
     _need(character_id is None or (_text(character_id) and len(character_id) <= 160),
           "Invalid exact character ID")
     _need(modality is None or modality in OBSERVATIONS, "Unsupported observation modality")
-    provenance, index, target_names = _ledger(species_ledger, ledger_sha256, accepted_aphia_id)
-    selected = []
-    excluded = {"explicitly_ineligible": 0, "identity_not_exact": 0,
-                "rank_or_scope_unresolved": 0, "license_not_supported": 0}
-    total = rows = bytes_read = 0
+    provenances, index, target_names = _ledger_many(species_ledger, ledger_sha256, targets)
+    by_name = defaultdict(list)
+    for target in targets:
+        for name in target_names[target]:
+            by_name[name].append(target)
+    selected = {target: [] for target in targets}
+    excluded = {target: {"explicitly_ineligible": 0, "identity_not_exact": 0,
+                         "rank_or_scope_unresolved": 0, "license_not_supported": 0}
+                for target in targets}
+    totals = {target: 0 for target in targets}
+    rows = bytes_read = 0
     files = _files(knowledge)
     corpus = hashlib.sha256()
     for path in files:
-        # No-follow at open, not only at discovery. Stay on the regular file
-        # already opened even if a path is replaced while scanning.
+        # Same bounded, no-follow regular file read; all pages share these
+        # exact opened bytes, rather than separately reopening each candidate.
         _need(hasattr(os, "O_NOFOLLOW"), "No-follow local file reads unavailable")
         with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
             before = os.fstat(stream.fileno())
@@ -203,44 +231,51 @@ def query(knowledge, species_ledger, ledger_sha256, accepted_aphia_id, *,
             row = json.loads(line.decode("utf-8"), object_pairs_hook=_unique,
                              parse_constant=_invalid_constant)
             _need(isinstance(row, dict) and _text(row.get("taxon")), "Invalid fact identity")
-            if (row["taxon"] not in target_names
+            matching_targets = by_name.get(row["taxon"])
+            if (not matching_targets
                     or (character_id is not None and row.get("character_id") != character_id)
                     or (modality is not None and row.get("observation") != modality)):
                 continue
             _validate_fact(row)
-            # Classify each exclusion once, so these counts describe the
-            # requested names + exact filters, not the entire corpus.
-            if row.get("inference_eligible") is False:
-                excluded["explicitly_ineligible"] += 1
-                continue
-            if (row.get("rank", "species") != "species"
-                    or row.get("taxon_rank", "species") != "species"
-                    or row.get("taxon_rank_claim", "species_as_published") != "species_as_published"):
-                excluded["rank_or_scope_unresolved"] += 1
-                continue
-            _, matches = _report(path.stem, index, row["taxon"])
-            if (len(matches) != 1 or matches[0].get("status") != "accepted"
-                    or matches[0].get("accepted_aphia_id") != accepted_aphia_id
-                    or matches[0].get("aphia_id_in_source") != accepted_aphia_id
-                    or row["taxon"] != provenance["accepted_name"]):
-                excluded["identity_not_exact"] += 1
-                continue
-            if not _license_allowed(row["source"]["license"]):
-                excluded["license_not_supported"] += 1
-                continue
-            if offset <= total < offset + limit:
-                selected.append({"corpus_file": path.name, "line": number,
-                                 "file_sha256": file_digest,
-                                 "identity_mapping": matches[0], "fact": row})
-            total += 1
-    return {"schema": SCHEMA, "authority_provenance": provenance,
+            # Aliases may mention multiple target identities: classify the
+            # row independently for every affected target, not by a union
+            # of names or any candidate's accepted identity.
+            for target in matching_targets:
+                if row.get("inference_eligible") is False:
+                    excluded[target]["explicitly_ineligible"] += 1
+                    continue
+                if (row.get("rank", "species") != "species"
+                        or row.get("taxon_rank", "species") != "species"
+                        or row.get("taxon_rank_claim", "species_as_published") != "species_as_published"):
+                    excluded[target]["rank_or_scope_unresolved"] += 1
+                    continue
+                _, matches = _report(path.stem, index, row["taxon"])
+                if (len(matches) != 1 or matches[0].get("status") != "accepted"
+                        or matches[0].get("accepted_aphia_id") != target
+                        or matches[0].get("aphia_id_in_source") != target
+                        or row["taxon"] != provenances[target]["accepted_name"]):
+                    excluded[target]["identity_not_exact"] += 1
+                    continue
+                if not _license_allowed(row["source"]["license"]):
+                    excluded[target]["license_not_supported"] += 1
+                    continue
+                if offset <= totals[target] < offset + limit:
+                    selected[target].append({"corpus_file": path.name, "line": number,
+                                             "file_sha256": file_digest,
+                                             "identity_mapping": matches[0], "fact": row})
+                totals[target] += 1
+    digest = corpus.hexdigest()
+    results = {}
+    for target in targets:
+        total, records = totals[target], selected[target]
+        results[target] = {"schema": SCHEMA, "authority_provenance": provenances[target],
             "query": {"character_id": character_id, "modality": modality},
             "pagination": {"limit": limit, "offset": offset, "total_matches": total,
-                           "returned": len(selected),
-                           "next_offset": offset + len(selected) if offset + len(selected) < total else None},
+                           "returned": len(records),
+                           "next_offset": offset + len(records) if offset + len(records) < total else None},
             "corpus": {"files_scanned": len(files), "rows_scanned": rows,
-                       "ordered_names_and_bytes_sha256": corpus.hexdigest()},
-            "excluded": excluded, "records": selected,
+                       "ordered_names_and_bytes_sha256": digest},
+            "excluded": excluded[target], "records": records,
             "documentary_only": True, "scientific_validation": False,
             "limitations": ["No inference, ranking or taxonomic reidentification.",
                             "Unobserved or unavailable characters are not absent.",
@@ -248,6 +283,15 @@ def query(knowledge, species_ledger, ledger_sha256, accepted_aphia_id, *,
                             "Accepted name mapping checks nominal identity for that report, not vouchers.",
                             "Declared permissive rights are not an independent license audit.",
                             "Missing inference_eligible flag is not an affirmation of eligibility."]}
+    return results
+
+
+def query(knowledge, species_ledger, ledger_sha256, accepted_aphia_id, *,
+          character_id=None, modality=None, limit=50, offset=0):
+    """Return a bounded page of exact documentary records; never score a fish."""
+    return query_many(knowledge, species_ledger, ledger_sha256, (accepted_aphia_id,),
+                      character_id=character_id, modality=modality, limit=limit,
+                      offset=offset)[accepted_aphia_id]
 
 
 def add_arguments(parser):

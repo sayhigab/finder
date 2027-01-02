@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from finder_audit import taxonomic_context as context
 from finder_audit.taxonomic_reconcile import SPECIES_LEDGER_AUTHORITY, _ledger_citation
@@ -84,6 +85,54 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(self.query(offset=20)["records"], [])
         self.assertTrue(page["documentary_only"])
         self.assertFalse(page["scientific_validation"])
+
+    def test_batch_matches_separate_pages_and_reads_once(self):
+        self.payload["species_mappings"].extend([
+            mapping("KEY-1", "Shared old", 98, 10, "historical_combination"),
+            mapping("KEY-1", "Shared old", 99, 11, "historical_combination"),
+        ])
+        self.pin()
+        self.write("KEY-1-data.jsonl", fact(), fact(name="Example beta"),
+                   fact(name="Shared old"), fact(inference_eligible=False))
+        self.write("KEY-2-data.jsonl", fact(scope="Second source"), fact(character_id="other"))
+        kwargs = dict(character_id="body_depth", modality="calibrated_lateral", limit=1)
+        for offset in (0, 1, 5):
+            expected = {target: context.query(self.knowledge, self.ledger, self.digest, target,
+                                               offset=offset, **kwargs) for target in (10, 11)}
+            with patch.object(context, "_load", wraps=context._load) as load, \
+                 patch.object(context, "_files", wraps=context._files) as files:
+                actual = context.query_many(self.knowledge, self.ledger, self.digest, [10, 11],
+                                            offset=offset, **kwargs)
+            self.assertEqual(load.call_count, 1)
+            self.assertEqual(files.call_count, 1)
+            self.assertEqual(actual, expected)
+            self.assertEqual(actual[10]["excluded"]["identity_not_exact"], 1)
+            self.assertEqual(actual[11]["excluded"]["identity_not_exact"], 1)
+            self.assertEqual(actual[10]["excluded"]["explicitly_ineligible"], 1)
+            self.assertEqual(actual[11]["excluded"]["explicitly_ineligible"], 0)
+            self.assertEqual(actual[10]["pagination"]["total_matches"], 2)
+            self.assertEqual(actual[11]["pagination"]["total_matches"], 1)
+            self.assertEqual(actual[10]["corpus"], actual[11]["corpus"])
+
+    def test_batch_rejects_invalid_any_target_and_limits(self):
+        self.write("KEY-1-data.jsonl", fact())
+        for targets in ([], [10, 10], [10, 12], [10, 99], [10, True],
+                        "10", None, list(range(10, 19))):
+            with self.subTest(targets=targets):
+                with self.assertRaises(ValueError):
+                    context.query_many(self.knowledge, self.ledger, self.digest, targets)
+        with self.assertRaises(ValueError):
+            context.query_many(self.knowledge, self.ledger, "f"*64, [10, 11])
+
+    def test_batch_preserves_no_follow_and_fails_all_on_invalid_target_fact(self):
+        self.write("KEY-1-data.jsonl", fact(), fact(name="Example beta", operator="bad"))
+        self.assertEqual(self.query()["pagination"]["total_matches"], 1)
+        with self.assertRaises(ValueError):
+            context.query_many(self.knowledge, self.ledger, self.digest, [10, 11])
+        self.write("KEY-1-data.jsonl", fact())
+        (self.knowledge/"KEY-2-link.jsonl").symlink_to(self.knowledge/"KEY-1-data.jsonl")
+        with self.assertRaises(ValueError):
+            context.query_many(self.knowledge, self.ledger, self.digest, [10, 11])
 
     def test_filters_and_exclusions_are_exact_and_disjoint(self):
         sa = copy.deepcopy(fact())
