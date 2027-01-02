@@ -33,10 +33,21 @@ Git, basenames simples, regulares 0600, sem links. Foto RGB JPEG/PNG de
 sem downloads nem fallback em pickle inseguro. Caixa manual facultativa
 normalizada 0–1000 após orientação EXIF, área≥5%, recorte≥160×90.
 
+Desde 02/01/2027, os dois contrastes exigem também o registro e manifesto
+de retenções atuais, ambos com pin, inclusive se não houver retenções.
+O mesmo preflight de metadados do upload rejeita a identidade digital
+retida (incluindo alias vinculado), conflito taxonômico ou contexto
+documental conhecido **antes de ler/decodificar a consulta**. Não lê
+originais da galeria nem usa seus rótulos como prompts; a identidade
+da foto não registrada continua não certificada. O recibo vincula os
+dois pins e mantém `rights_authority_certified: false`.
+
 ```bash
 PYTHONPATH=src python -m finder_audit.source_photo_catalog_genus_contrast \
   --private-root /absolute/private-dev \
   --query development.png --query-sha256 "$QUERY_SHA256" \
+  --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
+  --holds holds.json --holds-sha256 "$HOLDS_SHA256" \
   --catalog catalog.json --catalog-sha256 "$CATALOG_SHA256" \
   --bioclip-weights model.bin --bioclip-config open_clip_config.json \
   --usage development_only_not_independent \

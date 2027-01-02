@@ -87,6 +87,9 @@ class CatalogValidation(unittest.TestCase):
 class CatalogCLI(unittest.TestCase):
     setUp = fixture_cli.GenusCLI.setUp
     put = fixture_cli.GenusCLI.put
+    row = fixture_cli.GenusCLI.row
+    jsonfile = fixture_cli.GenusCLI.jsonfile
+    metadata = fixture_cli.GenusCLI.metadata
 
     def call(self, obj=None, *, expect=0, extra=(), bad_pin=False):
         data = raw(fixture() if obj is None else obj)
@@ -124,6 +127,8 @@ class CatalogCLI(unittest.TestCase):
         result, seen = self.call(extra=["--query-box","100","100","900","900"])
         self.assertEqual(seen, [(400,240),(320,192)])
         self.assertEqual(result["status"], "abstain")
+        self.assertEqual(result["rights_hold_manifest_sha256"], self.flags[-1])
+        self.assertFalse(result["rights_authority_certified"])
         self.assertEqual(result["candidate_genus_count"], 3)
         self.assertEqual(result["documentary_family_count"], 2)
         for key in ("catalog_authenticity_certified", "model_eligible", "scientific_validation", "training_performed",

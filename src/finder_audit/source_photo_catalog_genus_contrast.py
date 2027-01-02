@@ -106,9 +106,12 @@ def nominal_ranking(image, text, rows):
     return ranking
 
 
-def run(root, query_file, query_pin, catalog_file, catalog_pin, weights, config, usage, query_box=None):
-    if usage != r.USAGE or len({query_file, catalog_file, weights, config}) != 4:
-        r.fail("Explicit development-only usage and distinct files required")
+def run(root, query_file, query_pin, catalog_file, catalog_pin, weights, config, usage, query_box=None, *,
+        registry, registry_pin, hold_file, hold_pin):
+    if usage != r.USAGE:
+        r.fail("Explicit development-only usage required")
+    g.query_preflight(root, query_pin, registry, registry_pin, hold_file, hold_pin,
+                      [query_file, catalog_file, weights, config])
     with v._root_fd(root) as fd:
         data = v._private_read(fd, catalog_file, MAX_CATALOG_BYTES, "finite genus catalog")
         v._pin(data, catalog_pin, "finite genus catalog")
@@ -137,7 +140,8 @@ def run(root, query_file, query_pin, catalog_file, catalog_pin, weights, config,
                 results.append({"view": name, "prompt_rankings": alternatives})
     return {"schema": SCHEMA, "status": "abstain", "usage": r.USAGE, "rule": RULE,
             "reason": "finite_unvalidated_prompt_contrast_unknown_rejection_not_validated",
-            "catalog_sha256": catalog_pin, "catalog_authenticity_certified": False,
+            "catalog_sha256": catalog_pin, "registry_sha256": registry_pin,
+            "rights_hold_manifest_sha256": hold_pin, "rights_authority_certified": False, "catalog_authenticity_certified": False,
             "candidate_genus_count": len(rows), "documentary_family_count": len({row["family_aphia_id"] for row in rows}),
             "family_rule": "catalog_lineage_of_nominal_genus_not_family_inference", "text_batch_size": BATCH,
             "encoder": {"name": b.BIOCLIP, "revision": b.REVISION,
@@ -151,14 +155,17 @@ def run(root, query_file, query_pin, catalog_file, catalog_pin, weights, config,
 def main(argv=None):
     parser = g.Parser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
-    for name in ("query", "query-sha256", "catalog", "catalog-sha256", "bioclip-weights", "bioclip-config"):
+    for name in ("query", "query-sha256", "catalog", "catalog-sha256", "bioclip-weights", "bioclip-config",
+                 "registry", "registry-sha256", "holds", "holds-sha256"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.query, a.query_sha256, a.catalog, a.catalog_sha256,
-                     a.bioclip_weights, a.bioclip_config, a.usage, a.query_box)
+                     a.bioclip_weights, a.bioclip_config, a.usage, a.query_box,
+                     registry=a.registry, registry_pin=a.registry_sha256,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Catalog contrast blocked: invalid private inputs, catalog, pins, crop, or local CPU encoder.",

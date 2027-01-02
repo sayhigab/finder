@@ -16,6 +16,7 @@ from . import source_photo_bioclip as b
 from . import source_photo_bioclip_trait as t
 from . import source_photo_query as q
 from . import source_photo_registry as r
+from . import source_photo_crop_binding as binding
 
 SCHEMA = "finder-source-photo-genus-contrast-v1"
 GENERA = ("Abudefduf", "Acanthurus", "Chaetodon", "Haemulon", "Halichoeres",
@@ -58,9 +59,24 @@ def nominal_ranking(image, text):
     return ranking
 
 
-def run(root, query_file, query_pin, weights, config, usage, query_box=None):
-    if usage != r.USAGE or len({query_file, weights, config}) != 3:
-        r.fail("Explicit development-only usage and distinct files required")
+def query_preflight(root, query_pin, registry, registry_pin, hold_file, hold_pin, ancillary):
+    # Query-only comparators used to have no current rights context.
+    # The same pinned metadata-only policy as upload is sufficient here:
+    # known held/ambiguous/contextual source identity cannot be scored.
+    if (not h._sha(query_pin) or not h._sha(registry_pin) or not h._sha(hold_pin)
+            or registry is None or hold_file is None
+            or len(set(ancillary + [registry, hold_file])) != len(ancillary) + 2):
+        r.fail("Distinct current registry, rights hold and pins required")
+    if binding.source_policy(root, registry, registry_pin, hold_file, hold_pin, query_pin, query_pin):
+        r.fail("Known documentary context is not a focal query")
+
+
+def run(root, query_file, query_pin, weights, config, usage, query_box=None, *,
+        registry, registry_pin, hold_file, hold_pin):
+    if usage != r.USAGE:
+        r.fail("Explicit development-only usage required")
+    query_preflight(root, query_pin, registry, registry_pin, hold_file, hold_pin,
+                    [query_file, weights, config])
     with v._root_fd(root) as fd:
         raw = v._private_read(fd, query_file, h.MAX_IMAGE_BYTES, "development query")
         v._pin(raw, query_pin, "development query")
@@ -87,7 +103,8 @@ def run(root, query_file, query_pin, weights, config, usage, query_box=None):
                 results.append({"view": name, "prompt_rankings": alternatives})
     return {"schema": SCHEMA, "status": "abstain", "usage": r.USAGE, "rule": RULE,
             "reason": "finite_unvalidated_prompt_contrast_unknown_rejection_not_validated",
-            "prompts_sha256": prompts_pin(), "candidate_genera": list(GENERA),
+            "prompts_sha256": prompts_pin(), "registry_sha256": registry_pin,
+            "rights_hold_manifest_sha256": hold_pin, "rights_authority_certified": False, "candidate_genera": list(GENERA),
             "encoder": {"name": b.BIOCLIP, "revision": b.REVISION,
                         "weights_sha256": b.WEIGHTS_SHA256, "config_sha256": b.CONFIG_SHA256},
             "model_eligible": False, "training_performed": False, "scientific_validation": False,
@@ -105,14 +122,16 @@ class Parser(argparse.ArgumentParser):
 def main(argv=None):
     parser = Parser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
-    for name in ("query", "query-sha256", "bioclip-weights", "bioclip-config"):
+    for name in ("query", "query-sha256", "bioclip-weights", "bioclip-config",
+                 "registry", "registry-sha256", "holds", "holds-sha256"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     parser.add_argument("--query-box", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.query, a.query_sha256, a.bioclip_weights, a.bioclip_config,
-                     a.usage, a.query_box)
+                     a.usage, a.query_box, registry=a.registry, registry_pin=a.registry_sha256,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Genus contrast blocked: invalid private development inputs, pins, crop, or local CPU encoder.",

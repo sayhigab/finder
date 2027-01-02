@@ -14,6 +14,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 from finder_audit import source_photo_genus_contrast as g
+import test_source_photo_retrieval as fixture
 
 
 def unit(i):
@@ -88,6 +89,25 @@ class GenusCLI(unittest.TestCase):
         self.flags = ["--private-root", str(self.root), "--query", "private-query.png",
                       "--query-sha256", self.query, "--bioclip-config", "private-config.json",
                       "--bioclip-weights", "private-weights.bin", "--usage", g.r.USAGE]
+        self.flags += self.metadata()
+
+    row = fixture.RetrievalTest.row
+    jsonfile = fixture.RetrievalTest.jsonfile
+
+    def metadata(self, *, held=False, alias=False, context=False):
+        query = self.row(1, modality=g.r.UNLINKED_CONTEXT if context else "natural_underwater")
+        query.update(sha256=self.query, bytes=(self.root/"private-query.png").stat().st_size,
+                     file="private-query.png")
+        rows = [query]
+        if alias:
+            other = self.row(2)
+            other["duplicate_group"] = query["duplicate_group"] = "b"*64
+            rows.append(other)
+        pin = self.jsonfile("registry.json", {"schema": g.r.REGISTRY, "usage":g.r.USAGE,
+                                                "rows":rows, "audit":{}})
+        flags = ["--registry","registry.json","--registry-sha256",pin]
+        flags = fixture.with_holds(self, flags, [rows[-1]] if held else [])
+        return flags
 
     def put(self, name, data):
         path = self.root/name
@@ -126,6 +146,8 @@ class GenusCLI(unittest.TestCase):
         result, seen = self.call()
         self.assertEqual(seen, [(400,240)])
         self.assertEqual(result["status"], "abstain")
+        self.assertEqual(result["rights_hold_manifest_sha256"], self.flags[-1])
+        self.assertFalse(result["rights_authority_certified"])
         for k in ("confidence", "identified_taxon", "supported_taxonomic_rank"):
             self.assertIsNone(result[k])
         for k in ("model_eligible", "training_performed", "scientific_validation", "independence_certified",
