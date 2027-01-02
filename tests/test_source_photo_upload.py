@@ -141,6 +141,29 @@ class UploadTest(unittest.TestCase):
         self.assertFalse(out["intake"]["focal_identity_verified"])
         self.assertEqual(set(self.private.iterdir()),before)
 
+    def test_onnx_only_dispatch_and_legacy_separation(self):
+        opt=self.options()
+        opt.update(dino_weights=None,dino_config=None,bio_weights=None,bio_config=None,onnx_graph="dino.onnx")
+        receipt=fixture.onnx()
+        receipt["view_rule"]="whole_and_manual_crop_equal_weight"
+        raw=image()
+        with patch.object(u.q,"run",return_value=receipt) as infer, patch.object(u.dual,"run") as dual:
+            out=u.run(raw,"unambiguous","lateral","absent",(100,100,900,900),**opt)
+            dual.assert_not_called()
+            self.assertEqual(infer.call_args.kwargs,{"onnx_graph":"dino.onnx"})
+            self.assertEqual(infer.call_args.args[-4:],("hash_geometry",raw,opt["holds_file"],opt["holds_pin"]))
+            self.assertEqual(out["schema"],u.ONNX_SCHEMA)
+            self.assertEqual(out["documentary_context"]["schema"],"finder-source-photo-candidate-context-onnx-v1")
+            self.assertNotIn("agreement",out["query"])
+            self.assertIsNone(out["identified_taxon"])
+        with patch.object(u.q,"run") as infer, patch.object(u.dual,"run") as dual:
+            self.assertEqual(u.run(raw,"unknown","unknown","unknown",None,**opt)["schema"],u.ONNX_SCHEMA)
+            infer.assert_not_called()
+            dual.assert_not_called()
+        for bad in ({"dino_weights":"model.bin"},{"gallery_cache":"cache.json"},{"gallery_cache_pin":"a"*64}):
+            with self.subTest(bad=bad), self.assertRaises(u.h.NasoFieldError):
+                u.run(raw,"unknown","unknown","unknown",None,**(opt|bad))
+
     def test_copy_candidate_remains_abstention_in_documentary_context(self):
         opt=self.options()
         receipt=fixture.dual()

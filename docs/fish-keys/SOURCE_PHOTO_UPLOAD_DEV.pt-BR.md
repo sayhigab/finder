@@ -220,3 +220,42 @@ Duas chamadas CLI reais (<em>sem</em> arquivos de modelos e galeria) confirmaram
 as duas rejeições esperadas, de ambiente e de ambiente da origem. Nenhuma
 identidade, região ou espécie foi verificada automaticamente pelo gate.
 [Agregado](ACANTHURUS_FIELD_ENVIRONMENT_REPLAY_DEV_AGGREGATE.json).
+
+## Alternativa local com DINOv2 FP32 ONNX (02/01/2027)
+
+A entrada acima exige os dois encoders e o runtime pesado do BioCLIP.
+Uma alternativa seria quantizar o DINOv2, mas a
+[comparação anterior](ACANTHURUS_DINO_ONNX_PARITY_20270102.pt-BR.md)
+já demonstrou mudanças nas sugestões nominais em INT8. Outra alternativa
+é manter a consulta ONNX separada da revisão focal e do contexto, que
+obriga o usuário a recompor a cadeia manualmente. A variante abaixo integra
+o grafo FP32 já verificado, sem PyTorch/BioCLIP, **sem** substituir a
+consulta dual ou simular concordância entre modelos.
+
+No comando anterior, retire os quatro argumentos `--dino-weights`,
+`--dino-config`, `--bioclip-weights` e `--bioclip-config` e qualquer cache
+dual; em seu lugar acrescente:
+
+```sh
+--onnx-graph dino-a.onnx
+```
+
+O grafo permanece privado e deve ser exatamente o artefato FP32 reproduzido
+no [ensaio ONNX](ACANTHURUS_DINO_ONNX_QUERY_20270102.pt-BR.md), 88.453.520
+bytes, SHA-256 `f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356`.
+Requer ONNX Runtime CPU **1.22.1** e OpenCV para a guarda obrigatória de cópia;
+não baixa pesos nem instala dependências automaticamente. A verificação
+de direitos, procedência, geometria, campo/original, contexto de cópia e
+corpus continua obrigatória. Um pacote misto (ONNX com artefatos ou cache
+dual) é recusado; nenhum fallback. A seleção explícita não altera a
+modalidade dos registros nem permite contornar holds.
+
+A modalidade produz `finder-source-photo-upload-onnx-dev-v1` e, se a
+entrada passar, uma receita de consulta única e contexto
+`finder-source-photo-candidate-context-onnx-v1`. O leitor verifica o
+contrato e os pins exatos do grafo, a receita e o corpus, e preserva a lista
+alfabética de candidatos nominais, não uma segunda lista nem um indicador
+de concordância. O contexto continua documental: nenhum caráter da foto
+é dado como observado. O resultado é sempre abstenção, não classificação
+confiável, e não prova 80% ou independência científica. O cache dual e o
+esquema da variante anterior não mudaram.

@@ -14,6 +14,7 @@ from . import source_photo_registry as r
 from . import source_photo_crop_binding as binding
 
 SCHEMA = "finder-source-photo-upload-dev-v1"
+ONNX_SCHEMA = "finder-source-photo-upload-onnx-dev-v1"
 FOCAL = ("unambiguous", "context_only", "unknown")
 POSE = ("lateral", "oblique", "other", "unknown")
 MARKER = ("absent", "present", "unknown")
@@ -89,9 +90,16 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         knowledge, ledger, ledger_pin, corpus_pin, usage, query_pin=None,
         gallery_cache=None, gallery_cache_pin=None, top_k=3,
         source_raw=None, source_pin=None, source_rect=None, source_focal=None,
-        field_environment=None, source_environment=None):
+        field_environment=None, source_environment=None, onnx_graph=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
+    if onnx_graph is not None:
+        v._name(onnx_graph)
+        if any(x is not None for x in (dino_weights, dino_config, bio_weights, bio_config,
+                                       gallery_cache, gallery_cache_pin)):
+            r.fail("ONNX-only upload cannot use dual artifacts or cache")
+    elif any(x is None for x in (dino_weights, dino_config, bio_weights, bio_config)):
+        r.fail("Complete dual artifacts required")
     v._name(holds_file)
     if not h._sha(holds_pin):
         r.fail("Pinned current rights hold manifest required")
@@ -152,14 +160,20 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
     if passed:
         # No query or intermediate receipt is copied to the registry. No
         # historical/off switch here; the default copy guard is mandatory.
-        query = dual.run(root, registry, registry_pin, boxes, boxes_pin, None, inference_pin,
-                         dino_weights, dino_config, bio_weights, bio_config,
-                         usage, top_k, inference_box, gallery_cache, gallery_cache_pin,
-                         "hash_geometry", inference_raw, holds_file, holds_pin)
+        if onnx_graph is None:
+            query = dual.run(root, registry, registry_pin, boxes, boxes_pin, None, inference_pin,
+                             dino_weights, dino_config, bio_weights, bio_config,
+                             usage, top_k, inference_box, gallery_cache, gallery_cache_pin,
+                             "hash_geometry", inference_raw, holds_file, holds_pin)
+            reader = context.from_receipt_bytes
+        else:
+            query = q.run(root, registry, registry_pin, boxes, boxes_pin, None, inference_pin,
+                          None, None, usage, top_k, inference_box, "hash_geometry",
+                          inference_raw, holds_file, holds_pin, onnx_graph=onnx_graph)
+            reader = context.from_onnx_receipt_bytes
         receipt = (json.dumps(query, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
-        documentary = context.from_receipt_bytes(
-            receipt, h._digest(receipt), knowledge, ledger, ledger_pin, corpus_pin)
-    result = {"schema": SCHEMA, "usage": r.USAGE, "status": "abstain",
+        documentary = reader(receipt, h._digest(receipt), knowledge, ledger, ledger_pin, corpus_pin)
+    result = {"schema": ONNX_SCHEMA if onnx_graph is not None else SCHEMA, "usage": r.USAGE, "status": "abstain",
             "reason": query["reason"] if passed else reason,
             "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False,
@@ -186,9 +200,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
     for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "holds", "holds-sha256",
-                 "dino-weights", "dino-config", "bioclip-weights", "bioclip-config",
                  "ledger-sha256", "corpus-sha256"):
         p.add_argument("--"+name, required=True)
+    for name in ("dino-weights", "dino-config", "bioclip-weights", "bioclip-config"):
+        p.add_argument("--"+name)
+    p.add_argument("--onnx-graph", help="Choose the exact local FP32 DINOv2 graph instead of all dual artifacts")
     p.add_argument("--knowledge", type=Path, required=True)
     p.add_argument("--species-ledger", type=Path, required=True)
     p.add_argument("--usage", choices=[r.USAGE], required=True)
@@ -227,7 +243,8 @@ def main(argv=None):
                   corpus_pin=a.corpus_sha256, usage=a.usage, query_pin=a.query_sha256,
                   gallery_cache=a.gallery_cache, gallery_cache_pin=a.gallery_cache_sha256, top_k=a.top_k,
                   source_raw=source_raw,source_pin=a.source_sha256,source_rect=a.source_rect,source_focal=a.source_focal,
-                  field_environment=a.field_environment, source_environment=a.source_environment)
+                  field_environment=a.field_environment, source_environment=a.source_environment,
+                  onnx_graph=a.onnx_graph)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Development upload blocked: invalid input, local artifacts, or documentary receipt.", file=sys.stderr)
