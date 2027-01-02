@@ -108,3 +108,7 @@ validação, independência e elegibilidade. Confiança null. Não emite IDs,
 caminhos, coordenadas, imagens, escores por ativo ou métricas percentuais.
 Evite selecionar ou ajustar método por esse exercício; ele só informa
 uma comparação exploratória de alternativas previamente fixadas.
+
+Ver também o [ensaio de associação de partes em caixas anatômicas](FISH_PART_ASSOCIATION_20270102.pt-BR.md):
+mesmo uma associação espacial exclusiva pode englobar caudas sobrepostas;
+a continuidade com o indivíduo focal continua sendo necessária.
