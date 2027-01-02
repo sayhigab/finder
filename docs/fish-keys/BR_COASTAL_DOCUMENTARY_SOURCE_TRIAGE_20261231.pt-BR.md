@@ -48,3 +48,6 @@ A busca pelo nome em fontes sérias recupera documentação e posições fotogr�
 Ambas são pistas mais específicas do que resultados avulsos, mas não
 resolvem a condição de direitos e captura. Nenhum conjunto foi adicionado
 nem utilizado no ensaio de cor do banco16.
+
+### Complemento de 02/01/2027 UTC
+- [Rodrigues, 2018, UFC](https://repositorio.ufc.br/handle/riufc/40835), [PDF, p. 25, Fig. 4C](https://repositorio.ufc.br/bitstream/riufc/40835/1/2018_tcc_isrodrigues.pdf#page=25): fotografia nominal de A. chirurgus em Paracuru, CE, fonte declarada como a autora; o estudo fez censos de maio de 2014 a agosto de 2016, sem ligar a fotografia a data/indivíduo específico. O registro institucional declara direitos reservados salvo indicação em contrário, sem licença permissiva específica observada. Apenas referência documental; não adquirir pixels, não computar como foto elegível ou grupo. Em comparação, Mazzei e FDD já foram triados acima; os censos FDD não fornecem mídia e a tese Mazzei tem créditos externos sem licença individual.
