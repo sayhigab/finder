@@ -10,7 +10,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-PLAN="898a9c68481490a7e3bd330378b89126bc6bc554e040dad090edfe82832d63fb"
+PLAN="cae2c762d262911a9fc96b5e1ec3e345240674919c6d4aed4cc7c15c3d7acaa0"
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 TAXA=["Acanthurus bahianus","Acanthurus chirurgus","Acanthurus coeruleus"]
 LINK_KEYS=("specimen_voucher","culture_collection","bio_material")
@@ -58,11 +58,14 @@ def extract(raw):
     return rows
 
 
-def fetch(ids):
+def fetch(ids,source_slice=False):
     rows={}
     for i in range(0,len(ids),35):
         batch=ids[i:i+35]
-        page=extract(get("efetch.fcgi",{"db":"nuccore","id":",".join(batch),"rettype":"gb","retmode":"xml"}))
+        params={"db":"nuccore","id":",".join(batch),"rettype":"gb","retmode":"xml"}
+        if source_slice:
+            params.update(seq_start=1,seq_stop=1)
+        page=extract(get("efetch.fcgi",params))
         if len(page)!=len(batch):
             raise ValueError("Incomplete sequence metadata batch")
         for row in page:
@@ -144,10 +147,13 @@ def run(plan):
     out={}
     for name in TAXA:
         limited=fetch(search(name,True))
-        allrows=fetch(search(name,False))
-        out[name]=aggregate(name,limited,allrows)
+        allrows=fetch(search(name,False),source_slice=True)
+        for k,r in limited.items():
+            if k not in allrows or any(allrows[k][f]!=r[f] for f in ("qualifiers","comment","organism")):
+                raise ValueError("Full record and slice source fields differ")
+        out[name]={**aggregate(name,limited,allrows),"full_vs_slice_verified_limited_records":len(limited)}
     return {"schema":"finder-acanthurus-br-genbank-vouchers-v1","plan_sha256":PLAN,
-            "species":out,"raw_sequences_persisted":False,"photo_pixels_accessed":False,
+            "species":out,"full_taxon_search_source_slice":[1,1],"raw_sequences_persisted":False,"photo_pixels_accessed":False,
             "model_eligible":False,"scientific_validation":False}
 
 
