@@ -1,0 +1,25 @@
+{
+  "annotation_sha256": "c2302e4dc71cbb92197cd6198a32dcc4ca6a430f9dd5a74c38826785c5ca97d1",
+  "files": [
+    "group_10/00038.png",
+    "group_10/00050.png",
+    "group_14/00023.png",
+    "group_14/00054.png",
+    "group_20/00010.png",
+    "group_20/00055.png",
+    "group_21/00027.png",
+    "group_21/00047.png"
+  ],
+  "limitations": "box prompts from author annotations, source polygons derived from SAM and manually corrected; not independent detection/species validation; no train, no threshold tuning; compare lightweight CPU classical routes before heavier learned prompt segmentation; no raw images public",
+  "methods": {
+    "A_box": "full provided target box",
+    "C_box_veto": "target box minus rival boxes",
+    "D_oracle": "reference polygon only, upper comparator",
+    "G_rect": "GrabCut 3 iterations with provided box inside 12% padded context, no resizing",
+    "H_center_seed": "GrabCut 3 iterations mask init: target box probable FG, central 20% probable/definite FG only where no rival box, rival-exclusive regions definite BG; if no exclusive center abstain; no resizing"
+  },
+  "metrics": "individual macro within strata, target retention, rival-exclusive fraction, shared fraction, background fraction, IoU vs source mask, criterion retention>=.8; rival/shared <=.05; report empty and no-target, timing separately",
+  "schema": "finder-autofish-pixel-screen-v1",
+  "selection": "one file per original held group and stratum (groups 10,14,20,21; exclude 5/22); SHA256 lexicographic min of finder-autofish-pixel-v1: + file name over frames 1-40/41-60; no replacements",
+  "source_revision": "5ab6e688f7cd73864ed5349fa97de5f52afa946e"
+}
