@@ -186,7 +186,8 @@ antes de construir runtime. A receita ONNX inclui backend, graph_sha256
 e required_runtime_version em encoder; Torch mantém o formato anterior.
 Todas as receitas continuam abstain, sem confiança ou identificação.
 
-A comparação emparelhada completa em fotos previamente vistas ainda
-deve ser concluída e preservada. A execução anterior foi interrompida
-por reinicialização do ambiente; não há declaração de paridade integral
-do mecanismo de consulta, validação científica, ou suporte Windows.
+A [comparação técnica emparelhada](ACANTHURUS_DINO_ONNX_QUERY_20270102.pt-BR.md)
+foi concluída em 28/28 consultas previamente vistas, incluindo a CLI e
+o bloqueio de hold; não é validação científica nem suporte Windows.
+Um controle sintético sem peixe ainda recebeu nomes nominais sem
+confiança: não converter essa ordenação em identificação.

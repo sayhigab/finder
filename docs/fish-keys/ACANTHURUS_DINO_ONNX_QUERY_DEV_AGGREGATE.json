@@ -1,0 +1,62 @@
+{
+  "actual_cli_equal_both": true,
+  "confidence": null,
+  "full_suite_local": {
+    "passed": 1065,
+    "skipped": 3,
+    "total": 1068
+  },
+  "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+  "held_exact_blocked_before_decode_both": true,
+  "independence_certified": false,
+  "matched_semantic_receipts": 28,
+  "mode_aggregate_per_backend": {
+    "whole": {
+      "context_review_required": 6,
+      "copy_review_required": 0,
+      "nominal_candidate_entries": 32,
+      "nonempty_nominal_lists": 8,
+      "queries": 14,
+      "reason_digital_copy_candidate_review_required": 6,
+      "reason_unvalidated_nominal_suggestions": 8,
+      "supported_targets_sum": 42
+    },
+    "whole_crop": {
+      "context_review_required": 6,
+      "copy_review_required": 0,
+      "nominal_candidate_entries": 32,
+      "nonempty_nominal_lists": 8,
+      "queries": 14,
+      "reason_digital_copy_candidate_review_required": 6,
+      "reason_unvalidated_nominal_suggestions": 8,
+      "supported_targets_sum": 42
+    }
+  },
+  "model_eligible": false,
+  "onnx_only_absent_optional_modules": [
+    "onnx",
+    "safetensors",
+    "torch",
+    "torchvision",
+    "transformers"
+  ],
+  "ordered_semantic_receipt_digest_list_sha256": "631141d18bcdb2054f697ca858f4f85a0fb671d8e0164a41a0fca1c7f044d081",
+  "paired_originals": 14,
+  "paired_query_calls": 28,
+  "plan_sha256": "af14085d13a65633b385d51c188e649b56c47b41e614902b59b06e686fa387e0",
+  "schema": "finder-acanthurus-dino-onnx-full-query-dev-v1",
+  "scientific_validation": false,
+  "segments": 7,
+  "status": "abstain_only",
+  "synthetic_nonfish_control": {
+    "confidence": null,
+    "image_generation_rule": "RGB 400x250 modular pattern (3*x+5*y)%256, (7*x+2*y)%256, (x+11*y)%256",
+    "image_sha256": "8bd9a86c960584d10b590f0d6fbe36e225542a797b056f27a446eac5055da80c",
+    "nominal_candidates": 4,
+    "normalized_receipt_sha256": "299478c2db76d91ca930612af33220aaf394042ddee7aee200d8476480206270",
+    "normalized_receipts_equal": true,
+    "presence_validation": false,
+    "status": "abstain"
+  },
+  "training_performed": false
+}
