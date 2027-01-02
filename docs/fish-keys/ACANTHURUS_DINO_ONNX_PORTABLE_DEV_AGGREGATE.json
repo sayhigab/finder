@@ -1,0 +1,36 @@
+{
+  "absent_optional_modules": [
+    "onnx",
+    "safetensors",
+    "torch",
+    "transformers"
+  ],
+  "cli": {
+    "cls_dimensions": 384,
+    "confidence": null,
+    "cpu_only": true,
+    "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+    "identified_taxon": null,
+    "model_eligible": false,
+    "runtime_version": "1.22.1",
+    "schema": "finder-dino-onnx-encoder-smoke-v1",
+    "scientific_validation": false,
+    "status": "embedding_only",
+    "token_shape": [
+      1,
+      257,
+      384
+    ],
+    "training_performed": false,
+    "usage": "development_only_not_independent"
+  },
+  "cohort_aggregate_matches_pytorch": true,
+  "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+  "model_eligible": false,
+  "parity_sha256": "704e824283c2bd1ef8d5b57e916e00cf70a07846768ec0d2ddb54000d4976d77",
+  "schema": "finder-dino-onnx-portable-dev-v1",
+  "scientific_validation": false,
+  "training_performed": false,
+  "two_fresh_sessions_array_identical": true,
+  "views": 28
+}
