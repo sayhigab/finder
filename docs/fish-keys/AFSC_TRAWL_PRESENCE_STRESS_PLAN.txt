@@ -1,0 +1,35 @@
+AFSC trawl external generic fish-presence stress only, frozen before
+accessing any AFSC pixel or model score. Source NOAA InPort 69412, CC0;
+metadata manifest SHA256 1bbd7c7d51e0d4ea873312b29242cc8200aeecd86a14b8e9e9f8d1ea3596631f.
+Independent source, not independent individual fish or Brazilian coast.
+Metadata audit: 27 mixed clips from 22 video proxies and six positive/
+empty tow proxies; per-tow mixed clip counts sorted 1,2,3,3,7,11. All
+27 allow a fish and an explicit empty at least 30 source frame-number
+units apart (not certified elapsed time). Equal quota of >=2 clips per
+each tow is infeasible. Select one paired clip per mixed video proxy,
+using SHA256 sort under finder-afsc-stress-v1, then one fish/empty pair
+with source frame-number difference >=30 using deterministic SHA256
+of [domain,"pair",[clip,fish frame number,empty frame number]]. Fixed
+22 pairs (44 images) across six tow proxies, no replacement.
+Fish label requires a valid in-bounds fish box, no Other, no No Fish.
+Empty requires explicit No Fish and zero annotations/density tags.
+Uncertain images never used. Freeze selection, then exact object
+generation/size/MD5 pins before pixels. On mismatch, stop, no substitute.
+Deduplicate exact bytes and cross-video/cross-tow near-duplicate flags
+using existing hash logic. Report conflicts rather than choose new data;
+if cross-video conflicts, exclude entire affected pairs and report
+denominator and group support, without resampling. This changes only
+descriptive stress coverage, not the fixed trained weights/thresholds.
+Compare fixed NOAA V2 global DINOv2-small CLS logistic (same 60 dev,
+40 calibration, frozen threshold) and fixed 3x3 tiled patch logistic
+(same NOAA dev/calibration, weights/threshold reconstructed only
+from those partitions). Never use NOAA held for fit; never use AFSC
+to tune. Compare constant-fish/empty and paired ordering, pooled and
+equal-tow macro BA, fish recall, empty specificity, per-tow support
+(sorted anonymous). Localization top patch center inside fish box
+separate. No independent validation or inferential CIs; correlated
+video frames, unequal tow support, severe domain shift. No species
+accuracy, no promotion. Neither OWLv2 heavy proposal path (all
+DeepFish empty positives) nor training on this trawl set without
+separate prospective holdout justified currently. Private source IDs,
+raw images, scores and weights excluded from version control.
