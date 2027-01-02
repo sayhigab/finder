@@ -1,0 +1,16 @@
+{
+  "annotation_sha256": "c2302e4dc71cbb92197cd6198a32dcc4ca6a430f9dd5a74c38826785c5ca97d1",
+  "comparison": "same eight scenes from prior frozen technical screen; same metrics; compare A/C/G/H/D published aggregate on common set; source SAM-derived masks manually corrected, SAM2 is related model so no independent segmentation/detection/species claim; repeated individuals across strata; performance conditional on supplied boxes",
+  "failure": "stop on source/receipt mismatch or model error; no replacement of failed image; if memory fails preserve record, explicitly add plan amendment before retry (no score threshold tuning)",
+  "method": "all source boxes supplied as one image multi-object batch; multimask_output=False, model.eval(), inference_mode, float32 CPU, one torch thread, official processor post_process_masks mask_threshold=0.0 full original frame without clipping, no source reference before inference; no points; no model score threshold, no retuning",
+  "model": "facebook/sam2.1-hiera-tiny",
+  "model_receipt_sha256": "5536599c8dd61c24976482d7af9876404900e1724c2d6a98055210e01fa64320",
+  "model_revision": "da4f09582a0488fcc80d5ec7c828062f6abc0d52",
+  "photo_plan_sha256": "217a48c6884c22e910b2d5105a3eb16758240cae08ae070cd33d0fb840da828e",
+  "photo_receipt_sha256": "a1dcf17d46ed42b3734a0ee7c0bafc914abaee7c79aefb353237060886c7128b",
+  "processor": "official pinned local config, no remote code",
+  "runtime": "torch 2.6.0+cpu; torchvision 0.21.0+cpu; transformers 4.57.3; no remote code or train",
+  "schema": "finder-autofish-sam2-technical-v1",
+  "timing": "wall time image processor+model+mask resize and total, per image not divide to claim latency for one object; separate from aggregate; no GPU; log CPU runtime, library versions and peak RSS if possible",
+  "weights_sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7"
+}
