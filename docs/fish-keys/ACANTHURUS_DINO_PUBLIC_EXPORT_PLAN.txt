@@ -1,0 +1,18 @@
+2027-01-02 UTC. Development-only DINOv2 FP32 graph reproducibility, no private bank.
+Compare three delivery routes: distribute a graph embedding weights (not permitted
+in this project), require the original private-gallery parity experiment (unusable
+for a new user), or explicitly export from the exact official weights and config
+using a synthetic input and no bank. Choose the third; no automatic downloads.
+Require exact SHA-256 and byte length of previously validated FP32 graph, not a new
+graph calibrated against synthetic examples. torch CPU 2.6.0+cpu, transformers
+4.48.3, safetensors 0.5.3, ONNX 1.17.0 and ORT 1.22.1, static opset17, one thread.
+Trace with deterministic zero tensor (1,3,224,224) FP32; test zero and a deterministic
+modular 0..255 patterned FP32 tensor mapped into [-1,1]. For each output, enforce
+257x384 token contract, finite values, max absolute difference <=0.001 and CLS
+cosine >=0.99999 between Torch and ORT. Require repeat export in separate process,
+same original graph digest f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356
+and 88453520 bytes; if hash differs reject, do not replace the pin. No rankings or
+species inference. No bank material needed or accessed. Verify invalid weights/config
+fail before optional runtime import, existing destination cannot be overwritten,
+private scratch cleaned irrespective of failure. Installed-package smoke from outside
+source tree, no remote graph/weights download by tool. Keep all graphs local.
