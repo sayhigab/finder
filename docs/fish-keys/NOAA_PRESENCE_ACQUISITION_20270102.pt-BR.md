@@ -48,3 +48,29 @@ plano individual, vetores ou coeficientes. Não interpretar presença
 genérica como identificação taxonômica. Não declarar independência
 brasileira, acurácia de espécie ou aptidão para produção. Comparar
 apenas resultados retidos depois de congelar ajuste e limiar.
+
+## Transporte opcional com conexão persistente
+
+A aquisição original por urllib abre uma nova conexão por intervalo.
+Uma alternativa de juntar intervalos poderia ler bytes de originais
+fora da seleção, por isso foi rejeitada. Testamos uma sessão persistente
+explícita sobre os mesmos intervalos e as mesmas verificações.
+
+Teste pequeno de quatro intervalos de 1.024 bytes **já presentes na cauda
+ZIP64**, alternando urllib e requests.Session: oito respostas 206
+tiveram conteúdo byte a byte igual ao local, geração e Content-Range
+exatos. Tempos locais medidos (s): urllib 2,391 / 2,117 / 3,421 / 2,251
+(mediana 2,321); sessão 2,511 / 0,153 / 0,150 / 0,152 (mediana 0,152).
+A primeira conexão não acelera; amostra pequena, não é garantia de
+latência para imagens ou outras máquinas.
+
+A variante `--transport session` é opt-in (requests já existente no
+ambiente de execução); não instala, não substitui automaticamente nem
+remove urllib. Não muda a seleção, a licença, o tamanho dos intervalos,
+as verificações de geração/CRC/dimensões/SHA ou os limites de lote.
+Uma resposta inesperada ou conteúdo diferente é bloqueado.
+
+O primeiro lote com a variante persistente retomou dois originais já
+verificados e concluiu os 30 restantes (32/32), mesmo manifesto
+privado e verificações sem alteração da seleção. O lote foi
+empacotado e conferido; nenhum resultado biológico foi produzido.
