@@ -123,3 +123,37 @@ privados também evita a nova inspeção visual da mídia em hold.
 O hold continua sendo uma declaração conservadora do curador, não
 verificação jurídica independente. Não distribuir pixels, não promover
 ativos nem interpretar ausência de hold como prova de direitos.
+
+## Comparadores legados (02/01/2027 UTC)
+
+Os cinco comparadores públicos de desenvolvimento (source_photo_retrieval,
+source_photo_bioclip, source_photo_parts, source_photo_palette e
+source_photo_bioclip_trait) exigem o par atual de manifesto e pin, mesmo
+sem retenções. Removê-los perderia baselines reproduzíveis; depender só de
+instruções e caixas filtradas não impediria uma versão antiga. Escolhemos
+reutilizar a barreira compartilhada, sem alterar os métodos de pontuação.
+O recibo vincula rights_hold_manifest_sha256; para a consulta de caráter,
+o ID privado resolve primeiro o SHA do registro pinado, e a retenção exata
+ou por alias é rejeitada antes da inspeção de originais. O helper de
+auditoria histórica continua separado; a CLI operacional nunca dispensa a
+declaração atual. Isso não certifica que um manifesto fornecido é o último
+do custodiante nem que seus direitos estão juridicamente verificados.
+
+O replay [agregado](SOURCE_PHOTO_COMPARATOR_HOLD_REPLAY_DEV_AGGREGATE.json)
+usa os três ZIPs privados pinados do banco 16 já existente. As cinco CLIs
+recusaram ausência de manifesto e pin incorreto (10 rejeições), e a consulta
+de caráter recusou a identidade realmente retida tanto na API quanto na
+CLI. Nenhum original inspecionado nas rejeições. Na restauração e recuperação
+válida, 85 registros permanecem auditáveis; 12 alvos e 2 controles filtrados
+foram processados com descritores locais simples, com zero inspeções de
+formato ou decodificações da foto retida. Não é teste de acerto taxonômico.
+Os resultados de comparação históricos foram preservados.
+
+```sh
+PYTHONPATH=src:. python -m experiments.source_photo_comparator_hold_replay \
+  /privado/arquivos-bank16 /privado/temporarios
+```
+
+Não foram adquiridos rótulos/pixels novos, treinados pesos nem avaliados
+novos grupos independentes. Os testes sintéticos cobrem retenção direta,
+alias, galeria obsoleta, manifesto ausente/inválido e galeria filtrada válida.
