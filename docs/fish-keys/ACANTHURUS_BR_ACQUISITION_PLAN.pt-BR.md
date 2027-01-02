@@ -120,3 +120,7 @@ não entrega fotografias corporais no suplemento. Nenhum grupo visual
 novo; não solicitar material externo. A [comparação de contingência](COASTAL_CONTINGENCY_METADATA_20270102.pt-BR.md)
 de Caranx, Lutjanus e Scomberomorus também não demonstrou suporte aos pisos,
 preservando Acanthurus como piloto aprovado.
+
+### Extração de pranchas documentais com vínculo de letra
+
+O [ensaio em três pranchas de Santana et al. (2025)](DOCUMENTARY_MONTAGE_DEV_20270102.pt-BR.md) testou 41 fotografias de exemplares com vouchers publicados, fora dos alvos Acanthurus. Componentes conexos + OCR da letra obtiveram 24/25 correspondências de caixa e letra nas duas figuras reservadas do mesmo artigo, uma abstenção e nenhuma letra errada em caixa válida. A ordenação geométrica produziu três letras erradas na figura de desenvolvimento. Usar este resultado apenas como protótipo de triagem de pranchas de fundo preto, mantendo conferência visual e vinculação independente ao voucher; não tratar o recorte como identificação, qualidade taxonômica confirmada ou novo suporte do piloto. As imagens originais não foram publicadas.
