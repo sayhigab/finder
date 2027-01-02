@@ -1,0 +1,132 @@
+{
+  "assets": 14,
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "conditions": {
+    "224": {
+      "by_modality": {
+        "natural_underwater": {
+          "assets": 8,
+          "peduncle_visible": 8,
+          "spine_resolved": 3
+        },
+        "natural_underwater_school_context": {
+          "assets": 6,
+          "peduncle_visible": 5,
+          "spine_resolved": 0
+        }
+      },
+      "peduncle": {
+        "indeterminate": 1,
+        "not_visible": 0,
+        "visible": 13
+      },
+      "peduncle_visible_but_spine_not_resolved": 10,
+      "represented_declared_components_resolved": 3,
+      "spine": {
+        "indeterminate": 11,
+        "not_visible": 0,
+        "resolved": 3
+      }
+    },
+    "448": {
+      "by_modality": {
+        "natural_underwater": {
+          "assets": 8,
+          "peduncle_visible": 8,
+          "spine_resolved": 5
+        },
+        "natural_underwater_school_context": {
+          "assets": 6,
+          "peduncle_visible": 6,
+          "spine_resolved": 1
+        }
+      },
+      "peduncle": {
+        "indeterminate": 0,
+        "not_visible": 0,
+        "visible": 14
+      },
+      "peduncle_visible_but_spine_not_resolved": 8,
+      "represented_declared_components_resolved": 6,
+      "spine": {
+        "indeterminate": 8,
+        "not_visible": 0,
+        "resolved": 6
+      }
+    },
+    "native": {
+      "by_modality": {
+        "natural_underwater": {
+          "assets": 8,
+          "peduncle_visible": 8,
+          "spine_resolved": 5
+        },
+        "natural_underwater_school_context": {
+          "assets": 6,
+          "peduncle_visible": 6,
+          "spine_resolved": 2
+        }
+      },
+      "peduncle": {
+        "indeterminate": 0,
+        "not_visible": 0,
+        "visible": 14
+      },
+      "peduncle_visible_but_spine_not_resolved": 7,
+      "represented_declared_components_resolved": 7,
+      "spine": {
+        "indeterminate": 7,
+        "not_visible": 0,
+        "resolved": 7
+      }
+    }
+  },
+  "declarations_sha256": "d7ad5e6ba4a56ce00fef6c714a67a1e54a9a1aceb86c87e9b68f90ff2c2a40b7",
+  "declared_components_total": 14,
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "independence_certified": false,
+  "index_sha256": "7743f35f00052090c4bf64b3aec30cb260d7d515ee79ea9c6ac038b6f95c38b9",
+  "model_eligible": false,
+  "not_anatomical_absence": true,
+  "paired_spine_transitions": {
+    "224_448": {
+      "indeterminate->indeterminate": 7,
+      "indeterminate->not_visible": 0,
+      "indeterminate->resolved": 4,
+      "not_visible->indeterminate": 0,
+      "not_visible->not_visible": 0,
+      "not_visible->resolved": 0,
+      "resolved->indeterminate": 1,
+      "resolved->not_visible": 0,
+      "resolved->resolved": 2
+    },
+    "224_native": {
+      "indeterminate->indeterminate": 6,
+      "indeterminate->not_visible": 0,
+      "indeterminate->resolved": 5,
+      "not_visible->indeterminate": 0,
+      "not_visible->not_visible": 0,
+      "not_visible->resolved": 0,
+      "resolved->indeterminate": 1,
+      "resolved->not_visible": 0,
+      "resolved->resolved": 2
+    },
+    "448_native": {
+      "indeterminate->indeterminate": 7,
+      "indeterminate->not_visible": 0,
+      "indeterminate->resolved": 1,
+      "not_visible->indeterminate": 0,
+      "not_visible->not_visible": 0,
+      "not_visible->resolved": 0,
+      "resolved->indeterminate": 0,
+      "resolved->not_visible": 0,
+      "resolved->resolved": 6
+    }
+  },
+  "previously_viewed_development": true,
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "schema": "finder-peduncle-declared-visibility-v1",
+  "scientific_validation": false,
+  "single_sequential_reader": true,
+  "taxon_identified": false
+}
