@@ -12,6 +12,20 @@ from . import taxonomic_context as c
 from .taxonomic_reconcile import HEX64, _unique, _invalid_constant
 
 SCHEMA = "finder-source-photo-dual-query-v1"
+ONNX_SCHEMA = "finder-source-photo-query-v1"
+# Pinned producer contract, duplicated here to preserve the stdlib-only
+# documentary reader (no numerical/encoder dependency).
+ONNX_ENCODER = {
+    "name": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+    "backend": "onnx_fp32_cpu",
+    "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+    "required_runtime_version": "1.22.1",
+}
+SINGLE_EXCLUDED = ("unknown_rejection_validated", "supported_taxonomic_rank",
+                   "identified_taxon", "pretraining_overlap", "encoders", "agreement")
 USAGE = "development_only_not_independent"
 NAMES = {"Acanthurus bahianus": 159578, "Acanthurus chirurgus": 159580,
          "Acanthurus coeruleus": 159581, "Acanthurus tractus": 301914}
@@ -126,38 +140,47 @@ def validate_copy_screen(screen, selected, minimum, available, withheld_by_conte
     return False
 
 
-def nominal_names(obj):
+def nominal_names(obj, *, onnx=False):
     need(isinstance(obj, dict))
     extension = tuple(k for k in ("copy_screen", "context_copy_screen", "rights_hold_manifest_sha256") if k in obj)
-    keys(obj, (*FIELDS, *extension))
+    if onnx:
+        keys(obj, (*(k for k in FIELDS if k not in SINGLE_EXCLUDED), "encoder", *extension))
+        need("rights_hold_manifest_sha256" in obj and "copy_screen" in obj
+             and isinstance(obj["copy_screen"], dict) and obj["copy_screen"].get("mode") == "hash_geometry")
+        need(obj["encoder"] == ONNX_ENCODER)
+    else:
+        keys(obj, (*FIELDS, *extension))
     # A reported pin binds the receipt to the declared input; it is not an
     # attestation of rights and cannot prove the caller used the latest file.
     need("rights_hold_manifest_sha256" not in obj or sha(obj["rights_hold_manifest_sha256"]))
     need("context_copy_screen" not in obj or "copy_screen" in obj)
-    need(obj["schema"] == SCHEMA and obj["status"] == "abstain" and obj["usage"] == USAGE
-         and obj["pretraining_overlap"] == "unknown_not_certified"
+    need(obj["schema"] == (ONNX_SCHEMA if onnx else SCHEMA) and obj["status"] == "abstain" and obj["usage"] == USAGE
+         and (onnx or obj["pretraining_overlap"] == "unknown_not_certified")
          and obj["origin"] in ("known_bytes_provenance_missing", "known_bytes_source_groups_excluded",
                               "unknown_not_certified")
          and obj["view_rule"] in ("whole_only", "whole_and_manual_crop_equal_weight")
          and sha(obj["registry_sha256"]) and sha(obj["boxes_sha256"]))
     for flag in ("model_eligible", "training_performed", "scientific_validation",
                  "independence_certified", "unknown_rejection_validated"):
-        need(obj[flag] is False)
+        if not onnx or flag not in SINGLE_EXCLUDED:
+            need(obj[flag] is False)
     for flag in ("confidence", "supported_taxonomic_rank", "identified_taxon"):
-        need(obj[flag] is None)
-    keys(obj["encoders"], ("dinov2_frozen", "bioclip_frozen"))
-    for model, name in (("dinov2_frozen", "facebook/dinov2-small"), ("bioclip_frozen", "imageomics/bioclip")):
-        encoder = obj["encoders"][model]
-        expected = ("name", "revision", "weights_sha256", "config_sha256")
-        keys(encoder, expected if model == "dinov2_frozen" else (*expected, "weights_bytes",
-                                                               "torch_version", "openclip_version", "torchvision_version"))
-        need(encoder["name"] == name and isinstance(encoder["revision"], str)
-             and re.fullmatch(r"[0-9a-f]{40}", encoder["revision"]) is not None
-             and sha(encoder["weights_sha256"]) and sha(encoder["config_sha256"]))
-        if model == "bioclip_frozen":
-            need(type(encoder["weights_bytes"]) is int and encoder["weights_bytes"] > 0
-                 and all(isinstance(encoder[k], str) and bool(encoder[k])
-                         for k in ("torch_version", "openclip_version", "torchvision_version")))
+        if not onnx or flag not in SINGLE_EXCLUDED:
+            need(obj[flag] is None)
+    if not onnx:
+        keys(obj["encoders"], ("dinov2_frozen", "bioclip_frozen"))
+        for model, name in (("dinov2_frozen", "facebook/dinov2-small"), ("bioclip_frozen", "imageomics/bioclip")):
+            encoder = obj["encoders"][model]
+            expected = ("name", "revision", "weights_sha256", "config_sha256")
+            keys(encoder, expected if model == "dinov2_frozen" else (*expected, "weights_bytes",
+                                                                   "torch_version", "openclip_version", "torchvision_version"))
+            need(encoder["name"] == name and isinstance(encoder["revision"], str)
+                 and re.fullmatch(r"[0-9a-f]{40}", encoder["revision"]) is not None
+                 and sha(encoder["weights_sha256"]) and sha(encoder["config_sha256"]))
+            if model == "bioclip_frozen":
+                need(type(encoder["weights_bytes"]) is int and encoder["weights_bytes"] > 0
+                     and all(isinstance(encoder[k], str) and bool(encoder[k])
+                             for k in ("torch_version", "openclip_version", "torchvision_version")))
     counts = ("reviewed_gallery_assets", "excluded_gallery_assets", "supported_target_taxa",
               "control_reference_assets", "candidate_reference_assets")
     need(all(type(obj[x]) is int and 0 <= obj[x] <= 512 for x in counts))
@@ -185,14 +208,16 @@ def nominal_names(obj):
         need(minimum <= selected)
     enough = n >= 2 and not blocked
     need(obj["reason"] == ("digital_copy_candidate_review_required" if blocked else
-                           "unknown_rejection_not_validated" if enough else "insufficient_gallery_support"))
+                           ("unvalidated_nominal_suggestions" if onnx and controls else "unknown_rejection_not_validated")
+                           if enough else "insufficient_gallery_support"))
     if obj["origin"] == "known_bytes_provenance_missing":
         need(n == controls == obj["candidate_reference_assets"] == 0
              and obj["excluded_gallery_assets"] == obj["reviewed_gallery_assets"])
-    keys(obj["candidates"], ("dinov2_frozen", "bioclip_frozen"))
+    if not onnx:
+        keys(obj["candidates"], ("dinov2_frozen", "bioclip_frozen"))
     lists = []
-    for model in ("dinov2_frozen", "bioclip_frozen"):
-        candidates = obj["candidates"][model]
+    for candidates in ([obj["candidates"]] if onnx else
+                       [obj["candidates"][model] for model in ("dinov2_frozen", "bioclip_frozen")]):
         need(isinstance(candidates, list) and len(candidates) <= n + bool(controls)
              and bool(candidates) is enough)
         names = []
@@ -205,6 +230,9 @@ def nominal_names(obj):
                  and (name != CONTROL or controls > 0))
             names.append(name)
         lists.append(names)
+    if onnx:
+        need(len(set(lists[0]) - {CONTROL}) <= n)
+        return sorted(lists[0])
     a, b = lists
     union = set(a) | set(b)
     need(len(a) == len(b) and len(union - {CONTROL}) <= n)
@@ -276,9 +304,17 @@ def from_receipt_bytes(raw, query_pin, knowledge, ledger, ledger_pin, corpus_pin
     return _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin)
 
 
-def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
+def from_onnx_receipt_bytes(raw, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
+    """Explicit single-backend path; never fabricate a second encoder list."""
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_QUERY and sha(query_pin)
+         and hashlib.sha256(raw).hexdigest() == query_pin)
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid_constant)
+    return _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin, onnx=True)
+
+
+def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin, *, onnx=False):
     need(sha(ledger_pin) and sha(corpus_pin))
-    names = nominal_names(obj)
+    names = nominal_names(obj, onnx=onnx)
     # Even an empty abstention checks the pins with a documentary query.
     # A shared read does not share or relax any candidate's identity rules.
     queried = names or ["Acanthurus bahianus"]
@@ -289,20 +325,22 @@ def _build_context(obj, query_pin, knowledge, ledger, ledger_pin, corpus_pin):
         provenance, rows = _validated_page(pages[NAMES[name]], ledger_pin, corpus_pin, name)
         if names:
             result.append(documentary_context(name, provenance, rows))
-    return {"schema": "finder-source-photo-candidate-context-v1", "status": "abstain",
+    return {"schema": "finder-source-photo-candidate-context-onnx-v1" if onnx else "finder-source-photo-candidate-context-v1", "status": "abstain",
             "usage": USAGE, "documentary_only": True, "inference_eligible": False,
             "model_eligible": False, "scientific_validation": False, "training_performed": False,
             "independence_certified": False, "unknown_rejection_validated": False,
             "confidence": None, "identified_taxon": None, "supported_taxonomic_rank": None,
-            "dual_query_sha256": query_pin, "ledger_sha256": ledger_pin, "corpus_sha256": corpus_pin,
+            ("onnx_query_sha256" if onnx else "dual_query_sha256"): query_pin,
+            "ledger_sha256": ledger_pin, "corpus_sha256": corpus_pin,
             **({"rights_hold_manifest_sha256": obj["rights_hold_manifest_sha256"]}
                if "rights_hold_manifest_sha256" in obj else {}),
-            "dual_query_reason": obj["reason"],
+            ("onnx_query_reason" if onnx else "dual_query_reason"): obj["reason"],
             "copy_screen_status": obj["copy_screen"]["status"] if "copy_screen" in obj else "legacy_not_reported",
             **({"context_copy_screen_status":obj["context_copy_screen"]["status"]}
                if "context_copy_screen" in obj else {}),
             "candidates": result,
-            "limitations": ["Alphabetical union of nominal candidate lists, never an identification or ranking.",
+            "limitations": [("Alphabetical single-encoder nominal candidates, no comparison or species identification."
+                             if onnx else "Alphabetical union of nominal candidate lists, never an identification or ranking."),
                             "Facts are source-specific documentary statements, not observations of the query photo.",
                             "No retrieved evidence means unknown, never biological absence.",
                             "Legacy missing inference-eligible flag is not evidence of affirmative eligibility.",

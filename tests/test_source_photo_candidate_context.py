@@ -54,6 +54,22 @@ def dual():
             "agreement":{"status":"top_nominal_different","shared_nominal_candidates_count":0}}
 
 
+def onnx():
+    obj=dual()
+    names=obj["candidates"]["dinov2_frozen"]
+    for key in x.SINGLE_EXCLUDED:
+        obj.pop(key)
+    obj.update(schema=x.ONNX_SCHEMA, reason="unvalidated_nominal_suggestions",
+               encoder=dict(x.ONNX_ENCODER), candidates=names,
+               rights_hold_manifest_sha256="a"*64,
+               copy_screen={"mode":"hash_geometry","status":"no_candidates",
+                            "compared_reference_assets":7,"hash_candidates":0,
+                            "geometry_candidates":0,"geometry_featureless_pairs":0,
+                            "candidate_reference_assets":0,"confirmed_duplicates":False,
+                            "independence_certified":False})
+    return obj
+
+
 class ContextTest(unittest.TestCase):
     def setUp(self):
         directory=tempfile.TemporaryDirectory()
@@ -94,6 +110,43 @@ class ContextTest(unittest.TestCase):
             self.assertEqual(p.stdout,"")
             return
         return json.loads(p.stdout)
+
+    def test_onnx_context_is_a_distinct_strict_single_list(self):
+        self.corpus([fact("Acanthurus bahianus")])
+        def read(obj):
+            raw=json.dumps(obj).encode()
+            return x.from_onnx_receipt_bytes(raw,hashlib.sha256(raw).hexdigest(),
+                                            self.knowledge,self.ledger,self.ledger_pin,self.corpus_pin)
+        obj=onnx()
+        out=read(obj)
+        self.assertEqual(out["schema"],"finder-source-photo-candidate-context-onnx-v1")
+        self.assertIn("onnx_query_sha256",out)
+        self.assertNotIn("dual_query_sha256",out)
+        self.assertEqual([row["taxon_name"] for row in out["candidates"]],
+                         ["Acanthurus bahianus","Acanthurus chirurgus"])
+        self.assertFalse(out["unknown_rejection_validated"])
+        self.assertIsNone(out["identified_taxon"])
+        self.assertIsNone(out["candidates"][0]["characters"][0]["observed_in_query_photo"])
+        for change in ("wrong_graph","missing_hold","weak_guard","dual_agreement","duplicate","wrong_reason"):
+            bad=copy.deepcopy(obj)
+            if change=="wrong_graph": bad["encoder"]["graph_sha256"]="0"*64
+            if change=="missing_hold": bad.pop("rights_hold_manifest_sha256")
+            if change=="weak_guard": bad["copy_screen"]["mode"]="hash"
+            if change=="dual_agreement": bad["agreement"]={}
+            if change=="duplicate": bad["candidates"].append(bad["candidates"][0])
+            if change=="wrong_reason": bad["reason"]="unknown_rejection_not_validated"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                read(bad)
+        blocked=copy.deepcopy(obj)
+        blocked.update(reason="digital_copy_candidate_review_required",candidate_reference_assets=0,candidates=[])
+        blocked["copy_screen"].update(status="review_required",hash_candidates=1,candidate_reference_assets=1)
+        self.assertEqual(read(blocked)["candidates"],[])
+        self.assertEqual(read(blocked)["copy_screen_status"],"review_required")
+        # Existing dual readers must not silently interpret the new schema.
+        raw=json.dumps(obj).encode()
+        with self.assertRaises(ValueError):
+            x.from_receipt_bytes(raw,hashlib.sha256(raw).hexdigest(),self.knowledge,
+                                 self.ledger,self.ledger_pin,self.corpus_pin)
 
     def test_union_unranked_and_exact_source_specific_facts(self):
         name="Acanthurus bahianus"
