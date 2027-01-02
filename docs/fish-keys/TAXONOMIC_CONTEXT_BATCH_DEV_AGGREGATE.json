@@ -1,0 +1,46 @@
+{
+  "base_commit": "151fbdb847001cd5b51fb41dc50484f13c3ed962",
+  "baseline_response_sha256": "31d2da08aa01b562f9b0fdfde48d37d379ea003215f96e9a460fe32c12172013",
+  "candidate_context_fixture_count": 4,
+  "candidate_context_fixture_same_bytes": true,
+  "candidate_context_fixture_sha256": "21a46ff963bfa50f431542f6bc79ef873e3fdf28000850ae239da7739d25301d",
+  "corpus_sha256": "e90ec351c83b1639290dedfb42b0610433a6131a154edbbb1e986e691f33a1f0",
+  "facts": 45595,
+  "files": 935,
+  "ledger_sha256": "d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4",
+  "medians_seconds": {
+    "batch_repeated_ledger": 1.926268,
+    "batch_single_ledger": 0.755037,
+    "serial_original": 3.877881
+  },
+  "model_eligible": false,
+  "runs_seconds": {
+    "batch_repeated_ledger": [
+      2.061185,
+      1.926268,
+      1.925661
+    ],
+    "batch_single_ledger": [
+      0.733615,
+      0.797974,
+      0.755037
+    ],
+    "serial_original": [
+      3.877881,
+      3.91292,
+      3.763479
+    ]
+  },
+  "same_bytes_all_methods": true,
+  "schema": "finder-context-batch-dev-v1",
+  "scientific_validation": false,
+  "target_count": 5,
+  "target_nominal_counts": {
+    "126750": 0,
+    "159578": 2,
+    "159580": 17,
+    "159581": 25,
+    "301914": 30
+  },
+  "training_performed": false
+}

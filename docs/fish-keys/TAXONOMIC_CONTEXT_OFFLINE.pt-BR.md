@@ -89,3 +89,10 @@ Duas consultas independentes sobre a revisão `57695277f49ef8211176884355de3e3df
 | 126750 (*A. monroviae*) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Os 74 retornáveis vêm de KEY-1091, com flag de elegibilidade ausente — não afirmar que foram marcados `true`. O contexto é documental e `scientific_validation=false`. Não transformar dois registros de *bahianus* em perfil suficiente ou zero de *monroviae* em ausência anatômica. Após adicionar sete estados de um caso de campo moderno de [*monroviae*](reports/SUP-ACANTHURUS-MONROVIAE-DULCIC2025.pt-BR.md), a reexecução local mantém os totais retornáveis e exclui explicitamente os sete novos estados de *monroviae*. O corpus passa a 934 JSONL/45.588 registros, digest `fb4479abca13b09b791bbb930df0fc105c8a6367be47b757fb9ab2b123994e1b`. Não houve modelo, validação de espécie ou promote de elegibilidade.
+
+02/01/2027: a [consulta em lote](TAXONOMIC_CONTEXT_BATCH_20270102.pt-BR.md)
+preserva páginas independentes e os mesmos bytes de saída sob o mesmo
+ledger e corpus; reduziu a mediana da etapa de cinco táxons de 3,878 s
+para 0,755 s no ambiente cloud. Não altera os fatos nem constitui
+validação de identificação. O módulo de contexto da consulta visual
+passou a usar esse caminho, sem dispensar a verificação dos pins.
