@@ -97,3 +97,6 @@ PYTHONPATH=src:.:/privado/runtime-dino/deps python -m experiments.acanthurus_din
 
 Duas execuções byte-idênticas, SHA-256
 `f53bda3148ffbcabbfdbf069bc003a8d22d436204bddd210cab3538e22d253df`.
+
+A [comparação posterior de resolução](ACANTHURUS_DINO_RESOLUTION_20270102.pt-BR.md)
+reutiliza os recortes e a condição RGB neutra, sem criar uma coorte de teste.
