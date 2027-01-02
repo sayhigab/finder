@@ -1,0 +1,27 @@
+Frozen before evaluating point geometry, 2027-01-02 UTC.
+Question: do fixed anterior/middle/posterior thirds of an optimistic, isolated
+fish extent actually contain the anatomical anchor they purport to describe?
+Three distinct options: A longest image-aligned dimension; B unsupervised
+principal axis of the observed coordinate cloud (not a pixel segmentation);
+C directed head-to-fork axis (annotation oracle, not a deployable algorithm).
+A and B receive oracle sign from head-to-fork, both evaluated optimistically.
+Use all observed landmarks for extent; no imputation, no pixel retrieval.
+Require head, mid, tail_neck, fork as complete paired coordinates. If axes
+are degenerate, exact projection sign zero, or PCA eigenvalues tied, count
+method abstention as failure, not exclusion from complete-case denominator.
+Head must fall in [0,1/3], mid in [1/3,2/3], tail_neck and fork both in
+[2/3,1]. Boundaries inclusive. Report all four and individual retention.
+Also report eligibility, views, missing anchor counts and any jointly
+eligible simultaneous-view disagreement. No thresholds tuned. Session macro
+averages; separately frame/views counts. Neither stage is an independent
+species validation, and multiple views of a fish are not independent samples.
+All 94 OOD rows from exact source; no InD scores or fitting. Check InD 373
+rows and session folders only for overlap; no assumed individual identity
+from folder strings. No label or coordinate redistribution, only aggregate.
+CC BY 4.0 declared by project-author Paninski Lab on Hugging Face;
+original Figshare metadata license null, no contradictory terms confirmed.
+Exact OOD CSV sha256 3bfcddcba2ac5bde934128cfcc53bca43202c5275da7a0f854f490d699418178
+Exact InD CSV sha256 23b92493a50a42a40da65aca08b67052c4ad85d35536b118f218a6cb384000ce
+Source https://huggingface.co/datasets/paninski-lab/mirror-fish/tree/fe92b48dfcab5a2e6a6ef48a4bbd9e09b6444e36
+Source DOI https://doi.org/10.6084/m9.figshare.24993363.v1
+No species model, no Brazilian cohort, no pixels, no independent fish count.
