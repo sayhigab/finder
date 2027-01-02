@@ -1,0 +1,14 @@
+{
+  "schema": "finder-documentary-montage-plan-v1",
+  "doi": "10.1590/1519-6984.286625",
+  "publisher_pdf_url": "https://www.scielo.br/j/bjb/a/cRcpBscX6rYWB3b9vJDtXBs/?format=pdf&ilang=pt_BR&lang=en",
+  "pdf_sha256": "cb587ec4cb7c7503911dd947e80157c262b83f731579e229bf9ced44d2b999fd",
+  "pdf_bytes": 5769621,
+  "figures": {
+    "2": {"page": 14, "panels": 16, "role": "development", "file": "montage-000.jpg", "bytes": 839953, "sha256": "94aed67d8f99fc22bde181b140abd0906305db41f9bf3d2b1e03c0f8b18286f0", "size": [2097,2506]},
+    "3": {"page": 15, "panels": 12, "role": "held_layout", "file": "montage-001.jpg", "bytes": 1008901, "sha256": "11a19f4d440f6c07fd7a3bbaa4649ac6e8aed5d3b266156d1a4d76d255cd4a4c", "size": [2097,2551]},
+    "4": {"page": 16, "panels": 13, "role": "held_layout", "file": "montage-002.jpg", "bytes": 921263, "sha256": "7cff1c72e7bda6600b90840f4a12c44371ca80ea6238e6c922f1f084db14bb80", "size": [2097,2534]}
+  },
+  "protocol": "Reference drawn once by one reader on resized preview before scoring; approximate tight rectangle of visible fish body, excluding letters and scale bars. Development figure 2 used for thresholds, figures 3/4 evaluated without further tuning. All are from the same paper and are not independent cohorts. One-to-one IoU >= 0.8 and correct visible panel letter; no biological identity, independence, or species accuracy inferred.",
+  "methods": ["two-column equal grid", "nonblack connected components with heuristic reading order", "same connected components with isolated letter OCR and distance assignment"]
+}
