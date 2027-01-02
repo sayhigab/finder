@@ -24,12 +24,17 @@ def pack(root,plan,batch,start,stop,dest):
     payload,_=select.select(root,plan)
     if hashlib.sha256(payload).hexdigest()!=acq.EXPECTED_SELECTION:
         raise ValueError("Frozen selection mismatch")
-    rows=json.loads(payload)["rows"];index,_=meta.archive_index(root)
+    rows=json.loads(payload)["rows"]
+    return pack_rows(root,rows,acq.EXPECTED_SELECTION,batch,start,stop,dest)
+
+def pack_rows(root,rows,selection_pin,batch,start,stop,dest):
+    if not 0<=start<stop<=len(rows) or stop-start>64:raise ValueError("Invalid batch")
+    index,_=meta.archive_index(root)
     manifest,count=acq.verify_prefix(batch,rows,index,start,stop)
     if manifest is None or count!=stop-start:raise ValueError("Incomplete batch")
     m=manifest.read_bytes()
     receipt={"schema":"finder-noaa-private-batch-checkpoint-v1","start":start,"stop":stop,
-             "selection_sha256":acq.EXPECTED_SELECTION,"manifest_sha256":hashlib.sha256(m).hexdigest(),
+             "selection_sha256":selection_pin,"manifest_sha256":hashlib.sha256(m).hexdigest(),
              "image_count":count}
     def add(z,name,raw):
         info=zipfile.ZipInfo(name,(2027,1,2,0,0,0));info.compress_type=zipfile.ZIP_STORED
@@ -66,7 +71,16 @@ def restore(root,plan,archive,archive_pin,batch,start,stop):
     payload,_=select.select(root,plan)
     if hashlib.sha256(payload).hexdigest()!=acq.EXPECTED_SELECTION:
         raise ValueError("Frozen selection mismatch")
-    rows=json.loads(payload)["rows"];index,_=meta.archive_index(root)
+    rows=json.loads(payload)["rows"]
+    return restore_rows(root,rows,acq.EXPECTED_SELECTION,archive,archive_pin,batch,start,stop)
+
+def restore_rows(root,rows,selection_pin,archive,archive_pin,batch,start,stop):
+    if not 0<=start<stop<=len(rows) or stop-start>64:raise ValueError("Invalid batch")
+    if archive.is_symlink() or not archive.is_file() or not 0<archive.stat().st_size<=64*1024*1024:
+        raise ValueError("Unsafe archive")
+    raw=archive.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=archive_pin:raise ValueError("Archive pin mismatch")
+    index,_=meta.archive_index(root)
     target=batch.resolve()
     if any((d/".git").exists() for d in (target,*target.parents)) or batch.exists():
         raise ValueError("Separate new private destination required")
@@ -83,7 +97,7 @@ def restore(root,plan,archive,archive_pin,batch,start,stop):
         m=z.read("acquisition.jsonl")
         receipt=json.loads(z.read("checkpoint.json"))
         expected_receipt={"schema":"finder-noaa-private-batch-checkpoint-v1","start":start,"stop":stop,
-                          "selection_sha256":acq.EXPECTED_SELECTION,"manifest_sha256":hashlib.sha256(m).hexdigest(),
+                          "selection_sha256":selection_pin,"manifest_sha256":hashlib.sha256(m).hexdigest(),
                           "image_count":stop-start}
         if receipt!=expected_receipt:raise ValueError("Checkpoint receipt mismatch")
         entries=[json.loads(line) for line in m.splitlines()]

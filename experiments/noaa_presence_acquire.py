@@ -130,6 +130,13 @@ def run(root,plan,out,start,stop,resume=False,transport="urllib"):
     if hashlib.sha256(payload).hexdigest()!=EXPECTED_SELECTION:
         raise ValueError("Frozen private selection mismatch")
     rows=json.loads(payload)["rows"]
+    return acquire_rows(root,rows,EXPECTED_SELECTION,out,start,stop,resume,transport)
+
+def acquire_rows(root,rows,selection_pin,out,start,stop,resume=False,transport="urllib"):
+    if type(start) is not int or type(stop) is not int or not 0<=start<stop<=len(rows) or stop-start>64:
+        raise ValueError("Use a bounded contiguous segment of at most 64")
+    if transport not in ("urllib","session"):
+        raise ValueError("Unknown explicit transport")
     index,_=meta.archive_index(root)
     target=out.resolve()
     if any((d/".git").exists() for d in (target,*target.parents)):
@@ -161,7 +168,7 @@ def run(root,plan,out,start,stop,resume=False,transport="urllib"):
     if completed!=stop-start:raise ValueError("Incomplete segment")
     return {"segment_start":start,"segment_stop":stop,"acquired":completed,"selected":len(rows),
             "manifest_sha256":hashlib.sha256(manifest.read_bytes()).hexdigest(),
-            "private_selection_sha256":EXPECTED_SELECTION,"transport":transport,"full_archive_downloaded":False,
+            "private_selection_sha256":selection_pin,"transport":transport,"full_archive_downloaded":False,
             "near_duplicate_audit_complete":False,"training_performed":False}
 
 if __name__=="__main__":
