@@ -1,0 +1,132 @@
+{
+  "annotation_sha256": "a3c00a8daac05f4bb66c98952bb7893cf1e479d474ef29c3a58166af440fa533",
+  "cohorts": {
+    "nonoverlap": {
+      "appearances": 10,
+      "deployments": 6,
+      "methods": {
+        "A_box": {
+          "background_fraction": 0.37304538,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.6263594,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 1.0,
+          "qualifies_appearance_fraction": 1.0,
+          "qualifies_appearances": 10,
+          "retention": 0.99867027,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.0
+        },
+        "C_box_veto": {
+          "background_fraction": 0.37304538,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.6263594,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 1.0,
+          "qualifies_appearance_fraction": 1.0,
+          "qualifies_appearances": 10,
+          "retention": 0.99867027,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.0
+        },
+        "S_sam2_box": {
+          "background_fraction": 0.04472698,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.83453313,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.79166667,
+          "qualifies_appearance_fraction": 0.8,
+          "qualifies_appearances": 8,
+          "retention": 0.87112571,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.0
+        }
+      },
+      "scenes": 6
+    },
+    "overlap": {
+      "appearances": 15,
+      "deployments": 4,
+      "methods": {
+        "A_box": {
+          "background_fraction": 0.41871961,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.51773848,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.60416667,
+          "qualifies_appearance_fraction": 0.66666667,
+          "qualifies_appearances": 10,
+          "retention": 0.99895748,
+          "rival_exclusive_fraction": 0.09602333,
+          "shared_fraction": 0.00550432
+        },
+        "C_box_veto": {
+          "background_fraction": 0.38433732,
+          "empty": 0.125,
+          "empty_appearances": 1,
+          "iou": 0.4724401,
+          "no_target": 0.125,
+          "no_target_appearances": 1,
+          "qualifies": 0.8125,
+          "qualifies_appearance_fraction": 0.8,
+          "qualifies_appearances": 12,
+          "retention": 0.82949993,
+          "rival_exclusive_fraction": 4.961e-05,
+          "shared_fraction": 9.6e-07
+        },
+        "S_sam2_box": {
+          "background_fraction": 0.05947266,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.76044741,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.625,
+          "qualifies_appearance_fraction": 0.6,
+          "qualifies_appearances": 9,
+          "retention": 0.85863652,
+          "rival_exclusive_fraction": 0.07840895,
+          "shared_fraction": 0.00517645
+        }
+      },
+      "scenes": 4
+    }
+  },
+  "independent_detection_test": false,
+  "individual_identity_known": false,
+  "metadata_sha256": "646fa427b29f67c14a842704f56319fcda88c18a85a3da3158d7229e24cc6705",
+  "model_parameters": 31440721,
+  "model_receipt_sha256": "5536599c8dd61c24976482d7af9876404900e1724c2d6a98055210e01fa64320",
+  "pre_sam_manual_reference": true,
+  "pretraining_overlap_unknown": true,
+  "private_photo_receipt_sha256": "94576cc5fad553d68e35adffa1b1bd98acc77fa26453b4fb63d5b1787b1b85e7",
+  "private_plan_sha256": "561acd413dd5b4f24f05df1454668e82dffecc85db8bdea443ff2ffa30d254f5",
+  "raster_area_deviation_gt_05": 25,
+  "raster_area_deviation_max": 0.66023898,
+  "raster_area_deviation_median": 0.37455808,
+  "schema": "finder-ditria-sam2-v1",
+  "source_box_prompts": true,
+  "source_inventory": {
+    "annotations": 9429,
+    "deployments": 18,
+    "images": 4280,
+    "missing_image_license": 1,
+    "split_deployment_counts": {
+      "novel_test": 3,
+      "test": 3,
+      "test/train": 6,
+      "train": 6
+    },
+    "stored_area_equals_bbox_area": 9429
+  },
+  "species_accuracy": false,
+  "training_performed": false
+}
