@@ -121,8 +121,10 @@ def compare(rows, features, supported, *, methods=METHODS, similarity_fn=similar
     return result
 
 
-def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary):
-    obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary,
+                     *, hold_file=None, hold_pin=None, query_pin=None):
+    obj, gallery, boxes, _ = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary,
+                                              hold_file, hold_pin, query_pin=query_pin)
     raw = v._private_read(fd, regions_file, d.MAX_MANIFEST, "development region manifest")
     v._pin(raw, regions_pin, "development region manifest")
     regions, missing, unusable = read_regions(raw, registry_pin, boxes_pin, gallery)

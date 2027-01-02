@@ -95,17 +95,26 @@ def rank(query, rows, descriptors, method, top_k):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, review_file, review_pin,
-        weights, config, usage, top_k=4, region_policy="both"):
+        weights, config, usage, top_k=4, region_policy="both", *, hold_file=None, hold_pin=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K or region_policy not in POLICIES:
         r.fail("Explicit development usage and bounded candidate count required")
-    ancillary = [registry, boxes_file, regions_file, review_file, weights, config]
+    if hold_file is None or not h._sha(hold_pin):
+        r.fail("Current rights hold manifest and SHA-256 required")
+    ancillary = [registry, boxes_file, regions_file, review_file, weights, config, hold_file]
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        obj, rows, boxes, regions, counts = p.reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin,
-                                                           regions_file, regions_pin, ancillary)
+        # Bind the challenge digest from the exact review before any gallery
+        # image inspection. The shared gate rejects a held digital identity
+        # (including aliases), even if it was never boxed in the gallery.
         raw = v._private_read(fd, review_file, d.MAX_MANIFEST, "challenge region review")
         v._pin(raw, review_pin, "challenge region review")
+        challenge = h._json(raw, "challenge region review")
+        if not isinstance(challenge, dict) or not h._sha(challenge.get("original_sha256")):
+            r.fail("Challenge original SHA-256 required")
+        obj, rows, boxes, regions, counts = p.reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin,
+            regions_file, regions_pin, ancillary, hold_file=hold_file, hold_pin=hold_pin,
+            query_pin=challenge["original_sha256"])
         query_row, query_box, query_regions = query_review(raw, obj, registry_pin, boxes, boxes_pin, regions_pin, region_policy)
         query_images = images(fd, query_row, query_box, query_regions, region_policy)
         selected, origin = q.filter_gallery(obj["rows"], rows, query_row["sha256"])
@@ -144,6 +153,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "independence_certified": False, "rights_certified": False, "unknown_rejection_validated": False,
             "confidence": None, "identified_taxon": None, "supported_taxonomic_rank": None,
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
+            "rights_hold_manifest_sha256": hold_pin,
             "query_origin": origin, "query_role": "challenge", "encoder": {"name": h.BACKBONE,
                         "revision": h.BACKBONE_REVISION, "weights_sha256": h.BACKBONE_SHA256,
                         "config_sha256": CONFIG_SHA256}, **counts,
@@ -161,7 +171,7 @@ def main(argv=None):
     parser = Parser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
     for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256",
-                 "query-review", "query-review-sha256", "backbone", "backbone-config"):
+                 "query-review", "query-review-sha256", "backbone", "backbone-config", "holds", "holds-sha256"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     parser.add_argument("--top-k", type=int, choices=range(1, q.MAX_K+1), default=4)
@@ -169,7 +179,8 @@ def main(argv=None):
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256, a.regions, a.regions_sha256,
-                     a.query_review, a.query_review_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.region_policy)
+                     a.query_review, a.query_review_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.region_policy,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError, ImportError, KeyError, Warning, SyntaxError):
         print("Region query blocked: invalid private challenge, gallery, pins, or local encoder.", file=sys.stderr)
         return 2

@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 from finder_audit import source_photo_region_query as x
+from finder_audit import source_photo_rights_hold as rights
 import test_source_photo_parts as fixture
 
 
@@ -22,20 +23,39 @@ class RegionQueryTest(unittest.TestCase):
     setup_case=fixture.PartsTest.setup_case
     review=fixture.PartsTest.review
 
-    def case(self, control=True, query_in_gallery=False, related_credit=True):
+    def case(self, control=True, query_in_gallery=False, related_credit=True, query_alias=False, extra_non_gallery=False):
         query=self.row(1)
         rows=[self.row(2),self.row(3,"chirurgus"),self.row(4,"coeruleus")]
         if control: rows.append(self.row(5,"tractus"))
         if related_credit: rows[0]["photo_credit"]=" PRIVATE  CREDIT 1 " .strip()
         gal=rows+[query] if query_in_gallery else rows
-        flags,cfg=fixture.PartsTest.setup_regions(self, rows+[query], [self.review(r) for r in gal], [self.box(r) for r in gal])
+        other=[]
+        if query_alias:
+            alias=self.row(6)
+            query["duplicate_group"]=alias["duplicate_group"]="f"*64
+            alias["photo_credit"]=query["photo_credit"]
+            other.append(alias)
+        if extra_non_gallery:
+            other.append(self.row(7,"chirurgus"))
+        flags,cfg=fixture.PartsTest.setup_regions(self, rows+[query]+other, [self.review(r) for r in gal], [self.box(r) for r in gal])
         obj={"schema":x.SCHEMA,"usage":x.r.USAGE,"exposure":"previously_viewed","role":"challenge",
              "registry_sha256":flags[flags.index("--registry-sha256")+1],"boxes_sha256":flags[flags.index("--boxes-sha256")+1],
              "regions_sha256":flags[flags.index("--regions-sha256")+1],"record_id":query["record_id"],
              "original_sha256":query["sha256"],"crop_rule":x.s.RULE,"region_rule":x.p.RULE,"regions_frozen_before_scores":True,
              "focal_readings":self.box(query)["readings"],"regions":self.review(query)["regions"]}
         flags += ["--query-review","query-review.json","--query-review-sha256",self.jsonfile("query-review.json",obj)]
+        hold={"schema":rights.SCHEMA,"usage":x.r.USAGE,"registry_sha256":obj["registry_sha256"],"holds":[]}
+        flags += ["--holds","holds.json","--holds-sha256",self.jsonfile("holds.json",hold)]
         return flags,cfg,obj
+
+    def put_hold(self,flags,token):
+        reg=json.loads((self.root/"registry.json").read_bytes())
+        row=next(r for r in reg["rows"] if r["record_id"]==token)
+        hold=json.loads((self.root/"holds.json").read_bytes())
+        hold["holds"]=[{"record_id":token,"original_sha256":row["sha256"],
+            "reason":"conflicting_license","evidence_urls":["https://museum.invalid/private-rights"],"note":"Private rights hold"}]
+        flags[flags.index("--holds-sha256")+1]=self.jsonfile("holds.json",hold)
+        return row["sha256"]
 
     def call(self, flags,cfg,expect=0,repeats=1):
         out,err=io.StringIO(),io.StringIO()
@@ -71,6 +91,7 @@ class RegionQueryTest(unittest.TestCase):
         self.assertEqual(out["status"],"abstain")
         self.assertIsNone(out["identified_taxon"]);self.assertIsNone(out["confidence"])
         self.assertFalse(out["scientific_validation"])
+        self.assertEqual(out["rights_hold_manifest_sha256"],flags[flags.index("--holds-sha256")+1])
         self.assertEqual(set(out["comparisons"]),set(x.p.METHODS))
         for ranking in out["comparisons"].values():
             self.assertEqual({r["taxon_name"] for r in ranking},set(out["available_nominal_taxa"]))
@@ -81,6 +102,55 @@ class RegionQueryTest(unittest.TestCase):
         results,*calls=self.call(flags,cfg)
         self.assertEqual(calls,[0,0]);self.assertEqual(results[0]["comparisons"],{})
         self.assertEqual(results[0]["reason"],"insufficient_target_or_control_support")
+
+    def test_held_challenge_or_digital_alias_rejected_before_any_image_inspection(self):
+        for alias in (False,True):
+            flags,cfg,_=self.case(query_alias=alias)
+            self.put_hold(flags,"private6" if alias else "private1")
+            with patch.object(x.r,"image_info",side_effect=AssertionError("No decode")) as inspect,\
+                    patch.object(x.p,"read_focal",side_effect=AssertionError("No crop")) as focal:
+                for policy in ("both","caudal_only"):
+                    self.assertEqual(self.call(flags+["--region-policy",policy],cfg,2)[1:],(0,0))
+                inspect.assert_not_called();focal.assert_not_called()
+
+    def test_stale_gallery_boxes_on_hold_rejected_without_decoding_held_asset(self):
+        flags,cfg,_=self.case()
+        blocked=self.put_hold(flags,"private2")
+        inspect=x.r.image_info
+        def spy(raw):
+            self.assertNotEqual(x.h._digest(raw),blocked)
+            return inspect(raw)
+        with patch.object(x.r,"image_info",side_effect=spy),\
+                patch.object(x.p,"read_focal",side_effect=AssertionError("No crop")) as focal:
+            self.assertEqual(self.call(flags,cfg,2)[1:],(0,0))
+            focal.assert_not_called()
+
+    def test_unrelated_held_non_gallery_still_allows_eligible_query(self):
+        flags,cfg,_=self.case(extra_non_gallery=True)
+        blocked=self.put_hold(flags,"private7")
+        inspect=x.r.image_info
+        seen=[]
+        def spy(raw):
+            digest=x.h._digest(raw)
+            self.assertNotEqual(digest,blocked)
+            seen.append(digest)
+            return inspect(raw)
+        with patch.object(x.r,"image_info",side_effect=spy):
+            result,loads,encodes=self.call(flags,cfg)
+        self.assertEqual((loads,encodes),(1,12))
+        self.assertEqual(len(seen),5)
+        self.assertEqual(result[0]["status"],"abstain")
+        self.assertEqual(result[0]["rights_hold_manifest_sha256"],flags[flags.index("--holds-sha256")+1])
+
+    def test_missing_or_bad_hold_pin_blocks_before_decode(self):
+        flags,cfg,_=self.case()
+        with patch.object(x.r,"image_info",side_effect=AssertionError("No decode")) as inspect:
+            bad=flags.copy();bad[bad.index("--holds-sha256")+1]="a"*64
+            self.assertEqual(self.call(bad,cfg,2)[1:],(0,0))
+            args=flags[:-4]
+            with contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as exc:x.main(args)
+            self.assertEqual(exc.exception.code,2);inspect.assert_not_called()
 
     def test_query_in_gallery_unknown_identity_or_pin_fail(self):
         flags,cfg,_=self.case(query_in_gallery=True);self.assertEqual(self.call(flags,cfg,2)[1:],(0,0))
