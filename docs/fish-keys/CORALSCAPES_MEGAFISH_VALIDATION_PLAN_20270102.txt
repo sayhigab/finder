@@ -1,0 +1,26 @@
+Frozen generic development protocol, 2027-01-02, before any
+image acquisition/model inference. Private canonical plan SHA256:
+718c4c02ab296b521f314bf2cc9954087c4e768f70d78a4074fbe494c2551b2c
+
+Source CoralscapesV2, revision 7adf51d7a4e9e62c0f8913977f17d5fc3a0e38a4,
+instances/validation (not previously examined instances/test split).
+170 rows, three anonymous site proxies 4/32/134, unique clip prefixes.
+Sort by site and stem: retain all <=8, otherwise choose 8 at evenly
+spaced floor ranks including endpoints. 20 unique prefixes, 4/8/8.
+No replacement, no selection on pixels or detection score.
+Canonical metadata without signed URL queries SHA256:
+4d1ec05bd96f82e49018d327691d1162f33184663ab66e1b03a2f81ac9c54cb4
+
+Generic fish only; source has exhaustive fish annotation using video.
+Use full native source frame and four overlapping 60% native tiles;
+fixed MegaFish ONNX graph, original 0.20 score and IoU 0.45 NMS.
+Measure presence vs source annotation, native reference boxes and
+one-to-one greedy score-order IoU>=0.5 with tie by lowest reference ID.
+No instance filtering; group by site proxy, box area projected at
+640/2048: small <32^2, medium <96^2, otherwise large. Do not infer
+negative presence when uninstanced semantic fish class 25 exists.
+Unmatched predicted boxes are unmatched annotations, not established
+biological false positives. No taxonomic identification claim, no
+independence claim about pretraining or acquisition dates.
+Source Apache-2.0, only for this technical comparator; no raw images,
+clip IDs, or media URLs in public repository.
