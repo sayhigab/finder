@@ -1,0 +1,271 @@
+{
+  "acquisition": {
+    "bytes": 97025678,
+    "exact_source_bytes": true,
+    "images": 44,
+    "media_manifest_sha256": "e322a06836bfbdc7ff90b81bff55e8f6a869d2976f2bdaff73b78ecf8affaf4a"
+  },
+  "afsc_fit_or_tune": false,
+  "brazilian_independent_validation": false,
+  "cls": {
+    "all": {
+      "balanced_accuracy": 0.5,
+      "empty_specificity": 0.2857142857142857,
+      "fish_recall": 0.7142857142857143,
+      "fn": 2,
+      "fp": 5,
+      "tn": 2,
+      "tp": 5
+    },
+    "anonymous_tows": [
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.75,
+        "empty_specificity": 0.5,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 1,
+        "tp": 2
+      },
+      {
+        "balanced_accuracy": 0.3333333333333333,
+        "empty_specificity": 0.3333333333333333,
+        "fish_recall": 0.3333333333333333,
+        "fn": 2,
+        "fp": 2,
+        "tn": 1,
+        "tp": 1
+      }
+    ],
+    "macro_tow_balanced_accuracy": 0.5208333333333334,
+    "paired_order": {
+      "empty_higher": 2,
+      "fish_higher": 5
+    }
+  },
+  "cls_median_seconds": 0.1740434344999926,
+  "constant_empty": {
+    "all": {
+      "balanced_accuracy": 0.5,
+      "empty_specificity": 1.0,
+      "fish_recall": 0.0,
+      "fn": 7,
+      "fp": 0,
+      "tn": 7,
+      "tp": 0
+    },
+    "anonymous_tows": [
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 1,
+        "tp": 0
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 1,
+        "tp": 0
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "tn": 2,
+        "tp": 0
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.0,
+        "fn": 3,
+        "fp": 0,
+        "tn": 3,
+        "tp": 0
+      }
+    ],
+    "macro_tow_balanced_accuracy": 0.5,
+    "paired_order": {
+      "tied": 7
+    }
+  },
+  "constant_fish": {
+    "all": {
+      "balanced_accuracy": 0.5,
+      "empty_specificity": 0.0,
+      "fish_recall": 1.0,
+      "fn": 0,
+      "fp": 7,
+      "tn": 0,
+      "tp": 7
+    },
+    "anonymous_tows": [
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 2,
+        "tn": 0,
+        "tp": 2
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 3,
+        "tn": 0,
+        "tp": 3
+      }
+    ],
+    "macro_tow_balanced_accuracy": 0.5,
+    "paired_order": {
+      "tied": 7
+    }
+  },
+  "descriptive_stress_only": true,
+  "hash_screen": {
+    "confirmed_duplicates": false,
+    "cross_tow_hash_candidates": 22,
+    "cross_tow_pairs": 744,
+    "cross_video_hash_candidates": 118,
+    "cross_video_pairs": 924,
+    "exact_duplicate_pairs": 0,
+    "pairs_per_tow_sorted": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "pairs_withheld": 15,
+    "remaining_pairs": 7,
+    "remaining_tows": 4
+  },
+  "images": 14,
+  "independence_certified": false,
+  "localization": {
+    "any_positive_patch_center": 7,
+    "positive_images": 7,
+    "top_patch_center_inside_box": 1
+  },
+  "pairs": 7,
+  "plan_sha256": "603b06b99c12e8e9a499d93a1f14174d1a32b17017b5a84db118297e1f67c973",
+  "private_heads_sha256": "60f0528c47bc1b233ee96434eaad8f89a8ddfef623fdaa6e67a541f712be41b2",
+  "production_gate": false,
+  "reproduction": {
+    "cls_calibration_ba": 0.575,
+    "cls_fit_objective": 0.6839849758195523,
+    "cls_threshold_difference": 0.0,
+    "held_embedded": false,
+    "tile_calibration_ba": 0.6499999999999999,
+    "tile_calibration_metrics_exact": true,
+    "tile_fit_objective": 0.5761898390130921,
+    "tile_threshold_difference": 0.0
+  },
+  "schema": "finder-afsc-external-stress-v1",
+  "scientific_validation": false,
+  "screen_sha256": "1db7669b7102187451dbc619b158fc68ce036a9621668c044b283f1b81097cff",
+  "species_validation": false,
+  "tiles": {
+    "all": {
+      "balanced_accuracy": 0.5,
+      "empty_specificity": 0.14285714285714285,
+      "fish_recall": 0.8571428571428571,
+      "fn": 1,
+      "fp": 6,
+      "tn": 1,
+      "tp": 6
+    },
+    "anonymous_tows": [
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "tp": 1
+      },
+      {
+        "balanced_accuracy": 0.75,
+        "empty_specificity": 0.5,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 1,
+        "tp": 2
+      },
+      {
+        "balanced_accuracy": 0.3333333333333333,
+        "empty_specificity": 0.0,
+        "fish_recall": 0.6666666666666666,
+        "fn": 1,
+        "fp": 3,
+        "tn": 0,
+        "tp": 2
+      }
+    ],
+    "macro_tow_balanced_accuracy": 0.5208333333333334,
+    "paired_order": {
+      "empty_higher": 4,
+      "fish_higher": 3
+    }
+  },
+  "tiles_median_seconds": 1.4234665635000283,
+  "tow_proxies": 4,
+  "withheld_pairs": 15
+}
