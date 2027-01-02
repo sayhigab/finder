@@ -259,3 +259,38 @@ de concordância. O contexto continua documental: nenhum caráter da foto
 é dado como observado. O resultado é sempre abstenção, não classificação
 confiável, e não prova 80% ou independência científica. O cache dual e o
 esquema da variante anterior não mudaram.
+
+### Replay do comando real ONNX
+
+02/01/2027 UTC, Linux x86-64, ONNX Runtime 1.22.1, NumPy 2.6.0,
+OpenCV 4.11.0.86. Ambiente sem Torch, torchvision, Transformers,
+safetensors ou OpenCLIP; o pacote ONNX de exportação não foi importado.
+Restauro verificado de 85 originais do acervo privado já visto, 14
+referências revisadas e um hold. A primeira tentativa com quatro registros
+encontrou uma abstenção de contexto antes da consulta; sem usar scores
+para escolher exemplos, ampliamos a sequência para **todos os 14** na
+ordem congelada, preservando as caixas e declarações existentes.
+[Script de replay](../../experiments/acanthurus_onnx_upload_replay.py),
+SHA-256 `8472540cd7e754f9d3114be3ab309a7590d228ab38fe39c255fb7e48ed0b358f`
+antes da execução completa.
+
+- 14 chamadas reais de `main` via stdin: seis recusadas pelo contexto
+  conhecido antes de executar consulta; oito produziram listas nominais
+  (32 sugestões ao todo) e contexto documental.
+- Nos oito casos, a lista documental coincide com os nomes nominais,
+  nunca observações dos caracteres; pin corresponde exatamente à receita
+  emitida, sem acordo de dois modelos.
+- Controle de identidade exata em hold recusado antes de abrir pixels;
+  declaração de superfície incerta recusada sem consulta. Nenhum
+  arquivo intermediário na raiz privada.
+- A construção e instalação de wheel em alvo local isolado também
+  passaram; CLI instalada demonstrou o bloqueio de ambiente sem sequer
+  exigir os artefatos existentes. Suíte local: 1.137 testes, 1.129 passaram,
+  oito pulados.
+
+[Agregado](ACANTHURUS_ONNX_UPLOAD_DEV_AGGREGATE.json), nenhuma foto ou
+identificador individual publicado. Esta não é avaliação independente
+de desempenho, nem demonstra rejeição de todos os desconhecidos. Zero
+novas amostras ou treino; nenhuma alegação de 80%. Não medimos latência
+no PC do Gabriel e não recomendamos abandonar a comparação dual por
+acurácia.

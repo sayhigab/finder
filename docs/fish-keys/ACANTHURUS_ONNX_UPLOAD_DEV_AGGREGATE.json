@@ -1,0 +1,35 @@
+{
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "corpus_sha256": "e90ec351c83b1639290dedfb42b0610433a6131a154edbbb1e986e691f33a1f0",
+  "counts": {
+    "actual_cli_queries": 14,
+    "candidate_entries": 32,
+    "copy_blocked": 0,
+    "encoder_path_receipts": 8,
+    "intake_context_blocked": 6,
+    "nominal_lists": 8
+  },
+  "environment_block_without_query": true,
+  "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+  "heavyweight_packages_absent": [
+    "torch",
+    "torchvision",
+    "transformers",
+    "safetensors",
+    "open_clip"
+  ],
+  "held_exact_blocked_before_decode": true,
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "independence_certified": false,
+  "ledger_sha256": "d7da1c47df8441a1d2bfa32c9b74db440af3a4d9070d797f8a73f930694c92a4",
+  "model_eligible": false,
+  "no_intermediate_files": true,
+  "onnx_package_not_imported": true,
+  "ordered_receipt_sha256": "9775707f5fdd09cb4f2ccaad559e4146723d608ab99ad52558577ce2c756eb38",
+  "plan": "all_fourteen_frozen_gallery_rows_in_existing_order_then_exact_hold_and_environment_block",
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "runtime_version": "1.22.1",
+  "schema": "finder-onnx-upload-real-development-replay-v1",
+  "scientific_validation": false,
+  "training_performed": false
+}
