@@ -1,0 +1,33 @@
+NOAA V2 patch-token diagnostic, development/calibration only.
+Freeze before any patch-token model feature extraction. Do not access
+held images or held boxes for this experiment. Original CLS V2 held
+result remains negative (50% BA) and may motivate architecture, never
+set threshold from it. No new species training or production claim.
+Use same curated V2 140-image selection pin; only its 60 development
+and 40 calibration images (three and two anonymous locations).
+Exact source image receipt and CRC/dimensions rechecked for these images.
+Fixed DINOv2 FP32 graph, 224 letterbox; 16x16 patch spatial tokens
+(size14), unit L2 token vectors, only patches fully inside content.
+For training fish images, map annotated fish boxes from original
+coordinates to exact letterbox; require RGB orientation 1 and finite
+positive boxes fully in annotated dimensions. Positive patches have
+centers within any valid fish bbox, no inference of segmentation.
+Use negatives exclusively from empty images (no unknown background from
+fish-positive images). Select up to eight patches per class-image by
+fixed SHA256 ["finder-noaa-patch-v1", ordinal, patch index]; drop paired
+group from training if positive image lacks valid box/center or image
+orientation not compatible, no replacement. At least eight complete
+development pairs per location or no fit. Equal weight per image and
+class, fixed 1500 full-batch logistic updates step .5, L2 .01, no search.
+Score each calibration frame by mean of top three valid patch logits;
+fit threshold on two calibration locations only via existing macro BA
+rule. Retain all 40 calibration presence labels, regardless box
+visibility; localization diagnostic only on valid boxes/orientation.
+Report top-scored valid patch center inside annotated fish bbox, and
+number of valid box-positive scenes with any positive patch center.
+No held scores, no new accuracy claim; calibration results resubstitution
+for threshold, not independent testing. Contrast fixed CLS calibration
+BA 57.5%, metadata baseline, paired ordering; no automatic promotion.
+If no improvement, do not retune; if improvement, new independent
+prospective acquisition required. No raw labels, individual scores,
+vectors, weights, source IDs, locations or images published.
