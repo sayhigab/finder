@@ -113,3 +113,10 @@ A [pré-triagem OceanPile](ACANTHURUS_BR_OCEANPILE_METADATA.pt-BR.md) confirma 2
 A [fonte SAMP/PAPIIT-UNAM](ACANTHURUS_BR_SAMP_METADATA.pt-BR.md) é uma série fotográfica natural mexicana; o detector final contém 8/19 imagens-base locais de *chirurgus/coeruleus*, respectivamente, mas as partições não demonstram identidade individual e os autores excluem direitos de fotografias sem permissão explícita. As demais referências são externas, com 47/42 URLs recuperadas por classe e licenças individuais ausentes na tabela; o controle *tractus* não constitui classe final. A origem mexicana não atende ao teste brasileiro e nenhum novo ativo é admitido; fonte potencial para etapa subaquática complementar apenas após comprovação individual.
 
 As [séries de Belize e Curaçao](ACANTHURUS_BR_CARIBBEAN_TRANSECTS.pt-BR.md) são duas fontes originais naturais. Belize documenta 54 fotos de comparação humana com categorias apenas vernaculares no CSV e acervo indisponível na auditoria. Curaçao documenta 5.123 observações com contagem confiável de lesões de *tractus*, mas os quatro DOI abertos referem-se a tabelas, não a vídeos licenciados. É rota eventual para controle extrarregional com autorização individual; a variação patológica e a repetição de observações devem ser segregadas, nunca tratadas como diagnóstico taxonômico ou amostras brasileiras. Zero inclusões elegíveis.
+
+02/01/2027 UTC: o [suplemento GEA/UFPA](ACANTHURUS_GEA_BYCATCH_VOUCHER_20270102.pt-BR.md)
+documenta cinco vouchers de chirurgus e três membros nominais de BIN, mas
+não entrega fotografias corporais no suplemento. Nenhum grupo visual
+novo; não solicitar material externo. A [comparação de contingência](COASTAL_CONTINGENCY_METADATA_20270102.pt-BR.md)
+de Caranx, Lutjanus e Scomberomorus também não demonstrou suporte aos pisos,
+preservando Acanthurus como piloto aprovado.
