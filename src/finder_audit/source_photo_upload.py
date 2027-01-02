@@ -17,6 +17,38 @@ SCHEMA = "finder-source-photo-upload-dev-v1"
 FOCAL = ("unambiguous", "context_only", "unknown")
 POSE = ("lateral", "oblique", "other", "unknown")
 MARKER = ("absent", "present", "unknown")
+FIELD_ENVIRONMENT = ("natural_underwater", "surface_uncertain", "controlled", "other", "unknown")
+
+
+def field_environment_reason(environment, source_environment, bound):
+    """Opt-in field workflow; declarations never authenticate the image."""
+    if environment is None:
+        if source_environment is not None:r.fail("Field mode required for source environment")
+        return None
+    if environment not in FIELD_ENVIRONMENT or (source_environment is not None and
+            (not bound or source_environment not in FIELD_ENVIRONMENT)):
+        r.fail("Invalid field environment declaration")
+    if environment != "natural_underwater":
+        return "field_environment_not_declared_natural_underwater"
+    if bound and source_environment != "natural_underwater":
+        return "source_environment_not_declared_natural_underwater"
+    return None
+
+
+def field_guidance(reason):
+    """Advice about the missing input, not a predicted trait or taxon."""
+    return {
+        "field_environment_not_declared_natural_underwater":"capture_clear_submerged_view_if_safe",
+        "source_environment_not_declared_natural_underwater":"review_unmodified_original_environment",
+        "focal_unclear_or_unknown":"choose_one_visible_fish",
+        "source_scene_focal_unclear_or_contextual":"choose_one_visible_fish",
+        "marker_present_or_unknown":"review_unmodified_original_marker",
+        "pose_inadequate_or_unknown":"seek_side_view_of_same_fish_if_safe",
+        "manual_focal_box_required":"select_manual_focal_box",
+        "manual_focal_box_invalid_or_small":"seek_larger_clear_focal_view_if_safe",
+        "source_native_focal_geometry_invalid_or_small":"seek_larger_clear_focal_view_if_safe",
+        "declared_focal_geometry_pass":"review_missing_diagnostic_regions_if_available",
+    }.get(reason,"review_input")
 
 
 def declaration_reason(focal, pose, marker, box):
@@ -56,7 +88,8 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         boxes, boxes_pin, holds_file, holds_pin, dino_weights, dino_config, bio_weights, bio_config,
         knowledge, ledger, ledger_pin, corpus_pin, usage, query_pin=None,
         gallery_cache=None, gallery_cache_pin=None, top_k=3,
-        source_raw=None, source_pin=None, source_rect=None, source_focal=None):
+        source_raw=None, source_pin=None, source_rect=None, source_focal=None,
+        field_environment=None, source_environment=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= q.MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
     v._name(holds_file)
@@ -70,6 +103,10 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
     inference_raw, inference_pin, inference_box = raw, query_pin, box
     source_status = "original_context_not_provided"
     query_preflight_checked = False
+    field_reason=field_environment_reason(field_environment,source_environment,bound)
+    if field_environment is not None:
+        # Reject invalid declarations even if their environment would abstain.
+        declaration_reason(focal,pose,marker,box)
     if bound:
         if (any(x is None for x in (source_raw,source_pin,source_rect,source_focal))
                 or source_focal not in FOCAL or type(source_raw) is not bytes
@@ -77,6 +114,12 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                 or not 0<len(raw)<=h.MAX_IMAGE_BYTES):
             r.fail("Complete bounded source crop provenance required")
         v._pin(source_raw,source_pin,"source original")
+    if field_reason is not None:
+        # A failed field declaration neither opens pixels nor reads gallery
+        # metadata; a bound original is explicitly not pixel-verified.
+        reason=field_reason
+        if bound:source_status="original_context_not_checked_due_to_environment"
+    elif bound:
         known_context=binding.source_policy(root,registry,registry_pin,holds_file,holds_pin,source_pin,h._digest(raw))
         query_preflight_checked = True
         source_size,crop_size,rect=binding.verify_pixels(raw,source_raw,source_pin,source_rect)
@@ -116,7 +159,7 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
         receipt = (json.dumps(query, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
         documentary = context.from_receipt_bytes(
             receipt, h._digest(receipt), knowledge, ledger, ledger_pin, corpus_pin)
-    return {"schema": SCHEMA, "usage": r.USAGE, "status": "abstain",
+    result = {"schema": SCHEMA, "usage": r.USAGE, "status": "abstain",
             "reason": query["reason"] if passed else reason,
             "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False,
@@ -132,6 +175,11 @@ def run(raw, focal, pose, marker, box, *, root, registry, registry_pin,
                        "declared_rights_hold_checked": passed, "query_rights_preflight_checked":query_preflight_checked,
                        "rights_authority_certified": False},
             "query": query, "documentary_context": documentary}
+    if field_environment is not None:
+        result["intake"]["field_capture"]={"environment_declaration":field_environment,
+            "source_environment_declaration":source_environment,
+            "field_environment_verified":False,"guidance_code":field_guidance(reason)}
+    return result
 
 
 def main(argv=None):
@@ -153,6 +201,8 @@ def main(argv=None):
     p.add_argument("--source-sha256")
     p.add_argument("--source-rect", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"), help="Half-open oriented native pixels")
     p.add_argument("--source-focal", choices=FOCAL)
+    p.add_argument("--field-environment", choices=FIELD_ENVIRONMENT, help="Opt in to declared natural field capture; unknown blocks")
+    p.add_argument("--source-environment", choices=FIELD_ENVIRONMENT, help="Required natural environment declaration for a bound original in field mode")
     p.add_argument("--gallery-cache")
     p.add_argument("--gallery-cache-sha256")
     p.add_argument("--top-k", type=int, choices=range(1,q.MAX_K+1), default=3)
@@ -176,7 +226,8 @@ def main(argv=None):
                   knowledge=a.knowledge, ledger=a.species_ledger, ledger_pin=a.ledger_sha256,
                   corpus_pin=a.corpus_sha256, usage=a.usage, query_pin=a.query_sha256,
                   gallery_cache=a.gallery_cache, gallery_cache_pin=a.gallery_cache_sha256, top_k=a.top_k,
-                  source_raw=source_raw,source_pin=a.source_sha256,source_rect=a.source_rect,source_focal=a.source_focal)
+                  source_raw=source_raw,source_pin=a.source_sha256,source_rect=a.source_rect,source_focal=a.source_focal,
+                  field_environment=a.field_environment, source_environment=a.source_environment)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Development upload blocked: invalid input, local artifacts, or documentary receipt.", file=sys.stderr)

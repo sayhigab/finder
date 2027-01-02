@@ -68,6 +68,47 @@ class UploadTest(unittest.TestCase):
             query.assert_not_called()
             ctx.assert_not_called()
 
+    def test_opt_in_field_environment_blocks_before_pixels_or_metadata(self):
+        opt=self.options()
+        with patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")), \
+                patch.object(u.binding,"source_policy",side_effect=AssertionError("unexpected metadata")), \
+                patch.object(u.dual,"run") as query:
+            for env in ("surface_uncertain","controlled","other","unknown"):
+                out=u.run(b"unopened bytes","unambiguous","lateral","absent",(0,0,1000,1000),field_environment=env,**opt)
+                self.assertEqual(out["reason"],"field_environment_not_declared_natural_underwater")
+                self.assertFalse(out["intake"]["query_rights_preflight_checked"])
+                self.assertFalse(out["intake"]["field_capture"]["field_environment_verified"])
+                self.assertEqual(out["intake"]["field_capture"]["guidance_code"],"capture_clear_submerged_view_if_safe")
+                self.assertIsNone(out["query"])
+            query.assert_not_called()
+
+    def test_bound_source_environment_required_in_field_mode(self):
+        opt=self.options();raw=image()
+        source=dict(source_raw=raw,source_pin=u.h._digest(raw),source_rect=(0,0,400,250),source_focal="unambiguous")
+        with patch.object(u.binding,"verify_pixels",side_effect=AssertionError("unexpected decode")), \
+                patch.object(u.binding,"source_policy",side_effect=AssertionError("unexpected metadata")), \
+                patch.object(u.dual,"run") as query:
+            for env in (None,"surface_uncertain","unknown"):
+                out=u.run(raw,"unambiguous","lateral","absent",(0,0,1000,1000),field_environment="natural_underwater",source_environment=env,**source,**opt)
+                self.assertEqual(out["reason"],"source_environment_not_declared_natural_underwater")
+                self.assertEqual(out["intake"]["source_crop_provenance"],"original_context_not_checked_due_to_environment")
+                self.assertIsNone(out["query"])
+            with self.assertRaises(u.h.NasoFieldError):
+                u.run(raw,"unambiguous","lateral","absent",None,source_environment="natural_underwater",**opt)
+            query.assert_not_called()
+
+    def test_natural_field_mode_does_not_release_or_bypass_legacy_guards(self):
+        opt=self.options()
+        with patch.object(u.dual,"run") as query:
+            out=u.run(image(),"context_only","lateral","absent",None,field_environment="natural_underwater",**opt)
+            self.assertEqual(out["reason"],"focal_unclear_or_unknown")
+            self.assertEqual(out["intake"]["field_capture"]["guidance_code"],"choose_one_visible_fish")
+            out=u.run(image(),"unambiguous","lateral","absent",(0,0,100,100),field_environment="natural_underwater",**opt)
+            self.assertEqual(out["reason"],"manual_focal_box_invalid_or_small")
+            self.assertTrue(out["intake"]["query_rights_preflight_checked"])
+            self.assertIsNone(out["identified_taxon"])
+            query.assert_not_called()
+
     def test_accepted_receipt_in_memory_no_query_file_and_no_claims(self):
         opt=self.options()
         before=set(self.private.iterdir())
@@ -157,3 +198,11 @@ class UploadTest(unittest.TestCase):
         self.assertEqual(json.loads(stdout.getvalue())["intake"]["status"],"review_required")
         self.assertNotIn(str(self.private),stdout.getvalue()+stderr.getvalue())
         self.assertNotIn("query_sha256",stdout.getvalue())
+        stdout,stderr=io.StringIO(),io.StringIO()
+        field_flags=flags+["--field-environment","surface_uncertain","--focal","unambiguous","--pose","lateral","--marker","absent","--query-box","0","0","1000","1000"]
+        with patch.object(u.sys,"stdin",SimpleNamespace(isatty=lambda:False,buffer=io.BytesIO(image()))), \
+                patch.object(u.v,"_image",side_effect=AssertionError("unexpected decode")), \
+                patch.object(u.binding,"source_policy",side_effect=AssertionError("unexpected metadata")), \
+                contextlib.redirect_stdout(stdout),contextlib.redirect_stderr(stderr):
+            self.assertEqual(u.main(field_flags),0)
+        self.assertEqual(json.loads(stdout.getvalue())["reason"],"field_environment_not_declared_natural_underwater")
