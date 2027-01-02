@@ -157,3 +157,66 @@ continua bloqueada. O motor recebe a identidade do original, preservando
 a exclusão de procedência. O campo `source_crop_provenance` distingue
 recorte verificado de origem não fornecida. Nenhuma das opções autentica
 a declaração visual ou confirma espécie. [Ensaio real de dispatch](ACANTHURUS_BOUND_CROP_UPLOAD_20270101.pt-BR.md).
+
+## Entrada de campo natural: declaração de ambiente e orientação (02/01/2027)
+
+No [novo lote antigo de Acanthurus](ACANTHURUS_PRE2024_MULTIVIEW_20270102.pt-BR.md),
+19 das 31 fotos mostravam superfície/refração incerta e uma ambiente incerto;
+apenas oito eram vistas subaquáticas com indivíduo focal e pose utilizável.
+Aumentar o número de fotos da mesma observação não recuperou os grupos sem
+vista adequada. A entrada anterior exigia apenas foco, marcador, pose e
+caixa; uma declaração favorável podia não distinguir superfície de imersão.
+Escolhemos acrescentar uma declaração explícita de ambiente de campo, em
+vez de usar automaticamente a caixa do detector ou exigir muitas fotos.
+
+Ao comando acima, acrescente `--field-environment natural_underwater`
+**somente** se a fotografia mostrar claramente um peixe em ambiente
+subaquático natural. `surface_uncertain`, `controlled`, `other` ou `unknown`
+são alternativas explícitas que retornam revisão, sem decodificar pixels,
+acessar a galeria ou executar encoders. Quando a entrada é um recorte
+vinculado ao original, declare também `--source-environment natural_underwater`
+se o **original** mostrar o mesmo ambiente; ausente, incerto ou diferente
+bloqueia a revisão antes da confirmação de pixels. Não alterar ou omitir o
+original para obter passagem pelo gate. A versão sem `--field-environment`
+permanece o fluxo legado por compatibilidade, **não** um atestado de campo.
+Não é válido fornecer `--source-environment` sem modo de campo e original
+vinculado. Todas as verificações anteriores de direitos, identidade,
+focalidade, geometria e cópia continuam necessárias quando passam as novas
+declarações. A saída preserva abstenção e nenhuma confiança/calibração.
+
+O objeto `intake.field_capture` aparece somente quando o modo de campo
+é solicitado; declara ambiente e ambiente da origem, ambos não autenticados
+(`field_environment_verified: false`), e um `guidance_code` de orientação,
+não um caráter ou identificação. Exemplos:
+
+- `capture_clear_submerged_view_if_safe`: evite fotografar pela superfície
+  com refração; uma foto diferente só se for possível sem perturbar o peixe.
+- `review_unmodified_original_environment`: reveja o contexto original,
+  não a mera aparência do recorte.
+- `choose_one_visible_fish`: destaque um único candidato; não atribuir a um
+  cardume a espécie de uma legenda.
+- `seek_side_view_of_same_fish_if_safe`: preferir outro ângulo lateral do
+  mesmo indivíduo, nunca capturar/punir o animal para obter a foto.
+- `select_manual_focal_box` / `seek_larger_clear_focal_view_if_safe`: faltou
+  caixa ou detalhe suficiente; não ampliar artificialmente a origem.
+- `review_missing_diagnostic_regions_if_available`: a declaração passou;
+  ainda não é uma identificação, e uma segunda vista só ajuda se mostrar
+  detalhe faltante do mesmo indivíduo sem misturar observações.
+
+### Replay de entrada com fotografias reais
+
+[Script](../../experiments/acanthurus_field_environment_replay.py) usa hashes
+pinados das 31 fotos e revisão cega sequencial, sem abrir modelos, galeria ou
+decodificar a imagem dentro da entrada. Todas 31 retornaram abstenção:
+20 por ambiente não declarado natural; três por focal; oito por marcador
+não revisado. Não inventamos marcação ou caixa. Num contrafactual com
+marcador favorável, oito continuam a exigir caixa manual. Outro
+contrafactual, com declaração artificial de foco/pose/caixa favoráveis,
+bloqueou as 20 cenas não naturais/incertas antes da entrada visual; 20/20
+com original de ambiente não natural declarado também ficaram bloqueadas.
+Não afirmamos que o caminho legado teria aprovado direitos, geometria ou
+inferência: apenas a declaração favorável anterior não verificava ambiente.
+Duas chamadas CLI reais (<em>sem</em> arquivos de modelos e galeria) confirmaram
+as duas rejeições esperadas, de ambiente e de ambiente da origem. Nenhuma
+identidade, região ou espécie foi verificada automaticamente pelo gate.
+[Agregado](ACANTHURUS_FIELD_ENVIRONMENT_REPLAY_DEV_AGGREGATE.json).
