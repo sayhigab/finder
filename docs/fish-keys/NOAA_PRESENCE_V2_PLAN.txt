@@ -1,0 +1,43 @@
+NOAA presence developmental protocol 2: prospective conflict-aware curation
+Freeze before acquiring any new images or extracting model features. Original
+protocol 1 remains insufficient, no labels or exclusions changed; no reuse
+of any prior selected prefix within location (including crab controls).
+Source is exact pinned NOAA snapshot and metadata; no new source rights.
+Metadata preflight: 184 unused mixed fish/empty location-prefix-stratum
+groups, support [2,3,11,15,19,20,26,32,56]; seven locations >=8 groups,
+179 candidate groups from those seven. Fix all seven, no location choice
+based on pixels. Hash order canonical JSON with domain finder-noaa-presence-v2.
+First three locations development; next two calibration; final two held.
+For every eligible new group, choose exactly one original per fish/empty
+class using minimum deterministic SHA256 (domain image, source image ID);
+no choice based on appearance, scores, size, geometry, or closeness.
+358 candidates; acquire by same pinned generation, metadata/ZIP CRC/SHA,
+format and dimension checks, bounded verified batches. No replacements.
+Before any model feature extraction, construct a conflict graph of groups:
+within a group, exact fish/empty identity invalidates that group. Across
+groups, exact digital duplicates anywhere conflict; cross-location pHash/
+dHash transformed hash candidate at the existing threshold 6 conflicts.
+No geometry-based release, since known transformations were missed.
+Group variables binary. Location membership fixed; deterministic MILP
+feasibility (SciPy HiGHS, one fixed model, no score access), choose equal
+quota q from 11,10,9,8, largest feasible proven by solver; no quota below 8.
+For each q require exactly q groups per location, <=1 of each conflicting
+group pair, prohibit invalid within-group exact identity. Objective fixed
+unique group hash ranks minimized; solver tie can use stable deterministic
+order, report solver status and chosen selection digest. Time limit
+90 seconds per q; if larger q inconclusive, do not claim optimum. If
+q=8 not solved feasible, report failure/inconclusive; no model fitting.
+All final selected groups must recheck no conflicts by exact independent
+assertion and location counts. No model scores used for curation.
+No crab controls in this new paired experiment (prior 21 remain
+separate descriptive controls; presence of fish in crab not proved).
+If and only if support achieved, use model plan v1 logistic objective,
+features, fixed iterations and threshold on development/calibration
+locations, with held feature extraction AFTER fitting; no tuning or
+using prior 341 images. Metadata-only and constant baselines identical
+methods. Report per-location metrics, paired ordering, selection attrition,
+domain bias, source uncertainty, no independence certification, no species
+training, no Brazilian accuracy claim or production gate. Selection using
+hash conflicts may favor distinctive images, explicitly describe.
+No IDs, media, vectors, individual scores or weights released; only
+aggregate group counts, hashes and results. Private checkpoint as needed.
