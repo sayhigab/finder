@@ -1,0 +1,110 @@
+{
+  "all_images_positive_focal": true,
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "brazilian_independent_validation": false,
+  "confidence_threshold": 0.20000000298023224,
+  "distinct_declared_components": 14,
+  "hold_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "images": 14,
+  "independence_certified": false,
+  "model_sha256": "ca34a78b2ad2454316ebe9eb09e664e145316a4b4c67034d7e5fdc5def32a250",
+  "modes": {
+    "full": {
+      "all": {
+        "any_iou50": 11,
+        "detected": 13,
+        "detections": 19,
+        "images": 14,
+        "top_center": 11,
+        "top_iou50": 10
+      },
+      "by_modality": {
+        "natural_underwater": {
+          "any_iou50": 8,
+          "detected": 8,
+          "detections": 10,
+          "images": 8,
+          "top_center": 8,
+          "top_iou50": 7
+        },
+        "natural_underwater_school_context": {
+          "any_iou50": 3,
+          "detected": 5,
+          "detections": 9,
+          "images": 6,
+          "top_center": 3,
+          "top_iou50": 3
+        }
+      },
+      "median_seconds": 0.11884817500003919
+    },
+    "oracle": {
+      "all": {
+        "any_iou50": 12,
+        "detected": 13,
+        "detections": 17,
+        "images": 14,
+        "top_center": 13,
+        "top_iou50": 10
+      },
+      "by_modality": {
+        "natural_underwater": {
+          "any_iou50": 7,
+          "detected": 8,
+          "detections": 9,
+          "images": 8,
+          "top_center": 8,
+          "top_iou50": 7
+        },
+        "natural_underwater_school_context": {
+          "any_iou50": 5,
+          "detected": 5,
+          "detections": 8,
+          "images": 6,
+          "top_center": 5,
+          "top_iou50": 3
+        }
+      },
+      "median_seconds": 0.10456529199984743
+    },
+    "tiles": {
+      "all": {
+        "any_iou50": 4,
+        "detected": 14,
+        "detections": 47,
+        "images": 14,
+        "top_center": 9,
+        "top_iou50": 3
+      },
+      "by_modality": {
+        "natural_underwater": {
+          "any_iou50": 1,
+          "detected": 8,
+          "detections": 29,
+          "images": 8,
+          "top_center": 6,
+          "top_iou50": 1
+        },
+        "natural_underwater_school_context": {
+          "any_iou50": 3,
+          "detected": 6,
+          "detections": 18,
+          "images": 6,
+          "top_center": 3,
+          "top_iou50": 2
+        }
+      },
+      "median_seconds": 0.4692694404999429
+    }
+  },
+  "nms_iou": 0.45,
+  "oracle_is_privileged": true,
+  "plan_sha256": "2056b1655713702ceebe10ce2a2dcac9062e7d633d8fe86432f6354beef997da",
+  "previously_viewed_development": true,
+  "production_gate": false,
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "schema": "finder-acanthurus-megafish-focal-dev-v1",
+  "scientific_validation": false,
+  "species_validation": false,
+  "training_overlap_unverified": true
+}
