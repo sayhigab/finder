@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -79,6 +80,7 @@ def solve_quota(keys,edges,invalid,quotas=(11,10,9,8),seconds=90):
                     constraints=LinearConstraint(matrix,lb,ub),options={"time_limit":seconds,"mip_rel_gap":0.0})
         status=int(result.status)
         result_log.append({"quota":q,"status":status,"optimal":status==0,"infeasible_proven":status==2})
+        print(f"Quota {q}: solver status {status}",file=sys.stderr,flush=True)
         if status==0 and result.x is not None:
             # Exact post-solver check, not trusting numerical feasibility.
             rounded=np.rint(result.x)
@@ -103,6 +105,7 @@ def run(root,plan,old_plan,batches,out):
         with Image.open(io.BytesIO(raw)) as im:hashes.append(fingerprints(im.convert("RGB")))
     keys,groups,edges,invalid,counts=conflict_graph(rows,stored,hashes)
     if len(keys)!=179 or len({k[0] for k in keys})!=7:raise ValueError("Unexpected group coverage")
+    print(f"Graph ready: {len(keys)} groups, {len(edges)} conflicts",file=sys.stderr,flush=True)
     chosen,solver=solve_quota(keys,edges,invalid)
     ordinals=sorted(i for g in chosen for i in groups[keys[g]])
     selected=Counter((rows[i]["split"],rows[i]["label"]) for i in ordinals)
