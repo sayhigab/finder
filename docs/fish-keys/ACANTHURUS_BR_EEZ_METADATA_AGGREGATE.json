@@ -1,0 +1,86 @@
+{
+  "eez_feature_ids": [
+    8464,
+    8381
+  ],
+  "eez_geojson_sha256": "a2317e6432e05d1bdacbb6eb70af0122f6f1ff734724c0766e8d8da8a6b798c8",
+  "gbif_inaturalist_overlap": {
+    "Acanthurus chirurgus": {
+      "candidate_observations": 5,
+      "gbif_inat_observations": 109,
+      "novel_to_gbif": 0,
+      "overlap": 5
+    },
+    "Acanthurus coeruleus": {
+      "candidate_observations": 1,
+      "gbif_inat_observations": 162,
+      "novel_to_gbif": 0,
+      "overlap": 1
+    }
+  },
+  "global_novel_photo_ids": 22,
+  "independence_certified": false,
+  "model_eligible": false,
+  "new_source_independent_of_inat": false,
+  "novel_observer_day_proxies": 3,
+  "novel_observer_day_proxies_shared_species": 1,
+  "novel_photo_ids_shared_between_observations": 0,
+  "novel_photo_ids_shared_between_species": 0,
+  "photo_pixels_accessed": false,
+  "plan_sha256": "c90b94cc42516719e745efda5bbdf97da3a842f165de16339280a0121b8aad26",
+  "schema": "finder-acanthurus-br-eez-metadata-v1",
+  "scientific_validation": false,
+  "source_doi": "10.14284/632",
+  "species": {
+    "Acanthurus bahianus": {
+      "bbox_observations": 19,
+      "bbox_only": 0,
+      "geography_counts": {},
+      "new_observer_day_proxies": 0,
+      "new_observers": 0,
+      "new_permissive_photo_ids": 0,
+      "overlap": 19,
+      "place_observations": 19,
+      "place_only": 0,
+      "recent_observer_day_proxies": 0,
+      "recent_photo_ids": 0
+    },
+    "Acanthurus chirurgus": {
+      "bbox_observations": 52,
+      "bbox_only": 6,
+      "geography_counts": {
+        "bounded_inside_eez": 5,
+        "strict_novel_observations": 5,
+        "strict_novel_observations_recent": 4,
+        "uncertainty_crosses_eez": 1
+      },
+      "new_observer_day_proxies": 3,
+      "new_observers": 3,
+      "new_permissive_photo_ids": 13,
+      "overlap": 46,
+      "place_observations": 46,
+      "place_only": 0,
+      "recent_observer_day_proxies": 2,
+      "recent_photo_ids": 12
+    },
+    "Acanthurus coeruleus": {
+      "bbox_observations": 42,
+      "bbox_only": 3,
+      "geography_counts": {
+        "bounded_inside_eez": 1,
+        "strict_novel_observations": 1,
+        "strict_novel_observations_recent": 1,
+        "uncertainty_crosses_eez": 2
+      },
+      "new_observer_day_proxies": 1,
+      "new_observers": 1,
+      "new_permissive_photo_ids": 9,
+      "overlap": 39,
+      "place_observations": 39,
+      "place_only": 0,
+      "recent_observer_day_proxies": 1,
+      "recent_photo_ids": 9
+    }
+  },
+  "two_scan_common_aggregate_exact": true
+}
