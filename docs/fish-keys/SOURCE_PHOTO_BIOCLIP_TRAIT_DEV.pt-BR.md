@@ -54,10 +54,16 @@ PYTHONPATH=src python -m finder_audit.source_photo_bioclip_trait \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLD_SHA256" \
   --regions regions.json --regions-sha256 "$REGIONS_SHA256" \
   --record-id "$PRIVATE_RECORD_ID" \
   --bioclip-weights bioclip.bin --bioclip-config bioclip-config.json
 ```
+
+O manifesto atual de retenções por direitos é obrigatório, mesmo quando a lista está vazia.
+Deve corresponder ao registro pinado; use caixas e regiões filtradas se houver retenções.
+O recibo contém `rights_hold_manifest_sha256`. Resultados antigos continuam históricos,
+não constituem revisão atual dos direitos. Veja [o protocolo de retenção](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
 
 As duas regiões devem ser perceptíveis segundo dois leitores, sem marca,
 IoU ≥0,70, união ≥2% do focal e recorte ≥50×30 pixels, como no protocolo

@@ -50,6 +50,8 @@ class PartsTest(unittest.TestCase):
         return flags,cfg
 
     def call(self, flags, cfg, good=True):
+        if "--holds" not in flags:
+            flags = fixture.with_holds(self, flags)
         out,err=io.StringIO(),io.StringIO()
         def vector(model,im):
             self.assertIsNotNone(model)
@@ -73,6 +75,7 @@ class PartsTest(unittest.TestCase):
         flags,cfg=self.setup_regions(rows)
         out,load,encode=self.call(flags,cfg)
         self.assertEqual(out["common_target_assets"],4)
+        self.assertEqual(out["rights_hold_manifest_sha256"], p.h._digest((self.root/"holds.json").read_bytes()))
         self.assertEqual(out["common_control_assets"],1)
         self.assertEqual(out["supported_queries"],4)
         self.assertEqual(out["supported_target_taxa"],2)

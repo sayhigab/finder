@@ -11,6 +11,7 @@ import numpy as np
 
 from finder_audit import source_photo_bioclip_trait as t
 import test_source_photo_parts as fixture
+import test_source_photo_retrieval as retrieval_fixture
 
 
 def unit(index):
@@ -91,7 +92,7 @@ class TraitCLITest(unittest.TestCase):
         weights=self.put("bio-weights.bin",raw)
         flags+=["--record-id",token or rows[0]["record_id"],"--bioclip-weights","bio-weights.bin",
                 "--bioclip-config","bio-config.json","--usage",t.r.USAGE]
-        return flags,(config,weights,len(raw))
+        return retrieval_fixture.with_holds(self, flags),(config,weights,len(raw))
 
     def call(self,flags,pins,good=True):
         out,err=io.StringIO(),io.StringIO()
@@ -120,6 +121,7 @@ class TraitCLITest(unittest.TestCase):
         out,*calls=self.call(flags,pins)
         self.assertEqual(calls,[1,1,1,2])
         self.assertEqual(out["status"],"abstain")
+        self.assertEqual(out["rights_hold_manifest_sha256"], t.h._digest((self.root/"holds.json").read_bytes()))
         self.assertEqual(out["character_rankings"][0]["ranking"],["white_light_blue","yellow_orange"])
         self.assertEqual(out["character_rankings"][1]["ranking"],["orange_red","light_blue_white"])
         for k in ("biological_character_confirmed","attribute_validated","model_eligible","training_performed",

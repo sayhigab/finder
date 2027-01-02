@@ -220,14 +220,16 @@ def reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillar
     return obj, rows, boxes, len(eligible)
 
 
-def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, config=None):
+def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, config=None, *, hold_file, hold_pin):
     if (weights is None) != (config is None):
         r.fail("Both pinned local encoder files required")
-    ancillary = [registry, boxes_file] + ([] if weights is None else [weights, config])
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest and pin required")
+    ancillary = [registry, boxes_file, hold_file] + ([] if weights is None else [weights, config])
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct input basenames required")
     with v._root_fd(root) as fd:
-        obj, rows, boxes, eligible_count = reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        obj, rows, boxes, eligible_count = reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary, hold_file, hold_pin)
         features = []
         encoder = None
         with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
@@ -265,7 +267,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
             "status": "previously_viewed_nominal_development_only",
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
-            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "encoder": encoder,
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "rights_hold_manifest_sha256": hold_pin, "encoder": encoder,
             "eligible_registry_assets": eligible_count,
             "assets_without_box_review": eligible_count-len(rows),
             "contextual_assets": sum(x["modality"] in r.CONTEXT_MODALITIES for x in rows),
@@ -276,14 +279,15 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights=None, confi
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256"):
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "holds", "holds-sha256"):
         p.add_argument("--"+name, required=True)
     p.add_argument("--backbone")
     p.add_argument("--backbone-config")
     a = p.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.backbone, a.backbone_config)
+                     a.backbone, a.backbone_config,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Source-photo development retrieval blocked: invalid private inputs, pins, or crop.", file=sys.stderr)

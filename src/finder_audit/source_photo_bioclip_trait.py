@@ -82,16 +82,25 @@ def unknown(attribute, reason):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin,
-        record_id, weights, config, usage):
+        record_id, weights, config, usage, *, hold_file, hold_pin):
     if usage != r.USAGE:
         r.fail("Explicit development usage required")
     token = v._name(record_id)
-    ancillary = [registry, boxes_file, regions_file, weights, config]
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest and pin required")
+    ancillary = [registry, boxes_file, regions_file, hold_file, weights, config]
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
+        # Resolve the exact query identity using pinned metadata before any
+        # registry-image inspection or regional crop.
+        obj = r.read_input(fd, registry, registry_pin, r.REGISTRY)
+        query = next((row for row in obj["rows"] if row["record_id"] == token), None)
+        if query is None:
+            r.fail("Record is not an approved focal development reference")
         _, rows, boxes, regions, _ = p.reviewed_regions(
-            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
+            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary,
+            hold_file=hold_file, hold_pin=hold_pin, query_pin=query["sha256"])
         if token not in boxes:
             r.fail("Record is not an approved focal development reference")
         # Match private record ID only, never use its nominal taxon or known
@@ -117,7 +126,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
                     result.append(alternatives(attribute, (a[0], b0[0]), image, text[2*i:2*i+2]))
     return {"schema": SCHEMA, "status": "abstain", "usage": r.USAGE,
             "rule": RULE, "prompts_sha256": prompts_pin(),
-            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "rights_hold_manifest_sha256": hold_pin, "regions_sha256": regions_pin,
             "encoder": {"name": b.BIOCLIP, "revision": b.REVISION,
                         "weights_sha256": b.WEIGHTS_SHA256, "config_sha256": b.CONFIG_SHA256},
             "ground_truth_character_labels_supplied": False,
@@ -131,14 +141,15 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256",
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256", "holds", "holds-sha256",
                  "record-id", "bioclip-weights", "bioclip-config"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.regions, a.regions_sha256, a.record_id, a.bioclip_weights, a.bioclip_config, a.usage)
+                     a.regions, a.regions_sha256, a.record_id, a.bioclip_weights, a.bioclip_config, a.usage,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("Character ranking blocked: invalid private development inputs, pins, or local CPU encoder.",

@@ -105,14 +105,16 @@ def extract(fd, rows, boxes, features, method, encode):
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, usage,
-        dino_weights=None, dino_config=None):
+        dino_weights=None, dino_config=None, *, hold_file, hold_pin):
     if usage != r.USAGE or (dino_weights is None) != (dino_config is None):
         r.fail("Explicit development usage and complete optional DINO pair required")
-    ancillary = [registry, boxes_file, weights, config] + ([] if dino_weights is None else [dino_weights, dino_config])
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest and pin required")
+    ancillary = [registry, boxes_file, hold_file, weights, config] + ([] if dino_weights is None else [dino_weights, dino_config])
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
-        obj, rows, boxes, eligible_count = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary)
+        obj, rows, boxes, eligible_count = s.reviewed_gallery(fd, registry, registry_pin, boxes_file, boxes_pin, ancillary, hold_file, hold_pin)
         features = [{"whole": {}, "crop": {}} for _ in rows]
         with patch.object(socket.socket, "connect", d._network_blocked), \
                 patch.object(socket.socket, "connect_ex", d._network_blocked), \
@@ -146,6 +148,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, us
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "pretraining_overlap": "unknown_not_certified",
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "rights_hold_manifest_sha256": hold_pin,
             "bioclip": {"name": BIOCLIP, "revision": REVISION, "weights_sha256": WEIGHTS_SHA256,
                         "config_sha256": CONFIG_SHA256, "weights_bytes": WEIGHTS_BYTES,
                         "torch_version": TORCH_VERSION, "openclip_version": OPENCLIP_VERSION,
@@ -162,7 +165,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, weights, config, us
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "bioclip-weights", "bioclip-config"):
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "holds", "holds-sha256", "bioclip-weights", "bioclip-config"):
         p.add_argument("--"+name, required=True)
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--dino-weights")
@@ -170,7 +173,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.bioclip_weights, a.bioclip_config, a.usage, a.dino_weights, a.dino_config)
+                     a.bioclip_weights, a.bioclip_config, a.usage, a.dino_weights, a.dino_config,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError, UnpicklingError, AttributeError, MemoryError):
         print("BioCLIP development comparison blocked: invalid private inputs, pins, or exact local CPU runtime.",

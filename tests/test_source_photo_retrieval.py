@@ -14,6 +14,17 @@ from PIL import Image, ImageDraw
 from finder_audit import source_photo_retrieval as s
 
 
+def with_holds(test, flags, rows=()):
+    """Explicit current synthetic hold; shared raw fixtures remain unchanged."""
+    from finder_audit import source_photo_rights_hold as rights
+    pin = test.jsonfile("holds.json", {"schema": rights.SCHEMA, "usage": s.r.USAGE,
+        "registry_sha256": flags[flags.index("--registry-sha256")+1],
+        "holds": [{"record_id": row["record_id"], "original_sha256": row["sha256"],
+                   "reason": "conflicting_license", "evidence_urls": ["https://museum.invalid/rights"],
+                   "note": "Synthetic rights hold"} for row in rows]})
+    return flags + ["--holds", "holds.json", "--holds-sha256", pin]
+
+
 class RetrievalTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -71,6 +82,8 @@ class RetrievalTest(unittest.TestCase):
         return flags, registry, manifest
 
     def cli(self, flags, good=True):
+        if "--holds" not in flags:
+            flags = with_holds(self, flags)
         p = subprocess.run([sys.executable,"-m","finder_audit.source_photo_retrieval",*flags],
                            text=True,capture_output=True)
         self.assertEqual(p.returncode,0 if good else 2,p.stderr)
@@ -102,6 +115,7 @@ class RetrievalTest(unittest.TestCase):
         self.assertEqual(out["registry_sha256"],f[f.index("--registry-sha256")+1])
         self.assertEqual(out["boxes_sha256"],f[f.index("--boxes-sha256")+1])
         self.assertIsNone(out["encoder"])
+        self.assertEqual(out["rights_hold_manifest_sha256"], s.h._digest((self.root/"holds.json").read_bytes()))
 
     def test_documentary_caption_never_eligible_even_with_two_boxes(self):
         documentary = self.row(1, modality=s.r.UNLINKED_CONTEXT)

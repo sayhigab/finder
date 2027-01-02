@@ -9,6 +9,7 @@ from PIL import Image
 
 from finder_audit import source_photo_palette as a
 import test_source_photo_parts as fixture
+import test_source_photo_retrieval as retrieval_fixture
 
 
 class HistogramTest(unittest.TestCase):
@@ -69,7 +70,7 @@ class PaletteCLITest(unittest.TestCase):
     def flags(self,rows,reviews=None,boxes=None):
         # Reuse exactly the established synthetic focal/region fixture.
         flags,_=fixture.PartsTest.setup_regions(self,rows,reviews,boxes)
-        return flags[:flags.index("--backbone")]+["--usage",a.r.USAGE]
+        return retrieval_fixture.with_holds(self, flags[:flags.index("--backbone")]+["--usage",a.r.USAGE])
 
     def cli(self,flags,good=True):
         p=subprocess.run([sys.executable,"-m","finder_audit.source_photo_palette",*flags],
@@ -86,6 +87,7 @@ class PaletteCLITest(unittest.TestCase):
         rows=self.base()+[self.row(5,"tractus")]
         out=self.cli(self.flags(rows))
         self.assertEqual(out["common_target_assets"],4)
+        self.assertEqual(out["rights_hold_manifest_sha256"], a.h._digest((self.root/"holds.json").read_bytes()))
         self.assertEqual(out["common_control_assets"],1)
         self.assertEqual(out["supported_queries"],4)
         self.assertEqual(out["supported_target_taxa"],2)

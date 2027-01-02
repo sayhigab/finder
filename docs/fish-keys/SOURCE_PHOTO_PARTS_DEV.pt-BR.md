@@ -69,9 +69,15 @@ PYTHONPATH=src python -m finder_audit.source_photo_parts \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLD_SHA256" \
   --regions regions.json --regions-sha256 "$REGIONS_SHA256" \
   --backbone model.safetensors --backbone-config config.json
 ```
+
+O manifesto atual de retenções por direitos é obrigatório, mesmo quando a lista está vazia.
+Deve corresponder ao registro pinado; use caixas e regiões filtradas se houver retenções.
+O recibo contém `rights_hold_manifest_sha256`. Resultados antigos continuam históricos,
+não constituem revisão atual dos direitos. Veja [o protocolo de retenção](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
 
 Os artefatos já locais DINOv2-small (CPU) têm os pins exatos documentados em
 `source_photo_query` e `naso_field_head`. Sem instalação, rede, download ou

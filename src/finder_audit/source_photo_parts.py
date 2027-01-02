@@ -147,15 +147,18 @@ def reviewed_regions(fd, registry, registry_pin, boxes_file, boxes_pin, regions_
 
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin,
-        weights, config, usage):
+        weights, config, usage, *, hold_file, hold_pin):
     if usage != r.USAGE:
         r.fail("Explicit development usage required")
-    ancillary = [registry, boxes_file, regions_file, weights, config]
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest and pin required")
+    ancillary = [registry, boxes_file, regions_file, hold_file, weights, config]
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
         obj, rows, boxes, regions, counts = reviewed_regions(
-            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
+            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary,
+            hold_file=hold_file, hold_pin=hold_pin)
         supported, no_match, no_contrast = query_support(rows, obj["rows"])
         labels = len({rows[i]["taxon"]["name"] for i, _ in supported})
         enough = labels >= 2 and bool(supported)
@@ -188,7 +191,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "reason": "previously_viewed_not_independent" if enough else "insufficient_common_support",
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
-            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "rights_hold_manifest_sha256": hold_pin, "regions_sha256": regions_pin,
             "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
                         "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
             "comparison_rule": s.COMPARISON_RULE, **counts,
@@ -201,14 +205,15 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256",
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256", "holds", "holds-sha256",
                  "backbone", "backbone-config"):
         p.add_argument("--"+name, required=True)
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     a = p.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.regions, a.regions_sha256, a.backbone, a.backbone_config, a.usage)
+                     a.regions, a.regions_sha256, a.backbone, a.backbone_config, a.usage,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Development region comparison blocked: invalid private inputs, pins, or local encoder.", file=sys.stderr)

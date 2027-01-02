@@ -47,8 +47,14 @@ PYTHONPATH=src python -m finder_audit.source_photo_bioclip \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLD_SHA256" \
   --bioclip-weights model.bin --bioclip-config config.json
 ```
+
+O manifesto atual de retenções por direitos é obrigatório, mesmo quando a lista está vazia.
+Deve corresponder ao registro pinado; use caixas e regiões filtradas se houver retenções.
+O recibo contém `rights_hold_manifest_sha256`. Resultados antigos continuam históricos,
+não constituem revisão atual dos direitos. Veja [o protocolo de retenção](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
 
 DINOv2-small opcional, somente com par de basenames locais distintos e pins
 oficiais já definidos: `--dino-weights model.safetensors --dino-config dino-config.json`.

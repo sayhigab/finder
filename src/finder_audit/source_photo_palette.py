@@ -70,15 +70,18 @@ def similarity(a, b, method):
     return .5 * sum(affinity(a[region][family], b[region][family]) for region in p.REGIONS)
 
 
-def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, usage):
+def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, usage, *, hold_file, hold_pin):
     if usage != r.USAGE:
         r.fail("Explicit development usage required")
-    ancillary = [registry, boxes_file, regions_file]
+    if hold_file is None or hold_pin is None:
+        r.fail("Current rights hold manifest and pin required")
+    ancillary = [registry, boxes_file, regions_file, hold_file]
     if len(set(ancillary)) != len(ancillary):
         r.fail("Distinct ancillary basenames required")
     with v._root_fd(root) as fd:
         obj, rows, boxes, regions, counts = p.reviewed_regions(
-            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary)
+            fd, registry, registry_pin, boxes_file, boxes_pin, regions_file, regions_pin, ancillary,
+            hold_file=hold_file, hold_pin=hold_pin)
         supported, no_match, no_contrast = p.query_support(rows, obj["rows"])
         labels = len({rows[i]["taxon"]["name"] for i, _ in supported})
         enough = labels >= 2 and bool(supported)
@@ -103,7 +106,8 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
             "usage": r.USAGE, "model_eligible": False, "training_performed": False,
             "scientific_validation": False, "independence_certified": False, "confidence": None,
             "biological_colour_confirmation": False, "descriptor_rule": RULE,
-            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin, "regions_sha256": regions_pin,
+            "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
+            "rights_hold_manifest_sha256": hold_pin, "regions_sha256": regions_pin,
             "comparison_rule": s.COMPARISON_RULE, **counts, "common_target_assets": target_count, "common_control_assets": len(rows)-target_count,
             "supported_target_taxa": labels, "supported_queries": len(supported),
             "unsupported_queries": target_count-len(supported), "queries_without_nominal_match": no_match,
@@ -113,13 +117,14 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, regions_file, regio
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256"):
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256", "regions", "regions-sha256", "holds", "holds-sha256"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--usage", choices=[r.USAGE], required=True)
     a = parser.parse_args(argv)
     try:
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.regions, a.regions_sha256, a.usage)
+                     a.regions, a.regions_sha256, a.usage,
+                     hold_file=a.holds, hold_pin=a.holds_sha256)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             KeyError, Warning, SyntaxError, MemoryError):
         print("Palette development comparison blocked: invalid private inputs, pins, or regions.", file=sys.stderr)

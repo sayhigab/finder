@@ -85,7 +85,7 @@ class CLITest(unittest.TestCase):
         raw=b"synthetic weights"
         weights=self.put("bio-weights.bin",raw)
         flags += ["--bioclip-weights","bio-weights.bin","--bioclip-config","bio-config.json","--usage",b.r.USAGE]
-        return flags, config, weights, len(raw)
+        return fixture.with_holds(self, flags), config, weights, len(raw)
 
     def call(self,flags,config,weights,n,good=True,dino_cfg=None):
         out,err=io.StringIO(),io.StringIO()
@@ -115,6 +115,7 @@ class CLITest(unittest.TestCase):
         out,rt,load,feature,dino_load,dino_feature=self.call(flags,cfg,w,n)
         self.assertEqual((rt,load,feature,dino_load,dino_feature),(1,1,10,0,0))
         self.assertEqual(out["supported_queries"],4)
+        self.assertEqual(out["rights_hold_manifest_sha256"], b.h._digest((self.root/"holds.json").read_bytes()))
         self.assertEqual(out["control_assets"],1)
         self.assertEqual(out["pretraining_overlap"],"unknown_not_certified")
         self.assertIsNone(out["confidence"])

@@ -76,8 +76,14 @@ PYTHONPATH=src python -m finder_audit.source_photo_palette \
   --usage development_only_not_independent \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLD_SHA256" \
   --regions regions.json --regions-sha256 "$REGIONS_SHA256"
 ```
+
+O manifesto atual de retenções por direitos é obrigatório, mesmo quando a lista está vazia.
+Deve corresponder ao registro pinado; use caixas e regiões filtradas se houver retenções.
+O recibo contém `rights_hold_manifest_sha256`. Resultados antigos continuam históricos,
+não constituem revisão atual dos direitos. Veja [o protocolo de retenção](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
 
 A consulta-alvo precisa de vizinho nominal da mesma espécie e contraclasse
 após os mesmos filtros. *A. tractus* é só distrator. Menos de dois táxons-alvo

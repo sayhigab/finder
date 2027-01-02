@@ -61,8 +61,14 @@ compartilhado. Sem preenchimento, limpeza ou exclusão de fundo adicional.
 PYTHONPATH=src python -m finder_audit.source_photo_retrieval \
   --private-root /caminho/privado \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
-  --boxes boxes.json --boxes-sha256 "$BOXES_SHA256"
+  --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLD_SHA256"
 ```
+
+O manifesto atual de retenções por direitos é obrigatório, mesmo quando a lista está vazia.
+Deve corresponder ao registro pinado; use caixas e regiões filtradas se houver retenções.
+O recibo contém `rights_hold_manifest_sha256`. Resultados antigos continuam históricos,
+não constituem revisão atual dos direitos. Veja [o protocolo de retenção](SOURCE_PHOTO_RIGHTS_HOLD_DEV.pt-BR.md).
 
 Opcionais, juntos: `--backbone model.safetensors --backbone-config config.json`.
 São os basenames dos artefatos locais DINOv2-small já pinados pelo módulo
