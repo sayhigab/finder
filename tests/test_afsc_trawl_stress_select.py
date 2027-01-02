@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
-import pytest
+import tempfile
+import unittest
 
 spec = importlib.util.spec_from_file_location("afsc", Path(__file__).parents[1] / "experiments/afsc_trawl_stress_select.py")
 afsc = importlib.util.module_from_spec(spec)
@@ -19,28 +20,27 @@ def fixture():
                            {"id":5,"image_id":35,"category_id":2,"bbox":[2,3,5,6]}]}
 
 
-def test_only_explicit_empty_and_unambiguous_fish():
-    out = afsc.read_clip(fixture())
-    assert [x["frame"] for x in out[1]] == [1]
-    assert [x["frame"] for x in out[0]] == [2,31]
-    assert [(a["frame"],b["frame"]) for a,b in afsc.eligible_pairs(out[1],out[0])] == [(1,31)]
+class SelectionTests(unittest.TestCase):
+    def test_only_explicit_empty_and_unambiguous_fish(self):
+        out = afsc.read_clip(fixture())
+        self.assertEqual([x["frame"] for x in out[1]], [1])
+        self.assertEqual([x["frame"] for x in out[0]], [2,31])
+        self.assertEqual([(a["frame"],b["frame"]) for a,b in afsc.eligible_pairs(out[1],out[0])], [(1,31)])
 
+    def test_outside_box_rejected(self):
+        data = fixture()
+        data["annotations"][0]["bbox"] = [80,10,2,1]
+        with self.assertRaisesRegex(ValueError,"geometry"):
+            afsc.read_clip(data)
 
-def test_outside_box_rejected():
-    data = fixture()
-    data["annotations"][0]["bbox"] = [80,10,2,1]
-    with pytest.raises(ValueError,match="geometry"):
-        afsc.read_clip(data)
+    def test_duplicate_frame_rejected(self):
+        data = fixture()
+        data["images"][1]["file_name"] = data["images"][0]["file_name"]
+        with self.assertRaisesRegex(ValueError,"Repeated frame"):
+            afsc.read_clip(data)
 
-
-def test_duplicate_frame_rejected():
-    data = fixture()
-    data["images"][1]["file_name"] = data["images"][0]["file_name"]
-    with pytest.raises(ValueError,match="Repeated frame"):
-        afsc.read_clip(data)
-
-
-def test_private_manifest_cannot_go_in_git(tmp_path):
-    (tmp_path/".git").mkdir()
-    with pytest.raises(ValueError,match="Git"):
-        afsc.private_write(tmp_path/"private.json", b"{}")
+    def test_private_manifest_cannot_go_in_git(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/".git").mkdir()
+            with self.assertRaisesRegex(ValueError,"Git"):
+                afsc.private_write(root/"private.json", b"{}")

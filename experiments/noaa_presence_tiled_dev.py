@@ -67,7 +67,7 @@ def chosen_patch_vectors(encoder,rgb,selected):
     cache={j:encoded_tile(encoder,rgb,geometry[j]) for j in sorted({j for j,_ in selected})}
     return np.stack([cache[j][k] for j,k in selected]),len(cache)
 
-def run(root,plan,old_plan,tile_plan,batches,curated,graph):
+def run(root,plan,old_plan,tile_plan,batches,curated,graph,capture_head=None):
     if hashlib.sha256(tile_plan.read_bytes()).hexdigest()!=PLAN:
         raise ValueError("Wrong tiled plan")
     raw=curated.read_bytes()
@@ -152,6 +152,8 @@ def run(root,plan,old_plan,tile_plan,batches,curated,graph):
             _,j,k=ordered[0]
             loc_count["top_patch_center_inside_box"]+=k in geometries[j][1]
     scores=np.asarray(scores);cut,ba=probe.threshold(scores,cal_rows)
+    if capture_head is not None:
+        capture_head(w.copy(),float(b),float(cut))
     return {"schema":"finder-noaa-tiled-dev-v1","plan_sha256":PLAN,"status":"calibration_only",
             "development_pairs_retained_sorted":sorted(support.values()),"development_pairs_dropped":dropped,
             "training_patches":len(patches),"development_encoder_tile_calls":dev_tile_calls,
