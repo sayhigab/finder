@@ -1,0 +1,203 @@
+{
+  "by_view": {
+    "main": {
+      "eligible_views": 82,
+      "methods": {
+        "A_image_long_axis": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 80,
+            "head": 74,
+            "mid": 66,
+            "tail_neck": 63
+          },
+          "qualified_session_macro": 0.738081,
+          "qualified_views": 55
+        },
+        "B_point_pca": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 82,
+            "head": 78,
+            "mid": 63,
+            "tail_neck": 66
+          },
+          "qualified_session_macro": 0.759949,
+          "qualified_views": 58
+        },
+        "C_head_fork_oracle": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 82,
+            "head": 79,
+            "mid": 59,
+            "tail_neck": 62
+          },
+          "qualified_session_macro": 0.728359,
+          "qualified_views": 55
+        }
+      },
+      "represented_sessions": 10
+    },
+    "right": {
+      "eligible_views": 74,
+      "methods": {
+        "A_image_long_axis": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 74,
+            "head": 60,
+            "mid": 59,
+            "tail_neck": 63
+          },
+          "qualified_session_macro": 0.492844,
+          "qualified_views": 45
+        },
+        "B_point_pca": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 74,
+            "head": 60,
+            "mid": 63,
+            "tail_neck": 64
+          },
+          "qualified_session_macro": 0.56264,
+          "qualified_views": 48
+        },
+        "C_head_fork_oracle": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 74,
+            "head": 66,
+            "mid": 62,
+            "tail_neck": 63
+          },
+          "qualified_session_macro": 0.626294,
+          "qualified_views": 53
+        }
+      },
+      "represented_sessions": 10
+    },
+    "top": {
+      "eligible_views": 68,
+      "methods": {
+        "A_image_long_axis": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 68,
+            "head": 61,
+            "mid": 50,
+            "tail_neck": 47
+          },
+          "qualified_session_macro": 0.632677,
+          "qualified_views": 40
+        },
+        "B_point_pca": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 68,
+            "head": 68,
+            "mid": 45,
+            "tail_neck": 49
+          },
+          "qualified_session_macro": 0.679066,
+          "qualified_views": 43
+        },
+        "C_head_fork_oracle": {
+          "abstained_views": 0,
+          "anchor_retained_views": {
+            "fork": 68,
+            "head": 68,
+            "mid": 44,
+            "tail_neck": 48
+          },
+          "qualified_session_macro": 0.646566,
+          "qualified_views": 41
+        }
+      },
+      "represented_sessions": 10
+    }
+  },
+  "frames_by_eligible_views": {
+    "0": 4,
+    "1": 10,
+    "2": 26,
+    "3": 54
+  },
+  "frames_multiple_eligible_views": 80,
+  "frames_with_qualification_disagreement": {
+    "A_image_long_axis": 45,
+    "B_point_pca": 56,
+    "C_head_fork_oracle": 55
+  },
+  "ind_frames": 373,
+  "ind_session_folders": 28,
+  "model_eligible": false,
+  "not_independent_individual_count": true,
+  "ood_frames": 94,
+  "ood_session_folders": 10,
+  "overall": {
+    "eligible_views": 224,
+    "methods": {
+      "A_image_long_axis": {
+        "abstained_views": 0,
+        "anchor_retained_views": {
+          "fork": 222,
+          "head": 195,
+          "mid": 175,
+          "tail_neck": 173
+        },
+        "qualified_session_macro": 0.64198,
+        "qualified_views": 140
+      },
+      "B_point_pca": {
+        "abstained_views": 0,
+        "anchor_retained_views": {
+          "fork": 224,
+          "head": 206,
+          "mid": 171,
+          "tail_neck": 179
+        },
+        "qualified_session_macro": 0.682016,
+        "qualified_views": 149
+      },
+      "C_head_fork_oracle": {
+        "abstained_views": 0,
+        "anchor_retained_views": {
+          "fork": 224,
+          "head": 213,
+          "mid": 165,
+          "tail_neck": 173
+        },
+        "qualified_session_macro": 0.68035,
+        "qualified_views": 149
+      }
+    },
+    "represented_sessions": 10
+  },
+  "overlap_session_folders": 0,
+  "schema": "finder-mirror-fish-axis-screen-v1",
+  "scientific_validation": false,
+  "scope": "annotated-coordinate geometry only, no pixels or species prediction",
+  "species_accuracy": null,
+  "view_missing_anchor_counts": {
+    "main": {
+      "fork": 10,
+      "head": 0,
+      "mid": 1,
+      "tail_neck": 9
+    },
+    "right": {
+      "fork": 17,
+      "head": 7,
+      "mid": 6,
+      "tail_neck": 13
+    },
+    "top": {
+      "fork": 22,
+      "head": 7,
+      "mid": 5,
+      "tail_neck": 14
+    }
+  }
+}

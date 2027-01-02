@@ -85,3 +85,10 @@ seleção de espécie. Não usar fotografias reservadas de teste neste fluxo.
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_landmark_gate.py -v
 ```
+
+O [ensaio geométrico Mirror Fish](MIRROR_FISH_AXIS_SCREEN_20270102.pt-BR.md)
+mostrou por que não inferir automaticamente marcos a partir de terços de uma
+caixa: mesmo com eixo orientado por cabeça e forquilha anotadas, 75 de 224
+vistas completas não posicionaram todos os pontos-alvo nos terços esperados.
+É evidência de outra família e modalidade, não uma taxa de acerto de
+*Acanthurus*; não muda o gate manual nem seus limiares.
