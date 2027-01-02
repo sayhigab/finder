@@ -1,0 +1,30 @@
+NOAA generic presence diagnostic with fixed 3x3 overlapping tiles.
+Frozen after metadata-only comparison: global patch center support 17/30,
+2x2 60% 25/30 (one location 6), 3x3 40% 28/30 (8,10,10). No model
+scores from tiles observed. Original CLS and whole-patch results unchanged.
+Use V2 curated selection SHA aea08aa8d22511cea708eb61f236266e36da6a4f31186ac62dc6ff3126d83d57.
+Only 60 development and 40 calibration original images, no held images
+or held boxes accessed. Same pinned DINOv2 FP32 graph, RGB orientation 1
+for box mapping; preserve all provenance checks. 3x3 tiles width/height
+round(.4*original), offsets round((dimension-tile_dimension)*k/2),
+k=0,1,2. No extra test-time augmentation. Each tile gets original
+224 letterbox and valid 16x16 patch positions fully inside content.
+Translate original boxes into tile coordinates, weak positive patch center
+inside valid box. No positive label outside actual tile content; no
+negative patches from fish-positive image. Sample up to eight patches
+per image/class deterministically across tile and patch index via
+SHA256 ["finder-noaa-tile-v1", ordinal, tile index, patch index], before
+feature extraction. Compute each selected tile once for development.
+Drop pair if no positive annotated center/invalid box/orientation, minimum
+eight development paired groups at EACH location; no substitution.
+Class/image-balanced weighted logistic objective with L2 .01, zero
+initialization, 1500 updates step .5 exactly as previous patch plan.
+Score every calibration image using all nine tiles, mean top three valid
+patch logits across tiles (not dropping repeated overlap), threshold
+calibration only using fixed macro BA rule. Presence labels retained
+regardless box visibility; report localization top-scored patch center
+inside valid box where possible. Report latency CPU, nine tile count,
+support, calibration BA/paired ordering vs fixed CLS 57.5%; no held
+scores or independent claim, calibration metric optimistic for threshold.
+If no benefit do not tune; if benefit, new independent prospective test
+required. No model weights, per-image scores or source IDs public.

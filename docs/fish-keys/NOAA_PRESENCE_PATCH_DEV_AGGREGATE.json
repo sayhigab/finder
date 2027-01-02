@@ -1,0 +1,22 @@
+{
+  "schema": "finder-noaa-patch-gate-dev-v1",
+  "plan_sha256": "c4a5985a670125578dc33e84307ed0c769c66a0331cb049097da321ae55e10a8",
+  "status": "insufficient_patch_support",
+  "development_pairs_retained_sorted": [4,5,8],
+  "development_pairs_dropped": 13,
+  "held_images_opened": false,
+  "training_performed": false,
+  "metadata_grid_preflight": {
+    "development_fish_scenes": 30,
+    "drop_reasons_whole": {"no_whole_patch_center": 13},
+    "candidate_grids": {
+      "whole": {"supported_total": 17, "per_location_sorted": [4,5,8]},
+      "2x2_60pct": {"supported_total": 25, "per_location_sorted": [6,9,10]},
+      "3x3_40pct": {"supported_total": 28, "per_location_sorted": [8,10,10]}
+    },
+    "held_images_opened": false,
+    "training_performed": false
+  },
+  "scientific_validation": false,
+  "species_validation": false
+}
