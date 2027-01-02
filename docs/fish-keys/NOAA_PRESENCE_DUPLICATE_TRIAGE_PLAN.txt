@@ -1,0 +1,28 @@
+NOAA existing 341-image technical duplicate triage, after frozen probe gate.
+No model features, fitting, or reclassification of excluded groups. The
+original pHash/dHash candidate gate remains unchanged. Existing images are
+already exposed for this audit; no independent validation or release gate.
+Question: are cross-location hash candidates accompanied by spatial
+correspondence evidence, and how often is geometry featureless?
+Use the same exact 341 selected source images and private acquisition
+manifests, verify bytes before any analysis. Recompute original transformed
+hash candidate pairs using the fixed Finder threshold 6; require exact
+aggregate counts matching original screen. Apply existing SIFT-homography
+match_features parameters (no tuning, 640 long edge, 256 keypoints,
+reciprocal ratio .75, >=8 inliers, >=.5 inlier fraction, >=.01 coverage,
+3 px reprojection) to all hash candidate pairs across different anonymous
+locations. Use original/mirror matching in both directions as existing
+query guard. Additionally test a deterministic hash-selected 200
+cross-location hash-noncandidate pairs; this is a diagnostic sample,
+not a confirmed-negative set. No source IDs, matches, feature tensors,
+coordinates or images in public result. Report count of geometry
+candidates, absent descriptors, and hash-only candidates; geometry
+absence does not certify independence or prove false positive.
+Fixed synthetic self-copy controls: choose 20 source ordinals by SHA256
+of canonical JSON ["finder-noaa-geometry-control-v1", ordinal], without
+using labels or image content. Compare each whole image to mirror+JPEG85
+and center crop 10%-90%+JPEG85 (known transformed image, not new event).
+Report hash and geometry retention separately; no threshold changes,
+no model-specific optimization. No change to original excluded groups
+or 8-pair per-location support requirement. Use results only to decide
+future prospectively defined source/split strategy.
