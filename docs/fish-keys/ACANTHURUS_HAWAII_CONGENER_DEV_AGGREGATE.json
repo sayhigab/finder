@@ -1,0 +1,101 @@
+{
+  "backbone_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "cohorts": {
+    "mixed": {
+      "assets": 14,
+      "nominal_lists": {
+        "crop_only": [
+          "Acanthurus tractus",
+          "Acanthurus chirurgus",
+          "Acanthurus bahianus",
+          "Acanthurus coeruleus"
+        ],
+        "equal_fusion": [
+          "Acanthurus tractus",
+          "Acanthurus chirurgus",
+          "Acanthurus coeruleus",
+          "Acanthurus bahianus"
+        ],
+        "whole_only": [
+          "Acanthurus tractus",
+          "Acanthurus chirurgus",
+          "Acanthurus bahianus",
+          "Acanthurus coeruleus"
+        ]
+      }
+    },
+    "strict_natural": {
+      "assets": 8,
+      "nominal_lists": {
+        "crop_only": [
+          "Acanthurus tractus",
+          "Acanthurus chirurgus",
+          "Acanthurus coeruleus",
+          "Acanthurus bahianus"
+        ],
+        "equal_fusion": [
+          "Acanthurus tractus",
+          "Acanthurus coeruleus",
+          "Acanthurus chirurgus",
+          "Acanthurus bahianus"
+        ],
+        "whole_only": [
+          "Acanthurus tractus",
+          "Acanthurus coeruleus",
+          "Acanthurus chirurgus",
+          "Acanthurus bahianus"
+        ]
+      }
+    }
+  },
+  "confidence": null,
+  "copy_screen_gallery_only": {
+    "crop_to_crop": {
+      "either_candidates": 0,
+      "featureless_pairs": 0,
+      "geometry_candidates": 0,
+      "hash_candidates": 0,
+      "reference_assets": 14
+    },
+    "crop_to_whole": {
+      "either_candidates": 0,
+      "featureless_pairs": 0,
+      "geometry_candidates": 0,
+      "hash_candidates": 0,
+      "reference_assets": 14
+    },
+    "whole_to_whole": {
+      "either_candidates": 0,
+      "featureless_pairs": 0,
+      "geometry_candidates": 0,
+      "hash_candidates": 0,
+      "reference_assets": 14
+    }
+  },
+  "focal_crop_size": [
+    216,
+    115
+  ],
+  "frame_size": [
+    640,
+    480
+  ],
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "identified_taxon": null,
+  "known_source_metadata_matches": 0,
+  "model_eligible": false,
+  "nominal_external_congener": "Acanthurus nigrofuscus",
+  "plan_sha256": "ea7deffa8735a1e8e13d0abacc6de4995ef858d94be24079397ca5aa6bec32cb",
+  "reason": "out_of_gallery_congener_no_validated_rejection",
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "schema": "finder-hawaii-video-development-v1",
+  "scientific_validation": false,
+  "selected_frame_sha256": "e56d0c70c093374a7ec31c935680e0d687d775eb98b559a31d0a9a6eb218777f",
+  "source_groups": 1,
+  "source_groups_independent_certified": false,
+  "source_modality": "in_situ_experimental_context",
+  "source_movie_sha256": "5cf9eae66b7efc4d77fb00324f4829de4385c2dadb9a19771d53705301d8106e",
+  "status": "abstain",
+  "training_performed": false
+}
