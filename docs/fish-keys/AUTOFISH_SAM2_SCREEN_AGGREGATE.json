@@ -1,0 +1,65 @@
+{
+  "annotation_sha256": "c2302e4dc71cbb92197cd6198a32dcc4ca6a430f9dd5a74c38826785c5ca97d1",
+  "cohorts": {
+    "separated": {
+      "appearances": 37,
+      "groups": 4,
+      "individuals": 37,
+      "methods": {
+        "S_sam2_box": {
+          "abstention_appearances": 0,
+          "background_fraction": 0.0223791,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.95300977,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 1.0,
+          "qualifies_appearances": 37,
+          "retention": 0.97437254,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.0
+        }
+      }
+    },
+    "touching": {
+      "appearances": 77,
+      "groups": 4,
+      "individuals": 77,
+      "methods": {
+        "S_sam2_box": {
+          "abstention_appearances": 0,
+          "background_fraction": 0.01821178,
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "iou": 0.9002406,
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.85714286,
+          "qualifies_appearances": 66,
+          "retention": 0.94358407,
+          "rival_exclusive_fraction": 0.04221823,
+          "shared_fraction": 0.00079022
+        }
+      }
+    }
+  },
+  "independent_detection_test": false,
+  "independent_segmentation_test": false,
+  "model_parameters": 31440721,
+  "model_receipt_sha256": "5536599c8dd61c24976482d7af9876404900e1724c2d6a98055210e01fa64320",
+  "runtime": {
+    "opencv": "4.13.0",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "sam_plan_sha256": "3f4a298acb990f27121f5db7139c502dcc9849668cb7e953018fc02d2728ccda",
+  "scenes": 8,
+  "schema": "finder-autofish-sam2-technical-v1",
+  "source_box_prompts": true,
+  "source_plan_sha256": "217a48c6884c22e910b2d5105a3eb16758240cae08ae070cd33d0fb840da828e",
+  "source_receipt_sha256": "a1dcf17d46ed42b3734a0ee7c0bafc914abaee7c79aefb353237060886c7128b",
+  "species_accuracy": false,
+  "training_performed": false
+}
