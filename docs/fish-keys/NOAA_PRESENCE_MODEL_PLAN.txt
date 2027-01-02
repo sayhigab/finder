@@ -1,0 +1,40 @@
+NOAA generic fish-presence exploratory probe: implementation details.
+Freeze before model feature extraction. Supplements PLAN.txt, without changing
+the frozen location/group/image selection. All cross-location exact or
+transformed pHash/dHash candidates with existing Finder threshold 6 withhold
+all affected groups (fish/empty and any crab in those groups); no resampling.
+Transform set existing copy guard mirror/orthogonal rotation/center crop.
+No exhaustive geometric comparison or proof of independence, particularly
+because DINOv2 web pretraining and recording identity are unverified.
+If any of the eight selected locations has fewer than eight complete
+fish/empty pairs following quarantine, do not fit or report held accuracy;
+publish attrition and reconsider with a new plan, not reused results.
+For each retained paired image only, extract pinned FP32 DINOv2 unit CLS
+embedding using existing 224 preprocessing, ORT 1.22.1 CPU. No fine-tuning.
+Crab remains separate and never enters fitting or threshold selection.
+Development fit: binary y fish=1, empty=0, fixed zero-initialized 384-vector
+and intercept, logistic objective mean(logaddexp(0,z)-y*z) + .01/2 * ||w||².
+Full batch gradient descent 1500 iterations with step .5, float64 weights,
+no feature standardization, no class weights, no augmentation, no learned
+location identifiers. No hyperparameter search. Assert finite objective,
+non-increasing final versus initial and finite descriptors.
+Calibration: deterministic observed score midpoints plus +/- infinity;
+maximize mean location-level balanced accuracy, break ties by threshold
+closest to zero logit (then lower threshold, infinity after finite). If
+a constant score model, allow threshold 0 as explicit candidate.
+Hold all held labels away from design selection/fitting/threshold. Report
+for each location anonymously in frozen split hash order, aggregated
+fish recall, empty specificity, balanced accuracy and confusion counts.
+Also paired ordering within matched groups, and crab positive count
+reported separately (not assumed absence-of-fish).
+Comparison: constant empty baseline, constant fish baseline, and a
+metadata-only baseline logistic fit with one-hot habitat, filter,
+visibility (no location or prefix, development vocabulary only, unknown
+all-zero). Since pair metadata identical, it cannot discriminate within
+paired groups; report balanced accuracy and paired ties as baseline.
+Prior DeepFish fixed zero-shot detector failed empty rejection. Do not
+retrieve/install a new model or tune detector on held; no apples-to-apples
+detector claim without a separate pinned evaluation.
+No learned coefficients, data, identifiers, split manifests or scores
+published individually; only anonymized aggregate technical results and
+code. No species / Brazilian validation or production gate.
