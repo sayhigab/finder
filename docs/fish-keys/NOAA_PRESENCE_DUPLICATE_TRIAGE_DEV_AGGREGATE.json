@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "hash_candidates": {
+      "cross_split_geometry_candidates": 0,
+      "featureless_pairs": 960,
+      "geometry_candidates": 0,
+      "neither_geometry_nor_featureless": 434,
+      "pairs": 1394
+    },
+    "hash_noncandidate_sample": {
+      "cross_split_geometry_candidates": 0,
+      "featureless_pairs": 84,
+      "geometry_candidates": 0,
+      "neither_geometry_nor_featureless": 116,
+      "pairs": 200
+    }
+  },
+  "geometry_absence_certifies_independence": false,
+  "noncandidate_sample_confirmed_negative": false,
+  "original_exclusions_changed": false,
+  "original_hash_gate_reproduced": true,
+  "remaining_pairs_per_location_sorted": {
+    "calibration": [
+      4,
+      11
+    ],
+    "development": [
+      1,
+      3,
+      6,
+      18
+    ],
+    "held": [
+      6,
+      12
+    ]
+  },
+  "schema": "finder-noaa-duplicate-triage-v1",
+  "scientific_validation": false,
+  "source_images": 341,
+  "species_validation": false,
+  "synthetic_known_transforms": {
+    "center_crop_jpeg85": {
+      "featureless_pairs": 7,
+      "geometry_candidates": 10,
+      "hash_candidates": 20,
+      "known_transforms": 20
+    },
+    "mirror_jpeg85": {
+      "featureless_pairs": 4,
+      "geometry_candidates": 12,
+      "hash_candidates": 20,
+      "known_transforms": 20
+    }
+  },
+  "training_performed": false,
+  "triage_plan_sha256": "3071fc58c063b4005100a5288363d7efdb82b0eb1e9e016db7b72df7358c69dd"
+}
