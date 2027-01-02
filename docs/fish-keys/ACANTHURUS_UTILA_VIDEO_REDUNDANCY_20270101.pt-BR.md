@@ -55,3 +55,5 @@ PYTHONPATH=src:. python -m unittest discover -s tests -p test_video_frame_prefli
 ```
 
 Dois replays produziram o mesmo [JSON agregado](ACANTHURUS_UTILA_VIDEO_REDUNDANCY_DEV_AGGREGATE.json), SHA-256 `aa504ec5c478b3d9e95be0df8b2b8188c3b70f68e5daa779a168baef5cfebf76`.
+
+**Compatibilidade de leitura (02/01/2027):** a [experiência com suplemento MP4 do Havaí](ACANTHURUS_HAWAII_VIDEO_20270102.pt-BR.md) detectou `moov` ao final, que impede leitura por pipe comum. A implementação atual usa descritor seekable para cópia temporária dos bytes pinados, com FFmpeg que suporte protocolo `fd`, sem alterar a definição de redundância ou independência.
