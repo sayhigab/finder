@@ -1,0 +1,47 @@
+{
+  "confidence": null,
+  "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+  "graph_bytes": 88453520,
+  "graph_sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356",
+  "identified_taxon": null,
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "model_eligible": false,
+  "model_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "opset": 17,
+  "photo_data_used": false,
+  "private_bank_required": false,
+  "runtime": {
+    "onnx": "1.17.0",
+    "onnxruntime": "1.22.1",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "transformers": "4.48.3"
+  },
+  "schema": "finder-dino-onnx-public-export-v1",
+  "scientific_validation": false,
+  "status": "exact_graph_reproduced",
+  "synthetic_parity": {
+    "modular_pattern": {
+      "cls_cosine": 0.9999999999988467,
+      "max_abs_all_tokens": 7.560849189758301e-05
+    },
+    "zero": {
+      "cls_cosine": 0.999999999998858,
+      "max_abs_all_tokens": 0.00020933151245117188
+    }
+  },
+  "token_shape": [
+    1,
+    257,
+    384
+  ],
+  "training_performed": false,
+  "usage": "development_only_not_independent",
+  "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+}

@@ -50,3 +50,7 @@ PYTHONPATH=src python -m finder_audit.source_photo_dino_onnx \
   --graph /privado/novo-diretorio-grafos/dinov2-fp32.onnx \
   --usage development_only_not_independent < foto_autorizada.png
 ```
+
+**Complemento:** a [exportação reproduzível sem banco privado](ACANTHURUS_DINO_PUBLIC_EXPORT_20270102.pt-BR.md)
+gera exatamente o grafo FP32 acima a partir dos dois arquivos oficiais e de
+um tensor sintético, sem depender do bank16 para materializar o encoder.
