@@ -155,3 +155,38 @@ de foto):
 
 A ordem é apenas similaridade a referências nominais disponíveis. Não substitui
 chave taxonômica, confirmação humana, amostra independente ou teste científico.
+
+## Backend de desenvolvimento ONNX FP32 (experimental)
+
+O [exportador reprodutível](ACANTHURUS_DINO_PUBLIC_EXPORT_20270102.pt-BR.md)
+gera o grafo sem o banco de fotos. Copie o arquivo para a raiz privada
+POSIX como arquivo regular owner-only 0600, sem links. Não incluir o
+grafo no Git. A variante usa onnxruntime 1.22.1 CPU e o extra geometry
+sem precisar de PyTorch, Transformers, safetensors ou exportador ONNX
+no ambiente de inferência. Não há instalação ou busca automática.
+
+```sh
+python -m finder_audit.source_photo_query \
+  --private-root /caminho/privado --usage development_only_not_independent \
+  --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
+  --boxes boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds holds.json --holds-sha256 "$HOLDS_SHA256" \
+  --query-stdin --onnx-graph dinov2-fp32.onnx \
+  --copy-guard hash_geometry --top-k 3 < /caminho/minha-foto.jpg
+```
+
+O backend é explícito, sem fallback; não combinar --onnx-graph com
+--backbone ou --backbone-config. O grafo deve ter exatamente 88.453.520
+bytes e SHA f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356.
+O manifesto de direitos e hash_geometry são obrigatórios inclusive
+para consulta por arquivo; sem flag explícita seleciona hash_geometry.
+Não há caminho degradado para hash ou off. Os mesmos filtros e a
+mesma geometria/ordenação nominal são usados; o grafo é verificado
+antes de construir runtime. A receita ONNX inclui backend, graph_sha256
+e required_runtime_version em encoder; Torch mantém o formato anterior.
+Todas as receitas continuam abstain, sem confiança ou identificação.
+
+A comparação emparelhada completa em fotos previamente vistas ainda
+deve ser concluída e preservada. A execução anterior foi interrompida
+por reinicialização do ambiente; não há declaração de paridade integral
+do mecanismo de consulta, validação científica, ou suporte Windows.
