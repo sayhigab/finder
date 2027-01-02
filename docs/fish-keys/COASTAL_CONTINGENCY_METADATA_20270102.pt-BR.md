@@ -74,3 +74,5 @@ observados, não afirma cobertura global da espécie. Indicadores de licença
 por texto são declarados pelo publicador, não auditoria jurídica. Nenhum
 novo grupo independente confirmado, nenhuma foto adquirida ou treino
 realizado; meta de 80% segue não avaliada.
+
+**Complemento de 02/01/2027:** [desembarques brasileiros e vídeos NOAA](COASTAL_NOAA_FIELD_CONTINGENCY_20270102.pt-BR.md) estende a comparação para as mesmas 11 espécies, sem mudar o piloto.
