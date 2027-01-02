@@ -90,3 +90,37 @@ quando possível sem perturbar o animal, uma segunda vista da **mesma**
 região faltante do mesmo peixe. Se não for possível, preservar abstenção.
 O dado tem valor de orientação de captura e expansão documental, mas não
 permite atualizar a alegação de desempenho brasileiro.
+
+### Registro incremental separado e ligação à procedência
+
+Para não confundir armazenar uma mídia com aumentar a galeria, rodamos o
+[módulo de intake do Finder](../../experiments/acanthurus_pre2024_multiview_intake.py)
+sobre somente os 20 SHA novos, mantendo os 11 bytes já conhecidos
+como ligações de origem do estudo. Conferimos os hashes dos três
+registros anteriores (85 + 5 + 7 linhas), o hold e o arquivo exato
+antes de escrever o novo registro. O batch privado tem SHA
+`b0b2c0aa02437217fb78fb888f0bd0a7dcf223b7eef75784a8309b6519f1310a`,
+registro `2a07e8a7a40b2f5750d4e0b372379912ea604995b9e275f126b7f1346fa129d2`;
+bytes e formato inspecionados, replay em novo arquivo idêntico.
+
+- 3 vistas novas com modalidade subaquática focal declarada, 2 cenas
+  subaquáticas contextuais e 15 com modalidade desconhecida/incerta;
+  todos os nomes continuam comunidade/espelho, uma leitura visual.
+- O intake retém 18 linhas como `dev_visual_reviewed` e duas como
+  `contextual_visual_reviewed`. **Não** são 18 fotos elegíveis à
+  galeria: as 15 de modalidade desconhecida não passam a seleção de
+  modalidade e nenhuma dispõe de caixa/revisão dupla de galeria.
+- As 20 linhas têm 10 rótulos de evento de origem (observação), nenhum
+  grupo de captura focal verificado. A comparação com 97 linhas
+  históricas não encontrou cópia exata nem localizador repetido;
+  após aplicar a [política de proveniência conservadora](../../src/finder_audit/source_photo_components.py)
+  todas as 20 se ligam a algum componente histórico declarado
+  (cinco componentes; **zero** novos componentes sem vínculo prévio).
+  Vínculo por observação/crédito é proxy de exclusão conservadora,
+  não prova de mesmo peixe ou pessoa.
+
+[Agregado de intake](ACANTHURUS_PRE2024_MULTIVIEW_INTAKE_DEV_AGGREGATE.json).
+Isso expande o banco fotográfico documental, não resolve a lacuna de
+capturas/fotógrafos independentes. Não migrar o registro satélite ao
+bank16 nem incluir as três vistas focais na galeria sem nova revisão;
+nenhuma consulta recente ou pontuação do modelo foi executada.
