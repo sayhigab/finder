@@ -157,3 +157,30 @@ PYTHONPATH=src:. python -m experiments.source_photo_comparator_hold_replay \
 Não foram adquiridos rótulos/pixels novos, treinados pesos nem avaliados
 novos grupos independentes. Os testes sintéticos cobrem retenção direta,
 alias, galeria obsoleta, manifesto ausente/inválido e galeria filtrada válida.
+
+## Contrastes de gênero sem galeria (02/01/2027 UTC)
+
+As duas consultas BioCLIP que não usam galeria ainda aceitavam a foto
+isolada sem verificar o registro de direitos atual. Foram comparadas três
+opções: remover as consultas (perderia os baselines); depender de um
+aviso ao operador (não impede a abertura do arquivo retido); reaproveitar
+o preflight de identidade digital do upload. Escolhemos a terceira.
+Ambas exigem registro, manifesto e pins, sem inspecionar os originais
+do registro. Recusam identidade retida/alias, conflito taxonômico e
+contexto documental conhecido antes da leitura da consulta. As listas
+nominais e a abstenção continuam inalteradas para consultas permitidas.
+Não certifica direitos sobre uma foto desconhecida.
+
+[Replay real, apenas de metadados](SOURCE_PHOTO_GENUS_HOLD_REPLAY_DEV_AGGREGATE.json):
+85 registros; uma identidade retida e uma identidade de contexto
+documental selecionada por ordem de token privado antes do ensaio.
+Cada uma é recusada nas duas APIs e nas duas CLIs; zero arquivos de
+foto e pesos presentes, zero auditoria de originais, decodificação
+ou leitura de pesos. Dois replays idênticos. As verificações sintéticas
+também exercitam manifesto ausente, pin inválido, alias digital e
+fluxo permitido (com encoder simulado). Não é teste de identificação.
+
+```sh
+PYTHONPATH=src:. python -m experiments.source_photo_genus_hold_replay \
+  /privado/arquivos-bank16 /privado/temporarios
+```
