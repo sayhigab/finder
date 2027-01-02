@@ -20,3 +20,13 @@ not publish images, crops, IDs, vectors, weights or private receipts.
 Synthetic non-fish pattern separate control; nominal candidates without
 confidence do not validate presence. No threshold adjustment based on
 the replay. Acanthurus Brazilian independent validation remains pending.
+Transport checkpoint extension (before rerun): the same fixed sequence of
+28 calls may be split into contiguous, non-overlapping ordinal ranges.
+Each canonical receipt is hashed individually with SHA256; retain only
+ordered per-slot digests in private checkpoints. Final equality must
+cover all 28 ordinals, no omissions/replacement/reordering. Slot zero
+segment performs the same actual CLI and held test, both mandatory.
+The full receipt array digest is available only for a single full run;
+segment comparison instead uses exact equality of every canonical
+receipt digest and aggregate modes. No source IDs or private receipts
+are written to the public report. This changes persistence, not criteria.
