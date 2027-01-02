@@ -1,0 +1,170 @@
+{
+  "brazilian_independent_validation": false,
+  "candidate_selection_sha256": "30887a0aa0315c4c891f108870bdecf2333a2d9b1fa1d4b69fd985951b3ae638",
+  "crab_control_in_v2": false,
+  "curated_selection_sha256": "aea08aa8d22511cea708eb61f236266e36da6a4f31186ac62dc6ff3126d83d57",
+  "dino_calibration_macro_balanced_accuracy": 0.575,
+  "dino_fit": {
+    "final_objective": 0.6839849758195523,
+    "initial_objective": 0.6931471805599454
+  },
+  "dino_threshold": -0.015574423971417659,
+  "held_results": {
+    "constant_empty": {
+      "all": {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.0,
+        "fn": 20,
+        "fp": 0,
+        "tn": 20,
+        "tp": 0
+      },
+      "locations": [
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 1.0,
+          "fish_recall": 0.0,
+          "fn": 10,
+          "fp": 0,
+          "tn": 10,
+          "tp": 0
+        },
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 1.0,
+          "fish_recall": 0.0,
+          "fn": 10,
+          "fp": 0,
+          "tn": 10,
+          "tp": 0
+        }
+      ],
+      "paired_order": {
+        "tied": 20
+      }
+    },
+    "constant_fish": {
+      "all": {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 20,
+        "tn": 0,
+        "tp": 20
+      },
+      "locations": [
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 0.0,
+          "fish_recall": 1.0,
+          "fn": 0,
+          "fp": 10,
+          "tn": 0,
+          "tp": 10
+        },
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 0.0,
+          "fish_recall": 1.0,
+          "fn": 0,
+          "fp": 10,
+          "tn": 0,
+          "tp": 10
+        }
+      ],
+      "paired_order": {
+        "tied": 20
+      }
+    },
+    "dino_logistic": {
+      "all": {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.4,
+        "fish_recall": 0.6,
+        "fn": 8,
+        "fp": 12,
+        "tn": 8,
+        "tp": 12
+      },
+      "locations": [
+        {
+          "balanced_accuracy": 0.45,
+          "empty_specificity": 0.0,
+          "fish_recall": 0.9,
+          "fn": 1,
+          "fp": 10,
+          "tn": 0,
+          "tp": 9
+        },
+        {
+          "balanced_accuracy": 0.55,
+          "empty_specificity": 0.8,
+          "fish_recall": 0.3,
+          "fn": 7,
+          "fp": 2,
+          "tn": 8,
+          "tp": 3
+        }
+      ],
+      "paired_order": {
+        "empty_higher": 6,
+        "fish_higher": 14
+      }
+    },
+    "metadata_logistic": {
+      "all": {
+        "balanced_accuracy": 0.5,
+        "empty_specificity": 0.0,
+        "fish_recall": 1.0,
+        "fn": 0,
+        "fp": 20,
+        "tn": 0,
+        "tp": 20
+      },
+      "locations": [
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 0.0,
+          "fish_recall": 1.0,
+          "fn": 0,
+          "fp": 10,
+          "tn": 0,
+          "tp": 10
+        },
+        {
+          "balanced_accuracy": 0.5,
+          "empty_specificity": 0.0,
+          "fish_recall": 1.0,
+          "fn": 0,
+          "fp": 10,
+          "tn": 0,
+          "tp": 10
+        }
+      ],
+      "paired_order": {
+        "tied": 20
+      }
+    }
+  },
+  "independence_certified": false,
+  "metadata_calibration_macro_balanced_accuracy": 0.5,
+  "metadata_fit": {
+    "final_objective": 0.6931471805599454,
+    "initial_objective": 0.6931471805599454
+  },
+  "metadata_threshold": 0.0,
+  "plan_sha256": "e38c16a0e2363e38db6fb1e4ede9200bd96d23117ae68dd3f48a329ae358fcfc",
+  "prior_v1_images_used": false,
+  "production_gate": false,
+  "quota": 10,
+  "schema": "finder-noaa-presence-v2-probe-dev-v1",
+  "scientific_validation": false,
+  "selected_conflict_recheck": true,
+  "selection_could_favor_distinctive_images": true,
+  "species_validation": false,
+  "status": "exploratory_only",
+  "training_performed": true,
+  "training_scope": "generic_presence_probe_not_species"
+}

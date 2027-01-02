@@ -1,0 +1,47 @@
+{
+  "candidate_groups": 179,
+  "candidate_images": 358,
+  "group_conflicts": 404,
+  "independence_certified": false,
+  "invalid_exact_within_group": 0,
+  "pair_counts": {
+    "cross_location_hash_candidate_pairs": 874,
+    "cross_location_image_pairs": 52196,
+    "exact_image_pairs": 0
+  },
+  "plan_sha256": "e38c16a0e2363e38db6fb1e4ede9200bd96d23117ae68dd3f48a329ae358fcfc",
+  "private_curated_selection_sha256": "aea08aa8d22511cea708eb61f236266e36da6a4f31186ac62dc6ff3126d83d57",
+  "schema": "finder-noaa-v2-conflict-graph-dev-v1",
+  "scientific_validation": false,
+  "selected_groups": 70,
+  "selected_images": 140,
+  "selection_could_favor_distinctive_images": true,
+  "solver": {
+    "attempts": [
+      {
+        "infeasible_proven": true,
+        "optimal": false,
+        "quota": 11,
+        "status": 2
+      },
+      {
+        "infeasible_proven": false,
+        "optimal": true,
+        "quota": 10,
+        "status": 0
+      }
+    ],
+    "larger_quotas_proven_infeasible": true,
+    "quota": 10,
+    "scipy": "1.18.1"
+  },
+  "split_counts": {
+    "calibration/0": 20,
+    "calibration/1": 20,
+    "development/0": 30,
+    "development/1": 30,
+    "held/0": 20,
+    "held/1": 20
+  },
+  "training_performed": false
+}
