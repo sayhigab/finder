@@ -1,0 +1,18 @@
+{
+  "schema": "finder-cardume-catalog-preflight-v1",
+  "source_directory": "https://www.sbi.bio.br/cardume/",
+  "source_direct_search": "https://cristianomoreira.pythonanywhere.com/",
+  "direct_queries": {"mnrj-acanthurus.csv": "Acanthurus / CSV", "mnrj-acanthurus-dwc.csv": "Acanthurus / Darwin Core", "mnrj-teuthis-dwc.csv": "Teuthis / Darwin Core"},
+  "source_gbif_dataset": "cb692845-d58d-4171-a544-bfbf6d93f1da",
+  "source_dataverse": "https://dataverse.ideal.ufpb.br/api/datasets/:persistentId/?persistentId=doi:10.48472/DATAPB/QL6VGJ",
+  "gbif_query": {"country": "BR", "basisOfRecord": "PRESERVED_SPECIMEN", "limit": 300, "taxon_keys": {"bahianus": 5209181, "chirurgus": 5209174, "coeruleus": 5209188}},
+  "files": {
+    "mnrj-acanthurus.csv": {"bytes": 17010, "sha256": "ac93d0ab977492c1efea89a7fff09c19f31f4abce7f8ca5a89cf8c4c67985e38"},
+    "mnrj-acanthurus-dwc.csv": {"bytes": 18966, "sha256": "ed6641e0ff1a03cba7452ad773ee037a0dcfd0245c2a03fc07bb15ab2b3744c9"},
+    "mnrj-teuthis-dwc.csv": {"bytes": 1590, "sha256": "be3b9a7a8ef4bfe56cd5635c9260cea0889b122aeced53bb97d2e2eb98a7dd7d"},
+    "mnrj-gbif-bahianus.json": {"bytes": 95719, "sha256": "22697c6aeaf449010dfc566c0a98abb2e0e98f64c047c419135e6a5a2ffd9f35"},
+    "mnrj-gbif-chirurgus.json": {"bytes": 70181, "sha256": "fd75e7ee96c183e032caea3041979b8aa338b401f50ec4234c794c6de9c6f066"},
+    "mnrj-gbif-coeruleus.json": {"bytes": 33259, "sha256": "8951004fe9ee7e51ec70806b71910b81b7d1187c14a9e5e2d335ba54a1cc0732"},
+    "ciufpb.json": {"bytes": 12680, "sha256": "77143e63a3edc4ed023611cb969d97ac50a9420802d4bea56988439def6e3258"}
+  }
+}
