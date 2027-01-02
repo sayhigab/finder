@@ -25,23 +25,46 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         raise ValueError("Unexpected redirect")
 
-def ranged(start,size):
-    if not 0<=start<meta.SIZE or not 0<size<=LIMIT or start+size>meta.SIZE:
+def range_request(start,size):
+    if type(start) is not int or type(size) is not int or not 0<=start<meta.SIZE or not 0<size<=LIMIT or start+size>meta.SIZE:
         raise ValueError("Range out of bounds")
     end=start+size-1
     url=URL+"?"+urllib.parse.urlencode({"generation":meta.GENERATION,
                                         "ifGenerationMatch":meta.GENERATION})
-    request=urllib.request.Request(url,headers={"Range":f"bytes={start}-{end}",
-                                               "Accept-Encoding":"identity"})
+    headers={"Range":f"bytes={start}-{end}","Accept-Encoding":"identity"}
+    return url,headers,end
+
+def validate_response(status,headers,start,end):
+    if (status!=206 or headers.get("Content-Range")!=f"bytes {start}-{end}/{meta.SIZE}"
+        or headers.get("x-goog-generation")!=meta.GENERATION
+        or headers.get("Content-Encoding","identity")!="identity"):
+        raise ValueError("Unexpected response range or generation")
+
+def ranged(start,size):
+    url,headers,end=range_request(start,size)
+    request=urllib.request.Request(url,headers=headers)
     opener=urllib.request.build_opener(NoRedirect())
     with opener.open(request,timeout=30) as response:
-        if (response.status!=206 or response.headers.get("Content-Range")!=f"bytes {start}-{end}/{meta.SIZE}"
-            or response.headers.get("x-goog-generation")!=meta.GENERATION
-            or response.headers.get("Content-Encoding","identity")!="identity"):
-            raise ValueError("Unexpected response range or generation")
+        validate_response(response.status,response.headers,start,end)
         raw=response.read(size+1)
     if len(raw)!=size:raise ValueError("Incorrect range length")
     return raw
+
+class PersistentRangeReader:
+    """Explicit opt-in connection reuse, same URL/range/identity checks.
+    requests is optional; never install it or fall back automatically."""
+    def __init__(self):
+        import requests
+        self.session=requests.Session()
+    def __enter__(self):return self
+    def __exit__(self,*args):self.session.close()
+    def __call__(self,start,size):
+        url,headers,end=range_request(start,size)
+        with self.session.get(url,headers=headers,allow_redirects=False,stream=True,timeout=(10,30)) as response:
+            validate_response(response.status_code,response.headers,start,end)
+            raw=response.raw.read(size+1,decode_content=False)
+        if len(raw)!=size:raise ValueError("Incorrect range length")
+        return raw
 
 def member(row,fetch=ranged):
     header=fetch(row.header_offset,30)
@@ -98,9 +121,11 @@ def verify_prefix(out,rows,index,start,stop):
         raise ValueError("Unexpected output contents")
     return manifest,completed
 
-def run(root,plan,out,start,stop,resume=False):
+def run(root,plan,out,start,stop,resume=False,transport="urllib"):
     if type(start) is not int or type(stop) is not int or not 0<=start<stop<=341 or stop-start>64:
         raise ValueError("Use a bounded contiguous segment of at most 64")
+    if transport not in ("urllib","session"):
+        raise ValueError("Unknown explicit transport")
     payload,_=selection.select(root,plan)
     if hashlib.sha256(payload).hexdigest()!=EXPECTED_SELECTION:
         raise ValueError("Frozen private selection mismatch")
@@ -120,10 +145,11 @@ def run(root,plan,out,start,stop,resume=False):
     else:
         if not resume:raise ValueError("Explicit resume required")
         fd=os.open(manifest,os.O_WRONLY|os.O_APPEND)
-    with os.fdopen(fd,"a") as log:
+    from contextlib import nullcontext
+    with os.fdopen(fd,"a") as log, (PersistentRangeReader() if transport=="session" else nullcontext(ranged)) as fetch:
         for i in range(start+completed,stop):
             row=rows[i];archive=index[posixpath.basename(row["file"])]
-            raw=member(archive)
+            raw=member(archive,fetch)
             digest=check_image(raw,row["width"],row["height"])
             dest=out/f"{i:04d}.img"
             f=os.open(dest,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
@@ -135,7 +161,7 @@ def run(root,plan,out,start,stop,resume=False):
     if completed!=stop-start:raise ValueError("Incomplete segment")
     return {"segment_start":start,"segment_stop":stop,"acquired":completed,"selected":len(rows),
             "manifest_sha256":hashlib.sha256(manifest.read_bytes()).hexdigest(),
-            "private_selection_sha256":EXPECTED_SELECTION,"full_archive_downloaded":False,
+            "private_selection_sha256":EXPECTED_SELECTION,"transport":transport,"full_archive_downloaded":False,
             "near_duplicate_audit_complete":False,"training_performed":False}
 
 if __name__=="__main__":
@@ -143,5 +169,6 @@ if __name__=="__main__":
     p.add_argument("root",type=Path);p.add_argument("plan",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--start",type=int,required=True);p.add_argument("--stop",type=int,required=True)
     p.add_argument("--resume",action="store_true")
+    p.add_argument("--transport",choices=("urllib","session"),default="urllib")
     args=p.parse_args()
-    print(json.dumps(run(args.root,args.plan,args.output,args.start,args.stop,args.resume),sort_keys=True))
+    print(json.dumps(run(args.root,args.plan,args.output,args.start,args.stop,args.resume,args.transport),sort_keys=True))
