@@ -1,0 +1,628 @@
+{
+  "annotation_sha256": "c2302e4dc71cbb92197cd6198a32dcc4ca6a430f9dd5a74c38826785c5ca97d1",
+  "annotations": 18158,
+  "categories": 7,
+  "cohorts": {
+    "all_separated": {
+      "appearances": 8299,
+      "groups": 23,
+      "individual_ids": 415,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.45909091,
+            0.81785714
+          ],
+          "group_mean_retention_range": [
+            0.99980201,
+            0.99990902
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.03231285,
+            0.1286996
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.65129994,
+          "qualifies_appearances": 5405,
+          "retention": 0.99984794,
+          "rival_exclusive_fraction": 0.06891728,
+          "shared_fraction": 0.00051889
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.5692912,
+            0.60575333
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.00259802,
+            0.03502589
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.59202616,
+          "rival_exclusive_fraction": 0.00983756,
+          "shared_fraction": 0.00053954
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.00036145,
+          "empty_appearances": 3,
+          "group_mean_qualifies_range": [
+            0.64090909,
+            0.93214286
+          ],
+          "group_mean_retention_range": [
+            0.80590892,
+            0.9564385
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            5.92e-06,
+            5.843e-05
+          ],
+          "no_target": 0.00036145,
+          "no_target_appearances": 3,
+          "qualifies": 0.82047559,
+          "qualifies_appearances": 6809,
+          "retention": 0.90179202,
+          "rival_exclusive_fraction": 2.424e-05,
+          "shared_fraction": 2.927e-05
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.99444444,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.99927711,
+          "qualifies_appearances": 8293,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00051887
+        }
+      },
+      "scenes": 920
+    },
+    "all_touching": {
+      "appearances": 8299,
+      "groups": 23,
+      "individual_ids": 415,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.03055556,
+            0.34666667
+          ],
+          "group_mean_retention_range": [
+            0.99974476,
+            0.99990448
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.20133883,
+            0.45750035
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.12361446,
+          "qualifies_appearances": 1026,
+          "retention": 0.99982916,
+          "rival_exclusive_fraction": 0.32339386,
+          "shared_fraction": 0.00437139
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.55516318,
+            0.60520477
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.06528734,
+            0.30015992
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.58335794,
+          "rival_exclusive_fraction": 0.16182886,
+          "shared_fraction": 0.00392152
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.04566899,
+          "empty_appearances": 379,
+          "group_mean_qualifies_range": [
+            0.08263158,
+            0.446875
+          ],
+          "group_mean_retention_range": [
+            0.25911654,
+            0.68124351
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            4.405e-05,
+            0.00953877
+          ],
+          "no_target": 0.0609702,
+          "no_target_appearances": 506,
+          "qualifies": 0.23470514,
+          "qualifies_appearances": 1948,
+          "retention": 0.49091436,
+          "rival_exclusive_fraction": 0.00289267,
+          "shared_fraction": 0.00011387
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.9775,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.99445783,
+          "qualifies_appearances": 8253,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00437642
+        }
+      },
+      "scenes": 460
+    },
+    "author_other_separated": {
+      "appearances": 6760,
+      "groups": 19,
+      "individual_ids": 338,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.45909091,
+            0.81785714
+          ],
+          "group_mean_retention_range": [
+            0.99980201,
+            0.99990902
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.03231285,
+            0.1286996
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.64304734,
+          "qualifies_appearances": 4347,
+          "retention": 0.99984946,
+          "rival_exclusive_fraction": 0.07102034,
+          "shared_fraction": 0.00043857
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.5692912,
+            0.60575333
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.00259802,
+            0.03502589
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.59248593,
+          "rival_exclusive_fraction": 0.01033897,
+          "shared_fraction": 0.00048191
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.00044379,
+          "empty_appearances": 3,
+          "group_mean_qualifies_range": [
+            0.64090909,
+            0.93214286
+          ],
+          "group_mean_retention_range": [
+            0.80590892,
+            0.9564385
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            7.98e-06,
+            5.843e-05
+          ],
+          "no_target": 0.00044379,
+          "no_target_appearances": 3,
+          "qualifies": 0.81390533,
+          "qualifies_appearances": 5502,
+          "retention": 0.89882577,
+          "rival_exclusive_fraction": 2.498e-05,
+          "shared_fraction": 1e-08
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.99444444,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.99940828,
+          "qualifies_appearances": 6756,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00043855
+        }
+      },
+      "scenes": 760
+    },
+    "author_other_touching": {
+      "appearances": 6759,
+      "groups": 19,
+      "individual_ids": 338,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.03055556,
+            0.34666667
+          ],
+          "group_mean_retention_range": [
+            0.99974476,
+            0.99990448
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.20133883,
+            0.45750035
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.13032544,
+          "qualifies_appearances": 881,
+          "retention": 0.99983062,
+          "rival_exclusive_fraction": 0.31934442,
+          "shared_fraction": 0.00469216
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.55516318,
+            0.60520477
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.06528734,
+            0.30015992
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.58397725,
+          "rival_exclusive_fraction": 0.15895962,
+          "shared_fraction": 0.00428376
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.04187169,
+          "empty_appearances": 283,
+          "group_mean_qualifies_range": [
+            0.08263158,
+            0.446875
+          ],
+          "group_mean_retention_range": [
+            0.25911654,
+            0.68124351
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            4.405e-05,
+            0.00953877
+          ],
+          "no_target": 0.05666459,
+          "no_target_appearances": 383,
+          "qualifies": 0.23965276,
+          "qualifies_appearances": 1620,
+          "retention": 0.49604504,
+          "rival_exclusive_fraction": 0.00266615,
+          "shared_fraction": 0.00013356
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.9775,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.99408284,
+          "qualifies_appearances": 6719,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00469706
+        }
+      },
+      "scenes": 380
+    },
+    "author_test_separated": {
+      "appearances": 1539,
+      "groups": 4,
+      "individual_ids": 77,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.63095238,
+            0.784375
+          ],
+          "group_mean_retention_range": [
+            0.99982732,
+            0.9998565
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.03603779,
+            0.07384127
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.68752563,
+          "qualifies_appearances": 1058,
+          "retention": 0.99984127,
+          "rival_exclusive_fraction": 0.05968567,
+          "shared_fraction": 0.00087149
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.58730503,
+            0.59269439
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.00265091,
+            0.01069508
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.59000798,
+          "rival_exclusive_fraction": 0.00763657,
+          "shared_fraction": 0.00079247
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.80714286,
+            0.91875
+          ],
+          "group_mean_retention_range": [
+            0.89480722,
+            0.94935795
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            5.92e-06,
+            3.384e-05
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.84931647,
+          "qualifies_appearances": 1307,
+          "retention": 0.9148127,
+          "rival_exclusive_fraction": 2.098e-05,
+          "shared_fraction": 0.00015771
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.9952381,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.9987013,
+          "qualifies_appearances": 1537,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00087147
+        }
+      },
+      "scenes": 160
+    },
+    "author_test_touching": {
+      "appearances": 1540,
+      "groups": 4,
+      "individual_ids": 77,
+      "methods": {
+        "A_box": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0625,
+            0.11428571
+          ],
+          "group_mean_retention_range": [
+            0.99980896,
+            0.99984338
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.27554241,
+            0.415854
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.09415584,
+          "qualifies_appearances": 145,
+          "retention": 0.99982274,
+          "rival_exclusive_fraction": 0.34116934,
+          "shared_fraction": 0.00296335
+        },
+        "B_center60": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.0,
+            0.0
+          ],
+          "group_mean_retention_range": [
+            0.57319951,
+            0.58737071
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.10929423,
+            0.24848005
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.0,
+          "qualifies_appearances": 0,
+          "retention": 0.58063943,
+          "rival_exclusive_fraction": 0.17442371,
+          "shared_fraction": 0.00233138
+        },
+        "C_remove_rival_boxes": {
+          "empty": 0.06233766,
+          "empty_appearances": 96,
+          "group_mean_qualifies_range": [
+            0.1375,
+            0.28571429
+          ],
+          "group_mean_retention_range": [
+            0.36408524,
+            0.56407199
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0007048,
+            0.00923842
+          ],
+          "no_target": 0.07987013,
+          "no_target_appearances": 123,
+          "qualifies": 0.21298701,
+          "qualifies_appearances": 328,
+          "retention": 0.46839265,
+          "rival_exclusive_fraction": 0.00388703,
+          "shared_fraction": 2.743e-05
+        },
+        "D_oracle_mask": {
+          "empty": 0.0,
+          "empty_appearances": 0,
+          "group_mean_qualifies_range": [
+            0.99130435,
+            1.0
+          ],
+          "group_mean_retention_range": [
+            1.0,
+            1.0
+          ],
+          "group_mean_rival_exclusive_fraction_range": [
+            0.0,
+            0.0
+          ],
+          "no_target": 0.0,
+          "no_target_appearances": 0,
+          "qualifies": 0.9961039,
+          "qualifies_appearances": 1534,
+          "retention": 1.0,
+          "rival_exclusive_fraction": 0.0,
+          "shared_fraction": 0.00296891
+        }
+      },
+      "scenes": 80
+    }
+  },
+  "conflicting_individual_ids": 1,
+  "excluded": {
+    "annotations": 1560,
+    "scenes": 120
+  },
+  "excluded_groups": 2,
+  "groups": 25,
+  "images": 1500,
+  "individual_ids": 454,
+  "metadata_mismatch": {},
+  "metadata_sha256": "dae5e2da6b92e921a2641b048506fa95f267fc4fa075734cdaa9804badd4754a",
+  "model_eligible": false,
+  "multi_fragment_annotations": 1295,
+  "photos_read": false,
+  "plan_sha256": "46ec2a61e7e81339adca932a026576faae5a86b6558d186af8b483812df2897d",
+  "raster_area_relative_deviation_gt_05": 11,
+  "raster_area_relative_deviation_max": 0.49333175,
+  "raster_area_relative_deviation_median": 0.00920638,
+  "schema": "finder-autofish-crop-contamination-v1",
+  "species_accuracy": false,
+  "training_performed": false
+}
