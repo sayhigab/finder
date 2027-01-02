@@ -80,14 +80,17 @@ def verify_prefix(out,rows,index,start,stop):
     completed=0
     for j,line in enumerate(manifest.read_text().splitlines()):
         i=start+j;stored=json.loads(line)
-        if i>=stop or stored["ordinal"]!=i:raise ValueError("Wrong acquisition ordinal")
+        if (i>=stop or set(stored)!={"ordinal","sha256","bytes","crc32"}
+            or type(stored["ordinal"]) is not int or stored["ordinal"]!=i
+            or type(stored["bytes"]) is not int or type(stored["crc32"]) is not int):
+            raise ValueError("Wrong acquisition receipt contract")
         dest=out/f"{i:04d}.img"
         if (dest.is_symlink() or not dest.is_file() or dest.stat().st_mode&0o077
             or dest.stat().st_size!=stored["bytes"]):
             raise ValueError("Stored image missing or unsafe")
         row=rows[i];archive=index[posixpath.basename(row["file"])]
         raw=dest.read_bytes()
-        if (binascii.crc32(raw)&0xffffffff!=archive.CRC or stored["crc32"]!=archive.CRC
+        if (len(raw)!=archive.file_size or binascii.crc32(raw)&0xffffffff!=archive.CRC or stored["crc32"]!=archive.CRC
             or check_image(raw,row["width"],row["height"])!=stored["sha256"]):
             raise ValueError("Stored image differs from pinned provenance")
         completed+=1

@@ -93,7 +93,9 @@ def restore(root,plan,archive,archive_pin,batch,start,stop):
         for entry in entries:
             i=entry["ordinal"];row=rows[i];source=index[posixpath.basename(row["file"])]
             name=f"{i:04d}.img";data=z.read(name)
-            if (len(data)!=entry["bytes"] or binascii.crc32(data)&0xffffffff!=source.CRC
+            if (set(entry)!={"ordinal","sha256","bytes","crc32"} or type(entry["ordinal"]) is not int
+                or type(entry["bytes"]) is not int or type(entry["crc32"]) is not int
+                or len(data)!=entry["bytes"] or len(data)!=source.file_size or binascii.crc32(data)&0xffffffff!=source.CRC
                 or entry["crc32"]!=source.CRC
                 or acq.check_image(data,row["width"],row["height"])!=entry["sha256"]):
                 raise ValueError("Checkpoint image identity mismatch")
