@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 from PIL import Image
 from .near_duplicates import difference_hash, perceptual_hash
 
@@ -139,12 +140,23 @@ def run(path, expected_sha):
         data = f.read(MAX_BYTES+1)
     if not 0<len(data)<=MAX_BYTES or hashlib.sha256(data).hexdigest()!=expected_sha:
         raise ValueError('Source pin mismatch')
-    # Use the same exact, bounded in-memory source for each decode, with only
-    # video selected. FFmpeg outputs decoded pixels, never audio.
-    common=['ffmpeg','-v','error','-i','pipe:0','-map','0:v:0','-an','-frames:v',str(MAX_FRAMES+1),'-threads','1']
-    raw=subprocess.run(common+['-fps_mode','passthrough','-f','framehash','-hash','sha256','pipe:1'],input=data,capture_output=True,check=True,timeout=90).stdout.decode('ascii')
-    timebase,records=parse_framehash(raw)
-    output=subprocess.run(common+['-vf',f'scale={SIZE[0]}:{SIZE[1]}','-pix_fmt','rgb24','-fps_mode','passthrough','-f','rawvideo','pipe:1'],input=data,capture_output=True,check=True,timeout=90).stdout
+    # A pipe has no random access: MP4 with its metadata after the media
+    # payload can fail or decode only a fragment. Give FFmpeg a seekable
+    # descriptor to an owner-only, anonymous/auto-deleted snapshot of the
+    # exact pinned bytes, not the mutable caller path. No file or network
+    # URL is permitted to the decoder. Only video is decoded, never audio.
+    # FFmpeg must support its fd protocol (verified with modern FFmpeg).
+    common=['ffmpeg','-v','error','-xerror','-protocol_whitelist','fd,pipe',
+            '-i','fd:','-map','0:v:0','-an','-frames:v',str(MAX_FRAMES+1),'-threads','1']
+    with tempfile.TemporaryFile(mode='w+b') as snapshot:
+        if snapshot.write(data) != len(data):
+            raise ValueError('Incomplete video snapshot')
+        snapshot.flush()
+        snapshot.seek(0)
+        raw=subprocess.run(common+['-fps_mode','passthrough','-f','framehash','-hash','sha256','pipe:1'],stdin=snapshot,capture_output=True,check=True,timeout=90).stdout.decode('ascii')
+        timebase,records=parse_framehash(raw)
+        snapshot.seek(0)
+        output=subprocess.run(common+['-vf',f'scale={SIZE[0]}:{SIZE[1]}','-pix_fmt','rgb24','-fps_mode','passthrough','-f','rawvideo','pipe:1'],stdin=snapshot,capture_output=True,check=True,timeout=90).stdout
     stride=SIZE[0]*SIZE[1]*3
     if len(output)!=len(records)*stride:
         raise ValueError('Frame count differs between decoders')

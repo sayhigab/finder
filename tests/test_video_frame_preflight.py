@@ -48,3 +48,66 @@ class VideoFramePreflightTests(unittest.TestCase):
                         {"timebase":Fraction(1,29)}):
             with self.subTest(changes=str(changes)[:100]), self.assertRaises(ValueError):
                 call(**changes)
+
+    def test_seekable_snapshot_for_trailing_mp4_metadata(self):
+        import hashlib
+        import shutil
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        from finder_audit.video_frame_preflight import run
+        if shutil.which('ffmpeg') is None:
+            self.skipTest('FFmpeg not available')
+        protocols = subprocess.run(['ffmpeg','-hide_banner','-protocols'],
+                                   capture_output=True, check=True, text=True).stdout
+        if '  fd\n' not in protocols:
+            self.skipTest('FFmpeg fd protocol not available')
+        with tempfile.TemporaryDirectory() as td:
+            slow, fast = Path(td)/'trailing.mp4', Path(td)/'fast.mp4'
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i',
+                            'testsrc2=size=48x32:rate=10','-t','1','-an',
+                            '-c:v','mpeg4','-threads','1',str(slow)],check=True,capture_output=True)
+            subprocess.run(['ffmpeg','-v','error','-i',str(slow),'-map','0:v:0',
+                            '-c','copy','-movflags','faststart',str(fast)],check=True,capture_output=True)
+            a,b=slow.read_bytes(),fast.read_bytes()
+            # Validate the actual test fixture has the two opposite layouts.
+            self.assertLess(a.index(b'mdat'),a.index(b'moov'))
+            self.assertLess(b.index(b'moov'),b.index(b'mdat'))
+            left=run(slow,hashlib.sha256(a).hexdigest())
+            right=run(fast,hashlib.sha256(b).hexdigest())
+            self.assertEqual(left['analysis'],right['analysis'])
+            self.assertEqual(left['analysis']['all_decoded']['rows'],10)
+            self.assertFalse(left['audio_used'])
+            self.assertFalse(left['independence_certified'])
+            with self.assertRaises(ValueError): run(slow, '0'*64)
+
+    def test_decoder_gets_only_pinned_seekable_snapshot_and_local_protocols(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from finder_audit.video_frame_preflight import run, SIZE
+        class Result:
+            def __init__(self,stdout): self.stdout=stdout
+        raw=b'fixture bytes'
+        records=b'#tb 0: 1/30\n0,0,0,1,100,'+b'a'*64+b'\n'
+        calls=[]
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'external.mp4';path.write_bytes(raw)
+            def decoder(args,**kwargs):
+                stream=kwargs['stdin'];self.assertTrue(stream.seekable())
+                self.assertEqual(stream.tell(),0);self.assertEqual(stream.read(),raw)
+                self.assertEqual(args[args.index('-protocol_whitelist')+1],'fd,pipe')
+                self.assertEqual(args[args.index('-i')+1],'fd:')
+                self.assertIn('-an',args);self.assertIn('-xerror',args)
+                self.assertNotIn(str(path),args)
+                calls.append(stream)
+                # Even if the caller file changes after the pin is verified,
+                # the next decode sees the same seekable verified snapshot.
+                path.write_bytes(b'replaced input')
+                return Result(records if 'framehash' in args else bytes(SIZE[0]*SIZE[1]*3))
+            with patch('finder_audit.video_frame_preflight.subprocess.run',side_effect=decoder):
+                result=run(path,hashlib.sha256(raw).hexdigest())
+            self.assertEqual(len(calls),2);self.assertIs(calls[0],calls[1])
+            self.assertTrue(calls[0].closed)
+            self.assertEqual(result['analysis']['all_decoded']['rows'],1)
