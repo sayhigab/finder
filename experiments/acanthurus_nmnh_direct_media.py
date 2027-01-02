@@ -6,6 +6,7 @@ import http.cookiejar
 import json
 from pathlib import Path
 import re
+import time
 import urllib.parse
 import urllib.request
 
@@ -42,7 +43,7 @@ def fetch(epithet,images=False,alternate=False):
         if (type(n) is not int or not 0<=n<=MAX_RECORDS or
             expected is not None and expected!=n or d.get("recordStart")!=len(rows) or
             not isinstance(page,list) or len(page)!=min(100,n-len(rows))):
-            raise ValueError("Unstable or incomplete catalog pagination")
+            raise ValueError(f"Unstable or incomplete catalog pagination for {epithet}, images={images}, alternate={alternate}, expected={expected}, total={n}, offset={len(rows)}, returned_start={d.get('recordStart')}, page_count={len(page) if isinstance(page,list) else None}")
         expected=n
         for row in page:
             key=row.get("_id")
@@ -149,15 +150,25 @@ def aggregate(epithet,allrows,filtered,alternate):
     return result,assets
 
 
+def fetch_with_retry(epithet,images=False,alternate=False):
+    try:
+        return fetch(epithet,images,alternate)
+    except ValueError as error:
+        if not str(error).startswith("Unstable or incomplete catalog pagination"):
+            raise
+        time.sleep(2)
+        return fetch(epithet,images,alternate)
+
+
 def run(plan):
     if hashlib.sha256(plan.read_bytes()).hexdigest()!=PLAN:
         raise ValueError("Frozen plan changed")
     results={}
     global_assets={}
     for s in TAXA: # deliberately serialized sessions; the service retains search state
-        allrows=fetch(s)
-        filt=fetch(s,images=True)
-        alt=fetch(s,alternate=True)
+        allrows=fetch_with_retry(s)
+        filt=fetch_with_retry(s,images=True)
+        alt=fetch_with_retry(s,alternate=True)
         results[s],assets=aggregate(s,allrows,filt,alt)
         for ident in assets:
             global_assets.setdefault(ident,set()).add(s)
