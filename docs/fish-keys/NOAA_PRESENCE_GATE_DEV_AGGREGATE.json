@@ -1,0 +1,45 @@
+{
+  "acquisition": {
+    "full_archive_downloaded": false,
+    "original_bytes": 32979513,
+    "private_batches": 11,
+    "selected": 341,
+    "verified_originals": 341
+  },
+  "duplicate_screen": {
+    "absence_of_candidates_certifies_independence": false,
+    "geometry_exhaustive": false,
+    "groups_withheld": 101,
+    "images": 341,
+    "images_withheld": 212,
+    "pair_counts": {
+      "cross_location_pairs": 50869,
+      "cross_split_candidate_pairs": 940,
+      "cross_split_pairs": 36206,
+      "exact_pairs": 0,
+      "hash_candidate_pairs": 1394
+    },
+    "private_exclusions_sha256": "cd69cbcc09a0a6858774b58677a35c06961b3d05fdb81af192b3659b87902925",
+    "remaining_aggregate": {
+      "calibration/crab_control/2": 2,
+      "calibration/paired/0": 15,
+      "calibration/paired/1": 15,
+      "development/crab_control/2": 3,
+      "development/paired/0": 28,
+      "development/paired/1": 28,
+      "held/crab_control/2": 2,
+      "held/paired/0": 18,
+      "held/paired/1": 18
+    },
+    "schema": "finder-noaa-duplicate-screen-v1",
+    "scientific_validation": false,
+    "training_performed": false
+  },
+  "frozen_model_plan_sha256": "8aa7ee1c20dede1d31dc209bc6b47e3a7e73e4ae806f696e04104cd338014553",
+  "frozen_selection_sha256": "5a9c24c1afd7176e852f09a67c2ae1dddb6f8ec88d1e3450995e18d236d326f6",
+  "minimum_pairs_per_location": 8,
+  "scientific_validation": false,
+  "species_validation": false,
+  "status": "insufficient_group_support",
+  "training_performed": false
+}
