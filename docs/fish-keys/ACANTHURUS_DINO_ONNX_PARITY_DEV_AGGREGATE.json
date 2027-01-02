@@ -1,0 +1,280 @@
+{
+  "backbone_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "baseline": {
+    "mixed": {
+      "assets": 14,
+      "modes": {
+        "crop": {
+          "base_nominal_hits": 9,
+          "complete_list_changes": 0,
+          "nominal_hits": 9,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        },
+        "fusion": {
+          "base_nominal_hits": 10,
+          "complete_list_changes": 0,
+          "nominal_hits": 10,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        },
+        "whole": {
+          "base_nominal_hits": 10,
+          "complete_list_changes": 0,
+          "nominal_hits": 10,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        }
+      },
+      "queries_without_contrast": 0,
+      "queries_without_nominal_match": 0,
+      "supported": 12
+    },
+    "strict_natural": {
+      "assets": 8,
+      "modes": {
+        "crop": {
+          "base_nominal_hits": 5,
+          "complete_list_changes": 0,
+          "nominal_hits": 5,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        },
+        "fusion": {
+          "base_nominal_hits": 3,
+          "complete_list_changes": 0,
+          "nominal_hits": 3,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        },
+        "whole": {
+          "base_nominal_hits": 3,
+          "complete_list_changes": 0,
+          "nominal_hits": 3,
+          "paired_losses": 0,
+          "paired_wins": 0,
+          "top1_changes": 0
+        }
+      },
+      "queries_without_contrast": 0,
+      "queries_without_nominal_match": 1,
+      "supported": 5
+    }
+  },
+  "boxes_sha256": "2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d",
+  "comparisons": {
+    "ort_dynamic_int8": {
+      "gates": {
+        "all_ranked_lists_unchanged": false,
+        "max_abs_all_tokens": false,
+        "max_cosine_drift": false,
+        "median_latency_at_most_80_percent_fp32": true,
+        "min_cls_cosine": false,
+        "size_at_most_70_percent_fp32": true
+      },
+      "metrics": {
+        "max_abs_all_tokens": 19.469711303710938,
+        "max_pairwise_cosine_drift": 0.04274129867553711,
+        "min_cls_cosine": 0.9871542550022036
+      },
+      "passes_predeclared_engineering_gate": false,
+      "ranking": {
+        "mixed": {
+          "assets": 14,
+          "modes": {
+            "crop": {
+              "base_nominal_hits": 9,
+              "complete_list_changes": 1,
+              "nominal_hits": 9,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 1
+            },
+            "fusion": {
+              "base_nominal_hits": 10,
+              "complete_list_changes": 2,
+              "nominal_hits": 10,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 1
+            },
+            "whole": {
+              "base_nominal_hits": 10,
+              "complete_list_changes": 4,
+              "nominal_hits": 11,
+              "paired_losses": 0,
+              "paired_wins": 1,
+              "top1_changes": 1
+            }
+          },
+          "queries_without_contrast": 0,
+          "queries_without_nominal_match": 0,
+          "supported": 12
+        },
+        "strict_natural": {
+          "assets": 8,
+          "modes": {
+            "crop": {
+              "base_nominal_hits": 5,
+              "complete_list_changes": 0,
+              "nominal_hits": 5,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            },
+            "fusion": {
+              "base_nominal_hits": 3,
+              "complete_list_changes": 1,
+              "nominal_hits": 4,
+              "paired_losses": 0,
+              "paired_wins": 1,
+              "top1_changes": 1
+            },
+            "whole": {
+              "base_nominal_hits": 3,
+              "complete_list_changes": 1,
+              "nominal_hits": 3,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            }
+          },
+          "queries_without_contrast": 0,
+          "queries_without_nominal_match": 1,
+          "supported": 5
+        }
+      }
+    },
+    "ort_fp32": {
+      "gates": {
+        "all_ranked_lists_unchanged": true,
+        "max_abs_all_tokens": true,
+        "max_cosine_drift": true,
+        "min_cls_cosine": true
+      },
+      "metrics": {
+        "max_abs_all_tokens": 0.0004558563232421875,
+        "max_pairwise_cosine_drift": 8.940696716308594e-07,
+        "min_cls_cosine": 0.99999999999486
+      },
+      "passes_predeclared_engineering_gate": true,
+      "ranking": {
+        "mixed": {
+          "assets": 14,
+          "modes": {
+            "crop": {
+              "base_nominal_hits": 9,
+              "complete_list_changes": 0,
+              "nominal_hits": 9,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            },
+            "fusion": {
+              "base_nominal_hits": 10,
+              "complete_list_changes": 0,
+              "nominal_hits": 10,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            },
+            "whole": {
+              "base_nominal_hits": 10,
+              "complete_list_changes": 0,
+              "nominal_hits": 10,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            }
+          },
+          "queries_without_contrast": 0,
+          "queries_without_nominal_match": 0,
+          "supported": 12
+        },
+        "strict_natural": {
+          "assets": 8,
+          "modes": {
+            "crop": {
+              "base_nominal_hits": 5,
+              "complete_list_changes": 0,
+              "nominal_hits": 5,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            },
+            "fusion": {
+              "base_nominal_hits": 3,
+              "complete_list_changes": 0,
+              "nominal_hits": 3,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            },
+            "whole": {
+              "base_nominal_hits": 3,
+              "complete_list_changes": 0,
+              "nominal_hits": 3,
+              "paired_losses": 0,
+              "paired_wins": 0,
+              "top1_changes": 0
+            }
+          },
+          "queries_without_contrast": 0,
+          "queries_without_nominal_match": 1,
+          "supported": 5
+        }
+      }
+    }
+  },
+  "graphs": {
+    "ort_dynamic_int8": {
+      "bytes": 25139317,
+      "int8_initializers": 144,
+      "nodes": 1395,
+      "sha256": "7261cc27f3f2195c7f0158a3ce6f6aa9081effc9dae78d6befdb653761c383fc"
+    },
+    "ort_fp32": {
+      "bytes": 88453520,
+      "int8_initializers": 0,
+      "nodes": 1131,
+      "sha256": "f012208167b8c368806a8e2ca9ae4566045facb1efa0806a09dd3fd8a1b3a356"
+    }
+  },
+  "holds_sha256": "31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839",
+  "independence_certified": false,
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "local_cpu_only": true,
+  "model_eligible": false,
+  "opset": 17,
+  "output_shape": [
+    1,
+    257,
+    384
+  ],
+  "plan_sha256": "2c7761e5b4c4913b9cb79a53e70f4551f55fc9dc80d41415e66e33c7c5743fbd",
+  "registry_sha256": "4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6",
+  "repeat_arrays_identical": true,
+  "repeats": 3,
+  "runtime": {
+    "onnx": "1.17.0",
+    "onnxruntime": "1.22.1",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3"
+  },
+  "schema": "finder-dino-onnx-parity-dev-v1",
+  "scientific_validation": false,
+  "torch_checkpoint_bytes": 88249960,
+  "training_performed": false,
+  "views": 28
+}
