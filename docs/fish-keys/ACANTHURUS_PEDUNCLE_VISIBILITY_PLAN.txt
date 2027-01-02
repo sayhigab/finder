@@ -1,0 +1,33 @@
+Frozen 2027-01-02 UTC before displaying the selected pixels.
+Question: does a readily visible caudal peduncle imply that the actual
+retractile spine is visually resolvable? Compare whole-focal 224 and 448
+letterbox views to a native-resolution focal / targeted native region review.
+These are alternatives for deciding which photos could support future
+anatomical annotation; they are NOT predicted species or trait states.
+Selection: all 14 rights-filtered box-reviewed references of bank16, no
+replacement. Reuse exact source registry, box and current hold pins.
+Strip filenames, taxon, credits, provenance, metadata from rendered previews.
+Order by SHA salted with a fixed label per scale; do not show crosswalk to
+reader. All existing images are development/previously viewed, possibly
+recognizable. This is a single sequential reader, not independent reads.
+First inspect 224 letterbox, then 448, then native focal (zoom native region
+only if needed, never create new detail). Bicubic resize and identical fill
+as DINO input; no enhancement/deblur/colour adjustment, no detector.
+Per view: peduncle_region = visible|indeterminate|not_visible; spine =
+resolved|indeterminate|not_visible. Resolved requires a distinct narrow
+blade or slit strongly localized on focal lateral caudal peduncle with
+visible margins and orientation; a patch, background edge, broad streak,
+caudal fin ray, silhouette alone, or inference from species are NOT enough.
+If ambiguity of identity, motion, contrast, or resolution remains, mark
+indeterminate instead of absence. If region itself cannot be seen, spine
+cannot be resolved. Do not annotate hue, presence/absence of organ or taxon.
+'not_visible' refers to photo only, not anatomy of animal. No training data.
+Report counts by scale; paired transitions, including loss or gain, not
+independent sample counts. Native review may be targeted based on same
+readers' earlier views, so no blinded independent verification or confidence.
+Record literal provenance component counts for support, not personal IDs,
+frames/coordinates/raw media publicly. Preserve no raw pixels in Git.
+Registry SHA 4723aacd06f41a7e114c11eeb9b1345fcff7f98c5affa6513225ab50f8bc50a6
+Boxes SHA 2705d15eedf2fc406aa9756a7f2e7f854f28eadd2ef69efde0b8410297c3201d
+Holds SHA 31e0694827aee476a65885edd5376d8c071cce1deb81fd89ff9fa1c6357b0839
+No new rights authority, species data, accuracy or inference eligibility.
