@@ -158,10 +158,20 @@ def add_query_arguments(parser):
 
 def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_pin,
         weights, config, usage, top_k=3, query_box=None, copy_guard="off", input_bytes=None,
-        holds_file=None, holds_pin=None):
+        holds_file=None, holds_pin=None, onnx_graph=None):
     if usage != r.USAGE or type(top_k) is not int or not 1 <= top_k <= MAX_K:
         r.fail("Explicit development usage and bounded candidate count required")
-    ancillary = [registry, boxes_file, weights, config]
+    onnx = onnx_graph is not None
+    if onnx:
+        if weights is not None or config is not None:
+            r.fail("Choose only one explicit encoder backend")
+        if holds_file is None or holds_pin is None or copy_guard != "hash_geometry":
+            r.fail("ONNX query requires a pinned rights hold and hash_geometry copy screen")
+        ancillary = [registry, boxes_file, onnx_graph]
+    else:
+        if weights is None or config is None:
+            r.fail("Both pinned Torch encoder files required")
+        ancillary = [registry, boxes_file, weights, config]
     if (holds_file is None) != (holds_pin is None):
         r.fail("Both rights hold manifest and independent pin required")
     if holds_file is not None:
@@ -183,32 +193,57 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
                         context_screen is not None and context_screen["status"] == "review_required")
         enough = n_targets >= MIN_TARGET_LABELS and not blocked_copy
         candidates = []
-        with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
-            config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
-            v._pin(config_data, CONFIG_SHA256, "encoder config")
-            weight_data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
-            h._validate_backbone_config_bytes(config_data)
-            h._validate_backbone_weight_bytes(weight_data)
+        encoder_meta = {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
+                        "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256}
+        with patch.object(socket.socket, "connect", d._network_blocked), patch.object(socket.socket, "connect_ex", d._network_blocked), patch.object(socket, "create_connection", d._network_blocked):
+            if onnx:
+                from . import source_photo_dino_onnx as o
+                graph_data = v._private_read(fd, onnx_graph, o.GRAPH_BYTES, "verified FP32 graph")
+                if len(graph_data) != o.GRAPH_BYTES:
+                    r.fail("Exact FP32 graph length required")
+                v._pin(graph_data, o.GRAPH_SHA256, "verified FP32 graph")
+                encoder_meta.update(backend="onnx_fp32_cpu",
+                                    graph_sha256=o.GRAPH_SHA256,
+                                    required_runtime_version=o.RUNTIME_VERSION)
+                if enough:
+                    try:
+                        model = o.DinoOnnxEncoder(graph_data)
+                    except Exception:
+                        r.fail("Exact local ONNX runtime unavailable or invalid")
+                    def descriptor(im):
+                        try:
+                            return model.descriptor(v._png(im))
+                        except Exception:
+                            r.fail("ONNX descriptor failed its local contract")
+            else:
+                config_data = v._private_read(fd, config, h.MAX_CONFIG, "encoder config")
+                v._pin(config_data, CONFIG_SHA256, "encoder config")
+                weight_data = v._private_read(fd, weights, h.BACKBONE_BYTES, "encoder weights")
+                h._validate_backbone_config_bytes(config_data)
+                h._validate_backbone_weight_bytes(weight_data)
+                if enough:
+                    import torch
+                    d.configure_cpu_threads(torch)
+                    model = h.load_backbone_bytes(weight_data, config_data)
+                    def descriptor(im):
+                        return d._dino_descriptor(model, im)
             if enough:
-                import torch
-                d.configure_cpu_threads(torch)
-                model = h.load_backbone_bytes(weight_data, config_data)
-                q = {"whole": d._dino_descriptor(model, query_im)}
+                query_features = {"whole": descriptor(query_im)}
                 if crop is not None:
-                    q["crop"] = d._dino_descriptor(model, crop)
+                    query_features["crop"] = descriptor(crop)
                 features = []
                 for row in selected:
                     raw = v._private_read(fd, row["file"], h.MAX_IMAGE_BYTES, "development original")
                     if len(raw) != row["bytes"] or h._digest(raw) != row["sha256"]:
                         r.fail("Development original bytes mismatch")
                     im = v._image(raw)
-                    feat = {"whole": d._dino_descriptor(model, im)}
+                    feat = {"whole": descriptor(im)}
                     # Check the approved crop geometry even in whole-only mode.
                     approved = s.crop_image(im, boxes[row["record_id"]])
                     if crop is not None:
-                        feat["crop"] = d._dino_descriptor(model, approved)
+                        feat["crop"] = descriptor(approved)
                     features.append(feat)
-                candidates = rank_nominal(q, selected, features, top_k)
+                candidates = rank_nominal(query_features, selected, features, top_k)
     return {"schema": "finder-source-photo-query-v1", "status": "abstain",
             "reason": ("digital_copy_candidate_review_required" if blocked_copy else
                        "unknown_rejection_not_validated" if enough and not n_controls else
@@ -218,8 +253,7 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
             "origin": origin, "view_rule": "whole_only" if crop is None else "whole_and_manual_crop_equal_weight",
             "registry_sha256": registry_pin, "boxes_sha256": boxes_pin,
             **({} if holds_pin is None else {"rights_hold_manifest_sha256": holds_pin}),
-            "encoder": {"name": h.BACKBONE, "revision": h.BACKBONE_REVISION,
-                        "weights_sha256": h.BACKBONE_SHA256, "config_sha256": CONFIG_SHA256},
+            "encoder": encoder_meta,
             "reviewed_gallery_assets": len(gallery), "excluded_gallery_assets": len(gallery)-len(filtered),
             "supported_target_taxa": n_targets, "control_reference_assets": n_controls,
             "control_missing": not bool(n_controls),
@@ -232,9 +266,12 @@ def run(root, registry, registry_pin, boxes_file, boxes_pin, query_file, query_p
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--private-root", type=Path, required=True)
-    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256",
-                 "backbone", "backbone-config"):
+    for name in ("registry", "registry-sha256", "boxes", "boxes-sha256"):
         p.add_argument("--"+name, required=True)
+    backend = p.add_mutually_exclusive_group(required=True)
+    backend.add_argument("--backbone", help="Pinned local Torch weights; config required")
+    backend.add_argument("--onnx-graph", help="Exact parity-checked FP32 CPU graph basename")
+    p.add_argument("--backbone-config", help="Pinned config for the Torch backend only")
     p.add_argument("--usage", choices=[r.USAGE], required=True)
     p.add_argument("--top-k", type=int, choices=range(1, MAX_K+1), default=3)
     p.add_argument("--query-box", type=int, nargs=4, metavar=("X0","Y0","X1","Y1"))
@@ -244,8 +281,11 @@ def main(argv=None):
     a = p.parse_args(argv)
     try:
         raw, copy_guard = query_arguments(p, a)
+        if a.onnx_graph is not None and a.copy_guard is None:
+            copy_guard = "hash_geometry"
         result = run(a.private_root, a.registry, a.registry_sha256, a.boxes, a.boxes_sha256,
-                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, copy_guard, raw, a.holds, a.holds_sha256)
+                     a.query, a.query_sha256, a.backbone, a.backbone_config, a.usage, a.top_k, a.query_box, copy_guard, raw, a.holds, a.holds_sha256,
+                     onnx_graph=a.onnx_graph)
     except (h.NasoFieldError, ValueError, TypeError, OSError, ArithmeticError, RuntimeError,
             ImportError, KeyError, Warning, SyntaxError):
         print("Development query blocked: invalid private inputs, pins, crop, or local encoder.", file=sys.stderr)
