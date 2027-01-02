@@ -1,0 +1,70 @@
+{
+  "calibration_encoder_tile_calls": 360,
+  "calibration_images": 40,
+  "calibration_macro_balanced_accuracy": 0.6499999999999999,
+  "calibration_median_seconds_per_image": 1.8101702735000345,
+  "calibration_metrics": {
+    "all": {
+      "balanced_accuracy": 0.65,
+      "empty_specificity": 0.75,
+      "fish_recall": 0.55,
+      "fn": 9,
+      "fp": 5,
+      "tn": 15,
+      "tp": 11
+    },
+    "locations": [
+      {
+        "balanced_accuracy": 0.7,
+        "empty_specificity": 1.0,
+        "fish_recall": 0.4,
+        "fn": 6,
+        "fp": 0,
+        "tn": 10,
+        "tp": 4
+      },
+      {
+        "balanced_accuracy": 0.6,
+        "empty_specificity": 0.5,
+        "fish_recall": 0.7,
+        "fn": 3,
+        "fp": 5,
+        "tn": 5,
+        "tp": 7
+      }
+    ],
+    "paired_order": {
+      "empty_higher": 10,
+      "fish_higher": 10
+    }
+  },
+  "calibration_total_seconds": 72.36056927700065,
+  "development_encoder_tile_calls": 202,
+  "development_fit_seconds": 37.24106138900015,
+  "development_pairs_dropped": 2,
+  "development_pairs_retained_sorted": [
+    8,
+    10,
+    10
+  ],
+  "fit": {
+    "final_objective": 0.5761898390130921,
+    "initial_objective": 0.6931471805599451
+  },
+  "held_images_opened": false,
+  "localization_diagnostic": {
+    "any_positive_patch_center": 13,
+    "top_patch_center_inside_box": 2,
+    "valid_box_positive_images": 20
+  },
+  "plan_sha256": "efcbbfbc6516e1993f1783fe05143a9c422064e04551c0fe773264ac7013ebf5",
+  "production_gate": false,
+  "reference_cls_calibration_macro_balanced_accuracy": 0.575,
+  "schema": "finder-noaa-tiled-dev-v1",
+  "scientific_validation": false,
+  "species_validation": false,
+  "status": "calibration_only",
+  "threshold": 0.9585979146028574,
+  "training_patches": 352,
+  "training_performed": true
+}
