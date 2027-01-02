@@ -9,12 +9,19 @@ consulta dupla ou outros experimentos. Pins não provam ordem temporal nem
 revisão independente. Não é identificação científica nem teste cego.
 
 Usar a versão operacional **mais recente** das caixas de galeria filtradas
-por direitos e manifesto regional vinculado exatamente a ela, com o registro
-completo pinado. A consulta nunca adiciona uma foto ao conjunto. A foto deve
+por direitos, manifesto regional vinculado exatamente a ela e manifesto de
+retenções (`--holds` e `--holds-sha256` obrigatórios, inclusive quando vazio
+após revisão), com o registro completo pinado. A consulta nunca adiciona uma foto ao conjunto. A foto deve
 estar no registro, com declaração válida de revisão/uso de desenvolvimento,
 modalidade subaquática e fora de todas as caixas focais da galeria (inclusive
 caixas sem regiões utilizáveis). O filtro não autentica direitos atuais; a
 verificação documental independente é obrigatória para a foto e referências.
+Desde 02/01/2027 UTC, antes de inspecionar ou decodificar imagens, o motor
+valida o pin da revisão do desafio, vincula seu SHA de original ao registro
+e reusa a guarda de retenções e aliases digitais da consulta direta. Um
+original retido não é inspecionado, mesmo fora da galeria; caixas antigas
+que ainda apontam para identidade retida bloqueiam a consulta. A checagem
+não autentica a atualidade do manifesto fornecido nem certifica licenças.
 
 ## Manifesto privado de revisão da consulta
 
@@ -82,6 +89,7 @@ PYTHONPATH=src python -m finder_audit.source_photo_region_query \
   --private-root /absolute/private-dev \
   --registry registry.json --registry-sha256 "$REGISTRY_SHA256" \
   --boxes latest-filtered-boxes.json --boxes-sha256 "$BOXES_SHA256" \
+  --holds current-holds.json --holds-sha256 "$HOLDS_SHA256" \
   --regions gallery-regions.json --regions-sha256 "$REGIONS_SHA256" \
   --query-review challenge-regions.json --query-review-sha256 "$QUERY_REVIEW_SHA256" \
   --backbone dinov2.safetensors --backbone-config config.json \
@@ -100,11 +108,43 @@ agregado indicam conjunto de comparação finito. Sempre `status: abstain`,
 `unknown_rejection_validated: false`. Se faltar suporte ou região utilizável,
 listas vazias e modelo não executado. O consenso entre métodos não estabelece
 identificação, confiança, rejeição de desconhecidos ou validação científica.
+O recibo inclui `rights_hold_manifest_sha256` com o pin efetivamente
+verificado; resultados históricos anteriores à guarda são preservados no Git,
+não devem ser reproduzidos sem a revisão atual dos direitos.
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests \
   -p test_source_photo_region_query.py -v
 ```
+
+## Regressão de direitos em 02/01/2027 UTC
+
+Três alternativas para eliminar a lacuna da consulta regional antiga:
+desativá-la (perde a função de comparação regional), confiar apenas nas
+caixas filtradas/documentação (não impede desafio retido fora das caixas),
+ou reaproveitar a guarda de metadados da consulta direta antes de qualquer
+inspeção. Escolhida a terceira. Nenhuma alteração de decisão de espécie,
+seleção de referência, limiar ou afinidade para entradas admissíveis.
+
+Quatro testes novos cobrem retenção direta e alias (ambas as políticas
+regionais), caixas obsoletas, manifesto ausente/pin inválido e uma retenção
+não relacionada que não impede uma consulta elegível. São testes sintéticos,
+com encoder simulado. Também reproduzimos **somente os metadados reais**
+do bank16 previamente pinado: 85 registros, 1 registro e 1 identidade
+digital sob retenção; as duas políticas da API e as duas chamadas da CLI
+recusaram a identidade. O desafio é exclusivamente uma sonda de digest,
+sem declarações anatômicas fabricadas; não há arquivos de foto, regiões ou
+pesos na raiz temporária. Sentinelas verificaram zero auditorias de
+originais, inspeções de formato, recortes e chamadas ao encoder. Dois
+replays idênticos, [agregado](ACANTHURUS_REGION_HOLD_REPLAY_DEV_AGGREGATE.json).
+
+```sh
+PYTHONPATH=src:. python -m experiments.source_photo_region_hold_replay \
+  /privado/Finder-Acanthurus-bank16-snapshot-metadata.zip /privado/temporarios
+```
+
+Não há novos registros, pixels, treino, rótulos ou teste independente.
+Demonstramos a execução da barreira de direitos, não a identificação do peixe.
 
 ## Alternativa explícita: região caudal isolada
 
